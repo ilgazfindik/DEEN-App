@@ -8,6 +8,15 @@
  const ORDER={notify:1,learn:2,profile:3,celebrate:4,narration:5,other:6,access:7,data:8,about:9,note:10};
  const ABOUT={tr:'Hakkında ve ilkeler',en:'About and principles',de:'Über uns und Grundsätze',fr:'À propos et principes',ar:'حول التطبيق والمبادئ'};
  const PREM={tr:{free:'Ücretsiz',on:'Etkin',go:'Keşfet →'},en:{free:'Free',on:'Active',go:'Explore →'},de:{free:'Kostenlos',on:'Aktiv',go:'Entdecken →'},fr:{free:'Gratuit',on:'Actif',go:'Découvrir →'},ar:{free:'مجاني',on:'مفعّل',go:'اكتشف ←'}};
+ // The basis of the religious content, said plainly in the About card and on the first onboarding screen.
+ const MADHHAB={
+  tr:'Fıkhî konularda Hanefî mezhebi, itikadî konularda Mâtürîdî görüşü ve Diyanet kaynakları esas alınmıştır; diğer mezheplerin görüşleri gerektiğinde açıklamalarda belirtilmiştir.',
+  en:'In matters of fiqh the app follows the Hanafi school and in matters of creed the Maturidi view, together with Diyanet sources; where relevant, the views of the other schools are noted in the explanations.',
+  de:'In Fragen des Fiqh folgt die App der hanafitischen Schule, in Glaubensfragen der maturiditischen Lehre sowie den Quellen der Diyanet; wo es nötig ist, werden die Ansichten der anderen Rechtsschulen in den Erklärungen genannt.',
+  fr:'Pour le fiqh, l’application suit l’école hanafite et, pour le credo, la doctrine maturidite, ainsi que les sources de la Diyanet ; lorsque c’est utile, les avis des autres écoles sont indiqués dans les explications.',
+  ar:'يعتمد التطبيق في المسائل الفقهية المذهب الحنفي وفي العقيدة المذهب الماتريدي مع مصادر رئاسة الشؤون الدينية التركية (ديانت)، وتُذكر آراء المذاهب الأخرى في الشروح عند الحاجة.'
+ };
+ window.DEEN_MADHHAB_NOTE=Object.freeze(MADHHAB);
  const lang=()=>{let l='tr';try{l=window.DEEN_APP_LOCALE?.get?.()||localStorage.getItem('deen_app_language_v1')||'tr'}catch(_){}return ABOUT[l]?l:'tr'};
  function kind(g){
   if(g.classList.contains('ds-ntf-settings'))return 'notify';
@@ -32,6 +41,9 @@
     const head=g.querySelector(':scope>small');
     if(head&&!head.dataset.dsAbout){head.dataset.dsAbout='1';head.setAttribute('role','button');head.tabIndex=0;head.setAttribute('aria-expanded','false')}
     if(head&&head.dataset.dsLang!==lang()){head.dataset.dsLang=lang();head.textContent=ABOUT[lang()]}
+    let note=g.querySelector(':scope>.ds-set-madhhab');
+    if(!note){note=document.createElement('p');note.className='ds-set-madhhab';(head?head.after(note):g.prepend(note))}
+    if(note.textContent!==MADHHAB[lang()]){note.textContent=MADHHAB[lang()];note.dir=lang()==='ar'?'rtl':'auto'}
    }
   }
   for(const n of body.querySelectorAll(':scope>.v690-state-note'))n.style.order=String(ORDER.note);

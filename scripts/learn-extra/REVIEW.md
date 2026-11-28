@@ -3955,10 +3955,10 @@ Kaynak: Diyanet İşleri Başkanlığı ilmihali ve Din İşleri Yüksek Kurulu 
 - Açıklama: İftitah tekbiri (tahrime), namaza başlamayı sağlayan “Allahu ekber”dir ve namazın içindeki farzlardandır.
 
 **DEEN-U13-S03-X004** · Şartları Eşleştir · missing_item
-- Soru: Eksik kavramı seç: Namazın farzları on ikidir: altısı namazın dışında şartlar, altısı namazın içinde ___ .
+- Soru: Eksik kavramı seç: Hanefî mezhebine göre namazın farzları on ikidir: altısı namazın dışında şartlar, altısı namazın içinde ___ .
 - Seçenekler: mekruhlardır | âdâbıdır | rükünlerdir | sünnetlerdir
 - Doğru cevap: rükünlerdir
-- Açıklama: Altısı şart (dışta), altısı rükün (içte) olmak üzere namazın on iki farzı vardır.
+- Açıklama: Hanefî mezhebi ve Diyanet ilmihaline göre altısı şart (dışta), altısı rükün (içte) olmak üzere namazın on iki farzı vardır. Diğer mezheplerde rükünlerin sayısı farklı belirlenir.
 
 **DEEN-U13-S03-X005** · Şartları Eşleştir · missing_item
 - Soru: Eksik kavramı seç: Farz namaza durmadan hemen önce okunan ve cemaate namazın başladığını bildiren okuyuşa ___ denir.
@@ -4372,10 +4372,10 @@ Kaynak: Diyanet İşleri Başkanlığı ilmihali ve Din İşleri Yüksek Kurulu 
 ## U14 — namazin_yapisi (68 soru)
 
 **DEEN-U14-S01-X001** · Namazın Yapısı · multiple_choice
-- Soru: Namazın içinde yapılan farzlar (rükünler) kaç tanedir?
+- Soru: Hanefî mezhebine göre namazın içinde yapılan farzlar (rükünler) kaç tanedir?
 - Seçenekler: Altı | Dört | On iki | İki
 - Doğru cevap: Altı
-- Açıklama: Namazın içindeki farzlar: iftitah tekbiri, kıyam, kıraat, rükû, secde ve son oturuş (ka’de-i ahîre).
+- Açıklama: Hanefî mezhebine göre namazın içindeki farzlar: iftitah tekbiri, kıyam, kıraat, rükû, secde ve son oturuş (ka’de-i ahîre). Şâfiî ve diğer mezheplerde niyet, tadil-i erkân, selam gibi unsurlar da rükün sayıldığından sayı daha fazladır.
 
 **DEEN-U14-S01-X002** · Namazın Yapısı · multiple_choice
 - Soru: Hanefî mezhebinde erkekler namazda ellerini nereye bağlar?
@@ -4450,10 +4450,10 @@ Kaynak: Diyanet İşleri Başkanlığı ilmihali ve Din İşleri Yüksek Kurulu 
 - Açıklama: Hz. Peygamber saf düzenine önem vermiş, boşluk bırakılmamasını tavsiye etmiştir.
 
 **DEEN-U14-S02-X007** · Kıyam, Kıraat, Rükû, Secde · fill_blank
-- Soru: Boşluğu tamamla: Namazda bir vacip unutulursa ___ secdesi yapılır.
+- Soru: Boşluğu tamamla: Hanefî mezhebine göre namazda bir vacip unutulursa ___ secdesi yapılır.
 - Seçenekler: şükür | sehiv | tilavet | cenaze
 - Doğru cevap: sehiv
-- Açıklama: Namazdaki bir vacibin unutulması hâlinde sehiv secdesi yapılır.
+- Açıklama: Hanefî mezhebine göre namazdaki bir vacibin unutulması hâlinde sehiv secdesi yapılır. Şâfiî ve Hanbelî mezheplerinde "vacip" ayrı bir kategori değildir; bu hükümler sünnet/rükün ayrımıyla farklı ele alınır.
 
 **DEEN-U14-S03-X001** · Rekâtı Kur · matching
 - Soru: Aşağıdaki hareketleri anlamlarıyla eşleştir: Kıyam, Rükû, Secde ve Ka’de.
@@ -4479,7 +4479,7 @@ Kaynak: Diyanet İşleri Başkanlığı ilmihali ve Din İşleri Yüksek Kurulu 
 - Soru: Eksik kavramı seç: Dört rekâtlı namazın ikinci rekâtından sonraki oturuşa ___ denir.
 - Seçenekler: kıyam | ilk oturuş (ka’de-i ûlâ) | rükû | son oturuş
 - Doğru cevap: ilk oturuş (ka’de-i ûlâ)
-- Açıklama: İlk oturuş (ka’de-i ûlâ) vaciptir; son oturuş (ka’de-i ahîre) farzdır.
+- Açıklama: Hanefî mezhebine göre ilk oturuş (ka’de-i ûlâ) vaciptir, son oturuş (ka’de-i ahîre) farzdır. Şâfiî ve Mâlikîlerde ilk oturuş sünnettir; Hanbelîlerde vaciptir.
 
 **DEEN-U14-S04-X001** · Namaz İçinde Akış · true_false
 - Soru: Doğru mu, yanlış mı? Namazda konuşmak namazı bozar.
@@ -4500,16 +4500,16 @@ Kaynak: Diyanet İşleri Başkanlığı ilmihali ve Din İşleri Yüksek Kurulu 
 - Açıklama: Cemaate imam rükûdayken yetişen kişi tekbir alıp imama uyar.
 
 **DEEN-U14-S04-X004** · Namaz İçinde Akış · scenario
-- Soru: Namazda ilk oturuşu unutup ayağa kalktın. Ne yaparsın?
+- Soru: Hanefî mezhebine göre kılıyorsun ve ilk oturuşu unutup ayağa kalktın. Ne yaparsın?
 - Seçenekler: Namazın sonunda sehiv secdesi yaparım | Namazı bırakırım | Hiçbir şey yapmam | Baştan başlarım
 - Doğru cevap: Namazın sonunda sehiv secdesi yaparım
-- Açıklama: Vacibi unutan kimse namazın sonunda sehiv secdesi yapar.
+- Açıklama: Hanefî mezhebine göre vacibi unutan kimse namazın sonunda sehiv secdesi yapar. Diğer mezheplerde de bu durumda sehiv secdesi yapılır; ancak gerekçe ve secdenin yeri (selamdan önce/sonra) farklıdır.
 
 **DEEN-U14-S04-X005** · Namaz İçinde Akış · scenario
 - Soru: Namazı çok hızlı kılan bir arkadaşına ne söylersin?
 - Seçenekler: Rükûsuz kılmasını | Namazı daha da hızlandırmasını | Kıbleye dönmemesini | Her rüknü yerli yerinde, sakin ve itidalle yapmasını
 - Doğru cevap: Her rüknü yerli yerinde, sakin ve itidalle yapmasını
-- Açıklama: Rükünleri sükûnetle (tadil-i erkân) yapmak namazın vaciplerindendir.
+- Açıklama: Rükünleri sükûnetle yapmak (tadil-i erkân) Hanefî mezhebinde vacip, Şâfiî, Mâlikî ve Hanbelî mezheplerinde rükündür (farz). Her iki görüşte de aceleyle kılmamak gerekir.
 
 **DEEN-U14-S04-X006** · Namaz İçinde Akış · error_spotting
 - Soru: “Namaz, tekbir alınarak bitirilir.” ifadesindeki hata hangi seçenekle düzeltilir?
@@ -4560,10 +4560,10 @@ Kaynak: Diyanet İşleri Başkanlığı ilmihali ve Din İşleri Yüksek Kurulu 
 - Açıklama: Rükû, namazda belden eğilme hareketidir.
 
 **DEEN-U14-S06-X003** · Akıllı Tekrar · speed_review
-- Soru: Hızlı tekrar: Namazda bir vacip unutulursa ne yapılır?
+- Soru: Hızlı tekrar: Hanefî mezhebine göre namazda bir vacip unutulursa ne yapılır?
 - Seçenekler: Namaz baştan başlanır | Hiçbir şey yapılmaz | Sehiv secdesi | Kaza orucu tutulur
 - Doğru cevap: Sehiv secdesi
-- Açıklama: Unutulan vacip için sehiv secdesi yapılır.
+- Açıklama: Hanefî mezhebine göre unutulan vacip için sehiv secdesi yapılır. Şâfiî ve Hanbelî mezheplerinde "vacip" ayrı bir kategori değildir; bu hükümler sünnet/rükün ayrımıyla farklı ele alınır.
 
 **DEEN-U14-S07-X001** · Ünite Challenge · multiple_choice
 - Soru: Dört rekâtlı bir farz namazın son iki rekâtında ne okunur?
@@ -4602,7 +4602,7 @@ Kaynak: Diyanet İşleri Başkanlığı ilmihali ve Din İşleri Yüksek Kurulu 
 - Soru: Sehiv secdesi kaç secdedir?
 - Seçenekler: Üç secde | Bir secde | Dört secde | İki secde
 - Doğru cevap: İki secde
-- Açıklama: Namazda yanılma sonucu bir vacip terk edilirse son oturuşta iki secde yapılır; buna sehiv secdesi denir.
+- Açıklama: Sehiv secdesi bütün mezheplerde iki secdedir. Hanefî mezhebine göre yanılarak bir vacip terk edilirse son oturuşta selamdan sonra yapılır; diğer mezheplerde selamdan önce veya duruma göre sonra yapılır.
 
 **DEEN-U14-S01-X008** · Namazın Yapısı · true_false
 - Soru: Doğru mu, yanlış mı? Öğle ve ikindi namazlarında Kur’an sessizce (hafif sesle) okunur.
@@ -6095,7 +6095,7 @@ Kaynak: Diyanet İşleri Başkanlığı ilmihali ve Din İşleri Yüksek Kurulu 
 - Soru: Eksik kavramı seç: Mekke’den ayrılırken yapılan son tavafa ___ denir.
 - Seçenekler: kudüm tavafı | ziyaret tavafı | umre tavafı | veda tavafı
 - Doğru cevap: veda tavafı
-- Açıklama: Veda tavafı, Mekke dışından gelen hacıların ayrılırken yaptığı vacip tavaftır.
+- Açıklama: Veda tavafı, Mekke dışından gelen hacıların ayrılırken yaptığı tavaftır. Hanefî, Şâfiî ve Hanbelîlere göre vacip, Mâlikîlere göre sünnettir.
 
 **DEEN-U17-S04-X015** · Hac Yolculuğu · error_spotting
 - Soru: “Arafat vakfesini kaçıran kişi ertesi gün yaparak haccını tamamlayabilir.” ifadesindeki hata hangi seçenekle düzeltilir?
@@ -6601,10 +6601,10 @@ Kaynak: Diyanet İşleri Başkanlığı ilmihali ve Din İşleri Yüksek Kurulu 
 - Açıklama: Cenaze namazında tabut imamın önüne konulur; imam cenazenin göğüs hizasında durur.
 
 **DEEN-U18-S03-X014** · Vitir, Teravih ve Cenaze · multiple_choice
-- Soru: Cenaze namazının farzları hangileridir?
+- Soru: Hanefî mezhebine göre cenaze namazının farzları hangileridir?
 - Seçenekler: Rükû ve secde | Kur’an’dan uzun sure okumak | Ezan ve kamet | Dört tekbir ve kıyam (ayakta durmak)
 - Doğru cevap: Dört tekbir ve kıyam (ayakta durmak)
-- Açıklama: Cenaze namazının farzları dört tekbir ve ayakta durmaktır.
+- Açıklama: Hanefî mezhebine göre cenaze namazının farzları dört tekbir ve ayakta durmaktır. Şâfiî ve Hanbelîlerde niyet, Fâtiha, salavat, ölü için dua ve selam da rükündür.
 
 **DEEN-U18-S04-X001** · Yolculuk ve Kaza · multiple_choice
 - Soru: Diyanet’e göre kişinin namazda yolcu (misafir) sayılması için yaklaşık kaç kilometrelik bir yolculuğa çıkması gerekir?
@@ -6631,10 +6631,10 @@ Kaynak: Diyanet İşleri Başkanlığı ilmihali ve Din İşleri Yüksek Kurulu 
 - Açıklama: Gidilen yerde on beş gün veya daha fazla kalmaya niyet eden mukim olur; daha az kalacak olan misafirdir.
 
 **DEEN-U18-S04-X005** · Yolculuk ve Kaza · scenario
-- Soru: Mehmet 400 km uzaktaki bir şehre iki günlüğüne gitti. Öğlenin farzını nasıl kılar?
+- Soru: Hanefî mezhebine göre: Mehmet 400 km uzaktaki bir şehre iki günlüğüne gitti. Öğlenin farzını nasıl kılar?
 - Seçenekler: Hiç kılmaz | Dört rekât kılmak zorundadır | Altı rekât kılar | İki rekât kılar
 - Doğru cevap: İki rekât kılar
-- Açıklama: Misafir, dört rekâtlı farzları iki rekât kılar.
+- Açıklama: Hanefî mezhebine göre misafir, dört rekâtlı farzları iki rekât kılar. Diğer mezheplerde yolculukta namazı kısaltmak (kasr) bir ruhsattır; dört rekât kılmak da caizdir.
 
 **DEEN-U18-S04-X006** · Yolculuk ve Kaza · scenario
 - Soru: Yolcu olan Ayşe, mukim bir imama uyarak öğle namazı kılıyor. Kaç rekât kılar?
@@ -6655,10 +6655,10 @@ Kaynak: Diyanet İşleri Başkanlığı ilmihali ve Din İşleri Yüksek Kurulu 
 - Açıklama: Vaktinde kılınan namaza eda, vakti çıktıktan sonra kılınana kaza denir.
 
 **DEEN-U18-S04-X009** · Yolculuk ve Kaza · fill_blank
-- Soru: Boşluğu tamamla: Namazda bir vacip yanılarak terk edilince yapılan secdeye ___ secdesi denir.
+- Soru: Boşluğu tamamla: Hanefî mezhebine göre namazda bir vacip yanılarak terk edilince yapılan secdeye ___ secdesi denir.
 - Seçenekler: şükür | sehiv | tilavet | tahiyyat
 - Doğru cevap: sehiv
-- Açıklama: Sehiv secdesi, namazdaki yanılmaları telafi eder.
+- Açıklama: Sehiv secdesi, namazdaki yanılmaları telafi eder. Şâfiî ve Hanbelî mezheplerinde "vacip" ayrı bir kategori değildir; bu hükümler sünnet/rükün ayrımıyla farklı ele alınır.
 
 **DEEN-U18-S04-X010** · Yolculuk ve Kaza · progressive_recall
 - Soru: İpucu olmadan tamamla: Secde âyeti okunduğunda veya duyulduğunda yapılan secdeye ___ secdesi denir.
@@ -10729,16 +10729,16 @@ Kaynak: Diyanet İşleri Başkanlığı ilmihali ve Din İşleri Yüksek Kurulu 
 - Açıklama: Mübarek gecelerde minareleri kandillerle aydınlatma geleneği bu adı vermiştir.
 
 **DEEN-U25-S04-X002** · Mübarek Gün ve Geceler · multiple_choice
-- Soru: Mevlid Kandili hangi olayı hatırlatır?
+- Soru: Türkiye’deki gelenekte Mevlid Kandili hangi olayı hatırlatır?
 - Seçenekler: Hz. Peygamber’in doğumunu | Hz. Peygamber’in vefatını | Hicreti | Mekke’nin fethini
 - Doğru cevap: Hz. Peygamber’in doğumunu
-- Açıklama: Mevlid, doğum demektir; Hz. Peygamber’in dünyaya gelişi anılır.
+- Açıklama: Mevlid, doğum demektir; Hz. Peygamber’in dünyaya gelişi anılır. Kandil olarak anılması Türkiye ve bazı Müslüman toplumlardaki bir gelenektir; bu gecelere özel bir ibadet farz kılınmamıştır.
 
 **DEEN-U25-S04-X003** · Mübarek Gün ve Geceler · multiple_choice
-- Soru: Miraç Kandili hangi olayı hatırlatır?
+- Soru: Türkiye’deki gelenekte Miraç Kandili hangi olayı hatırlatır?
 - Seçenekler: Hz. Peygamber’in İsrâ ve Mi‘râc yolculuğunu | Bedir zaferini | Kâbe’nin inşasını | İlk vahyi
 - Doğru cevap: Hz. Peygamber’in İsrâ ve Mi‘râc yolculuğunu
-- Açıklama: İsrâ 17:1’de bu gece yolculuğundan bahsedilir; beş vakit namaz bu yolculukta farz kılındı.
+- Açıklama: İsrâ 17:1’de bu gece yolculuğundan bahsedilir; beş vakit namaz bu yolculukta farz kılındı. Olayın kesin tarihi ihtilaflıdır; Recep ayının 27. gecesi yaygın kabuldür. Kandil olarak anılması Türkiye ve bazı Müslüman toplumlardaki bir gelenektir; bu gecelere özel bir ibadet farz kılınmamıştır.
 
 **DEEN-U25-S04-X004** · Mübarek Gün ve Geceler · multiple_choice
 - Soru: Miraç’ta Müslümanlara farz kılınan ibadet hangisidir?
@@ -10801,20 +10801,20 @@ Kaynak: Diyanet İşleri Başkanlığı ilmihali ve Din İşleri Yüksek Kurulu 
 - Açıklama: İsrâ 17:1 bu yolculuğu anlatır.
 
 **DEEN-U25-S04-X014** · Mübarek Gün ve Geceler · progressive_recall
-- Soru: İpucu olmadan tamamla: Hz. Peygamber’in doğumunun anıldığı geceye ___ Kandili denir.
+- Soru: İpucu olmadan tamamla: Türkiye’deki gelenekte Hz. Peygamber’in doğumunun anıldığı geceye ___ Kandili denir.
 - Doğru cevap: Mevlid
-- Açıklama: Mevlid, doğum anlamına gelir.
+- Açıklama: Mevlid, doğum anlamına gelir. Kandil olarak anılması Türkiye ve bazı Müslüman toplumlardaki bir gelenektir; bu gecelere özel bir ibadet farz kılınmamıştır.
 
 **DEEN-U25-S04-X015** · Mübarek Gün ve Geceler · matching
-- Soru: Mübarek geceleri hatırlattıkları olaylarla eşleştir: Mevlid, Miraç, Kadir ve Âşûrâ.
+- Soru: Türkiye’de anılan mübarek gün ve geceleri hatırlattıkları olaylarla eşleştir: Mevlid, Miraç, Kadir ve Âşûrâ.
 - Eşleşmeler: Mevlid → Hz. Peygamber’in doğumu; Miraç → Göklere yükseliş; Kadir → Kur’an’ın inmeye başlaması; Âşûrâ → Hz. Musa’nın kurtuluşu
-- Açıklama: Her mübarek gün ve gece bir olayı hatırlatır.
+- Açıklama: Her mübarek gün ve gece bir olayı hatırlatır. Kadir Gecesi ve Âşûrâ hadislerde geçer; Mevlid ve Miraç kandilleri ise Türkiye’deki gelenekte anılır.
 
 **DEEN-U25-S04-X016** · Mübarek Gün ve Geceler · scenario
-- Soru: Kandil gecesi aileni ziyaret etmeye fırsatın var. En güzel davranış hangisi?
+- Soru: Türkiye’de kandil gecesi aileni ziyaret etmeye fırsatın var. En güzel davranış hangisi?
 - Seçenekler: Telefona gömülüp kimseyle konuşmamak | Sadece hediye beklemek | Aileyle buluşup dua etmek ve küsleri barıştırmak | Gece boyu başkalarını rahatsız etmek
 - Doğru cevap: Aileyle buluşup dua etmek ve küsleri barıştırmak
-- Açıklama: Mübarek geceler dua, iyilik ve akraba ziyareti için güzel fırsatlardır.
+- Açıklama: Türkiye’deki gelenekte kandil geceleri dua, iyilik ve akraba ziyareti için güzel fırsatlar olarak görülür; akraba ziyareti ve barıştırmak her zaman güzeldir.
 
 **DEEN-U25-S05-X001** · Bayramlar ve Özel Oruçlar · multiple_choice
 - Soru: Hz. Peygamber Medine’de Müslümanlara hangi iki bayramı bildirdi?
