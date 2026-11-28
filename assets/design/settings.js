@@ -5,7 +5,7 @@
 (()=>{
  'use strict';
  if(window.DEEN_DS_SETTINGS)return;
- const ORDER={notify:1,learn:2,profile:3,celebrate:4,narration:5,other:6,access:7,data:8,about:9,note:10};
+ const ORDER={notify:1,learn:2,profile:3,narration:5,other:6,access:7,data:8,about:9,note:10};
  const ABOUT={tr:'Hakkında ve ilkeler',en:'About and principles',de:'Über uns und Grundsätze',fr:'À propos et principes',ar:'حول التطبيق والمبادئ'};
  const PREM={tr:{free:'Ücretsiz',on:'Etkin',go:'Keşfet →'},en:{free:'Free',on:'Active',go:'Explore →'},de:{free:'Kostenlos',on:'Aktiv',go:'Entdecken →'},fr:{free:'Gratuit',on:'Actif',go:'Découvrir →'},ar:{free:'مجاني',on:'مفعّل',go:'اكتشف ←'}};
  // The basis of the religious content, said plainly in the About card and on the first onboarding screen.
@@ -21,7 +21,6 @@
  function kind(g){
   if(g.classList.contains('ds-ntf-settings'))return 'notify';
   if(g.classList.contains('v950-settings-profile'))return 'profile';
-  if(g.classList.contains('ds-celebrate-settings'))return 'celebrate';
   if(g.classList.contains('v960-narration-settings'))return 'narration';
   if(g.querySelector('[onclick*="goalPanel"],[onclick*="premiumPanel"]'))return 'learn';
   if(g.querySelector('[onclick*="exportProgress"],[onclick*="importProgress"],[onclick*="resetPreview"]'))return 'data';

@@ -26,7 +26,7 @@ const server=http.createServer((req,res)=>{let p=path.join(root,decodeURICompone
     prem:document.querySelector('[onclick*="premiumPanel"] span').textContent,note:getComputedStyle(document.querySelector('.v690-state-note')||document.body).display,
     importRow:!!document.querySelector('.ds-set-import input[type=file]')};
   });
-  assert.deepEqual(r.order.filter(k=>k!=='other'),['learn','profile','celebrate','narration','access','data','about'],lang+': order '+r.order);
+  assert.deepEqual(r.order.filter(k=>k!=='other'),['learn','profile','narration','access','data','about'],lang+': order '+r.order);
   assert.equal(r.appearance,'none',lang+': switch');assert.equal(r.w,'51px');assert.match(r.bg,/linear-gradient/,'indigo background');
   assert.equal(r.aboutHidden,'none','about is folded');assert.ok(r.importRow,'import row');
   assert.equal(r.prem,{tr:'Premium · Ücretsiz',en:'Premium · Free',ar:'Premium · مجاني'}[lang]);
