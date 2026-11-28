@@ -112,7 +112,8 @@
     if(c.types.gift&&!(d===0&&giftToday))add('gift',at(now,d,GIFT_H),L.gift[0],{screen:'marketScreen'});
    }
    const t=at(now,d,WEEKLY_H,WEEKLY_M);
-   if(c.types.weekly&&d<7&&new Date(t).getDay()===0)add('weekly',t,ws.d?L.weekly[0]:pick(L.weekly0,0),{screen:'learnScreen'});
+   // Sunday's note is a nudge to study; once today's lesson is done it is not sent tonight.
+   if(c.types.weekly&&d<7&&!(d===0&&studied)&&new Date(t).getDay()===0)add('weekly',t,ws.d?L.weekly[0]:pick(L.weekly0,0),{screen:'learnScreen'});
    // at most 2 a day, by importance
    const rank={rescue:0,daily:1,miss:1,gift:2,weekly:3};
    day.sort((x,y)=>rank[x.kind]-rank[y.kind]).slice(0,2).forEach(x=>out.push(x));
