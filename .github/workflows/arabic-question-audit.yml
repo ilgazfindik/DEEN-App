@@ -69,7 +69,7 @@ jobs:
           node scripts/test-corrupt-state.cjs
           node scripts/test-short-screen-fit.cjs
           node scripts/test-quiet-result-sheet.cjs
-          node scripts/test-celebration-video.cjs
+          node scripts/test-result-takeaway.cjs
           node scripts/test-action-button-visible.cjs
           node scripts/test-arabic-no-translation-questions.mjs
           node scripts/test-friendly-label-grading.cjs

@@ -745,128 +745,57 @@
  document.addEventListener('deen:question-graded',()=>{[90,350,900].forEach(ms=>setTimeout(nudge,ms))});
 })();
 
-/* Celebration videos — a short full-screen clip of the learner's own companion on special moments
-   (first lesson, perfect lesson, finished stage, 3/7/30-day streak). Videos live in
-   assets/videos/<animal>/<event>.mp4 and are listed in assets/videos/manifest.json; an event with
-   no clip of its own uses "lesson_done". Sound is on unless the learner turns it off in Settings;
-   if the browser refuses sound the clip plays muted. If a clip is not ready in ~2.5 s it is
-   skipped: the normal result screen and confetti are always there underneath. */
+/* What you learned today — the result screen of a lesson ends with a calm card that recalls one or two
+   things from this very lesson (the explanations of questions the learner answered), in the learner's
+   language. It replaces the full-screen companion videos: no overlay, no sound, nothing to skip. */
 (()=>{
  'use strict';
- if(window.DEEN_CELEBRATE)return;
- const KEY='deen_celebrate_seen_v1',FADE_IN=.7,FADE_OUT=.9;
- const T={
-  tr:{skip:'Geç',vid:'Kutlama videoları',snd:'Kutlama sesi',head:'KUTLAMA'},
-  en:{skip:'Skip',vid:'Celebration videos',snd:'Celebration sound',head:'CELEBRATION'},
-  de:{skip:'Überspringen',vid:'Feier-Videos',snd:'Feier-Ton',head:'FEIER'},
-  fr:{skip:'Passer',vid:'Vidéos de célébration',snd:'Son de célébration',head:'CÉLÉBRATION'},
-  ar:{skip:'تخطي',vid:'فيديوهات الاحتفال',snd:'صوت الاحتفال',head:'احتفال'}
- };
- const lang=()=>{try{const l=localStorage.getItem('deen_app_language_v1');return T[l]?l:'tr'}catch(_){return'tr'}};
- const tx=k=>T[lang()][k];
- const st=()=>{try{return state||{}}catch(_){return{}}};
+ if(window.DEEN_TAKEAWAY)return;
+ const HEAD={tr:'BUGÜN ÖĞRENDİĞİN',en:'WHAT YOU LEARNED TODAY',de:'DAS HAST DU HEUTE GELERNT',fr:'CE QUE TU AS APPRIS AUJOURD’HUI',ar:'ما تعلّمته اليوم'};
+ const lang=()=>{let l='tr';try{l=window.DEEN_APP_LOCALE?.get?.()||localStorage.getItem('deen_app_language_v1')||'tr'}catch(_){}return HEAD[l]?l:'tr'};
  const ses=()=>{try{return session||null}catch(_){return null}};
- const settings=()=>st().settings||{};
- const reduced=()=>document.documentElement.classList.contains('v5-reduce')||matchMedia('(prefers-reduced-motion: reduce)').matches;
- const enabled=()=>settings().celebrateVideo!==false&&!reduced();
- const seen=()=>{try{return JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch(_){return{}}};
- const mark=(k,v=1)=>{try{const s=seen();s[k]=v;localStorage.setItem(KEY,JSON.stringify(s))}catch(_){}};
- const animal=()=>String(st().profile?.companion||'owl').replace(/[^a-z]/g,'')||'owl';
- const today=()=>new Date().toISOString().slice(0,10);
-
- let manifest=null,loading=null;
- const load=()=>loading||(loading=fetch('assets/videos/manifest.json',{cache:'no-cache'}).then(r=>r.ok?r.json():{}).then(m=>manifest=m).catch(()=>manifest={}));
- const clipFor=(event,a)=>{const m=manifest||{};return (m[event]?.[a]||m[event]?.owl||m.lesson_done?.[a]||m.lesson_done?.owl)||null};
-
- // Which special moment is this result? null = an ordinary lesson (no video).
- function moment(){
-  const s=ses(),S=st(),sm=seen();
-  if(!s||!s.questions?.length)return null;
-  const total=s.questions.length,pct=Math.round(s.correct/total*100);
-  if(!(S.history?.length>=1))return null;
-  if(!sm.first&&S.history.length===1&&pct>=50)return{key:'first',once:true};
-  const streak=Number(S.streakMeta?.currentStreak)||0;
-  if([3,7,30].includes(streak)&&!sm['streak'+streak])return{key:'streak'+streak,once:true};
-  if(pct===100&&sm.perfectDay!==today())return{key:'perfectDay',value:today()};
-  return null;
+ // The learner's-language explanation of a question, or null when there is none worth showing.
+ function note(q,l){
+  if(!q||!q.explanation_tr)return null;
+  let e=q.explanation_tr;
+  // A lesson in another language may already hold the translated question; otherwise translate its source.
+  if(l!=='tr'&&q.__deenContentLocale!==l){const src=q.__deenSourceQuestion||q;let tq=null;try{tq=window.DEEN_CONTENT_LOCALE?.translateQuestion?.(src,l)}catch(_){tq=null}
+   if(!tq||!tq.explanation_tr||tq.explanation_tr===src.explanation_tr)return null;e=tq.explanation_tr}
+  e=String(e).replace(/\s+/g,' ').trim();if(e.length<25||e.length>320)return null;
+  if(l!=='tr'&&l!=='ar'&&/[ğışĞİŞ]/.test(e))return null;
+  return e;
  }
-
- let overlay=null,lastPlayed=0;
- function close(){if(!overlay)return;const o=overlay;overlay=null;try{o.querySelector('video').pause()}catch(_){}o.classList.add('out');setTimeout(()=>o.remove(),FADE_OUT*1000+60)}
- function play(event){
-  if(overlay)return Promise.resolve(false);
-  return load().then(()=>{
-   const clip=clipFor(event,animal());if(!clip)return false;
-   return new Promise(res=>{
-    const o=document.createElement('div');o.id='dsCelebrate';o.setAttribute('role','dialog');o.setAttribute('aria-label',tx('head'));
-    const v=document.createElement('video');v.playsInline=true;v.setAttribute('playsinline','');v.setAttribute('webkit-playsinline','');v.preload='auto';v.poster=clip.poster;v.src=clip.src;
-    v.muted=settings().celebrateSound===false;
-    const b=document.createElement('button');b.type='button';b.className='ds-cv-skip';b.textContent=tx('skip');
-    o.append(v,b);
-    let started=false;
-    const giveUp=setTimeout(()=>{if(!started){o.remove();res(false)}},2500);
-    const go=()=>{
-     if(started)return;started=true;clearTimeout(giveUp);
-     document.body.appendChild(o);overlay=o;lastPlayed=Date.now();requestAnimationFrame(()=>o.classList.add('in'));
-     const p=v.play();
-     if(p&&p.catch)p.catch(()=>{v.muted=true;const q=v.play();if(q&&q.catch)q.catch(()=>close())});
-     res(true);
-    };
-    v.addEventListener('canplay',go,{once:true});
-    v.addEventListener('error',()=>{clearTimeout(giveUp);if(!started)res(false);else close()});
-    // soft start and soft end: the picture fades with the clip's last 0.9 s (and the sound ramps in and out)
-    v.addEventListener('timeupdate',()=>{const d=v.duration,t=v.currentTime;if(!(d>0))return;try{v.volume=Math.max(0,Math.min(1,t/.6,(d-t)/FADE_OUT))}catch(_){}if(d-t<=FADE_OUT&&overlay===o&&!o.classList.contains('out'))close()});
-    v.addEventListener('ended',close);
-    o.addEventListener('click',close);b.addEventListener('click',e=>{e.stopPropagation();close()});
-    v.load();
-   });
-  });
+ // Up to two notes: questions answered right first, in the order they came, one per concept.
+ function pick(s,l){
+  const qs=Array.isArray(s?.questions)?s.questions:[],byId=new Map(qs.map(q=>[q&&q.id,q]));
+  const res=Array.isArray(s?.v5responses)?s.v5responses:[];
+  const ids=[...res.filter(r=>r&&r.correct),...res].map(r=>r&&r.id).concat(qs.map(q=>q&&q.id));
+  const out=[],seen=new Set(),concepts=new Set();
+  for(const id of ids){
+   if(!id||seen.has(id))continue;seen.add(id);
+   const q=byId.get(id),c=q&&(q.concept_id||q.topic||id);if(!q||concepts.has(c))continue;
+   const t=note(q,l);if(!t||out.includes(t))continue;concepts.add(c);out.push(t);if(out.length>=2)break;
+  }
+  return out;
  }
-
- // Hook: the result view opens. Wait a beat so the sheet and confetti land first.
- let last=null;
- function check(){
+ let lastRun=null,lastItems=[];
+ function place(){
   const view=document.getElementById('resultView');
-  if(!view?.classList.contains('show')){last=null;return}
-  const run=view.dataset.dsRun;if(!run||run===last)return;last=run;
-  if(!enabled())return;
-  const m=moment();if(!m)return;
-  mark(m.key,m.value||1);
-  setTimeout(()=>{if(document.getElementById('resultView')?.classList.contains('show')&&enabled())play(m.key.replace(/[:\d].*$/,'')||'lesson_done')},900);
+  if(!view?.classList.contains('show')){lastRun=null;return}
+  const run=view.dataset.dsRun||'open';
+  if(run!==lastRun){lastRun=run;lastItems=pick(ses(),lang())}
+  let card=view.querySelector('.ds-takeaway');
+  if(!lastItems.length){card?.remove();return}
+  const anchor=view.querySelector('.result-grid');
+  if(!card){
+   const l=lang();card=document.createElement('section');card.className='ds-takeaway';card.dir=l==='ar'?'rtl':'auto';
+   const h=document.createElement('small');h.textContent=HEAD[l];card.append(h);
+   for(const t of lastItems){const p=document.createElement('p');p.textContent=t;card.append(p)}
+  }
+  if(anchor){if(anchor.nextElementSibling!==card)anchor.after(card)}else if(card.parentElement!==view)view.append(card);
  }
- new MutationObserver(check).observe(document.documentElement,{subtree:true,attributes:true,attributeFilter:['class','data-ds-run']});
-
- // Finished stage / unit / section: the engine queues a celebration and, once the learner is back on
- // the path, runs it (with its "Animasyonu atla" button). The clip plays as that celebration starts.
- // A clip that already played for this lesson's result moment is not repeated right after it.
- const STAGE_EVENTS=new Set(['stage_complete','unit_complete','section_complete']);
- let pendingStage=null;
- function watchStage(){
-  const base=window.celebrate;if(typeof base!=='function'){setTimeout(watchStage,300);return}
-  if(base.__dsVideoWatched)return;
-  const w=function(e){try{if(e&&STAGE_EVENTS.has(e.type)){pendingStage={key:e.type+':'+(e.id||e.unit||e.section||''),at:Date.now()}}}catch(_){}return base.apply(this,arguments)};
-  w.__dsVideoWatched=true;window.celebrate=w;
- }
- watchStage();
- function checkStage(){
-  if(!pendingStage||!document.querySelector('.lp-skip'))return;
-  const p=pendingStage;pendingStage=null;
-  if(Date.now()-p.at>120000||!enabled()||seen()[p.key]||Date.now()-lastPlayed<60000||overlay)return;
-  mark(p.key);setTimeout(()=>{if(enabled())play('stage')},350);
- }
- new MutationObserver(checkStage).observe(document.body||document.documentElement,{subtree:true,childList:true});
-
- // Settings toggles (default on), injected whenever the settings sheet is drawn.
- function setting(key,val){const S=st();if(!S.settings)return;S.settings[key]=val;try{saveState()}catch(_){}}
- document.addEventListener('deen:settings-rendered',()=>{
-  try{
-   const body=document.getElementById('v5SheetBody');if(!body||body.querySelector('.ds-celebrate-settings'))return;
-   const g=document.createElement('div');g.className='v690-setting-group ds-celebrate-settings';
-   const s=settings();
-   g.innerHTML=`<small>${tx('head')}</small><label class="v5-toggle"><span>${tx('vid')}</span><input type="checkbox" data-k="celebrateVideo" ${s.celebrateVideo!==false?'checked':''}></label><label class="v5-toggle"><span>${tx('snd')}</span><input type="checkbox" data-k="celebrateSound" ${s.celebrateSound!==false?'checked':''}></label>`;
-   g.querySelectorAll('input').forEach(i=>i.onchange=()=>setting(i.dataset.k,i.checked));
-   const first=body.querySelector('.v690-setting-group');first?first.after(g):body.prepend(g);
-  }catch(e){console.warn('celebrate settings',e)}
- });
- window.DEEN_CELEBRATE=Object.freeze({play,close,moment,enabled,load,checkStage});
+ let queued=false;
+ const schedule=()=>{if(queued)return;queued=true;requestAnimationFrame(()=>{queued=false;try{place()}catch(_){}})};
+ new MutationObserver(schedule).observe(document.documentElement,{subtree:true,attributes:true,attributeFilter:['class','data-ds-run']});
+ window.DEEN_TAKEAWAY=Object.freeze({pick:()=>pick(ses(),lang()),refresh:schedule});
 })();
