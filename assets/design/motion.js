@@ -1,5 +1,5 @@
 /* M0 — motion system, M1 — the answer moment, M2 — in-lesson flow (behaviour half; the look is motion.css).
-   - No vibration anywhere: the product decision is motion and sound only.
+   - No vibration on answers: the product decision is motion and sound there (unit scenes below add soft haptics).
    - Marks the combo level on #lesson so the progress bar turns gold from 3 in a row.
    - Makes the mascot hop only when the engine shows its combo-milestone mascot.
    - Pops the check button when it becomes available and shines the progress bar when it moves.
@@ -748,7 +748,7 @@
 /* Unit scenes — when a unit is finished, the unit ceremony opens with a short scene of its own:
    a line drawing in gold that draws itself (the Kaaba for Hajj, a crescent and lantern for Ramadan,
    a balance for Zakat ...), then the learner's companion and the unit's name. About three seconds;
-   a tap skips it, and the engine's ceremony (the chest) carries on underneath. No people or faces
+   a tap skips it, and the engine's ceremony (the chest) carries on underneath. Soft haptics mark its beats. No people or faces
    are drawn, only symbols. With reduced motion the finished picture is shown without movement. */
 (()=>{
  'use strict';
@@ -804,7 +804,11 @@
   14:t=>D('M50 168V90Q50 44 100 34Q150 44 150 90V168',t)+D('M66 168V96Q66 62 100 54Q134 62 134 96V168',t+.4,'us-soft')+G('<rect class="us-rug" x="74" y="120" width="52" height="48" rx="3"/>'+D('M84 168V140Q84 128 100 124Q116 128 116 140V168',0,'us-thin'),t+1,'us-unroll')+P(100,78,5,t+1.6,'us-glow'),
   15:t=>D('M20 170H180',t,'us-soft')+crescent(62,62,22,t+.3)+stars([[30,40],[110,30],[150,60,3],[40,100,3],[170,30]],t+.6)+G(lantern(140,100,0),t+.8,'us-swing'),
   16:t=>scale(100,64,t,[0,1,2].map(i=>'<g class="us-coin-drop"'+s(t+1.1+i*.3)+'>'+coin(50,94-i*7,0)+'</g><g class="us-coin-drop"'+s(t+1.25+i*.3)+'>'+coin(150,94-i*7,0)+'</g>').join(''))+stars([[40,40],[160,40,3]],t+1.9),
-  17:t=>ground(t)+F('M70 160V96L100 84L130 96V160Z',t+.2,'us-kaaba')+D('M70 112L100 100L130 112',t+.7,'us-gold-line')+D('M108 160v-22h12v22',t+.9,'us-thin')+'<ellipse class="us-orbit"'+s(t+1.1)+' cx="100" cy="150" rx="70" ry="16"/>'+'<circle class="us-orbiter us-f"'+s(t+1.1)+' r="4"><animateMotion dur="2.6s" repeatCount="indefinite" path="M30 150a70 16 0 1 0 140 0a70 16 0 1 0 -140 0"/></circle>',
+  17:t=>{const orb='<circle class="us-orbiter us-f"'+s(t+1.1)+' r="4"><animateMotion dur="2.6s" repeatCount="indefinite" path="M30 150a70 16 0 1 0 140 0a70 16 0 1 0 -140 0"/></circle>';
+   // The light circles the Kaaba: behind it on the far half of the ring, in front of it on the near half.
+   return '<defs><clipPath id="usNear17"><rect x="0" y="150" width="200" height="50"/></clipPath></defs>'+ground(t)+'<ellipse class="us-orbit"'+s(t+1.1)+' cx="100" cy="150" rx="70" ry="16"/>'+orb
+    +F('M70 160V96L100 84L130 96V160Z',t+.2,'us-kaaba')+D('M70 112L100 100L130 112',t+.7,'us-gold-line')+D('M108 160v-22h12v22',t+.9,'us-thin')
+    +'<g clip-path="url(#usNear17)"><ellipse class="us-orbit"'+s(t+1.1)+' cx="100" cy="150" rx="70" ry="16"/>'+orb+'</g>'},
   18:t=>ground(t)+dome(100,168,40,t+.1)+minaret(38,168,90,t+.5)+minaret(162,168,90,t+.6)+[[56,40],[144,46],[100,26]].map(([x,y],i)=>rays(x,y,8,4,12,t+1.3+i*.2)).join(''),
   19:t=>D('M60 168L100 128L140 168M60 128L140 168M140 128L60 168',t,'us-soft')+D('M100 128C80 112 56 112 44 118V88C56 82 80 82 100 98ZM100 128C120 112 144 112 156 118V88C144 82 120 82 100 98Z',t+.5)+rays(100,84,9,14,40,t+1.1),
   20:t=>[60,86,112,138].map((y,i)=>D('M36 '+y+'q16-8 32 0t32 0t32 0t32 0',t+i*.25,'us-soft')).join('')+[60,86,112,138].map((y,i)=>O(170,y,6,t+.4+i*.25,'us-d us-thin')+P(170,y,2,t+.6+i*.25,'us-gold')).join(''),
@@ -821,8 +825,21 @@
  };
  function svgFor(n){const f=SCENES[n]||SCENES[1];return '<svg class="us-svg" viewBox="0 0 200 200" aria-hidden="true">'+f(.15)+'</svg>'}
 
+ // Haptics: a few soft taps on the scene's beats (the picture done, the companion arriving, then a success
+ // pattern with the title), through the native Haptics plugin on iPhone. The Settings switch "Dokunsal geri
+ // bildirim" (state.settings.haptic) turns them off; a tap that closes the scene cancels the rest.
+ const HAPTIC_PLAN=[[1250,'impact','MEDIUM'],[1950,'impact','LIGHT'],[2250,'notification','SUCCESS']];
+ const hapticOn=()=>st().settings?.haptic!==false;
+ function buzz(kind,style){
+  if(!hapticOn())return;
+  try{if(Array.isArray(window.__dsUnitHapticSpy))window.__dsUnitHapticSpy.push(kind+':'+style)}catch(_){}
+  let H=null;try{const C=window.Capacitor,native=!!(C&&(C.isNativePlatform?C.isNativePlatform():C.getPlatform&&C.getPlatform()!=='web'));H=native&&window.DEEN_NATIVE_PLUGIN?window.DEEN_NATIVE_PLUGIN('Haptics'):null}catch(_){H=null}
+  if(!H)return;
+  try{const p=kind==='notification'?H.notification?.({type:style}):H.impact?.({style});if(p&&p.catch)p.catch(()=>{})}catch(_){}
+ }
+ let buzzTimers=[];
  let pending=null,open=null,timer=0;
- function close(){if(!open)return;const o=open;open=null;clearTimeout(timer);o.classList.add('out');setTimeout(()=>o.remove(),500)}
+ function close(){if(!open)return;const o=open;open=null;clearTimeout(timer);buzzTimers.forEach(clearTimeout);buzzTimers=[];o.classList.add('out');setTimeout(()=>o.remove(),500)}
  function show(host,ev){
   const n=Number(String(ev.unit||'').replace(/\D/g,''))||1,l=lang(),a=animal();
   const o=document.createElement('div');o.className='ds-unit-scene'+(reduced()?' us-still':'');o.dataset.unit=String(n);o.setAttribute('role','status');
@@ -833,6 +850,7 @@
   o.dir=l==='ar'?'rtl':'ltr';
   host.append(o);open=o;
   timer=setTimeout(close,reduced()?3500:4200);
+  buzzTimers=(reduced()?[[150,'notification','SUCCESS']]:HAPTIC_PLAN).map(([ms,k,v])=>setTimeout(()=>buzz(k,v),ms));
  }
  function watch(){
   const base=window.celebrate;if(typeof base!=='function'){setTimeout(watch,300);return}
@@ -851,5 +869,5 @@
   show(dlg,p.ev);
  }
  new MutationObserver(check).observe(document.body||document.documentElement,{subtree:true,childList:true,attributes:true,attributeFilter:['open']});
- window.DEEN_UNIT_SCENES=Object.freeze({count:Object.keys(SCENES).length,svgFor,show:(n,host)=>show(host||document.body,{unit:'U'+n}),close});
+ window.DEEN_UNIT_SCENES=Object.freeze({haptics:HAPTIC_PLAN.map(x=>x.join(':')),count:Object.keys(SCENES).length,svgFor,show:(n,host)=>show(host||document.body,{unit:'U'+n}),close});
 })();
