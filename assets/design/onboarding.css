@@ -119,3 +119,6 @@ html body #v998Onboarding.ds-ob-pick:not(#a) .v998-animal-grid .v998-animal.sele
 html body #v998Onboarding.ds-ob-pick:not(#a) .v998-animal-grid .ds-ob-lv{position:absolute!important;top:-5px!important;right:-7px!important;left:auto!important;margin:0!important;padding:2px 5px!important;border-radius:9px!important;background:#0d1636!important;border:1px solid rgba(150,175,255,.45)!important;font-family:var(--ds-font,inherit)!important;font-size:9.5px!important;font-weight:900!important;line-height:1.2!important;font-style:normal!important;color:#dfe5fb!important;white-space:nowrap!important;width:auto!important;height:auto!important}
 html body #v998Onboarding.ds-ob-pick:not(#a) .v998-animal-grid .v998-animal:active .ds-ob-chip{transform:scale(.93)}
 html[dir=rtl] body #v998Onboarding.ds-ob-pick:not(#a) .v998-animal-grid .ds-ob-lv{right:auto;left:-6px}
+html body #v998Onboarding.ds-ob-pick-locked:not(#a) .v998-primary{filter:grayscale(.85) brightness(.7)!important;box-shadow:none!important;transform:translateY(5px)!important;cursor:not-allowed!important}
+html body #v998Onboarding.ds-ob-pick:not(#a) .ds-ob-hero.ds-ob-nudge{animation:dsObNudge .42s ease}
+@keyframes dsObNudge{0%,100%{transform:none}20%{transform:translateX(-7px)}40%{transform:translateX(6px)}60%{transform:translateX(-4px)}80%{transform:translateX(2px)}}

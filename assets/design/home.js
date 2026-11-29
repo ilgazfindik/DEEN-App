@@ -342,12 +342,16 @@ window.DEEN_NATIVE_PLUGIN=window.DEEN_NATIVE_PLUGIN||function(name){
  let nav=null,lastTabs='',lastSel='',hidden=null,ready=false;
  const tabsOf=()=>[...nav.querySelectorAll('button.navbtn')].map(b=>({id:b.dataset.screen,title:(b.querySelector('span')?.textContent||'').trim(),label:b.getAttribute('aria-label')||'',icon:(ICONS[b.dataset.screen]||['circle'])[0],selectedIcon:(ICONS[b.dataset.screen]||['circle','circle'])[1]}));
  const activeId=()=>nav.querySelector('button.navbtn.active')?.dataset.screen||'learnScreen';
+ // One step for everything: while something covers the web tab bar (start-up, onboarding, a lesson, a sheet) the
+ // native bar is not shown at all (it is only asked for once the web bar is really on top), so it can never sit
+ // invisibly over a screen's own bottom button.
  function push(){
   if(!ready||!nav)return;
+  if(covered()){if(hidden!==true){hidden=true;safe(NT.setHidden({hidden:true}))}return}
   const tabs=tabsOf(),key=JSON.stringify(tabs),sel=activeId();
-  if(key!==lastTabs){lastTabs=key;lastSel=sel;safe(NT.show({tabs,selected:sel,tint:'#f2cf84'})).then(r=>{if(r&&r.height)document.documentElement.style.setProperty('--native-tabbar-h',Math.round(r.height)+'px')});hidden=false}
-  else if(sel!==lastSel){lastSel=sel;safe(NT.select({id:sel}))}
-  visibility();
+  if(key!==lastTabs){lastTabs=key;lastSel=sel;hidden=false;safe(NT.show({tabs,selected:sel,tint:'#f2cf84'})).then(r=>{if(r&&r.height)document.documentElement.style.setProperty('--native-tabbar-h',Math.round(r.height)+'px')});safe(NT.setHidden({hidden:false}));return}
+  if(sel!==lastSel){lastSel=sel;safe(NT.select({id:sel}))}
+  if(hidden!==false){hidden=false;safe(NT.setHidden({hidden:false}))}
  }
  function covered(){
   const d=document.documentElement;
@@ -358,7 +362,7 @@ window.DEEN_NATIVE_PLUGIN=window.DEEN_NATIVE_PLUGIN||function(name){
   const pts=[[r.left+r.width*.25,r.top+r.height/2],[r.left+r.width*.75,r.top+r.height/2]];
   return pts.some(([x,y])=>{const el=document.elementFromPoint(x,y);return !el||!nav.contains(el)});
  }
- function visibility(){if(!ready||!nav)return;const h=covered();if(h!==hidden){hidden=h;safe(NT.setHidden({hidden:h}))}}
+ const visibility=push;
  function install(){
   nav=document.querySelector('nav.bottomnav');if(!nav){setTimeout(install,400);return}
   safe(NT.isAvailable()).then(r=>{

@@ -154,6 +154,7 @@ public class NativeTabBarPlugin: CAPPlugin, CAPBridgedPlugin, UITabBarDelegate {
             }
             bar.isHidden = false
             bar.alpha = 1
+            bar.isUserInteractionEnabled = true
             host.bringSubviewToFront(bar)
             host.layoutIfNeeded()
             call.resolve(["shown": true, "height": bar.frame.height])
@@ -179,7 +180,10 @@ public class NativeTabBarPlugin: CAPPlugin, CAPBridgedPlugin, UITabBarDelegate {
                 call.resolve()
                 return
             }
-            if hidden == bar.isHidden {
+            // Touches stop at once, not after the fade: a fading bar must not catch taps meant for the page under it.
+            bar.isUserInteractionEnabled = !hidden
+            // (A bar still fading out is not hidden yet: showing it again must bring it back, not return early.)
+            if hidden == bar.isHidden && (hidden || bar.alpha == 1) {
                 call.resolve()
                 return
             }

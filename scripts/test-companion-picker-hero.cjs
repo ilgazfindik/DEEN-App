@@ -1,6 +1,6 @@
 /* Companion step of onboarding: a large preview of the chosen companion (its outfit picture, name, trait and one line)
    and the six as round chips; the first open one starts chosen; a locked one previews with the level that opens it and
-   stays locked; open ones can be chosen; works in tr/en/ar. */
+   stays locked, with the button held until an open one is chosen; open ones can be chosen; works in tr/en/ar. */
 const {chromium}=require('playwright'),http=require('node:http'),fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict');
 const root=path.resolve(__dirname,'..');
 const mime={'.html':'text/html','.js':'text/javascript','.json':'application/json','.webp':'image/webp','.png':'image/png','.jpg':'image/jpeg','.mp4':'video/mp4','.css':'text/css','.svg':'image/svg+xml','.woff2':'font/woff2','.txt':'text/plain','.mp3':'audio/mpeg'};
@@ -25,8 +25,11 @@ const server=http.createServer((req,res)=>{let p=path.join(root,decodeURICompone
   await page.click('.v998-animal[data-animal=owl]');await page.waitForTimeout(700);r=await read();
   assert.equal(r.hero,'assets/companions/owl/owl_avatar.png',lang+': locked owl previews');assert.equal(r.locked,true,lang+': shown as locked');
   assert.ok(r.line.includes(LOCK[lang]),lang+': says the level that opens it: '+r.line);assert.equal(r.selected,'lion',lang+': a locked one is not chosen');
+  assert.equal(await page.evaluate(()=>document.querySelector('.v998-primary').getAttribute('aria-disabled')),'true',lang+': button held while a locked one is shown');
+  await page.click('.v998-primary',{force:true});await page.waitForTimeout(600);
+  assert.equal(await page.evaluate(()=>document.getElementById('v998Onboarding')?.dataset.step),'3',lang+': a tap on the held button does not move on');
   await page.click('.v998-animal[data-animal=cat]');await page.waitForTimeout(700);r=await read();
-  assert.equal(r.selected,'cat',lang+': cat chosen');assert.equal(r.hero,'assets/companions/cat/cat_avatar.png',lang+': cat preview');assert.equal(r.locked,false);
+  assert.equal(r.selected,'cat',lang+': cat chosen');assert.notEqual(await page.evaluate(()=>document.querySelector('.v998-primary').getAttribute('aria-disabled')),'true',lang+': button free again');assert.equal(r.hero,'assets/companions/cat/cat_avatar.png',lang+': cat preview');assert.equal(r.locked,false);
   assert.deepEqual(errors,[],lang+': no page errors');
   console.log('  ok',lang,r.name,'·',r.trait,'·',r.primary);
   await ctx.close();
