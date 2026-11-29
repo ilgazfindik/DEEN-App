@@ -744,3 +744,112 @@
  };
  document.addEventListener('deen:question-graded',()=>{[90,350,900].forEach(ms=>setTimeout(nudge,ms))});
 })();
+
+/* Unit scenes — when a unit is finished, the unit ceremony opens with a short scene of its own:
+   a line drawing in gold that draws itself (the Kaaba for Hajj, a crescent and lantern for Ramadan,
+   a balance for Zakat ...), then the learner's companion and the unit's name. About three seconds;
+   a tap skips it, and the engine's ceremony (the chest) carries on underneath. No people or faces
+   are drawn, only symbols. With reduced motion the finished picture is shown without movement. */
+(()=>{
+ 'use strict';
+ if(window.DEEN_UNIT_SCENES)return;
+ const SAY={
+  tr:{done:n=>'ÜNİTE '+n+' TAMAMLANDI',tap:'Devam etmek için dokun'},
+  en:{done:n=>'UNIT '+n+' COMPLETE',tap:'Tap to continue'},
+  de:{done:n=>'EINHEIT '+n+' ABGESCHLOSSEN',tap:'Tippen zum Fortfahren'},
+  fr:{done:n=>'UNITÉ '+n+' TERMINÉE',tap:'Touche pour continuer'},
+  ar:{done:n=>'اكتملت الوحدة '+n,tap:'اضغط للمتابعة'}
+ };
+ const lang=()=>{let l='tr';try{l=window.DEEN_APP_LOCALE?.get?.()||localStorage.getItem('deen_app_language_v1')||'tr'}catch(_){}return SAY[l]?l:'tr'};
+ const st=()=>{try{return state||{}}catch(_){return{}}};
+ const reduced=()=>document.documentElement.classList.contains('v5-reduce')||matchMedia('(prefers-reduced-motion: reduce)').matches;
+ const animal=()=>String(st().profile?.companion||'owl').replace(/[^a-z]/g,'')||'owl';
+
+ // ---- drawing helpers (viewBox 0 0 200 200; t = start in seconds) ----
+ const s=t=>' style="--dl:'+t+'s"';
+ const D=(d,t,c='')=>'<path pathLength="1" class="us-d '+c+'"'+s(t)+' d="'+d+'"/>';
+ const F=(d,t,c='',fill='')=>'<path class="us-f '+c+'"'+s(t)+(fill?' fill="'+fill+'"':'')+' d="'+d+'"/>';
+ const O=(x,y,r,t,c='us-d')=>'<circle pathLength="1" class="'+c+'"'+s(t)+' cx="'+x+'" cy="'+y+'" r="'+r+'"/>';
+ const P=(x,y,r,t,c='')=>'<circle class="us-p '+c+'"'+s(t)+' cx="'+x+'" cy="'+y+'" r="'+r+'"/>';
+ const star=(x,y,k,t)=>'<path class="us-tw"'+s(t)+' d="M'+x+' '+(y-k)+'Q'+x+' '+y+' '+(x+k)+' '+y+'Q'+x+' '+y+' '+x+' '+(y+k)+'Q'+x+' '+y+' '+(x-k)+' '+y+'Q'+x+' '+y+' '+x+' '+(y-k)+'Z"/>';
+ const stars=(list,t)=>list.map(([x,y,k],i)=>star(x,y,k||4,t+i*.12)).join('');
+ const T=(txt,x,y,size,t,c='')=>'<text class="us-f us-ar '+c+'"'+s(t)+' x="'+x+'" y="'+y+'" font-size="'+size+'" text-anchor="middle">'+txt+'</text>';
+ const G=(inner,t,c)=>'<g class="'+c+'"'+s(t)+'>'+inner+'</g>';
+ const ground=t=>D('M20 168H180',t,'us-soft');
+ const crescent=(x,y,r,t)=>F('M'+x+' '+(y-r)+'A'+r+' '+r+' 0 1 0 '+x+' '+(y+r)+'A'+(r*1.25)+' '+(r*1.25)+' 0 0 1 '+x+' '+(y-r)+'Z',t,'us-moon');
+ const rays=(x,y,n,r1,r2,t)=>{let o='';for(let i=0;i<n;i++){const a=Math.PI*2*i/n,c=Math.cos(a),sn=Math.sin(a);o+=D('M'+(x+c*r1).toFixed(1)+' '+(y+sn*r1).toFixed(1)+'L'+(x+c*r2).toFixed(1)+' '+(y+sn*r2).toFixed(1),t+i*.04,'us-soft')}return o};
+ const book=(x,y,w,h,t)=>D('M'+x+' '+y+'h'+w+'v'+h+'h-'+w+'Z',t)+D('M'+(x+5)+' '+(y+h*.35)+'h'+(w-10)+'M'+(x+5)+' '+(y+h*.65)+'h'+(w-10),t+.3,'us-soft');
+ const coin=(x,y,t)=>P(x,y,6,t,'us-gold')+O(x,y,3.5,t+.1,'us-d us-thin');
+ const lantern=(x,y,t)=>D('M'+x+' '+(y-30)+'v10M'+(x-10)+' '+(y-20)+'h20l-4 8h-12z',t)+D('M'+(x-8)+' '+(y-12)+'q-6 18 0 30h16q6-12 0-30z',t+.3)+P(x,y+3,5,t+.9,'us-glow')+D('M'+(x-6)+' '+(y+18)+'h12l-3 6h-6z',t+.6);
+ const dome=(x,y,w,t)=>D('M'+(x-w)+' '+y+'Q'+(x-w)+' '+(y-w*1.1)+' '+x+' '+(y-w*1.25)+'Q'+(x+w)+' '+(y-w*1.1)+' '+(x+w)+' '+y,t)+D('M'+x+' '+(y-w*1.25)+'v-10',t+.5)+crescent(x+1,y-w*1.25-16,5,t+.8);
+ const minaret=(x,y,h,t)=>D('M'+(x-5)+' '+y+'v-'+h+'h10v'+h+'M'+(x-7)+' '+(y-h*.6)+'h14M'+(x-5)+' '+(y-h)+'l5-14l5 14',t);
+ const house=(x,y,t)=>D('M'+(x-14)+' '+y+'v-22l14-12l14 12v22z',t)+'<rect class="us-p us-glow"'+s(t+.9)+' x="'+(x-4)+'" y="'+(y-18)+'" width="8" height="8" rx="1"/>';
+ const scale=(x,y,t,extra='')=>D('M'+x+' '+(y+70)+'V'+(y-6)+'M'+(x-22)+' '+(y+70)+'h44',t)+G(D('M'+(x-50)+' '+y+'h100',t+.4)+D('M'+(x-50)+' '+y+'l-14 36M'+(x-50)+' '+y+'l14 36M'+(x+50)+' '+y+'l-14 36M'+(x+50)+' '+y+'l14 36',t+.6,'us-soft')+D('M'+(x-66)+' '+(y+36)+'q16 14 32 0M'+(x+34)+' '+(y+36)+'q16 14 32 0',t+.8)+extra,0,'us-tilt')+P(x,y,4,t+.3,'us-gold');
+
+ // ---- one scene per unit ----
+ const SCENES={
+  1:t=>ground(t)+F('M60 168A40 40 0 0 1 140 168Z',t+.2,'us-sunrise')+rays(100,168,9,48,62,t+.6)+crescent(100,70,20,t+1)+stars([[60,55],[142,48],[150,90,3],[48,96,3]],t+1.3),
+  2:t=>rays(100,92,16,30,70,t)+P(100,92,26,t+.4,'us-glow')+T('الله',100,104,30,t+.9,'us-ink')+stars([[30,40],[170,40],[40,160,3],[164,158,3]],t+1.2),
+  3:t=>D('M40 86h120M40 128h120',t,'us-soft')+T('لَا إِلٰهَ إِلَّا اللّٰه',100,80,22,t+.4,'us-gold-t')+T('مُحَمَّدٌ رَسُولُ اللّٰه',100,122,22,t+1,'us-gold-t')+stars([[30,50],[170,150,3]],t+1.4),
+  4:t=>ground(t)+[46,73,100,127,154].map((x,i)=>G('<rect class="us-col" x="'+(x-8)+'" y="98" width="16" height="70" rx="2"/>',t+.2+i*.18,'us-rise')).join('')+D('M30 98Q100 30 170 98',t+1.2)+P(100,52,5,t+1.6,'us-gold'),
+  5:t=>O(100,100,52,t,'us-d us-soft')+[0,1,2,3,4,5].map(i=>{const a=-Math.PI/2+i*Math.PI/3;return P((100+Math.cos(a)*52).toFixed(1),(100+Math.sin(a)*52).toFixed(1),9,t+.4+i*.2,'us-glow')}).join('')+P(100,100,14,t+1.7,'us-gold'),
+  6:t=>D('M100 150C60 130 40 90 50 50C70 80 85 100 100 110',t)+D('M100 150C140 130 160 90 150 50C130 80 115 100 100 110',t+.2)+D('M62 70q14 18 30 28M138 70q-14 18-30 28M70 100q12 10 24 14M130 100q-12 10-24 14',t+.6,'us-soft')+P(100,112,6,t+1.1,'us-glow')+stars([[40,40],[160,36],[100,30,3],[30,120,3],[172,120,3]],t+1.2),
+  7:t=>ground(t)+book(52,148,96,18,t+.1)+book(58,130,84,18,t+.3)+book(64,112,72,18,t+.5)+G(D('M100 112C84 100 66 100 56 104V82C66 78 84 78 100 90ZM100 112C116 100 134 100 144 104V82C134 78 116 78 100 90Z',0)+rays(100,80,7,10,26,.3),t+.9,'us-pop-g'),
+  8:t=>D('M30 172C70 150 40 120 90 110S150 80 120 56',t,'us-soft')+[[38,166],[66,146],[92,110],[126,98],[122,60]].map(([x,y],i)=>P(x,y,6,t+.4+i*.25,'us-glow')).join('')+star(124,36,9,t+1.7),
+  9:t=>ground(t)+F('M52 168A48 48 0 0 1 148 168Z',t+.2,'us-sunrise')+rays(100,168,11,54,72,t+.5)+scale(100,80,t+1),
+  10:t=>D('M70 40h60M70 160h60M76 40c0 40 48 40 48 60s-48 20-48 60M124 40c0 40-48 40-48 60s48 20 48 60',t)+F('M84 62h32l-16 30z',t+.6,'us-sand')+F('M80 156h40l-20-26z',t+1,'us-sand')+'<line class="us-stream" x1="100" y1="96" x2="100" y2="140"/>'+stars([[40,60],[160,70],[150,150,3]],t+1.3),
+  11:t=>O(100,92,46,t,'us-d us-soft')+Array.from({length:22},(_,i)=>{const a=-Math.PI/2+i*Math.PI*2/22;return P((100+Math.cos(a)*46).toFixed(1),(92+Math.sin(a)*46).toFixed(1),4.5,t+.3+i*.05,'us-gold')}).join('')+D('M100 138v18M94 162l6-6l6 6',t+1.5)+P(100,168,5,t+1.7,'us-glow'),
+  12:t=>D('M56 140h88q-6 28-44 28t-44-28z',t)+D('M100 40v26q-10 12 0 18',t+.3,'us-soft')+[0,1,2].map(i=>'<path class="us-drop"'+s(t+.6+i*.45)+' d="M100 74q-6 8 0 12q6-4 0-12z"/>').join('')+O(100,146,10,t+1.2,'us-ripple')+O(100,146,22,t+1.5,'us-ripple'),
+  13:t=>O(100,100,56,t)+rays(100,100,12,48,54,t+.3)+G(D('M100 100L100 54',0,'us-needle')+F('M94 60l6-12l6 12z',0,'','#f2cf84'),t+.8,'us-turn')+F('M133 22h14v14h-14z',t+1.5,'us-kaaba')+P(100,100,5,t+.6,'us-gold'),
+  14:t=>D('M50 168V90Q50 44 100 34Q150 44 150 90V168',t)+D('M66 168V96Q66 62 100 54Q134 62 134 96V168',t+.4,'us-soft')+G('<rect class="us-rug" x="74" y="120" width="52" height="48" rx="3"/>'+D('M84 168V140Q84 128 100 124Q116 128 116 140V168',0,'us-thin'),t+1,'us-unroll')+P(100,78,5,t+1.6,'us-glow'),
+  15:t=>D('M20 170H180',t,'us-soft')+crescent(62,62,22,t+.3)+stars([[30,40],[110,30],[150,60,3],[40,100,3],[170,30]],t+.6)+G(lantern(140,100,0),t+.8,'us-swing'),
+  16:t=>scale(100,64,t,[0,1,2].map(i=>'<g class="us-coin-drop"'+s(t+1.1+i*.3)+'>'+coin(50,94-i*7,0)+'</g><g class="us-coin-drop"'+s(t+1.25+i*.3)+'>'+coin(150,94-i*7,0)+'</g>').join(''))+stars([[40,40],[160,40,3]],t+1.9),
+  17:t=>ground(t)+F('M70 160V96L100 84L130 96V160Z',t+.2,'us-kaaba')+D('M70 112L100 100L130 112',t+.7,'us-gold-line')+D('M108 160v-22h12v22',t+.9,'us-thin')+'<ellipse class="us-orbit"'+s(t+1.1)+' cx="100" cy="150" rx="70" ry="16"/>'+'<circle class="us-orbiter us-f"'+s(t+1.1)+' r="4"><animateMotion dur="2.6s" repeatCount="indefinite" path="M30 150a70 16 0 1 0 140 0a70 16 0 1 0 -140 0"/></circle>',
+  18:t=>ground(t)+dome(100,168,40,t+.1)+minaret(38,168,90,t+.5)+minaret(162,168,90,t+.6)+[[56,40],[144,46],[100,26]].map(([x,y],i)=>rays(x,y,8,4,12,t+1.3+i*.2)).join(''),
+  19:t=>D('M60 168L100 128L140 168M60 128L140 168M140 128L60 168',t,'us-soft')+D('M100 128C80 112 56 112 44 118V88C56 82 80 82 100 98ZM100 128C120 112 144 112 156 118V88C144 82 120 82 100 98Z',t+.5)+rays(100,84,9,14,40,t+1.1),
+  20:t=>[60,86,112,138].map((y,i)=>D('M36 '+y+'q16-8 32 0t32 0t32 0t32 0',t+i*.25,'us-soft')).join('')+[60,86,112,138].map((y,i)=>O(170,y,6,t+.4+i*.25,'us-d us-thin')+P(170,y,2,t+.6+i*.25,'us-gold')).join(''),
+  21:t=>D('M10 168L70 80L100 112L130 70L190 168',t)+F('M118 112q8-10 16 0v12h-16z',t+.8,'us-cave')+crescent(150,40,12,t+1)+star(64,46,6,t+1.3)+D('M10 186q50-14 90 0t90 0',t+.4,'us-soft'),
+  22:t=>ground(t)+F('M70 168V128H130V168Z',t+.2,'us-wall')+F('M76 128Q76 92 100 84Q124 92 124 128Z',t+.5,'us-green')+D('M100 84v-10',t+.9)+crescent(101,66,5,t+1)+D('M30 168V120M30 120q-14-4-20 4M30 120q14-4 20 4M30 120q-10-12-18-10M30 120q10-12 18-10',t+.8)+D('M170 168V116M170 116q-14-4-20 4M170 116q14-4 20 4M170 116q-10-12-18-10M170 116q10-12 18-10',t+1),
+  23:t=>D('M10 156q22-12 45 0t45 0t45 0t45 0',t,'us-soft')+G(D('M54 136h92l-14 22H68z',0)+D('M100 136V84M100 88l34 40H100',.3),t+.4,'us-bob')+D('M10 176q22-12 45 0t45 0t45 0t45 0',t+.3,'us-soft')+D('M30 70a70 70 0 0 1 140 0',t+1.3,'us-rainbow'),
+  24:t=>{const p=[[40,70],[72,44],[110,58],[150,40],[164,84],[128,110],[90,100],[56,128],[100,150],[146,148]];return D('M'+p.map(a=>a.join(' ')).join('L'),t+.3,'us-soft')+p.map(([x,y],i)=>star(x,y,6,t+i*.1)).join('')},
+  25:t=>D('M30 130Q100 40 170 130',t,'us-soft')+[[30,130,0],[58,96,.25],[100,78,.5],[142,96,.75],[170,130,1]].map(([x,y,k],i)=>P(x,y,10,t+.3+i*.25,'us-moonball')+(k<1?'<circle class="us-p us-shade"'+s(t+.3+i*.25)+' cx="'+(x-20+k*40)+'" cy="'+y+'" r="10"/>':'')).join('')+T('١٤٤٨',100,170,18,t+1.6,'us-gold-t'),
+  26:t=>D('M100 150C40 110 50 60 80 58C92 57 98 66 100 74C102 66 108 57 120 58C150 60 160 110 100 150Z',t)+G(F('M100 112q-14-12 0-28q14 16 0 28z',0,'us-petal')+F('M100 112q-22-2-22-22q18 0 22 22z',.15,'us-petal')+F('M100 112q22-2 22-22q-18 0-22 22z',.3,'us-petal'),t+1,'us-bloom')+D('M100 112v20',t+1.1,'us-thin'),
+  27:t=>ground(t)+house(48,168,t+.1)+house(100,168,t+.35)+house(152,168,t+.6)+D('M48 120Q74 96 100 120Q126 96 152 120',t+1.2,'us-soft')+P(74,108,3,t+1.5,'us-gold')+P(126,108,3,t+1.6,'us-gold'),
+  28:t=>D('M100 34L150 52V96C150 130 128 152 100 166C72 152 50 130 50 96V52Z',t)+D('M76 100l16 16l32-34',t+.9,'us-check')+F('M150 150q20-30 40-16q-14 30-40 16z',t+1.3,'us-green')+D('M150 150q14-8 30-12',t+1.4,'us-thin'),
+  29:t=>D('M70 160C56 140 50 112 56 90C60 80 70 82 72 92L76 120M130 160C144 140 150 112 144 90C140 80 130 82 128 92L124 120',t)+D('M76 120Q100 134 124 120',t+.4,'us-soft')+[0,1,2,3].map(i=>'<circle class="us-rise-dot"'+s(t+.8+i*.3)+' cx="'+(90+i*7)+'" cy="110" r="3"/>').join('')+stars([[100,30,6],[70,50],[132,48]],t+1.3),
+  30:t=>Array.from({length:33},(_,i)=>{const a=-Math.PI/2+i*Math.PI*2/33;return P((100+Math.cos(a)*62).toFixed(1),(100+Math.sin(a)*62).toFixed(1),3.4,t+i*.035,'us-gold')}).join('')+Array.from({length:33},(_,i)=>{const a=-Math.PI/2+i*Math.PI*2/33+.09;return P((100+Math.cos(a)*48).toFixed(1),(100+Math.sin(a)*48).toFixed(1),2.6,t+.4+i*.035,'us-glow')}).join('')+Array.from({length:33},(_,i)=>{const a=-Math.PI/2+i*Math.PI*2/33+.18;return P((100+Math.cos(a)*34).toFixed(1),(100+Math.sin(a)*34).toFixed(1),2,t+.8+i*.035,'us-gold')}).join('')+T('٩٩',100,112,32,t+1.9,'us-gold-t')
+ };
+ function svgFor(n){const f=SCENES[n]||SCENES[1];return '<svg class="us-svg" viewBox="0 0 200 200" aria-hidden="true">'+f(.15)+'</svg>'}
+
+ let pending=null,open=null,timer=0;
+ function close(){if(!open)return;const o=open;open=null;clearTimeout(timer);o.classList.add('out');setTimeout(()=>o.remove(),500)}
+ function show(host,ev){
+  const n=Number(String(ev.unit||'').replace(/\D/g,''))||1,l=lang(),a=animal();
+  const o=document.createElement('div');o.className='ds-unit-scene'+(reduced()?' us-still':'');o.dataset.unit=String(n);o.setAttribute('role','status');
+  let name='';try{name=String((typeof U!=='undefined'&&U[n-1])||ev.name||'')}catch(_){name=String(ev.name||'')}
+  o.innerHTML='<div class="us-stage">'+svgFor(n)+'</div><img class="us-pet" alt="" aria-hidden="true" decoding="async"><small class="us-kicker"></small><b class="us-name"></b><span class="us-tap"></span>';
+  const img=o.querySelector('.us-pet');img.onerror=()=>{img.onerror=null;img.src='assets/companions/owl/owl_celebrate.png'};img.src='assets/companions/'+a+'/'+a+'_celebrate.png';
+  o.querySelector('.us-kicker').textContent=SAY[l].done(n);o.querySelector('.us-name').textContent=name;o.querySelector('.us-tap').textContent=SAY[l].tap;
+  o.dir=l==='ar'?'rtl':'ltr';
+  host.append(o);open=o;
+  timer=setTimeout(close,reduced()?3500:4200);
+ }
+ function watch(){
+  const base=window.celebrate;if(typeof base!=='function'){setTimeout(watch,300);return}
+  if(base.__dsUnitScene)return;
+  const w=function(e){try{if(e&&e.type==='unit_complete')pending={ev:{unit:e.unit,name:e.name},at:Date.now()}}catch(_){}return base.apply(this,arguments)};
+  w.__dsUnitScene=true;window.celebrate=w;
+ }
+ watch();
+ // The ceremony dialog handles taps itself, so the scene listens first (window, capture phase) and keeps
+ // its tap from also skipping the ceremony underneath.
+ window.addEventListener('click',e=>{if(open&&open.contains(e.target)){e.stopPropagation();e.preventDefault();close()}},true);
+ function check(){
+  if(!pending||open)return;
+  const dlg=document.querySelector('dialog.v623-ceremony[open]');if(!dlg)return;
+  const p=pending;pending=null;if(Date.now()-p.at>180000)return;
+  show(dlg,p.ev);
+ }
+ new MutationObserver(check).observe(document.body||document.documentElement,{subtree:true,childList:true,attributes:true,attributeFilter:['open']});
+ window.DEEN_UNIT_SCENES=Object.freeze({count:Object.keys(SCENES).length,svgFor,show:(n,host)=>show(host||document.body,{unit:'U'+n}),close});
+})();
