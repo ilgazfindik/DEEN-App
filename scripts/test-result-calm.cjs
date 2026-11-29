@@ -1,5 +1,4 @@
-/* Result screen: a calm "what you learned today" card with one or two explanations from the lesson just
-   played, in the learner's language; no full-screen companion video, no video settings. */
+/* Result screen stays calm: no full-screen companion video, no extra "what you learned" card, no video settings. */
 const {chromium}=require('playwright'),http=require('node:http'),fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict');
 const root=path.resolve(__dirname,'..');
 const mime={'.html':'text/html','.js':'text/javascript','.json':'application/json','.webp':'image/webp','.png':'image/png','.jpg':'image/jpeg','.mp4':'video/mp4','.css':'text/css','.svg':'image/svg+xml','.woff2':'font/woff2','.txt':'text/plain','.mp3':'audio/mpeg'};
@@ -19,18 +18,13 @@ const server=http.createServer((req,res)=>{let p=path.join(root,decodeURICompone
   await page.waitForSelector('#resultView.show',{timeout:20000});await page.waitForTimeout(3800);
   const r=await page.evaluate(()=>{const c=document.querySelector('#resultView .ds-takeaway');return{video:!!document.getElementById('dsCelebrate')||!!document.querySelector('video'),card:!!c,head:c?.querySelector('small')?.textContent||'',items:[...(c?.querySelectorAll('p')||[])].map(p=>p.textContent),afterGrid:c?.previousElementSibling?.classList.contains('result-grid')||false,visible:c?getComputedStyle(c).display!=='none':false}});
   assert.equal(r.video,false,lang+': no celebration video');
-  assert.equal(r.card,true,lang+': takeaway card shown');assert.equal(r.visible,true,lang+': card visible');assert.equal(r.afterGrid,true,lang+': card sits under the stats');
-  assert.ok(r.items.length>=1&&r.items.length<=2,lang+': one or two notes '+r.items.length);
-  assert.ok(r.items.every(t=>t.length>=25),lang+': notes have text');
-  if(lang==='en')assert.ok(r.items.every(t=>!/[ğışĞİŞ]/.test(t)),'en: notes are not Turkish');
-  if(lang==='ar')assert.ok(r.items.every(t=>/[؀-ۿ]/.test(t)),'ar: notes are Arabic');
-  assert.ok(r.head.length>3,lang+': heading');
-  console.log('  ok',lang,r.head,'·',r.items.length);
+  assert.equal(r.card,false,lang+': no takeaway card');
+  console.log('  ok',lang);
   await page.evaluate(()=>{document.querySelector('#resultContinueBtn')?.click()});await page.waitForTimeout(800);
   await page.evaluate(()=>{try{settingsPanel()}catch(e){}});await page.waitForSelector('#v5SheetBody',{timeout:8000});await page.waitForTimeout(600);
   assert.equal(await page.evaluate(()=>!!document.querySelector('.ds-celebrate-settings,[data-k="celebrateVideo"]')),false,lang+': no video settings');
   assert.deepEqual(errors,[],lang+': no page errors');
   await ctx.close();
  }
- await browser.close();server.close();console.log('PASS: result takeaway card');
+ await browser.close();server.close();console.log('PASS: calm result screen');
 })().catch(e=>{console.error(e);process.exit(1)});

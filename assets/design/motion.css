@@ -751,11 +751,7 @@ html body #lesson .question-frame:is(.v730-correct,.v730-wrong,.v9945-feedback-m
 html body #lesson .question-frame:is(.v730-correct,.v730-wrong,.v9945-feedback-mode) .deen-character-question-avatar :is(img,canvas),
 html body #lesson .question-frame .deen-character-question-avatar:is(.v9944-reaction-correct,.v9944-reaction-wrong,.v9944-reaction-celebrate){filter:none!important}
 
-/* What you learned today (result screen) */
-html body #lesson #resultView .ds-takeaway{margin:14px 0 4px;padding:12px 14px;border-radius:16px;background:rgba(242,207,132,.08);border:1px solid rgba(242,207,132,.24);text-align:start}
-html body #lesson #resultView .ds-takeaway small{display:block;font-size:11px;letter-spacing:.08em;font-weight:800;color:#f2cf84;margin-bottom:6px}
-html body #lesson #resultView .ds-takeaway p{margin:0;font-size:14px;line-height:1.45;color:#e7ecff}
-html body #lesson #resultView .ds-takeaway p+p{margin-top:8px;padding-top:8px;border-top:1px solid rgba(242,207,132,.14)}
+
 
 /* Result screen: the percentage is a plain gold number (the old 106 px ring was too small for "100%" and sat off to the side),
    and the long extra stats block of the stage-complete screen stays hidden like the other extras. */
