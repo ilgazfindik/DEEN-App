@@ -1,7 +1,8 @@
 /* Native iOS tab bar bridge (assets/design/home.js ↔ ios/App/App/NativeTabBar.swift), with a stand-in for Capacitor's
    injected native bridge (no Capacitor.Plugins, only nativePromise/addListener, as in the real app): on iOS 26+ the web asks for the native bar with the five tabs, hides its own bar (kept as the router), opens
    the screen of a native selection (with the light haptic tap), mirrors web-side screen changes to the native bar, and
-   hides the native bar while something covers the tab bar (a sheet, a lesson). Without the shell nothing changes. */
+   hides the native bar while something covers the tab bar (a sheet, a lesson), never shows it during onboarding.
+   Without the shell nothing changes. */
 const {chromium}=require('playwright'),http=require('node:http'),fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict');
 const root=path.resolve(__dirname,'..');
 const mime={'.html':'text/html','.js':'text/javascript','.json':'application/json','.webp':'image/webp','.png':'image/png','.css':'text/css','.svg':'image/svg+xml','.woff2':'font/woff2','.txt':'text/plain','.mp3':'audio/mpeg'};
@@ -44,6 +45,17 @@ const IPHONE='Mozilla/5.0 (iPhone; CPU iPhone OS 18_6 like Mac OS X) AppleWebKit
  assert.equal(await lastHidden(),true,'hidden during a lesson');
  console.log('  ok',JSON.stringify({s1,s2}));
  await ctx.close();
+ // First launch: while onboarding covers the screen the native bar is never shown (it would sit invisibly over the
+ // onboarding's bottom button and swallow taps).
+ const ctx3=await browser.newContext({viewport:{width:393,height:852},serviceWorkers:'block',userAgent:IPHONE});
+ await ctx3.addInitScript(()=>{localStorage.setItem('deen_app_language_v1','tr');
+  window.__nt={calls:[]};const impl={Haptics:{impact:()=>{},selectionStart:()=>{},selectionChanged:()=>{},selectionEnd:()=>{}},NativeTabBar:{isAvailable:()=>({available:true}),show:a=>{__nt.calls.push(['show',a]);return {shown:true,height:83}},select:()=>{},setHidden:a=>{__nt.calls.push(['hidden',a.hidden])}}};
+  window.Capacitor={isNativePlatform:()=>true,getPlatform:()=>'ios',nativePromise:(pl,m,a)=>{const f=impl[pl]&&impl[pl][m];return f?Promise.resolve(f(a)):Promise.reject(new Error('ni'))},addListener:()=>({remove:async()=>{}})};});
+ const p3=await ctx3.newPage();await p3.goto(url);await p3.waitForSelector('#v998Onboarding',{timeout:90000});await p3.waitForTimeout(3500);
+ await p3.evaluate(()=>{document.getElementById('v998Onboarding')?.remove();DEEN_PREMIUM_ONBOARDING.render(3)});await p3.waitForTimeout(1500);
+ const ob=await p3.evaluate(()=>({onboarding:!!document.getElementById('v998Onboarding'),shows:__nt.calls.filter(c=>c[0]==='show').length}));
+ assert.deepEqual(ob,{onboarding:true,shows:0},'no native bar during onboarding');console.log('  ok onboarding',JSON.stringify(ob));
+ await ctx3.close();
  // Outside the iOS shell nothing changes.
  const ctx2=await browser.newContext({viewport:{width:393,height:852},serviceWorkers:'block',userAgent:IPHONE});
  await ctx2.addInitScript(()=>{localStorage.setItem('deen_app_language_v1','tr');localStorage.setItem('deen_v4_1_state',JSON.stringify({onboarded:true,profile:{name:'QA',companion:'cat'},settings:{language:'tr',onboardingLanguageConfirmed:true},completed:[]}))});

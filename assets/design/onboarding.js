@@ -90,6 +90,10 @@
   const locked=shown.classList.contains('dcz-locked'),lv=(shown.querySelector('.dcz-tag')?.textContent||'').replace(/\D/g,'');
   const name=shown.querySelector('b')?.textContent||'',trait=shown.querySelector('small')?.textContent||'';
   const key=[id,l,locked,lv,name,trait].join('|');
+  // A locked companion on show: the button waits until an open one is chosen.
+  root.classList.toggle('ds-ob-pick-locked',locked);
+  const primary=root.querySelector('.v998-primary');
+  if(primary){if(locked)primary.setAttribute('aria-disabled','true');else if(primary.getAttribute('aria-disabled')==='true')primary.removeAttribute('aria-disabled')}
   let hero=root.querySelector('.ds-ob-hero');
   if(!hero){hero=document.createElement('div');hero.className='ds-ob-hero';hero.setAttribute('aria-live','polite');hero.innerHTML='<img class="ds-ob-hero-pet" alt="" decoding="async"><div class="ds-ob-hero-info"><b></b><span class="ds-ob-trait"></span><p></p></div>'}
   if(hero.nextElementSibling!==grid)grid.before(hero);
@@ -101,6 +105,13 @@
    hero.classList.remove('ds-ob-swap');void hero.offsetWidth;hero.classList.add('ds-ob-swap');
   }
  }
+ // The button is held while a locked companion is on show: the tap is stopped and the preview nudges.
+ window.addEventListener('click',e=>{
+  const root=document.getElementById('v998Onboarding');
+  if(!root?.classList.contains('ds-ob-pick-locked')||!e.target.closest?.('#v998Onboarding .v998-primary'))return;
+  e.stopImmediatePropagation();e.preventDefault();
+  const h=root.querySelector('.ds-ob-hero');if(h){h.classList.remove('ds-ob-nudge');void h.offsetWidth;h.classList.add('ds-ob-nudge')}
+ },true);
  // Runs before companions.js (window, capture): note which companion was tapped, locked or not.
  window.addEventListener('click',e=>{const b=e.target.closest?.('#v998Onboarding .v998-animal');if(!b)return;preview=b.classList.contains('dcz-locked')?animalOf(b):null;schedule()},true);
  let queued=false;
