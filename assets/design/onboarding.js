@@ -32,6 +32,8 @@
   }
   // The narration choices used emoji; they get line icons in the app's own style.
   for(const ico of root.querySelectorAll('.choice-ico')){const svg=CHOICE_ICONS[ico.textContent.trim()];if(svg){ico.innerHTML=svg;ico.classList.add('ds-ob-ico')}}
+  const grid=root.querySelector('.v998-animal-grid');
+  if(grid)pickStep(root,grid);else root.classList.remove('ds-ob-pick');
   const copy=root.querySelector('.v998-copy');
   // The welcome step greets with the whole crew of companions over a gold arch.
   if(copy&&step===0&&!root.querySelector('.ds-ob-crew')){
@@ -53,6 +55,54 @@
    if(img.getAttribute('src')!==src)img.src=src;
   }
  }
+ // ---- Companion step: one large preview of the chosen companion, and the six as a row of round chips ----
+ // The engine's buttons stay (they select and lock as before); they are restyled as chips, and a preview card
+ // shows the chosen one in its usual outfit with its trait and one line. Tapping a locked one previews it with
+ // the level that opens it (companions.js still shows its toast and keeps it locked).
+ const PICK={
+  tr:{lock:n=>'Seviye '+n+' olunca açılır',line:{lion:'Zor sorularda bile cesaretle devam et.',wolf:'Her gün bir adım, kararlılıkla.',owl:'Öğrendikçe bilgin derinleşir.',turtle:'Sabırla, acele etmeden ilerle.',eagle:'Hedefine odaklan ve yüksel.',cat:'Sakin bir kalple öğren.'}},
+  en:{lock:n=>'Unlocks at level '+n,line:{lion:'Keep going bravely, even on hard questions.',wolf:'One step every day, with determination.',owl:'The more you learn, the deeper your knowledge grows.',turtle:'Move forward patiently, without rushing.',eagle:'Focus on your goal and rise.',cat:'Learn with a calm heart.'}},
+  de:{lock:n=>'Ab Stufe '+n+' verfügbar',line:{lion:'Bleib mutig dran, auch bei schweren Fragen.',wolf:'Jeden Tag ein Schritt, voller Entschlossenheit.',owl:'Je mehr du lernst, desto tiefer wird dein Wissen.',turtle:'Geh geduldig voran, ohne Eile.',eagle:'Konzentrier dich auf dein Ziel und steig auf.',cat:'Lerne mit ruhigem Herzen.'}},
+  fr:{lock:n=>'Débloqué au niveau '+n,line:{lion:'Continue avec courage, même face aux questions difficiles.',wolf:'Un pas chaque jour, avec détermination.',owl:'Plus tu apprends, plus ton savoir grandit.',turtle:'Avance avec patience, sans te presser.',eagle:'Concentre-toi sur ton but et élève-toi.',cat:'Apprends le cœur apaisé.'}},
+  ar:{lock:n=>'يُفتح في المستوى '+n,line:{lion:'واصل بشجاعة حتى مع الأسئلة الصعبة.',wolf:'خطوة كل يوم بعزيمة.',owl:'كلما تعلّمت ازداد علمك عمقًا.',turtle:'تقدّم بصبر ودون عجلة.',eagle:'ركّز على هدفك وارتقِ.',cat:'تعلّم بقلب هادئ.'}}
+ };
+ const pickLang=()=>{let l='tr';try{l=window.DEEN_APP_LOCALE?.get?.()||localStorage.getItem('deen_app_language_v1')||'tr'}catch(_){}return PICK[l]?l:'tr'};
+ const animalOf=b=>{let id=b?.dataset.animal;if(!id){const m=/'([a-z]+)'/.exec(b?.getAttribute('onclick')||'');id=m&&m[1]}return String(id||'').replace(/[^a-z]/g,'')};
+ let preview=null;
+ function pickStep(root,grid){
+  root.classList.add('ds-ob-pick');
+  const btns=[...grid.querySelectorAll('.v998-animal')];if(!btns.length)return;
+  for(const b of btns){
+   const id=animalOf(b);if(!id)continue;
+   let im=b.querySelector('.ds-ob-chip');
+   if(!im){im=new Image();im.className='ds-ob-chip';im.alt='';im.decoding='async';im.setAttribute('aria-hidden','true');b.prepend(im)}
+   const src='assets/companions/'+id+'/'+id+'_avatar.png';if(im.getAttribute('src')!==src)im.src=src;
+   const lv=(b.querySelector('.dcz-tag')?.textContent||'').replace(/\D/g,'');
+   let badge=b.querySelector('.ds-ob-lv');
+   if(b.classList.contains('dcz-locked')&&lv){if(!badge){badge=document.createElement('i');badge.className='ds-ob-lv';badge.setAttribute('aria-hidden','true');b.append(badge)}if(badge.textContent!=='🔒 '+lv)badge.textContent='🔒 '+lv}else badge?.remove();
+  }
+  let sel=grid.querySelector('.v998-animal.selected');
+  // With the preview showing a companion, the first open one starts chosen (the learner can change it).
+  if(!sel&&!root.dataset.dsPickAuto){root.dataset.dsPickAuto='1';const first=btns.find(b=>!b.classList.contains('dcz-locked'));if(first){setTimeout(()=>{try{if(!document.querySelector('#v998Onboarding .v998-animal.selected'))first.click()}catch(_){}},0)}}
+  let shown=preview&&btns.find(b=>animalOf(b)===preview);
+  if(!shown){preview=null;shown=sel||btns.find(b=>!b.classList.contains('dcz-locked'))||btns[0]}
+  const id=animalOf(shown),l=pickLang(),P=PICK[l];
+  const locked=shown.classList.contains('dcz-locked'),lv=(shown.querySelector('.dcz-tag')?.textContent||'').replace(/\D/g,'');
+  const name=shown.querySelector('b')?.textContent||'',trait=shown.querySelector('small')?.textContent||'';
+  const key=[id,l,locked,lv,name,trait].join('|');
+  let hero=root.querySelector('.ds-ob-hero');
+  if(!hero){hero=document.createElement('div');hero.className='ds-ob-hero';hero.setAttribute('aria-live','polite');hero.innerHTML='<img class="ds-ob-hero-pet" alt="" decoding="async"><div class="ds-ob-hero-info"><b></b><span class="ds-ob-trait"></span><p></p></div>'}
+  if(hero.nextElementSibling!==grid)grid.before(hero);
+  if(hero.dataset.k!==key){
+   hero.dataset.k=key;hero.classList.toggle('locked',locked);hero.dir=l==='ar'?'rtl':'ltr';
+   const img=hero.querySelector('img');img.src='assets/companions/'+id+'/'+id+'_avatar.png';
+   hero.querySelector('b').textContent=name;hero.querySelector('.ds-ob-trait').textContent=trait;
+   hero.querySelector('p').textContent=locked&&lv?P.lock(lv):(P.line[id]||'');
+   hero.classList.remove('ds-ob-swap');void hero.offsetWidth;hero.classList.add('ds-ob-swap');
+  }
+ }
+ // Runs before companions.js (window, capture): note which companion was tapped, locked or not.
+ window.addEventListener('click',e=>{const b=e.target.closest?.('#v998Onboarding .v998-animal');if(!b)return;preview=b.classList.contains('dcz-locked')?animalOf(b):null;schedule()},true);
  let queued=false;
  const schedule=()=>{if(queued)return;queued=true;requestAnimationFrame(()=>{queued=false;const root=document.getElementById('v998Onboarding');if(root)decorate(root)})};
  // Only the onboarding element is watched closely; the page-wide watch just notices it arriving.
