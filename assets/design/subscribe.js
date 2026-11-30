@@ -63,7 +63,11 @@
  // ---- Entitlement ----
  const readCache=()=>{try{const c=JSON.parse(localStorage.getItem(CACHE)||'null');return c&&typeof c==='object'?c:null}catch(_){return null}};
  const writeCache=e=>{try{localStorage.setItem(CACHE,JSON.stringify({active:!!e.active,productId:e.productId||null,expires:Number(e.expires)||null,inTrial:!!e.inTrial,willRenew:e.willRenew!==false,checkedAt:Date.now()}))}catch(_){}};
- const cacheActive=()=>{const c=readCache();return !!(c&&c.active&&(!c.expires||c.expires>Date.now()))};
+ // Admin test switch (TestFlight / dev mode only): Premium is treated as off on this device, whatever the App Store says,
+ // so the free experience and the paywall can be tried at once. The Apple subscription itself is not touched.
+ const OFF='deen_admin_premium_off';
+ const forcedOff=()=>{try{return !!window.__DEEN_DEV_MODE__&&localStorage.getItem(OFF)==='1'}catch(_){return false}};
+ const cacheActive=()=>{if(forcedOff())return false;const c=readCache();return !!(c&&c.active&&(!c.expires||c.expires>Date.now()))};
  const entitlement={source:'app-store',get active(){return native()&&cacheActive()},get info(){return readCache()}};
  // In the iPhone app the App Store decides; on the web the developer preview keeps its own local trial object.
  if(native()||!window.DEEN_PREMIUM_ENTITLEMENT)window.DEEN_PREMIUM_ENTITLEMENT=entitlement;
@@ -222,5 +226,11 @@
   document.addEventListener('visibilitychange',()=>{if(!document.hidden)refresh()});
  }
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',install,{once:true});else install();
- window.DEEN_SUBSCRIBE=Object.freeze({version:'subscribe-1',ids:Object.assign({},IDS),open,close,refresh,isActive:()=>native()&&cacheActive(),entitlement:()=>readCache()});
+ function setForcedOff(v){
+  try{v?localStorage.setItem(OFF,'1'):localStorage.removeItem(OFF)}catch(_){}
+  const st=app();if(st&&v&&st.premium){st.premium=false;try{saveState()}catch(_){}try{updateUI()}catch(_){}}
+  applyPremium();if(sheet)paint();try{entries()}catch(_){}
+  if(!v)refresh();
+ }
+ window.DEEN_SUBSCRIBE=Object.freeze({version:'subscribe-1',ids:Object.assign({},IDS),open,close,refresh,manage,isActive:()=>native()&&cacheActive(),entitlement:()=>readCache(),forcedOff,setForcedOff});
 })();
