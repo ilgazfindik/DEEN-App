@@ -115,14 +115,19 @@
   else if(where==='progress'){nav('leagueScreen');later(()=>window.DEEN_QURAN_PATH?.progress?.(),500)}
  }
 
+ const premOff=()=>!!window.DEEN_SUBSCRIBE?.forcedOff?.();
+ function setPremOff(v){try{window.DEEN_SUBSCRIBE?.setForcedOff?.(v)}catch(_){}try{window.DEEN_ADMIN?.render?.()}catch(_){}inject();note(v?'Premium bu cihazda kapalı (test). Ücretsiz deneyimi görebilirsin.':'Premium App Store’daki duruma döndü.')}
  function build(){
   const isOn=on(),sec=document.createElement('section');
-  sec.id='deenAdminTestMode';sec.className='deen-admin-section';sec.dataset.on=String(isOn)+(unitsOn()?'u':'');
+  sec.id='deenAdminTestMode';sec.className='deen-admin-section';sec.dataset.on=String(isOn)+(unitsOn()?'u':'')+(premOff()?'p':'');
   sec.innerHTML='<h3>TEST MODU · TÜM BÖLÜMLER</h3>'+
    '<div class="deen-admin-grid"><button class="deen-admin-btn '+(isOn?'gold':'primary')+'" data-adm2="toggle" style="grid-column:1/-1">'+
    (isOn?'TEST MODU AÇIK · KİLİTLERİ NORMALLEŞTİR':'TÜM BÖLÜMLERİ AÇ · TEST MODU')+'</button>'+
    '<button class="deen-admin-btn '+(unitsOn()?'gold':'primary')+'" data-adm2="units" style="grid-column:1/-1">'+
-   (unitsOn()?'YENİ ÜNİTELER (U16+): AÇIK · SADECE SEN':'YENİ ÜNİTELER (U16+): GİZLİ · UZMAN ONAYI BEKLİYOR')+'</button></div>'+
+   (unitsOn()?'YENİ ÜNİTELER (U16+): AÇIK · SADECE SEN':'YENİ ÜNİTELER (U16+): GİZLİ · UZMAN ONAYI BEKLİYOR')+'</button>'+
+   '<button class="deen-admin-btn '+(premOff()?'gold':'primary')+'" data-adm2="premoff">'+(premOff()?'PREMIUM KAPALI (TEST) · GERİ AÇ':'PREMIUM’DAN HEMEN ÇIK (TEST)')+'</button>'+
+   '<button class="deen-admin-btn" data-adm2="manage">APPLE ABONELİK AYARLARI</button></div>'+
+   '<p class="deen-admin-note">“Premium’dan hemen çık” yalnızca bu cihazda Premium’u kapatır; ücretsiz deneyimi ve ödeme ekranını hemen görürsün. Apple aboneliğin iptal olmaz; iptal için “Apple abonelik ayarları”nı kullan. Tekrar basınca Premium App Store’daki duruma döner.</p>'+
    '<p class="deen-admin-note">Açıkken Öğren, Arapça yolu (harfler, harekeler, okuma, kelimeler, anlam…), okuma işaretleri, harf biçimleri, ünite tekrarları ve Sure Yolu’nun tüm kilitleri kalkar ve enerji sınırsız olur. Hiçbir ders tamamlanmış sayılmaz, ilerlemen silinmez; kapatınca kilitler geri gelir.</p>'+
    '<h4 style="margin:12px 0 6px;font-size:11px;letter-spacing:.12em;opacity:.7">BÖLÜME GİT</h4>'+
    '<div class="deen-admin-grid">'+GO.map(([k,l])=>'<button class="deen-admin-btn" data-adm2="go" data-arg="'+k+'">'+l+'</button>').join('')+'</div>';
@@ -142,7 +147,7 @@
  function inject(){
   const body=document.getElementById('deenAdminBody');if(!body)return;
   const old=document.getElementById('deenAdminTestMode');
-  if(old&&old.dataset.on===String(on())+(unitsOn()?'u':'')){injectWardrobe();return}
+  if(old&&old.dataset.on===String(on())+(unitsOn()?'u':'')+(premOff()?'p':'')){injectWardrobe();return}
   old?.remove();
   const sec=build(),status=body.querySelector('.deen-admin-status');
   if(status&&status.nextSibling)body.insertBefore(sec,status.nextSibling);else body.append(sec);
@@ -166,6 +171,8 @@
   else if(b.dataset.adm2==='room')setRoom(!roomOn());
   else if(b.dataset.adm2==='season')cycleSeason();
   else if(b.dataset.adm2==='units')setUnits(!unitsOn());
+  else if(b.dataset.adm2==='premoff')setPremOff(!premOff());
+  else if(b.dataset.adm2==='manage'){try{window.DEEN_SUBSCRIBE?.manage?.()}catch(_){}}
  },true);
  // The panel draws itself again after most actions; put the section back each time.
  if(typeof MutationObserver!=='undefined')new MutationObserver(()=>{if(document.getElementById('deenAdminBody'))setTimeout(inject,0)}).observe(document.body,{childList:true,subtree:true});

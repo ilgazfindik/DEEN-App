@@ -72,6 +72,7 @@ jobs:
           node scripts/test-result-calm.cjs
           node scripts/test-unit-scenes.cjs
           node scripts/test-companion-picker-hero.cjs
+          node scripts/test-admin-premium-off.cjs
           node scripts/test-action-button-visible.cjs
           node scripts/test-arabic-no-translation-questions.mjs
           node scripts/test-friendly-label-grading.cjs
