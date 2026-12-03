@@ -34,7 +34,7 @@ jobs:
           git worktree add ../base "origin/${{ github.base_ref || 'main' }}"
           cp scripts/test-visual-regression.cjs ../base/scripts/
           mkdir -p ../base/scripts/lib && cp scripts/lib/shift-clock.cjs ../base/scripts/lib/
-          cd ../base && node scripts/test-visual-regression.cjs --update --baseline "$GITHUB_WORKSPACE/../vr-base"
+          cd ../base && NODE_PATH="$GITHUB_WORKSPACE/node_modules" node scripts/test-visual-regression.cjs --update --baseline "$GITHUB_WORKSPACE/../vr-base"
       - name: Compare this branch
         run: node scripts/test-visual-regression.cjs --baseline "$GITHUB_WORKSPACE/../vr-base"
       - if: always()
