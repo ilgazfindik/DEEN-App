@@ -90,7 +90,13 @@ async function compare(page,aPng,bPng,diffPath){
     await page.evaluate(()=>{document.querySelectorAll('dialog[open]').forEach(d=>{try{d.close()}catch(_){}});document.querySelectorAll('.sub-sheet,.ds-ntf-ask,.mko').forEach(e=>e.remove())})}
    await sc.go(page);
    await page.addStyleTag({content:FREEZE});
-   await page.evaluate(()=>document.fonts&&document.fonts.ready);await page.waitForTimeout(1500);
+   // Web fonts: wait until every face in use has loaded and the set stays the same, so text is never drawn with a
+   // fallback face in one run and the web font in the next (seen once on the settings sheet under load).
+   await page.waitForFunction(async()=>{if(!document.fonts)return true;await document.fonts.ready;
+    const fams=new Set([...document.querySelectorAll('body *')].slice(0,4000).map(e=>getComputedStyle(e).fontFamily.split(',')[0].trim().replace(/["']/g,'')));
+    await Promise.all([...fams].map(f=>document.fonts.load('16px "'+f+'"').catch(()=>{})));
+    return document.fonts.status==='loaded'},null,{timeout:15000}).catch(()=>{});
+   await page.waitForTimeout(1500);
    shot=await page.screenshot({animations:'disabled',caret:'hide'});
   }catch(e){err=e.message.split('\n')[0]}
   await ctx.close();

@@ -6,6 +6,7 @@ DEEN — oyunlaştırılmış İslami öğrenme uygulaması prototipi.
 
 - **Version:** v9.9.3
 - **Entry point:** `index.html`
+> Not: Aşağıdaki eski yapı dosyaları (temel HTML ve `patches/`) artık kullanılmıyor ve `archive/` altına taşındı (Faz 1). Uygulama `index.html` + `release/v9.9.3-direct/` + `assets/` ile çalışır.
 - **Base artifact:** `DEEN_v7_7_4_AVATAR_PERSIST_WORLD_STABILITY.html`
 - **Runtime patches:** `patches/v7.7.5.js` → `patches/v7.7.6.js` → `patches/v7.7.7.js` → `patches/v7.7.8.js` → `patches/v7.7.9.js` → `patches/v7.8.0.js` → `patches/v7.8.1.js` → `patches/v7.8.2.js` → `patches/v7.8.3.js` → `patches/v7.8.4.js` → `patches/v7.8.5.js` → `patches/v7.8.6.js` → `patches/v7.8.7.js` → `patches/v7.8.8.js` → `patches/v7.8.9.js` → `patches/v7.9.0.js` → `patches/v7.9.1.js` → `patches/v7.9.2.js` → `patches/v8.0.0.js` → `patches/v8.0.1.js` → `patches/v8.0.2.js`
 - **v7.8.8 runtime assets:** `patches/v7.8.8.runtime.js`, `patches/v7.8.8.css`
