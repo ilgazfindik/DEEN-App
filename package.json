@@ -4,6 +4,11 @@
   "private": true,
   "description": "Ilnura mobile app shell (Capacitor). The game itself is the web app in this repository.",
   "scripts": {
+    "test": "node scripts/run-tests.mjs",
+    "test:all": "node scripts/run-tests.mjs --all",
+    "test:browser": "node scripts/run-tests.mjs --browser",
+    "test:visual": "node scripts/test-visual-regression.cjs",
+    "test:visual:update": "node scripts/test-visual-regression.cjs --update",
     "build:www": "node scripts/build-www.mjs",
     "cap:sync": "npm run build:www && cap sync ios",
     "cap:open:ios": "cap open ios"
