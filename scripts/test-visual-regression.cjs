@@ -3,11 +3,13 @@
      node scripts/test-visual-regression.cjs            compare (fails on a difference; writes qa/visual-diff/)
      node scripts/test-visual-regression.cjs --update   write the baseline
      --only tr-home,ar-settings   limit to some shots
+     --baseline <dir>             use (or write) another baseline folder, e.g. one made from main in CI
    A shot passes when at most 0.1 % of its pixels differ by more than a small colour tolerance (anti-aliasing). */
 const shiftClock=require('./lib/shift-clock.cjs');
 const {chromium}=require('playwright'),http=require('node:http'),fs=require('node:fs'),path=require('node:path');
 const root=path.resolve(__dirname,'..');
-const BASE=path.join(root,'qa','baseline'),DIFF=path.join(root,'qa','visual-diff');
+const argVal=n=>{const i=process.argv.indexOf(n);return i>0?process.argv[i+1]:null};
+const BASE=argVal('--baseline')?path.resolve(argVal('--baseline')):path.join(root,'qa','baseline'),DIFF=path.join(root,'qa','visual-diff');
 const UPDATE=process.argv.includes('--update');
 const onlyArg=(()=>{const i=process.argv.indexOf('--only');return i>0?process.argv[i+1].split(','):null})();
 const mime={'.html':'text/html','.js':'text/javascript','.json':'application/json','.webp':'image/webp','.png':'image/png','.jpg':'image/jpeg','.css':'text/css','.svg':'image/svg+xml','.woff2':'font/woff2','.txt':'text/plain','.mp3':'audio/mpeg','.avif':'image/avif'};

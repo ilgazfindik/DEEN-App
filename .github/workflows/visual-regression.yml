@@ -1,0 +1,45 @@
+name: Visual regression and core flows
+on:
+  pull_request:
+  workflow_dispatch:
+jobs:
+  core-flows:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    permissions: {contents: read}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: '22'}
+      - run: |
+          npm install --no-save --package-lock=false playwright@1.62.1
+          npx playwright install --with-deps chromium
+          node scripts/test-e2e-core-flows.cjs
+  visual:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    permissions: {contents: read}
+    steps:
+      - uses: actions/checkout@v4
+        with: {fetch-depth: 0}
+      - uses: actions/setup-node@v4
+        with: {node-version: '22'}
+      - run: |
+          npm install --no-save --package-lock=false playwright@1.62.1
+          npx playwright install --with-deps chromium
+      # The baseline is drawn on this same runner from the base branch, so fonts and the browser match exactly;
+      # the committed qa/baseline is for local runs and for looking at in a PR.
+      - name: Baseline from the base branch
+        run: |
+          git worktree add ../base "origin/${{ github.base_ref || 'main' }}"
+          cp scripts/test-visual-regression.cjs ../base/scripts/
+          mkdir -p ../base/scripts/lib && cp scripts/lib/shift-clock.cjs ../base/scripts/lib/
+          cd ../base && node scripts/test-visual-regression.cjs --update --baseline "$GITHUB_WORKSPACE/../vr-base"
+      - name: Compare this branch
+        run: node scripts/test-visual-regression.cjs --baseline "$GITHUB_WORKSPACE/../vr-base"
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: visual-diff
+          path: qa/visual-diff
+          if-no-files-found: ignore
