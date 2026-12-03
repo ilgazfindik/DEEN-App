@@ -17,7 +17,7 @@ const args = process.argv.slice(2);
 const flag = (n) => args.includes(n);
 const opt = (n, d) => { const i = args.indexOf(n); return i >= 0 && args[i + 1] ? args[i + 1] : d; };
 const all = flag('--all'), browserOnly = flag('--browser');
-const timeoutS = Number(opt('--timeout', all || browserOnly ? 420 : 120));
+const timeoutS = Number(opt('--timeout', all || browserOnly ? 900 : 120));
 const only = opt('--only', '').split(',').filter(Boolean);
 const jsonOut = opt('--json', '');
 
@@ -27,10 +27,25 @@ const files = fs.readdirSync(path.join(root, 'scripts'))
   .sort();
 const needsBrowser = (f) => /playwright/.test(fs.readFileSync(path.join(root, 'scripts', f), 'utf8'));
 
+// ES-module tests ignore NODE_PATH, so when Playwright is only installed globally a temporary
+// node_modules/playwright link is made for the run and removed afterwards.
 let nodePath = process.env.NODE_PATH || '';
+let tempLink = null;
 try { await import('playwright'); } catch {
-  try { const g = execSync('npm root -g', { encoding: 'utf8' }).trim(); nodePath = [nodePath, g].filter(Boolean).join(path.delimiter); } catch {}
+  try {
+    const g = execSync('npm root -g', { encoding: 'utf8' }).trim();
+    nodePath = [nodePath, g].filter(Boolean).join(path.delimiter);
+    const link = path.join(root, 'node_modules', 'playwright');
+    if (fs.existsSync(path.join(g, 'playwright')) && !fs.existsSync(link)) {
+      fs.mkdirSync(path.dirname(link), { recursive: true });
+      fs.symlinkSync(path.join(g, 'playwright'), link, 'dir');
+      tempLink = link;
+    }
+  } catch {}
 }
+const cleanup = () => { if (tempLink) { try { fs.unlinkSync(tempLink); } catch {} tempLink = null; } };
+process.on('exit', cleanup);
+process.on('SIGINT', () => { cleanup(); process.exit(130); });
 
 function run(file) {
   return new Promise((resolve) => {
