@@ -98,6 +98,16 @@ async function compare(page,aPng,bPng,diffPath){
     const fams=new Set([...document.querySelectorAll('body *')].slice(0,4000).map(e=>getComputedStyle(e).fontFamily.split(',')[0].trim().replace(/["']/g,'')));
     await Promise.all([...fams].map(f=>document.fonts.load('16px "'+f+'"').catch(()=>{})));
     return document.fonts.status==='loaded'},null,{timeout:15000}).catch(()=>{});
+   // Images: wait until every <img> and every CSS background image in use is loaded and decoded, so a slow runner
+   // never shoots a picture half-painted (seen once on the Premium sheet in CI).
+   await page.waitForFunction(async()=>{
+    const inView=r=>r.width>0&&r.height>0&&r.bottom>0&&r.right>0&&r.top<innerHeight&&r.left<innerWidth;
+    const urls=new Set();
+    for(const e of [...document.querySelectorAll('body *')].slice(0,6000)){if(!inView(e.getBoundingClientRect()))continue;const bg=getComputedStyle(e).backgroundImage;
+     if(bg&&bg!=='none')for(const m of bg.matchAll(/url\(["']?([^"')]+)["']?\)/g))urls.add(m[1])}
+    const imgs=[...document.images].filter(i=>i.src&&inView(i.getBoundingClientRect()));
+    await Promise.all([...imgs.map(i=>i.decode().catch(()=>{})),...[...urls].map(u=>{const i=new Image();i.src=u;return i.decode().catch(()=>{})})]);
+    return imgs.every(i=>i.complete)},null,{timeout:15000}).catch(()=>{});
    await page.waitForTimeout(1500);
    // Settle: take shots until two in a row are the same (counters, late images), at most 6 tries.
    shot=await page.screenshot({animations:'disabled',caret:'hide'});
