@@ -771,21 +771,6 @@ window.DEEN_GAMEPLAY_FEEL_VERSION='5.2.0';
     const footer=body.querySelector('.v5-footer-note');if(footer)footer.innerHTML='DEEN 5.4.0 · Yerel, çevrimdışı deneyim<br>XP bir dinî yeterlilik veya ibadet ölçüsü değildir.';
   };
 
-  const V540_BASE_LEAGUE=leagueView;
-  leagueView=function(){
-    V540_BASE_LEAGUE();
-    const rs=ranks(),rank=rs.findIndex(x=>!x.npc)+1,hero=$('leagueScreenBody')?.querySelector('.v5-leaguehero');
-    if(!hero)return;
-    let msg='';
-    if(rank<=5){
-      const sixth=rs[5]?.xp??0,margin=Math.max(0,state.league.xp-sixth);
-      msg=state.league.tier===TIERS.length-1?`Elmas ligindesin · İlk 5'te kal${margin?' · '+margin+' XP avantaj':''}.`:`Yükselme bölgesindesin${margin?' · '+margin+' XP avantaj':''}.`;
-    }else{
-      const fifth=rs[4]?.xp??0,need=Math.max(1,fifth-state.league.xp+1);
-      msg=`İlk 5 için yaklaşık ${need} XP daha gerekiyor.`;
-    }
-    hero.insertAdjacentHTML('beforeend',`<div class="v54-league-target">${msg}<br>Hafta yükselmesi: <b>+20 Pırıltı</b> · Yerel simülasyon</div>`);
-  };
 
   function v540DecorateLessonResult(){
     const el=$('v5ResultExtra');if(!el||el.querySelector('.v54-result-loop'))return;
