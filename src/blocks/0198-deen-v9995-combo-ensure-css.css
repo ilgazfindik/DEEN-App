@@ -1,0 +1,61 @@
+
+#deenComboMediaOverlay{
+  background:
+    radial-gradient(circle at 50% 43%,rgba(107,238,199,.22),transparent 30%),
+    rgba(2,15,22,.46)!important;
+}
+#deenComboMediaOverlay .deen9994-media{
+  width:min(80vw,340px)!important;
+  max-height:min(62vh,470px)!important;
+}
+#deenComboMediaOverlay .deen9995-ring{
+  position:absolute!important;
+  left:50%!important;
+  top:50%!important;
+  width:min(72vw,330px)!important;
+  aspect-ratio:1!important;
+  transform:translate(-50%,-50%) scale(.65)!important;
+  border-radius:50%!important;
+  border:2px solid rgba(238,200,92,.42)!important;
+  box-shadow:
+    0 0 0 14px rgba(99,231,194,.055),
+    0 0 55px rgba(99,231,194,.20),
+    inset 0 0 45px rgba(238,200,92,.08)!important;
+  animation:deen9995Ring .85s cubic-bezier(.16,.88,.25,1) both!important;
+  pointer-events:none!important;
+}
+#deenComboMediaOverlay .deen9995-spark{
+  position:absolute!important;
+  left:50%!important;
+  top:50%!important;
+  width:8px!important;
+  height:8px!important;
+  border-radius:50%!important;
+  background:#83e6ca!important;
+  box-shadow:0 0 12px rgba(131,230,202,.65)!important;
+  animation:deen9995Spark .92s cubic-bezier(.2,.8,.2,1) both!important;
+}
+#deenComboMediaOverlay .deen9995-spark:nth-of-type(even){
+  background:#f1ca61!important;
+  box-shadow:0 0 12px rgba(241,202,97,.6)!important;
+}
+#deenComboMediaOverlay .deen9995-spark.s0{--x:-128px;--y:-105px}
+#deenComboMediaOverlay .deen9995-spark.s1{--x:-70px;--y:-145px}
+#deenComboMediaOverlay .deen9995-spark.s2{--x:8px;--y:-158px}
+#deenComboMediaOverlay .deen9995-spark.s3{--x:84px;--y:-132px}
+#deenComboMediaOverlay .deen9995-spark.s4{--x:135px;--y:-72px}
+#deenComboMediaOverlay .deen9995-spark.s5{--x:145px;--y:18px}
+#deenComboMediaOverlay .deen9995-spark.s6{--x:105px;--y:105px}
+#deenComboMediaOverlay .deen9995-spark.s7{--x:20px;--y:145px}
+#deenComboMediaOverlay .deen9995-spark.s8{--x:-78px;--y:130px}
+#deenComboMediaOverlay .deen9995-spark.s9{--x:-142px;--y:54px}
+@keyframes deen9995Ring{
+  0%{opacity:0;transform:translate(-50%,-50%) scale(.55)}
+  55%{opacity:1;transform:translate(-50%,-50%) scale(1.06)}
+  100%{opacity:.72;transform:translate(-50%,-50%) scale(1)}
+}
+@keyframes deen9995Spark{
+  0%{opacity:0;transform:translate(-50%,-50%) scale(.3)}
+  18%{opacity:1}
+  100%{opacity:0;transform:translate(calc(-50% + var(--x)),calc(-50% + var(--y))) scale(1.1)}
+}

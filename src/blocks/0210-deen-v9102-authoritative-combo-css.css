@@ -1,0 +1,55 @@
+
+#deenAuthoritativeCombo{
+  position:absolute!important;
+  inset:0!important;
+  z-index:2147483100!important;
+  pointer-events:none!important;
+  overflow:hidden!important;
+  background:transparent!important;
+}
+#deenAuthoritativeCombo .deen9102-animal{
+  position:absolute!important;
+  left:50%!important;
+  top:50%!important;
+  width:min(74%,320px)!important;
+  max-height:58%!important;
+  height:auto!important;
+  object-fit:contain!important;
+  object-position:center!important;
+  transform:translate3d(-50%,95vh,0) scale(.96);
+  transform-origin:50% 100%!important;
+  opacity:1!important;
+  background:transparent!important;
+  border:0!important;
+  border-radius:0!important;
+  box-shadow:none!important;
+  image-rendering:auto!important;
+  filter:drop-shadow(0 20px 30px rgba(0,0,0,.24))!important;
+  animation:deen9102Rise .84s cubic-bezier(.16,.92,.22,1.03) forwards!important;
+  will-change:transform!important;
+}
+#deenAuthoritativeCombo.closing .deen9102-animal{
+  animation:deen9102Leave .22s ease-in forwards!important;
+}
+@keyframes deen9102Rise{
+  0%{transform:translate3d(-50%,95vh,0) scale(.96)}
+  62%{transform:translate3d(-50%,-54%,0) scale(1.035)}
+  80%{transform:translate3d(-50%,-48%,0) scale(.995)}
+  100%{transform:translate3d(-50%,-50%,0) scale(1)}
+}
+@keyframes deen9102Leave{
+  from{opacity:1;transform:translate3d(-50%,-50%,0) scale(1)}
+  to{opacity:0;transform:translate3d(-50%,-42%,0) scale(.98)}
+}
+@media(max-width:420px){
+  #deenAuthoritativeCombo .deen9102-animal{
+    width:min(78%,300px)!important;
+    max-height:56%!important;
+  }
+}
+@media(prefers-reduced-motion:reduce){
+  #deenAuthoritativeCombo .deen9102-animal,
+  #deenAuthoritativeCombo.closing .deen9102-animal{
+    animation-duration:.01ms!important;
+  }
+}

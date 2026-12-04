@@ -1,0 +1,55 @@
+
+#resultMedal.deen-result-badge-art{
+  width:118px!important;
+  height:118px!important;
+  min-width:118px!important;
+  min-height:118px!important;
+  border:0!important;
+  border-radius:0!important;
+  background-color:transparent!important;
+  background-repeat:no-repeat!important;
+  background-size:500% 200%!important;
+  box-shadow:none!important;
+  color:transparent!important;
+  padding:0!important;
+  overflow:visible!important;
+  filter:
+    saturate(1.08)
+    brightness(1.05)
+    drop-shadow(0 10px 16px rgba(0,0,0,.35))
+    drop-shadow(0 0 10px rgba(83,224,178,.13))!important;
+}
+#resultMedal.deen-result-badge-art svg,
+#resultMedal.deen-result-badge-art>*{
+  display:none!important;
+}
+
+.gf-reward-modal .gf-reward-medal.deen-reward-badge-missing{
+  width:94px!important;
+  height:94px!important;
+  border:1px dashed rgba(145,223,201,.20)!important;
+  border-radius:24px!important;
+  background:rgba(145,223,201,.035)!important;
+  box-shadow:none!important;
+  color:transparent!important;
+  position:relative!important;
+}
+.gf-reward-modal .gf-reward-medal.deen-reward-badge-missing::after{
+  content:"ROZET";
+  position:absolute;
+  inset:0;
+  display:grid;
+  place-items:center;
+  color:#91b9ae;
+  font:700 9px/1 "Manrope","Inter",system-ui,sans-serif;
+  letter-spacing:1.1px;
+}
+
+@media(max-width:390px){
+  #resultMedal.deen-result-badge-art{
+    width:104px!important;
+    height:104px!important;
+    min-width:104px!important;
+    min-height:104px!important;
+  }
+}

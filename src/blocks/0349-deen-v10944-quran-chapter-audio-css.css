@@ -1,0 +1,7 @@
+
+.deen-qchapter{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:11px;padding:10px 11px;border:1px solid rgba(103,207,181,.18);border-radius:13px;background:#08262e}
+.deen-qchapter-copy b{display:block;color:#e3f4ef;font:850 9px/1.2 Inter,system-ui,sans-serif}
+.deen-qchapter-copy small{display:block;margin-top:4px;color:#789793;font:650 7px/1.35 Inter,system-ui,sans-serif}
+.deen-qchapter-play{flex:0 0 auto;min-width:72px;min-height:38px;border:1px solid rgba(103,207,181,.28);border-radius:11px;background:#15413d;color:#a1e7d3;font:850 7.5px/1 Inter,system-ui,sans-serif}
+.deen-qchapter-play.playing{background:#44391f;color:#ead99f;border-color:rgba(204,170,83,.28)}
+.deen-qchapter-license{margin-top:6px;color:#617f7b;font:650 6.5px/1.35 Inter,system-ui,sans-serif}

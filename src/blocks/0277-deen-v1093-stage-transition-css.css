@@ -1,0 +1,108 @@
+
+/* Path tap feedback */
+#learnScreen .lp-stop.deen-stage-transition-source .lp-node,
+#learnScreen .lp-stop.deen-stage-transition-source .deen-stage-card{
+  will-change:transform,box-shadow,border-color;
+}
+#learnScreen .lp-stop.deen-stage-transition-source .lp-node{
+  animation:deenStageNodePulse .34s cubic-bezier(.2,.8,.2,1) both!important;
+  z-index:8!important;
+}
+#learnScreen .lp-stop.deen-stage-transition-source .deen-stage-card{
+  animation:deenStageCardPulse .30s ease-out both!important;
+}
+#learnScreen .lp-stop.deen-stage-transition-source::after{
+  content:"";
+  position:absolute;
+  left:var(--node-x,50%);
+  top:46px;
+  width:64px;
+  height:64px;
+  transform:translate(-50%,-50%) scale(.58);
+  border:1px solid rgba(105,242,207,.68);
+  border-radius:999px;
+  pointer-events:none;
+  z-index:7;
+  animation:deenStageRipple .40s ease-out both;
+  box-shadow:0 0 22px rgba(49,239,207,.18);
+}
+@keyframes deenStageNodePulse{
+  0%{transform:translateX(-50%) scale(1);filter:none}
+  42%{transform:translateX(-50%) scale(.94);filter:drop-shadow(0 0 4px rgba(49,239,207,.30))}
+  100%{transform:translateX(-50%) scale(1.055);filter:drop-shadow(0 0 10px rgba(49,239,207,.42))}
+}
+@keyframes deenStageCardPulse{
+  0%{transform:translateY(0);border-color:rgba(91,139,148,.17)}
+  55%{transform:translateY(-2px);border-color:rgba(105,242,207,.55);box-shadow:0 0 14px rgba(49,239,207,.10)}
+  100%{transform:translateY(0)}
+}
+@keyframes deenStageRipple{
+  0%{opacity:.78;transform:translate(-50%,-50%) scale(.55)}
+  100%{opacity:0;transform:translate(-50%,-50%) scale(1.45)}
+}
+
+/* Background recedes very slightly while entering the stage preview. */
+#learnScreen.deen-stage-transition-out .restored-learn{
+  transform:scale(.982);
+  opacity:.72;
+  transition:transform .28s cubic-bezier(.2,.8,.2,1),opacity .24s ease!important;
+  transform-origin:50% 55%;
+}
+#learnScreen.deen-stage-transition-out ~ .bottomnav{
+  opacity:.76;
+  transform:translateY(4px);
+  transition:opacity .22s ease,transform .28s cubic-bezier(.2,.8,.2,1)!important;
+}
+
+/* Existing stage preview remains authoritative; only its entrance is animated. */
+#v5Sheet.deen-stage-enter{
+  transform-origin:50% 64%;
+  animation:deenStageSheetEnter .34s cubic-bezier(.18,.86,.24,1) both!important;
+}
+#v5Sheet.deen-stage-enter::backdrop{
+  animation:deenStageBackdropEnter .30s ease-out both;
+}
+#v5Sheet.deen-stage-enter #v5SheetTitle{
+  animation:deenStageCopyEnter .30s .045s ease-out both;
+}
+#v5Sheet.deen-stage-enter #v5SheetBody{
+  animation:deenStageCopyEnter .34s .085s ease-out both;
+}
+#v5Sheet.deen-stage-enter .v5-primary{
+  animation:deenStageCtaEnter .32s .14s cubic-bezier(.2,.8,.2,1) both;
+}
+@keyframes deenStageSheetEnter{
+  0%{opacity:0;transform:translateY(16px) scale(.982)}
+  55%{opacity:1}
+  100%{opacity:1;transform:translateY(0) scale(1)}
+}
+@keyframes deenStageBackdropEnter{
+  from{background:rgba(0,9,12,.12)}
+  to{background:rgba(0,9,12,.66)}
+}
+@keyframes deenStageCopyEnter{
+  from{opacity:0;transform:translateY(8px)}
+  to{opacity:1;transform:translateY(0)}
+}
+@keyframes deenStageCtaEnter{
+  from{opacity:0;transform:translateY(7px) scale(.985)}
+  to{opacity:1;transform:translateY(0) scale(1)}
+}
+
+@media(prefers-reduced-motion:reduce){
+  #learnScreen .lp-stop.deen-stage-transition-source .lp-node,
+  #learnScreen .lp-stop.deen-stage-transition-source .deen-stage-card,
+  #learnScreen .lp-stop.deen-stage-transition-source::after,
+  #learnScreen.deen-stage-transition-out .restored-learn,
+  #learnScreen.deen-stage-transition-out ~ .bottomnav,
+  #v5Sheet.deen-stage-enter,
+  #v5Sheet.deen-stage-enter::backdrop,
+  #v5Sheet.deen-stage-enter #v5SheetTitle,
+  #v5Sheet.deen-stage-enter #v5SheetBody,
+  #v5Sheet.deen-stage-enter .v5-primary{
+    animation:none!important;
+    transition:none!important;
+    transform:none!important;
+    opacity:1!important;
+  }
+}

@@ -1,0 +1,15 @@
+
+/* Localization must not change grid/flex source order. Arabic text uses bidi isolation instead. */
+html:lang(ar),html:lang(ar) body,html:lang(ar) .phone,html:lang(ar) .screen,html:lang(ar) #v5Sheet,html:lang(ar) #v998Onboarding{direction:ltr!important}
+html:lang(ar) .bottomnav{direction:ltr!important;grid-auto-flow:column}
+html:lang(ar) .bottomnav .navbtn{direction:ltr!important}
+html:lang(ar) .bottomnav .navbtn span{direction:rtl;unicode-bidi:isolate}
+html:lang(ar) :is(h1,h2,h3,h4,p,small,label,.page-title,.brand-name,.v998-copy,.deen-quran-dashboard .deen-quran-card){unicode-bidi:plaintext}
+html:lang(ar) input:not([type="number"]),html:lang(ar) textarea{unicode-bidi:plaintext;text-align:right}
+html:lang(ar) .deen-qj2-progress,html:lang(ar) .lesson-prog{direction:ltr!important}
+html:lang(ar) #v998Onboarding .v998-copy,html:lang(ar) .deen-qj2,html:lang(ar) .v5-settings{text-align:right}
+html:lang(ar) button,html:lang(ar) input,html:lang(ar) select{font-family:"Noto Sans Arabic",Tahoma,Arial,sans-serif!important}
+html:lang(ar) .v998-copy h1{line-height:1.6;letter-spacing:0}
+html:lang(ar) .deen-ayah-translation{direction:rtl!important;text-align:right!important}
+html:lang(ar) .deen-ikhlas-arabic,html:lang(ar) .deen-mem-arabic{direction:rtl;text-align:center;unicode-bidi:isolate}
+html:lang(ar) .deen-qj2-progress{direction:ltr}

@@ -1,0 +1,16 @@
+
+#v765AvatarOverlay[data-v767='1'] .v767-quickbar{display:grid;gap:10px;margin:10px 0 14px}
+#v765AvatarOverlay[data-v767='1'] .v767-switch{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+#v765AvatarOverlay[data-v767='1'] .v767-switch button{min-height:40px;border-radius:999px;border:1px solid #28515b;background:#0f2630;color:#bcd0d4;font-size:12px;font-weight:900;letter-spacing:.3px}
+#v765AvatarOverlay[data-v767='1'] .v767-switch button.active{background:linear-gradient(180deg,#3cf0d1,#17bea9);border-color:#93ead7;color:#072124;box-shadow:0 3px 0 #0d7d73}
+#v765AvatarOverlay[data-v767='1'] .v767-filters{display:flex;gap:8px;overflow-x:auto;padding-bottom:2px;scrollbar-width:none}
+#v765AvatarOverlay[data-v767='1'] .v767-filters::-webkit-scrollbar{display:none}
+#v765AvatarOverlay[data-v767='1'] .v767-filters button{flex:0 0 auto;display:inline-flex;align-items:center;gap:6px;min-height:34px;padding:0 10px;border-radius:999px;border:1px solid #274a54;background:#102831;color:#a8bdc3;font-size:10px;font-weight:900;letter-spacing:.3px}
+#v765AvatarOverlay[data-v767='1'] .v767-filters button span{display:inline-grid;place-items:center;min-width:18px;height:18px;padding:0 5px;border-radius:999px;background:#173844;color:#d6ece7;font-size:9px}
+#v765AvatarOverlay[data-v767='1'] .v767-filters button.active{background:#163a43;color:#e8f5f2;border-color:#7bd9c7}
+#v765AvatarOverlay[data-v767='1'] .v767-filters button.active span{background:#8de1cf;color:#09302a}
+#v765AvatarOverlay[data-v767='1'] .v767-empty{padding:18px 14px;border:1px dashed #345963;border-radius:18px;background:#0d2128;text-align:center;display:grid;gap:8px;color:#cfe0e2}
+#v765AvatarOverlay[data-v767='1'] .v767-empty b{font-size:14px}
+#v765AvatarOverlay[data-v767='1'] .v767-empty small{font-size:11px;color:#9eb4ba}
+#v765AvatarOverlay[data-v767='1'] .v767-clear{min-height:38px;border-radius:12px;border:1px solid #83dfcd;background:#10353a;color:#dffaf3;font-size:11px;font-weight:900}
+#v765AvatarOverlay[data-v767='1'] .v766-summary{flex-wrap:wrap}

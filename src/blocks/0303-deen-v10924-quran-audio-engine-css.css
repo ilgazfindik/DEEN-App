@@ -1,0 +1,56 @@
+
+.deen-qaudio{
+  margin-top:13px;padding:12px;
+  border:1px solid rgba(91,151,149,.2);border-radius:15px;
+  background:#08242b
+}
+.deen-qaudio-top{
+  display:flex;align-items:center;justify-content:space-between;gap:10px
+}
+.deen-qaudio-title b{
+  display:block;color:#e8f6f2;
+  font:850 10px/1.2 var(--deen-font-ui,Inter,system-ui,sans-serif)
+}
+.deen-qaudio-title small{
+  display:block;margin-top:4px;color:#708f8d;
+  font:650 8px/1.35 var(--deen-font-ui,Inter,system-ui,sans-serif)
+}
+.deen-qaudio-play{
+  flex:0 0 auto;width:40px;height:40px;border-radius:13px;
+  border:1px solid rgba(107,215,186,.26);
+  background:linear-gradient(180deg,#176052,#10463f);
+  color:#effcf8;font-size:14px
+}
+.deen-qaudio-play[disabled]{opacity:.38}
+.deen-qaudio-status{
+  margin-top:9px;color:#7e9e9a;
+  font:700 8px/1.4 var(--deen-font-ui,Inter,system-ui,sans-serif)
+}
+.deen-qaudio-controls{
+  display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:10px
+}
+.deen-qaudio-control{
+  padding:9px;border:1px solid rgba(78,132,135,.18);
+  border-radius:12px;background:#0b2b32
+}
+.deen-qaudio-control label{
+  display:block;color:#6f908d;
+  font:750 7.5px/1.15 var(--deen-font-ui,Inter,system-ui,sans-serif)
+}
+.deen-qaudio-control select{
+  width:100%;margin-top:5px;border:0;outline:0;background:transparent;color:#dceee9;
+  font:800 9px/1.2 var(--deen-font-ui,Inter,system-ui,sans-serif)
+}
+.deen-qaudio-toggle{
+  width:100%;min-height:38px;margin-top:8px;
+  border:1px solid rgba(87,143,143,.18);border-radius:12px;
+  background:#0a2931;color:#8eada9;
+  font:800 8px/1.2 var(--deen-font-ui,Inter,system-ui,sans-serif)
+}
+.deen-qaudio-toggle.on{
+  border-color:rgba(105,212,183,.28);background:#123b3d;color:#9ce5d0
+}
+.deen-qaudio-rights{
+  margin-top:9px;color:#657f7d;
+  font:650 7px/1.4 var(--deen-font-ui,Inter,system-ui,sans-serif)
+}

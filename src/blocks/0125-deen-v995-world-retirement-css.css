@@ -1,0 +1,4 @@
+
+.bottomnav{grid-template-columns:repeat(4,minmax(0,1fr))!important}
+.bottomnav [data-screen="worldScreen"],.v7691-world-nav{display:none!important}
+#worldScreen{display:none!important;visibility:hidden!important;pointer-events:none!important}

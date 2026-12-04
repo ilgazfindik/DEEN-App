@@ -1,0 +1,33 @@
+
+/* V6.3.0 — five visible stages per unit. Existing question bank stays untouched. */
+.v630-macro-path{height:650px!important;min-height:650px!important}
+.v630-macro-path .lp-connectors{height:650px!important}
+.v630-macro-role{display:inline-flex;align-items:center;gap:6px;margin-bottom:4px;color:var(--unit-accent2);font-size:8.5px;font-weight:950;letter-spacing:.85px;text-transform:uppercase}
+.v630-macro-role::before{content:"";width:5px;height:5px;border-radius:999px;background:var(--unit-accent);box-shadow:0 0 9px color-mix(in srgb,var(--unit-accent) 48%,transparent)}
+.v630-stage-card small{line-height:1.35!important}
+.v630-stage-card .v630-progress{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:8px}
+.v630-stage-card .v630-progress b{font-size:9.5px!important;color:#b9f3e8!important;letter-spacing:.15px}
+.v630-stage-card .v630-dots{display:inline-flex;gap:5px}
+.v630-stage-card .v630-dots i{display:block;width:7px;height:7px;border-radius:999px;border:1px solid rgba(130,228,210,.24);background:rgba(255,255,255,.035)}
+.v630-stage-card .v630-dots i.done{background:linear-gradient(180deg,#8ef1dc,#38bfaa);border-color:rgba(155,255,237,.64);box-shadow:0 0 8px rgba(67,219,191,.24)}
+.v630-stage-card .v630-dots i.current{border-color:rgba(240,214,132,.7);box-shadow:0 0 9px rgba(240,214,132,.2)}
+.v630-stage-card.completed .v630-progress b,.v630-stage-card.mastered .v630-progress b{color:#e9d99f!important}
+.v630-stage-card.challenge-card .v630-progress b{color:#f1d891!important}
+.v630-macro-node .v630-num{position:absolute;right:-5px;bottom:-5px;min-width:19px;height:19px;padding:0 5px;border-radius:999px;display:grid;place-items:center;background:#09242c;border:1px solid color-mix(in srgb,var(--unit-accent) 35%,#2d4c53);color:#d5f5ee;font-size:8px;font-weight:950;box-shadow:0 5px 12px rgba(0,0,0,.2)}
+.v630-stage-card.current .v630-progress b{color:#d8fff7!important}
+.v630-lesson-progress{display:flex;align-items:center;justify-content:center;gap:10px;margin:0 auto 8px;padding:3px 10px;color:#95e8da;font-size:10px;font-weight:900;letter-spacing:.55px;text-transform:uppercase}
+.v630-lesson-progress .dots{display:flex;gap:6px}
+.v630-lesson-progress .dots i{display:block;width:8px;height:8px;border-radius:999px;border:1px solid rgba(130,228,210,.24);background:rgba(255,255,255,.04)}
+.v630-lesson-progress .dots i.done{background:#59d9c2;border-color:#a7f6e6;box-shadow:0 0 8px rgba(89,217,194,.25)}
+.v630-lesson-progress .dots i.current{border-color:#efd687;box-shadow:0 0 10px rgba(239,214,135,.22);transform:scale(1.12)}
+.v630-result-card{margin:12px 0;padding:13px;border-radius:17px;border:1px solid #2c5059;background:linear-gradient(180deg,rgba(8,36,44,.94),rgba(7,27,34,.94))}
+.v630-result-card .eyebrow{font-size:9px;color:#86aaaE;letter-spacing:.8px;margin-bottom:7px}
+.v630-result-card .row{display:flex;justify-content:space-between;gap:10px;align-items:center}
+.v630-result-card .row b{color:#f2fbf8;font-size:13px}
+.v630-result-card .row span{color:#a8c5c7;font-size:11px;text-align:right}
+.v630-result-card .bar{height:7px;border-radius:999px;background:#102d35;border:1px solid #294a52;overflow:hidden;margin-top:9px}
+.v630-result-card .bar i{display:block;height:100%;background:linear-gradient(90deg,#48d8be,#9beddb);border-radius:inherit}
+.v630-preview-list{display:grid;gap:8px;margin:12px 0}
+.v630-preview-list div{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 11px;border-radius:13px;border:1px solid #294a52;background:#0a242d;color:#cce1df;font-size:11px}
+.v630-preview-list b{color:#fff;font-size:11px}
+@media(max-width:360px){.v630-macro-path{height:635px!important;min-height:635px!important}.v630-macro-path .lp-connectors{height:635px!important}}

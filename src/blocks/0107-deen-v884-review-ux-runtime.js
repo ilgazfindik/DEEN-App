@@ -1,0 +1,41 @@
+
+(()=>{
+ if(window.__deenV884ReviewUX)return;window.__deenV884ReviewUX=true;
+ const VERSION='9.9.62-REVIEW-PHASE-EVENT-UX',BUILD='9962lifecycle1',RETRY='__deenReviewRetry';
+ let entries=0,announcements=0,last=null;
+ function getSession(){let s=null;try{s=session}catch(_){try{s=window.session}catch(__){}}return s}
+ function current(){const s=getSession();return s?.questions?.[Number(s?.index)||0]||null}
+ function masteryState(){try{return window.DEEN_WRONG_REVIEW_MASTERY?.state?.()||null}catch(_){return null}}
+ function remove(){document.querySelectorAll('.v884-review-banner,.v884-review-toast').forEach(x=>x.remove());document.querySelector('.question-frame')?.classList.remove('v884-review-mode')}
+ function toast(frame,pending){
+   if(!frame)return;frame.querySelector('.v884-review-toast')?.remove();
+   const el=document.createElement('div');el.className='v884-review-toast';
+   el.innerHTML='<b>Yanlışlarını pekiştiriyoruz</b><span>Dersi baştan almıyorsun · sadece kaçırdığın '+pending+' soru tekrar geliyor.</span>';
+   frame.append(el);announcements++;setTimeout(()=>el.remove(),1650)
+ }
+ function decorate(){
+   const s=getSession(),q=current(),frame=document.querySelector('.question-frame');
+   document.querySelectorAll('.v884-review-banner').forEach(x=>x.remove());
+   if(!s||!q||!q[RETRY]||!frame){frame?.classList.remove('v884-review-mode');return false}
+   frame.classList.add('v884-review-mode');entries++;
+   const st=masteryState(),pending=Math.max(1,Number(st?.pending)||1);
+   const banner=document.createElement('div');banner.className='v884-review-banner';
+   banner.innerHTML='<div class="v884-review-copy"><div class="v884-review-kicker">PEKİŞTİRME TURU</div><div class="v884-review-title">Yanlış yaptığın soruları tamamlıyoruz.</div></div><div class="v884-review-count">'+pending+' KALDI</div>';
+   const anchor=frame.querySelector('.qtype')||document.getElementById('qType')||frame.firstElementChild;
+   if(anchor?.parentNode===frame)frame.insertBefore(banner,anchor);else frame.prepend(banner);
+   if(!s.__v884ReviewAnnounced){s.__v884ReviewAnnounced=true;toast(frame,pending)}
+   last={at:Date.now(),pending,id:String(q?.id||q?.question_id||'')};
+   try{document.dispatchEvent(new CustomEvent('deen:review-ux:shown',{detail:{version:VERSION,build:BUILD,...last}}))}catch(_){}
+   return true
+ }
+ function onRender(){
+   requestAnimationFrame(()=>decorate());
+ }
+ function install(){
+   document.addEventListener('deen:question-rendered',onRender);
+   document.addEventListener('deen:wrong-review:mastered',()=>remove());
+   document.documentElement.dataset.deenReviewUX='ready';
+ }
+ window.DEEN_REVIEW_PHASE_UX={version:VERSION,build:BUILD,decorate,check:()=>({version:VERSION,build:BUILD,ready:true,entries,announcements,last,active:!!document.querySelector('.v884-review-banner'),eventDriven:true})};
+ install();
+})();

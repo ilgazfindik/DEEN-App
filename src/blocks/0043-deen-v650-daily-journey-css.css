@@ -1,0 +1,34 @@
+
+/* DEEN v6.5.1 — Daily Journey / retention game loop. Learning is gamified; worship is not. */
+.v650-journey{padding:20px 18px 17px!important;background:
+  radial-gradient(circle at 88% 5%,rgba(225,197,137,.13),transparent 29%),
+  linear-gradient(145deg,rgba(18,58,66,.98),rgba(10,37,47,.99))!important;border-color:#3f6870!important}
+.v650-journey .v650-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.v650-journey .v650-head .v5-kicker{color:#b8eadf}
+.v650-plan-badge{flex:0 0 auto;min-width:58px;height:36px;padding:0 10px;border:1px solid rgba(226,201,145,.27);border-radius:999px;background:rgba(48,42,27,.58);color:#f2dca5;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:900;letter-spacing:.75px}
+.v650-journey h1{font-size:29px!important;line-height:1.08!important;margin:10px 0 9px!important}
+.v650-journey>p{font-size:13px!important;line-height:1.48!important;margin:0 0 15px!important;color:#c9dbdd!important}
+.v650-steps{display:grid;gap:7px;margin:5px 0 14px;grid-template-columns:repeat(var(--v650-count,3),minmax(0,1fr))}
+.v650-step{position:relative;min-width:0;border:1px solid #34545d;border-radius:15px;background:rgba(8,31,40,.78);padding:10px 7px 9px;text-align:center;overflow:hidden}
+.v650-step:before{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;background:#29454e}
+.v650-step.done{border-color:#477970;background:rgba(14,56,53,.75)}
+.v650-step.done:before{background:#75d8bd}
+.v650-step.current{border-color:#7edbc4;box-shadow:0 0 0 1px rgba(126,219,196,.12),0 8px 22px rgba(0,0,0,.12)}
+.v650-step.current:before{background:linear-gradient(90deg,#7edbc4,#ddc88d)}
+.v650-step i{width:25px;height:25px;margin:0 auto 6px;border-radius:9px;border:1px solid #47626a;background:#102e38;display:grid;place-items:center;color:#a9bdc1;font-style:normal;font-size:10px;font-weight:900}
+.v650-step.done i{background:#1c554c;border-color:#65a997;color:#bff2e2}
+.v650-step.current i{background:#8cddc6;border-color:#a9ead7;color:#0a302a}
+.v650-step b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:9.5px;line-height:1.2;color:#eef5f2}
+.v650-step small{display:block;margin-top:3px;font-size:7.5px!important;line-height:1.2;color:#829da2}
+.v650-journey .v5-primary{margin-top:0}
+.v650-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:11px;color:#8eaaae;font-size:9px;line-height:1.3}
+.v650-foot b{color:#cfddd9;font-weight:800}
+.v650-soft{margin-top:8px;padding-top:8px;border-top:1px solid rgba(76,107,115,.35);font-size:8.5px;color:#80999e;line-height:1.4}
+.v650-result-loop{margin-top:10px;border:1px solid #35545d;border-radius:16px;background:linear-gradient(180deg,rgba(11,39,48,.92),rgba(8,29,37,.96));padding:11px 12px}
+.v650-result-loop .row{display:flex;align-items:center;justify-content:space-between;gap:10px}.v650-result-loop b{font-size:11px;color:#e8f1ed}.v650-result-loop span{font-size:10px;color:#9ee2ce;font-weight:900}
+.v650-result-loop p{margin:5px 0 0;font-size:9px;line-height:1.4;color:#91a9ad}
+.v650-mini-track{display:flex;gap:4px;margin-top:8px}.v650-mini-track i{height:4px;border-radius:99px;background:#27454d;flex:1}.v650-mini-track i.done{background:#75d8bd}.v650-mini-track i.current{background:#d8c37e}
+.v650-journey.v650-complete{border-color:#756a48!important;background:radial-gradient(circle at 85% 10%,rgba(235,209,141,.17),transparent 30%),linear-gradient(145deg,rgba(38,47,43,.98),rgba(10,37,47,.99))!important}
+.v650-journey.v650-complete .v650-plan-badge{color:#ffe6a9;border-color:#76673d;background:rgba(73,57,26,.52)}
+@media(max-width:390px){.v650-journey{padding:17px 14px 15px!important}.v650-journey h1{font-size:26px!important}.v650-step{padding:9px 5px 8px}.v650-step b{font-size:8.5px}.v650-step small{font-size:7px!important}.v650-step i{width:23px;height:23px}.v650-foot{font-size:8px}}
+@media(prefers-reduced-motion:reduce){.v650-step,.v650-step:before{transition:none!important;animation:none!important}}

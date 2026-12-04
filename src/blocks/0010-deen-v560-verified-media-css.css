@@ -1,0 +1,48 @@
+
+/* V5.6.0 — verified official-publisher media layer. Theme/path geometry untouched. */
+.deen-verified-media{
+  position:relative;
+  border:1px solid rgba(128,217,193,.28);
+  border-radius:16px;
+  background:linear-gradient(180deg,rgba(10,42,51,.94),rgba(5,28,36,.95));
+  padding:13px;
+  margin:0 0 13px;
+  box-shadow:0 10px 26px rgba(0,0,0,.16);
+  overflow:hidden;
+}
+.deen-verified-media::before{
+  content:"";position:absolute;inset:0 auto auto 0;width:100%;height:2px;
+  background:linear-gradient(90deg,transparent,#80d9c1,rgba(223,197,143,.75),transparent);
+  opacity:.8
+}
+.deen-media-head{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:10px}
+.deen-media-head b{font-size:12px;color:#e5f5f0;display:block}
+.deen-media-head small{font-size:9px;color:#91aaae;display:block;margin-top:3px;line-height:1.35}
+.deen-media-badge{
+  flex:0 0 auto;border:1px solid rgba(128,217,193,.34);background:rgba(73,137,120,.16);
+  color:#a9e5d3;border-radius:999px;padding:5px 8px;font-size:8px;font-weight:900;letter-spacing:.45px
+}
+.deen-media-frame{
+  position:relative;width:100%;aspect-ratio:16/9;border-radius:12px;overflow:hidden;
+  background:#061a21;border:1px solid #294b55
+}
+.deen-media-frame iframe{width:100%;height:100%;border:0;display:block}
+.deen-media-meta{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:9px}
+.deen-media-meta small{font-size:8.5px;color:#8da6aa;line-height:1.35}
+.deen-media-meta a{
+  color:#c7e9df;text-decoration:none;font-size:9px;font-weight:800;
+  border:1px solid #355760;border-radius:9px;padding:6px 8px;background:#0a252e;white-space:nowrap
+}
+.deen-media-offline{
+  padding:16px 12px;text-align:center;border-radius:12px;background:#081e26;border:1px dashed #38545d;
+  color:#a9bdc1;font-size:11px;line-height:1.45
+}
+.deen-media-offline b{display:block;color:#d8e6e4;margin-bottom:5px}
+.deen-media-integrity{
+  margin-top:8px;padding:8px 9px;border-radius:9px;background:rgba(223,197,143,.06);
+  border:1px solid rgba(223,197,143,.16);font-size:8.5px;line-height:1.4;color:#aeb9af
+}
+@media(max-width:360px){
+  .deen-verified-media{padding:11px}
+  .deen-media-meta{align-items:flex-start;flex-direction:column}
+}

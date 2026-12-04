@@ -1,0 +1,47 @@
+
+/*
+  The animal companion is now the only lesson presenter.
+  Legacy human/Meryem reaction avatars are hidden from the first paint,
+  including the brief post-answer frame before the compact feedback layout
+  is applied.
+*/
+#lesson .v732-reaction-avatar,
+#lesson .v732-reaction-name,
+#lesson [class*="v732-reaction-avatar"],
+#lesson [class*="v732-reaction-name"],
+#lesson .v730-presenter,
+#lesson .v730-avatar-wrap,
+#lesson .v730-avatar,
+#lesson [data-legacy-guide],
+#lesson [data-guide-avatar],
+#lesson .legacy-guide-avatar,
+#lesson .legacy-human-guide{
+  display:none!important;
+  visibility:hidden!important;
+  opacity:0!important;
+  pointer-events:none!important;
+  width:0!important;
+  min-width:0!important;
+  max-width:0!important;
+  height:0!important;
+  min-height:0!important;
+  max-height:0!important;
+  margin:0!important;
+  padding:0!important;
+  border:0!important;
+  overflow:hidden!important;
+}
+
+/* Old feedback icon/presenter column is no longer needed. */
+#lesson #feedbackIcon{
+  display:none!important;
+}
+
+/* If an old feedback card still carries the two-column presenter layout,
+   collapse it to one content column immediately. */
+#lesson .feedback-box.v732-feedback,
+#lesson .feedback-box:has(.v732-reaction-avatar),
+#lesson .feedback-box:has([class*="v732-reaction-avatar"]){
+  grid-template-columns:minmax(0,1fr)!important;
+  gap:0!important;
+}

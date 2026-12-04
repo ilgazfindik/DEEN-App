@@ -1,0 +1,8 @@
+
+.deen-ayah-translation{margin-top:10px;padding:13px 14px;border:1px solid rgba(141,205,173,.25);border-left:3px solid #83dcbd;border-radius:12px;background:linear-gradient(125deg,#17403e,#0c3036);direction:ltr;text-align:left;color:#eafaf3}
+.deen-ayah-translation strong{display:block;margin-bottom:6px;color:#a4efd3;font:850 10px/1.4 Inter,system-ui,sans-serif}
+.deen-ayah-translation p{margin:0;color:#f1faf6;font:650 13px/1.65 Inter,system-ui,sans-serif;overflow-wrap:anywhere}
+.deen-ayah-translation small{display:block;margin-top:8px;color:#b3cebf;font:650 10px/1.45 Inter,system-ui,sans-serif}
+.deen-ayah-translation a{color:#b9efdb;text-decoration:underline}
+.deen-ayah-translation-pending{border-left-color:#bf9b60}
+@media(max-width:350px){.deen-ayah-translation{padding:11px}.deen-ayah-translation p{font-size:12px}}

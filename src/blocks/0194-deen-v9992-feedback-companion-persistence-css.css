@@ -1,0 +1,13 @@
+
+#lesson .question-frame.v9945-feedback-mode .deen-character-question-row,
+#lesson .question-frame.v9945-feedback-mode .deen-character-question-avatar,
+#lesson .question-frame.v9945-feedback-mode .deen-companion-runtime-img{
+  visibility:visible!important;
+  opacity:1!important;
+}
+#lesson .question-frame.v9945-feedback-mode .deen-character-question-avatar{
+  display:grid!important;
+}
+#lesson .question-frame.v9945-feedback-mode .deen-companion-runtime-img{
+  display:block!important;
+}

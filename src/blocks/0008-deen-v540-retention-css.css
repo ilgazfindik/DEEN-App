@@ -1,0 +1,38 @@
+
+/* V5.4.0 retention layer. Learning Path geometry/theme remains untouched. */
+.v54-week-card{
+  margin:14px 0 4px;padding:16px;border:1px solid rgba(128,217,193,.23);
+  border-radius:16px;background:linear-gradient(180deg,rgba(18,48,58,.88),rgba(10,35,44,.82));
+}
+.v54-week-card .v5-row{align-items:flex-start}
+.v54-week-card strong{font-size:15px}
+.v54-week-card small{display:block;color:#adbdc3;margin-top:4px}
+.v54-week-dots{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin:13px 0 7px}
+.v54-week-dots i{
+  height:8px;border-radius:99px;background:#29454e;border:1px solid #365861;
+}
+.v54-week-dots i.on{
+  background:linear-gradient(90deg,#63cbb2,#a2e7d3);border-color:#82d9c1;
+  box-shadow:0 0 10px rgba(128,217,193,.17)
+}
+.v54-week-card.claimed{border-color:rgba(223,197,143,.38)}
+.v54-week-card.claimed .v54-week-dots i.on{background:linear-gradient(90deg,#d0b572,#f2d999);border-color:#dfc58f}
+.v54-quest-bonus{
+  margin-top:12px;padding:11px 12px;border-radius:12px;border:1px dashed #46656e;
+  background:rgba(5,24,31,.48);font-size:12px;color:#c3d0d3
+}
+.v54-quest-bonus.done{border-style:solid;border-color:#638c7f;color:#aee4d4;background:rgba(30,67,61,.38)}
+.v54-league-target{
+  margin:12px 0 0;padding:10px 12px;border-radius:12px;background:#0c242d;
+  border:1px solid #34535e;color:#c7d6d8;font-size:12px
+}
+.v54-level-reward{margin-top:12px;padding:10px 12px;border-radius:12px;background:rgba(223,197,143,.08);border:1px solid rgba(223,197,143,.24);font-size:12px;color:#dfc58f}
+.v54-result-loop{margin:12px 0 0;padding:10px 12px;border-radius:12px;border:1px solid rgba(128,217,193,.18);background:rgba(8,31,39,.52);font-size:12px;color:#b8c9cd}
+.v54-streak-next{margin-top:14px;padding:13px;border:1px solid #38545e;border-radius:14px;background:#0e2731}
+.v54-streak-next b{display:block;margin-bottom:3px}
+.v54-streak-next small{color:#afc1c5}
+.v5-quest.v54-complete{border-color:#547d71;background:rgba(30,68,60,.34)}
+.v5-quest.v54-complete b{color:#a8e2d1}
+@media(max-width:390px){
+  .v54-week-card{padding:14px}
+}

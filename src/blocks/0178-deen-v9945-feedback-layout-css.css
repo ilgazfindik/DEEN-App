@@ -1,0 +1,193 @@
+
+/*
+  v9.9.55 feedback layout:
+  - answers disappear after grading
+  - explanation is NEVER line-clamped
+  - long feedback scrolls inside its own panel
+  - Continue stays reachable at the bottom
+*/
+#lesson .question-frame.v9945-feedback-mode{
+  overflow:hidden!important;
+}
+#lesson .question-frame.v9945-feedback-mode #answerArea{
+  display:none!important;
+}
+#lesson .question-frame.v9945-feedback-mode .deen-character-question-row{
+  margin-bottom:12px!important;
+}
+#lesson .question-frame.v9945-feedback-mode .feedback{
+  display:flex!important;
+  flex-direction:column!important;
+  position:relative!important;
+  inset:auto!important;
+  width:100%!important;
+  max-width:none!important;
+  height:auto!important;
+  min-height:0!important;
+  margin:0!important;
+  padding:0!important;
+  z-index:22!important;
+  flex:0 0 auto!important;
+  overflow:visible!important;
+}
+#lesson .question-frame.v9945-feedback-mode .feedback-box{
+  position:relative!important;
+  width:100%!important;
+  height:auto!important;
+  min-height:0!important;
+  max-height:min(32vh,220px)!important;
+  flex:0 1 auto!important;
+  display:flex!important;
+  align-items:flex-start!important;
+  overflow:auto!important;
+  -webkit-overflow-scrolling:touch!important;
+  overscroll-behavior:contain!important;
+  padding:14px 46px 13px 15px!important;
+  border-radius:18px!important;
+  box-shadow:0 12px 28px rgba(0,0,0,.20)!important;
+  scrollbar-width:thin!important;
+  scrollbar-color:rgba(151,219,201,.35) transparent!important;
+}
+#lesson .question-frame.v9945-feedback-mode .feedback-box::-webkit-scrollbar{width:4px!important}
+#lesson .question-frame.v9945-feedback-mode .feedback-box::-webkit-scrollbar-thumb{
+  background:rgba(151,219,201,.32)!important;
+  border-radius:999px!important;
+}
+#lesson .question-frame.v9945-feedback-mode .feedback-box.bad{
+  border:1px solid rgba(224,113,123,.46)!important;
+  background:
+    radial-gradient(circle at 8% 15%,rgba(224,113,123,.08),transparent 30%),
+    linear-gradient(145deg,rgba(57,30,39,.97),rgba(30,26,34,.98))!important;
+}
+#lesson .question-frame.v9945-feedback-mode .feedback-box:not(.bad){
+  border:1px solid rgba(105,222,184,.46)!important;
+  background:
+    radial-gradient(circle at 8% 15%,rgba(105,222,184,.09),transparent 30%),
+    linear-gradient(145deg,rgba(13,61,52,.97),rgba(8,39,40,.98))!important;
+}
+
+/* The lesson companion already reacts, so remove the old second feedback character. */
+#lesson .question-frame.v9945-feedback-mode #feedbackIcon,
+#lesson .question-frame.v9945-feedback-mode .v732-reaction-avatar,
+#lesson .question-frame.v9945-feedback-mode .feedback-box [class*="v732-reaction"]{
+  display:none!important;
+}
+#lesson .question-frame.v9945-feedback-mode .feedback-copy{
+  min-width:0!important;
+  width:100%!important;
+  flex:1 1 auto!important;
+}
+#lesson .question-frame.v9945-feedback-mode .feedback-title{
+  margin:0!important;
+  color:#f4f8f6!important;
+  font:900 14px/1.18 "Inter",system-ui,"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif!important;
+  letter-spacing:-.08px!important;
+}
+#lesson .question-frame.v9945-feedback-mode .feedback-box.bad .feedback-title{
+  color:#ffd1d3!important;
+}
+#lesson .question-frame.v9945-feedback-mode .feedback-box:not(.bad) .feedback-title{
+  color:#b8f4de!important;
+}
+#lesson .question-frame.v9945-feedback-mode .feedback-text{
+  margin:5px 0 0!important;
+  color:#d6e3e2!important;
+  font:650 11px/1.48 "Inter",system-ui,"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif!important;
+  display:block!important;
+  max-height:none!important;
+  overflow:visible!important;
+  -webkit-line-clamp:unset!important;
+  -webkit-box-orient:initial!important;
+  white-space:normal!important;
+  overflow-wrap:anywhere!important;
+}
+#lesson .question-frame.v9945-feedback-mode .v9945-correct-answer{
+  display:flex!important;
+  align-items:flex-start!important;
+  gap:6px!important;
+  margin-top:9px!important;
+  padding:8px 9px!important;
+  border-radius:11px!important;
+  background:rgba(255,255,255,.055)!important;
+  border:1px solid rgba(255,255,255,.075)!important;
+  color:#f4e4bc!important;
+  font:850 10px/1.35 "Inter",system-ui,"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif!important;
+}
+#lesson .question-frame.v9945-feedback-mode .v9945-correct-answer span{
+  color:#9fb5b6!important;
+  font-weight:750!important;
+  flex:0 0 auto!important;
+}
+#lesson .question-frame.v9945-feedback-mode .v9945-correct-answer strong{
+  min-width:0!important;
+  overflow-wrap:anywhere!important;
+}
+#lesson .question-frame.v9945-feedback-mode .v960-feedback-speak{
+  position:absolute!important;
+  right:9px!important;
+  top:9px!important;
+  width:31px!important;
+  min-width:31px!important;
+  height:31px!important;
+  min-height:31px!important;
+  margin:0!important;
+  padding:0!important;
+  border-radius:50%!important;
+  display:grid!important;
+  place-items:center!important;
+  overflow:hidden!important;
+  font-size:0!important;
+  border:1px solid rgba(117,188,187,.32)!important;
+  background:rgba(8,45,53,.84)!important;
+  box-shadow:none!important;
+}
+#lesson .question-frame.v9945-feedback-mode .v960-feedback-speak span:first-child{
+  font-size:13px!important;
+}
+#lesson .question-frame.v9945-feedback-mode .v960-feedback-speak [data-v960-label]{
+  display:none!important;
+}
+#lesson .question-frame.v9945-feedback-mode #continueBtn{
+  width:100%!important;
+  min-height:54px!important;
+  flex:0 0 auto!important;
+  margin:10px 0 0!important;
+  border-radius:17px!important;
+  border:1px solid rgba(218,181,91,.70)!important;
+  background:linear-gradient(180deg,#aaf0da,#83ddc2)!important;
+  color:#092a31!important;
+  font:950 15px/1 "Inter",system-ui,"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif!important;
+  letter-spacing:.1px!important;
+  box-shadow:0 8px 20px rgba(73,205,173,.12)!important;
+}
+
+/* Mobile: reserve the viewport for the actual explanation instead of decorative empty space. */
+@media(max-width:499px){
+  #lesson .question-frame.v9945-feedback-mode .deen-character-question-row{
+    margin-top:clamp(10px,2.2vh,20px)!important;
+    margin-bottom:10px!important;
+    flex:0 0 auto!important;
+  }
+  #lesson .question-frame.v9945-feedback-mode .feedback{
+    min-height:0!important;
+    flex:0 0 auto!important;
+    overflow:visible!important;
+  }
+  #lesson .question-frame.v9945-feedback-mode .feedback-box{
+    max-height:min(30vh,190px)!important;
+    padding:12px 43px 12px 13px!important;
+    border-radius:16px!important;
+  }
+  #lesson .question-frame.v9945-feedback-mode .feedback-title{
+    font-size:13px!important;
+  }
+  #lesson .question-frame.v9945-feedback-mode .feedback-text{
+    font-size:10.5px!important;
+    line-height:1.48!important;
+    -webkit-line-clamp:unset!important;
+  }
+  #lesson .question-frame.v9945-feedback-mode #continueBtn{
+    min-height:52px!important;
+    margin-top:8px!important;
+  }
+}

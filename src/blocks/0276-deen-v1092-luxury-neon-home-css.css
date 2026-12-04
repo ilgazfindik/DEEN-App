@@ -1,0 +1,632 @@
+
+/* DEEN v10.9.5 — Luxury Neon Home V1.3: visibly bold phone typography. */
+/* Main-screen-only polish.
+   Typography freeze, lesson engine, onboarding, profile and mascots stay untouched. */
+#learnScreen .restored-learn{
+  background:
+    radial-gradient(circle at 50% 13%,rgba(49,239,207,.050),transparent 30%),
+    radial-gradient(circle at 82% 68%,rgba(217,188,121,.018),transparent 21%),
+    linear-gradient(180deg,#031611 0%,#02120e 52%,#010b08 100%)!important;
+}
+
+/* HEADER — quieter shell, clearer hierarchy */
+#learnScreen .restored-header{
+  padding-top:2px!important;
+}
+#learnScreen .restored-header .stats{
+  gap:7px!important;
+}
+#learnScreen .restored-header .stat{
+  min-height:47px!important;
+  border:1px solid rgba(78,183,145,.20)!important;
+  border-radius:15px!important;
+  background:linear-gradient(180deg,rgba(7,35,28,.84),rgba(4,26,21,.90))!important;
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.018),
+    0 8px 20px rgba(0,0,0,.09)!important;
+}
+#learnScreen .restored-header .stat-icon.energy{
+  color:#31efcf!important;
+  filter:drop-shadow(0 0 5px rgba(49,239,207,.20))!important;
+}
+#learnScreen .restored-header .stat-icon.star{
+  color:#d9bc79!important;
+  filter:none!important;
+}
+#learnScreen .restored-header .stat-icon.fire{
+  filter:none!important;
+}
+
+/* DAILY CARD — neon becomes the action, not the whole surface */
+#learnScreen #v5Return .v680-nba.v711-compact{
+  border:1px solid rgba(49,239,207,.24)!important;
+  border-radius:18px!important;
+  background:
+    radial-gradient(circle at 90% 0,rgba(49,239,207,.045),transparent 32%),
+    linear-gradient(180deg,rgba(9,42,33,.95),rgba(5,29,23,.985))!important;
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.018),
+    0 14px 30px rgba(0,0,0,.13)!important;
+}
+#learnScreen #v5Return .v680-nba.v711-compact .v680-badge{
+  border:1px solid rgba(217,188,121,.28)!important;
+  background:rgba(74,59,27,.28)!important;
+  color:#e5cf96!important;
+  box-shadow:none!important;
+}
+#learnScreen #v5Return .v680-nba.v711-compact .v680-kicker{
+  color:#70dbc7!important;
+  text-shadow:none!important;
+}
+#learnScreen #v5Return .v680-nba.v711-compact h1{
+  color:#f2f7f4!important;
+}
+#learnScreen #v5Return .v680-nba.v711-compact>p{
+  color:#aac0c2!important;
+}
+#learnScreen #v5Return .v680-nba.v711-compact .v680-step{
+  border:1px solid rgba(93,143,151,.24)!important;
+  background:#09291f!important;
+  box-shadow:none!important;
+}
+#learnScreen #v5Return .v680-nba.v711-compact .v680-step.current{
+  border-color:rgba(49,239,207,.66)!important;
+  background:#0d3b30!important;
+  box-shadow:0 0 0 2px rgba(49,239,207,.05),0 0 12px rgba(49,239,207,.11)!important;
+}
+#learnScreen #v5Return .v680-nba.v711-compact .v680-step.done{
+  border-color:rgba(96,188,166,.34)!important;
+  background:#11372c!important;
+}
+#learnScreen .v711-progress-copy b{
+  color:#dceae6!important;
+}
+#learnScreen .v711-progress-copy small{
+  color:#859fa1!important;
+}
+
+/* Keep the heritage neon CTA, but remove the plastic/arcade depth. */
+#learnScreen #v5Return .v680-nba.v711-compact .v680-main{
+  min-height:44px!important;
+  border:1px solid rgba(182,255,237,.30)!important;
+  border-radius:13px!important;
+  background:linear-gradient(180deg,#49e8bc 0%,#20c59c 100%)!important;
+  color:#042720!important;
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.18),
+    0 2px 0 rgba(12,111,97,.70),
+    0 0 14px rgba(49,239,207,.09)!important;
+  letter-spacing:.35px!important;
+}
+#learnScreen #v5Return .v680-nba.v711-compact .v680-main:active{
+  transform:translateY(1px)!important;
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.16),
+    0 1px 0 rgba(12,111,97,.62),
+    0 0 10px rgba(49,239,207,.08)!important;
+}
+#learnScreen #v5Return .v680-nba.v711-compact .v680-meta div{
+  border:0!important;
+  background:rgba(4,27,21,.38)!important;
+}
+#learnScreen #v5Return .v680-nba.v711-compact .v680-meta b{
+  color:#d5e5e1!important;
+}
+#learnScreen #v5Return .v680-nba.v711-compact .v680-meta small{
+  color:#789295!important;
+}
+
+/* STREAK — single quiet gold accent */
+#learnScreen .v622-streak-panel.v711-streak-strip{
+  min-height:48px!important;
+  border:1px solid rgba(217,188,121,.18)!important;
+  border-radius:14px!important;
+  background:linear-gradient(180deg,rgba(21,27,21,.88),rgba(6,29,23,.94))!important;
+  box-shadow:0 9px 22px rgba(0,0,0,.10)!important;
+}
+#learnScreen .v711-streak-fire{
+  border-color:rgba(217,188,121,.24)!important;
+  background:rgba(72,52,28,.30)!important;
+  box-shadow:none!important;
+}
+#learnScreen .v711-streak-copy b{
+  color:#eee8df!important;
+}
+#learnScreen .v711-streak-copy small{
+  color:#9d948b!important;
+}
+#learnScreen .v711-currency{
+  border-left-color:rgba(217,188,121,.10)!important;
+  background:rgba(7,31,24,.38)!important;
+  color:#d8c38d!important;
+}
+
+/* UNIT HERO — luxury neon: one controlled perimeter + luminous progress */
+#learnScreen .restored-unit .hero{
+  border:1px solid color-mix(in srgb,var(--unit-accent) 46%,#29473b)!important;
+  border-radius:20px!important;
+  background:
+    radial-gradient(circle at 82% 12%,color-mix(in srgb,var(--unit-accent) 4%,transparent),transparent 32%),
+    linear-gradient(145deg,rgba(8,40,31,.975),rgba(4,27,21,.995))!important;
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.018),
+    0 14px 32px rgba(0,0,0,.14)!important;
+}
+#learnScreen .restored-unit .hero::before{
+  opacity:.46!important;
+}
+#learnScreen .restored-unit .hero .arch{
+  opacity:.38!important;
+  border-width:1px!important;
+}
+#learnScreen .restored-unit .hero .arch::before{
+  opacity:.55!important;
+}
+#learnScreen .restored-unit .hero .crescent{
+  background:#d9bc79!important;
+  box-shadow:0 0 15px rgba(217,188,121,.22)!important;
+}
+#learnScreen .restored-unit .hero-progress{
+  border-color:rgba(94,151,129,.14)!important;
+  background:#08271f!important;
+  box-shadow:inset 0 1px 3px rgba(0,0,0,.28)!important;
+}
+#learnScreen .restored-unit .hero-progress i{
+  background:linear-gradient(90deg,#31efcf,#83f3df)!important;
+  box-shadow:0 0 8px rgba(49,239,207,.28),0 0 16px rgba(49,239,207,.10)!important;
+}
+#learnScreen .restored-unit .hero-arrow{
+  border-color:rgba(49,239,207,.28)!important;
+  background:#092d24!important;
+  color:#75e7c3!important;
+  box-shadow:none!important;
+}
+#learnScreen .restored-unit .hero-arrow:active{
+  box-shadow:0 0 12px rgba(49,239,207,.14)!important;
+}
+
+/* LEARNING PATH — only the current choice gets strong neon */
+#learnScreen .restored-path.deen-old-path .lp-link{
+  stroke:#24483b!important;
+  filter:none!important;
+}
+#learnScreen .restored-path.deen-old-path .lp-link.filled{
+  stroke:color-mix(in srgb,var(--unit-accent) 62%,#557c68)!important;
+  filter:drop-shadow(0 0 3px color-mix(in srgb,var(--unit-accent) 22%,transparent))!important;
+}
+#learnScreen .restored-path.deen-old-path .deen-path-dot{
+  opacity:.76!important;
+  filter:drop-shadow(0 0 3px color-mix(in srgb,var(--unit-accent) 30%,transparent))!important;
+}
+#learnScreen .restored-path.deen-old-path .lp-node.deen-old-node{
+  border-width:2px!important;
+  border-color:color-mix(in srgb,var(--unit-accent) 36%,#426154)!important;
+  background:
+    radial-gradient(circle at 36% 28%,color-mix(in srgb,var(--unit-accent) 12%,#173e33),#09281f 68%)!important;
+  box-shadow:
+    0 5px 0 #071d18,
+    0 9px 19px rgba(0,0,0,.17)!important;
+}
+#learnScreen .restored-path.deen-old-path .lp-node.deen-old-node.completed{
+  border-color:color-mix(in srgb,var(--unit-accent) 46%,#6c8a78)!important;
+  background:linear-gradient(145deg,#173f34,#0d3127)!important;
+  box-shadow:0 4px 0 #09231d,0 7px 16px rgba(0,0,0,.13)!important;
+}
+#learnScreen .restored-path.deen-old-path .lp-node.deen-old-node.current{
+  border-color:#b9ffec!important;
+  background:
+    radial-gradient(circle at 35% 25%,rgba(255,255,255,.16),transparent 32%),
+    linear-gradient(145deg,#67efd5,#2cc8ae)!important;
+  box-shadow:
+    0 5px 0 #20796b,
+    0 0 0 5px rgba(49,239,207,.07),
+    0 0 18px rgba(49,239,207,.30),
+    0 0 34px rgba(49,239,207,.11)!important;
+}
+#learnScreen .restored-path.deen-old-path .lp-node.deen-old-node.current .lp-symbol{
+  color:#072f29!important;
+}
+#learnScreen .restored-path.deen-old-path .lp-node.deen-old-node.locked{
+  border-color:#2c493b!important;
+  background:linear-gradient(145deg,#132c24,#0c201a)!important;
+  box-shadow:0 4px 0 #071712!important;
+  opacity:.68!important;
+}
+#learnScreen .restored-path.deen-old-path .lp-node.deen-old-node.matching:not(.locked){
+  border-color:rgba(143,121,255,.54)!important;
+  box-shadow:0 4px 0 #151b2b,0 0 13px rgba(143,121,255,.08)!important;
+}
+#learnScreen .restored-path.deen-old-path .lp-node.deen-old-node.mastered,
+#learnScreen .restored-path.deen-old-path .lp-node.deen-old-node.challenge{
+  border-color:rgba(217,188,121,.58)!important;
+  box-shadow:0 4px 0 #202c2b,0 0 13px rgba(217,188,121,.08)!important;
+}
+
+/* Stage side cards */
+#learnScreen .stage-card{
+  border:1px solid rgba(83,146,121,.18)!important;
+  background:linear-gradient(180deg,rgba(9,39,31,.94),rgba(5,29,23,.97))!important;
+  box-shadow:0 8px 20px rgba(0,0,0,.11)!important;
+}
+#learnScreen .stage-card:not(.locked):hover{
+  border-color:rgba(49,239,207,.30)!important;
+}
+#learnScreen .stage-card.challenge-card{
+  border-color:rgba(217,188,121,.26)!important;
+  box-shadow:0 8px 20px rgba(0,0,0,.11)!important;
+}
+
+/* BOTTOM NAV — cleaner floating dock, heritage neon remains active */
+#learnScreen.active ~ .bottomnav{
+  height:78px!important;
+  border-top:1px solid rgba(65,135,110,.18)!important;
+  border-radius:22px 22px 0 0!important;
+  background:rgba(3,22,17,.97)!important;
+  box-shadow:0 -12px 30px rgba(0,0,0,.18)!important;
+  backdrop-filter:blur(20px)!important;
+}
+#learnScreen.active ~ .bottomnav .navbtn{
+  color:#78958a!important;
+  text-shadow:none!important;
+}
+#learnScreen.active ~ .bottomnav .navbtn.active{
+  color:#65f6da!important;
+  background:rgba(49,239,207,.035)!important;
+  border-radius:12px!important;
+  text-shadow:0 0 10px rgba(49,239,207,.20)!important;
+}
+#learnScreen.active ~ .bottomnav .navbtn.active svg{
+  filter:drop-shadow(0 0 5px rgba(49,239,207,.20))!important;
+}
+#learnScreen.active ~ .bottomnav .navbtn.active::after{
+  width:5px!important;
+  height:5px!important;
+  box-shadow:0 0 7px rgba(49,239,207,.45)!important;
+}
+
+/* MOBILE TEXT — stronger, clearer */
+#learnScreen .restored-header .stat b{
+  color:#f2f8f4!important;
+  font-weight:900!important;
+}
+#learnScreen .restored-header .stat small{
+  color:#b9cbc3!important;
+  font-weight:600!important;
+}
+#learnScreen #v5Return .v680-nba.v711-compact .v680-kicker{
+  font-weight:800!important;
+  letter-spacing:1.15px!important;
+}
+#learnScreen #v5Return .v680-nba.v711-compact h1{
+  font-weight:700!important;
+}
+#learnScreen #v5Return .v680-nba.v711-compact>p{
+  color:#c5d4cf!important;
+  font-weight:600!important;
+}
+#learnScreen .v711-progress-copy b{
+  color:#e6f0eb!important;
+  font-weight:700!important;
+}
+#learnScreen .v711-progress-copy small{
+  color:#a5bab2!important;
+  font-weight:600!important;
+}
+#learnScreen #v5Return .v680-nba.v711-compact .v680-meta b{
+  color:#e4eee9!important;
+  font-weight:900!important;
+}
+#learnScreen #v5Return .v680-nba.v711-compact .v680-meta small{
+  color:#9fb5ad!important;
+  font-weight:600!important;
+}
+#learnScreen .v711-streak-copy b{
+  font-weight:900!important;
+}
+#learnScreen .v711-streak-copy small{
+  color:#b1a79d!important;
+  font-weight:600!important;
+}
+#learnScreen .v711-currency{
+  font-weight:900!important;
+}
+#learnScreen .restored-unit .hero .eyebrow{
+  color:#76e5c4!important;
+  font-weight:900!important;
+}
+#learnScreen .restored-unit .hero h1{
+  color:#f4f8f4!important;
+  font-weight:900!important;
+}
+#learnScreen .restored-unit .hero p{
+  color:#c9d9d1!important;
+  font-weight:600!important;
+}
+#learnScreen .restored-unit .hero-count,
+#learnScreen .restored-unit .lp-progress span,
+#learnScreen .restored-unit .lp-mastery{
+  color:#bfd0c8!important;
+  font-weight:700!important;
+}
+#learnScreen .stage-card strong{
+  color:#eef5f0!important;
+  font-weight:900!important;
+}
+#learnScreen .stage-card small{
+  color:#b1c5bc!important;
+  font-weight:600!important;
+}
+#learnScreen .restored-path .lp-label strong,
+#learnScreen .restored-path.deen-old-path .lp-label strong{
+  color:#edf5f0!important;
+  font-weight:900!important;
+}
+#learnScreen .restored-path .lp-label small,
+#learnScreen .restored-path.deen-old-path .lp-label small{
+  color:#adc2b9!important;
+  font-weight:600!important;
+}
+#learnScreen.active ~ .bottomnav .navbtn{
+  font-weight:700!important;
+}
+#learnScreen.active ~ .bottomnav .navbtn.active{
+  font-weight:900!important;
+}
+
+/* STRONG READABILITY V2 — phone-first */
+/* Keep important text comfortably readable on a real 360–430px phone. */
+#learnScreen #v5Return .v680-nba.v711-compact .v680-kicker{
+  font-size:11.5px!important;
+  line-height:1.3!important;
+  font-weight:900!important;
+  letter-spacing:1.15px!important;
+  color:#8af0cf!important;
+}
+#learnScreen #v5Return .v680-nba.v711-compact h1{
+  font-size:24px!important;
+  line-height:1.16!important;
+  font-weight:900!important;
+  letter-spacing:-.35px!important;
+  color:#f7faf8!important;
+}
+#learnScreen #v5Return .v680-nba.v711-compact>p{
+  font-size:14px!important;
+  line-height:1.55!important;
+  font-weight:800!important;
+  color:#d5e2dc!important;
+  -webkit-line-clamp:3!important;
+}
+#learnScreen .v711-progress-copy b{
+  font-size:12.5px!important;
+  line-height:1.3!important;
+  font-weight:900!important;
+  color:#f0f6f2!important;
+}
+#learnScreen .v711-progress-copy small{
+  font-size:11px!important;
+  line-height:1.35!important;
+  font-weight:800!important;
+  color:#c4d4cd!important;
+}
+#learnScreen #v5Return .v680-nba.v711-compact .v680-meta b{
+  font-size:11px!important;
+  line-height:1.25!important;
+  font-weight:900!important;
+  color:#edf4f0!important;
+}
+#learnScreen #v5Return .v680-nba.v711-compact .v680-meta small{
+  font-size:10.5px!important;
+  line-height:1.25!important;
+  font-weight:800!important;
+  color:#baccc4!important;
+}
+
+/* Header labels */
+#learnScreen .restored-header .stat b,
+#learnScreen .restored-header .stat strong{
+  font-size:16px!important;
+  line-height:1.05!important;
+  font-weight:900!important;
+  color:#f6faf7!important;
+}
+#learnScreen .restored-header .stat small{
+  font-size:11.5px!important;
+  line-height:1.2!important;
+  font-weight:800!important;
+  color:#d0ded8!important;
+}
+
+/* Streak strip */
+#learnScreen .v711-streak-copy b{
+  font-size:12px!important;
+  line-height:1.25!important;
+  font-weight:900!important;
+  color:#f4eee7!important;
+}
+#learnScreen .v711-streak-copy small{
+  font-size:11px!important;
+  line-height:1.3!important;
+  font-weight:700!important;
+  color:#c9beb1!important;
+}
+#learnScreen .v711-currency{
+  font-size:11px!important;
+  font-weight:900!important;
+}
+
+/* Unit card */
+#learnScreen .restored-unit .hero .eyebrow{
+  font-size:12px!important;
+  line-height:1.3!important;
+  font-weight:900!important;
+  letter-spacing:1.15px!important;
+  color:#85efcc!important;
+}
+#learnScreen .restored-unit .hero h1{
+  font-size:31px!important;
+  line-height:1.08!important;
+  font-weight:900!important;
+  letter-spacing:-.55px!important;
+  color:#f7faf7!important;
+}
+#learnScreen .restored-unit .hero p{
+  font-size:14.5px!important;
+  line-height:1.58!important;
+  font-weight:700!important;
+  color:#dce7e1!important;
+}
+#learnScreen .restored-unit .hero-count,
+#learnScreen .restored-unit .lp-progress span,
+#learnScreen .restored-unit .lp-mastery{
+  font-size:12.5px!important;
+  line-height:1.3!important;
+  font-weight:800!important;
+  color:#dbe6e0!important;
+}
+
+/* Learning path text cards */
+#learnScreen .stage-card strong{
+  font-size:14.5px!important;
+  line-height:1.28!important;
+  font-weight:900!important;
+  color:#f5f9f6!important;
+}
+#learnScreen .stage-card small{
+  font-size:11.5px!important;
+  line-height:1.38!important;
+  font-weight:800!important;
+  color:#cbdad3!important;
+}
+#learnScreen .restored-path .lp-label strong,
+#learnScreen .restored-path.deen-old-path .lp-label strong{
+  font-size:14px!important;
+  line-height:1.3!important;
+  font-weight:900!important;
+  color:#f3f8f4!important;
+}
+#learnScreen .restored-path .lp-label small,
+#learnScreen .restored-path.deen-old-path .lp-label small{
+  font-size:11.5px!important;
+  line-height:1.4!important;
+  font-weight:800!important;
+  color:#c7d8d0!important;
+}
+#learnScreen .restored-path.deen-old-path .lp-now{
+  font-size:10.5px!important;
+  line-height:1.15!important;
+  font-weight:900!important;
+  letter-spacing:.50px!important;
+}
+
+/* Bottom nav: labels remain legible even in Safari browser chrome. */
+#learnScreen.active ~ .bottomnav .navbtn{
+  font-size:12px!important;
+  line-height:1.2!important;
+  font-weight:800!important;
+  color:#a5bab2!important;
+}
+#learnScreen.active ~ .bottomnav .navbtn.active{
+  font-weight:900!important;
+  color:#69f2cf!important;
+}
+
+/* Compact phones: preserve readability rather than shrinking back to legacy 7–9px. */
+@media(max-width:390px){
+  #learnScreen #v5Return .v680-nba.v711-compact h1{
+    font-size:22px!important;
+  }
+  #learnScreen #v5Return .v680-nba.v711-compact>p{
+    font-size:13px!important;
+  }
+  #learnScreen .v711-progress-copy b{font-size:11.5px!important}
+  #learnScreen .v711-progress-copy small{font-size:10.5px!important}
+  #learnScreen #v5Return .v680-nba.v711-compact .v680-meta b{font-size:10.5px!important}
+  #learnScreen #v5Return .v680-nba.v711-compact .v680-meta small{font-size:10px!important}
+  #learnScreen .restored-unit .hero h1{font-size:28px!important}
+  #learnScreen .restored-unit .hero p{font-size:13.5px!important}
+  #learnScreen .stage-card strong{font-size:13.5px!important}
+  #learnScreen .stage-card small{font-size:11px!important}
+  #learnScreen .restored-path .lp-label strong,
+  #learnScreen .restored-path.deen-old-path .lp-label strong{font-size:13px!important}
+  #learnScreen .restored-path .lp-label small,
+  #learnScreen .restored-path.deen-old-path .lp-label small{font-size:11px!important}
+  #learnScreen.active ~ .bottomnav .navbtn{font-size:11.5px!important}
+}
+
+/* BOLD RENDER ASSIST */
+/* Very small stroke compensates for thin mobile antialiasing without changing layout. */
+#learnScreen .restored-header .stat b,
+#learnScreen .restored-header .stat small,
+#learnScreen #v5Return .v680-kicker,
+#learnScreen #v5Return .v680-nba.v711-compact>p,
+#learnScreen .v711-progress-copy b,
+#learnScreen .v711-progress-copy small,
+#learnScreen #v5Return .v680-meta b,
+#learnScreen #v5Return .v680-meta small,
+#learnScreen .v711-streak-copy b,
+#learnScreen .v711-streak-copy small,
+#learnScreen .restored-unit .hero .eyebrow,
+#learnScreen .restored-unit .hero p,
+#learnScreen .restored-unit .hero-count,
+#learnScreen .restored-unit .lp-progress span,
+#learnScreen .restored-unit .lp-mastery,
+#learnScreen .stage-card strong,
+#learnScreen .stage-card small,
+#learnScreen .restored-path .lp-label strong,
+#learnScreen .restored-path .lp-label small,
+#learnScreen.active ~ .bottomnav .navbtn{
+  -webkit-text-stroke:.14px currentColor!important;
+  text-rendering:geometricPrecision!important;
+}
+#learnScreen #v5Return .v680-nba.v711-compact h1,
+#learnScreen .restored-unit .hero h1{
+  -webkit-text-stroke:.20px currentColor!important;
+}
+
+/* Keep touch response premium and restrained */
+#learnScreen .restored-header .stat,
+#learnScreen .restored-unit .hero-arrow,
+#learnScreen .stage-card,
+#learnScreen.active ~ .bottomnav .navbtn{
+  transition:border-color .16s ease,background .16s ease,box-shadow .16s ease,transform .12s ease!important;
+}
+
+@media(max-width:390px){
+  #learnScreen .restored-header .stat{
+    min-width:57px!important;
+  }
+  #learnScreen #v5Return .v680-nba.v711-compact{
+    border-radius:17px!important;
+  }
+  #learnScreen .restored-unit .hero{
+    border-radius:19px!important;
+  }
+}
+
+@media(prefers-reduced-motion:reduce){
+  #learnScreen .restored-header .stat,
+  #learnScreen .restored-unit .hero-arrow,
+  #learnScreen .stage-card,
+  #learnScreen.active ~ .bottomnav .navbtn{
+    transition:none!important;
+  }
+}
+
+/* HOME META BOLD FIX */
+#learnScreen #v5Return .v680-nba.v711-compact .v680-meta b,
+#learnScreen #v5Return .v680-nba.v711-compact .v680-meta small{
+  font-family:var(--deen-font-ui)!important;
+  font-weight:900!important;
+  line-height:1!important;
+  -webkit-text-stroke:.16px currentColor!important;
+  text-rendering:geometricPrecision!important;
+}
+#learnScreen #v5Return .v680-nba.v711-compact .v680-meta b{
+  font-size:11.5px!important;
+  color:#f7fbf8!important;
+}
+#learnScreen #v5Return .v680-nba.v711-compact .v680-meta small{
+  font-size:10.5px!important;
+  color:#dce7e1!important;
+  letter-spacing:.05px!important;
+}

@@ -1,0 +1,24 @@
+
+#v998Onboarding[data-step="3"] .v998-animal .emoji{
+  display:block!important;
+  position:absolute!important;
+  left:50%!important;
+  top:21px!important;
+  transform:translateX(-50%)!important;
+  z-index:2!important;
+  font-size:54px!important;
+  opacity:.9!important;
+}
+#v998Onboarding[data-step="3"][data-hq-atlas-ready="1"] .v998-animal .emoji{
+  display:none!important;
+}
+#v998Onboarding[data-step="3"] .v998-animal:before{
+  background-size:200% 300%!important;
+  background-repeat:no-repeat!important;
+}
+#v998Onboarding[data-step="3"] .v998-animal[data-animal="lion"]:before{background-position:0 0!important}
+#v998Onboarding[data-step="3"] .v998-animal[data-animal="wolf"]:before{background-position:100% 0!important}
+#v998Onboarding[data-step="3"] .v998-animal[data-animal="owl"]:before{background-position:0 50%!important}
+#v998Onboarding[data-step="3"] .v998-animal[data-animal="turtle"]:before{background-position:100% 50%!important}
+#v998Onboarding[data-step="3"] .v998-animal[data-animal="eagle"]:before{background-position:0 100%!important}
+#v998Onboarding[data-step="3"] .v998-animal[data-animal="cat"]:before{background-position:100% 100%!important}

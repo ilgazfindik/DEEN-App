@@ -1,0 +1,69 @@
+
+/* All previous celebration overlays are retired. */
+#deenStreakOverlay,
+#deenComboMediaOverlay,
+#deenComboWebmOverlay,
+#deenComboCanvasOverlay,
+#deenSingleCompanionCombo,
+#deenAuthoritativeCombo{
+  display:none!important;
+}
+
+#deenDirectComboRise{
+  position:absolute!important;
+  inset:0!important;
+  z-index:2147483200!important;
+  pointer-events:none!important;
+  overflow:hidden!important;
+  background:transparent!important;
+}
+
+#deenDirectComboRise .deen9103-animal{
+  position:absolute!important;
+  left:50%!important;
+  top:52%!important;
+  width:min(82%,360px)!important;
+  height:auto!important;
+  max-height:68%!important;
+  object-fit:contain!important;
+  object-position:center!important;
+  border:0!important;
+  border-radius:0!important;
+  box-shadow:none!important;
+  background:transparent!important;
+  opacity:1!important;
+  transform:translate3d(-50%,calc(50vh + 240px),0) scale(.96);
+  transform-origin:50% 100%!important;
+  filter:drop-shadow(0 22px 32px rgba(0,0,0,.24))!important;
+  animation:deen9103Rise .82s cubic-bezier(.16,.92,.22,1.03) forwards!important;
+  will-change:transform!important;
+}
+
+#deenDirectComboRise.closing .deen9103-animal{
+  animation:deen9103Out .20s ease-in forwards!important;
+}
+
+@keyframes deen9103Rise{
+  0%{
+    transform:translate3d(-50%,calc(50vh + 240px),0) scale(.96);
+  }
+  60%{
+    transform:translate3d(-50%,-55%,0) scale(1.04);
+  }
+  80%{
+    transform:translate3d(-50%,-47%,0) scale(.995);
+  }
+  100%{
+    transform:translate3d(-50%,-50%,0) scale(1);
+  }
+}
+@keyframes deen9103Out{
+  from{opacity:1;transform:translate3d(-50%,-50%,0) scale(1)}
+  to{opacity:0;transform:translate3d(-50%,-42%,0) scale(.98)}
+}
+@media(max-width:420px){
+  #deenDirectComboRise .deen9103-animal{
+    width:min(82%,315px)!important;
+    max-height:62%!important;
+  }
+}

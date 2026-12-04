@@ -1,0 +1,12 @@
+
+.v996-age-grid,.v996-animal-grid{display:grid;grid-template-columns:repeat(1,minmax(0,1fr));gap:9px;margin:13px 0}
+.v996-age{width:100%;min-height:72px;border:1px solid #36545d;border-radius:16px;background:#0d2831;color:#e7f1ef;padding:13px 14px;text-align:left;display:grid;grid-template-columns:40px 1fr auto;gap:11px;align-items:center}
+.v996-age.selected{border-color:#8cddc6;background:#16383c;box-shadow:inset 0 0 0 1px rgba(140,221,198,.14)}
+.v996-age .ico{width:40px;height:40px;border:1px solid #48636a;border-radius:13px;background:#122f37;display:grid;place-items:center;font-size:20px}
+.v996-age b{display:block;font-size:14px}.v996-age small{display:block;margin-top:3px;color:#a9bdc0;font-size:10px;line-height:1.35}.v996-age strong{color:#9fe2cf;font-size:16px}
+.v996-animal-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.v996-animal{border:1px solid #31535a;background:#0d2831;color:#e8f5f1;border-radius:16px;padding:13px 9px;text-align:center;min-height:118px;display:grid;place-items:center;align-content:center;gap:4px}
+.v996-animal.selected{border-color:#8bdcc6;background:#123a3d;box-shadow:0 0 0 2px rgba(139,220,198,.11)}
+.v996-animal .emoji{font-size:42px;line-height:1}.v996-animal b{font-size:13px}.v996-animal small{font-size:9px;color:#9fb9b8;letter-spacing:.25px;text-transform:uppercase}
+.v996-note{margin:8px 0 2px;color:#9eb4b7;font-size:10px;line-height:1.5}
+@media(max-width:380px){.v996-animal{min-height:108px}.v996-animal .emoji{font-size:38px}}

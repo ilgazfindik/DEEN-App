@@ -1,0 +1,29 @@
+
+.deen-qia-nav{display:flex;gap:6px;overflow-x:auto;margin:2px 0 13px;padding:2px 0 4px;scrollbar-width:none}.deen-qia-nav::-webkit-scrollbar{display:none}
+.deen-qia-nav button{flex:0 0 auto;min-height:34px;padding:0 11px;border:1px solid rgba(83,139,141,.2);border-radius:999px;background:#092730;color:#789795;font:800 8px/1 var(--deen-font-ui,Inter,system-ui,sans-serif)}
+.deen-qia-nav button:first-child{border-color:rgba(103,216,184,.28);background:#123a3c;color:#9be2ce}
+.deen-qia-section{display:grid;gap:9px;margin:0 0 15px;scroll-margin-top:14px}
+.deen-qia-section-head{display:flex;align-items:flex-end;justify-content:space-between;gap:10px;padding:0 2px}
+.deen-qia-section-head span{min-width:0}.deen-qia-section-head h2{margin:0;color:#edf9f6;font:900 14px/1.15 var(--deen-font-ui,Inter,system-ui,sans-serif);letter-spacing:-.01em}
+.deen-qia-section-head p{margin:4px 0 0;color:#718f8d;font:650 8px/1.4 var(--deen-font-ui,Inter,system-ui,sans-serif)}
+.deen-qia-section-head em{flex:0 0 auto;max-width:48%;padding:6px 8px;border:1px solid rgba(89,148,148,.17);border-radius:999px;background:#09262e;color:#7fa19d;font:800 7.5px/1 var(--deen-font-ui,Inter,system-ui,sans-serif);font-style:normal;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.deen-qia-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.deen-qia-action{min-width:0;min-height:82px;padding:12px;border:1px solid rgba(82,139,141,.2);border-radius:16px;background:linear-gradient(160deg,#0d2e35,#09262e);color:#e9f7f4;text-align:left;box-shadow:inset 0 1px rgba(255,255,255,.018)}
+.deen-qia-action.primary{border-color:rgba(104,213,184,.29);background:radial-gradient(circle at 100% 0%,rgba(99,219,184,.09),transparent 40%),linear-gradient(160deg,#12383b,#09282f)}
+.deen-qia-action.warn{border-color:rgba(220,165,101,.23);background:radial-gradient(circle at 100% 0%,rgba(222,161,93,.08),transparent 42%),linear-gradient(160deg,#123034,#09272f)}
+.deen-qia-action:active{transform:scale(.99)}
+.deen-qia-action i{width:29px;height:29px;display:grid;place-items:center;margin-bottom:8px;border:1px solid rgba(103,204,178,.17);border-radius:10px;background:#11353a;color:#91dbc6;font-style:normal;font-size:11px;font-weight:850}
+.deen-qia-action.warn i{border-color:rgba(220,165,101,.18);color:#ddb27f}
+.deen-qia-action b{display:block;overflow:hidden;color:#edf9f6;font:850 10px/1.2 var(--deen-font-ui,Inter,system-ui,sans-serif);white-space:nowrap;text-overflow:ellipsis}
+.deen-qia-action small{display:block;margin-top:4px;color:#73928f;font:650 7.7px/1.35 var(--deen-font-ui,Inter,system-ui,sans-serif)}
+.deen-qia-today .deen-quran-hero{margin:0}.deen-qia-today .deen-quran-today-grid{margin:0}
+.deen-qia-today .deen-qdc,.deen-qia-today .deen-qreward-daily{margin:0}
+.deen-qia-play [data-qarena-hub]{margin:0}.deen-qia-play .deen-qarena-hub-head{display:none}
+.deen-qia-progress .deen-quran-overview{margin:0}
+.deen-qia-progress .deen-quran-note{margin:2px 0 0}
+.deen-quran-dashboard>.deen-quran-section-title,.deen-quran-dashboard>.deen-quran-quick{display:none!important}
+.deen-quran-dashboard .deen-quran-quick.deen-qia-legacy-quick{display:none!important}
+.deen-qia-coverage{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 11px;border:1px solid rgba(80,134,138,.16);border-radius:13px;background:rgba(7,29,37,.68)}
+.deen-qia-coverage span{color:#7a9996;font:700 8px/1.35 var(--deen-font-ui,Inter,system-ui,sans-serif)}
+.deen-qia-coverage b{color:#9bdcca;font:850 8px/1 var(--deen-font-ui,Inter,system-ui,sans-serif);white-space:nowrap}
+@media(max-width:360px){.deen-qia-actions{gap:6px}.deen-qia-action{padding:10px;min-height:78px}.deen-qia-section-head em{max-width:44%}}
