@@ -4,6 +4,7 @@
      node scripts/test-visual-regression.cjs --update   write the baseline
      --only tr-home,ar-settings   limit to some shots
      --baseline <dir>             use (or write) another baseline folder, e.g. one made from main in CI
+     --viewport 375x667           another phone size (use with --baseline: qa/baseline is 393x852)
    A shot passes when at most 0.1 % of its pixels differ by more than a small colour tolerance (anti-aliasing). */
 const shiftClock=require('./lib/shift-clock.cjs');
 const {chromium}=require('playwright'),http=require('node:http'),fs=require('node:fs'),path=require('node:path');
@@ -11,6 +12,7 @@ const root=path.resolve(__dirname,'..');
 const argVal=n=>{const i=process.argv.indexOf(n);return i>0?process.argv[i+1]:null};
 const BASE=argVal('--baseline')?path.resolve(argVal('--baseline')):path.join(root,'qa','baseline'),DIFF=path.join(root,'qa','visual-diff');
 const UPDATE=process.argv.includes('--update');
+const VIEW=(()=>{const v=(argVal('--viewport')||'393x852').split('x').map(Number);return{width:v[0],height:v[1]}})();
 const onlyArg=(()=>{const i=process.argv.indexOf('--only');return i>0?process.argv[i+1].split(','):null})();
 const mime={'.html':'text/html','.js':'text/javascript','.json':'application/json','.webp':'image/webp','.png':'image/png','.jpg':'image/jpeg','.css':'text/css','.svg':'image/svg+xml','.woff2':'font/woff2','.txt':'text/plain','.mp3':'audio/mpeg','.avif':'image/avif'};
 const server=http.createServer((req,res)=>{let p=path.join(root,decodeURIComponent(req.url.split('?')[0]));if(p.endsWith('/'))p+='index.html';
@@ -79,7 +81,7 @@ async function compare(page,aPng,bPng,diffPath){
  const results=[];
  for(const lang of ['tr','en','ar'])for(const sc of SCREENS){
   const name=lang+'-'+sc.id;if(onlyArg&&!onlyArg.includes(name))continue;
-  const ctx=await browser.newContext({viewport:{width:393,height:852},deviceScaleFactor:1,serviceWorkers:'block',reducedMotion:'reduce',locale:lang==='ar'?'ar':lang==='en'?'en-GB':'tr-TR',timezoneId:'Europe/Istanbul',userAgent:sc.native?IPHONE:undefined});
+  const ctx=await browser.newContext({viewport:VIEW,deviceScaleFactor:1,serviceWorkers:'block',reducedMotion:'reduce',locale:lang==='ar'?'ar':lang==='en'?'en-GB':'tr-TR',timezoneId:'Europe/Istanbul',userAgent:sc.native?IPHONE:undefined});
   await ctx.addInitScript(shiftClock,NOW.getTime());
   await ctx.addInitScript(seed,[lang,sc.onboarded!==false,!!sc.native]);
   const page=await ctx.newPage();const errors=[];page.on('pageerror',e=>errors.push(e.message));
