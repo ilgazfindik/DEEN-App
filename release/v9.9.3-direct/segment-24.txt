@@ -230,7 +230,7 @@
 <script id="deen-v950-age-profiles-js">
 (() => {
  if(window.__deenV950AgeProfiles)return;window.__deenV950AgeProfiles=true;
- const VERSION='9.5.0-U01-AGE-PROFILES',BUILD='950age1',ONBOARDING_VERSION=3;
+ const VERSION='9.5.0-U01-AGE-PROFILES',BUILD='950age1';
  const TARGETS=['U01-S01','U01-S02','U01-S03','U01-S04','U01-S05','U01-S06','U01-S07'];
  const PROFILES={
   child:{key:'child',label:'Çocuk',range:'8–12',icon:'🌱',desc:'Kısa cümleler, net yönlendirme ve daha sade geri bildirim.'},
@@ -351,20 +351,6 @@
  function injectSettings(){
   const body=document.getElementById('v5SheetBody');if(!body||body.querySelector('.v950-settings-profile'))return false;const p=meta();const group=document.createElement('div');group.className='v690-setting-group v950-settings-profile';group.innerHTML=`<small>ANLATIM PROFİLİ</small><p class="v950-setting-note">Soruların ve geri bildirimlerin dili seçilen yaş grubuna göre ayarlanır.</p><button type="button" class="v950-learning-profile"><div><span>AKTİF PROFİL</span><b>${p.icon} ${p.label} · ${p.range}</b></div><strong>Değiştir →</strong></button>`;group.querySelector('button').onclick=openPicker;body.prepend(group);return true
  }
- function policyCard(){return '<div class="v690-policy-card"><span class="v690-safety-pill">ORTAK TEMEL ÖNCE</span><b>Başlangıçta mezhep seçimi istenmez.</b><p>DEEN önce mezheplerin ortak çekirdeğini öğretir. Mezhep-hassas içerikler başka geçerli bir görüşü yanlış diye puanlamaz ve uzman incelemesi önceliğini korur.</p></div><div class="v690-policy-card gold"><b>Dinî içerik ödeme duvarının arkasında değildir.</b><p>Üniteler, finaller, Smart Review ve U03 resmî medya içeriği Free kullanıcılar için erişilebilir kalır. Premium yalnız kullanım konforu sağlar.</p></div>'}
- const BASE_ONBOARD=window.onboarding;
- window.onboarding=function(step=0){
-  ensure();const titles=['Her gün, biraz daha öğren.','Sana nasıl anlatalım?','Kendine zaman ayır.','Küçük hedef, güçlü ritim.','Öğrenme döngünü tanı.','Ortak temel, açık erişim.'];let b='';
-  if(step===0)b='<div class="v5-onboardmark">◇</div><p class="v5-onboardintro">İslam’ı öğrenmenin<br>günlük yolu.</p><p>Kısa derslerle öğren, aktif hatırlamayla güçlendir ve kendi hızında ilerle.</p><div class="v690-onboard-note">İçerikler kaynak notlarıyla hazırlanır ancak dinî uzman incelemesi henüz tamamlanmış değildir. DEEN, uzman fetvası veya dinî danışmanlık yerine geçmez.</div>';
-  if(step===1)b='<p>Yaşını yazmana gerek yok. Sana en rahat gelen anlatım biçimini seç.</p>'+pickerMarkup();
-  if(step===2)b='<p>Günde ne kadar zaman ayırmak istersin?</p>'+[5,10,15].map(n=>list(n+' dakika',`state.minutes=${n};onboarding(2)`,state.minutes===n?'✓':'○',state.minutes===n?'selected':'')).join('');
-  if(step===3)b='<p>Günlük hedef, öğrenme ritmini düzenler. İbadetler bu hedefe dahil edilmez ve puanlanmaz.</p>'+[[1,'Hafif'],[2,'Normal'],[3,'Yoğun']].map(([n,t])=>list(t+' · '+n+' mini ders',`state.dailyGoal=${n};onboarding(3)`,state.dailyGoal===n?'✓':'○',state.dailyGoal===n?'selected':'')).join('');
-  if(step===4)b='<div class="v5-learningloop"><p><b>01 · Öğren</b><br>Temel bilgiyi güvenli biçimde tanı.</p><p><b>02 · Anla & uygula</b><br>Kavramları ayır ve günlük durumlarda kullan.</p><p><b>03 · Hatırla & ustalaş</b><br>Aktif tekrar ve challenge ile pekiştir.</p></div><p>Ödüller yalnız öğrenme davranışını destekler; dinî değer veya ibadet sevabı ölçmez.</p>';
-  if(step===5)b=policyCard()+'<div class="v690-access"><b>Free:</b> 15 ünite + finaller + Smart Review + resmî U03 medya erişimi.<br><b>Premium:</b> ∞ enerji + gelişmiş analiz + reklamsız/konforlu kullanım + kozmetik görünüm.</div>';
-  const dots=[0,1,2,3,4,5].map(i=>`<i class="${i===step?'active':''}"></i>`).join('');
-  sheet(titles[step],'<div class="v5-onboarddots">'+dots+'</div>'+b+primary(step===5?'Yolculuğa başla →':'Devam et →',step===5?'finishOnboarding()':`onboarding(${step+1})`)+(step?list('← Geri',`onboarding(${step-1})`,''):''));
- };
- window.finishOnboarding=function(){ensure();state.onboarded=true;state.onboardingVersion=ONBOARDING_VERSION;saveState();closeSheet();updateUI();try{scrollToCurrent('U01')}catch(_){}};
  document.addEventListener('deen:settings-rendered',()=>{try{injectSettings()}catch(e){console.warn('V9.5 settings',e)}});
  document.addEventListener('deen:profile-rendered',()=>{try{injectProfileCard()}catch(e){console.warn('V9.5 profile',e)}});
  document.addEventListener('deen:question-rendered',event=>{
