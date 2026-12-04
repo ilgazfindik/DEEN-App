@@ -1,0 +1,5 @@
+
+.deen-qaudio-play[data-smart-audio="1"]{cursor:pointer!important;opacity:1!important}
+.deen-qaudio-play[data-smart-audio="1"].fetching{pointer-events:none;opacity:.65!important}
+.deen-qaudio-status.smart-warn{color:#d5bd7b!important}
+.deen-qaudio-status.smart-error{color:#dfa18b!important}

@@ -1,0 +1,211 @@
+
+.deen-qj2{display:grid;gap:10px}
+.deen-qj2-hero{padding:15px;border:1px solid rgba(103,207,181,.21);border-radius:19px;background:linear-gradient(145deg,#10383b,#092933)}
+.deen-qj2-hero-top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.deen-qj2-hero h2{margin:0;color:#effaf7;font:900 16px/1.2 Inter,system-ui,sans-serif}
+.deen-qj2-hero p{margin:5px 0 0;color:#82a09c;font:650 8px/1.45 Inter,system-ui,sans-serif}
+.deen-qj2-mastery{flex:0 0 auto;padding:8px 9px;border:1px solid rgba(197,164,84,.2);border-radius:11px;background:rgba(82,64,29,.2);color:#dfcc96;text-align:center;font:900 10px/1 Inter,system-ui,sans-serif}
+.deen-qj2-mastery small{display:block;margin-top:4px;color:#938463;font:750 6.5px/1}
+.deen-qj2-progress{height:7px;margin-top:11px;border-radius:999px;background:#061d24;overflow:hidden}
+.deen-qj2-progress i{display:block;height:100%;border-radius:inherit;background:linear-gradient(90deg,#5bcbb1,#a1e9d4)}
+.deen-qj2-stages{display:grid;gap:7px}
+.deen-qj2-stage{display:grid;grid-template-columns:34px 1fr auto;align-items:center;gap:9px;min-height:62px;padding:10px;border:1px solid rgba(82,137,139,.17);border-radius:15px;background:#0a2931}
+.deen-qj2-stage.locked{opacity:.52}
+.deen-qj2-stage.done{border-color:rgba(101,207,179,.27);background:#0d3336}
+.deen-qj2-icon{width:34px;height:34px;display:flex;align-items:center;justify-content:center;border-radius:11px;background:#082129;color:#8bd8c3;font:900 10px/1 Inter,system-ui,sans-serif}
+.deen-qj2-stage.done .deen-qj2-icon{background:#15433e;color:#a4ead6}
+.deen-qj2-copy b{display:block;color:#e4f3ef;font:850 10px/1.2 Inter,system-ui,sans-serif}
+.deen-qj2-copy small{display:block;margin-top:4px;color:#76938f;font:650 7.5px/1.35 Inter,system-ui,sans-serif}
+.deen-qj2-btn{min-height:34px;padding:0 9px;border:1px solid #31535a;border-radius:10px;background:#12343c;color:#9fe4d0;font:850 7px/1 Inter,system-ui,sans-serif}
+.deen-qj2-btn[disabled]{background:#09242b;color:#617d79}
+.deen-qj2-quiz{display:grid;gap:10px}
+.deen-qj2-qhead{display:flex;justify-content:space-between;gap:10px;color:#7f9d99;font:800 8px/1.2 Inter,system-ui,sans-serif}
+.deen-qj2-qcard{padding:15px;border:1px solid rgba(86,140,141,.18);border-radius:17px;background:#0a2931}
+.deen-qj2-qcard h3{margin:0;color:#e8f6f2;font:850 12px/1.4 Inter,system-ui,sans-serif}
+.deen-qj2-ar{margin-top:11px;padding:14px 10px;border-radius:13px;background:#071f27;color:#fff;text-align:center;direction:rtl;unicode-bidi:plaintext;font-family:"Noto Naskh Arabic","Amiri",serif;font-size:26px;line-height:1.75}
+.deen-qj2-meal{margin-top:11px;padding:11px;border-radius:12px;background:#102b31;color:#d6e6e2;font:700 9px/1.5 Inter,system-ui,sans-serif}
+.deen-qj2-options{display:grid;gap:7px;margin-top:11px}
+.deen-qj2-option{min-height:44px;padding:8px 10px;border:1px solid #315159;border-radius:12px;background:#0b3036;color:#d6e8e4;text-align:left;font:750 8.5px/1.35 Inter,system-ui,sans-serif}
+.deen-qj2-option.ar{direction:rtl;text-align:center;font-family:"Noto Naskh Arabic","Amiri",serif;font-size:18px}
+.deen-qj2-option.correct{border-color:rgba(99,205,177,.38);background:#15443f;color:#a5ead6}
+.deen-qj2-option.wrong{border-color:rgba(216,136,103,.3);background:#42271f;color:#e1a28b}
+.deen-qj2-feedback{padding:9px;border-radius:11px;font:800 8px/1.4 Inter,system-ui,sans-serif}
+.deen-qj2-feedback.good{background:#123b38;color:#9ce2ce}.deen-qj2-feedback.bad{background:#3b261f;color:#dfa18b}
+.deen-qj2-next{min-height:43px;border:1px solid rgba(101,207,179,.28);border-radius:12px;background:#15413d;color:#a2e8d4;font:850 8px/1 Inter,system-ui,sans-serif}
+.deen-qj2-result{padding:17px;border:1px solid rgba(101,207,179,.22);border-radius:17px;background:#0d3035;text-align:center}
+.deen-qj2-result strong{display:block;color:#effaf7;font:900 19px/1 Inter,system-ui,sans-serif}
+.deen-qj2-result span{display:block;margin-top:7px;color:#82a09c;font:700 8px/1.45 Inter,system-ui,sans-serif}
+@media(max-width:350px){.deen-qj2-stage{grid-template-columns:30px 1fr}.deen-qj2-stage>.deen-qj2-btn{grid-column:1/-1;width:100%}.deen-qj2-ar{font-size:23px}}
+
+/* v10.9.75 · readable, thumb-friendly per-surah tests */
+.deen-qj2-qcard h3{font-size:16px;line-height:1.35}
+.deen-qj2-qhead{font-size:10px}
+.deen-qj2-option{min-height:50px;padding:11px;font-size:11px;text-align:center;overflow-wrap:anywhere;touch-action:manipulation}
+.deen-qj2-option.ar{font-size:19px}
+.deen-qj2-option.selected{border:2px solid #8fe6c7;background:#184b44;color:#f7fff9}
+.deen-qj2-option:disabled{opacity:1}
+.deen-qj2-option:focus-visible,.deen-qj2-next:focus-visible{outline:2px solid #a1f3d1;outline-offset:2px}
+.deen-qj2-next{min-height:48px;background:linear-gradient(180deg,#6ed7b8,#46b398);color:#092e2b;font-size:11px;touch-action:manipulation}
+.deen-qj2-next:disabled{opacity:.42}
+.deen-qj2-gap{display:inline-block;border-bottom:2px dashed #6bd7b2;padding:0 4px;color:#79d7bb}
+
+/* v10.9.77 — inline fill-word state, scoped strictly to Ayet Testi questions. */
+.deen-qj2-gap{
+  display:inline-block;
+  vertical-align:baseline;
+  min-width:54px;
+  min-height:1.35em;
+  padding:0 7px 1px;
+  margin-inline:3px;
+  border-bottom:2px dashed rgba(126,231,193,.68);
+  border-radius:6px 6px 3px 3px;
+  color:#9cdbc7;
+  font:inherit;
+  text-align:center;
+  line-height:inherit;
+  overflow-wrap:anywhere;
+  unicode-bidi:isolate;
+  transition:background-color .14s ease,color .14s ease,border-color .14s ease;
+}
+.deen-qj2-gap.filled,.deen-qj2-gap.correct{
+  color:#a8f4d8;
+  border:1px solid rgba(109,233,184,.58);
+  border-bottom:2px solid #69dfb2;
+  background:rgba(35,113,89,.35);
+}
+.deen-qj2-gap.incorrect{
+  color:#ffd6c8;
+  border:1px solid rgba(227,130,113,.55);
+  border-bottom:2px solid #d98573;
+  background:rgba(116,53,47,.28);
+}
+.deen-qj2-fill-hint{
+  margin:4px 2px 0;
+  color:#93cbbd;
+  font:700 10px/1.5 Inter,system-ui,sans-serif;
+  text-align:center;
+}
+@media(prefers-reduced-motion:reduce){.deen-qj2-gap{transition:none}}
+
+/* DEEN v10.9.78: touch + mouse drag-and-drop, only fill-in-the-blank word chips. */
+.deen-qj2-option[data-qj2-drag-word]{touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}
+.deen-qj2-option[data-qj2-drag-word]:active{cursor:grabbing}
+.deen-qj2-gap.drop-ready{
+ background:rgba(36,148,115,.51)!important;
+ border:2px solid #bcffe2!important;
+ color:#e5fff2!important;
+ box-shadow:0 0 0 7px rgba(71,208,167,.15),0 0 20px rgba(88,231,186,.22);
+}
+.deen-qj2-drag-ghost{
+ position:fixed!important;
+ z-index:2147483647!important;
+ transform:translate(-50%,-50%);
+ width:max-content;
+ max-width:min(75vw,245px);
+ min-height:50px;
+ display:flex;align-items:center;justify-content:center;
+ padding:10px 16px;border-radius:14px;
+ border:2px solid #9ff4d1;
+ background:#1b6655;color:#f7fffb;
+ font-family:"Noto Naskh Arabic","Amiri",serif;
+ font-size:clamp(19px,5.5vw,27px);
+ font-weight:800;line-height:1.3;
+ text-align:center;direction:rtl;
+ box-shadow:0 13px 38px rgba(0,0,0,.42);
+ pointer-events:none!important;
+ user-select:none!important;
+ touch-action:none!important;
+}
+@media(prefers-reduced-motion:reduce){.deen-qj2-drag-ghost{transition:none;animation:none}}
+/* v9.11.96: reuses the existing universal Quran audio engine. */
+.deen-qj2-audio-prompt{display:grid;justify-items:center;gap:10px;margin-top:12px;padding:18px 12px;border:1px solid rgba(112,224,191,.25);border-radius:15px;background:linear-gradient(145deg,#0a3037,#0a242e)}
+.deen-qj2-audio-symbol{width:48px;height:48px;display:grid;place-items:center;border:1px solid rgba(128,229,197,.3);border-radius:50%;background:#17443e;color:#aaf3d9;font-size:23px}
+.deen-qj2-audio-play{min-height:48px;min-width:min(100%,230px);padding:11px 18px;border:1px solid #a5ead3;border-radius:12px;background:#64cfae;color:#092e2b;font:850 12px/1.3 Inter,system-ui,sans-serif;cursor:pointer;touch-action:manipulation}
+.deen-qj2-audio-play:focus-visible{outline:2px solid #dcfff1;outline-offset:3px}
+.deen-qj2-audio-play:disabled{opacity:.5;cursor:default}
+.deen-qj2-audio-status{min-height:1.5em;color:#a6d3c7;text-align:center;font:700 11px/1.5 Inter,system-ui,sans-serif}
+.deen-qj2-language{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:11px;border:1px solid #41776b;border-radius:12px;background:#12343a;color:#eafff8;font:800 11px Inter,system-ui,sans-serif}
+.deen-qj2-language select{min-height:44px;padding:8px;border-radius:10px;border:1px solid #66ad96;background:#154240;color:#f2fffb}
+.deen-qj2-locale-warning{padding:11px;border-radius:12px;background:#413529;color:#f5ddb2;font:700 11px/1.5 Inter,system-ui,sans-serif}
+.deen-qj2-translation-source{padding:10px 12px;border:1px solid rgba(119,183,163,.3);border-radius:12px;background:#0c3137;color:#b2d8cd;font:700 10px/1.5 Inter,system-ui,sans-serif}
+.deen-qj2-translation-source b{color:#e3fff1}.deen-qj2-translation-source a{color:#93e6c8}
+.deen-qj2-option[data-arabic-option]{direction:rtl;text-align:center;font:750 19px/1.6 "Noto Naskh Arabic","Amiri",serif}
+/* DEEN 9.11.97 — compact result dashboard with accessible mistake review. */
+.deen-qj2-summary{display:grid;gap:13px;padding:16px;border:1px solid rgba(109,218,183,.24);border-radius:20px;background:linear-gradient(145deg,#113b3d,#0a262f);box-shadow:0 9px 30px rgba(0,0,0,.14)}
+.deen-qj2-summary-top{text-align:center;color:#9bddd0;font:800 11px/1.5 Inter,system-ui,sans-serif;letter-spacing:.04em}
+.deen-qj2-summary h3{margin:0;text-align:center;font:900 clamp(15px,4.5vw,20px)/1.35 Inter,system-ui,sans-serif;color:#f2fffa}
+.deen-qj2-score-ring{--score:0%;width:128px;height:128px;position:relative;display:grid;place-items:center;margin:0 auto;border-radius:50%;background:conic-gradient(#67d9b5 var(--score),#28474c var(--score));isolation:isolate}
+.deen-qj2-score-ring:before{content:"";position:absolute;inset:9px;border-radius:50%;background:#10343a;z-index:0}
+.deen-qj2-score-ring strong{position:relative;z-index:1;color:#f3fffb;font:900 33px/1 Inter,system-ui,sans-serif;font-variant-numeric:tabular-nums}
+.deen-qj2-score-ring small{position:absolute;z-index:1;bottom:33px;color:#8dbcb2;font:750 9px/1 Inter,system-ui,sans-serif}
+.deen-qj2-score-ring.missed{background:conic-gradient(#d6a579 var(--score),#28474c var(--score))}
+.deen-qj2-summary-sub{margin:0 auto;max-width:310px;text-align:center;color:#a8c9c3;font:650 11px/1.55 Inter,system-ui,sans-serif}
+.deen-qj2-metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+.deen-qj2-metric{display:grid;gap:4px;justify-items:center;padding:11px 6px;border:1px solid rgba(133,200,181,.15);border-radius:12px;background:rgba(7,27,34,.45);text-align:center}
+.deen-qj2-metric b{font:900 20px/1 Inter,system-ui,sans-serif;color:#eefcf7;font-variant-numeric:tabular-nums}
+.deen-qj2-metric small{font:700 9px/1.3 Inter,system-ui,sans-serif;color:#a1c1b8}
+.deen-qj2-targets{padding:10px 12px;border:1px solid rgba(227,175,126,.2);border-radius:12px;background:rgba(82,55,30,.2);color:#e8d2b4;font:700 11px/1.5 Inter,system-ui,sans-serif}
+.deen-qj2-analysis{border:1px solid rgba(120,193,176,.18);border-radius:15px;background:#0a2931;overflow:hidden}
+.deen-qj2-analysis summary{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:13px 14px;color:#e4f5ed;font:800 12px/1.4 Inter,system-ui,sans-serif;cursor:pointer;list-style:none}
+.deen-qj2-analysis summary::-webkit-details-marker{display:none}
+.deen-qj2-analysis summary:after{content:"⌄";color:#9fdbc9;font-size:16px}
+.deen-qj2-analysis[open] summary:after{content:"⌃"}
+.deen-qj2-answer-row{display:flex;gap:10px;align-items:flex-start;margin:0 12px;padding:11px 0;border-top:1px solid rgba(137,195,176,.13)}
+.deen-qj2-answer-icon{flex:0 0 24px;width:24px;height:24px;display:grid;place-items:center;border-radius:8px;background:#16463b;color:#a6eed0;font:900 12px/1 Inter,system-ui,sans-serif}
+.deen-qj2-answer-icon.bad{background:#533129;color:#ffc4b0}
+.deen-qj2-answer-copy{min-width:0;flex:1;display:grid;gap:5px;color:#dcece7;font:700 11px/1.4 Inter,system-ui,sans-serif}
+.deen-qj2-answer-copy small{color:#9bbab2;font:650 10px/1.4 Inter,system-ui,sans-serif}
+.deen-qj2-answer-copy .wrong-text{color:#e6a891}
+.deen-qj2-answer-copy .right-text{color:#9fe7c9}
+.deen-qj2-answer-copy [lang="ar"]{direction:rtl;text-align:right;unicode-bidi:plaintext;font:750 17px/1.6 "Noto Naskh Arabic","Amiri",serif;overflow-wrap:anywhere}
+.deen-qj2-result-actions{display:grid;gap:8px}
+.deen-qj2-result-secondary{min-height:45px;padding:10px;border:1px solid rgba(138,206,184,.35);border-radius:12px;background:#11353a;color:#c4f4df;font:800 11px/1.3 Inter,system-ui,sans-serif;cursor:pointer}
+.deen-qj2-result-secondary:focus-visible,.deen-qj2-analysis summary:focus-visible{outline:2px solid #9df8d9;outline-offset:2px}
+@media(max-width:350px){.deen-qj2-summary{padding:12px}.deen-qj2-score-ring{width:116px;height:116px}}
+/* v9.12.00 — minimum touch targets and readable question controls. */
+.deen-qj2-stage{min-height:70px}
+.deen-qj2-copy b{font-size:12px;line-height:1.35}
+.deen-qj2-copy small{font-size:10px;line-height:1.45}
+.deen-qj2-btn{min-height:44px;min-width:72px;padding:8px;font-size:10px;line-height:1.25;white-space:normal}
+.deen-qj2-option{font-size:13px;line-height:1.45}
+.deen-qj2-option.ar{font-size:19px}
+.deen-qj2-quiz,.deen-qj2-qcard{min-width:0}
+.deen-qj2-ar{overflow-wrap:anywhere}
+@media(max-width:350px){.deen-qj2-stage{grid-template-columns:32px minmax(0,1fr)}.deen-qj2-stage>.deen-qj2-btn{grid-column:1/-1;width:100%}}
+.deen-qj2-adaptive{display:flex;align-items:center;gap:8px;padding:9px 11px;margin:8px 0;border:1px solid rgba(105,199,174,.2);border-radius:12px;background:#0c3037;color:#afe1d3;font:700 10px/1.4 Inter,system-ui,sans-serif}
+.deen-qj2-adaptive i{color:#9ae6ca;font-style:normal}
+/* v9.12.05 · unified Quran Journey goal, companion and collectible milestones */
+.deen-qj2-habits{padding:13px;display:grid;gap:10px;border:1px solid rgba(105,206,176,.2);border-radius:17px;background:linear-gradient(145deg,#123b3e,#09272f)}
+.deen-qj2-habits-head{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.deen-qj2-habits-head b{color:#f1fff8;font:850 13px/1.4 Inter,system-ui,sans-serif}
+.deen-qj2-habits-head span{color:#9fe7cb;font:850 11px/1.3 Inter,system-ui,sans-serif}
+.deen-qj2-goal-bar{height:8px;border-radius:999px;background:#061f25;overflow:hidden}
+.deen-qj2-goal-bar i{display:block;height:100%;border-radius:inherit;background:linear-gradient(90deg,#48c9a9,#b7f1dc)}
+.deen-qj2-goal-presets{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}
+.deen-qj2-goal-presets button{min-height:44px;border:1px solid rgba(120,196,173,.3);border-radius:10px;background:#0b2a32;color:#bee1d5;font:800 11px Inter,system-ui,sans-serif;cursor:pointer}
+.deen-qj2-goal-presets button[aria-pressed="true"]{border-color:#86e4c6;background:#1b524a;color:#f1fff8}
+.deen-qj2-goal-note{color:#a6c7be;font:650 10px/1.5 Inter,system-ui,sans-serif}
+.deen-qj2-habits-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.deen-qj2-habits-actions button{min-height:44px;padding:8px;border:1px solid rgba(117,206,179,.33);border-radius:10px;background:#163f41;color:#d1f7e9;font:800 11px/1.25 Inter,system-ui,sans-serif;cursor:pointer}
+.deen-qj2-medals{padding:14px;border:1px solid rgba(198,166,98,.22);border-radius:17px;background:linear-gradient(145deg,#23332e,#0b2832)}
+.deen-qj2-medals-title{display:flex;align-items:center;justify-content:space-between;gap:8px;color:#e9d4a9;font:850 12px/1.4 Inter,system-ui,sans-serif}
+.deen-qj2-medals-title small{color:#bba77c;font:700 10px Inter,system-ui,sans-serif}
+.deen-qj2-medals-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:12px}
+.deen-qj2-medal{min-height:77px;display:grid;align-content:center;justify-items:center;gap:5px;padding:8px 5px;border:1px solid rgba(178,165,129,.18);border-radius:12px;background:rgba(8,28,32,.55);color:#6d8881;text-align:center;opacity:.66}
+.deen-qj2-medal.earned{border-color:rgba(224,186,110,.55);background:linear-gradient(145deg,rgba(101,76,34,.37),rgba(30,64,55,.4));color:#efdbaa;opacity:1}
+.deen-qj2-medal-icon{font-size:22px;line-height:1.2;filter:grayscale(.8)}
+.deen-qj2-medal.earned .deen-qj2-medal-icon{filter:none}
+.deen-qj2-medal small{font:750 9px/1.3 Inter,system-ui,sans-serif}
+.deen-qj2-buddy{display:flex;align-items:center;gap:12px;padding:12px;border:1px solid rgba(114,201,171,.24);border-radius:15px;background:rgba(18,59,56,.65)}
+.deen-qj2-buddy-avatar{flex:0 0 58px;width:58px;height:58px;display:grid;place-items:center;border-radius:14px;background:#09282f;overflow:hidden}
+.deen-qj2-buddy-avatar img{width:100%;height:100%;object-fit:contain}
+.deen-qj2-buddy-avatar span{color:#a5edcd;font-size:29px}
+.deen-qj2-buddy-message{min-width:0;display:grid;gap:4px;color:#d8f6e8;font:750 11px/1.55 Inter,system-ui,sans-serif}
+.deen-qj2-buddy-message b{color:#92e6c8;font-size:12px}
+.deen-qj2-result-medal{color:#f5d896;font:800 11px/1.4 Inter,system-ui,sans-serif}
+.deen-qj2-companion-win .deen-qj2-buddy-avatar{animation:deenQj2CompanionReward .72s ease both}
+@keyframes deenQj2CompanionReward{0%{transform:translateY(8px) scale(.85)}60%{transform:translateY(-3px) scale(1.08)}100%{transform:none}}
+@media(prefers-reduced-motion:reduce){.deen-qj2-companion-win .deen-qj2-buddy-avatar{animation:none}}
+@media(max-width:350px){.deen-qj2-habits{padding:11px}.deen-qj2-buddy{padding:10px}.deen-qj2-buddy-avatar{flex-basis:50px;width:50px;height:50px}}
+
+

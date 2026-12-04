@@ -1,0 +1,24 @@
+
+/* DEEN v6.6.0 — consolidated Daily Journey / Quest / Streak / Chest economy */
+.v660-economy-strip{margin-top:10px;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.v660-economy-chip{min-width:0;border:1px solid rgba(92,145,152,.32);border-radius:15px;padding:9px 10px;background:linear-gradient(180deg,rgba(6,35,44,.78),rgba(5,26,35,.9));display:flex;align-items:center;gap:8px}
+.v660-economy-chip.ready{border-color:rgba(238,199,104,.54);background:radial-gradient(circle at 88% 12%,rgba(255,218,119,.12),transparent 30%),linear-gradient(180deg,rgba(49,39,19,.86),rgba(15,29,32,.92));cursor:pointer}
+.v660-economy-icon{width:29px;height:29px;flex:0 0 auto;border-radius:9px;display:grid;place-items:center;background:rgba(7,47,53,.82);border:1px solid rgba(105,212,190,.22);font-size:14px}
+.v660-economy-chip.ready .v660-economy-icon{background:rgba(76,53,17,.82);border-color:rgba(255,216,119,.32)}
+.v660-economy-chip b{display:block;font-size:9.5px;color:#eef5f4;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.v660-economy-chip small{display:block;font-size:7.5px;color:#8faab0;margin-top:3px;line-height:1.2}
+.v660-quest{position:relative;border:1px solid rgba(65,108,121,.42);border-radius:18px;padding:12px 13px;margin-top:9px;background:linear-gradient(180deg,rgba(7,34,43,.93),rgba(5,25,33,.96))}
+.v660-quest.done{border-color:rgba(77,201,169,.4);background:linear-gradient(180deg,rgba(7,50,47,.92),rgba(5,31,35,.96))}
+.v660-quest .head{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.v660-quest b{font-size:11px}.v660-quest span{font-size:9px;color:#b9c8cb;font-weight:900}
+.v660-quest p{font-size:8px;color:#83a0a8;margin:7px 0 0;line-height:1.4}
+.v660-seal{display:inline-flex;align-items:center;gap:5px;color:#dfc17b!important}
+.v660-chest-card{margin-top:12px;border:1px solid rgba(232,193,104,.35);border-radius:19px;padding:13px;background:radial-gradient(circle at 90% 12%,rgba(255,220,125,.13),transparent 30%),linear-gradient(180deg,rgba(43,33,17,.92),rgba(11,28,32,.95))}
+.v660-chest-card.locked{border-color:rgba(84,109,115,.3);filter:saturate(.72)}
+.v660-chest-card .row{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.v660-chest-card strong{font-size:12px;color:#fff2d2}.v660-chest-card small{font-size:8px;color:#bfae8b;line-height:1.35}.v660-chest-card b{font-size:10px;color:#f0ca72}
+.v660-chest-card button{width:100%;min-height:42px;margin-top:10px;border:0;border-radius:14px;background:linear-gradient(180deg,#f0d18e,#c89e4d);color:#182329;font-size:10px;font-weight:1000;letter-spacing:.45px;cursor:pointer}
+.v660-chest-card button:disabled{background:#172b31;color:#6e858d;border:1px solid #314950;cursor:not-allowed}
+.v660-policy{margin-top:10px;padding:9px 10px;border-radius:14px;border:1px solid rgba(70,105,116,.28);background:rgba(5,24,31,.58);font-size:8px;line-height:1.45;color:#78949c}
+.v660-ledger{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-top:10px}.v660-ledger div{border:1px solid #24444d;border-radius:13px;padding:8px;text-align:center;background:#071c24}.v660-ledger strong{display:block;font-size:16px;color:#f0d17f}.v660-ledger span{display:block;font-size:6.5px;color:#8199a0;margin-top:2px;letter-spacing:.55px}
+@media(max-width:390px){.v660-economy-strip{gap:6px}.v660-economy-chip{padding:8px}.v660-economy-chip b{font-size:8.7px}.v660-economy-chip small{font-size:7px}}

@@ -1,0 +1,7 @@
+
+/* DEEN v6.3.3 — durable review memory + mini-lesson debrief. */
+.v633-debrief{margin-top:12px;border:1px solid rgba(104,205,188,.24);background:linear-gradient(180deg,rgba(8,39,47,.82),rgba(7,28,36,.9));border-radius:16px;padding:12px;text-align:left}
+.v633-debrief .head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:9px}.v633-debrief .head b{font-size:11px;color:#e9f4f2}.v633-debrief .head span{font-size:7px;letter-spacing:1px;color:#d9c27d;font-weight:900}
+.v633-debrief-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}.v633-debrief-grid>div{border:1px solid rgba(79,119,130,.34);border-radius:12px;padding:8px 6px;background:rgba(5,26,34,.72);text-align:center}.v633-debrief-grid strong{display:block;font-size:13px;color:#f1f6f4}.v633-debrief-grid small{display:block;margin-top:3px;font-size:7px;color:#8fa6ac;letter-spacing:.45px}
+.v633-debrief p{margin:9px 0 0;font-size:9px;line-height:1.45;color:#b8cccf}.v633-debrief .next{color:#e2c97f}
+@media(max-width:390px){.v633-debrief{padding:10px}.v633-debrief-grid{gap:5px}.v633-debrief-grid>div{padding:7px 4px}.v633-debrief-grid strong{font-size:12px}}

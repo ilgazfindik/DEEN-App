@@ -1,0 +1,10 @@
+
+/* DEEN v6.3.3 — Mini Lesson Pedagogical Flow + retention integrity hardening.
+   Keeps the v6.2.5 Living Learning Path geometry. */
+.v632-budget-strip{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin:10px 0 12px}
+.v632-budget-strip>div{border:1px solid #2c4e58;background:rgba(7,28,37,.78);border-radius:13px;padding:9px 7px;text-align:center}
+.v632-budget-strip b{display:block;color:#eff7f4;font-size:13px;line-height:1.1}.v632-budget-strip small{display:block;color:#8fa7ad;font-size:7px;letter-spacing:.7px;margin-top:4px}
+.v632-budget-note{margin:8px 0 0;padding:9px 10px;border-radius:12px;border:1px solid rgba(110,221,198,.16);background:rgba(19,70,67,.18);color:#b9d3cf;font-size:9px;line-height:1.45}
+.v631-objective .v632-objective-meta{display:flex;justify-content:space-between;gap:8px;margin-top:7px;color:#8fa9ad;font-size:8px;font-weight:800;letter-spacing:.3px}
+.v631-preview-step .tag.v632-repeat{border-color:#655b35;color:#dec987;background:rgba(75,60,24,.18)}
+@media(max-width:390px){.v632-budget-strip{gap:5px}.v632-budget-strip>div{padding:8px 5px}.v632-budget-strip b{font-size:12px}}

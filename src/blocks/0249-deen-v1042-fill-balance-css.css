@@ -1,0 +1,54 @@
+
+/*
+  Keep the now-stable fill interaction untouched.
+  This layer only improves vertical rhythm on tall phones/desktops so the
+  question, companion, word bank and CTA read as one centered learning cluster.
+*/
+#lesson .question-frame.deen-premium-fill.v1039-fill-duo.v1040-fill-interactive:not(.v9945-feedback-mode) .deen-character-question-row,
+#lesson .question-frame.deen-premium-fill.v1039-fill-duo.v1040-fill-interactive:not(.v9945-feedback-mode) .deen-character-question-row.deen-companion-runtime-row{
+  margin-top:clamp(66px,8.5vh,94px)!important;
+  margin-bottom:18px!important;
+}
+
+#lesson .question-frame.deen-premium-fill.v1039-fill-duo.v1040-fill-interactive:not(.v9945-feedback-mode) #answerArea{
+  width:100%!important;
+  max-width:380px!important;
+  margin-left:auto!important;
+  margin-right:auto!important;
+}
+
+#lesson .question-frame.deen-premium-fill.v1039-fill-duo.v1040-fill-interactive:not(.v9945-feedback-mode) .v1039-fill-bank{
+  max-width:340px!important;
+  margin-left:auto!important;
+  margin-right:auto!important;
+}
+
+#lesson .question-frame.deen-premium-fill.v1039-fill-duo.v1040-fill-interactive:not(.v9945-feedback-mode) .v1039-fill-check{
+  max-width:380px!important;
+  margin-left:auto!important;
+  margin-right:auto!important;
+}
+
+@media (min-height:820px){
+  #lesson .question-frame.deen-premium-fill.v1039-fill-duo.v1040-fill-interactive:not(.v9945-feedback-mode) .deen-character-question-row,
+  #lesson .question-frame.deen-premium-fill.v1039-fill-duo.v1040-fill-interactive:not(.v9945-feedback-mode) .deen-character-question-row.deen-companion-runtime-row{
+    margin-top:clamp(82px,10vh,112px)!important;
+  }
+}
+
+@media (max-height:700px){
+  #lesson .question-frame.deen-premium-fill.v1039-fill-duo.v1040-fill-interactive:not(.v9945-feedback-mode) .deen-character-question-row,
+  #lesson .question-frame.deen-premium-fill.v1039-fill-duo.v1040-fill-interactive:not(.v9945-feedback-mode) .deen-character-question-row.deen-companion-runtime-row{
+    margin-top:34px!important;
+    margin-bottom:14px!important;
+  }
+}
+
+@media (max-width:420px){
+  #lesson .question-frame.deen-premium-fill.v1039-fill-duo.v1040-fill-interactive:not(.v9945-feedback-mode) #answerArea{
+    max-width:360px!important;
+  }
+  #lesson .question-frame.deen-premium-fill.v1039-fill-duo.v1040-fill-interactive:not(.v9945-feedback-mode) .v1039-fill-bank{
+    max-width:320px!important;
+  }
+}

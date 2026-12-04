@@ -1,0 +1,23 @@
+
+.question-frame.v858-odd-mode{padding-top:44px}
+.question-frame.v858-odd-mode .qtype{margin-bottom:10px;color:#9fb9bd}
+.v858-odd-wrap{display:flex;flex-direction:column;gap:10px;margin-top:3px}
+.v858-odd-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 11px;border:1px solid rgba(80,137,145,.32);border-radius:15px;background:rgba(6,29,37,.62);color:#91adb1;font:800 8px/1.25 Inter,system-ui,sans-serif;letter-spacing:.24px}
+.v858-odd-head b{color:#dff4ef;font-size:9px}
+.v858-odd-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.v858-odd-card{position:relative;min-height:105px;padding:16px 12px 14px;border-radius:20px;border:1px solid rgba(88,139,151,.48);background:linear-gradient(180deg,rgba(9,38,48,.98),rgba(6,28,36,.99));color:#edf7f4;box-shadow:inset 0 1px rgba(255,255,255,.025),0 9px 19px rgba(0,0,0,.15);font:800 12px/1.3 Inter,system-ui,sans-serif;text-align:center;display:flex;align-items:center;justify-content:center;overflow:hidden;transition:transform 130ms ease,border-color 170ms ease,background 170ms ease,box-shadow 170ms ease,opacity 170ms ease}
+.v858-odd-card:before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 50% 12%,rgba(92,216,190,.065),transparent 57%);pointer-events:none}
+.v858-odd-card:not(:disabled):active{transform:scale(.965)}
+.v858-odd-card:after{content:"DOKUN";position:absolute;left:0;right:0;bottom:8px;color:#63868b;font:950 6px/1 Inter,system-ui,sans-serif;letter-spacing:1.15px}
+.v858-odd-card.wrong-pick{border-color:#d88393;background:linear-gradient(180deg,rgba(75,39,48,.98),rgba(45,27,34,.99));animation:v858Miss 300ms ease}
+.v858-odd-card.wrong-pick:after{content:"BU DEĞİL";color:#e8a3af}
+.v858-odd-card.target{border-color:#78dfbf;background:linear-gradient(180deg,rgba(19,77,66,.98),rgba(8,48,44,.99));box-shadow:0 0 0 2px rgba(117,225,191,.1),0 12px 28px rgba(42,199,159,.17);animation:v858Hit 430ms cubic-bezier(.2,.75,.25,1)}
+.v858-odd-card.target:after{content:"YAKALANDI ✓";color:#9ae8d2}
+.v858-odd-card.dim{opacity:.45;transform:scale(.985)}
+.v858-odd-pop{align-self:center;min-width:120px;padding:7px 12px;border-radius:999px;border:1px solid rgba(121,225,194,.3);background:rgba(10,54,50,.96);color:#a7efd8;text-align:center;font:950 8px/1 Inter,system-ui,sans-serif;letter-spacing:.65px;animation:v858Pop 620ms ease both}
+.v858-odd-pop.bad{border-color:rgba(219,132,148,.3);background:rgba(67,34,42,.96);color:#efb0bc}
+@keyframes v858Miss{0%,100%{transform:translateX(0)}28%{transform:translateX(-4px)}62%{transform:translateX(4px)}}
+@keyframes v858Hit{0%{transform:scale(.95)}48%{transform:scale(1.04)}100%{transform:scale(1)}}
+@keyframes v858Pop{0%{opacity:0;transform:translateY(5px) scale(.9)}25%,72%{opacity:1;transform:translateY(0) scale(1)}100%{opacity:0;transform:translateY(-4px) scale(.97)}}
+@media(max-width:390px){.v858-odd-grid{gap:8px}.v858-odd-card{min-height:96px;padding:14px 9px 13px;border-radius:18px;font-size:11px}}
+@media(prefers-reduced-motion:reduce){.v858-odd-card,.v858-odd-pop{animation:none!important;transition:none!important}}

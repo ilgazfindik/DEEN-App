@@ -1,0 +1,43 @@
+
+/* Center the active lesson group as one visual unit. */
+#lesson .question-frame.deen-premium-fill.v9933-screen-centered .deen-character-question-row,
+#lesson .question-frame.deen-premium-fill.v9933-screen-centered .v710-word-bank,
+#lesson .question-frame.deen-premium-fill.v9933-screen-centered .v710-word-bank + .template-action,
+#lesson .question-frame.deen-premium-fill.v9933-screen-centered .v710-word-bank + .btn{
+  transform:translateY(var(--v9933-center-shift,0px))!important;
+  will-change:transform!important;
+}
+
+#lesson .question-frame.deen-premium-fill.v9933-screen-centered .deen-character-question-row{
+  width:100%!important;
+  max-width:none!important;
+  margin-left:auto!important;
+  margin-right:auto!important;
+  justify-content:center!important;
+}
+
+#lesson .question-frame.deen-premium-fill.v9933-screen-centered .v710-word-bank{
+  width:100%!important;
+  max-width:none!important;
+  margin-left:0!important;
+  margin-right:0!important;
+}
+
+#lesson .question-frame.deen-premium-fill.v9933-screen-centered .v710-word-bank + .template-action,
+#lesson .question-frame.deen-premium-fill.v9933-screen-centered .v710-word-bank + .btn{
+  width:100%!important;
+  max-width:none!important;
+  margin-left:0!important;
+  margin-right:0!important;
+}
+
+/* Explicitly neutralize the older v9.9.32 answerArea transform. */
+#lesson .question-frame.deen-premium-fill.v9933-screen-centered #answerArea{
+  transform:none!important;
+}
+
+@media(max-width:420px){
+  #lesson .question-frame.deen-premium-fill.v9933-screen-centered{
+    --v9933-center-shift:0px;
+  }
+}

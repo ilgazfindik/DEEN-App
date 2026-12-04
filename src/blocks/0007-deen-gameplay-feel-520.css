@@ -1,0 +1,89 @@
+
+/* DEEN v5.2.0 — gameplay feel only. The restored v5.1.3 Learn layout is intentionally untouched. */
+:root{--gf520-teal:#87f1d2;--gf520-gold:#ead39a;--gf520-red:#d8909d}
+
+/* Tactile interaction: no layout changes. */
+.option,.template-action,.feedback .btn,.v5-primary,.deen-stage-card,.lp-node,.gf-reward-close{
+  touch-action:manipulation;-webkit-tap-highlight-color:transparent;
+  transition:transform 100ms cubic-bezier(.2,.8,.2,1),filter 140ms ease,border-color 160ms ease,box-shadow 180ms ease,opacity 160ms ease
+}
+.option:not(:disabled):active,.template-action:not(:disabled):active,.feedback .btn:not(:disabled):active,.v5-primary:not(:disabled):active,.deen-stage-card:not(:disabled):active,.gf-reward-close:not(:disabled):active{transform:scale(.985)}
+.restored-path.deen-old-path .lp-node.deen-old-node:not(:disabled):active{filter:brightness(1.08)}
+
+/* Localized answer feedback. */
+.question-frame{isolation:isolate}
+.question-frame.gf520-frame-correct{animation:gf520FrameCorrect 310ms ease-out}
+.question-frame.gf520-frame-wrong{animation:gf520FrameWrong 260ms ease-out}
+.gf520-answer-ring{position:absolute;inset:-3px;border-radius:inherit;pointer-events:none;z-index:5;border:1px solid color-mix(in srgb,var(--gf520-teal) 78%,transparent);box-shadow:0 0 0 1px rgba(135,241,210,.10),0 0 20px rgba(135,241,210,.18);animation:gf520Ring 280ms ease-out both}
+.gf520-answer-ring.gold{border-color:color-mix(in srgb,var(--gf520-gold) 82%,transparent);box-shadow:0 0 22px rgba(234,211,154,.20)}
+.gf520-bolt{position:absolute;pointer-events:none;z-index:7;width:2px;height:38%;top:31%;border-radius:2px;background:linear-gradient(180deg,transparent,var(--gf520-teal),#eafff7,var(--gf520-teal),transparent);filter:drop-shadow(0 0 5px var(--gf520-teal));opacity:0;animation:gf520Bolt 230ms ease-out both}
+.gf520-bolt.left{left:6%;transform:skewX(-18deg)}
+.gf520-bolt.right{right:6%;transform:skewX(18deg);animation-delay:26ms}
+.gf520-bolt.gold{background:linear-gradient(180deg,transparent,var(--gf520-gold),#fff9e8,var(--gf520-gold),transparent);filter:drop-shadow(0 0 5px var(--gf520-gold))}
+
+/* Combo milestone is compact and respectful. */
+.gf520-combo-milestone{position:absolute;z-index:8;left:50%;top:104px;transform:translateX(-50%);pointer-events:none;white-space:nowrap;padding:6px 10px;border:1px solid rgba(135,241,210,.42);border-radius:999px;background:rgba(7,38,43,.94);color:#baf2dc;font-size:9px;font-weight:900;letter-spacing:.45px;box-shadow:0 8px 22px rgba(0,0,0,.24),0 0 14px rgba(135,241,210,.10);animation:gf520Milestone 680ms ease-out both}
+.gf520-combo-milestone.gold{border-color:rgba(234,211,154,.5);color:#efdbab;box-shadow:0 8px 22px rgba(0,0,0,.24),0 0 16px rgba(234,211,154,.13)}
+
+/* Smooth question hand-off, still quick. */
+.gf520-question-out{animation:gf520QuestionOut 145ms cubic-bezier(.4,0,1,1) both!important}
+.gf520-question-in{animation:gf520QuestionIn 185ms cubic-bezier(.16,1,.3,1) both!important}
+#quizProgress{transition:transform 360ms cubic-bezier(.16,1,.3,1)!important;will-change:transform}
+.gf-progress-light{animation:gf520Progress 410ms ease-out!important}
+.gf-continue-in{animation:gf520Continue 180ms cubic-bezier(.16,1,.3,1)!important}
+
+/* Result polish without changing result layout. */
+#resultPct,#resultCorrect,#resultXp,#resultCombo,#gfHeaderXP,#gfHeaderEnergy,#v5Currency{font-variant-numeric:tabular-nums}
+#resultView.gf520-result-stage{animation:gf520ResultStage 360ms cubic-bezier(.16,1,.3,1) both}
+#resultView.gf-result-perfect .medal,#resultView.gf-result-gold .medal{filter:drop-shadow(0 0 18px rgba(234,211,154,.22))}
+.gf520-perfect-label{display:inline-flex;align-items:center;gap:6px;margin:0 auto 8px;padding:5px 10px;border:1px solid rgba(234,211,154,.38);border-radius:999px;color:#ead39a;background:rgba(74,59,28,.19);font-size:9px;font-weight:950;letter-spacing:.8px;animation:gf520Badge 500ms ease-out both}
+
+/* Old-theme stage/card unlock receives the game-feel, not a redesign. */
+.restored-path.deen-old-path .deen-stage-card.gf520-card-sweep{overflow:hidden}
+.restored-path.deen-old-path .deen-stage-card.gf520-card-sweep::after{content:"";position:absolute;inset:-30% auto -30% -42%;width:32%;transform:skewX(-18deg);background:linear-gradient(90deg,transparent,rgba(176,255,232,.25),rgba(255,255,255,.42),transparent);animation:gf520CardSweep 650ms ease-out both;pointer-events:none}
+.restored-path.deen-old-path .deen-stage-card.gf520-next-card{animation:gf520NextCard 760ms cubic-bezier(.16,1,.3,1) both}
+.restored-path.deen-old-path .lp-node.gf520-next-node{animation:gf520NextNode 820ms cubic-bezier(.16,1,.3,1) both!important}
+.restored-path.deen-old-path .lp-node.gf520-stage-done{animation:gf520StageDone 650ms cubic-bezier(.16,1,.3,1) both!important}
+.restored-path.deen-old-path .lp-link.gf520-route-light{stroke-dasharray:100;animation:gf520Route 720ms ease-out both!important;filter:drop-shadow(0 0 4px color-mix(in srgb,var(--unit-accent) 55%,transparent))}
+.gf520-unlock-toast{position:absolute;z-index:160;left:50%;top:calc(86px + env(safe-area-inset-top));transform:translateX(-50%);pointer-events:none;padding:7px 11px;border-radius:999px;border:1px solid rgba(147,235,205,.44);background:rgba(8,42,45,.95);color:#b7efd9;font-size:9px;font-weight:950;letter-spacing:.65px;white-space:nowrap;box-shadow:0 10px 26px rgba(0,0,0,.24);animation:gf520UnlockToast 1300ms ease-out both}
+
+/* Unit wave: seven existing nodes pulse in sequence; cards are not moved. */
+.restored-unit.gf520-unit-wave .lp-node{filter:brightness(1)}
+.restored-unit .lp-node.gf520-unit-node-wave{animation:gf520UnitNode 520ms cubic-bezier(.16,1,.3,1) both!important}
+.restored-unit .deen-stage-card.gf520-unit-card-wave{animation:gf520UnitCard 520ms ease-out both}
+.restored-unit .lp-link.gf520-unit-link-wave{animation:gf520UnitLink 520ms ease-out both!important}
+
+/* Reward polish. */
+.gf-reward-toast,.gf-reward-modal{backdrop-filter:blur(7px)}
+.gf-reward-medal.gf520-reward-pop{animation:gf520RewardPop 520ms cubic-bezier(.16,1,.3,1) both!important}
+
+@keyframes gf520FrameCorrect{0%{box-shadow:inset 0 0 0 5px #142f352f,0 12px 28px #0002}48%{box-shadow:inset 0 0 0 5px rgba(135,241,210,.08),0 0 0 1px rgba(135,241,210,.14),0 14px 30px #0002}100%{box-shadow:inset 0 0 0 5px #142f352f,0 12px 28px #0002}}
+@keyframes gf520FrameWrong{0%,100%{transform:translateX(0)}28%{transform:translateX(-2px)}55%{transform:translateX(2px)}80%{transform:translateX(-1px)}}
+@keyframes gf520Ring{0%{opacity:0;transform:scale(.985)}35%{opacity:1}100%{opacity:0;transform:scale(1.02)}}
+@keyframes gf520Bolt{0%{opacity:0;transform:translateY(6px) scaleY(.45) skewX(-18deg)}35%{opacity:.92}100%{opacity:0;transform:translateY(-5px) scaleY(1.08) skewX(-18deg)}}
+@keyframes gf520Milestone{0%{opacity:0;transform:translate(-50%,6px) scale(.96)}24%{opacity:1;transform:translate(-50%,0) scale(1.03)}70%{opacity:1}100%{opacity:0;transform:translate(-50%,-5px) scale(1)}}
+@keyframes gf520QuestionOut{to{opacity:0;transform:translateX(-9px) scale(.996)}}
+@keyframes gf520QuestionIn{from{opacity:0;transform:translateX(9px) scale(.996)}to{opacity:1;transform:translateX(0) scale(1)}}
+@keyframes gf520Progress{35%{filter:drop-shadow(0 0 5px rgba(161,236,205,.82))}100%{filter:none}}
+@keyframes gf520Continue{from{opacity:.2;transform:translateY(5px) scale(.99)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes gf520ResultStage{from{opacity:0;transform:scale(.982) translateY(5px)}to{opacity:1;transform:scale(1) translateY(0)}}
+@keyframes gf520Badge{0%{opacity:0;transform:scale(.86)}65%{opacity:1;transform:scale(1.05)}100%{opacity:1;transform:scale(1)}}
+@keyframes gf520CardSweep{0%{left:-42%;opacity:0}20%{opacity:1}100%{left:120%;opacity:0}}
+@keyframes gf520NextCard{0%{opacity:.48;filter:saturate(.3);transform:scale(.985)}45%{opacity:1;filter:saturate(1);transform:scale(1.015)}100%{opacity:1;filter:saturate(1);transform:scale(1)}}
+@keyframes gf520NextNode{0%{filter:saturate(.25) brightness(.72);transform:translateX(-50%) scale(.88)}48%{filter:saturate(1) brightness(1.12);transform:translateX(-50%) scale(1.08)}100%{filter:saturate(1) brightness(1);transform:translateX(-50%) scale(1)}}
+@keyframes gf520StageDone{0%{transform:translateX(-50%) scale(.96)}50%{transform:translateX(-50%) scale(1.08);filter:brightness(1.14)}100%{transform:translateX(-50%) scale(1);filter:brightness(1)}}
+@keyframes gf520Route{from{stroke-dashoffset:100;opacity:.45}45%{opacity:1}to{stroke-dashoffset:0;opacity:1}}
+@keyframes gf520UnlockToast{0%{opacity:0;transform:translate(-50%,7px) scale(.96)}18%,72%{opacity:1;transform:translate(-50%,0) scale(1)}100%{opacity:0;transform:translate(-50%,-4px) scale(.99)}}
+@keyframes gf520UnitNode{0%{transform:translateX(-50%) scale(.96)}52%{transform:translateX(-50%) scale(1.09);filter:brightness(1.18)}100%{transform:translateX(-50%) scale(1);filter:brightness(1)}}
+@keyframes gf520UnitCard{0%{filter:brightness(1)}50%{filter:brightness(1.15);border-color:rgba(234,211,154,.6)}100%{filter:brightness(1)}}
+@keyframes gf520UnitLink{0%{filter:none}50%{filter:drop-shadow(0 0 5px rgba(234,211,154,.65));stroke:#e6d29a}100%{filter:none}}
+@keyframes gf520RewardPop{0%{opacity:0;transform:scale(.82) rotate(-3deg)}65%{opacity:1;transform:scale(1.06) rotate(1deg)}100%{opacity:1;transform:scale(1) rotate(0)}}
+
+@media(prefers-reduced-motion:reduce){
+ .gf520-bolt,.gf520-answer-ring,.gf520-combo-milestone,.gf520-unlock-toast{display:none!important}
+ .gf520-question-out,.gf520-question-in,.gf520-result-stage,.gf520-card-sweep,.gf520-next-card,.gf520-next-node,.gf520-stage-done,.gf520-route-light,.gf520-unit-node-wave,.gf520-unit-card-wave,.gf520-unit-link-wave{animation:none!important;transition:none!important}
+ #quizProgress{transition:none!important}
+}
+.v5-reduce .gf520-bolt,.v5-reduce .gf520-answer-ring,.v5-reduce .gf520-combo-milestone,.v5-reduce .gf520-unlock-toast{display:none!important}
+.v5-reduce .gf520-question-out,.v5-reduce .gf520-question-in,.v5-reduce .gf520-result-stage,.v5-reduce .gf520-card-sweep,.v5-reduce .gf520-next-card,.v5-reduce .gf520-next-node,.v5-reduce .gf520-stage-done,.v5-reduce .gf520-route-light,.v5-reduce .gf520-unit-node-wave,.v5-reduce .gf520-unit-card-wave,.v5-reduce .gf520-unit-link-wave{animation:none!important;transition:none!important}
+.v5-reduce #quizProgress{transition:none!important}

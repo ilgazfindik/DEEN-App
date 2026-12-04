@@ -1,0 +1,37 @@
+
+/* V5.5.0 — Return/session UX only. Learning Path geometry stays locked. */
+.v55-journey{
+  margin-top:12px;padding:11px 12px;border:1px solid rgba(128,217,193,.18);
+  border-radius:13px;background:rgba(5,29,37,.5);display:grid;gap:8px
+}
+.v55-journey-head{display:flex;justify-content:space-between;gap:10px;align-items:center}
+.v55-journey-head b{font-size:11px;letter-spacing:.45px;color:#d9ece7}
+.v55-journey-head span{font-size:10px;color:#94acae}
+.v55-journey-row{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.v55-mini{
+  border:1px solid #294c56;border-radius:10px;background:#0a252e;padding:8px 7px;
+  min-width:0
+}
+.v55-mini b{display:block;color:#dff6ef;font-size:11px;line-height:1.1}
+.v55-mini small{display:block;color:#93aeb2;font-size:8.5px;margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.v55-next-card{
+  margin-top:12px;padding:12px;border:1px solid #345b65;border-radius:14px;
+  background:linear-gradient(180deg,rgba(12,42,52,.9),rgba(7,31,39,.88))
+}
+.v55-next-card .v5-kicker{margin-bottom:5px}
+.v55-next-card b{font-size:13px;display:block;color:#e8f4f1}
+.v55-next-card p{margin:5px 0 10px!important;color:#aabfc2!important;font-size:11px!important}
+.v55-next-actions{display:flex;gap:8px;flex-wrap:wrap}
+.v55-next-actions button{flex:1;min-width:115px}
+.v55-return-soft{
+  margin-top:8px;font-size:9.5px;color:#829da2;text-align:center
+}
+.v55-done{
+  border-color:rgba(223,197,143,.28);
+  background:linear-gradient(180deg,rgba(39,39,30,.72),rgba(14,31,35,.8))
+}
+.v55-done b{color:#ead9ad}
+@media(max-width:360px){
+  .v55-journey-row{grid-template-columns:1fr 1fr}
+  .v55-mini:last-child{grid-column:1/-1}
+}

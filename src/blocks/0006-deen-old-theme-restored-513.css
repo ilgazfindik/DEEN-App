@@ -1,0 +1,247 @@
+
+/* DEEN v5.1.3 — visual restoration only.
+   V5 state, question engine, game-feel, sound, celebrations and selectors remain intact. */
+
+.restored-path.deen-old-path{
+  position:relative;
+  height:724px!important;
+  margin:14px 0 24px!important;
+  overflow:visible;
+  --path-accent:var(--unit-accent);
+}
+.restored-path.deen-old-path .lp-connectors{
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:704px!important;
+  overflow:visible;
+  pointer-events:none;
+}
+.restored-path.deen-old-path .lp-link{
+  fill:none;
+  stroke:color-mix(in srgb,var(--unit-accent) 30%,#35515b);
+  stroke-width:2.15!important;
+  stroke-dasharray:5 8;
+  stroke-linecap:round;
+  vector-effect:non-scaling-stroke;
+  filter:drop-shadow(0 0 4px color-mix(in srgb,var(--unit-accent) 16%,transparent));
+}
+.restored-path.deen-old-path .lp-link.filled{
+  stroke:color-mix(in srgb,var(--unit-accent) 72%,#d6e7d9);
+  stroke-width:2.3!important;
+}
+.restored-path.deen-old-path .lp-link.gold{stroke:#e0c372}
+.restored-path.deen-old-path .deen-path-dot{
+  fill:#f5f2db;
+  stroke:color-mix(in srgb,var(--unit-accent2) 68%,#dffff4);
+  stroke-width:1;
+  filter:drop-shadow(0 0 4px rgba(255,255,255,.4));
+  vector-effect:non-scaling-stroke
+}
+.restored-path.deen-old-path .lp-stop{
+  position:absolute;
+  left:0;
+  width:100%;
+  height:92px!important;
+  pointer-events:none;
+}
+
+/* Node: keep .lp-node because V5 game-feel and celebration code targets it. */
+.restored-path.deen-old-path .lp-node.deen-old-node{
+  pointer-events:auto;
+  position:absolute;
+  top:8px!important;
+  left:var(--node-x)!important;
+  transform:translateX(-50%);
+  width:70px!important;
+  height:70px!important;
+  min-height:70px!important;
+  padding:0;
+  display:grid;
+  place-items:center;
+  border-radius:50%;
+  border:3px solid var(--unit-accent);
+  background:
+    radial-gradient(circle at 35% 28%,
+      color-mix(in srgb,var(--unit-accent) 24%,#1a5260),
+      #05222b 68%);
+  color:var(--unit-accent2);
+  box-shadow:
+    0 0 0 4px color-mix(in srgb,var(--unit-accent) 8%,transparent),
+    0 0 25px color-mix(in srgb,var(--unit-accent) 29%,transparent),
+    inset 0 0 18px color-mix(in srgb,var(--unit-accent) 12%,transparent);
+  cursor:pointer;
+  z-index:8;
+  isolation:isolate;
+  transition:transform .14s ease,filter .18s ease,box-shadow .22s ease,background .22s ease;
+}
+.restored-path.deen-old-path .lp-node.deen-old-node:active{transform:translateX(-50%) scale(.96)}
+.restored-path.deen-old-path .lp-node.deen-old-node svg.deen-stage-icon{
+  width:33px;height:33px;stroke:currentColor;fill:none;stroke-width:1.9;
+  stroke-linecap:round;stroke-linejoin:round;pointer-events:none
+}
+.restored-path.deen-old-path .lp-node.deen-old-node .lp-symbol{display:none}
+
+/* Stage-type identity from the old visual language. */
+.restored-path.deen-old-path .lp-node.deen-old-node.matching{
+  border-color:#c76aff;color:#dc92ff;border-radius:20px;
+  transform:translateX(-50%) rotate(6deg);
+  background:radial-gradient(circle at 40% 25%,#39244f,#13162e 68%);
+  box-shadow:0 0 0 4px rgba(199,106,255,.07),0 0 27px rgba(199,106,255,.32)
+}
+.restored-path.deen-old-path .lp-node.deen-old-node.matching:active{
+  transform:translateX(-50%) rotate(6deg) scale(.96)
+}
+.restored-path.deen-old-path .lp-node.deen-old-node.matching svg.deen-stage-icon{transform:rotate(-6deg)}
+.restored-path.deen-old-path .lp-node.deen-old-node.application{
+  border-color:#31efcf;color:#69f3d9;border-radius:50%;
+  background:radial-gradient(circle at 36% 28%,#155261,#06242e 69%);
+  box-shadow:0 0 0 4px rgba(49,239,207,.07),0 0 26px rgba(49,239,207,.29)
+}
+.restored-path.deen-old-path .lp-node.deen-old-node.apply-gold{
+  border-color:#ffd65c;color:#ffd65c;border-radius:21px;
+  clip-path:polygon(50% 0,88% 18%,100% 50%,88% 82%,50% 100%,12% 82%,0 50%,12% 18%);
+  background:radial-gradient(circle at 40% 28%,#55451d,#1d1b16 70%);
+  box-shadow:0 0 0 4px rgba(255,214,92,.06),0 0 26px rgba(255,214,92,.29)
+}
+.restored-path.deen-old-path .lp-node.deen-old-node.review{
+  border-color:#7faeff;color:#bcd0ff;
+  background:radial-gradient(circle at 36% 28%,#263d71,#0d1830 70%);
+  box-shadow:0 0 0 4px rgba(127,174,255,.07),0 0 27px rgba(127,174,255,.30)
+}
+.restored-path.deen-old-path .lp-node.deen-old-node.audio{
+  border-color:#69dff5;color:#b5f5ff;
+  background:radial-gradient(circle at 35% 28%,#175467,#061f2c 68%);
+  box-shadow:0 0 0 4px rgba(105,223,245,.07),0 0 27px rgba(105,223,245,.29)
+}
+.restored-path.deen-old-path .lp-node.deen-old-node.challenge{
+  width:78px!important;height:78px!important;min-height:78px!important;top:4px!important;
+  border-color:#ffd65c;color:#ffd65c;border-radius:24px;
+  clip-path:polygon(50% 0,66% 8%,82% 8%,92% 22%,100% 36%,96% 52%,100% 68%,88% 82%,76% 94%,58% 96%,43% 100%,28% 94%,12% 84%,8% 68%,0 54%,4% 37%,0 22%,14% 10%,31% 8%);
+  background:radial-gradient(circle at 42% 32%,#5e4818,#20170b 70%);
+  box-shadow:0 0 0 4px rgba(255,214,92,.09),0 0 31px rgba(255,214,92,.42)
+}
+
+/* States. */
+.restored-path.deen-old-path .lp-node.deen-old-node.locked{
+  border-color:#294852!important;color:#627d87!important;
+  background:#0a1a21!important;box-shadow:none!important;
+  filter:saturate(.22);clip-path:none;border-radius:20px
+}
+.restored-path.deen-old-path .lp-node.deen-old-node.locked svg.deen-stage-icon{display:none}
+.restored-path.deen-old-path .lp-node.deen-old-node.locked::before{
+  content:"";width:16px;height:14px;border:2px solid currentColor;border-radius:4px;
+  position:absolute;top:31px
+}
+.restored-path.deen-old-path .lp-node.deen-old-node.locked::after{
+  content:"";width:10px;height:9px;border:2px solid currentColor;border-bottom:0;
+  border-radius:8px 8px 0 0;position:absolute;top:23px
+}
+.restored-path.deen-old-path .lp-node.deen-old-node.current{
+  animation:deenOldCurrentPulse 1.8s ease-in-out infinite;
+  filter:brightness(1.08)
+}
+@keyframes deenOldCurrentPulse{
+  50%{
+    box-shadow:
+      0 0 0 8px color-mix(in srgb,var(--unit-accent) 5%,transparent),
+      0 0 36px color-mix(in srgb,var(--unit-accent) 52%,transparent),
+      inset 0 0 18px color-mix(in srgb,var(--unit-accent) 16%,transparent)
+  }
+}
+.restored-path.deen-old-path .lp-node.deen-old-node.completed::after,
+.restored-path.deen-old-path .lp-node.deen-old-node.mastered::after{
+  content:"✓";position:absolute;right:-4px;bottom:-3px;width:22px;height:22px;border-radius:50%;
+  display:grid;place-items:center;background:#31efcf;color:#062128;font-size:12px;font-weight:1000;
+  border:3px solid #04202a;box-shadow:0 0 12px rgba(49,239,207,.4)
+}
+.restored-path.deen-old-path .lp-node.deen-old-node.mastered{
+  border-color:#e0c889!important;
+  box-shadow:0 0 0 4px rgba(224,200,137,.08),0 0 26px rgba(224,200,137,.25)
+}
+.restored-path.deen-old-path .lp-perfect{z-index:12}
+.restored-path.deen-old-path .lp-due{z-index:12}
+
+/* Old side card relationship. */
+.restored-path.deen-old-path .deen-stage-card{
+  pointer-events:auto;position:absolute;top:10px;height:66px;width:56%;min-width:0;
+  border:1px solid color-mix(in srgb,var(--unit-accent) 38%,#245d6c);
+  border-radius:18px;
+  background:linear-gradient(180deg,rgba(7,34,44,.95),rgba(4,27,36,.92));
+  z-index:4;box-shadow:0 10px 25px rgba(0,0,0,.15);
+  color:#f5f7fb;text-align:left;display:flex;flex-direction:column;justify-content:center;
+  gap:5px;overflow:hidden;cursor:pointer;
+  transition:border-color .18s ease,background .18s ease,opacity .18s ease,transform .12s ease
+}
+.restored-path.deen-old-path .deen-stage-card:active{transform:scale(.985)}
+.restored-path.deen-old-path .deen-stage-card.right{right:0;padding:9px 34px 9px 45px}
+.restored-path.deen-old-path .deen-stage-card.left{left:0;padding:9px 45px 9px 34px}
+.restored-path.deen-old-path .deen-stage-card strong{
+  display:block;font-size:12.5px;line-height:1.12;font-weight:850;letter-spacing:-.1px;
+  white-space:normal;overflow-wrap:anywhere;color:#f5f7fb
+}
+.restored-path.deen-old-path .deen-stage-card small{
+  display:block;font-size:8.7px;line-height:1.15;color:#aebbd0;margin:0;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis
+}
+.restored-path.deen-old-path .deen-stage-card .chev{
+  position:absolute;right:12px;top:50%;transform:translateY(-50%);
+  font-size:24px;line-height:1;color:#8ea5be;font-weight:300
+}
+.restored-path.deen-old-path .deen-stage-card.left .chev{
+  left:12px;right:auto;transform:translateY(-50%) rotate(180deg)
+}
+.restored-path.deen-old-path .deen-stage-card.locked{opacity:.48;filter:saturate(.3)}
+.restored-path.deen-old-path .deen-stage-card.current{
+  border-color:color-mix(in srgb,var(--unit-accent2) 74%,white);
+  background:linear-gradient(180deg,
+    color-mix(in srgb,var(--unit-accent) 10%,rgba(8,43,52,.97)),
+    rgba(4,27,36,.94));
+  box-shadow:0 0 0 1px color-mix(in srgb,var(--unit-accent) 8%,transparent),0 10px 26px rgba(0,0,0,.17)
+}
+.restored-path.deen-old-path .deen-stage-card.mastered{border-color:#a68f56}
+.restored-path.deen-old-path .deen-stage-card.challenge-card{
+  border-color:#9b7929;background:linear-gradient(180deg,rgba(31,35,35,.96),rgba(20,27,30,.93))
+}
+
+/* "SIRADAKİ DERS" belongs to the node/card pair, not a floating label below. */
+.restored-path.deen-old-path .deen-current-pill{
+  position:absolute;z-index:12;top:-4px;left:var(--node-x);transform:translate(-50%,-100%);
+  white-space:nowrap;background:#aaf0d8;color:#10443a;border:1px solid #d7fff0;
+  box-shadow:0 5px 15px rgba(0,0,0,.24),0 0 14px rgba(49,239,207,.18);
+  padding:5px 9px;border-radius:7px;font-size:8px;line-height:1;font-weight:950;letter-spacing:.65px
+}
+.restored-path.deen-old-path .deen-current-pill::after{
+  content:"";position:absolute;left:50%;bottom:-5px;transform:translateX(-50%);
+  border:5px solid transparent;border-top-color:#aaf0d8;border-bottom:0
+}
+
+/* Keep V5 completion hooks functional without the old centered label. */
+.restored-path.deen-old-path .lp-ring{display:block}
+.restored-path.deen-old-path .lp-label{display:none!important}
+
+/* Theme density: old path should feel populated, not like a sparse wireframe. */
+.restored-unit .hero{margin-bottom:12px}
+.restored-learn .restore-section-divider{margin-top:24px;margin-bottom:13px}
+
+@media(max-width:390px){
+  .restored-path.deen-old-path{height:712px!important;margin-top:12px!important}
+  .restored-path.deen-old-path .lp-node.deen-old-node{
+    width:64px!important;height:64px!important;min-height:64px!important;top:11px!important
+  }
+  .restored-path.deen-old-path .lp-node.deen-old-node.challenge{
+    width:72px!important;height:72px!important;min-height:72px!important;top:7px!important
+  }
+  .restored-path.deen-old-path .lp-node.deen-old-node svg.deen-stage-icon{width:30px;height:30px}
+  .restored-path.deen-old-path .deen-stage-card{height:64px;width:57%;top:11px}
+  .restored-path.deen-old-path .deen-stage-card.right{padding-left:41px;padding-right:30px}
+  .restored-path.deen-old-path .deen-stage-card.left{padding-right:41px;padding-left:30px}
+  .restored-path.deen-old-path .deen-stage-card strong{font-size:11.5px}
+  .restored-path.deen-old-path .deen-stage-card small{font-size:8px}
+}
+@media(max-width:360px){
+  .restored-path.deen-old-path .deen-stage-card{width:58%}
+  .restored-path.deen-old-path .deen-stage-card strong{font-size:11px}
+  .restored-path.deen-old-path .deen-stage-card small{font-size:7.8px}
+}
+.v5-reduce .restored-path.deen-old-path .lp-node.deen-old-node.current{animation:none!important}

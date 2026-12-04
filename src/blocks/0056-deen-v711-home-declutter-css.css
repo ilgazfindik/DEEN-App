@@ -1,0 +1,53 @@
+
+/* DEEN v7.1.1 — Home Screen Declutter. Learning Path is the hero; dashboard detail moves one level deeper. */
+.restored-tools{display:none!important}
+#v5Return{margin-top:8px!important}
+#v5Return .v680-nba.v711-compact{padding:14px 14px 13px!important;border-radius:22px!important;margin-bottom:8px!important}
+#v5Return .v680-nba.v711-compact .v680-top{align-items:center!important}
+#v5Return .v680-nba.v711-compact .v680-kicker{font-size:7.4px!important;letter-spacing:1.05px!important}
+#v5Return .v680-nba.v711-compact .v680-badge{min-width:48px!important;min-height:26px!important;padding:0 8px!important;font-size:7.8px!important}
+#v5Return .v680-nba.v711-compact h1{font-size:22px!important;line-height:1.08!important;margin:7px 0 4px!important;letter-spacing:-.28px!important}
+#v5Return .v680-nba.v711-compact>p{font-size:10px!important;line-height:1.38!important;margin:0 0 9px!important;color:#b7cdcb!important;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+#v5Return .v680-nba.v711-compact .v680-why,
+#v5Return .v680-nba.v711-compact .v680-soft{display:none!important}
+.v711-progress-row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:1px 0 9px;min-width:0}
+#v5Return .v680-nba.v711-compact .v680-steps{display:flex!important;align-items:center;gap:6px!important;margin:0!important;min-width:0;flex:0 0 auto}
+#v5Return .v680-nba.v711-compact .v680-step{width:24px!important;height:24px!important;min-width:24px!important;border-radius:999px!important;padding:0!important;display:grid!important;place-items:center!important;overflow:visible!important;background:#0a2932!important}
+#v5Return .v680-nba.v711-compact .v680-step:after{display:none!important}
+#v5Return .v680-nba.v711-compact .v680-step span{width:100%!important;height:100%!important;margin:0!important;border-radius:999px!important;font-size:7.5px!important}
+#v5Return .v680-nba.v711-compact .v680-step b,
+#v5Return .v680-nba.v711-compact .v680-step small{display:none!important}
+#v5Return .v680-nba.v711-compact .v680-step.done{border-color:#4e8578!important;background:#123b36!important}
+#v5Return .v680-nba.v711-compact .v680-step.current{border-color:#79dec5!important;box-shadow:0 0 0 2px rgba(121,222,197,.08),0 0 15px rgba(73,218,187,.12)!important}
+.v711-progress-copy{min-width:0;text-align:right;display:flex;flex-direction:column;align-items:flex-end;gap:1px}
+.v711-progress-copy b{font-size:8px;color:#dff4ee;letter-spacing:.15px;white-space:nowrap}
+.v711-progress-copy small{font-size:6.8px;color:#7f9c9e;white-space:nowrap;max-width:150px;overflow:hidden;text-overflow:ellipsis}
+#v5Return .v680-nba.v711-compact .v680-main{min-height:43px!important;border-radius:14px!important;font-size:12.5px!important;font-weight:900!important;line-height:1!important;letter-spacing:.45px!important;-webkit-text-stroke:.16px currentColor!important;text-rendering:geometricPrecision!important;box-shadow:0 4px 0 #0b7b70!important}
+#v5Return .v680-nba.v711-compact .v680-main.gold{box-shadow:0 4px 0 #80651e!important}
+#v5Return .v680-nba.v711-compact .v680-meta{display:flex!important;gap:5px!important;margin-top:8px!important;justify-content:center!important;flex-wrap:nowrap!important}
+#v5Return .v680-nba.v711-compact .v680-meta div{display:flex!important;align-items:center!important;justify-content:center!important;gap:4px!important;flex:1 1 0!important;border:0!important;border-radius:999px!important;background:rgba(7,30,38,.55)!important;padding:5px 6px!important;min-height:25px!important}
+#v5Return .v680-nba.v711-compact .v680-meta b{display:inline!important;font-size:11.5px!important;font-weight:900!important;line-height:1!important;color:#f7fbf8!important;-webkit-text-stroke:.16px currentColor!important}
+#v5Return .v680-nba.v711-compact .v680-meta small{display:inline!important;margin:0!important;font-size:10.5px!important;font-weight:900!important;line-height:1!important;color:#dce7e1!important;-webkit-text-stroke:.16px currentColor!important;overflow:visible!important;text-overflow:clip!important}
+.v622-streak-panel.v711-streak-strip{margin:7px 0 10px!important;padding:0!important;border-radius:16px!important;border:1px solid rgba(255,173,93,.16)!important;background:linear-gradient(180deg,rgba(27,22,18,.95),rgba(11,29,34,.96))!important;box-shadow:0 10px 25px rgba(0,0,0,.12)!important;display:flex!important;align-items:stretch!important;min-height:50px!important;overflow:hidden!important}
+.v711-streak-main{flex:1 1 auto;min-width:0;border:0;background:transparent;color:inherit;display:flex;align-items:center;gap:9px;padding:8px 10px;text-align:left;cursor:pointer}
+.v711-streak-fire{width:31px;height:31px;border-radius:11px;display:grid;place-items:center;flex:0 0 auto;border:1px solid rgba(255,170,88,.22);background:rgba(74,43,23,.45);font-size:15px}
+.v711-streak-copy{min-width:0;display:block;flex:1 1 auto}
+.v711-streak-copy b{display:block;color:#f3e8dd;font-size:10px;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.v711-streak-copy small{display:block;color:#a99387;font-size:7.5px;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.v711-streak-arrow{color:#c3a992;font-size:17px;flex:0 0 auto}
+.v711-currency{flex:0 0 auto;min-width:58px;border:0;border-left:1px solid rgba(255,255,255,.06);background:rgba(8,31,37,.42);color:#e6d39e;font-size:8px;font-weight:900;letter-spacing:.2px;padding:0 9px;cursor:pointer}
+.restored-learn #v5Paths{margin-top:0!important}
+.restored-learn .restored-unit:first-child{margin-top:0!important}
+@media(max-width:390px){
+ #v5Return{margin-top:5px!important}
+ #v5Return .v680-nba.v711-compact{padding:12px 12px 11px!important}
+ #v5Return .v680-nba.v711-compact h1{font-size:20px!important}
+ #v5Return .v680-nba.v711-compact>p{font-size:9.5px!important}
+ #v5Return .v680-nba.v711-compact .v680-step{width:22px!important;height:22px!important;min-width:22px!important}
+ .v711-progress-copy small{max-width:118px}
+ .v711-streak-main{padding:7px 9px}
+ .v711-streak-fire{width:29px;height:29px}
+ .v711-currency{min-width:54px;padding:0 7px}
+}
+@media(prefers-reduced-motion:reduce){.v711-streak-main,.v711-currency,.v711-progress-row{transition:none!important;animation:none!important}}
+html.v5-reduce .v711-streak-main,html.v5-reduce .v711-currency,html.v5-reduce .v711-progress-row{transition:none!important;animation:none!important}

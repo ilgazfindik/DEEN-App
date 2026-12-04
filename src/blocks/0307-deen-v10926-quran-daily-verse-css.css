@@ -1,0 +1,87 @@
+
+.deen-dailyverse{display:grid;gap:11px}
+.deen-dailyverse-head{
+  display:flex;align-items:flex-start;justify-content:space-between;gap:12px
+}
+.deen-dailyverse-head b{
+  display:block;color:#eefaf7;
+  font:900 13px/1.2 var(--deen-font-ui,Inter,system-ui,sans-serif)
+}
+.deen-dailyverse-head small{
+  display:block;margin-top:4px;color:#769491;
+  font:650 8.5px/1.4 var(--deen-font-ui,Inter,system-ui,sans-serif)
+}
+.deen-dailyverse-date{
+  flex:0 0 auto;padding:7px 9px;border:1px solid rgba(101,207,180,.18);
+  border-radius:11px;background:#103139;color:#8bd7c2;
+  font:800 8px/1 var(--deen-font-ui,Inter,system-ui,sans-serif)
+}
+.deen-dailyverse-card{
+  padding:16px;border:1px solid rgba(88,147,148,.21);border-radius:20px;
+  background:
+    radial-gradient(circle at 92% 3%,rgba(105,217,187,.07),transparent 30%),
+    linear-gradient(180deg,#0d3037,#09262e)
+}
+.deen-dailyverse-kicker{
+  color:#83c8b7;font:850 8px/1.2 var(--deen-font-ui,Inter,system-ui,sans-serif);
+  letter-spacing:.6px
+}
+.deen-dailyverse-arabic{
+  margin-top:13px;padding:18px 11px;border:1px solid rgba(108,198,177,.15);
+  border-radius:16px;background:#071f27;color:#fff;text-align:center;direction:rtl;
+  font-family:"Noto Naskh Arabic","Amiri","Scheherazade New",serif;
+  font-size:29px;line-height:1.85
+}
+.deen-dailyverse-meaning,
+.deen-dailyverse-note{
+  margin-top:11px;padding:12px;border-radius:14px
+}
+.deen-dailyverse-meaning{
+  border:1px solid rgba(191,160,82,.18);background:rgba(91,70,29,.11)
+}
+.deen-dailyverse-note{
+  border:1px solid rgba(98,185,163,.16);background:rgba(31,94,80,.11)
+}
+.deen-dailyverse-meaning b,
+.deen-dailyverse-note b{
+  display:block;margin-bottom:5px;font:850 8px/1.2 var(--deen-font-ui,Inter,system-ui,sans-serif)
+}
+.deen-dailyverse-meaning b{color:#d7c48f}
+.deen-dailyverse-note b{color:#91d9c5}
+.deen-dailyverse-meaning p,
+.deen-dailyverse-note p{
+  margin:0;color:#e6e2d4;font:650 10.5px/1.5 var(--deen-font-ui,Inter,system-ui,sans-serif)
+}
+.deen-dailyverse-note p{color:#cfe7e0}
+.deen-dailyverse-source{
+  margin-top:10px;color:#668582;
+  font:650 7.5px/1.45 var(--deen-font-ui,Inter,system-ui,sans-serif)
+}
+.deen-dailyverse-question{
+  padding:15px;border:1px solid rgba(87,145,146,.2);border-radius:18px;background:#0a2931
+}
+.deen-dailyverse-question h3{
+  margin:0;color:#eaf7f3;font:850 12px/1.4 var(--deen-font-ui,Inter,system-ui,sans-serif)
+}
+.deen-dailyverse-options{display:grid;gap:7px;margin-top:11px}
+.deen-dailyverse-option{
+  min-height:43px;padding:9px 11px;border:1px solid rgba(84,139,142,.19);
+  border-radius:12px;background:#0c3036;color:#cfe2de;text-align:left;
+  font:750 9px/1.3 var(--deen-font-ui,Inter,system-ui,sans-serif)
+}
+.deen-dailyverse-option.correct{
+  border-color:rgba(99,207,178,.33);background:#15423e;color:#a1e7d2
+}
+.deen-dailyverse-option.wrong{
+  border-color:rgba(214,136,102,.25);background:rgba(112,58,41,.17);color:#dfa18a
+}
+.deen-dailyverse-result{
+  margin-top:9px;padding:9px 10px;border-radius:11px;
+  font:750 8px/1.4 var(--deen-font-ui,Inter,system-ui,sans-serif)
+}
+.deen-dailyverse-result.good{
+  border:1px solid rgba(98,204,176,.2);background:rgba(31,106,88,.14);color:#8cdbc5
+}
+.deen-dailyverse-result.bad{
+  border:1px solid rgba(215,137,103,.19);background:rgba(112,58,41,.13);color:#dda087
+}

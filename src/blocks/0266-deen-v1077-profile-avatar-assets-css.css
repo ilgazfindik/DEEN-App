@@ -1,0 +1,24 @@
+
+#profileScreenBody .v5-profilehead .v5-avatar.large.v994-companion-avatar{
+  display:grid!important;
+  place-items:center!important;
+  padding:0!important;
+  overflow:hidden!important;
+  font-size:0!important;
+  background:linear-gradient(145deg,#173b3e,#0c252d)!important;
+}
+#profileScreenBody .v1077-profile-mascot{
+  width:82%!important;
+  height:82%!important;
+  display:block!important;
+  object-fit:contain!important;
+  object-position:center!important;
+  background:none!important;
+  border:0!important;
+  filter:drop-shadow(0 5px 8px rgba(0,0,0,.22))!important;
+  pointer-events:none!important;
+}
+#profileScreenBody .v994-profile-animal,
+#profileScreenBody .v1076-profile-mascot{
+  display:none!important;
+}

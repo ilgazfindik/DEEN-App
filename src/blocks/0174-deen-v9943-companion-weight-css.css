@@ -1,0 +1,95 @@
+
+/*
+  v9.9.43: all companions stay fully visible, but their perceived visual
+  weight is normalized against the speech bubble. We enlarge artwork mostly
+  inside the existing grid columns so the bubble does not get squeezed.
+*/
+
+/* CAT — screenshot showed it slightly too small beside the bubble. */
+#lesson .question-frame .deen-character-question-avatar[data-animal="cat"] .deen-companion-runtime-img{
+  width:144px!important;
+  height:140px!important;
+  left:3px!important;
+  top:-3px!important;
+}
+
+/* LION — stronger presence, still fully contained. */
+#lesson .question-frame .deen-character-question-avatar[data-animal="lion"] .deen-companion-runtime-img{
+  width:154px!important;
+  height:144px!important;
+  left:3px!important;
+  top:-2px!important;
+}
+
+/* OWL — visually the smallest in the screenshots; give it the largest relative lift. */
+#lesson .question-frame .deen-character-question-avatar[data-animal="owl"] .deen-companion-runtime-img{
+  width:128px!important;
+  height:136px!important;
+  left:2px!important;
+  top:-7px!important;
+}
+
+/* Keep the remaining companions in the same visual-weight family. */
+#lesson .question-frame .deen-character-question-avatar[data-animal="eagle"] .deen-companion-runtime-img{
+  width:122px!important;
+  height:132px!important;
+  left:1px!important;
+  top:-6px!important;
+}
+#lesson .question-frame .deen-character-question-avatar[data-animal="wolf"] .deen-companion-runtime-img{
+  width:138px!important;
+  height:136px!important;
+  left:2px!important;
+  top:-2px!important;
+}
+#lesson .question-frame .deen-character-question-avatar[data-animal="turtle"] .deen-companion-runtime-img{
+  width:128px!important;
+  height:128px!important;
+  left:1px!important;
+  top:0!important;
+}
+
+/* A slightly tighter character-to-bubble relationship, closer to the reference. */
+#lesson .question-frame .deen-character-question-row.deen-companion-runtime-row{
+  gap:4px!important;
+}
+
+/* Mobile is where the screenshots were captured. */
+@media(max-width:420px){
+  #lesson .question-frame .deen-character-question-avatar[data-animal="cat"] .deen-companion-runtime-img{
+    width:132px!important;
+    height:132px!important;
+    left:2px!important;
+    top:-4px!important;
+  }
+  #lesson .question-frame .deen-character-question-avatar[data-animal="lion"] .deen-companion-runtime-img{
+    width:144px!important;
+    height:134px!important;
+    left:3px!important;
+    top:-3px!important;
+  }
+  #lesson .question-frame .deen-character-question-avatar[data-animal="owl"] .deen-companion-runtime-img{
+    width:120px!important;
+    height:128px!important;
+    left:2px!important;
+    top:-6px!important;
+  }
+  #lesson .question-frame .deen-character-question-avatar[data-animal="eagle"] .deen-companion-runtime-img{
+    width:116px!important;
+    height:126px!important;
+    left:1px!important;
+    top:-5px!important;
+  }
+  #lesson .question-frame .deen-character-question-avatar[data-animal="wolf"] .deen-companion-runtime-img{
+    width:128px!important;
+    height:126px!important;
+    left:2px!important;
+    top:-2px!important;
+  }
+  #lesson .question-frame .deen-character-question-avatar[data-animal="turtle"] .deen-companion-runtime-img{
+    width:120px!important;
+    height:120px!important;
+    left:1px!important;
+    top:0!important;
+  }
+}

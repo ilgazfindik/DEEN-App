@@ -1,0 +1,19 @@
+
+.stage-card .lesson-chip{display:inline-flex;align-items:center;gap:6px;margin-top:8px;padding:4px 10px;border-radius:999px;border:1px solid rgba(114,236,219,.22);background:rgba(7,29,37,.62);font-size:10px;line-height:1;color:#a7fff0;font-weight:800;letter-spacing:.35px}
+.stage-card .lesson-chip b{font-weight:900;color:#dbfff8}
+.stage-card .lesson-dots{display:inline-flex;gap:5px;vertical-align:middle}
+.stage-card .lesson-dots i{display:block;width:7px;height:7px;border-radius:999px;border:1px solid rgba(133,239,221,.26);background:rgba(255,255,255,.04)}
+.stage-card .lesson-dots i.done{background:linear-gradient(180deg,#8ff2de,#43c9ba);box-shadow:0 0 10px rgba(78,227,209,.35);border-color:rgba(166,255,241,.75)}
+.stage-card .lesson-dots i.current{transform:scale(1.12);border-color:rgba(239,214,135,.7);box-shadow:0 0 12px rgba(239,214,135,.28)}
+.stage-card .lesson-chip.complete{color:#f2f3da;border-color:rgba(239,214,135,.35)}
+.stage-card .lesson-chip.complete .lesson-dots i.done{background:linear-gradient(180deg,#efd687,#d6a93c);border-color:rgba(255,238,192,.7);box-shadow:0 0 10px rgba(239,214,135,.28)}
+.stage-card small.lesson-meta-override{display:block;margin-top:5px}
+#quizView .ml-stage-progress{display:flex;align-items:center;justify-content:center;gap:10px;margin:2px auto 8px;padding:0 12px;color:#95ecdd;font-size:11px;font-weight:800;letter-spacing:.45px;text-transform:uppercase}
+#quizView .ml-stage-progress .ml-dots{display:inline-flex;gap:6px}
+#quizView .ml-stage-progress .ml-dots i{display:block;width:8px;height:8px;border-radius:999px;border:1px solid rgba(133,239,221,.24);background:rgba(255,255,255,.04)}
+#quizView .ml-stage-progress .ml-dots i.done{background:linear-gradient(180deg,#8ff2de,#43c9ba);border-color:rgba(159,255,243,.8);box-shadow:0 0 12px rgba(78,227,209,.35)}
+#quizView .ml-stage-progress .ml-dots i.current{border-color:rgba(239,214,135,.8);box-shadow:0 0 12px rgba(239,214,135,.28);transform:scale(1.15)}
+#quizView .ml-stage-progress .ml-dots i.future{opacity:.55}
+#resultView .ml-result-kicker{display:inline-flex;align-items:center;gap:8px;margin:0 auto 10px;padding:6px 12px;border-radius:999px;border:1px solid rgba(133,239,221,.28);background:rgba(7,29,37,.58);color:#9ef7e8;font-size:10px;font-weight:900;letter-spacing:.7px;text-transform:uppercase}
+#resultView .ml-result-kicker.bad{border-color:rgba(244,148,130,.28);color:#ffcfbf}
+#resultView .ml-result-kicker.gold{border-color:rgba(239,214,135,.35);color:#f0ddb0}

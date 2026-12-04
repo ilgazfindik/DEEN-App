@@ -1,0 +1,90 @@
+
+/* V6.3.1 — pedagogical sequencing. No macro-path geometry changes. */
+.v631-objective{
+  margin:0 auto 10px;
+  width:min(92%,430px);
+  padding:10px 12px;
+  border-radius:15px;
+  border:1px solid rgba(122,226,207,.20);
+  background:linear-gradient(180deg,rgba(8,34,42,.92),rgba(7,27,34,.92));
+  box-shadow:0 8px 20px rgba(0,0,0,.12);
+}
+.v631-objective .top{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+}
+.v631-objective .phase{
+  display:inline-flex;align-items:center;gap:7px;
+  color:#a7eee1;font-size:9px;font-weight:950;letter-spacing:.8px;text-transform:uppercase;
+}
+.v631-objective .phase::before{
+  content:"";width:6px;height:6px;border-radius:50%;
+  background:var(--v631-accent,#67ddc7);
+  box-shadow:0 0 10px color-mix(in srgb,var(--v631-accent,#67ddc7) 55%,transparent);
+}
+.v631-objective .count{
+  color:#78999f;font-size:9px;font-weight:800;letter-spacing:.5px;
+}
+.v631-objective strong{
+  display:block;margin-top:5px;color:#eff9f6;font-size:12px;line-height:1.25;
+}
+.v631-objective p{
+  margin:4px 0 0;color:#9db7ba;font-size:10px;line-height:1.4;
+}
+.v631-objective .microbar{
+  display:flex;gap:4px;margin-top:8px;
+}
+.v631-objective .microbar i{
+  flex:1;height:3px;border-radius:999px;background:#18353d;
+}
+.v631-objective .microbar i.done{
+  background:linear-gradient(90deg,#5ddbc3,#85eedb);
+}
+.v631-objective .microbar i.current{
+  background:#e7cf87;box-shadow:0 0 8px rgba(231,207,135,.22);
+}
+
+.v631-preview-plan{
+  margin:12px 0;
+  display:grid;gap:7px;
+}
+.v631-preview-step{
+  display:grid;grid-template-columns:28px 1fr auto;gap:9px;align-items:center;
+  padding:9px 10px;border-radius:13px;
+  border:1px solid #29484f;background:#0a242c;
+}
+.v631-preview-step.done{
+  border-color:rgba(92,217,193,.26);background:rgba(9,42,47,.74);
+}
+.v631-preview-step.current{
+  border-color:rgba(234,210,137,.35);
+  background:linear-gradient(180deg,rgba(45,38,21,.82),rgba(8,35,42,.92));
+}
+.v631-preview-step .n{
+  width:27px;height:27px;border-radius:10px;display:grid;place-items:center;
+  border:1px solid #36565d;background:#102d35;
+  color:#bed3d4;font-size:10px;font-weight:950;
+}
+.v631-preview-step.done .n{
+  color:#cff9ef;border-color:rgba(92,217,193,.36);background:#103b3c;
+}
+.v631-preview-step.current .n{
+  color:#ffedb0;border-color:rgba(234,210,137,.34);background:#3b321d;
+}
+.v631-preview-step b{
+  display:block;color:#eef7f4;font-size:11px;
+}
+.v631-preview-step small{
+  display:block;margin-top:2px;color:#88a6aa;font-size:9.5px;line-height:1.3;
+}
+.v631-preview-step .tag{
+  color:#83a3a7;font-size:8.5px;font-weight:850;letter-spacing:.4px;text-align:right;
+}
+.v631-stage-card .v631-next-label{
+  color:#95b9bb!important;
+}
+.v631-stage-card.current .v631-next-label{
+  color:#d7fff6!important;
+}
+@media (prefers-reduced-motion:reduce){
+  .v631-objective .phase::before{box-shadow:none}
+}

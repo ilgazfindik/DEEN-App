@@ -1,0 +1,104 @@
+
+.deen-ikhlas-session{display:grid;gap:12px}
+.deen-ikhlas-session .deen-ikhlas-progresshead{
+  display:flex;align-items:center;justify-content:space-between;gap:12px
+}
+.deen-ikhlas-session .deen-ikhlas-progresshead b{
+  color:#e9f8f4;font:850 11px/1.2 var(--deen-font-ui,Inter,system-ui,sans-serif)
+}
+.deen-ikhlas-session .deen-ikhlas-progresshead span{
+  color:#7fa19d;font:750 9px/1 var(--deen-font-ui,Inter,system-ui,sans-serif)
+}
+.deen-ikhlas-steps{
+  display:grid;grid-template-columns:repeat(5,1fr);gap:5px
+}
+.deen-ikhlas-stepdot{
+  height:5px;border-radius:999px;background:#0b252d;overflow:hidden
+}
+.deen-ikhlas-stepdot.on{background:linear-gradient(90deg,#59cbb2,#9ce8d1)}
+.deen-ikhlas-card{
+  padding:16px;
+  border:1px solid rgba(92,153,151,.22);
+  border-radius:20px;
+  background:
+    radial-gradient(circle at 90% 0%,rgba(99,211,181,.08),transparent 28%),
+    linear-gradient(180deg,#0d3037,#09262e);
+}
+.deen-ikhlas-kicker{
+  color:#86cbb9;
+  font:850 8.5px/1.2 var(--deen-font-ui,Inter,system-ui,sans-serif);
+  letter-spacing:.65px
+}
+.deen-ikhlas-card h2{
+  margin:7px 0 4px;color:#f2fbf8;
+  font:900 20px/1.2 var(--deen-font-ui,Inter,system-ui,sans-serif)
+}
+.deen-ikhlas-card p{
+  margin:0;color:#829f9d;
+  font:650 10px/1.5 var(--deen-font-ui,Inter,system-ui,sans-serif)
+}
+.deen-ikhlas-arabic{
+  margin-top:14px;padding:18px 12px;
+  border:1px solid rgba(111,202,180,.16);
+  border-radius:16px;background:#071f27;
+  color:#fff;text-align:center;direction:rtl;
+  font-family:"Noto Naskh Arabic","Amiri","Scheherazade New",serif;
+  font-size:30px;line-height:1.8;
+  letter-spacing:0
+}
+.deen-ikhlas-meaning{
+  margin-top:14px;padding:14px;
+  border:1px solid rgba(191,160,82,.18);
+  border-radius:15px;background:rgba(91,70,29,.11)
+}
+.deen-ikhlas-meaning b{
+  display:block;margin-bottom:6px;color:#d7c48f;
+  font:850 9px/1.2 var(--deen-font-ui,Inter,system-ui,sans-serif)
+}
+.deen-ikhlas-meaning p{
+  color:#e7e2d4;font-size:12px;line-height:1.55
+}
+.deen-ikhlas-source{
+  margin-top:10px;color:#698887;
+  font:650 7.8px/1.45 var(--deen-font-ui,Inter,system-ui,sans-serif)
+}
+.deen-ikhlas-listen{
+  display:flex;align-items:center;gap:10px;margin-top:14px;padding:12px;
+  border:1px solid rgba(86,142,142,.18);border-radius:14px;background:#09262d
+}
+.deen-ikhlas-listen i{
+  width:34px;height:34px;display:grid;place-items:center;
+  border:1px solid rgba(102,183,163,.18);border-radius:11px;
+  background:#10373a;color:#86d6c0;font-style:normal
+}
+.deen-ikhlas-listen span{min-width:0}
+.deen-ikhlas-listen b{display:block;color:#dbece8;font-size:10px}
+.deen-ikhlas-listen small{display:block;margin-top:3px;color:#718f8e;font-size:8px;line-height:1.35}
+.deen-ikhlas-recall{
+  margin-top:14px;padding:20px 12px;border:1px dashed rgba(117,203,180,.22);
+  border-radius:16px;background:#081f26;text-align:center
+}
+.deen-ikhlas-recall .prompt{
+  color:#dceee9;font:800 12px/1.45 var(--deen-font-ui,Inter,system-ui,sans-serif)
+}
+.deen-ikhlas-recall .hidden{
+  margin-top:12px;color:#60827f;font:800 18px/1.4 var(--deen-font-ui,Inter,system-ui,sans-serif);
+  letter-spacing:4px
+}
+.deen-ikhlas-actions{display:grid;gap:7px;margin-top:2px}
+.deen-ikhlas-btn{
+  width:100%;min-height:46px;border-radius:14px;
+  border:1px solid rgba(111,221,191,.25);
+  background:linear-gradient(180deg,#176052,#10463f);
+  color:#effcf8;font:850 10px/1.2 var(--deen-font-ui,Inter,system-ui,sans-serif)
+}
+.deen-ikhlas-btn.secondary{
+  border-color:rgba(91,140,143,.2);background:#0a2931;color:#95b5b1
+}
+.deen-ikhlas-btn[disabled]{opacity:.48;cursor:not-allowed}
+.deen-ikhlas-complete{
+  padding:16px;border:1px solid rgba(111,220,190,.19);border-radius:18px;
+  background:linear-gradient(180deg,#0f3638,#09262e);text-align:center
+}
+.deen-ikhlas-complete strong{display:block;color:#ecfaf6;font-size:19px}
+.deen-ikhlas-complete span{display:block;margin-top:6px;color:#81a19e;font-size:9px;line-height:1.45}

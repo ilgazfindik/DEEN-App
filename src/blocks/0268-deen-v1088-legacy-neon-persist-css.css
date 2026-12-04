@@ -1,0 +1,141 @@
+
+/* Keep the original DEEN neon alive after every path re-render. */
+.restored-unit .hero{
+  border-color:color-mix(in srgb,var(--unit-accent) 62%,#24414a)!important;
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.025),
+    0 0 0 1px color-mix(in srgb,var(--unit-accent) 8%,transparent),
+    0 0 24px color-mix(in srgb,var(--unit-accent) 16%,transparent),
+    0 14px 34px rgba(0,0,0,.18)!important;
+}
+.restored-unit .hero::before{
+  opacity:.9!important;
+}
+.restored-unit .hero-progress i{
+  box-shadow:
+    0 0 8px color-mix(in srgb,var(--unit-accent) 58%,transparent),
+    0 0 20px color-mix(in srgb,var(--unit-accent) 30%,transparent)!important;
+}
+.restored-unit .hero-arrow{
+  border-color:color-mix(in srgb,var(--unit-accent) 70%,#173944)!important;
+  box-shadow:0 0 14px color-mix(in srgb,var(--unit-accent) 18%,transparent)!important;
+}
+
+/* Open/completed nodes keep a visible neon edge; locked nodes stay quiet. */
+.restored-path.deen-old-path .lp-node:not(.locked){
+  border-color:color-mix(in srgb,var(--unit-accent) 66%,#6a8580)!important;
+  box-shadow:
+    0 6px 0 #081e26,
+    0 0 0 2px color-mix(in srgb,var(--unit-accent) 8%,transparent),
+    0 0 16px color-mix(in srgb,var(--unit-accent) 16%,transparent),
+    0 10px 20px rgba(0,0,0,.20)!important;
+}
+.restored-path.deen-old-path .lp-node.completed{
+  border-color:color-mix(in srgb,var(--unit-accent) 72%,#8fb0a5)!important;
+  box-shadow:
+    0 5px 0 #0a252b,
+    0 0 12px color-mix(in srgb,var(--unit-accent) 20%,transparent),
+    0 0 24px color-mix(in srgb,var(--unit-accent) 8%,transparent)!important;
+}
+.restored-path.deen-old-path .lp-node.current{
+  border-color:#b9ffec!important;
+  background:
+    radial-gradient(circle at 35% 25%,rgba(255,255,255,.18),transparent 33%),
+    linear-gradient(145deg,#77f4d9,#35c7af)!important;
+  box-shadow:
+    0 6px 0 #267c6c,
+    0 0 0 8px rgba(49,239,207,.10),
+    0 0 22px rgba(49,239,207,.38),
+    0 0 44px rgba(49,239,207,.16)!important;
+  animation:deenLegacyNeonPulse 2.65s ease-in-out infinite!important;
+}
+.restored-path.deen-old-path .lp-node.current .lp-symbol{
+  color:#0a3530!important;
+}
+.restored-path.deen-old-path .lp-node.mastered,
+.restored-path.deen-old-path .lp-node.challenge{
+  border-color:#e0c889!important;
+  box-shadow:
+    0 5px 0 #263332,
+    0 0 14px rgba(224,200,137,.24),
+    0 0 28px rgba(224,200,137,.10)!important;
+}
+.restored-path.deen-old-path .lp-node.matching:not(.locked){
+  border-color:#8f79ff!important;
+  box-shadow:
+    0 5px 0 #171d31,
+    0 0 14px rgba(143,121,255,.22),
+    0 0 28px rgba(143,121,255,.08)!important;
+}
+.restored-path.deen-old-path .lp-link.filled{
+  stroke:color-mix(in srgb,var(--unit-accent) 82%,#8db5a7)!important;
+  filter:
+    drop-shadow(0 0 3px color-mix(in srgb,var(--unit-accent) 55%,transparent))
+    drop-shadow(0 0 8px color-mix(in srgb,var(--unit-accent) 20%,transparent))!important;
+}
+.restored-path.deen-old-path .deen-path-dot{
+  filter:drop-shadow(0 0 6px color-mix(in srgb,var(--unit-accent) 55%,transparent))!important;
+}
+.restored-path.deen-old-path .lp-now{
+  background:#65f6da!important;
+  color:#07362e!important;
+  box-shadow:0 0 12px rgba(49,239,207,.30)!important;
+}
+
+/* The old neon stage intro must stay neon for the entire time the dialog is open. */
+#v5Sheet.deen-intro-dialog{
+  border-color:#ae74d3!important;
+  background:
+    radial-gradient(circle at 50% 21%,rgba(177,73,225,.13),transparent 34%),
+    radial-gradient(circle at 50% 21%,#183040 0%,#102832 40%,#0b202b 100%)!important;
+  box-shadow:
+    0 0 0 5px rgba(170,87,213,.10),
+    0 0 22px rgba(196,83,241,.42),
+    0 0 52px rgba(169,81,214,.30),
+    0 22px 85px rgba(0,0,0,.70)!important;
+}
+#v5Sheet.deen-intro-dialog .deen-intro-halo{
+  box-shadow:
+    0 0 18px color-mix(in srgb,var(--deen-intro-accent) 58%,transparent),
+    0 0 36px color-mix(in srgb,var(--deen-intro-accent) 30%,transparent),
+    inset 0 0 19px color-mix(in srgb,var(--deen-intro-accent) 18%,transparent)!important;
+}
+#v5Sheet.deen-intro-dialog .deen-intro-art svg{
+  filter:
+    drop-shadow(0 0 8px var(--deen-intro-accent))
+    drop-shadow(0 0 18px color-mix(in srgb,var(--deen-intro-accent) 45%,transparent))!important;
+}
+#v5Sheet.deen-intro-dialog .deen-intro-title{
+  text-shadow:
+    0 0 10px rgba(196,109,237,.62),
+    0 0 24px rgba(196,109,237,.34)!important;
+}
+#v5Sheet.deen-intro-dialog .deen-stage-intro .v5-primary{
+  border-color:#e4a5ff!important;
+  background:linear-gradient(110deg,#9021dc,#bc35ed 58%,#9c22d9)!important;
+  box-shadow:
+    inset 0 1px rgba(255,255,255,.30),
+    0 0 0 4px rgba(184,77,226,.12),
+    0 0 18px rgba(178,61,235,.62),
+    0 0 38px rgba(178,61,235,.28)!important;
+}
+
+@keyframes deenLegacyNeonPulse{
+  0%,100%{
+    box-shadow:
+      0 6px 0 #267c6c,
+      0 0 0 8px rgba(49,239,207,.09),
+      0 0 20px rgba(49,239,207,.34),
+      0 0 40px rgba(49,239,207,.14)
+  }
+  50%{
+    box-shadow:
+      0 6px 0 #267c6c,
+      0 0 0 11px rgba(49,239,207,.11),
+      0 0 28px rgba(49,239,207,.46),
+      0 0 52px rgba(49,239,207,.20)
+  }
+}
+@media(prefers-reduced-motion:reduce){
+  .restored-path.deen-old-path .lp-node.current{animation:none!important}
+}

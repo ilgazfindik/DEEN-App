@@ -1,0 +1,28 @@
+
+.deen-qarena-hub{margin-top:13px}
+.deen-qarena-hub-head{display:flex;align-items:end;justify-content:space-between;gap:10px;margin-bottom:8px}
+.deen-qarena-hub-head h2{margin:0;color:#eaf8f4;font:900 13px/1.2 var(--deen-font-ui,Inter,system-ui,sans-serif)}
+.deen-qarena-hub-head span{color:#6f918d;font:750 7.5px/1.2 var(--deen-font-ui,Inter,system-ui,sans-serif)}
+.deen-qarena-hub-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.deen-qarena-hub-card{min-height:82px;padding:12px;border:1px solid rgba(91,151,149,.2);border-radius:16px;background:linear-gradient(160deg,#0e3037,#09262e);color:#eaf8f5;text-align:left}
+.deen-qarena-hub-card.primary{border-color:rgba(100,216,184,.31);background:radial-gradient(circle at 100% 0%,rgba(106,226,192,.12),transparent 42%),linear-gradient(160deg,#123b3d,#0a2a31)}
+.deen-qarena-hub-card i{width:30px;height:30px;display:grid;place-items:center;margin-bottom:8px;border:1px solid rgba(104,204,179,.18);border-radius:10px;background:#12373b;color:#96dfca;font-style:normal;font-size:12px}
+.deen-qarena-hub-card b{display:block;color:#eefaf7;font-size:10px}.deen-qarena-hub-card small{display:block;margin-top:4px;color:#769592;font-size:7.7px;line-height:1.35}
+.deen-qarena{display:grid;gap:10px}.deen-qarena-top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.deen-qarena-top b{display:block;color:#edf9f6;font-size:13px}.deen-qarena-top small{display:block;margin-top:4px;color:#789894;font-size:8px}
+.deen-qarena-score{flex:0 0 auto;padding:7px 9px;border:1px solid rgba(104,207,181,.2);border-radius:12px;background:#0f3338;color:#9ce4cf;font-size:8px;font-weight:850}
+.deen-qarena-scroll{display:flex;gap:6px;overflow-x:auto;padding:1px 0 3px;scrollbar-width:none}.deen-qarena-scroll::-webkit-scrollbar{display:none}
+.deen-qarena-pill{flex:0 0 auto;min-height:31px;padding:0 10px;border:1px solid rgba(79,132,136,.2);border-radius:999px;background:#0a2730;color:#789795;font-size:8px;font-weight:800}
+.deen-qarena-pill.on{border-color:rgba(104,215,184,.3);background:#143c3e;color:#9ee5d0}
+.deen-qarena-card{padding:15px;border:1px solid rgba(91,151,149,.22);border-radius:19px;background:radial-gradient(circle at 92% 0%,rgba(101,216,185,.075),transparent 33%),linear-gradient(180deg,#0d3037,#09262e)}
+.deen-qarena-kicker{color:#84cbb9;font-size:8px;font-weight:850;letter-spacing:.5px}.deen-qarena-card h2{margin:7px 0 5px;color:#f0faf7;font-size:18px;line-height:1.18}.deen-qarena-card p{margin:0;color:#819e9a;font-size:9px;line-height:1.45}
+.deen-qarena-ar{margin-top:13px;padding:15px 11px;border:1px solid rgba(108,199,178,.15);border-radius:15px;background:#071f27;color:#fff;text-align:center;direction:rtl;font-family:"Noto Naskh Arabic","Amiri",serif;font-size:25px;line-height:1.75}
+.deen-qarena-ar .blank{display:inline-block;min-width:52px;border-bottom:2px solid rgba(116,211,186,.55);color:#83d7c0;font-family:Inter,system-ui,sans-serif;font-size:10px;direction:ltr}
+.deen-qarena-options{display:grid;gap:8px;margin-top:12px}.deen-qarena-option{width:100%;min-height:47px;padding:10px 12px;border:1px solid rgba(86,144,145,.22);border-radius:13px;background:#0b2b32;color:#e9f6f3;text-align:left;font-size:9px;line-height:1.4}
+.deen-qarena-option.ar{text-align:center;direction:rtl;font-family:"Noto Naskh Arabic","Amiri",serif;font-size:18px;line-height:1.4}
+.deen-qarena-option.good{border-color:rgba(101,216,184,.38);background:#16433f;color:#a9eedb}.deen-qarena-option.bad{border-color:rgba(225,145,110,.35);background:#422b27;color:#efb198}
+.deen-qarena-audio{width:100%;min-height:48px;margin-top:13px;border:1px solid rgba(105,216,185,.28);border-radius:14px;background:linear-gradient(180deg,#176052,#10463f);color:#effcf8;font-size:10px;font-weight:850}
+.deen-qarena-feedback{margin-top:11px;padding:10px;border-radius:12px;font-size:8.5px;font-weight:750;line-height:1.4}.deen-qarena-feedback.good{border:1px solid rgba(91,206,175,.22);background:rgba(31,113,92,.15);color:#8bdcc5}.deen-qarena-feedback.bad{border:1px solid rgba(219,139,105,.2);background:rgba(120,62,43,.13);color:#e1a38a}
+.deen-qarena-next{width:100%;min-height:45px;margin-top:10px;border:1px solid rgba(105,216,185,.26);border-radius:13px;background:#123c3c;color:#a5ead6;font-size:9px;font-weight:850}
+.deen-qarena-build{color:#647f7d;font-size:7px;line-height:1.35}
+@media(max-width:350px){.deen-qarena-hub-grid{grid-template-columns:1fr 1fr}.deen-qarena-card{padding:13px}.deen-qarena-ar{font-size:22px}}

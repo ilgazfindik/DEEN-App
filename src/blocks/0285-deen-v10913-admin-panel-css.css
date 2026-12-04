@@ -1,0 +1,71 @@
+
+#deenAdminPanelV2{
+  width:min(94vw,460px);
+  max-width:460px;
+  max-height:92dvh;
+  margin:auto;
+  padding:0;
+  border:1px solid rgba(107,170,160,.34);
+  border-radius:26px;
+  background:#071b23;
+  color:#eef8f5;
+  box-shadow:0 28px 100px rgba(0,0,0,.68);
+  overflow:hidden;
+}
+#deenAdminPanelV2::backdrop{background:rgba(1,8,12,.78);backdrop-filter:blur(7px)}
+.deen-admin-shell{display:flex;flex-direction:column;max-height:92dvh}
+.deen-admin-head{
+  position:sticky;top:0;z-index:3;
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  padding:16px 17px 14px;
+  border-bottom:1px solid rgba(118,170,164,.16);
+  background:linear-gradient(180deg,#102f35,#0b242d);
+}
+.deen-admin-head b{font:900 16px/1.1 Inter,system-ui,sans-serif;letter-spacing:.2px}
+.deen-admin-head small{display:block;margin-top:4px;color:#8fb2ad;font:700 9px/1.2 Inter,system-ui,sans-serif;letter-spacing:.65px}
+.deen-admin-close{
+  width:38px;height:38px;border:1px solid #34565d;border-radius:12px;background:#102f38;
+  color:#d8efea;font-size:22px;cursor:pointer
+}
+.deen-admin-body{padding:14px 14px calc(20px + env(safe-area-inset-bottom));overflow:auto;overscroll-behavior:contain}
+.deen-admin-status{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin-bottom:12px}
+.deen-admin-stat{padding:9px 5px;border:1px solid rgba(99,154,148,.17);border-radius:13px;background:#0c2730;text-align:center}
+.deen-admin-stat strong{display:block;color:#dcf9f1;font:900 13px/1 Inter,system-ui,sans-serif}
+.deen-admin-stat span{display:block;margin-top:5px;color:#7fa7a3;font:750 7px/1 Inter,system-ui,sans-serif;letter-spacing:.65px}
+.deen-admin-section{margin:10px 0;padding:12px;border:1px solid rgba(86,137,139,.20);border-radius:17px;background:linear-gradient(180deg,#0d2831,#0a222b)}
+.deen-admin-section h3{margin:0 0 9px;color:#d8f2eb;font:900 10px/1.2 Inter,system-ui,sans-serif;letter-spacing:1px}
+.deen-admin-grid{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+.deen-admin-grid.one{grid-template-columns:1fr}
+.deen-admin-btn{
+  min-height:42px;padding:9px 9px;border:1px solid #31535a;border-radius:12px;
+  background:#12343c;color:#d9efea;font:800 10px/1.2 Inter,system-ui,sans-serif;
+  cursor:pointer;text-align:center
+}
+.deen-admin-btn:hover{filter:brightness(1.08)}
+.deen-admin-btn:active{transform:scale(.985)}
+.deen-admin-btn.primary{border-color:#4ea893;background:#155048;color:#c9fff0}
+.deen-admin-btn.gold{border-color:#8b7746;background:#42371f;color:#ffe9ae}
+.deen-admin-btn.warn{border-color:#82584f;background:#452925;color:#ffd9cf}
+.deen-admin-btn.dark{background:#0b232c;color:#9fc0ba}
+.deen-admin-select{
+  width:100%;height:42px;margin-bottom:7px;padding:0 10px;border:1px solid #35555d;border-radius:12px;
+  background:#081e27;color:#e5f3f0;font:750 10px/1 Inter,system-ui,sans-serif;outline:none
+}
+.deen-admin-note{margin:8px 1px 0;color:#789b98;font:650 8px/1.45 Inter,system-ui,sans-serif}
+#deenAdminMessage{
+  display:none;margin:0 0 10px;padding:9px 11px;border:1px solid rgba(86,190,160,.25);
+  border-radius:12px;background:rgba(38,112,91,.16);color:#baf2df;font:750 9px/1.35 Inter,system-ui,sans-serif
+}
+#deenAdminMessage.show{display:block}
+.deen-admin-json{
+  display:none;margin-top:8px;padding:10px;max-height:180px;overflow:auto;border-radius:12px;
+  background:#06171e;border:1px solid #243f46;color:#a9c9c3;font:650 8px/1.45 ui-monospace,SFMono-Regular,Consolas,monospace;
+  white-space:pre-wrap;word-break:break-word
+}
+.deen-admin-json.show{display:block}
+@media(max-width:380px){
+  .deen-admin-body{padding:11px}
+  .deen-admin-status{grid-template-columns:repeat(2,1fr)}
+  .deen-admin-grid{gap:6px}
+  .deen-admin-btn{font-size:9px}
+}

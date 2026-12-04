@@ -1,0 +1,133 @@
+
+.deen-quran-quick{grid-template-columns:repeat(2,1fr)!important}
+.deen-practice-session{display:grid;gap:11px}
+.deen-practice-head{
+  display:flex;align-items:flex-start;justify-content:space-between;gap:10px
+}
+.deen-practice-head b{
+  display:block;color:#eefaf7;
+  font:900 13px/1.2 var(--deen-font-ui,Inter,system-ui,sans-serif)
+}
+.deen-practice-head small{
+  display:block;margin-top:4px;color:#769492;
+  font:650 8.5px/1.4 var(--deen-font-ui,Inter,system-ui,sans-serif)
+}
+.deen-practice-score{
+  flex:0 0 auto;min-height:25px;display:inline-flex;align-items:center;
+  padding:0 9px;border:1px solid rgba(107,211,183,.2);border-radius:999px;
+  background:#103239;color:#8ddbc5;
+  font:850 8px/1 var(--deen-font-ui,Inter,system-ui,sans-serif)
+}
+.deen-practice-modes{
+  display:flex;gap:6px;overflow-x:auto;padding:1px 0 3px;scrollbar-width:none
+}
+.deen-practice-modes::-webkit-scrollbar{display:none}
+.deen-practice-mode{
+  flex:0 0 auto;min-height:31px;padding:0 10px;
+  border:1px solid rgba(79,131,136,.19);border-radius:999px;
+  background:#0a2730;color:#789795;
+  font:800 8px/1 var(--deen-font-ui,Inter,system-ui,sans-serif)
+}
+.deen-practice-mode.active{
+  border-color:rgba(105,214,184,.27);background:#123b3d;color:#9ae2cd
+}
+.deen-practice-card{
+  padding:16px;border:1px solid rgba(89,149,149,.21);border-radius:20px;
+  background:
+    radial-gradient(circle at 92% 2%,rgba(103,217,187,.07),transparent 30%),
+    linear-gradient(180deg,#0d3037,#09262e)
+}
+.deen-practice-kicker{
+  color:#83c9b7;
+  font:850 8px/1.2 var(--deen-font-ui,Inter,system-ui,sans-serif);
+  letter-spacing:.6px
+}
+.deen-practice-card h2{
+  margin:7px 0 5px;color:#effaf7;
+  font:900 19px/1.15 var(--deen-font-ui,Inter,system-ui,sans-serif)
+}
+.deen-practice-card p{
+  margin:0;color:#819e9b;
+  font:650 9.5px/1.5 var(--deen-font-ui,Inter,system-ui,sans-serif)
+}
+.deen-practice-arabic{
+  margin-top:14px;padding:16px 11px;
+  border:1px solid rgba(108,199,178,.15);border-radius:16px;
+  background:#071f27;color:#fff;text-align:center;direction:rtl;
+  font-family:"Noto Naskh Arabic","Amiri","Scheherazade New",serif;
+  font-size:27px;line-height:1.8
+}
+.deen-practice-arabic .blank{
+  display:inline-block;min-width:52px;height:34px;vertical-align:middle;
+  margin:0 4px;border-bottom:2px solid rgba(114,206,183,.55);
+  color:#86d5c0;font-family:var(--deen-font-ui,Inter,system-ui,sans-serif);
+  font-size:12px;direction:ltr
+}
+.deen-practice-answer{
+  min-height:58px;display:flex;align-items:center;justify-content:center;flex-wrap:wrap;
+  gap:7px;margin-top:12px;padding:10px;border:1px dashed rgba(99,163,159,.22);
+  border-radius:14px;background:#082129;direction:rtl
+}
+.deen-practice-answer.empty{
+  color:#607f7d;font:700 8.5px/1.3 var(--deen-font-ui,Inter,system-ui,sans-serif);
+  direction:ltr
+}
+.deen-practice-chips{
+  display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:12px;
+  direction:rtl
+}
+.deen-practice-chip{
+  min-height:42px;padding:8px 13px;
+  border:1px solid rgba(93,156,153,.25);border-radius:13px;
+  background:#0d3036;color:#eff9f7;
+  font-family:"Noto Naskh Arabic","Amiri","Scheherazade New",serif;
+  font-size:18px;line-height:1.25
+}
+.deen-practice-chip:active{transform:scale(.98)}
+.deen-practice-chip.used{opacity:.34;pointer-events:none}
+.deen-practice-chip.matched{
+  border-color:rgba(106,216,185,.35);background:#15443f;color:#a9eedb;
+  pointer-events:none
+}
+.deen-practice-chip.selected{
+  border-color:rgba(207,174,91,.35);background:#42391f;color:#ebdbab
+}
+.deen-practice-cardgrid{
+  display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:12px
+}
+.deen-practice-memory{
+  min-height:54px;padding:8px;border:1px solid rgba(88,144,145,.22);
+  border-radius:13px;background:#0b2931;color:#edf9f6;
+  font-family:"Noto Naskh Arabic","Amiri","Scheherazade New",serif;
+  font-size:18px;line-height:1.25
+}
+.deen-practice-memory.matched{
+  border-color:rgba(105,213,184,.32);background:#123d3b;color:#9ce4cf
+}
+.deen-practice-memory.selected{
+  border-color:rgba(200,169,88,.34);background:#40371f;color:#e9daac
+}
+.deen-practice-feedback{
+  margin-top:11px;padding:10px;border-radius:12px;
+  font:750 8.5px/1.4 var(--deen-font-ui,Inter,system-ui,sans-serif)
+}
+.deen-practice-feedback.good{
+  border:1px solid rgba(92,206,175,.21);background:rgba(31,113,92,.15);color:#8bdcc5
+}
+.deen-practice-feedback.bad{
+  border:1px solid rgba(219,139,105,.2);background:rgba(120,62,43,.13);color:#e1a38a
+}
+.deen-practice-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.deen-practice-btn{
+  min-height:44px;border-radius:13px;border:1px solid rgba(103,208,180,.23);
+  background:linear-gradient(180deg,#176052,#10463f);
+  color:#eefbf7;font:850 9.5px/1.2 var(--deen-font-ui,Inter,system-ui,sans-serif)
+}
+.deen-practice-btn.secondary{
+  border-color:rgba(83,136,140,.19);background:#0a2931;color:#8ca9a6
+}
+.deen-practice-btn.full{grid-column:1/-1}
+.deen-practice-source{
+  margin-top:10px;color:#688684;
+  font:650 7.5px/1.4 var(--deen-font-ui,Inter,system-ui,sans-serif)
+}

@@ -1,0 +1,12 @@
+
+.deen-qreward-daily{margin-top:12px;padding:13px;border:1px solid rgba(104,207,181,.2);border-radius:17px;background:linear-gradient(155deg,#10373a,#092933)}
+.deen-qreward-daily-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+.deen-qreward-daily-head b{display:block;color:#edf9f6;font-size:11px}.deen-qreward-daily-head small{display:block;margin-top:4px;color:#789894;font-size:7.5px;line-height:1.35}
+.deen-qreward-bonus{flex:0 0 auto;padding:6px 8px;border:1px solid rgba(196,164,86,.24);border-radius:999px;background:rgba(95,74,30,.17);color:#dfc98b;font-size:7.5px;font-weight:850}
+.deen-qreward-missions{display:grid;gap:6px;margin-top:10px}.deen-qreward-mission{display:grid;grid-template-columns:20px 1fr auto;align-items:center;gap:8px;padding:8px;border-radius:11px;background:#08252d}
+.deen-qreward-mission i{width:20px;height:20px;display:grid;place-items:center;border-radius:7px;background:#10363a;color:#8fd9c5;font-style:normal;font-size:8px;font-weight:900}
+.deen-qreward-mission.done i{background:#17453f;color:#a9eedb}.deen-qreward-mission span{color:#bdd3cf;font-size:8px}.deen-qreward-mission strong{color:#89cdbb;font-size:8px}
+.deen-qreward-progress{height:5px;margin-top:9px;overflow:hidden;border-radius:999px;background:#061b22}.deen-qreward-progress i{display:block;height:100%;border-radius:inherit;background:linear-gradient(90deg,#59cbb2,#9ce8d1)}
+.deen-qreward-note{margin-top:8px;color:#6e8d8a;font-size:7px;line-height:1.4}
+.deen-qreward-weak{border-color:rgba(223,166,102,.24)!important;background:radial-gradient(circle at 100% 0%,rgba(224,156,92,.09),transparent 42%),linear-gradient(160deg,#123236,#0a2930)!important}
+.deen-qreward-weak i{border-color:rgba(226,168,103,.22)!important;color:#e1b37c!important}

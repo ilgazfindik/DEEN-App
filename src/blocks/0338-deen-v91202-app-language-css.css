@@ -1,0 +1,6 @@
+
+.deen-app-language-setting{display:grid;gap:10px;margin-bottom:13px;padding:14px;border:1px solid rgba(103,205,177,.32);border-radius:15px;background:#10363b;color:#e9fff6;font:700 12px/1.45 Inter,system-ui,sans-serif}
+.deen-app-language-setting label{display:flex;align-items:center;justify-content:space-between;gap:12px;font-weight:850}
+.deen-app-language-setting select{min-width:112px;min-height:44px;padding:8px 12px;border:1px solid #6fcbb0;border-radius:10px;background:#0b2b34;color:#effff9;font-size:13px;font-weight:750}
+.deen-app-language-setting p{margin:0;color:#a8d0c4;font-size:11px;line-height:1.5}
+.deen-app-language-setting select:focus-visible{outline:2px solid #a9f6da;outline-offset:2px}

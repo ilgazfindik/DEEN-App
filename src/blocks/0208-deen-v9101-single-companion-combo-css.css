@@ -1,0 +1,65 @@
+
+#deenSingleCompanionCombo{
+  position:absolute!important;
+  inset:0!important;
+  z-index:2147483070!important;
+  display:flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  pointer-events:none!important;
+  overflow:hidden!important;
+  background:transparent!important;
+}
+#deenSingleCompanionCombo.closing{
+  animation:deen9101OverlayOut .18s ease forwards!important;
+}
+#deenSingleCompanionCombo .deen9101-companion{
+  display:block!important;
+  width:min(72%,330px)!important;
+  max-height:68%!important;
+  height:auto!important;
+  object-fit:contain!important;
+  object-position:center!important;
+  background:transparent!important;
+  border:0!important;
+  border-radius:0!important;
+  box-shadow:none!important;
+  filter:drop-shadow(0 20px 30px rgba(0,0,0,.24))!important;
+  opacity:0;
+  transform:translate3d(0,42vh,0) scale(.94);
+  animation:deen9101Rise .82s cubic-bezier(.16,.92,.22,1.03) forwards!important;
+  will-change:transform,opacity!important;
+}
+@keyframes deen9101Rise{
+  0%{
+    opacity:0;
+    transform:translate3d(0,42vh,0) scale(.94);
+  }
+  58%{
+    opacity:1;
+    transform:translate3d(0,-14px,0) scale(1.025);
+  }
+  78%{
+    opacity:1;
+    transform:translate3d(0,4px,0) scale(.995);
+  }
+  100%{
+    opacity:1;
+    transform:translate3d(0,0,0) scale(1);
+  }
+}
+@keyframes deen9101OverlayOut{
+  to{opacity:0}
+}
+@media(max-width:420px){
+  #deenSingleCompanionCombo .deen9101-companion{
+    width:min(76%,300px)!important;
+    max-height:64%!important;
+  }
+}
+@media(prefers-reduced-motion:reduce){
+  #deenSingleCompanionCombo .deen9101-companion,
+  #deenSingleCompanionCombo.closing{
+    animation-duration:.01ms!important;
+  }
+}
