@@ -190,9 +190,6 @@
       target:p.target
     }));
   }
-  function roadmapHtml(d){
-    return `<div class="v631-preview-plan">${lessonRoadmap(d).map(x=>`<div class="v631-preview-step ${x.done?'done':x.current?'current':''}"><span class="n">${x.done?'✓':x.no}</span><div><b>${esc(x.title)}</b><small>${esc(x.goal)}</small></div><span class="tag">${x.target} SORU</span></div>`).join('')}</div>`;
-  }
   function decorateCards(){
     document.querySelectorAll('.v630-stage-card[data-stage-card]').forEach(card=>{
       const d=defById(card.dataset.stageCard);if(!d)return;
@@ -209,70 +206,7 @@
     });
   }
 
-  // Replace macro preview with an explicit pedagogical roadmap.
-  window.previewMacro=function(id){
-    const d=defById(id);if(!d)return;
-    const st=window.DEEN_FIVE_STAGE.state(id),m=mutableMeta(d),no=nextLessonNo(d),p=profile(d,no);
-    const qs=choosePedagogical(d,no);
-    const prev=d.index>0?window.DEEN_FIVE_STAGE.defs(d.unit)[d.index-1]:null;
-    const reason=prev?`Önce “${prev.title}” aşamasını tamamla.`:'Önce bir önceki ünitenin son aşamasını tamamla.';
-    const body=`<div class="lp-preview-emblem">${st.locked?'⌑':d.kind==='challenge'?'✦':st.done?'✓':'✧'}</div>
-      <div class="v5-kicker">ÜNİTE ${Number(d.unit.slice(1))} · AŞAMA ${d.index+1}/5 · ${d.role}</div>
-      <p>${esc(DESC[Number(d.unit.slice(1))-1])}</p>
-      ${roadmapHtml(d)}
-      <div class="v630-preview-list">
-        <div><span>Sıradaki mini ders</span><b>${esc(p.title)}</b></div>
-        <div><span>Hedef</span><b>${qs.length||p.target} soru</b></div>
-        <div><span>Aşama ilerlemesi</span><b>${m.completedLessons}/${d.lessons}</b></div>
-      </div>
-      ${st.locked?`<p><b>Neden kilitli?</b><br>${esc(reason)}</p>`:
-        !qs.length?`<p><b>Bu aşama için doğrulanmış medya gerekiyor.</b><br>Bağlantı gelene kadar enerji harcanmaz.</p>`:
-        primary(st.done?'PEKİŞTİRMEYE BAŞLA':m.completedLessons?'KALDIĞIN YERDEN DEVAM':'AŞAMAYA BAŞLA',`closeSheet();startMacroStage('${d.id}')`)}
-      <p class="v5-muted">Her mini ders bir öncekinin üzerine kurulur; soru seçimi sadece rastgele değildir.</p>`;
-    sheet(st.locked?'Bu aşama henüz kilitli':d.title,body);
-  };
 
-  // Start macro stages using the new pedagogical composer.
-  window.startMacroStage=function(id,lessonNo=null){
-    const d=defById(id);if(!d)return;
-    const st=window.DEEN_FIVE_STAGE.state(id);
-    if(st.locked)return previewMacro(id);
-    const m=mutableMeta(d),no=Math.max(1,Math.min(d.lessons,Number(lessonNo)||nextLessonNo(d)));
-    const p=profile(d,no),qs=choosePedagogical(d,no);
-    if(!qs.length){
-      sheet('İnternet bağlantısı gerekiyor',
-        '<p>Bu aşama doğrulanmış medya kaynağını kullanır.</p><p>Bağlantı geldiğinde tekrar deneyebilirsin. Yapay/TTS dinî telaffuz kullanılmaz ve enerji harcanmaz.</p>'+
-        list('Öğrenme yoluna dön',"closeSheet();navigate('learnScreen')",'←'));
-      return;
-    }
-    if(!state.premium&&state.energy<d.energy){
-      if(window.DEEN_V624)DEEN_V624.pendingStage=id;
-      showEnergy();return;
-    }
-    if(!state.premium)state.energy-=d.energy;
-    qs.forEach(q=>{if(!m.seenIds.includes(q.id))m.seenIds.push(q.id)});
-    m.lastLessonNo=no;
-    m.lessonQuestionIds[String(no)]=qs.map(q=>q.id);
-    m.lessonConcepts[String(no)]=[...new Set(qs.map(q=>q.concept_id).filter(Boolean))];
-    session={
-      stage:{id:d.id,unit:d.unit,title:d.title,kind:d.kind,xp:d.xp,energy:d.energy,meta:d.role},
-      questions:qs,index:0,correct:0,combo:0,bestCombo:0,
-      macroStage:true,macroId:d.id,macroRole:d.role,macroDef:d,
-      lessonNo:no,lessonTotal:d.lessons,
-      pedagogyProfile:clone(p),
-      startedAt:Date.now(),previousStreak:state.streak,
-      beforeMastery:(()=>{try{
-        const defs=DEEN_FIVE_STAGE.defs(d.unit);
-        return Math.round(defs.reduce((s,x)=>{
-          const mm=mutableMeta(x),vals=Object.values(mm.lessonScores).map(Number).filter(Number.isFinite);
-          return s+(vals.length?vals.reduce((a,b)=>a+b,0)/vals.length:0);
-        },0)/defs.length)
-      }catch(e){return 0}})(),
-      wasCompleted:st.done,v5responses:[]
-    };
-    $('lesson').classList.add('active');$('quizView').style.display='flex';
-    resetResultView(false);setLessonStatus(false);saveState();updateUI();renderQuestion();
-  };
 
   function objectiveBar(){$('v631Objective')?.remove(); if($('qStage')) $('qStage').textContent=session?.stage?.title||'DEEN'}
 
