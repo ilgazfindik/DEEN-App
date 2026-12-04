@@ -69,9 +69,6 @@
       target:p.target
     }));
   }
-  function roadmapHtml(d){
-    return `<div class="v631-preview-plan">${lessonRoadmap(d).map(x=>`<div class="v631-preview-step ${x.done?'done':x.current?'current':''}"><span class="n">${x.done?'✓':x.no}</span><div><b>${esc(x.title)}</b><small>${esc(x.goal)}</small></div><span class="tag">${x.target} SORU</span></div>`).join('')}</div>`;
-  }
   function decorateCards(){
     document.querySelectorAll('.v630-stage-card[data-stage-card]').forEach(card=>{
       const d=defById(card.dataset.stageCard);if(!d)return;
