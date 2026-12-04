@@ -7365,7 +7365,6 @@
  const LEGACY_PROFILE_VIEW=window.profileView;
  const LEGACY_CEREMONY=window.ceremony;
  const LEGACY_SECTION_RESULT=window.showSectionFinalResult;
- const LEGACY_LEAGUE_VIEW=window.leagueView;
  const LEGACY_SAVE_STATE=window.saveState;
  const LEGACY_COMMIT=window.commit;
  const LEGACY_NEXT_QUESTION=window.nextQuestion;
@@ -7586,19 +7585,6 @@
    try{showSectionFinalResult=guardedSectionResult}catch(_){}
  }
 
- if(typeof LEGACY_LEAGUE_VIEW==='function'){
-   const guardedLeagueView=function(...args){
-     dispatch('deen:league-rendering',{count:leagueRenders+1});
-     const out=LEGACY_LEAGUE_VIEW.apply(this,args);
-     leagueRenders++;
-     dispatch('deen:league-rendered',{count:leagueRenders});
-     return out;
-   };
-   guardedLeagueView.__deen9953=true;
-   guardedLeagueView.__deen9953Original=LEGACY_LEAGUE_VIEW;
-   window.leagueView=guardedLeagueView;
-   try{leagueView=guardedLeagueView}catch(_){}
- }
 
  if(typeof LEGACY_SAVE_STATE==='function'){
    const guardedSaveState=function(...args){
