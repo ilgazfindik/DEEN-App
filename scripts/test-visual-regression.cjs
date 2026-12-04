@@ -5,7 +5,7 @@
      --only tr-home,ar-settings   limit to some shots
      --baseline <dir>             use (or write) another baseline folder, e.g. one made from main in CI
      --viewport 375x667           another phone size (use with --baseline: qa/baseline is 393x852)
-   A shot passes when at most 0.1 % of its pixels differ by more than a small colour tolerance (anti-aliasing). */
+   A shot passes when at most 0.25 % of its pixels differ by more than a small colour tolerance (anti-aliasing). */
 const shiftClock=require('./lib/shift-clock.cjs');
 const {chromium}=require('playwright'),http=require('node:http'),fs=require('node:fs'),path=require('node:path');
 const root=path.resolve(__dirname,'..');
@@ -19,7 +19,7 @@ const server=http.createServer((req,res)=>{let p=path.join(root,decodeURICompone
  fs.readFile(p,(e,b)=>{if(e){res.writeHead(404);return res.end()}res.writeHead(200,{'content-type':mime[path.extname(p)]||'application/octet-stream'});res.end(b)})});
 const IPHONE='Mozilla/5.0 (iPhone; CPU iPhone OS 18_6 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile/15E148';
 const NOW=new Date('2026-06-15T09:00:00Z');
-const MAX_RATIO=0.001;
+const MAX_RATIO=0.0025; // 0.25 %: text anti-aliasing can differ by ~0.1 % between runs under load; a real layout change moves far more
 
 // The same start state for every shot: an onboarded learner, a few days in.
 function seed([lang,onboarded,native]){
@@ -99,7 +99,9 @@ async function compare(page,aPng,bPng,diffPath){
     await Promise.all([...fams].map(f=>document.fonts.load('16px "'+f+'"').catch(()=>{})));
     return document.fonts.status==='loaded'},null,{timeout:15000}).catch(()=>{});
    await page.waitForTimeout(1500);
+   // Settle: take shots until two in a row are the same (counters, late images), at most 6 tries.
    shot=await page.screenshot({animations:'disabled',caret:'hide'});
+   for(let k=0;k<6;k++){await page.waitForTimeout(700);const next=await page.screenshot({animations:'disabled',caret:'hide'});if(next.equals(shot))break;shot=next}
   }catch(e){err=e.message.split('\n')[0]}
   await ctx.close();
   const file=path.join(BASE,name+'.png');
