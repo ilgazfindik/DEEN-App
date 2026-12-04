@@ -744,12 +744,6 @@
    });
   }catch(e){}
  }
- const BASE_ONBOARDING=typeof window.onboarding==='function'?window.onboarding:function(){};
- window.onboarding=function(step=0){
-  ensure();
-  if(step===0&&!current()){pickerMode='onboarding';return open('onboarding')}
-  return BASE_ONBOARDING.apply(this,arguments);
- };
  document.addEventListener('deen:profile-rendered',()=>setTimeout(decorateProfile,0));
  document.addEventListener('deen:streak-rendered',()=>setTimeout(decorateStreak,0));
  document.addEventListener('deen:lesson-result',()=>setTimeout(reaction,0));
