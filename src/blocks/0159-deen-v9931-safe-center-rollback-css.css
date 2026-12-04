@@ -1,26 +1,16 @@
 
 /* Undo the risky width constraints from v9.9.30. Center only the hero group. */
 #lesson .question-frame.deen-premium-fill .deen-character-question-row{
-  width:100%!important;
-  max-width:none!important;
-  margin:0 0 16px!important;
   display:flex!important;
-  align-items:center!important;
   justify-content:center!important;
-  gap:8px!important;
   box-sizing:border-box!important;
 }
 #lesson .question-frame.deen-premium-fill .deen-character-question-avatar.v998-companion-hero{
   flex:0 0 68px!important;
-  width:68px!important;
-  min-width:68px!important;
-  height:90px!important;
   margin:0!important;
   align-self:center!important;
 }
 #lesson .question-frame.deen-premium-fill .v9926-mascot{
-  width:66px!important;
-  height:82px!important;
   display:grid!important;
   place-items:center!important;
   border:0!important;
@@ -41,7 +31,6 @@
 #lesson .question-frame.deen-premium-fill .v9926-mascot-glyph{
   display:block!important;
   font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif!important;
-  font-size:52px!important;
   line-height:1!important;
   transform:translateY(1px)!important;
   filter:saturate(.82) drop-shadow(0 7px 8px rgba(0,0,0,.28))!important;
@@ -54,14 +43,10 @@
   width:auto!important;
   max-width:276px!important;
   min-width:0!important;
-  min-height:94px!important;
   margin:0!important;
-  padding:14px 39px 14px 17px!important;
   box-sizing:border-box!important;
 }
 #lesson .question-frame.deen-premium-fill .deen-character-question-text{
-  font-size:17px!important;
-  line-height:1.28!important;
   text-align:left!important;
 }
 
@@ -80,9 +65,6 @@
 }
 
 @media(max-width:420px){
-  #lesson .question-frame.deen-premium-fill .deen-character-question-row{
-    gap:7px!important;
-  }
   #lesson .question-frame.deen-premium-fill .deen-character-question-avatar.v998-companion-hero{
     flex-basis:64px!important;
     width:64px!important;
@@ -99,10 +81,5 @@
   #lesson .question-frame.deen-premium-fill .deen-character-question-bubble{
     flex-basis:272px!important;
     max-width:272px!important;
-    min-height:90px!important;
-    padding:13px 37px 13px 15px!important;
-  }
-  #lesson .question-frame.deen-premium-fill .deen-character-question-text{
-    font-size:16.5px!important;
   }
 }

@@ -3164,29 +3164,21 @@
 
 /* Force the actual V7.1 word-choice DOM into the reference layout. */
 #lesson .question-frame.deen-premium-fill .v710-word-bank{
-  width:100%!important;
   display:grid!important;
   grid-template-columns:1fr!important;
-  gap:10px!important;
-  margin:0 0 16px!important;
   padding:0!important;
   align-items:stretch!important;
 }
 #lesson .question-frame.deen-premium-fill .v710-word-chip{
   width:100%!important;
   min-width:0!important;
-  min-height:58px!important;
   display:flex!important;
   align-items:center!important;
   justify-content:center!important;
-  padding:12px 18px!important;
-  border-radius:18px!important;
   border:1.4px solid rgba(125,202,203,.56)!important;
   background:linear-gradient(180deg,rgba(12,46,56,.92),rgba(7,34,43,.94))!important;
   color:#f8f3e9!important;
   font-family:Georgia,"Times New Roman",serif!important;
-  font-size:18px!important;
-  font-weight:600!important;
   line-height:1.1!important;
   text-align:center!important;
   box-shadow:inset 0 0 0 1px rgba(255,255,255,.018),0 7px 20px rgba(0,0,0,.12)!important;
@@ -3212,40 +3204,16 @@
 
 /* CTA belongs directly under the four answer cards. */
 #lesson .question-frame.deen-premium-fill .v710-word-bank + .template-action{
-  width:100%!important;
-  min-height:62px!important;
-  margin:4px 0 0!important;
-  border-radius:999px!important;
   border:1.5px solid rgba(230,189,96,.74)!important;
   background:linear-gradient(100deg,#91e9ca,#b1f0d2)!important;
   color:#05232a!important;
   font-family:Georgia,"Times New Roman",serif!important;
-  font-size:20px!important;
   font-weight:700!important;
   box-shadow:0 0 0 2px rgba(236,197,108,.12),0 15px 30px rgba(65,218,180,.18)!important;
 }
 #lesson .question-frame.deen-premium-fill .v710-word-bank + .template-action:disabled{
-  opacity:.42!important;
   filter:saturate(.55)!important;
-  box-shadow:none!important;
 }
-
-/* Correct image crop: use the sprite as artwork, not as a tiny card thumbnail. */
-#lesson .question-frame.deen-premium-fill .deen-character-question-avatar.v998-companion-hero{
-  border-radius:0!important;
-  overflow:visible!important;
-  background-color:transparent!important;
-  background-size:200% 300%!important;
-  background-repeat:no-repeat!important;
-  box-shadow:none!important;
-  filter:drop-shadow(0 15px 18px rgba(0,0,0,.34))!important;
-}
-#lesson .question-frame.deen-premium-fill .deen-character-question-avatar.v998-companion-hero[data-animal="lion"]{background-position:0 0!important}
-#lesson .question-frame.deen-premium-fill .deen-character-question-avatar.v998-companion-hero[data-animal="wolf"]{background-position:100% 0!important}
-#lesson .question-frame.deen-premium-fill .deen-character-question-avatar.v998-companion-hero[data-animal="owl"]{background-position:0 50%!important}
-#lesson .question-frame.deen-premium-fill .deen-character-question-avatar.v998-companion-hero[data-animal="turtle"]{background-position:100% 50%!important}
-#lesson .question-frame.deen-premium-fill .deen-character-question-avatar.v998-companion-hero[data-animal="eagle"]{background-position:0 100%!important}
-#lesson .question-frame.deen-premium-fill .deen-character-question-avatar.v998-companion-hero[data-animal="cat"]{background-position:100% 100%!important}
 
 /* Only our compact top-right energy chip may remain. */
 #lesson .question-frame.deen-premium-fill #v9916MiniEnergy{
@@ -3261,27 +3229,16 @@
   padding:0 9px!important;
   border-radius:999px!important;
 }
-
-/* The question + companion should sit higher and breathe more like the reference. */
-#lesson .question-frame.deen-premium-fill .deen-character-question-row{
-  margin-top:4px!important;
-  margin-bottom:22px!important;
-}
 #lesson .question-frame.deen-premium-fill #answerArea{
-  width:100%!important;
-  display:block!important;
   flex:0 0 auto!important;
 }
 
 /* Info remains tiny. */
 #lesson .question-frame.deen-premium-fill .v5-source{
-  margin-top:12px!important;
   align-self:flex-start!important;
 }
 
 @media(max-width:420px){
-  #lesson .question-frame.deen-premium-fill .v710-word-chip{min-height:52px!important;font-size:16px!important}
-  #lesson .question-frame.deen-premium-fill .v710-word-bank + .template-action{min-height:56px!important;font-size:18px!important}
 }
 </style>
 <script id="deen-v9921-fill-dom-hotfix-js">
@@ -4204,26 +4161,16 @@
 <style id="deen-v9931-safe-center-rollback-css">
 /* Undo the risky width constraints from v9.9.30. Center only the hero group. */
 #lesson .question-frame.deen-premium-fill .deen-character-question-row{
-  width:100%!important;
-  max-width:none!important;
-  margin:0 0 16px!important;
   display:flex!important;
-  align-items:center!important;
   justify-content:center!important;
-  gap:8px!important;
   box-sizing:border-box!important;
 }
 #lesson .question-frame.deen-premium-fill .deen-character-question-avatar.v998-companion-hero{
   flex:0 0 68px!important;
-  width:68px!important;
-  min-width:68px!important;
-  height:90px!important;
   margin:0!important;
   align-self:center!important;
 }
 #lesson .question-frame.deen-premium-fill .v9926-mascot{
-  width:66px!important;
-  height:82px!important;
   display:grid!important;
   place-items:center!important;
   border:0!important;
@@ -4244,7 +4191,6 @@
 #lesson .question-frame.deen-premium-fill .v9926-mascot-glyph{
   display:block!important;
   font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif!important;
-  font-size:52px!important;
   line-height:1!important;
   transform:translateY(1px)!important;
   filter:saturate(.82) drop-shadow(0 7px 8px rgba(0,0,0,.28))!important;
@@ -4257,14 +4203,10 @@
   width:auto!important;
   max-width:276px!important;
   min-width:0!important;
-  min-height:94px!important;
   margin:0!important;
-  padding:14px 39px 14px 17px!important;
   box-sizing:border-box!important;
 }
 #lesson .question-frame.deen-premium-fill .deen-character-question-text{
-  font-size:17px!important;
-  line-height:1.28!important;
   text-align:left!important;
 }
 
@@ -4283,9 +4225,6 @@
 }
 
 @media(max-width:420px){
-  #lesson .question-frame.deen-premium-fill .deen-character-question-row{
-    gap:7px!important;
-  }
   #lesson .question-frame.deen-premium-fill .deen-character-question-avatar.v998-companion-hero{
     flex-basis:64px!important;
     width:64px!important;
@@ -4302,11 +4241,6 @@
   #lesson .question-frame.deen-premium-fill .deen-character-question-bubble{
     flex-basis:272px!important;
     max-width:272px!important;
-    min-height:90px!important;
-    padding:13px 37px 13px 15px!important;
-  }
-  #lesson .question-frame.deen-premium-fill .deen-character-question-text{
-    font-size:16.5px!important;
   }
 }
 </style>
@@ -4393,49 +4327,9 @@
 
 <!-- DEEN v9.9.32 — Safe screen-centered lesson content -->
 <!-- DEEN v9.9.33 — Strong screen centering -->
-<style id="deen-v9933-screen-center-css">
-/* Center the active lesson group as one visual unit. */
-#lesson .question-frame.deen-premium-fill.v9933-screen-centered .deen-character-question-row,
-#lesson .question-frame.deen-premium-fill.v9933-screen-centered .v710-word-bank,
-#lesson .question-frame.deen-premium-fill.v9933-screen-centered .v710-word-bank + .template-action,
-#lesson .question-frame.deen-premium-fill.v9933-screen-centered .v710-word-bank + .btn{
-  transform:translateY(var(--v9933-center-shift,0px))!important;
-  will-change:transform!important;
-}
-
-#lesson .question-frame.deen-premium-fill.v9933-screen-centered .deen-character-question-row{
-  width:100%!important;
-  max-width:none!important;
-  margin-left:auto!important;
-  margin-right:auto!important;
-  justify-content:center!important;
-}
-
-#lesson .question-frame.deen-premium-fill.v9933-screen-centered .v710-word-bank{
-  width:100%!important;
-  max-width:none!important;
-  margin-left:0!important;
-  margin-right:0!important;
-}
-
-#lesson .question-frame.deen-premium-fill.v9933-screen-centered .v710-word-bank + .template-action,
-#lesson .question-frame.deen-premium-fill.v9933-screen-centered .v710-word-bank + .btn{
-  width:100%!important;
-  max-width:none!important;
-  margin-left:0!important;
-  margin-right:0!important;
-}
-
-/* Explicitly neutralize the older v9.9.32 answerArea transform. */
-#lesson .question-frame.deen-premium-fill.v9933-screen-centered #answerArea{
-  transform:none!important;
-}
-
-@media(max-width:420px){
-  #lesson .question-frame.deen-premium-fill.v9933-screen-centered{
-    --v9933-center-shift:0px;
-  }
-}
+<style id="deen-v9933-screen-center-css">/* v9.9.33 screen-center: removed in Faz 3. Every rule here required the .v9933-screen-centered class, which no
+   script ever adds (v9.9.34 and v10.38 only remove it), so none of them could apply. The <style> element stays
+   because index.html validateRelease still requires its id. */
 </style>
 <!-- DEEN v9.9.34 — Fixed responsive vertical centering -->
 <style id="deen-v9934-fixed-vertical-center-css">
@@ -4452,12 +4346,6 @@
   transform:none!important;
 }
 
-/* Move the COMPLETE question stack down in normal flow. */
-#lesson .question-frame.deen-premium-fill .deen-character-question-row{
-  margin-top:clamp(112px,15vh,148px)!important;
-  margin-bottom:18px!important;
-}
-
 /* Keep answer stack spacing stable after the downward move. */
 #lesson .question-frame.deen-premium-fill #answerArea{
   margin-top:0!important;
@@ -4468,16 +4356,10 @@
 
 /* Smaller-height devices need less travel. */
 @media(max-height:760px){
-  #lesson .question-frame.deen-premium-fill .deen-character-question-row{
-    margin-top:clamp(78px,11vh,96px)!important;
-  }
 }
 
 /* Very tall lesson shells can afford a stronger visual center. */
 @media(min-height:900px){
-  #lesson .question-frame.deen-premium-fill .deen-character-question-row{
-    margin-top:clamp(132px,16vh,158px)!important;
-  }
 }
 </style>
 
