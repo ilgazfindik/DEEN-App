@@ -30,6 +30,9 @@ const fresh=JSON.stringify({onboarded:true,xp:0,name:'T',completed:[],mistakes:[
  a=await open(base,b,{deen_v4_1_state:played});
  await a.pg.waitForSelector('#dsSaveCard',{timeout:60000});
  assert(/progress/i.test(await a.pg.textContent('#dsSaveCard')),'offer text');
+ // The home screen moves #v5Return up after first paint; the offer re-places itself every 2 s (account.js),
+ // so a card created before that move can sit next to .restored-tools for up to 2 s. Wait for that, then check.
+ await a.pg.waitForFunction(()=>document.getElementById('dsSaveCard')?.nextElementSibling?.id==='v5Return',null,{timeout:5000}).catch(()=>{});
  assert.strictEqual(await a.pg.evaluate(()=>document.getElementById('dsSaveCard').nextElementSibling?.id),'v5Return','offer sits above the next-step card');
  await a.pg.click('#dsSaveCard [data-acc="signin"]');await a.pg.waitForSelector('#deenAccountGate .da-provider',{timeout:15000});
  await a.pg.waitForSelector('#deenAccountGate .da-google',{timeout:10000});
