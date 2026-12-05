@@ -8102,71 +8102,10 @@ if(typeof LEGACY_RENDER==='function'){
 </script>
 
 <!-- DEEN v9.9.91 — Bridge authoritative graded lifecycle to companion streak reactions -->
-<script id="deen-v9991-streak-reaction-bridge-js">
-(()=>{
- if(window.__deenV9991StreakReactionBridge)return;
- window.__deenV9991StreakReactionBridge=true;
-
- const VERSION='9.9.91-STREAK-REACTION-BRIDGE';
- const BUILD='9991streakbridge1';
- let graded=0,forwarded=0,milestones=0,last=null;
-
- function isMilestone(combo){
-   return combo===3||combo===5||combo===10||(combo>10&&combo%5===0);
- }
-
- function forward(event){
-   const detail=event?.detail||{};
-   const correct=detail.correct===true;
-   const combo=correct?Math.max(0,Number(detail.combo)||0):0;
-   const question=detail.question||null;
-   graded++;
-
-   let handled=false,error='';
-   try{
-     const api=window.DEEN_COMPANION_STREAK||window.DEEN_COMBO;
-     if(api&&typeof api.onGrade==='function'){
-       handled=api.onGrade(correct,combo,question)!==false;
-       if(handled)forwarded++;
-       if(handled&&correct&&isMilestone(combo))milestones++;
-     }else{
-       error='streak-api-missing';
-     }
-   }catch(err){
-     error=String(err?.message||err||'streak-forward-failed');
-     try{console.warn('DEEN streak reaction bridge failed',err)}catch(_){}
-   }
-
-   last={
-     at:Date.now(),
-     epoch:Number(detail.epoch)||0,
-     key:String(detail.key||''),
-     correct,
-     combo,
-     handled,
-     milestone:correct&&isMilestone(combo),
-     error
-   };
- }
-
- document.addEventListener('deen:question-graded',forward);
-
- window.DEEN_STREAK_REACTION_BRIDGE={
-   version:VERSION,
-   build:BUILD,
-   forward,
-   snapshot:()=>({
-     version:VERSION,
-     build:BUILD,
-     graded,
-     forwarded,
-     milestones,
-     listener:true,
-     streakApi:typeof (window.DEEN_COMPANION_STREAK||window.DEEN_COMBO)?.onGrade==='function',
-     last:last?{...last}:null
-   })
- };
-})();
+<script id="deen-v9991-streak-reaction-bridge-js">/* deen-v9991-streak-reaction-bridge-js: retired in Faz 3. The combo is drawn only by deen-v9103-direct-combo-js (#216), whose flags made every
+   function here return at once; measured over 115 tests, nothing here showed a combo. What remained ran at load or on
+   each question: an unused image preload and clean-up of overlays nothing creates any more. The tag stays because
+   validateRelease in index.html expects this id. */
 </script>
 
 <!-- DEEN v9.9.92 — Preserve the visible lesson companion through feedback -->
