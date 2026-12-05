@@ -11,5 +11,6 @@ bu klasör iOS paketine ve web sitesine de girmiyor.
 - `assets-legacy/` — uygulamanın hiçbir yerden istemediği eski görseller (Faz 4, 78 dosya, 912 KB): eski insan avatarı
   (`avatar-runtime/`, `clothing-runtime/`, `visual-runtime/`), eski kombo videoları (`combo/combo-1.webm`, `combo-2.webm`)
   ve `companions/lion/lion_combo_hires.webp`. Yolları `assets/` altındaki eski yerleriyle aynı.
+- `README-gecmis.md` — Faz 5'e kadarki kök README: v7–v8 ("Dünyam") sürüm notları.
 
 Gerekirse silinebilir; geri getirmek için `git mv` yeterli.
