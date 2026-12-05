@@ -22,7 +22,14 @@ const sleep=ms=>new Promise(r=>setTimeout(r,ms));
  const boot=await page.evaluate(()=>DEEN_BOOT.status());assert.equal(boot.phase,'ready',JSON.stringify(boot));report.boot=boot;
 
  const snapshots=[];
- async function capture(name){await page.waitForTimeout(200);const data=await page.evaluate(()=>{const texts=[],walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);let node;while(node=walker.nextNode()){const el=node.parentElement;if(!el||el.closest('script,style,[data-deen-no-translate]')||!el.getClientRects().length||getComputedStyle(el).visibility==='hidden')continue;const text=node.nodeValue.trim();if(text&&/[A-Za-zÇĞİÖŞÜçğıöşü]/.test(text))texts.push(text)}for(const el of document.querySelectorAll('[aria-label],[title],img[alt]')){if(!el.getClientRects().length||getComputedStyle(el).visibility==='hidden')continue;for(const key of ['aria-label','title','alt']){const value=el.getAttribute(key);if(value&&/[A-Za-zÇĞİÖŞÜçğıöşü]/.test(value))texts.push(value)}}return [...new Set(texts)]});snapshots.push({name,texts:data});console.log('SURFACE',name,JSON.stringify(data));}
+ async function capture(name){await page.waitForTimeout(200);
+ // Opening a screen sets off several render passes that each write Turkish attributes which the Arabic layer then
+ // translates (measured on the profile: Turkish until ~575 ms, Arabic for good after). Read once the page has been
+ // quiet for 300 ms (text and the attributes checked below; at most 1.5 s), so a leak that stays is still caught but
+ // the in-between frames are not.
+ await page.evaluate(()=>new Promise(done=>{let t=setTimeout(fin,300);const cap=setTimeout(fin,1500);const mo=new MutationObserver(()=>{clearTimeout(t);t=setTimeout(fin,300)});
+  function fin(){mo.disconnect();clearTimeout(t);clearTimeout(cap);done()}mo.observe(document.body,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:['title','aria-label','alt','placeholder']})}));
+ const data=await page.evaluate(()=>{const texts=[],walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);let node;while(node=walker.nextNode()){const el=node.parentElement;if(!el||el.closest('script,style,[data-deen-no-translate]')||!el.getClientRects().length||getComputedStyle(el).visibility==='hidden')continue;const text=node.nodeValue.trim();if(text&&/[A-Za-zÇĞİÖŞÜçğıöşü]/.test(text))texts.push(text)}for(const el of document.querySelectorAll('[aria-label],[title],img[alt]')){if(!el.getClientRects().length||getComputedStyle(el).visibility==='hidden')continue;for(const key of ['aria-label','title','alt']){const value=el.getAttribute(key);if(value&&/[A-Za-zÇĞİÖŞÜçğıöşü]/.test(value))texts.push(value)}}return [...new Set(texts)]});snapshots.push({name,texts:data});console.log('SURFACE',name,JSON.stringify(data));}
  await capture('home');
  for(const tab of ['review','profile','league']){await page.evaluate(tab=>navigate(tab+'Screen'),tab);await capture(tab)}
  const quran=await page.evaluate(()=>({keys:Object.keys(DEEN_QURAN),audio:Object.keys(DEEN_QURAN_AYAH_AUDIO),practice:DEEN_QURAN_PRACTICE.types}));console.log('QURAN',JSON.stringify(quran));
