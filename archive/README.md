@@ -8,5 +8,8 @@ bu klasör iOS paketine ve web sitesine de girmiyor.
 - `patches/` — v7.7.5 → v9.9.3 eski çalışma zamanı yamaları (214 dosya).
 - `root-legacy/` — eski temel HTML (`DEEN_v7_7_4_AVATAR_PERSIST_WORLD_STABILITY.html`) ve `v8.9.*` motor dosyaları.
 - `release-v9.9.3-exact/` — kullanılmayan "exact" sürüm segmentleri (uygulama `v9.9.3-direct` okur).
+- `assets-legacy/` — uygulamanın hiçbir yerden istemediği eski görseller (Faz 4, 78 dosya, 912 KB): eski insan avatarı
+  (`avatar-runtime/`, `clothing-runtime/`, `visual-runtime/`), eski kombo videoları (`combo/combo-1.webm`, `combo-2.webm`)
+  ve `companions/lion/lion_combo_hires.webp`. Yolları `assets/` altındaki eski yerleriyle aynı.
 
 Gerekirse silinebilir; geri getirmek için `git mv` yeterli.
