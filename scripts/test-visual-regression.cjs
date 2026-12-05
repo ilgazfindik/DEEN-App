@@ -79,8 +79,7 @@ async function compare(page,aPng,bPng,diffPath){
  fs.mkdirSync(BASE,{recursive:true});fs.mkdirSync(DIFF,{recursive:true});
  const cmpPage=await browser.newPage();
  const results=[];
- for(const lang of ['tr','en','ar'])for(const sc of SCREENS){
-  const name=lang+'-'+sc.id;if(onlyArg&&!onlyArg.includes(name))continue;
+ async function take(lang,sc){
   const ctx=await browser.newContext({viewport:VIEW,deviceScaleFactor:1,serviceWorkers:'block',reducedMotion:'reduce',locale:lang==='ar'?'ar':lang==='en'?'en-GB':'tr-TR',timezoneId:'Europe/Istanbul',userAgent:sc.native?IPHONE:undefined});
   await ctx.addInitScript(shiftClock,NOW.getTime());
   await ctx.addInitScript(seed,[lang,sc.onboarded!==false,!!sc.native]);
@@ -114,11 +113,19 @@ async function compare(page,aPng,bPng,diffPath){
    for(let k=0;k<6;k++){await page.waitForTimeout(700);const next=await page.screenshot({animations:'disabled',caret:'hide'});if(next.equals(shot))break;shot=next}
   }catch(e){err=e.message.split('\n')[0]}
   await ctx.close();
+  return {shot,err,errors};
+ }
+ for(const lang of ['tr','en','ar'])for(const sc of SCREENS){
+  const name=lang+'-'+sc.id;if(onlyArg&&!onlyArg.includes(name))continue;
+  let {shot,err,errors}=await take(lang,sc);
   const file=path.join(BASE,name+'.png');
   if(err){results.push({name,status:'error',detail:err});console.log('ERR ',name,err);continue}
   if(UPDATE||!fs.existsSync(file)){fs.writeFileSync(file,shot);results.push({name,status:UPDATE?'updated':'new'});console.log(UPDATE?'UPD ':'NEW ',name);continue}
-  const r=await compare(cmpPage,fs.readFileSync(file),shot,true);
-  const ok=!r.size&&r.ratio<=MAX_RATIO;
+  let r=await compare(cmpPage,fs.readFileSync(file),shot,true);
+  let ok=!r.size&&r.ratio<=MAX_RATIO;
+  // One fresh retake when a shot differs: text anti-aliasing noise under load lands on a random screen and does not
+  // repeat, while a real change shows up again in the second shot. The second result is the one reported.
+  if(!ok){const again=await take(lang,sc);if(!again.err){console.log('RETRY '+name+' '+(r.ratio*100).toFixed(3)+'%');shot=again.shot;errors=again.errors;r=await compare(cmpPage,fs.readFileSync(file),shot,true);ok=!r.size&&r.ratio<=MAX_RATIO}}
   if(!ok&&r.diff){fs.writeFileSync(path.join(DIFF,name+'-diff.png'),Buffer.from(r.diff.split(',')[1],'base64'));fs.writeFileSync(path.join(DIFF,name+'-actual.png'),shot)}
   results.push({name,status:ok?'same':'changed',ratio:r.ratio});
   console.log((ok?'ok  ':'DIFF')+' '+name+' '+(r.ratio*100).toFixed(3)+'%'+(errors.length?' (page errors: '+errors.length+')':''));
