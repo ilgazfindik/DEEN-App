@@ -2,6 +2,29 @@
 
 Üreten: `node scripts/analyze-chains.mjs` (yalnızca okur, kod değiştirmez). Blok numaraları `src/build.json` sırasıdır (yüklenme sırası).
 
+## Sonuç (Faz 3 ve 4 tamamlandı)
+
+Aşağıdaki "Önerilen sıra"nın tamamı yapıldı; her adım ayrı PR, görsel fark sıfır. Rapordaki sayılar temizlik öncesine
+aittir; güncel durum için `node scripts/analyze-chains.mjs` yeniden çalıştırılabilir.
+
+| PR | Adım |
+|---|---|
+| #280 | Pilot: ders ekranı ortalama CSS zinciri sadeleştirildi |
+| #281 | Onboarding zinciri tek tanıma indirildi (#128 emekli) |
+| #282 | Ders akışı zincirindeki ölü tanımlar kaldırıldı |
+| #283 | Eski lig ekranının ölü `leagueView` katmanları kaldırıldı (`DEEN_QURAN` ek nesne olduğu için dokunulmadı) |
+| #284 | Ölü kombo katmanları emekliye ayrıldı (#188, #193, #197, #199, #201, #207, #209, #211; kombo yalnızca #216) |
+| #285 | `validateRelease` zorunlu blok listesi kaldırıldı (segmentler zaten SHA ile doğrulanıyor) |
+| #286 | Test: görsel regresyonda fark çıkan ekran bir kez yeniden çekilir |
+| #287 | Arapça: profil avatarı özniteliklerinde çeviri yarışı |
+| #288 | Faz 4: açılışta çalışan iki kalite denetimi kaldırıldı (#87, #95) — açılış ~2,4 sn hızlandı |
+| #289 | Faz 4: kullanılmayan 78 görsel (912 KB) `archive/assets-legacy/` altına |
+
+Ölçülüp **yapılmayan:** açılışta yüklenen ~5,4 MB soru verisini sonradan yüklemek. Tarayıcıda ayrıştırma + çalıştırma
+toplam ~60 ms; kazanç riskine değmiyor.
+
+Bu çalışmada öğrenilen kurallar: `docs/gelistirme.md`.
+
 ## Özet
 
 - **CSS:** 174 stil bloğunda 20822 bildirim; bunların **1613'i (8%) sonraki bir blok tarafından aynı seçici ve özellikle eziliyor**. Bildirimlerinin tamamı ezilen (tamamen ölü) blok: **0**.

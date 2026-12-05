@@ -22,17 +22,17 @@ Toplam 368 blok (194 script, 174 stil). Önerilen gruplar (kimliğe göre, ilk t
 | 12 | style | `deen-v625-living-path-css` | 4.9 | 625 | ders | V6.2.5 — Living Learning Path. Geometry is intentionally untouched; all motion is paint/overlay only. |  |
 | 13 | style | `deen-v630-five-stage-css` | 3.7 | 630 | ders | V6.3.0 — five visible stages per unit. Existing question bank stays untouched. |  |
 | 14 | style | `deen-v631-pedagogy-css` | 2.8 | 631 | core | V6.3.1 — pedagogical sequencing. No macro-path geometry changes. |  |
-| 15 | script | `(kimliksiz)` | 2849.0 |  | core | kuran.diyanet.gov.tr/tefsir/Sebe%27-suresi/3634/28-ayet-tefsiri","https://kuran.diyanet.gov.tr/mushaf/kuran-tefsir-1/enbiya-suresi-21/ayet-1 |  |
+| 15 | script | `(kimliksiz)` | 2838.0 |  | core | kuran.diyanet.gov.tr/tefsir/Sebe%27-suresi/3634/28-ayet-tefsiri","https://kuran.diyanet.gov.tr/mushaf/kuran-tefsir-1/enbiya-suresi-21/ayet-1 |  |
 | 16 | script | `deen-gameplay-feel-520-js` | 7.3 |  | ders | DEEN v5.2.0 — additive gameplay-feel layer. No question data or Learn layout mutation. |  |
 | 17 | script | `deen-v530-adaptive-lesson-composer` | 14.5 | 530 | ders | DEEN v5.3.0 Adaptive Lesson Composer. Visual theme, question data, sound/game-feel and final selectors are preserved. |  |
-| 18 | script | `deen-v540-retention-js` | 17.2 | 540 | core | DEEN v5.4.0 Deterministic retention/reward loop: - varied daily missions - all-missions bonus - weekly 5-day rhythm - streak milestone rewar |  |
+| 18 | script | `deen-v540-retention-js` | 16.4 | 540 | core | DEEN v5.4.0 Deterministic retention/reward loop: - varied daily missions - all-missions bonus - weekly 5-day rhythm - streak milestone rewar |  |
 | 19 | script | `deen-v550-return-session-js` | 10.6 | 550 | core | DEEN v5.5.0 Smart return experience + post-lesson next action. Theme, question data, adaptive composer and rewards are preserved. |  |
 | 20 | script | `deen-v560-verified-media-js` | 6.0 | 560 | core | DEEN v5.6.0 Official-publisher media provenance for U03-S03. No TTS, no generated religious pronunciation, no downloaded/repackaged audio. | add←#15 |
 | 21 | script | `deen-v570-release-hardening` | 11.5 | 570 | core | DEEN v5.7.0 RC Release hardening only. No Learning Path redesign and no religious-content edits. |  |
 | 22 | script | `deen-v600-section3-runtime` | 16.6 | 600 | core | Section 3 starts only after the Imân mastery final is passed. |  |
 | 23 | script | `deen-v610-editorial-metadata` | 0.6 | 610 | core |  |  |
 | 24 | style | `deen-v620-multilesson-css` | 2.4 | 620 | ders |  |  |
-| 25 | script | `deen-v620-multilesson-script` | 15.9 | 620 | ders | initial paint sync | startStage←#15, showResult←#15 |
+| 25 | script | `deen-v620-multilesson-script` | 15.9 | 620 | ders | initial paint sync | startStage←#15 |
 | 26 | style | `deen-v621-gamefeel-css` | 3.9 | 621 | core |  |  |
 | 27 | script | `deen-v621-gamefeel-script` | 7.6 | 621 | core |  |  |
 | 28 | style | `deen-v622-reward-css` | 7.1 | 622 | seri |  |  |
@@ -42,10 +42,10 @@ Toplam 368 blok (194 script, 174 stil). Önerilen gruplar (kimliğe göre, ilk t
 | 32 | style | `deen-v624-energy-result-css` | 6.7 | 624 | premium | V6.2.4 — heart-style energy fail flow + premium result layout. Core 30-energy economy preserved. |  |
 | 33 | script | `deen-v624-energy-result-script` | 11.1 | 624 | premium |  | showEnergy←#15 |
 | 34 | script | `deen-v625-living-path-js` | 5.0 | 625 | ders |  |  |
-| 35 | script | `deen-v630-five-stage-js` | 18.7 | 630 | ders |  | ensure←#15, result←#15, renderPaths←#15, scrollToCurrent←#15, preview←#15, showResult←#15 |
-| 36 | script | `deen-v631-pedagogy-js` | 18.2 | 631 | core | Accessible opening, harder ending. | clone←#35, pool←#35, add←#15, nextLessonNo←#25, previewMacro←#35, startMacroStage←#35 |
+| 35 | script | `deen-v630-five-stage-js` | 16.0 | 630 | ders |  | ensure←#15, result←#15, scrollToCurrent←#15, preview←#15, showResult←#25 |
+| 36 | script | `deen-v631-pedagogy-js` | 14.2 | 631 | core | Accessible opening, harder ending. | clone←#35, pool←#35, add←#15, nextLessonNo←#25 |
 | 37 | style | `deen-v632-pedagogy-css` | 1.1 | 632 | core | DEEN v6.3.3 — Mini Lesson Pedagogical Flow + retention integrity hardening. Keeps the v6.2.5 Living Learning Path geometry. |  |
-| 38 | script | `deen-v632-pedagogy-js` | 29.1 | 632 | core | Every mini lesson is filled with questions the player has not seen in this unit; repeats are only a fallback when the | clone←#35, defs←#35, defById←#36, profile←#36, ensureState←#29, weakness←#36 +7 |
+| 38 | script | `deen-v632-pedagogy-js` | 29.1 | 632 | core | Every mini lesson is filled with questions the player has not seen in this unit; repeats are only a fallback when the | clone←#35, defs←#35, defById←#36, profile←#36, ensureState←#29, weakness←#36 +4 |
 | 39 | style | `deen-v633-retention-css` | 1.1 | 633 | core | DEEN v6.3.3 — durable review memory + mini-lesson debrief. |  |
 | 40 | script | `deen-v633-retention-js` | 4.6 | 633 | core |  |  |
 | 41 | style | `deen-v640-adaptive-css` | 3.6 | 640 | core | DEEN v6.4.1 — Adaptive Review & Mastery Engine. Learning-path geometry remains v6.2.5-compatible; this layer only upgrades review/mastery UX |  |
@@ -53,13 +53,13 @@ Toplam 368 blok (194 script, 174 stil). Önerilen gruplar (kimliğe göre, ilk t
 | 43 | style | `deen-v650-daily-journey-css` | 3.9 | 650 | seri | DEEN v6.5.1 — Daily Journey / retention game loop. Learning is gamified; worship is not. |  |
 | 44 | script | `deen-v650-daily-journey-js` | 11.5 | 650 | seri |  | dueCount←#19, decorateResult←#33, DEEN_RELEASE_VERSION←#21 |
 | 45 | style | `deen-v660-economy-css` | 3.4 | 660 | core | DEEN v6.6.0 — consolidated Daily Journey / Quest / Streak / Chest economy |  |
-| 46 | script | `deen-v660-economy-js` | 21.1 | 660 | core | leagueView decoration is lifecycle-driven; no wrapper capture is required. | questLabel←#18, makeQuest←#18, weekDates←#18, nextStreakMilestone←#18, evaluate←#44, DEEN_RELEASE_VERSION←#21 +8 |
+| 46 | script | `deen-v660-economy-js` | 20.8 | 660 | core | leagueView decoration is lifecycle-driven; no wrapper capture is required. | questLabel←#18, makeQuest←#18, weekDates←#18, nextStreakMilestone←#18, evaluate←#44, DEEN_RELEASE_VERSION←#21 +8 |
 | 47 | style | `deen-v670-reward-presentation-css` | 10.2 | 670 | seri | DEEN v6.7.0 — Reward Presentation & Chest UX. Economy values are unchanged from v6.6.0. |  |
 | 48 | script | `deen-v670-reward-presentation-js` | 9.6 | 670 | seri |  | meta←#35, DEEN_RELEASE_VERSION←#21 |
 | 49 | style | `deen-v680-next-best-action-css` | 5.3 | 680 | core | DEEN v6.8.0 — Session Start / End + Next-Best-Action Loop |  |
 | 50 | script | `deen-v680-next-best-action-js` | 13.1 | 680 | core |  | ensure←#15, decorateResult←#33, DEEN_RELEASE_VERSION←#21 |
 | 51 | style | `deen-v690-product-shell-css` | 3.1 | 690 | core | v6.9.0 — Product shell final. Learning Path geometry is intentionally untouched. |  |
-| 52 | script | `deen-v690-product-shell-js` | 9.3 | 690 | core |  | ensure←#15, DEEN_RELEASE_VERSION←#21, onboarding←#15, finishOnboarding←#15, goalPanel←#15, premiumPanel←#15 +2 |
+| 52 | script | `deen-v690-product-shell-js` | 7.0 | 690 | core |  | ensure←#15, DEEN_RELEASE_VERSION←#21, goalPanel←#15, premiumPanel←#15, settingsPanel←#15, importProgress←#15 |
 | 53 | script | `deen-v700-rc-manifest-js` | 2.4 | 700 | core |  | DEEN_RELEASE_VERSION←#21 |
 | 54 | style | `deen-v710-interactive-engine-css` | 8.4 | 710 | core | DEEN v7.1 — Interactive Question Engine. Variety without turning worship into a game target. |  |
 | 55 | script | `deen-v710-interactive-engine-js` | 16.4 | 710 | core |  | progress←#15, paint←#15, DEEN_RELEASE_VERSION←#21 |
@@ -94,7 +94,7 @@ Toplam 368 blok (194 script, 174 stil). Önerilen gruplar (kimliğe göre, ilk t
 | 84 | style | `deen-v861-pronunciation-css` | 5.0 | 861 | core |  |  |
 | 85 | script | `deen-v861-pronunciation-runtime` | 11.6 | 861 | core |  | kind←#83, eligible←#67, currentQuestion←#67, audioSource←#83, cleanup←#15, haptic←#15 +4 |
 | 86 | script | `deen-v862-flow-runtime` | 6.2 | 862 | core |  | plan←#42, onBeforeRender←#67 |
-| 87 | script | `deen-v863-coverage-runtime` | 8.7 | 863 | core |  | classify←#86, schedule←#15 |
+| 87 | script | `deen-v863-coverage-runtime` | 0.4 | 863 | core |  |  |
 | 88 | script | `deen-v864-u01-s03-runtime` | 6.2 | 864 | core |  |  |
 | 89 | script | `deen-v865-u01-s04-runtime` | 7.8 | 865 | core |  | bank←#88, install←#88 |
 | 90 | script | `deen-v866-u01-s06-runtime` | 6.9 | 866 | core |  | bank←#88, install←#88 |
@@ -102,7 +102,7 @@ Toplam 368 blok (194 script, 174 stil). Önerilen gruplar (kimliğe göre, ilk t
 | 92 | script | `deen-v868-u01-s02-runtime` | 9.0 | 868 | core |  | bank←#88, install←#88 |
 | 93 | script | `deen-v869-u01-s01-runtime` | 7.9 | 869 | core |  | bank←#88, install←#88 |
 | 94 | script | `deen-v870-u01-s05-runtime` | 7.1 | 870 | core |  | bank←#88, install←#88 |
-| 95 | script | `deen-v871-u01-final-qa-runtime` | 8.9 | 871 | core |  | bank←#88, schedule←#15 |
+| 95 | script | `deen-v871-u01-final-qa-runtime` | 0.5 | 871 | core |  |  |
 | 96 | script | `deen-v872-u01-mobile-readability-runtime` | 4.3 | 872 | core |  | bank←#88 |
 | 97 | script | `deen-v873-u01-flow-balance-runtime` | 5.6 | 873 | core | v8.9.0 is the newer session planner. Keep v8.7.3 as a fallback/public planner only. | difficulty←#86, desiredDifficulty←#86, getSession←#86, prepareSession←#86, install←#88 |
 | 98 | script | `deen-v876-u01-s01-format-mix-runtime` | 4.7 | 876 | core |  | bank←#88, classify←#86, clone←#35, audit←#97, install←#88 |
@@ -117,29 +117,29 @@ Toplam 368 blok (194 script, 174 stil). Önerilen gruplar (kimliğe göre, ilk t
 | 107 | script | `deen-v884-review-ux-runtime` | 2.8 | 884 | ders |  | getSession←#86, current←#71, toast←#15, decorate←#67, onRender←#105, install←#88 |
 | 108 | script | `deen-v890-toddler-runtime` | 12.8 | 890 | core | Yeni interaktif tipler | runtime←#98, classify←#86, difficulty←#86, desiredDifficulty←#86, analyze←#86, plan←#42 +4 |
 | 109 | script | `deen-v891-toddler-ui-runtime` | 18.3 | 891 | tema | Confetti efekti - başarı ödülü | runtime←#98, install←#88 |
-| 110 | script | `deen-v900-u01-s01-pilot` | 19.7 | 900 | core | kuran.diyanet.gov.tr/tefsir/Bakara-suresi/119/112-ayet-tefsiri"],"source_evidence_note":"İslam ve teslimiyet kavramının temel çerçevesini de | runtime←#98, bank←#88, install←#88, audit←#97, chooseQuestions←#15, startStage←#15 |
+| 110 | script | `deen-v900-u01-s01-pilot` | 19.7 | 900 | core | kuran.diyanet.gov.tr/tefsir/Bakara-suresi/119/112-ayet-tefsiri"],"source_evidence_note":"İslam ve teslimiyet kavramının temel çerçevesini de | runtime←#98, bank←#88, install←#88, audit←#97, startStage←#15 |
 | 111 | style | `deen-v910-learning-loop-css` | 3.8 | 910 | ders |  |  |
 | 112 | script | `deen-v910-learning-loop` | 10.5 | 910 | ders |  | runtime←#98, getSession←#86, current←#71, ensure←#15, metrics←#15, emit←#65 +5 |
-| 113 | script | `deen-v920-u01-full-unit` | 23.8 | 920 | ders |  | runtime←#98, bank←#88, audit←#97, install←#88, chooseQuestions←#15 |
-| 114 | script | `deen-v930-u01-sequence-variation` | 3.2 | 930 | core |  | runtime←#98, plan←#42, audit←#97, chooseQuestions←#15 |
+| 113 | script | `deen-v920-u01-full-unit` | 23.8 | 920 | ders |  | runtime←#98, bank←#88, audit←#97, install←#88, chooseQuestions←#110 |
+| 114 | script | `deen-v930-u01-sequence-variation` | 3.2 | 930 | core |  | runtime←#98, plan←#42, audit←#97, chooseQuestions←#110 |
 | 115 | style | `deen-v940-spaced-review-css` | 2.0 | 940 | ders |  |  |
 | 116 | script | `deen-v940-u01-spaced-review` | 11.9 | 940 | ders |  | runtime←#98, getSession←#86, normalize←#15, install←#88 |
 | 117 | style | `deen-v950-age-profiles-css` | 1.8 | 950 | profil |  |  |
-| 118 | script | `deen-v950-age-profiles-js` | 18.8 | 950 | profil | Arabic translated questions must not be rewritten by Turkish age profile. | getSession←#86, ensure←#15, meta←#35, currentQuestion←#67, policyCard←#52, audit←#97 +2 |
+| 118 | script | `deen-v950-age-profiles-js` | 15.7 | 950 | profil | Arabic translated questions must not be rewritten by Turkish age profile. | getSession←#86, ensure←#15, meta←#35, currentQuestion←#67, audit←#97 |
 | 119 | style | `deen-v960-narration-css` | 1.5 | 960 | core |  |  |
 | 120 | script | `deen-v960-narration-js` | 12.5 | 960 | core | The result sheet has no listen button and its text is never read aloud (asked for: the sheet stays quiet). Any button left over from an earl | getState←#118, getSession←#86, ensure←#15, currentQuestion←#67, profile←#36, stop←#15 +2 |
 | 121 | style | `deen-v970-learning-analytics-css` | 3.2 | 970 | ders | DEEN v9.7.0 — Learning Analytics |  |
 | 122 | script | `deen-v970-learning-analytics-js` | 15.3 | 970 | ders |  | qById←#38, currentQuestion←#67, profile←#36, ensure←#15, record←#40, activeU01←#120 +2 |
 | 123 | style | `deen-v994-animal-companion-css` | 3.3 | 994 | companion |  |  |
-| 124 | script | `deen-v994-animal-companion-js` | 6.9 | 994 | companion | Source-aware companion labels, with a safe fallback during early boot. | ensure←#15, current←#71, open←#122, onboarding←#15 |
+| 124 | script | `deen-v994-animal-companion-js` | 6.6 | 994 | companion | Source-aware companion labels, with a safe fallback during early boot. | ensure←#15, current←#71, open←#122 |
 | 125 | style | `deen-v995-world-retirement-css` | 0.2 | 995 | core |  |  |
 | 126 | script | `deen-v995-world-retirement-js` | 3.1 | 995 | core |  | navigate←#15 |
 | 127 | style | `deen-v996-onboarding-flow-css` | 1.5 | 996 | onboarding |  |  |
-| 128 | script | `deen-v996-onboarding-flow-js` | 7.0 | 996 | onboarding |  | ensure←#15, dots←#35, finish←#15, onboarding←#15, finishOnboarding←#15 |
+| 128 | script | `deen-v996-onboarding-flow-js` | 0.3 | 996 | onboarding | v9.9.6 onboarding flow: retired in Faz 3. Its onboarding(), finishOnboarding() and DEEN_ONBOARDING_FLOW were replaced at load time by deen-v |  |
 | 129 | style | `deen-v997-profile-companion-sync-css` | 0.9 | 997 | companion |  |  |
 | 130 | script | `deen-v997-profile-companion-sync-js` | 4.0 | 997 | companion | Once the real companion asset runtime owns this avatar, this legacy sync layer must NEVER replace its children. Previously it rewrote innerH | apply←#96, schedule←#15, watch←#126 |
 | 131 | style | `deen-v998-premium-onboarding-css` | 12.0 | 998 | onboarding | Onboarding without decorative top artwork: preserve cards, choices and flow. |  |
-| 132 | script | `deen-v998-premium-onboarding-js` | 10.5 | 998 | onboarding | Hard prerequisite: even a direct onboarding(5) must ask for language first. | ensure←#15, dots←#35, primary←#15, frame←#15, summary←#122, render←#128 +3 |
+| 132 | script | `deen-v998-premium-onboarding-js` | 10.5 | 998 | onboarding | Hard prerequisite: even a direct onboarding(5) must ask for language first. | ensure←#15, dots←#35, primary←#15, frame←#15, summary←#122, finish←#15 |
 | 133 | style | `deen-v999-reference-hero-css` | 7.4 | 999 | core | /YV/k95tzpLlY2iXIxeBCJeCLsGnkdEs9OiL5eDzep9SLILFPJYk6exfxX4z35gi2pD//89R3yGbyK6hYc/ZvuXSIw6wgcCO5sM4sQkd5hyraRk5wT2+9IBOBbSVjON6SjVSgik6Gu98 |  |
 | 134 | style | `deen-v999-animal-art-css` | 16.4 | 999 | companion | zY3AR8DPgsRyCuDmV5Ury7oGpdLZDkasb6NnS3AnXTfZxmZ0Uy38tkOlT1sCwZ1PMkt32fwHnkezzXrOWP9Xtn4VW9C7xFXNRkui8JiHqYg2299A5GOm7Yw+gks9S7uI322oj2snra0o |  |
 | 135 | style | `deen-v9912-auth-mock-css` | 1.7 | 9912 | core |  |  |
@@ -154,7 +154,7 @@ Toplam 368 blok (194 script, 174 stil). Önerilen gruplar (kimliğe göre, ilk t
 | 144 | script | `deen-v9918-character-question-row-js` | 4.4 | 9918 | seri | Do not rebuild the question row after grading. mount() removes the whole row, which also destroys the runtime companion <img>. The question  | companion←#130, apply←#96 |
 | 145 | style | `deen-v9920-premium-fill-reference-css` | 9.7 | 9920 | premium | Hero: actual illustrated companion + glass question bubble |  |
 | 146 | script | `deen-v9920-premium-fill-reference-js` | 3.2 | 9920 | premium | v9.9.59: decorate runs again when the answer is graded; it must not rebuild the scene or wipe the character then | audioTrigger←#144, decorate←#67 |
-| 147 | style | `deen-v9921-fill-dom-hotfix-css` | 5.7 | 9921 | tema | Remove legacy runtime chrome that was still being injected after our premium render. |  |
+| 147 | style | `deen-v9921-fill-dom-hotfix-css` | 3.4 | 9921 | tema | Remove legacy runtime chrome that was still being injected after our premium render. |  |
 | 148 | script | `deen-v9921-fill-dom-hotfix-js` | 2.0 | 9921 | tema |  | clean←#120 |
 | 149 | style | `deen-v9922-premium-fill-polish-css` | 4.7 | 9922 | premium | Keep narration available, but move it into the question bubble instead of a separate row. |  |
 | 150 | script | `deen-v9922-premium-fill-polish-js` | 3.3 | 9922 | premium |  |  |
@@ -166,10 +166,10 @@ Toplam 368 blok (194 script, 174 stil). Önerilen gruplar (kimliğe göre, ilk t
 | 156 | script | `deen-v9927-companion-stage-js` | 1.3 | 9927 | companion | Let the stability layer own the mascot DOM; this patch only owns presentation. | apply←#96 |
 | 157 | style | `deen-v9930-center-companion-row-css` | 2.8 | 9930 | companion | Center the complete companion + question unit as one visual block. |  |
 | 158 | script | `deen-v9930-center-companion-row-js` | 1.5 | 9930 | companion |  | apply←#96 |
-| 159 | style | `deen-v9931-safe-center-rollback-css` | 3.4 | 9931 | tema | Undo the risky width constraints from v9.9.30. Center only the hero group. |  |
+| 159 | style | `deen-v9931-safe-center-rollback-css` | 2.7 | 9931 | tema | Undo the risky width constraints from v9.9.30. Center only the hero group. |  |
 | 160 | script | `deen-v9931-safe-center-rollback-js` | 2.7 | 9931 | tema |  | apply←#96 |
-| 161 | style | `deen-v9933-screen-center-css` | 1.5 | 9933 | tema | Center the active lesson group as one visual unit. |  |
-| 162 | style | `deen-v9934-fixed-vertical-center-css` | 1.4 | 9934 | tema | Previous transform-based centering did not visibly move the whole lesson stack. This version uses normal document flow: add responsive top s |  |
+| 161 | style | `deen-v9933-screen-center-css` | 0.3 | 9933 | tema | v9.9.33 screen-center: removed in Faz 3. Every rule here required the .v9933-screen-centered class, which no script ever adds (v9.9.34 and v |  |
+| 162 | style | `deen-v9934-fixed-vertical-center-css` | 1.0 | 9934 | tema | Previous transform-based centering did not visibly move the whole lesson stack. This version uses normal document flow: add responsive top s |  |
 | 163 | script | `deen-v9934-fixed-vertical-center-js` | 1.8 | 9934 | tema | Neutralize old centering state. | apply←#96 |
 | 164 | style | `deen-v9935-reference-balance-css` | 3.3 | 9935 | core | Pull the active lesson content slightly upward: centered, but not floating in dead space. |  |
 | 165 | script | `deen-v9935-reference-balance-js` | 1.3 | 9935 | core |  | apply←#96 |
@@ -184,7 +184,7 @@ Toplam 368 blok (194 script, 174 stil). Önerilen gruplar (kimliğe göre, ilk t
 | 174 | style | `deen-v9943-companion-weight-css` | 3.2 | 9943 | companion | v9.9.43: all companions stay fully visible, but their perceived visual weight is normalized against the speech bubble. We enlarge artwork mo |  |
 | 175 | script | `deen-v9943-companion-weight-js` | 1.0 | 9943 | companion |  | apply←#96 |
 | 176 | style | `deen-v9944-companion-reactions-css` | 6.0 | 9944 | companion |  |  |
-| 177 | script | `deen-v9944-companion-reactions-js` | 4.5 | 9944 | companion | v9.9.54: This feature no longer wraps renderQuestion / completeQuestion / showResult. Those lifecycle boundaries are owned by DEEN_RUNTIME_A | particles←#15, render←#128 |
+| 177 | script | `deen-v9944-companion-reactions-js` | 4.5 | 9944 | companion | v9.9.54: This feature no longer wraps renderQuestion / completeQuestion / showResult. Those lifecycle boundaries are owned by DEEN_RUNTIME_A | particles←#15, render←#132 |
 | 178 | style | `deen-v9945-feedback-layout-css` | 6.7 | 9945 | ders | v9.9.55 feedback layout: - answers disappear after grading - explanation is NEVER line-clamped - long feedback scrolls inside its own panel  |  |
 | 179 | script | `deen-v9945-feedback-layout-js` | 4.2 | 9945 | ders | v9.9.55: feedback no longer wraps renderQuestion / completeQuestion. The authoritative lifecycle is DEEN_RUNTIME_ARBITER. |  |
 | 180 | style | `deen-v9946-unified-companion-layout-css` | 8.8 | 9946 | companion | One layout system for lion / wolf / owl / turtle / eagle / cat. The slot width is reserved in the grid, so artwork can never enter the speec |  |
@@ -195,35 +195,35 @@ Toplam 368 blok (194 script, 174 stil). Önerilen gruplar (kimliğe göre, ilk t
 | 185 | script | `deen-v9948-no-human-guide-js` | 3.5 | 9948 | core | Canonical lifecycle plus the structural observer is enough to suppress legacy guide nodes. This avoids the old multi-timeout render/grade bu | watch←#126 |
 | 186 | style | `deen-v9949-companion-streak-css` | 5.3 | 9949 | companion | Source sheet is 2 columns × 6 rows. Each sprite cell is landscape, not square. Keep that cell aspect ratio so the mascot is never stretched. |  |
 | 187 | style | `deen-v9950-companion-streak-css` | 5.8 | 9950 | companion | Preserve the real 2×6 sprite-cell aspect ratio. The previous square box forced the sheet to scale differently on X/Y and visibly squashed ma |  |
-| 188 | script | `deen-v9950-companion-streak-js` | 4.4 | 9950 | companion | completeQuestion is authoritative. This only rejects accidental duplicate calls. | close←#132, celebrate←#15, __DEEN_COMPANION_REACTION_LOCK←#177 |
-| 189 | script | `deen-v9953-runtime-arbiter-js` | 26.4 | 9953 | core | The legacy game-feel nextQuestion schedules the real advance ~110 ms later. Keep the authoritative boundary locked until the next render or  | startStage←#15, finishLesson←#15, renderPaths←#15, returnCard←#15, profileView←#15, ceremony←#15 +17 |
+| 188 | script | `deen-v9950-companion-streak-js` | 0.6 | 9950 | companion | Kept: the one call with an effect outside the combo (re-applies the legacy-guide clean-up of #185 once at load). |  |
+| 189 | script | `deen-v9953-runtime-arbiter-js` | 25.8 | 9953 | core | The legacy game-feel nextQuestion schedules the real advance ~110 ms later. Keep the authoritative boundary locked until the next render or  | startStage←#15, finishLesson←#15, renderPaths←#35, returnCard←#15, profileView←#15, ceremony←#15 +16 |
 | 190 | style | `deen-v9993-question-transition-css` | 0.2 | 9993 | seri |  |  |
 | 191 | script | `deen-v9993-question-transition-js` | 3.3 | 9993 | seri | Old v8.5x minigames call continueBtn.click() about one second after a correct answer. Feedback is now intentionally user-paced. Reject only  | onRendered←#67, __DEEN_COMPANION_REACTION_LOCK←#177 |
-| 192 | script | `deen-v9988-runtime-regression-js` | 2.1 | 9988 | core |  | run←#95 |
-| 193 | script | `deen-v9991-streak-reaction-bridge-js` | 1.7 | 9991 | seri |  |  |
+| 192 | script | `deen-v9988-runtime-regression-js` | 2.1 | 9988 | core |  |  |
+| 193 | script | `deen-v9991-streak-reaction-bridge-js` | 0.4 | 9991 | seri |  |  |
 | 194 | style | `deen-v9992-feedback-companion-persistence-css` | 0.5 | 9992 | companion |  |  |
 | 195 | script | `deen-v9992-feedback-companion-persistence-js` | 2.4 | 9992 | companion |  | ensure←#15 |
 | 196 | style | `deen-v9994-combo-media-css` | 2.7 | 9994 | core |  |  |
-| 197 | script | `deen-v9994-combo-media-js` | 3.3 | 9994 | core | Drop the user's real animated files at these paths when available. | selected←#188, pick←#15, clear←#144 |
+| 197 | script | `deen-v9994-combo-media-js` | 0.4 | 9994 | core |  |  |
 | 198 | style | `deen-v9995-combo-ensure-css` | 2.3 | 9995 | core |  |  |
-| 199 | script | `deen-v9995-combo-ensure-js` | 3.9 | 9995 | core | The user's uploaded files currently decode as blank single-frame PNGs. Force the selected companion celebration image immediately so milesto | DEEN_COMPANION_STREAK←#188, DEEN_COMBO←#188 |
+| 199 | script | `deen-v9995-combo-ensure-js` | 0.4 | 9995 | core |  |  |
 | 200 | style | `deen-v9996-combo-webm-css` | 1.8 | 9996 | core |  |  |
-| 201 | script | `deen-v9996-combo-webm-js` | 5.5 | 9996 | core |  | keyFor←#188, pick←#15, fallback←#126, clear←#144, show←#197, DEEN_COMPANION_STREAK←#188 +1 |
+| 201 | script | `deen-v9996-combo-webm-js` | 0.4 | 9996 | core |  |  |
 | 202 | style | `deen-v9101-single-companion-marker` | 0.0 | 9101 | companion |  |  |
 | 203 | style | `deen-v9100-combo-visibility-final-marker` | 0.0 | 9100 | core |  |  |
 | 204 | style | `deen-v9999-combo-visibility-marker` | 0.0 | 9999 | core |  |  |
 | 205 | style | `deen-v9998-combo-motion-marker` | 0.0 | 9998 | tema |  |  |
 | 206 | style | `deen-v9997-combo-canvas-css` | 2.0 | 9997 | core |  |  |
-| 207 | script | `deen-v9997-combo-canvas-js` | 9.3 | 9997 | core | Pure/near-black matte -> transparent. | questionKey←#189, pick←#15, clear←#144, show←#197, maybe←#201 |
+| 207 | script | `deen-v9997-combo-canvas-js` | 0.4 | 9997 | core |  |  |
 | 208 | style | `deen-v9101-single-companion-combo-css` | 1.6 | 9101 | companion |  |  |
-| 209 | script | `deen-v9101-single-companion-combo-js` | 4.2 | 9101 | companion |  | selectedCompanion←#207, keyFor←#188, clear←#144, show←#197, maybe←#201 |
+| 209 | script | `deen-v9101-single-companion-combo-js` | 0.4 | 9101 | companion |  |  |
 | 210 | style | `deen-v9102-authoritative-combo-css` | 1.7 | 9102 | core |  |  |
-| 211 | script | `deen-v9102-authoritative-combo-js` | 5.1 | 9102 | core | The visible lesson companion is guaranteed to match the user's selection. | selected←#188, preload←#167, clear←#144, show←#197, DEEN_COMPANION_STREAK←#188, DEEN_COMBO←#188 |
+| 211 | script | `deen-v9102-authoritative-combo-js` | 0.4 | 9102 | core |  |  |
 | 212 | style | `deen-v9106-combo-tier-marker` | 0.0 | 9106 | core |  |  |
 | 213 | style | `deen-v9105-lion-asset-fix-marker` | 0.0 | 9105 | core |  |  |
 | 214 | style | `deen-v9104-lion-hires-marker` | 0.0 | 9104 | core |  |  |
 | 215 | style | `deen-v9103-direct-combo-css` | 1.8 | 9103 | core | All previous celebration overlays are retired. |  |
-| 216 | script | `deen-v9103-direct-combo-js` | 5.5 | 9103 | core | Use visually verified image files. The AVIF variants can render corrupt | keyFor←#188, clear←#144, selectedCompanion←#207, show←#197, __DEEN_COMBO_OWNER_V9102←#211, __DEEN_SINGLE_COMPANION_COMBO_ACTIVE←#209 +1 |
+| 216 | script | `deen-v9103-direct-combo-js` | 5.5 | 9103 | core | Use visually verified image files. The AVIF variants can render corrupt | clear←#144 |
 | 217 | script | `deen-v993-production-guard` | 1.1 | 993 | core |  | DEEN_RELEASE_VERSION←#21 |
 | 218 | script | `deen-v9988-release-freeze-js` | 1.3 | 9988 | core |  |  |
 | 219 | style | `deen-v1013-reference-matching-css` | 11.7 | 1013 | core | Narration becomes the compact reference pill. |  |
@@ -236,7 +236,7 @@ Toplam 368 blok (194 script, 174 stil). Önerilen gruplar (kimliğe göre, ilk t
 | 226 | script | `deen-v1016-reference-finish-js` | 2.2 | 1016 | core | www.w3.org/2000/svg'; | apply←#96 |
 | 227 | style | `deen-v1017-authoritative-matching-css` | 16.5 | 1017 | core | Matching is now one component: HUD -> hero -> listen -> board -> footer. No legacy scaling, no v853 rail/status, no layered matching decorat |  |
 | 228 | script | `deen-v1017-card-normalizer-js` | 4.9 | 1017 | core |  | apply←#96, schedule←#15 |
-| 229 | script | `deen-v1017-authoritative-matching-js` | 1.6 | 1017 | core | v10.2.1: visual CSS remains here, but rendering has one owner: segment-09. | render←#128 |
+| 229 | script | `deen-v1017-authoritative-matching-js` | 1.6 | 1017 | core | v10.2.1: visual CSS remains here, but rendering has one owner: segment-09. | render←#132 |
 | 230 | style | `deen-v1035-admin-panel-css` | 0.2 | 1035 | core | DEEN v10.9.13 — legacy admin retired. Authoritative admin lives in segment-34. |  |
 | 231 | script | `deen-v1035-admin-panel-js` | 0.6 | 1035 | core |  |  |
 | 232 | style | `deen-v1038-fill-authoritative-css` | 4.8 | 1038 | tema | Final owner for native fill-blank presentation. Intentionally sits after v9933/v9934/v9935 so legacy centering cannot win. |  |
@@ -274,7 +274,7 @@ Toplam 368 blok (194 script, 174 stil). Önerilen gruplar (kimliğe göre, ilk t
 | 264 | style | `deen-v1072-onboarding-atlas-loader-css` | 1.1 | 1072 | onboarding |  |  |
 | 265 | script | `deen-v1072-onboarding-atlas-loader-js` | 2.1 | 1072 | onboarding |  |  |
 | 266 | style | `deen-v1077-profile-avatar-assets-css` | 0.7 | 1077 | companion |  |  |
-| 267 | script | `deen-v1077-profile-avatar-assets-js` | 3.0 | 1077 | companion |  | selected←#188, apply←#96, schedule←#15 |
+| 267 | script | `deen-v1077-profile-avatar-assets-js` | 3.0 | 1077 | companion |  | apply←#96, schedule←#15 |
 | 268 | style | `deen-v1088-legacy-neon-persist-css` | 5.0 | 1088 | core | Keep the original DEEN neon alive after every path re-render. |  |
 | 269 | script | `deen-v1088-legacy-neon-persist-js` | 5.4 | 1088 | core |  | preview←#15 |
 | 270 | style | `deen-v1089-multilingual-typography-css` | 4.3 | 1089 | core | fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;500;600;700;800;900&family=Noto+Sans:wght@400;500;600;700;800;900&family=Noto+Sans+Ara |  |
@@ -293,14 +293,14 @@ Toplam 368 blok (194 script, 174 stil). Önerilen gruplar (kimliğe göre, ilk t
 | 283 | style | `deen-v10910-badge-surface-audit-css` | 1.4 | 10910 | seri |  |  |
 | 284 | script | `deen-v10910-badge-surface-audit-js` | 4.1 | 10910 | seri |  | snapshot←#218, audit←#97 |
 | 285 | style | `deen-v10913-admin-panel-css` | 3.6 | 10913 | core |  |  |
-| 286 | script | `deen-v10913-admin-panel-js` | 23.2 | 10913 | core | Admin action is also a visual QA path: always replay the real reward UI, | clone←#35, persist←#15, audit←#97, snapshot←#218, ensureDialog←#269, render←#128 +2 |
+| 286 | script | `deen-v10913-admin-panel-js` | 23.2 | 10913 | core | Admin action is also a visual QA path: always replay the real reward UI, | clone←#35, persist←#15, audit←#97, snapshot←#218, ensureDialog←#269, render←#132 +2 |
 | 287 | style | `deen-v10916-quran-hub-css` | 5.6 | 10916 | kuran |  |  |
-| 288 | script | `deen-v10916-quran-hub-js` | 10.4 | 10916 | kuran | Retire user-facing league mechanics while preserving legacy state compatibility. | ensure←#15, current←#71, render←#128, rollWeek←#15, leagueView←#15, profileView←#15 |
+| 288 | script | `deen-v10916-quran-hub-js` | 10.4 | 10916 | kuran | Retire user-facing league mechanics while preserving legacy state compatibility. | ensure←#15, current←#71, render←#132, rollWeek←#15, profileView←#15 |
 | 289 | script | `deen-v10917-quran-data-js` | 12.8 | 10917 | kuran |  | ensure←#15, persist←#15, setGoal←#15, snapshot←#218, DEEN_QURAN←#288 |
 | 290 | style | `deen-v10918-quran-dashboard-css` | 6.4 | 10918 | kuran |  |  |
-| 291 | script | `deen-v10918-quran-dashboard-js` | 9.7 | 10918 | kuran |  | render←#128, DEEN_QURAN←#288, leagueView←#15 |
+| 291 | script | `deen-v10918-quran-dashboard-js` | 9.7 | 10918 | kuran |  | render←#132, DEEN_QURAN←#288, leagueView←#288 |
 | 292 | style | `deen-v10919-quran-library-css` | 3.4 | 10919 | kuran |  |  |
-| 293 | script | `deen-v10919-quran-library-js` | 6.0 | 10919 | kuran |  | status←#44, render←#128, DEEN_QURAN←#288 |
+| 293 | script | `deen-v10919-quran-library-js` | 6.0 | 10919 | kuran |  | status←#44, render←#132, DEEN_QURAN←#288 |
 | 294 | script | `deen-v10920-quran-content-registry-js` | 12.3 | 10920 | kuran | Pre-create no user-facing text. The six-surah pack starts entirely blocked. | blankAyah←#289, normalizeAyah←#289, register←#64, summary←#122, DEEN_QURAN←#288 |
 | 295 | style | `deen-v10921-ikhlas-learning-css` | 3.8 | 10921 | ders |  |  |
 | 296 | style | `deen-v91206-verse-translation-css` | 0.8 | 91206 | dil |  |  |
@@ -317,7 +317,7 @@ Toplam 368 blok (194 script, 174 stil). Önerilen gruplar (kimliğe göre, ilk t
 | 307 | style | `deen-v10926-quran-daily-verse-css` | 3.2 | 10926 | kuran |  |  |
 | 308 | script | `deen-v10926-quran-daily-verse-js` | 8.4 | 10926 | kuran | tr.wikisource.org/wiki/Kur%27an/%C4%B0hl%C3%A2s_Suresi"}, | html←#297, redraw←#298, open←#122, answer←#15, model←#291, DEEN_QURAN←#288 |
 | 309 | style | `deen-v10927-quran-word-by-word-css` | 3.9 | 10927 | kuran |  |  |
-| 310 | script | `deen-v10927-quran-word-by-word-js` | 10.7 | 10927 | kuran | corpus.quran.com/wordbyword.jsp?chapter=112&verse=1' | selected←#188, choose←#35, html←#297, redraw←#298, open←#122, model←#291 +3 |
+| 310 | script | `deen-v10927-quran-word-by-word-js` | 10.7 | 10927 | kuran | corpus.quran.com/wordbyword.jsp?chapter=112&verse=1' | selected←#267, choose←#35, html←#297, redraw←#298, open←#122, model←#291 +3 |
 | 311 | style | `deen-v10928-quran-goals-progress-css` | 2.3 | 10928 | kuran |  |  |
 | 312 | script | `deen-v10928-quran-goals-progress-js` | 8.1 | 10928 | kuran |  | activity←#122, active←#118, due←#116, week←#15, model←#291, html←#297 +4 |
 | 313 | script | `deen-v10929-quran-six-surah-js` | 36.4 | 10929 | kuran | quran.com/tr/fatiha/1-7',wiki:"https://tr.wikisource.org/wiki/Kur%27an/F%C3%A2tiha_Suresi", | redraw←#298, chip←#177 |
@@ -326,11 +326,11 @@ Toplam 368 blok (194 script, 174 stil). Önerilen gruplar (kimliğe göre, ilk t
 | 316 | style | `deen-v10931-quran-mobile-polish-css` | 3.6 | 10931 | kuran |  |  |
 | 317 | script | `deen-v10931-quran-device-audit-js` | 4.0 | 10931 | kuran |  | visible←#254, audit←#97, schedule←#15 |
 | 318 | style | `deen-v10932-quran-expert-review-css` | 2.1 | 10932 | kuran |  |  |
-| 319 | script | `deen-v10932-quran-expert-review-js` | 12.5 | 10932 | kuran |  | store←#116, row←#122, audioReady←#87, apply←#96, counts←#40, statusText←#304 +8 |
+| 319 | script | `deen-v10932-quran-expert-review-js` | 12.5 | 10932 | kuran |  | store←#116, row←#122, apply←#96, counts←#40, statusText←#304, html←#297 +7 |
 | 320 | style | `deen-v10933-quran-audio-provider-css` | 0.2 | 10933 | kuran |  |  |
 | 321 | script | `deen-v10933-quran-audio-provider-js` | 2.9 | 10933 | kuran | .test(String(x.audio_url//''))&&x.verification_status==='production_ready'&&x.rights_status==='cleared'&&x.source?.provider&&x.source?.licen | configure←#130, status←#44 |
 | 322 | style | `deen-v10934-quran-mascot-ux-css` | 0.7 | 10934 | companion |  |  |
-| 323 | script | `deen-v10934-quran-mascot-ux-js` | 1.9 | 10934 | companion |  | selected←#188, html←#297, decorate←#67 |
+| 323 | script | `deen-v10934-quran-mascot-ux-js` | 1.9 | 10934 | companion |  | selected←#267, html←#297, decorate←#67 |
 | 324 | style | `deen-v10935-juz-amma-css` | 0.5 | 10935 | core |  |  |
 | 325 | script | `deen-v10935-juz-amma-js` | 2.5 | 10935 | core | tanzil.net/docs/Text_License'},translationSource:{provider:'Vikikaynak',edition:'Muhammed Hamdi Yazır, 1938',url:"https://tr.wikisource.org/ | status←#44, html←#297, open←#122, audit←#97 |
 | 326 | style | `deen-v10936-quran-word-intel-css` | 0.4 | 10936 | kuran |  |  |
@@ -348,12 +348,12 @@ Toplam 368 blok (194 script, 174 stil). Önerilen gruplar (kimliğe göre, ilk t
 | 338 | style | `deen-v91202-app-language-css` | 0.7 | 91202 | dil |  |  |
 | 339 | script | `deen-v91202-app-language-js` | 3.1 | 91202 | dil | The tab order and overall layout must never mirror when only locale text changes. | get←#297, apply←#96, hydrate←#261 |
 | 340 | style | `deen-v91207-language-first-css` | 2.1 | 91207 | dil |  |  |
-| 341 | script | `deen-v91207-language-first-js` | 6.1 | 91207 | dil | URL-only preview never clears the user's completed onboarding or progress. | choose←#35, complete←#302, render←#128, onboarding←#15 |
+| 341 | script | `deen-v91207-language-first-js` | 6.1 | 91207 | dil | URL-only preview never clears the user's completed onboarding or progress. | choose←#35, complete←#302, render←#132, onboarding←#132 |
 | 342 | script | `deen-v91203-pickthall-english-js` | 7.2 | 91203 | dil | www.gutenberg.org/ebooks/16955',rights_reference:'https://commons.wikimedia.org/wiki/File:The_Meaning_of_the_Glorious_Koran_(1930).pdf', |  |
 | 343 | style | `deen-v91210-arabic-css` | 1.3 | 91210 | kuran | Localization must not change grid/flex source order. Arabic text uses bidi isolation instead. |  |
-| 344 | script | `deen-v91210-arabic-js` | 133.8 | 91210 | kuran | v9.12.20: text-only Arabic localization of review, streak, mission and analytics counters. | register←#64, schedule←#15, pending←#116 |
+| 344 | script | `deen-v91210-arabic-js` | 134.1 | 91210 | kuran | v9.12.20: text-only Arabic localization of review, streak, mission and analytics counters. | register←#64, schedule←#15, pending←#116 |
 | 345 | style | `deen-v10942-quran-journey-v2-css` | 17.1 | 10942 | kuran | v10.9.75 · readable, thumb-friendly per-surah tests |  |
-| 346 | script | `deen-v10942-quran-journey-v2-js` | 51.5 | 10942 | kuran | Keep original source text in nodes: the central DOM localizer handles Arabic and can restore Turkish. | ayahs←#312, selectedCompanion←#207, journeyHtml←#44, open←#122, startStage←#15, choose←#35 +3 |
+| 346 | script | `deen-v10942-quran-journey-v2-js` | 51.5 | 10942 | kuran | Keep original source text in nodes: the central DOM localizer handles Arabic and can restore Turkish. | ayahs←#312, selectedCompanion←#216, journeyHtml←#44, open←#122, startStage←#15, choose←#35 +3 |
 | 347 | style | `deen-v10943-quran-audio-clickfix-css` | 0.3 | 10943 | kuran |  |  |
 | 348 | script | `deen-v10943-quran-audio-clickfix-js` | 5.2 | 10943 | kuran |  | schedule←#15 |
 | 349 | style | `deen-v10944-quran-chapter-audio-css` | 0.8 | 10944 | kuran |  |  |
@@ -367,7 +367,7 @@ Toplam 368 blok (194 script, 174 stil). Önerilen gruplar (kimliğe göre, ilk t
 | 357 | style | `deen-v10965-quran-rewards-css` | 1.7 | 10965 | kuran |  |  |
 | 358 | script | `deen-v10965-quran-rewards-js` | 7.5 | 10965 | kuran |  | persist←#15, root←#335, rec←#44, refresh←#120, evaluate←#44, openWeak←#329 +1 |
 | 359 | style | `deen-v10966-quran-hub-ia-css` | 3.6 | 10966 | kuran |  |  |
-| 360 | script | `deen-v10966-quran-hub-ia-js` | 9.5 | 10966 | kuran | One clear entry to the five-question Ayet Testi. Existing Soru Arenası stays intact. | current←#71, safe←#38, stats←#346, nav←#288, schedule←#15, leagueView←#15 |
+| 360 | script | `deen-v10966-quran-hub-ia-js` | 9.5 | 10966 | kuran | One clear entry to the five-question Ayet Testi. Existing Soru Arenası stays intact. | current←#71, safe←#38, stats←#346, nav←#288, schedule←#15, leagueView←#288 |
 | 361 | style | `deen-v10973-quran-mobile-integration-css` | 5.5 | 10973 | kuran | Mobile-only shell integration. Desktop phone preview remains unchanged. |  |
 | 362 | script | `deen-v10973-quran-mobile-integration-js` | 0.5 | 10973 | kuran |  |  |
 | 363 | style | `deen-v10974-quran-ayet-test-css` | 1.0 | 10974 | kuran | The Oyna shortcut opens the actual selected-surah journey; no duplicate test panel. |  |
