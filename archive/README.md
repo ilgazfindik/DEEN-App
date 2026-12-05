@@ -11,6 +11,9 @@ bu klasör iOS paketine ve web sitesine de girmiyor.
 - `assets-legacy/` — uygulamanın hiçbir yerden istemediği eski görseller (Faz 4, 78 dosya, 912 KB): eski insan avatarı
   (`avatar-runtime/`, `clothing-runtime/`, `visual-runtime/`), eski kombo videoları (`combo/combo-1.webm`, `combo-2.webm`)
   ve `companions/lion/lion_combo_hires.webp`. Yolları `assets/` altındaki eski yerleriyle aynı.
+- `tests-legacy/` — Fransızca'nın canlıya alınmasından (2026-10-14, `263bbe78`) önceki staging testleri: "Fransızca canlı
+  olmamalı" diye kontrol ettikleri için o günden beri kalıyorlardı ve hiçbir iş akışı onları çalıştırmıyordu. Canlı
+  Fransızca `scripts/test-french-game-pack-audit.mjs` ve `scripts/test-french-game-live-chromium.mjs` ile CI'da korunuyor.
 - `README-gecmis.md` — Faz 5'e kadarki kök README: v7–v8 ("Dünyam") sürüm notları.
 
 Gerekirse silinebilir; geri getirmek için `git mv` yeterli.

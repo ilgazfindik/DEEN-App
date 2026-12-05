@@ -23,8 +23,6 @@ on:
       - 'scripts/audit-french-u12-complete.mjs'
       - 'scripts/audit-french-u13-complete.mjs'
       - 'scripts/audit-french-u13-unique-matching.mjs'
-      - 'scripts/fr-preview-pack-builder.mjs'
-      - 'scripts/test-french-staging-preview.mjs'
       - 'scripts/test-french-game-pack-audit.mjs'
       - 'assets/i18n/fr/staging-preview.js'
       - 'qa/FRENCH_U13_MATCHING_SOURCE_REPAIR_PROPOSAL.json'
