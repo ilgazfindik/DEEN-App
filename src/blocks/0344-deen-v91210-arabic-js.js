@@ -364,7 +364,11 @@
   observer=new MutationObserver(records=>{
    for(const r of records){const el=r.target.nodeType===1?r.target:r.target.parentElement;if(el&&!excluded(el))dirty.add(el)}
    if(dirtyQueued||!dirty.size)return;dirtyQueued=true;
-   requestAnimationFrame(()=>{dirtyQueued=false;observer.disconnect();const roots=[...dirty];dirty.clear();try{for(const el of roots)if(el.isConnected)localize(el)}finally{watch()}});
+   requestAnimationFrame(()=>{dirtyQueued=false;
+    // Changes made after this callback but before the frame are still queued; disconnect() would drop them,
+    // leaving e.g. a re-written Turkish aria-label untranslated. Take them first.
+    for(const r of observer.takeRecords()){const el=r.target.nodeType===1?r.target:r.target.parentElement;if(el&&!excluded(el))dirty.add(el)}
+    observer.disconnect();const roots=[...dirty];dirty.clear();try{for(const el of roots)if(el.isConnected)localize(el)}finally{watch()}});
   });
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',watch,{once:true});else watch();
  }
