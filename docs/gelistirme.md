@@ -79,7 +79,7 @@ hiçbir referans olmadığını göster. Dikkat: bazı dosya adları çalışır
   taklit et (`git worktree add ../base origin/main` → orada `--update --baseline …`).
 - **Uzun testler:** `test-english-runtime` ~20 dk, `test-arabic-runtime` ~8 dk sürer; kısa zaman aşımında "kaldı"
   görünürler. Sınırsız çalıştırıp main ile karşılaştır.
-- **Bilinen kalan:** `test-french-staging-preview.mjs` main'de de kalıyor.
+- `npm test` main'de tamamen yeşil olmalı; kırmızı bir test varsa önce main'de de kırmızı mı diye bak.
 - Bir test kırılırsa atlama: aynı testi main'de de aynı sayıda çalıştırıp karşılaştır, hata mesajını yakala.
   Zamanlamaya bağlı bulgular için sabit bekleme yerine sayfanın yerleşmesini bekle (örnek: `test-firstrun.cjs`,
   `test-arabic-quran.cjs`).
