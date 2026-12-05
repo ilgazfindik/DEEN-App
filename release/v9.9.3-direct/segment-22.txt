@@ -1,23 +1,3 @@
-  if(!qs.length){lastReport={version:VERSION,build:BUILD,ready:false,reason:'U01_NOT_READY',at:Date.now()};return lastReport}
-  const stages=STAGES.map(id=>stageAudit(id,qs));
-  const itemIssues=[];qs.forEach(q=>{const issues=itemAudit(q);if(issues.length)itemIssues.push({id:q.id,stage:stage(q),type:type(q),issues})});
-  const dup=duplicatePromptAudit(qs);
-  const allTypes=[...new Set(qs.map(type))],missingStages=STAGES.filter(id=>!qs.some(q=>stage(q)===id));
-  const critical=[];const warnings=[];stages.forEach(s=>s.flags.forEach(f=>(f.severity==='critical'?critical:warnings).push({stage:s.id,...f})));
-  itemIssues.forEach(x=>x.issues.forEach(code=>{const sev=['CORRECT_NOT_IN_OPTIONS','DUPLICATE_OPTIONS','TOO_FEW_OPTIONS'].includes(code)?'critical':'warning';(sev==='critical'?critical:warnings).push({stage:x.stage,id:x.id,severity:sev,code})}));
-  dup.exact.forEach(x=>critical.push({severity:'critical',code:'EXACT_DUPLICATE_PROMPT',...x}));
-  dup.near.forEach(x=>warnings.push({severity:'warning',code:'SUSPICIOUS_NEAR_DUPLICATE',...x}));
-  if(missingStages.length)critical.push({severity:'critical',code:'MISSING_STAGES',stages:missingStages});
-  const requiredSystems=['DEEN_QUESTION_ENGINE','DEEN_LESSON_ORCHESTRATOR','DEEN_QUESTION_COVERAGE','DEEN_CARD_CHOICE_UI','DEEN_MATCHING_MINIGAME','DEEN_FILL_BLANK_MINIGAME','DEEN_TRUE_FALSE_SWIPE','DEEN_SCENARIO_MINIGAME','DEEN_ODD_ONE_OUT_MINIGAME','DEEN_RAPID_CHOICE_MCQ'];
-  const missingSystems=requiredSystems.filter(k=>!window[k]);if(missingSystems.length)critical.push({severity:'critical',code:'MISSING_RUNTIME_SYSTEMS',systems:missingSystems});
-  lastReport={version:VERSION,build:BUILD,ready:true,at:Date.now(),unit:'U01',questionCount:qs.length,stageCount:STAGES.length,types:allTypes,uniqueTypes:allTypes.length,stages,itemIssues,duplicates:dup,missingStages,missingSystems,summary:{pass:critical.length===0,critical:critical.length,warnings:warnings.length,exactDuplicates:dup.exact.length,nearDuplicates:dup.near.length,itemIssueQuestions:itemIssues.length},critical,warnings};
-  runs++;try{document.documentElement.dataset.deenU01FinalQa=lastReport.summary.pass?'pass':'review';document.dispatchEvent(new CustomEvent('deen:u01:qa',{detail:{version:VERSION,summary:lastReport.summary}}))}catch(_){}
-  return lastReport;
- }
- function schedule(){[0,200,650,1500,3000].forEach(ms=>setTimeout(()=>{const r=run();if(r?.ready&&r.summary?.pass)document.documentElement.dataset.deenU01FinalQa='pass'},ms))}
- window.DEEN_U01_FINAL_QA={version:VERSION,build:BUILD,run,report:()=>lastReport,check:()=>{const r=lastReport||run();return{version:VERSION,build:BUILD,ready:!!r?.ready,runs,summary:r?.summary||null,questionCount:r?.questionCount||0,uniqueTypes:r?.uniqueTypes||0,stages:r?.stages?.map(s=>({id:s.id,count:s.count,uniqueTypes:s.uniqueTypes,flags:s.flags}))||[]}}};
- document.documentElement.dataset.deenU01FinalQa='loaded';schedule();
-})();
 </script>
 
 <!-- DEEN v8.7.2 — U01 Mobile Readability QA -->
