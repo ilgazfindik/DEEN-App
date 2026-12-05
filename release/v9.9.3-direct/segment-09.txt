@@ -1139,7 +1139,6 @@ function celebrate(event){
  celebrationQueue.push(event);celebrationQueue.sort((a,b)=>(CELEBRATION_PRIORITY[a.type]??8)-(CELEBRATION_PRIORITY[b.type]??8));
  if(!session&&queuePump===null)queuePump=setTimeout(()=>{queuePump=null;runCelebrations()},0);return true;
 }
-function togglePreviewMode(){previewMode=false;closeSheet();toast('Geliştirici inceleme modu production sürümünde kapalı.');return false}
 function prepareStageCelebrations(s,pct,next,xp){
  if(!s.stage.unit||pct<70||s.gfEventsPrepared)return;s.gfEventsPrepared=true;
  if(!s.wasCompleted)celebrate({type:'stage_complete',id:s.stage.id,next:next?.id,perfect:pct===100});
