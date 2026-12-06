@@ -29,7 +29,8 @@ window.DEEN_GAMEPLAY_FEEL_VERSION='5.2.0';
  };
 
  // Faster but visibly smooth question hand-off with spam guard inherited from v5.1.x.
- const baseNext=(typeof oldNext==='function'?oldNext:nextQuestion);
+ // The engine's own nextQuestion (its transition wrapper) is replaced, not wrapped: this hand-off calls the base step.
+ const baseNext=(typeof nextQuestionBase==='function'?nextQuestionBase:nextQuestion);
  nextQuestion=function(){
    if(!session||session.committed||session.gf520Advancing||session.answeredIndex!==session.index)return;
    const s=session,index=s.index;s.gf520Advancing=true;$('continueBtn').disabled=true;

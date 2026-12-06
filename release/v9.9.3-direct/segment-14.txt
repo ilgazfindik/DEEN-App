@@ -1,3 +1,5 @@
+      if(candidate.completed!=null&&!Array.isArray(candidate.completed))throw Error('Invalid completed');
+      if(candidate.mistakes!=null&&!Array.isArray(candidate.mistakes))throw Error('Invalid mistakes');
       if(candidate.stageScores!=null&&(typeof candidate.stageScores!=='object'||Array.isArray(candidate.stageScores)))throw Error('Invalid scores');
       if(!confirm('Mevcut ilerleme yedeklenerek içe aktarılan kayıtla değiştirilsin mi?'))return;
       storageSet(BEFORE_IMPORT_KEY,JSON.stringify(state));
@@ -561,7 +563,3 @@
 
   function ensureFxLayer(){
     let layer=document.getElementById('deenFxLayer');
-    if(!layer){layer=document.createElement('div');layer.id='deenFxLayer';document.body.appendChild(layer)}
-    return layer;
-  }
-  function fxBurst(el, kind='ok', count=14){

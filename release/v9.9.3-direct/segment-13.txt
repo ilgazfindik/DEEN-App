@@ -1,3 +1,6 @@
+  document.addEventListener('deen:lesson-started',v530RememberStartedLesson);
+
+  // Upgrade Smart Review sequencing while keeping the existing UI/energy/state logic.
   startSmartReview=function(mode='smart',unit=null){
     if(typeof mode!=='string')mode='smart';
     let p=reviewPool(mode,unit);
@@ -951,5 +954,3 @@
       const p=JSON.parse(text),candidate=p?.state||p;
       if(!candidate||typeof candidate!=='object'||Array.isArray(candidate))throw Error('Invalid root');
       if(p?.app&&p.app!=='DEEN')throw Error('Wrong app');
-      if(candidate.completed!=null&&!Array.isArray(candidate.completed))throw Error('Invalid completed');
-      if(candidate.mistakes!=null&&!Array.isArray(candidate.mistakes))throw Error('Invalid mistakes');

@@ -1,3 +1,7 @@
+    if(!layer){layer=document.createElement('div');layer.id='deenFxLayer';document.body.appendChild(layer)}
+    return layer;
+  }
+  function fxBurst(el, kind='ok', count=14){
     const layer=ensureFxLayer();
     const r=(el?.getBoundingClientRect?.())||{left:window.innerWidth/2,top:window.innerHeight/2,width:0,height:0};
     const wrap=document.createElement('div');
