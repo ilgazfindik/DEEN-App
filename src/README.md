@@ -6,12 +6,14 @@
 - `features/<özellik>/`: her bloğun içeriği (`<sıra>-<kimlik>.js|css`). Sayfadaki sıra `build.json`'daki listedir; dosya adındaki
   numara o sıranın aynısıdır ve `build-release.mjs` bunu denetler. `build.json`'da olmayan bir dosya derlemeyi durdurur.
 - `build.json`: blok sırası ve dosyaları.
+- `data/`: bloklara derlemede eklenen büyük veriler. `questions.json`: temel soru bankası, soru başına bir satır; motor
+  bloğundaki `/*@@DATA:questions.json@@*/[]` yerine sıkıştırılmış olarak girer (`docs/gelistirme.md`).
 
 ## Özellik klasörleri
 
 | Klasör | Ne |
 |---|---|
-| `cekirdek/` | Temel stil, soru bankası ve oyun motoru (`const QUESTIONS` bloğu), runtime hakemi, production guard |
+| `cekirdek/` | Temel stil, oyun motoru (`const QUESTIONS` bloğu; bankanın kendisi `src/data/questions.json`), runtime hakemi, production guard |
 | `tema/` | Tema geri yüklemeleri, ürün kabuğu, ses, tipografi ve okunabilirlik |
 | `yol/` | Öğrenme yolu ve ana sayfa: bölüm/aşama yerleşimi, aşama girişi ve geçişleri, neon ana ekran |
 | `ders/` | Ders akışı: oturum planlayıcı, pedagoji, U01 ünite runtime'ları, mobil yerleşim, geri bildirim, soru geçişi |

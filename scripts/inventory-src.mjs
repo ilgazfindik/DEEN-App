@@ -5,6 +5,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { DATA_INCLUDE } from './lib/release-source.mjs';
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const build = JSON.parse(fs.readFileSync(path.join(root, 'src/build.json'), 'utf8'));
 // The feature group is the folder the block lives in: src/features/<group>/NNNN-<id>.js|css.
@@ -22,7 +23,7 @@ for (const b of build.blocks) {
     for (const m of text.matchAll(/window\.([A-Za-z_$][\w$]*)\s*=(?!=)/g)) names.add(m[1]);
     for (const n of names) { if (defined.has(n) && defined.get(n) !== b.n) over.push(`${n}←#${defined.get(n)}`); else if (!defined.has(n)) defined.set(n, b.n); }
   }
-  rows.push({ n: b.n, tag: b.tag, id: b.id || '(kimliksiz)', kb: (Buffer.byteLength(text) / 1024).toFixed(1), v: ver(b.id), g: group(b.file), what: firstComment(text), over });
+  rows.push({ n: b.n, tag: b.tag, id: b.id || '(kimliksiz)', kb: (Buffer.byteLength(text) / 1024).toFixed(1), v: ver(b.id), g: group(b.file), what: [...[...text.matchAll(DATA_INCLUDE)].map((m) => `veri: src/data/${m[1]}`), firstComment(text.replace(DATA_INCLUDE, ''))].filter(Boolean).join(' · '), over });
 }
 const byGroup = rows.reduce((a, r) => ((a[r.g] = (a[r.g] || 0) + 1), a), {});
 let md = `# src/ blok envanteri\n\nÜreten: \`node scripts/inventory-src.mjs\`. Bloklar \`src/build.json\` sırasında.\n\n`;

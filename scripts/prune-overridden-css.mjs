@@ -16,7 +16,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import postcss from 'postcss';
-import { blocks, root } from './lib/release-source.mjs';
+import { blocks, blockSource, root } from './lib/release-source.mjs';
 
 const feature = process.argv[2];
 const write = process.argv.includes('--write');
@@ -28,7 +28,7 @@ const styles = all.filter((b) => b.tag === 'style');
 // Style blocks whose id appears in JavaScript (page blocks, assets, the loader): their order or presence can change at
 // run time, so they are never pruned and never count as the overriding block.
 let js = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
-for (const b of all.filter((x) => x.tag === 'script')) js += fs.readFileSync(b.path, 'utf8');
+for (const b of all.filter((x) => x.tag === 'script')) js += blockSource(b);
 for (const dir of ['assets/design', 'assets/i18n']) {
   for (const f of fs.readdirSync(path.join(root, dir))) if (f.endsWith('.js')) js += fs.readFileSync(path.join(root, dir, f), 'utf8');
 }

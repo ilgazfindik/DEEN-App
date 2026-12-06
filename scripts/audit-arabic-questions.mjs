@@ -5,16 +5,11 @@ import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { dirname } from 'node:path';
-import { engineBlockFile } from './lib/release-source.mjs';
+import { questionBank } from './lib/release-source.mjs';
 
 const root=resolve(dirname(fileURLToPath(import.meta.url)),'..');
-// The base bank is the first line of the engine block (src/features/cekirdek/, see scripts/lib/release-source.mjs).
-const engine=readFileSync(engineBlockFile(),'utf8').replace(/^\s+/,'');
-const assembled=engine.slice(0,engine.indexOf('\n'));
-const header='const QUESTIONS=';
-if(!assembled.startsWith(header))throw Error('Question-bank prefix changed');
-if(!assembled.trimEnd().endsWith('];'))throw Error('Question-bank suffix changed');
-const sourceQuestions=JSON.parse(assembled.slice(header.length).trim().replace(/;$/,''));
+// The base bank (src/data/questions.json, see scripts/lib/release-source.mjs).
+const sourceQuestions=questionBank();
 const locale=JSON.parse(readFileSync(resolve(root,'assets/i18n/questions.ar.draft.json'),'utf8'));
 const drafts={};
 for(let n=1;n<=15;n++){const file=JSON.parse(readFileSync(resolve(root,'assets/i18n/questions/ar/units/U'+String(n).padStart(2,'0')+'.json'),'utf8'));Object.assign(drafts,file.translations||{})}

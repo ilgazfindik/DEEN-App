@@ -30,6 +30,7 @@ Segmentler elle düzenlenmez; `src/` içinden üretilir.
 | `src/shell.html` | Sayfa iskeleti; her blok için `@@SRC:NNNN@@` yer tutucusu |
 | `src/features/<özellik>/NNNN-<kimlik>.js` / `.css` | 368 blok, 16 özellik klasöründe (`src/README.md`). NNNN sayfadaki sıradır; sonraki blok öncekini ezebilir. |
 | `src/build.json` | Blok listesi (sıra, etiket, id, dosya) |
+| `src/data/questions.json` | Temel soru bankası (1500 soru, soru başına bir satır); derlemede motor bloğuna eklenir |
 
 Hangi bloğun ne yaptığı: `docs/src-envanteri.md` (`node scripts/inventory-src.mjs` üretir).
 Emekliye ayrılan bloklar silinmedi; içerikleri neden kaldırıldıklarını anlatan bir yorumdur.

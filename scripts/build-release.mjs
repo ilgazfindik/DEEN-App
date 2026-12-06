@@ -14,6 +14,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { SEGMENT_DIR, SEGMENT_COUNT, segmentName, joinSegments, readSegments, splitRelease } from './lib/release-format.mjs';
+import { blockSource, DATA_DIR, DATA_INCLUDE } from './lib/release-source.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const SRC = path.join(root, 'src');
@@ -27,7 +28,7 @@ const html = shell.replace(/@@SRC:(\d{4})@@/g, (_, d) => {
   if (!b || b.n !== n) throw new Error(`placeholder ${d} has no block in src/build.json`);
   if (seen.has(n)) throw new Error(`placeholder ${d} appears twice`);
   seen.add(n);
-  return fs.readFileSync(path.join(SRC, b.file), 'utf8');
+  return blockSource(path.join(SRC, b.file));
 });
 if (seen.size !== build.blocks.length) throw new Error(`src/build.json lists ${build.blocks.length} blocks, the shell uses ${seen.size}`);
 
@@ -43,6 +44,12 @@ for (const dir of fs.readdirSync(path.join(SRC, 'features'))) {
     if (!listed.has(`features/${dir}/${f}`)) throw new Error(`src/features/${dir}/${f} is not a block in src/build.json`);
   }
 }
+
+// Every file in src/data is used by a data include (see scripts/lib/release-source.mjs), and none is left over.
+const used = new Set();
+for (const b of build.blocks) for (const m of fs.readFileSync(path.join(SRC, b.file), 'utf8').matchAll(DATA_INCLUDE)) used.add(m[1]);
+for (const f of fs.existsSync(DATA_DIR) ? fs.readdirSync(DATA_DIR) : []) if (!used.has(f)) throw new Error(`src/data/${f} is not used by any block`);
+if (html.includes('@@DATA:')) throw new Error('a data include was not filled in (expected /*@@DATA:<name>.json@@*/[] or {})');
 
 const parts = splitRelease(html, SEGMENT_COUNT);
 if (joinSegments(parts) !== html) throw new Error('internal: the segments do not join back to the built HTML');

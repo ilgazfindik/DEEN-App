@@ -12,7 +12,7 @@ node scripts/build-release.mjs --check && node scripts/build-release-manifest.mj
 ```
 
 İstediğin kadar bloğu aynı anda değiştirebilirsin; her şey tek derlemede biter. Kesimler yalnızca sayfaya bağlıdır
-(`splitRelease`, `scripts/lib/release-format.mjs`): soru bankası satırı (`const QUESTIONS=[...]`) 2–8. segmentlere,
+(`splitRelease`, `scripts/lib/release-format.mjs`): soru bankası satırı (derlenmiş `const QUESTIONS=[...]`) 2–8. segmentlere,
 öncesi 0–1'e, sonrası 9–66'ya satır sonlarından bölünür. Kesimlerin kayması kullanıcıya maliyet çıkarmaz: yükleyici
 her yeni sürümde (`BUILD`) segmentlerin hepsini zaten yeniden indirir.
 
@@ -29,7 +29,8 @@ Segment numaraları derlemenin bir çıktısıdır ve sayfa değiştikçe kayar.
 | `releaseHtml()` | Yükleyicinin birleştirdiği sayfanın tamamı |
 | `blockText(id)` / `writeBlock(id, metin)` | Element id'si verilen `<script>`/`<style>` bloğunun kaynağı |
 | `blocks()` | Tüm bloklar, sayfa sırasıyla |
-| `engineBlockFile()` / `questionBank()` | Motor bloğu ve temel soru bankası |
+| `engineBlockFile()` / `questionBank()` | Motor bloğu ve temel soru bankası (`src/data/questions.json`) |
+| `blockSource(blok)` | Bloğun sayfaya giren hali (veri eklemeleri doldurulmuş) |
 
 Tek istisna, "ilk" ya da "son" segmenti içeriğine bakmadan kullanan tarayıcı testleri
 (`segment-00`, `segment-66`): segment sayısı 67'de sabittir.
@@ -47,6 +48,20 @@ altındaki blok dosyalarını yazar; ardından `build-release.mjs` ve `build-rel
 İki dal da segment değiştirdiyse rebase'de `index.html` (hash listesi) ve segmentler çakışır. Çözüm: `src/`
 çakışmalarını çöz, segmentler ve `index.html` için main'in halini al (`git checkout --ours release index.html`),
 sonra `build-release.mjs` ve `build-release-manifest.mjs`'i yeniden çalıştır, `--check`'ler geçince devam et.
+
+## Soru bankası ve diğer veriler (`src/data/`)
+
+Temel soru bankası motor bloğunda değil, `src/data/questions.json`'da: her soru bir satır. Motor bloğunda yerinde
+`const QUESTIONS=/*@@DATA:questions.json@@*/[];` yazar; derleme bunu `JSON.stringify(JSON.parse(dosya))` ile doldurur,
+yani sayfaya giden metin tek satırlık sıkıştırılmış JSON'dur (taşımadan önceki halin byte byte aynısı).
+
+- Soruyu değiştirmek: satırını düzenle (geçerli JSON kalmalı), sonra derle. Farkta yalnızca o satır görünür.
+- Script'ten yazmak: `writeDataArray('questions.json', dizi)` (`scripts/lib/release-source.mjs`) aynı biçimde yazar.
+- Okumak: `questionBank()`. Motor bloğunun metnini kendin ayrıştırma.
+- `build-release.mjs` kullanılmayan bir `src/data` dosyasını, bozuk JSON'u ve doldurulmamış bir eklemeyi reddeder.
+
+Aynı yol başka büyük veriler için de kullanılabilir: bloğa `/*@@DATA:<ad>.json@@*/[]` (ya da `{}`) yaz, veriyi
+`src/data/<ad>.json`'a koy.
 
 ## Bloğu emekliye ayırmak
 
