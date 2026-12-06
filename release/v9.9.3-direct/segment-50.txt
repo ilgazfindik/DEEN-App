@@ -1,6 +1,3 @@
-  function normalizeSource(raw){
-    const s=isObj(raw)?raw:{};
-    return {
       provider:trim(s.provider)||null,
       edition:trim(s.edition)||null,
       reference:trim(s.reference)||null,
@@ -1057,3 +1054,5 @@
       memorizationLevel:Math.max(Number(a.memorizationLevel)||0,target),
       correctRecalls:(Number(a.correctRecalls)||0)+1,
       repetitions:(Number(a.repetitions)||0)+1,
+      wrongRecalls:Number(a.wrongRecalls)||0,
+      state:target>=MAX_LEVEL?'solid':'strengthening',

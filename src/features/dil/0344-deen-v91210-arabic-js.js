@@ -361,14 +361,21 @@
  let observer=null,dirty=new Set(),dirtyQueued=false;
  const watch=()=>observer?.observe(document.body,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:['aria-label','title','alt','placeholder']});
  if(typeof MutationObserver!=='undefined'){
+  // Only what changed is walked: the nodes a childList record added (not their parent, which is often <body>), the
+  // text node whose text changed, the element whose attribute changed. A node inside another dirty node is skipped,
+  // since localize(ancestor) walks it anyway. Until Arabic has been shown nothing needs undoing (see localize).
+  const mark=n=>{if(!n)return;const el=n.nodeType===1?n:n.parentElement;if(el&&!excluded(el))dirty.add(n.nodeType===3||n.nodeType===1?n:el)};
+  const collect=records=>{for(const r of records){if(r.type==='childList'){for(const n of r.addedNodes)mark(n)}else mark(r.target)}};
+  const outermost=nodes=>nodes.filter(n=>{for(let p=n.parentNode;p;p=p.parentNode)if(dirty.has(p))return false;return true});
   observer=new MutationObserver(records=>{
-   for(const r of records){const el=r.target.nodeType===1?r.target:r.target.parentElement;if(el&&!excluded(el))dirty.add(el)}
+   if(!arabicShown&&!active())return;
+   collect(records);
    if(dirtyQueued||!dirty.size)return;dirtyQueued=true;
    requestAnimationFrame(()=>{dirtyQueued=false;
     // Changes made after this callback but before the frame are still queued; disconnect() would drop them,
     // leaving e.g. a re-written Turkish aria-label untranslated. Take them first.
-    for(const r of observer.takeRecords()){const el=r.target.nodeType===1?r.target:r.target.parentElement;if(el&&!excluded(el))dirty.add(el)}
-    observer.disconnect();const roots=[...dirty];dirty.clear();try{for(const el of roots)if(el.isConnected)localize(el)}finally{watch()}});
+    collect(observer.takeRecords());
+    observer.disconnect();const roots=outermost([...dirty]);dirty.clear();try{for(const n of roots)if(n.isConnected)localize(n)}finally{watch()}});
   });
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',watch,{once:true});else watch();
  }

@@ -1,4 +1,3 @@
-function active(){return !document.hidden&&document.querySelector?.('.screen.active')?.id==='leagueScreen'}
 function tick(now=Date.now()){if(!active()){lastTick=null;return 0}if(lastTick==null){lastTick=now;return 0}const d=Math.max(0,Math.min(35000,now-lastTick));lastTick=now;if(d>=1000)touch('active_time',d/1000,0);return d}
 function ayahs(){const out=[];for(const [sid,s] of Object.entries(q().progress?.surahs||{}))for(const [i,a] of Object.entries(s.ayahs||{}))out.push({sid,ayah:Number(i),...a});return out}
 function due(){const seen=new Set(),now=Date.now();for(const x of q().review?.queue||[]){const t=Date.parse(x?.dueAt);if(Number.isFinite(t)&&t<=now)seen.add(x.surahId+':'+x.ayah)}return seen.size}
@@ -251,3 +250,5 @@ document.documentElement.dataset.deenQuranSixSurah='v10929';
 
   const IDS=['fatiha','ikhlas','falaq','nas','kafirun','nasr','masad','fil','quraysh','maun','sharh','tin','bayyina','zilzal','kawthar','asr'];
   const COUNTS={fatiha:7,ikhlas:4,falaq:5,nas:6,kafirun:6,nasr:3,masad:5,fil:5,quraysh:4,maun:7,sharh:8,tin:8,bayyina:8,zilzal:8,kawthar:3,asr:3};
+  const qstate=()=>DEEN_QURAN?.ensureState?.()||state?.quranJourney||null;
+  const validDate=v=>typeof v==='string'&&Number.isFinite(Date.parse(v));

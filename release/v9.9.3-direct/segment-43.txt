@@ -1,5 +1,3 @@
-  background-size:cover!important;
-  background-position:center!important;
   image-rendering:auto!important;
   z-index:0!important;
   opacity:1!important;
@@ -1265,3 +1263,6 @@ window.DEEN_ONBOARDING_ANIMAL_CARDS={version:'10.7.0',ids:['lion','wolf','owl','
 }
 
 #lesson .question-frame.v1017-match-screen .v1017-board:not(:has(.v1017-card:not(.matched))) + .v1017-footer .v1017-count{
+  color:#9df0cf!important;
+  animation:v1061CountComplete .36s ease-out both!important;
+}

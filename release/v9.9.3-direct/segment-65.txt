@@ -1,3 +1,4 @@
+      if(hit)offenders.push({kind:'u13-'+attr,text:t.slice(0,240),matched:hit});
      }
     });
    }

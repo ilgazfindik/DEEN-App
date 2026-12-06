@@ -1,3 +1,5 @@
+function kickerFor(q){return({fill_blank:'BOŞLUK DOLDURMA',continuation:'DEVAMINI BUL',meaning:'AYET · MEAL',surah:'SUREYİ BUL',audio:'SESİ BUL',next_ayah:'AYET SIRASI',ayah_number:'AYET NUMARASI'})[q.type]||'KUR’AN PRATİĞİ'}
+function promptHtml(q){
  if(q.type==='audio')return'<button class="deen-qarena-audio" type="button" onclick="DEEN_QURAN_QUESTION_ARENA.play()">🔊 AYETİ DİNLE</button>';
  if(q.type==='fill_blank')return'<div class="deen-qarena-ar" lang="ar">'+q.prompt.map(x=>x==='__BLANK__'?'<span class="blank">_____</span>':esc(x)).join(' ')+'</div>';
  return'<div class="deen-qarena-ar" lang="ar">'+esc(q.prompt)+'</div>';
@@ -451,6 +453,3 @@ function organize(){
  move(shell.querySelector('.deen-qdc'),today);
  move(shell.querySelector('.deen-quran-hero'),today);
  move(shell.querySelector('.deen-quran-today-grid'),today);
- move(shell.querySelector('[data-quran-reward-daily]'),today);
- move(shell.querySelector('[data-qarena-hub]'),play);
- move(shell.querySelector('.deen-quran-overview'),progress);

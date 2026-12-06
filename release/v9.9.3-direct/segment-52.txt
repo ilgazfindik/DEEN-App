@@ -1,5 +1,3 @@
-    if(outcome==='hard'){
-      const base=current==='solid'?2*DAY:6*HOUR;
       return {
         ms:Math.max(base,Math.min(3*DAY,(s.stabilityDays||.25)*DAY*.55)),
         nextState:current==='new'?'learning':(current==='solid'?'strengthening':current),
@@ -979,3 +977,4 @@ const q=()=>DEEN_QURAN?.ensureState?.()||state.quranJourney,n=(v,d=0)=>Number.is
 const dk=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'),today=()=>dk(new Date());
 function activity(){const s=q();s.quranActivity=s.quranActivity&&typeof s.quranActivity==='object'?s.quranActivity:{};s.quranActivity.days=s.quranActivity.days&&typeof s.quranActivity.days==='object'?s.quranActivity.days:{};return s.quranActivity}
 function touch(kind='quran',seconds=0,actions=1){const s=q(),a=activity(),k=today(),r=a.days[k]=a.days[k]||{seconds:0,actions:0};r.seconds=Math.max(0,n(r.seconds))+Math.max(0,Math.min(120,n(seconds)));r.actions=Math.max(0,n(r.actions))+Math.max(0,n(actions));r.lastKind=kind;r.lastAt=new Date().toISOString();a.lastActiveAt=r.lastAt;if(s.daily?.date===k)s.daily.minutes=Math.max(n(s.daily.minutes),Math.floor(r.seconds/60));DEEN_QURAN.persistState?.();return r}
+function active(){return !document.hidden&&document.querySelector?.('.screen.active')?.id==='leagueScreen'}

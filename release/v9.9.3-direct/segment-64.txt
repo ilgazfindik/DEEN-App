@@ -1,3 +1,5 @@
+  "✓ TEMELLER USTASI":"✓ متقن الأساسيات",
+  "↻ SMART REVIEW ÖNERİLİYOR":"↻ يُنصح بالمراجعة الذكية",
   "KISIM 1’İ TAMAMLA":"أكمل القسم الأول",
   "AKILLI TEKRARA GİT":"انتقل إلى المراجعة الذكية",
   "BİLGİ":"المعرفة",
@@ -854,4 +856,3 @@
      for(const attr of ['aria-label','title','placeholder','alt','data-tooltip']){
       const t=(el.getAttribute(attr)||'').trim();if(!t)continue;
       const hit=forbidden.find(x=>t.includes(x));
-      if(hit)offenders.push({kind:'u13-'+attr,text:t.slice(0,240),matched:hit});

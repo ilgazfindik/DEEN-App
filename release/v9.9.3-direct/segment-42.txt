@@ -1,4 +1,3 @@
-    if(m&&m.dataset.logoFixed!=='1'){m.innerHTML=EMAIL;m.dataset.logoFixed='1';}
   }
   // Avoid expensive whole-document observers during app startup.
   document.addEventListener('deen:navigated',()=>setTimeout(apply,0));
@@ -70,3 +69,5 @@ window.DEEN_ONBOARDING_ANIMAL_HQ={
   width:100%!important;
   height:112px!important;
   background-repeat:no-repeat!important;
+  background-size:cover!important;
+  background-position:center!important;

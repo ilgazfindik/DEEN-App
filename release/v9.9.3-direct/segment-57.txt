@@ -234,3 +234,4 @@
     const tasks=trim.match(/^görev\s*(\d+)\s*\/\s*(\d+)$/i);
     const goal=trim.match(/^(Kur'an sorusu çöz|doğru cevap ver|challenge tamamla)\s+(\d+)$/);
     const learned=trim.match(/^(\d+)\s*\/\s*(\d+)\s*ayet tamamlandı$/);
+    if(surah&&dict[surah[1]])out='سورة '+dict[surah[1]];

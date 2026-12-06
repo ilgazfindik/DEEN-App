@@ -1,3 +1,8 @@
+ const c=selectedCompanion(),english=locale()==='en';
+ const title=c?(english?c.en:c.tr):(english?'Your DEEN companion':'DEEN yol arkadaşın');
+ const image='<div class="deen-qj2-buddy-avatar">'+(c?'<img alt="" aria-hidden="true" src="'+esc(c.url)+'">':'<span aria-hidden="true">✦</span>')+'</div>';
+ const unlocks=newBadges.map(k=>MILESTONES.find(m=>m.id===k)).filter(Boolean);
+ const sentence=unlocks.length?(english?'New milestone unlocked!':'Yeni madalya açıldı!'):good?
   (english?'Great work! Keep reviewing to grow your mastery.':'Harika ilerliyorsun! Tekrarlarla ustalığını büyüt.'):
   (english?'Review the missed ayahs and try again.':'Zorlandığın ayetleri tekrar edip yeniden dene.');
  return '<div class="deen-qj2-buddy'+(unlocks.length?' deen-qj2-companion-win':'')+'" role="status">'+image+
@@ -640,10 +645,3 @@ const SOURCES={
  },
  falaq:{
    name:'Felak',file:'Chapter 113, Al-Falaq (Murattal) v2 - Recitation of the Holy Qur\'an.mp3',
-   license:'CC BY-SA 4.0',author:'Atcovi',source:'https://commons.wikimedia.org/wiki/File:Chapter_113,_Al-Falaq_(Murattal)_v2_-_Recitation_of_the_Holy_Qur%27an.mp3'
- },
- nas:{
-   name:'Nâs',file:'Chapter 114, Al-Nas (Mujawwad) - Recitation of the Holy Qur\'an.mp3',
-   license:'CC0 1.0',author:'Atcovi',source:'https://commons.wikimedia.org/wiki/File:Chapter_114,_Al-Nas_(Mujawwad)_-_Recitation_of_the_Holy_Qur%27an.mp3'
- },
- kawthar:{

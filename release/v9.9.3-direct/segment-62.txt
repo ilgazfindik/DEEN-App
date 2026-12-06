@@ -1,3 +1,6 @@
+ move(shell.querySelector('[data-quran-reward-daily]'),today);
+ move(shell.querySelector('[data-qarena-hub]'),play);
+ move(shell.querySelector('.deen-quran-overview'),progress);
  move(shell.querySelector('.deen-quran-note'),progress);
  const quick=shell.querySelector('.deen-quran-quick');if(quick)quick.classList.add('deen-qia-legacy-quick');
  shell.querySelectorAll(':scope > .deen-quran-section-title').forEach(x=>x.style.display='none');
@@ -994,8 +997,3 @@ html:lang(ar) #lesson .v960-narration-bar{position:relative!important;z-index:3!
 "Nasr Yolculuğu":"رحلة النصر",
 "Tebbet Yolculuğu":"رحلة المسد",
 "Fîl Yolculuğu":"رحلة الفيل",
-"Kureyş Yolculuğu":"رحلة قريش",
-"Mâûn Yolculuğu":"رحلة الماعون",
-"İnşirah Yolculuğu":"رحلة الشرح",
-"Tîn Yolculuğu":"رحلة التين",
-"Beyyine Yolculuğu":"رحلة البينة",

@@ -1,4 +1,3 @@
-    const done=()=>{
       if(consumed) return; consumed=true;
       try{DEENFeel.end('ceremony')}catch(_){ }
       dialog.close(); dialog.remove(); after(); finish();
