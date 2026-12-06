@@ -2,7 +2,6 @@
 #lesson .question-frame.deen-premium-fill{
   isolation:isolate!important;
   overflow:hidden!important;
-  padding:72px 18px 18px!important;
   border-radius:26px!important;
   border:1px solid rgba(114,190,185,.30)!important;
   background:
@@ -64,10 +63,6 @@
   box-shadow:0 0 14px rgba(121,229,194,.28)!important;
 }
 #lesson .question-frame.deen-premium-fill #v9916MiniEnergy{
-  top:13px!important;right:12px!important;
-  min-width:46px!important;width:auto!important;height:34px!important;
-  padding:0 10px!important;
-  border-radius:999px!important;
   border:1px solid rgba(222,177,92,.58)!important;
   background:linear-gradient(180deg,rgba(51,47,29,.84),rgba(19,35,39,.92))!important;
   color:#f3d98d!important;
@@ -76,16 +71,7 @@
 #lesson .question-frame.deen-premium-fill #v9916MiniEnergy i{color:#f7c750!important}
 
 /* Hero: actual illustrated companion + glass question bubble */
-#lesson .question-frame.deen-premium-fill .deen-character-question-row{
-  grid-template-columns:118px minmax(0,1fr)!important;
-  gap:0!important;
-  align-items:center!important;
-  margin:14px 0 24px!important;
-  min-height:154px!important;
-}
 #lesson .question-frame.deen-premium-fill .deen-character-question-avatar{
-  width:132px!important;
-  height:146px!important;
   margin-right:-14px!important;
   z-index:3!important;
   border:0!important;
@@ -96,75 +82,33 @@
   filter:drop-shadow(0 16px 18px rgba(0,0,0,.32))!important;
 }
 #lesson .question-frame.deen-premium-fill .deen-character-question-avatar.v998-companion-hero{
-  position:relative!important;
   left:auto!important;bottom:auto!important;
   transform:none!important;
   pointer-events:none!important;
-  background-size:200% 300%!important;
-  background-repeat:no-repeat!important;
 }
 #lesson .question-frame.deen-premium-fill .deen-character-question-bubble{
-  min-height:118px!important;
-  padding:20px 48px 20px 24px!important;
-  border-radius:23px!important;
-  border:1.4px solid rgba(233,195,115,.82)!important;
-  background:
-    linear-gradient(145deg,rgba(11,42,48,.94),rgba(7,31,40,.91))!important;
   color:#fff9ed!important;
-  box-shadow:
-    inset 0 0 0 1px rgba(255,255,255,.025),
-    0 18px 36px rgba(0,0,0,.24)!important;
   backdrop-filter:blur(12px)!important;
 }
 #lesson .question-frame.deen-premium-fill .deen-character-question-bubble:before{
-  left:-8px!important;top:45px!important;
-  width:15px!important;height:15px!important;
   background:#0b2a30!important;
   border-left:1.4px solid rgba(233,195,115,.82)!important;
   border-bottom:1.4px solid rgba(233,195,115,.82)!important;
 }
 #lesson .question-frame.deen-premium-fill .deen-character-question-text{
-  font-family:Inter,system-ui,sans-serif!important;
-  font-size:clamp(19px,4.8vw,26px)!important;
-  line-height:1.24!important;
-  font-weight:820!important;
-  letter-spacing:-.35px!important;
   color:#fff7e8!important;
   text-shadow:0 2px 14px rgba(0,0,0,.26)!important;
 }
-#lesson .question-frame.deen-premium-fill .deen-character-question-audio{
-  width:36px!important;height:36px!important;
-  right:13px!important;
-  border:1px solid rgba(164,201,197,.24)!important;
-  border-radius:50%!important;
-  background:rgba(13,45,52,.88)!important;
-  color:#f6e3b7!important;
-  box-shadow:0 5px 14px rgba(0,0,0,.18)!important;
-}
 
 /* Fill choices become premium full-width answer cards */
-#lesson .question-frame.deen-premium-fill .fill-choice-grid{
-  display:grid!important;
-  grid-template-columns:1fr!important;
-  gap:9px!important;
-  width:100%!important;
-  margin:0 0 14px!important;
-}
 #lesson .question-frame.deen-premium-fill .fill-choice{
-  width:100%!important;
-  min-height:54px!important;
   display:flex!important;
   align-items:center!important;
   justify-content:center!important;
-  padding:11px 16px!important;
-  border-radius:16px!important;
   border:1.3px solid rgba(125,202,203,.56)!important;
   background:
     linear-gradient(180deg,rgba(12,46,56,.90),rgba(7,34,43,.92))!important;
   color:#f8f3e9!important;
-  font-family:Inter,system-ui,sans-serif!important;
-  font-size:16px!important;
-  font-weight:760!important;
   text-align:center!important;
   box-shadow:
     inset 0 0 0 1px rgba(255,255,255,.018),
@@ -176,9 +120,6 @@
   border-color:rgba(145,231,212,.82)!important;
 }
 #lesson .question-frame.deen-premium-fill .fill-choice.selected{
-  border-color:#8fe8cd!important;
-  background:linear-gradient(180deg,rgba(18,77,72,.96),rgba(11,54,58,.96))!important;
-  box-shadow:0 0 0 2px rgba(143,232,205,.12),0 10px 26px rgba(62,210,177,.12)!important;
   color:#ffffff!important;
 }
 #lesson .question-frame.deen-premium-fill .fill-choice.correct,
@@ -218,11 +159,7 @@
 }
 
 /* Tiny info only */
-#lesson .question-frame.deen-premium-fill .v5-source{
-  margin-top:12px!important;
-}
 #lesson .question-frame.deen-premium-fill .v5-source summary{
-  width:34px!important;height:34px!important;
   border-color:rgba(151,194,191,.34)!important;
   background:rgba(6,35,43,.76)!important;
   backdrop-filter:blur(8px)!important;
@@ -236,22 +173,11 @@
   display:none!important;
 }
 @media(max-width:420px){
-  #lesson .question-frame.deen-premium-fill{padding:68px 12px 12px!important}
   #lesson .question-frame.deen-premium-fill .deen-character-question-row{
-    grid-template-columns:92px minmax(0,1fr)!important;
-    min-height:126px!important;
     margin-top:9px!important;
   }
-  #lesson .question-frame.deen-premium-fill .deen-character-question-avatar{
-    width:104px!important;height:118px!important;margin-right:-12px!important;
+  #lesson .question-frame.deen-premium-fill .deen-character-question-avatar{margin-right:-12px!important;
   }
-  #lesson .question-frame.deen-premium-fill .deen-character-question-bubble{
-    min-height:102px!important;padding:17px 40px 17px 20px!important;border-radius:20px!important;
-  }
-  #lesson .question-frame.deen-premium-fill .deen-character-question-text{
-    font-size:18px!important;
-  }
-  #lesson .question-frame.deen-premium-fill .fill-choice{min-height:50px!important;font-size:15px!important}
   #lesson .question-frame.deen-premium-fill .template-action,
   #lesson .question-frame.deen-premium-fill .btn{min-height:54px!important;font-size:17px!important}
 }

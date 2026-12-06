@@ -1,3 +1,81 @@
+.v860-list.resolved .v860-choice.option:not(.correct):not(.wrong){opacity:.5}
+.v860-hear-first{margin:8px 0 2px;text-align:center;color:#6e8c91;font:850 7px/1 Inter,system-ui,sans-serif;letter-spacing:.6px}
+@keyframes v860Wave{0%{height:8px}50%{height:28px}100%{height:14px}}
+@keyframes v860Good{0%{transform:scale(.985)}48%{transform:scale(1.018)}100%{transform:scale(1)}}
+@keyframes v860Wrong{0%,100%{transform:translateX(0)}28%{transform:translateX(-4px)}62%{transform:translateX(4px)}}
+@media(max-width:390px){.v860-audio-card{padding:14px 12px 12px;border-radius:20px}.v860-play{width:54px;height:54px;flex-basis:54px;border-radius:17px}.v860-choice.option{min-height:57px;padding:10px 38px 10px 46px;border-radius:16px;font-size:11px}.v860-choice-num{width:26px;height:26px}.v860-wave{height:38px}}
+@media(prefers-reduced-motion:reduce){.v860-wave.playing i,.v860-choice.option,.v860-choice.option.correct,.v860-choice.option.wrong{animation:none!important;transition:none!important}}
+</style>
+<script id="deen-v860-listen-runtime">
+(()=>{
+ if(window.__deenV860Listen)return;window.__deenV860Listen=true;
+ const VERSION='9.9.63-LISTEN-EVENT-RUNTIME',BUILD='9963renderlifecycle1';
+ let rounds=0,plays=0,answers=0,correctAnswers=0,autoAdvanced=0,advanceTimer=0,audio=null,unlockTimer=0;
+ const norm=v=>String(v??'').trim().toLocaleLowerCase('tr-TR').replace(/\s+/g,' ');
+ function kind(q){return String(q?.type||q?.question_type||q?.activity_type||'').toLowerCase()}
+ function eligible(q){return !!q&&['listen_select','listen-and-select','audio_select','audio_choice'].includes(kind(q))&&Array.isArray(q.options_tr)&&q.options_tr.length>=2&&q.options_tr.length<=4}
+ function currentQuestion(){try{return session?.questions?.[session.index]||null}catch(_){return null}}
+ function audioSource(q){return String(q?.audio_url||q?.audio_src||q?.audio_source||q?.voice_url||q?.media_url||q?.audio||'').trim()}
+ function stopAudio(){clearTimeout(unlockTimer);if(audio){try{audio.pause();audio.currentTime=0}catch(_){}audio=null}}
+ function haptic(ok){try{navigator.vibrate?.(ok?16:[10,22,10])}catch(_){}}
+ function decorate(){
+  clearTimeout(advanceTimer);stopAudio();
+  const q=currentQuestion(),area=document.getElementById('answerArea'),frame=document.querySelector('.question-frame');
+  frame?.classList.remove('v860-listen-mode');
+  if(!eligible(q)||!area)return false;
+  rounds++;frame?.classList.remove('v852-card-mode','v859-mcq-mode');frame?.classList.add('v860-listen-mode');
+  const hint=document.getElementById('qType');if(hint)hint.textContent='Önce dinle · sonra doğru cevabı seç.';
+  const src=audioSource(q);area.innerHTML='';
+  const card=document.createElement('div');card.className='v860-audio-card';
+  const top=document.createElement('div');top.className='v860-audio-top';
+  const play=document.createElement('button');play.type='button';play.className='v860-play';play.setAttribute('aria-label','Ses kaydını oynat');play.textContent='▶';
+  const info=document.createElement('div');info.className='v860-audio-info';
+  const title=document.createElement('b');title.textContent=String(q.audio_title_tr||q.audio_label_tr||'Ses kaydını dinle');
+  const sub=document.createElement('span');sub.textContent=String(q.audio_hint_tr||'Kaydı istediğin kadar tekrar dinleyebilirsin.');info.append(title,sub);top.append(play,info);
+  const wave=document.createElement('div');wave.className='v860-wave';wave.setAttribute('aria-hidden','true');for(let i=0;i<18;i++)wave.append(document.createElement('i'));
+  const state=document.createElement('div');state.className='v860-audio-state';state.innerHTML='<span>DİNLEME DURUMU</span><b>ÖNCE SESİ DİNLE</b>';
+  card.append(top,wave,state);
+  const hear=document.createElement('div');hear.className='v860-hear-first';hear.textContent='SEÇENEKLER DİNLEDİKTEN SONRA AÇILIR';
+  const list=document.createElement('div');list.className='v860-list locked';
+  area.append(card,hear,list);
+  let heard=false,locked=false;
+  const setPlaying=on=>{play.classList.toggle('playing',on);wave.classList.toggle('playing',on);play.textContent=on?'Ⅱ':'▶';play.setAttribute('aria-label',on?'Ses kaydını duraklat':'Ses kaydını oynat')};
+  const unlock=()=>{if(heard)return;heard=true;list.classList.remove('locked');list.querySelectorAll('button').forEach(b=>b.disabled=false);state.classList.add('ready');state.querySelector('b').textContent='DİNLENDİ · SEÇEBİLİRSİN';hear.textContent='ŞİMDİ DOĞRU CEVABI SEÇ';try{document.dispatchEvent(new CustomEvent('deen:listen:unlocked',{detail:{version:VERSION,id:q.id||''}}))}catch(_){}};
+  if(!src){play.disabled=true;state.classList.add('error');state.querySelector('b').textContent='SES KAYDI BAĞLI DEĞİL';sub.textContent='Bu soru yayınlanmadan önce onaylı bir ses dosyası bağlanmalı.'}
+  else{
+   audio=new Audio();audio.preload='metadata';audio.src=src;
+   audio.addEventListener('playing',()=>{setPlaying(true);plays++;clearTimeout(unlockTimer);unlockTimer=setTimeout(unlock,550);try{document.dispatchEvent(new CustomEvent('deen:listen:play',{detail:{version:VERSION,id:q.id||'',plays}}))}catch(_){}});
+   audio.addEventListener('pause',()=>setPlaying(false));audio.addEventListener('ended',()=>{setPlaying(false);unlock()});
+   audio.addEventListener('error',()=>{setPlaying(false);play.disabled=true;state.classList.add('error');state.querySelector('b').textContent='SES YÜKLENEMEDİ';sub.textContent='Ses kaynağını kontrol et.'});
+   play.onclick=async()=>{if(!audio)return;if(!audio.paused){audio.pause();return}try{await audio.play()}catch(err){state.classList.add('error');state.querySelector('b').textContent='OYNATMA BAŞLATILAMADI';console.error('DEEN listen audio',err)}};
+  }
+  q.options_tr.forEach((opt,idx)=>{
+   const b=document.createElement('button');b.type='button';b.className='option v860-choice';b.disabled=!heard;
+   const num=document.createElement('span');num.className='v860-choice-num';num.textContent=String(idx+1);
+   const label=document.createElement('span');label.className='option-label';label.textContent=String(opt);
+   const arrow=document.createElement('span');arrow.className='v860-choice-arrow';arrow.textContent='›';b.append(num,label,arrow);list.append(b);
+   b.onclick=e=>{
+    e.preventDefault();e.stopPropagation();if(!heard||locked||document.getElementById('feedback')?.classList.contains('show'))return;locked=true;answers++;stopAudio();
+    const value=String(opt),correct=norm(value)===norm(q.correct_answer);if(correct)correctAnswers++;haptic(correct);
+    try{submitAnswer(value,b)}catch(err){locked=false;console.error('DEEN listen submit',err);return}
+    list.classList.add('resolved');const ft=document.getElementById('feedbackTitle');
+    if(correct){if(ft)ft.textContent='✓ DOĞRU DUYDUN';advanceTimer=setTimeout(()=>{const btn=document.getElementById('continueBtn');if(btn&&!btn.disabled&&document.getElementById('feedback')?.classList.contains('show')){autoAdvanced++;btn.click()}},1100)}
+    else if(ft)ft.textContent='Bir kez daha dinleyelim';
+    try{document.dispatchEvent(new CustomEvent('deen:listen:answered',{detail:{version:VERSION,id:q.id||'',correct,choice:value,plays}}))}catch(_){}
+   };
+  });
+  return true;
+ }
+ function onBeforeRender(){
+  clearTimeout(advanceTimer);
+  stopAudio();
+  document.querySelector('.question-frame')?.classList.remove('v860-listen-mode');
+ }
+ function onRendered(){queueMicrotask(decorate)}
+ document.addEventListener('deen:question-rendering',onBeforeRender);
+ document.addEventListener('deen:question-rendered',onRendered);
+ window.addEventListener('beforeunload',stopAudio);
+ window.DEEN_LISTEN_SELECT_MINIGAME={version:VERSION,build:BUILD,eligible,decorate,requiresApprovedAudio:true,check:()=>({version:VERSION,build:BUILD,ready:true,rounds,plays,answers,correctAnswers,autoAdvanced,active:!!document.querySelector('.v860-listen-mode'),eventDriven:true})};
  document.documentElement.dataset.deenListenSelect='ready';
 })();
 </script>
@@ -381,114 +459,3 @@
    question_tr:'Yanlış bir bilgiyi karşıdaki kişiyi küçümsemeden düzeltmek, iletişimde ___ değerini öne çıkarır.',
    options_tr:['saygı','kabalık','alay','umursamazlık'],fill_choices:['saygı','kabalık','alay','umursamazlık'],correct_answer:'saygı',
    explanation_tr:'Ünitedeki Selin örneğinde yanlış bilgiyi düzeltirken küçümsememek saygılı bir tutum olarak ele alınıyor.',
-   source_reference:'DEEN U01-S04 mevcut içerik',source_evidence_note:'U01-S04-014 içindeki örneği boşluk doldurma formatında yeniden ölçer.',source_urls:[],
-   terminology_note:'Yeni bir dinî hüküm eklemez; mevcut davranış örneğini farklı formatta ölçer.'
-  }
- ];
- let installed=false,added=0,beforeCount=0,afterCount=0,attempts=0;
- function bank(){let q=[];try{if(Array.isArray(QUESTIONS))q=QUESTIONS}catch(_){};if(!q.length&&Array.isArray(window.QUESTIONS))q=window.QUESTIONS;return Array.isArray(q)?q:null}
- function install(){
-  attempts++;const q=bank();if(!q)return false;
-  beforeCount=q.filter(x=>String(x?.stage_id||x?.stageId||'')===TARGET).length;
-  const ids=new Set(q.map(x=>String(x?.id||'')));
-  ITEMS.forEach(item=>{if(!ids.has(item.id)){q.push({...item,options_tr:Array.isArray(item.options_tr)?[...item.options_tr]:item.options_tr,fill_choices:Array.isArray(item.fill_choices)?[...item.fill_choices]:item.fill_choices,pairs:Array.isArray(item.pairs)?item.pairs.map(p=>({...p})):item.pairs,source_urls:Array.isArray(item.source_urls)?[...item.source_urls]:[]});ids.add(item.id);added++}});
-  afterCount=q.filter(x=>String(x?.stage_id||x?.stageId||'')===TARGET).length;installed=true;
-  document.documentElement.dataset.deenU01S04Enrichment='ready';
-  try{document.dispatchEvent(new CustomEvent('deen:content:enriched',{detail:{version:VERSION,build:BUILD,target:TARGET,added,ids:ITEMS.map(x=>x.id)}}))}catch(_){}
-  setTimeout(()=>{try{window.DEEN_QUESTION_COVERAGE?.scan?.()}catch(_){}},0);
-  return true;
- }
- [0,120,420,1000,2200].forEach(ms=>setTimeout(()=>{if(!installed)install()},ms));
- window.DEEN_CONTENT_ENRICHMENT_V865={
-  version:VERSION,build:BUILD,target:TARGET,ids:ITEMS.map(x=>x.id),install,
-  check:()=>({version:VERSION,build:BUILD,ready:installed,target:TARGET,attempts,added,beforeCount,afterCount,formats:['fill_blank','match','odd_one_out','card','mcq'],concepts:['u01-daily-honesty','u01-values-in-action','u01-daily-ethics','u01-worship-ethics-link']})
- };
-})();
-</script>
-
-<!-- DEEN v8.6.6 — U01 S06 Content Enrichment -->
-<script id="deen-v866-u01-s06-runtime">
-(()=>{
- if(window.__deenV866U01S06)return;window.__deenV866U01S06=true;
- const VERSION='8.6.6-U01-S06-CONTENT-ENRICHMENT',BUILD='866u01s06',TARGET='U01-S06';
- const ITEMS=[
-  {
-   id:'DEEN-U01-S06-013',stage_id:TARGET,unit_id:'U01',type:'fill_blank',question_type:'fill_blank',activity_type:'fill_blank',difficulty:2,
-   topic:'İman, ibadet ve ahlak ilişkisi',concept_id:'u01-s06-faith-worship-ethics',
-   question_tr:'Bu ünitede iman, ibadet ve ___ birbirinden kopuk değil, ilişkili alanlar olarak ele alınır.',
-   options_tr:['ahlak','soy','şehir','meslek'],fill_choices:['ahlak','soy','şehir','meslek'],correct_answer:'ahlak',
-   explanation_tr:'Ünitenin temel çerçevesinde iman, ibadet ve ahlak aynı şey değildir; fakat birbirinden tamamen kopuk da düşünülmez.',
-   source_reference:'DEEN U01-S06 mevcut içerik',source_evidence_note:'U01-S06-004, U01-S06-006 ve U01-S06-012 içindeki iman-ibadet-ahlak ilişkisini boşluk doldurma biçiminde yeniden ölçer.',source_urls:[],
-   terminology_note:'Yeni bir dinî hüküm eklemez; mevcut ünite ilişkisini farklı formatta ölçer.'
-  },
-  {
-   id:'DEEN-U01-S06-014',stage_id:TARGET,unit_id:'U01',type:'card',question_type:'card',activity_type:'card_choice',difficulty:2,
-   topic:'İman, ibadet ve ahlak ilişkisi',concept_id:'u01-s06-faith-worship-ethics',
-   question_tr:'“İnanç zihinde kalır; ibadet ve ahlakla bağlantısı yoktur.” cümlesini en iyi hangi kart düzeltir?',
-   options_tr:[
-    'İman, ibadet ve ahlak ilişki kurabilen alanlardır.',
-    'İman yalnızca sözden ibarettir.',
-    'İbadet sadece başkalarının gördüğü davranışlardır.',
-    'Ahlakın inançla hiçbir ilişkisi yoktur.'
-   ],
-   correct_answer:'İman, ibadet ve ahlak ilişki kurabilen alanlardır.',
-   explanation_tr:'Bölümde bu üç alan eşitlenmeden, aralarındaki bağın fark edilmesi hedefleniyor.',
-   source_reference:'DEEN U01-S06 mevcut içerik',source_evidence_note:'U01-S06-004 ve U01-S06-006 içindeki aynı kazanımı büyük kart seçimiyle yeniden ölçer.',source_urls:[],
-   terminology_note:'Mevcut ünite anlatımını yeniden ifade eder; yeni hüküm eklemez.'
-  },
-  {
-   id:'DEEN-U01-S06-015',stage_id:TARGET,unit_id:'U01',type:'match',question_type:'match',activity_type:'matching',difficulty:2,
-   topic:'Temel rehberlik kavramları',concept_id:'u01-s06-guidance-basics',
-   question_tr:'Kavramları bu ünitedeki rollerine göre eşleştir.',
-   pairs:[
-    {left:'Kur’an',right:'Temel rehber'},
-    {left:'Hz. Muhammed',right:'Peygamber ve örnek rehber'},
-    {left:'İbadet',right:'Kulluk davranışları'},
-    {left:'Ahlak',right:'Davranış ve tutumlar'}
-   ],
-   explanation_tr:'Bu eşleştirme, bölüm boyunca tekrar edilen Kur’an, peygamber, ibadet ve ahlak kavramlarını birlikte hatırlatır.',
-   source_reference:'DEEN U01 mevcut kavram çerçevesi',source_evidence_note:'U01-S06-007, U01-S06-009, U01-S06-011 ve önceki U01 aşamalarındaki mevcut kavram açıklamalarını eşleştirme biçiminde toplar.',source_urls:[],
-   terminology_note:'Yalnızca mevcut kavram rollerini tekrar eder; yeni dinî ayrıntı eklemez.'
-  },
-  {
-   id:'DEEN-U01-S06-016',stage_id:TARGET,unit_id:'U01',type:'odd_one_out',question_type:'odd_one_out',activity_type:'odd_one_out',difficulty:2,
-   topic:'Müslüman kimliği ve rehberlik',concept_id:'u01-s06-guidance-basics',
-   question_tr:'Üç ifade bu ünitedeki bilgilerle uyumlu. Hangisi uyumlu değildir?',
-   options_tr:[
-    'Kur’an Müslümanlar için rehberdir.',
-    'Peygamberin hayatı davranışlar için örnek olabilir.',
-    'Müslüman olmak belirli bir soydan gelmeyi gerektirir.',
-    'İslam günlük hayatla da ilişki kurar.'
-   ],
-   correct_answer:'Müslüman olmak belirli bir soydan gelmeyi gerektirir.',
-   explanation_tr:'Bu ünitede Müslüman kimliğinin belirli bir soy veya millete bağlı olmadığı özellikle vurgulanıyor.',
-   source_reference:'DEEN U01-S06 mevcut içerik',source_evidence_note:'U01-S06-002, U01-S06-005, U01-S06-007 ve U01-S06-009 içindeki mevcut bilgileri hata avı formatında karşılaştırır.',source_urls:[],
-   terminology_note:'Yeni hüküm eklemez; mevcut bölüm ifadelerinden doğru-yanlış ayrımı yaptırır.'
-  },
-  {
-   id:'DEEN-U01-S06-017',stage_id:TARGET,unit_id:'U01',type:'multiple_choice',question_type:'multiple_choice',activity_type:'multiple_choice',difficulty:2,
-   topic:'Kur’an ve günlük rehberlik',concept_id:'u01-s06-guidance-basics',
-   question_tr:'“Kur’an yalnızca geçmiş olayları anlatan bir tarih kitabıdır.” ifadesindeki eksikliği en iyi hangi seçenek açıklar?',
-   options_tr:[
-    'Kur’an aynı zamanda inanç ve yaşam konusunda rehberlik eder.',
-    'Kur’an sadece belirli bir millete hitap eder.',
-    'Kur’an yalnızca ezberlenmek için vardır.',
-    'Kur’an günlük davranışlarla hiçbir bağ kurmaz.'
-   ],
-   correct_answer:'Kur’an aynı zamanda inanç ve yaşam konusunda rehberlik eder.',
-   explanation_tr:'Bölümde Kur’an yalnızca geçmişe ait bilgi olarak değil, Müslümanlar için rehber olarak ele alınıyor.',
-   source_reference:'DEEN U01-S06 mevcut içerik',source_evidence_note:'U01-S06-007 içindeki mevcut kazanımı hızlı seçim formatında yeniden ölçer.',source_urls:[],
-   terminology_note:'Mevcut bölüm içeriğini yeniden ölçer; yeni dinî hüküm eklemez.'
-  }
- ];
- let installed=false,added=0,beforeCount=0,afterCount=0,attempts=0;
- function bank(){let q=[];try{if(Array.isArray(QUESTIONS))q=QUESTIONS}catch(_){};if(!q.length&&Array.isArray(window.QUESTIONS))q=window.QUESTIONS;return Array.isArray(q)?q:null}
- function install(){
-  attempts++;const q=bank();if(!q)return false;
-  beforeCount=q.filter(x=>String(x?.stage_id||x?.stageId||'')===TARGET).length;
-  const ids=new Set(q.map(x=>String(x?.id||'')));
-  ITEMS.forEach(item=>{if(!ids.has(item.id)){q.push({...item,options_tr:Array.isArray(item.options_tr)?[...item.options_tr]:item.options_tr,fill_choices:Array.isArray(item.fill_choices)?[...item.fill_choices]:item.fill_choices,pairs:Array.isArray(item.pairs)?item.pairs.map(p=>({...p})):item.pairs,source_urls:Array.isArray(item.source_urls)?[...item.source_urls]:[]});ids.add(item.id);added++}});
-  afterCount=q.filter(x=>String(x?.stage_id||x?.stageId||'')===TARGET).length;installed=true;
-  document.documentElement.dataset.deenU01S06Enrichment='ready';
-  try{document.dispatchEvent(new CustomEvent('deen:content:enriched',{detail:{version:VERSION,build:BUILD,target:TARGET,added,ids:ITEMS.map(x=>x.id)}}))}catch(_){}
-  setTimeout(()=>{try{window.DEEN_QUESTION_COVERAGE?.scan?.()}catch(_){}},0);

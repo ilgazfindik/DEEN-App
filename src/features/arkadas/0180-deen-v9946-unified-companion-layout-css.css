@@ -12,9 +12,6 @@
   --deen-companion-art-x:0px;
   --deen-companion-art-y:0px;
   display:grid!important;
-  grid-template-columns:var(--deen-companion-slot) minmax(0,1fr)!important;
-  column-gap:10px!important;
-  align-items:center!important;
   width:100%!important;
   max-width:100%!important;
   overflow:visible!important;
@@ -22,21 +19,7 @@
 }
 
 #lesson .question-frame .deen-character-question-avatar.deen-companion-runtime-ready{
-  width:var(--deen-companion-slot)!important;
-  min-width:var(--deen-companion-slot)!important;
-  max-width:var(--deen-companion-slot)!important;
-  height:var(--deen-companion-height)!important;
-  min-height:var(--deen-companion-height)!important;
-  align-self:center!important;
-  justify-self:center!important;
-  display:grid!important;
-  place-items:end center!important;
-  overflow:hidden!important;
   position:relative!important;
-  background:none!important;
-  border:0!important;
-  border-radius:0!important;
-  box-shadow:none!important;
   filter:none!important;
   font-size:0!important;
 }
@@ -168,7 +151,6 @@
     --deen-companion-height:116px;
     --deen-companion-art-w:96px;
     --deen-companion-art-h:116px;
-    column-gap:8px!important;
   }
 
   #lesson .question-frame .deen-character-question-avatar[data-animal="lion"]{
@@ -225,7 +207,6 @@
     --deen-companion-height:110px;
     --deen-companion-art-w:88px;
     --deen-companion-art-h:110px;
-    column-gap:7px!important;
   }
   #lesson .question-frame .deen-character-question-text{
     font-size:15.5px!important;

@@ -1,3 +1,63 @@
+  const validQuestionIds={has(id){
+    if(QUESTION_ID_PATTERN.test(id))return true;
+    if(questionIdCount!==QUESTIONS.length){questionIdCache=new Set(QUESTIONS.map(q=>q.id));questionIdCount=QUESTIONS.length}
+    return questionIdCache.has(id);
+  }};
+
+  function finite(n,fallback=0,min=-Infinity,max=Infinity){
+    n=Number(n);return Number.isFinite(n)?Math.max(min,Math.min(max,n)):fallback;
+  }
+  function uniqueValid(arr,set,cap=5000){
+    if(!Array.isArray(arr))return[];
+    return [...new Set(arr.filter(x=>typeof x==='string'&&set.has(x)))].slice(0,cap);
+  }
+  function safeObj(x){return x&&typeof x==='object'&&!Array.isArray(x)?x:{}}
+
+  function sanitizeState(s){
+    s=safeObj(s);
+    s.completed=uniqueValid(s.completed,validStageIds,210);
+    s.mistakes=uniqueValid(s.mistakes,validQuestionIds,1000);
+    s.energy=finite(s.energy,30,0,30);
+    s.xp=finite(s.xp,0,0,100_000_000);
+    s.streak=finite(s.streak,0,0,100_000);
+    s.currency=finite(s.currency,0,0,100_000_000);
+    s.dailyGoal=[1,2,3].includes(Number(s.dailyGoal))?Number(s.dailyGoal):2;
+    s.minutes=[5,10,15].includes(Number(s.minutes))?Number(s.minutes):10;
+
+    const scores={};
+    for(const[id,v]of Object.entries(safeObj(s.stageScores))){
+      if(validStageIds.has(id))scores[id]=finite(v,0,0,100);
+    }
+    s.stageScores=scores;
+
+    const attempts={};
+    for(const[k,v]of Object.entries(safeObj(s.stageAttempts))){
+      if(/^\d{4}-\d{2}-\d{2}:U\d{2}-S\d{2}$/.test(k)||/^\d{4}-\d{2}-\d{2}:SMART$/.test(k)){
+        attempts[k]=finite(v,0,0,1000);
+      }
+    }
+    s.stageAttempts=attempts;
+
+    const review={};
+    for(const[id,r0]of Object.entries(safeObj(s.reviewSchedule))){
+      if(!validQuestionIds.has(id))continue;
+      const r=safeObj(r0);
+      const lastSeen=finite(r.lastSeen,0,0,Number.MAX_SAFE_INTEGER);
+      const nextReview=finite(r.nextReview,0,0,Number.MAX_SAFE_INTEGER);
+      const inferredStability=(lastSeen&&nextReview>lastSeen)?Math.max(0,Math.min(60,(nextReview-lastSeen)/DAY)):0;
+      review[id]={
+        lastSeen,
+        nextReview,
+        correctCount:finite(r.correctCount,0,0,100000),
+        wrongCount:finite(r.wrongCount,0,0,100000),
+        stability:finite(r.stability,inferredStability,0,60),
+        recent:Array.isArray(r.recent)?r.recent.slice(-10).map(x=>x?1:0):[]
+      };
+    }
+    s.reviewSchedule=review;
+
+    const lessonHistory={};
+    for(const[stage,ids]of Object.entries(safeObj(s.lessonHistory))){
       if(validStageIds.has(stage))lessonHistory[stage]=uniqueValid(ids,validQuestionIds,20);
     }
     s.lessonHistory=lessonHistory;
@@ -553,71 +613,3 @@
     }else if(passed){
       const nextNo = Math.min(session.lessonNo + 1, session.lessonTotal);
       btn.textContent = session.lessonNo >= session.lessonTotal ? 'AŞAMAYI TAMAMLA' : 'SONRAKİ DERS';
-      const stageIdCopy = stageId;
-      btn.onclick = function(){ beginMultiLessonStage(stageIdCopy, nextNo, false); };
-    }else{
-      const stageIdCopy = stageId, sameLesson = session.lessonNo;
-      btn.textContent = 'DERSİ TEKRARLA';
-      btn.onclick = function(){ beginMultiLessonStage(stageIdCopy, sameLesson, false); };
-    }
-    saveState();
-    updateUI();
-  }
-
-  window.showResult = function(){
-    if(session && session.multiLessonStage && !session.final && session.stage && session.stage.id !== 'SMART') return renderMultiLessonResult();
-    return __oldShowResult.apply(this, arguments);
-  };
-
-  document.addEventListener('deen:lesson-finishing',function(){
-    const kicker = document.getElementById('mlResultKicker');
-    if(kicker) kicker.remove();
-    const stageProgress = document.getElementById('mlStageProgress');
-    if(stageProgress) stageProgress.remove();
-  });
-
-  function decoratePathCards(){
-    document.querySelectorAll('.stage-card[data-stage]').forEach(card => {
-      const stageId = card.getAttribute('data-stage');
-      if(!stageId) return;
-      const st = STAGES.find(x=>x.id===stageId);
-      if(!st) return;
-      const total = lessonTotalFor(stageId);
-      const meta = getStageMeta(stageId);
-      const small = card.querySelector('small');
-      if(small){
-        small.classList.add('lesson-meta-override');
-        if(total===1){
-          small.textContent = `Challenge · ${lessonTargetFor(stageId)} soru`;
-        } else if(state.completed.includes(stageId)) {
-          small.textContent = `${total}/${total} ders tamamlandı`;
-        } else if(meta.completedLessons>0) {
-          small.textContent = `${meta.completedLessons}/${total} ders tamamlandı`;
-        } else {
-          small.textContent = `${total} ders · aşama akışı`;
-        }
-      }
-      const old = card.querySelector('.lesson-chip'); if(old) old.remove();
-      if(total>1){
-        const chip = document.createElement('div');
-        chip.className = 'lesson-chip' + (state.completed.includes(stageId) ? ' complete' : '');
-        let dots='';
-        const current = Math.min(total, meta.completedLessons + 1);
-        for(let i=1;i<=total;i++) dots += `<i class="${i<=meta.completedLessons?'done':(i===current && !state.completed.includes(stageId)?'current':'')}"></i>`;
-        chip.innerHTML = `<b>${state.completed.includes(stageId)?'Aşama bitti':('Ders ' + Math.max(1, current) + '/' + total)}</b><span class="lesson-dots">${dots}</span>`;
-        const chev = card.querySelector('.chev');
-        if(chev && chev.parentNode===card) card.insertBefore(chip, chev); else card.appendChild(chip);
-      }
-    });
-  }
-
-  document.addEventListener('deen:path-rendered',function(){
-    try{ decoratePathCards(); }catch(e){ console.warn(e); }
-  });
-
-  document.addEventListener('deen:ui-updated',function(){
-    try{ decoratePathCards(); if(session && session.multiLessonStage) ensureQuizStageProgress(); }catch(e){ console.warn(e); }
-  });
-
-  // initial paint sync
-  try{ saveState(); }catch(e){}

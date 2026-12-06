@@ -556,7 +556,6 @@
 }
 .deen-quran-quick{
   display:grid;
-  grid-template-columns:repeat(3,1fr);
   gap:8px;
 }
 .deen-quran-quick button{
@@ -1219,3 +1218,5 @@
       },
       recitation:{
         audio_url:null,
+        qari:null,
+        riwayah:null,

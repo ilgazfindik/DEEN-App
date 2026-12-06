@@ -1,8 +1,7 @@
 
 @media(max-width:499px){
- html,body{width:100%;height:100%;height:100dvh;overflow:hidden!important;overscroll-behavior:none}
+ html,body{overflow:hidden!important}
  body{display:block!important}
- .phone{width:100vw!important;height:100dvh!important;max-width:none!important;max-height:none!important;aspect-ratio:auto!important;border:0!important;border-radius:0!important;box-shadow:none!important}
  #lesson{position:absolute!important;inset:0!important;width:100%!important;height:100dvh!important;min-height:0!important;border-radius:0!important}
  #quizView{height:100dvh!important;min-height:0!important;overflow:hidden!important;background:linear-gradient(180deg,#082732 0%,#05202a 100%)!important}
 

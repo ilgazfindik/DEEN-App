@@ -1,3 +1,57 @@
+  const clone=value=>JSON.parse(JSON.stringify(value));
+  function getSession(){let value=null;try{value=session}catch(_){try{value=window.session}catch(__){}}return value}
+  function store(){if(!state[KEY]||typeof state[KEY]!=='object'||Array.isArray(state[KEY]))state[KEY]={};return state[KEY]}
+  function checkpointTemplate(key,learnedAt){const rule=CHECKPOINTS[key];return{key,label:rule.label,dueAt:learnedAt+rule.days*DAY,completedAt:null,firstCorrect:null,total:rule.positions.length,score:null}}
+  function normalize(){
+   const data=store();let changed=false;
+   for(const [stageId,entry] of Object.entries(data)){
+    if(!TARGETS.includes(stageId)||!entry||typeof entry!=='object'){delete data[stageId];changed=true;continue}
+    const learnedAt=Number(entry.learnedAt)||Date.now();entry.learnedAt=learnedAt;entry.stageId=stageId;entry.checkpoints=entry.checkpoints&&typeof entry.checkpoints==='object'?entry.checkpoints:{};
+    for(const key of Object.keys(CHECKPOINTS)){
+     const base=checkpointTemplate(key,learnedAt),current=entry.checkpoints[key];
+     entry.checkpoints[key]={...base,...(current&&typeof current==='object'?current:{})};
+     entry.checkpoints[key].dueAt=base.dueAt;entry.checkpoints[key].total=base.total;
+    }
+   }
+   return changed;
+  }
+  function stageQuestionIds(stageId){let questions=[];try{questions=typeof chooseQuestions==='function'?chooseQuestions(stageId):window.chooseQuestions?.(stageId)||[]}catch(_){}return[...new Set(questions.map(q=>String(q?.id||'')).filter(Boolean))]}
+  function syncQuestionSchedule(stageId,nextReview,lastSeen,stability){
+   if(!state.reviewSchedule||typeof state.reviewSchedule!=='object')state.reviewSchedule={};
+   for(const id of stageQuestionIds(stageId)){
+    const current=state.reviewSchedule[id]&&typeof state.reviewSchedule[id]==='object'?state.reviewSchedule[id]:{};
+    state.reviewSchedule[id]={lastSeen:Number(current.lastSeen)||Number(lastSeen)||0,correctCount:Number(current.correctCount)||0,wrongCount:Number(current.wrongCount)||0,nextReview:Number(nextReview)||0,stability:Number(stability)||0,recent:Array.isArray(current.recent)?current.recent.slice(-5):[],spacedReviewManaged:true,spacedReviewStage:stageId};
+   }
+  }
+  function scheduleStage(stageId,learnedAt=Date.now()){
+   if(!TARGETS.includes(stageId))return null;normalize();const data=store();
+   if(data[stageId])return clone(data[stageId]);
+   const at=Number(learnedAt)||Date.now();data[stageId]={version:VERSION,stageId,learnedAt:at,createdAt:Date.now(),checkpoints:{d1:checkpointTemplate('d1',at),d7:checkpointTemplate('d7',at)}};
+   syncQuestionSchedule(stageId,data[stageId].checkpoints.d1.dueAt,at,1);
+   scheduled++;last={type:'scheduled',stageId,at};try{saveState()}catch(_){}renderPanel();return clone(data[stageId]);
+  }
+  function migrateCompleted(){
+   normalize();let changed=false;
+   for(const stageId of TARGETS){
+    if(!state.completed?.includes(stageId)||store()[stageId])continue;
+    const history=[...(state.history||[])].reverse().find(item=>item?.stage===stageId&&!item?.review),at=Number(history?.at)||Date.now();scheduleStage(stageId,at);changed=true;
+   }
+   if(changed)try{saveState()}catch(_){}
+  }
+  function pending(now=Date.now()){
+   normalize();const rows=[];
+   for(const stageId of TARGETS){const entry=store()[stageId];if(!entry)continue;
+    for(const key of ['d1','d7']){const checkpoint=entry.checkpoints[key];if(checkpoint.completedAt)continue;rows.push({stageId,key,...clone(checkpoint),learnedAt:entry.learnedAt,due:checkpoint.dueAt<=now});break}
+   }
+   return rows.sort((a,b)=>a.dueAt-b.dueAt);
+  }
+  function due(now=Date.now()){return pending(now).filter(item=>item.due)}
+  function markComplete(stageId,key,firstCorrect,total,at=Date.now()){
+   normalize();const entry=store()[stageId],checkpoint=entry?.checkpoints?.[key];if(!checkpoint||checkpoint.completedAt)return checkpoint?clone(checkpoint):null;
+   const count=Math.max(0,Math.min(Number(total)||checkpoint.total,Number(firstCorrect)||0)),size=Math.max(1,Number(total)||checkpoint.total);
+   checkpoint.completedAt=Number(at)||Date.now();checkpoint.firstCorrect=count;checkpoint.total=size;checkpoint.score=Math.round(count/size*100);
+   if(key==='d1')syncQuestionSchedule(stageId,entry.checkpoints.d7.dueAt,checkpoint.completedAt,7);
+   else syncQuestionSchedule(stageId,checkpoint.completedAt+30*DAY,checkpoint.completedAt,30);
    completed++;last={type:'completed',stageId,key,score:checkpoint.score,at:checkpoint.completedAt};
    try{saveState()}catch(_){}renderPanel();return clone(checkpoint);
   }
@@ -373,31 +427,3 @@
   const qs=activeU01(),media=qs.filter(isMediaQuestion),narratable=qs.filter(q=>!isMediaQuestion(q));
   const issues=[];if(qs.length!==84)issues.push('u01_count:'+qs.length);if(!ensure()?.settings)issues.push('settings');if(typeof speak!=='function')issues.push('speak');
   lastAudit={version:VERSION,build:BUILD,pass:issues.length===0,totalU01:qs.length,narratable:narratable.length,mediaProtected:media.length,issues,speechApi:supported(),profile:profile(),settings:{...ensure().settings,narrationRate:ensure().settings.narrationRate},buttons:{question:questionButtons,feedback:feedbackButtons},events:{speaks,stops},lastVoice,lastError,at:Date.now()};return JSON.parse(JSON.stringify(lastAudit))
- }
- ensure();try{saveState()}catch(_){}setTimeout(()=>{try{refresh();lastAudit=audit()}catch(e){lastError=String(e?.message||e)}},160);
- window.DEEN_NARRATION={version:VERSION,build:BUILD,supported,questionText,feedbackText,speakQuestion:()=>speak(questionText(),{kind:'question'}),speakFeedback:()=>speak(feedbackText(),{kind:'feedback'}),stop,setSetting,setRate,refresh,audit,check:()=>lastAudit||audit()};
- document.documentElement.dataset.deenNarration='ready';
-})();
-</script>
-<!-- deen-v960-release-guard retired: DEEN_BOOT owns build identity. -->
-
-<style id="deen-v970-learning-analytics-css">
-/* DEEN v9.7.0 — Learning Analytics */
-.v970-analytics-card{margin:12px 0;border:1px solid #3c6268;border-radius:18px;background:linear-gradient(145deg,rgba(16,49,57,.96),rgba(8,31,40,.98));padding:14px 15px;color:#eef7f4;text-align:left;width:100%;cursor:pointer;box-shadow:0 10px 24px rgba(0,0,0,.12)}
-.v970-analytics-card .top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}.v970-analytics-card .kicker{font-size:8px;letter-spacing:1.2px;font-weight:950;color:#9fdfce}.v970-analytics-card h3{margin:5px 0 3px;font-size:17px}.v970-analytics-card p{margin:0;color:#9fb5b8;font-size:10px;line-height:1.45}.v970-analytics-card .score{min-width:54px;height:54px;border:1px solid #5e867f;border-radius:16px;background:#12373b;display:grid;place-items:center;color:#b9efdf;font-weight:950;font-size:15px}.v970-analytics-card .mini{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:11px}.v970-analytics-card .mini span{border:1px solid #31535a;border-radius:11px;background:#0c2a32;padding:7px 6px;text-align:center;font-size:8px;color:#9eb4b7}.v970-analytics-card .mini b{display:block;color:#eef7f4;font-size:12px;margin-bottom:2px}
-.v970-analytics{display:grid;gap:11px}.v970-summary{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.v970-metric{border:1px solid #34555e;border-radius:15px;background:#0b2831;padding:12px}.v970-metric strong{display:block;font-size:22px;color:#b8ecdd}.v970-metric span{display:block;margin-top:3px;color:#8fa6aa;font-size:8px;letter-spacing:.7px;font-weight:850}.v970-insight{border:1px solid #476760;border-radius:16px;background:linear-gradient(145deg,#153735,#0b2b32);padding:12px}.v970-insight small{display:block;color:#98b9b1;font-size:8px;letter-spacing:1px;font-weight:900}.v970-insight b{display:block;margin-top:5px;font-size:13px;line-height:1.4;color:#edf6f2}.v970-section-title{margin:4px 0 -2px;font-size:10px;letter-spacing:1px;color:#9eb4b7;font-weight:950}.v970-row{border:1px solid #304d55;border-radius:14px;background:#0a242d;padding:10px 11px}.v970-row .row{display:flex;align-items:center;justify-content:space-between;gap:10px}.v970-row b{font-size:11px;color:#edf5f3}.v970-row em{font-style:normal;font-size:10px;font-weight:950;color:#b6eadc}.v970-row small{display:block;margin-top:5px;color:#89a0a5;font-size:8.5px;line-height:1.35}.v970-track{height:6px;border-radius:99px;background:#17343b;overflow:hidden;margin-top:7px}.v970-track i{display:block;height:100%;border-radius:inherit;background:linear-gradient(90deg,#54cdb8,#c6d88b);width:var(--pct,0%)}.v970-row.weak{border-color:#6d5940;background:#2b281e}.v970-row.weak em{color:#efce8d}.v970-lock{border:1px dashed #53636a;border-radius:15px;padding:13px;background:#111f25;color:#9fb0b4;font-size:10px;line-height:1.5}.v970-tag{display:inline-flex;border:1px solid #426068;border-radius:999px;padding:5px 7px;background:#102d35;color:#a8c7c8;font-size:8px;font-weight:850;margin:2px 4px 2px 0}.v970-empty{padding:16px;border:1px dashed #3c535a;border-radius:15px;color:#92a8ac;font-size:10px;line-height:1.5;text-align:center}
-@media(max-width:390px){.v970-analytics-card{padding:12px}.v970-analytics-card h3{font-size:16px}.v970-metric strong{font-size:20px}}
-</style>
-<script id="deen-v970-learning-analytics-js">
-(()=>{
- if(window.__deenV970LearningAnalytics)return;window.__deenV970LearningAnalytics=true;
- const VERSION='9.7.0-LEARNING-ANALYTICS',BUILD='970analytics1',MAX_HISTORY=400,MAX_MS=10*60*1000;
- let recorded=0,reordered=0,lastAudit=null,lastError='';
- const safe=o=>o&&typeof o==='object'&&!Array.isArray(o)?o:{};
- const clamp=(n,a,b)=>Math.max(a,Math.min(b,Number(n)||0));
- const esc970=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
- function qById(id){try{return QMAP?.get?.(id)||QUESTIONS?.find?.(q=>q.id===id)||null}catch(_){return null}}
- function currentQuestion(){try{return session?.questions?.[session.index]||null}catch(_){return null}}
- function profile(){return state?.learningProfile||'adult'}
- function activity(q){return String(q?.activity_type||q?.question_type||q?.type||'question')}
- function activityLabel(t){return ({multiple_choice:'Çoktan seçmeli',choice_cards:'Kart seçimi',card_choice:'Kart seçimi',matching:'Eşleştirme',match:'Eşleştirme',fill_blank:'Boşluk doldurma',true_false:'Doğru / yanlış',binary:'Doğru / yanlış',rapid_recall:'Hızlı hatırlama',sequence:'Sıralama',drag_match:'Sürükle eşleştir',word_builder:'Kelime kurma',word_choice:'Kelime seçimi',typed_recall:'Yazarak hatırlama',branch_scenario:'Senaryo',bug_hunt:'Hata bulma',listen_pick:'Dinle ve seç'})[t]||t.replaceAll('_',' ')}

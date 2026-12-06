@@ -1,156 +1,3 @@
-  width:58px!important;
-  height:58px!important;
-  display:grid!important;
-  place-items:center!important;
-  position:relative!important;
-  border-radius:50%!important;
-  border:1.5px solid rgba(231,191,98,.70)!important;
-  background:
-    radial-gradient(circle at 34% 28%,rgba(142,238,213,.20),transparent 35%),
-    linear-gradient(155deg,#123f46 0%,#0a2c36 58%,#071f29 100%)!important;
-  box-shadow:
-    inset 0 0 0 1px rgba(255,255,255,.028),
-    0 10px 22px rgba(0,0,0,.26),
-    0 0 0 4px rgba(7,39,46,.72)!important;
-}
-#lesson .question-frame.deen-premium-fill .v9926-mascot:before{
-  content:""!important;
-  position:absolute!important;
-  inset:-11px!important;
-  border-radius:50%!important;
-  background:radial-gradient(circle,rgba(124,229,202,.10),transparent 70%)!important;
-  z-index:-1!important;
-}
-#lesson .question-frame.deen-premium-fill .v9926-mascot-glyph{
-  display:block!important;
-  font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif!important;
-  font-size:38px!important;
-  line-height:1!important;
-  transform:translateY(1px)!important;
-  filter:saturate(.82) drop-shadow(0 4px 5px rgba(0,0,0,.24))!important;
-}
-@media(max-width:420px){
-  #lesson .question-frame.deen-premium-fill .v9926-mascot{
-    width:54px!important;
-    height:54px!important;
-  }
-  #lesson .question-frame.deen-premium-fill .v9926-mascot-glyph{
-    font-size:35px!important;
-  }
-}
-</style>
-<!-- DEEN v9.9.27 — Companion scene refinement -->
-<style id="deen-v9927-companion-stage-css">
-/* Stop treating the companion like a badge. Make it read as a character beside the speech bubble. */
-#lesson .question-frame.deen-premium-fill .deen-character-question-row{
-  grid-template-columns:74px minmax(0,1fr)!important;
-  gap:7px!important;
-  align-items:center!important;
-  min-height:104px!important;
-  margin:0 0 15px!important;
-}
-#lesson .question-frame.deen-premium-fill .deen-character-question-avatar.v998-companion-hero{
-  width:74px!important;
-  height:96px!important;
-  min-width:74px!important;
-  display:grid!important;
-  place-items:center!important;
-  position:relative!important;
-  overflow:visible!important;
-  font-size:0!important;
-  filter:none!important;
-}
-#lesson .question-frame.deen-premium-fill .v9926-mascot,
-#lesson .question-frame.deen-premium-fill .v9925-mascot-medallion{
-  width:74px!important;
-  height:86px!important;
-  display:grid!important;
-  place-items:center!important;
-  position:relative!important;
-  border:0!important;
-  border-radius:0!important;
-  background:none!important;
-  box-shadow:none!important;
-}
-#lesson .question-frame.deen-premium-fill .v9926-mascot:before,
-#lesson .question-frame.deen-premium-fill .v9925-mascot-medallion:after{
-  content:""!important;
-  position:absolute!important;
-  width:78px!important;
-  height:78px!important;
-  inset:auto!important;
-  border-radius:50%!important;
-  background:radial-gradient(circle,rgba(124,229,202,.11) 0%,rgba(124,229,202,.04) 48%,transparent 72%)!important;
-  z-index:-1!important;
-  pointer-events:none!important;
-}
-#lesson .question-frame.deen-premium-fill .v9926-mascot-glyph,
-#lesson .question-frame.deen-premium-fill .v9925-mascot-glyph{
-  font-size:58px!important;
-  line-height:1!important;
-  transform:translateY(2px) scale(.98)!important;
-  filter:
-    saturate(.72)
-    contrast(.96)
-    drop-shadow(0 9px 10px rgba(0,0,0,.30))
-    drop-shadow(0 0 12px rgba(117,221,196,.07))!important;
-}
-
-/* Give the bubble a calmer, less cramped proportion. */
-#lesson .question-frame.deen-premium-fill .deen-character-question-bubble{
-  min-height:94px!important;
-  padding:14px 39px 14px 17px!important;
-  border-radius:20px!important;
-}
-#lesson .question-frame.deen-premium-fill .deen-character-question-bubble:before{
-  left:-7px!important;
-  top:33px!important;
-}
-#lesson .question-frame.deen-premium-fill .deen-character-question-text{
-  font-size:17px!important;
-  line-height:1.28!important;
-  font-weight:600!important;
-  letter-spacing:-.05px!important;
-  text-wrap:pretty!important;
-}
-
-/* Keep the answer stack visually quiet and consistent. */
-#lesson .question-frame.deen-premium-fill .v710-word-chip{
-  min-height:48px!important;
-  border-radius:15px!important;
-  font-size:16px!important;
-}
-#lesson .question-frame.deen-premium-fill .v710-word-bank + .template-action{
-  min-height:53px!important;
-  border-radius:16px!important;
-}
-@media(max-width:420px){
-  #lesson .question-frame.deen-premium-fill .deen-character-question-row{
-    grid-template-columns:68px minmax(0,1fr)!important;
-    gap:6px!important;
-  }
-  #lesson .question-frame.deen-premium-fill .deen-character-question-avatar.v998-companion-hero{
-    width:68px!important;
-    min-width:68px!important;
-    height:90px!important;
-  }
-  #lesson .question-frame.deen-premium-fill .v9926-mascot,
-  #lesson .question-frame.deen-premium-fill .v9925-mascot-medallion{
-    width:68px!important;
-    height:82px!important;
-  }
-  #lesson .question-frame.deen-premium-fill .v9926-mascot-glyph,
-  #lesson .question-frame.deen-premium-fill .v9925-mascot-glyph{
-    font-size:53px!important;
-  }
-  #lesson .question-frame.deen-premium-fill .deen-character-question-text{
-    font-size:16.5px!important;
-  }
-}
-</style>
-<script id="deen-v9927-companion-stage-js">
-(()=>{
- if(window.__deenV9927CompanionStage)return;
  window.__deenV9927CompanionStage=true;
  const VERSION='9.9.27-COMPANION-STAGE';
  const frame=()=>document.querySelector('#lesson .question-frame');
@@ -192,25 +39,13 @@
 <style id="deen-v9930-center-companion-row-css">
 /* Center the complete companion + question unit as one visual block. */
 #lesson .question-frame.deen-premium-fill .deen-character-question-row{
-  width:min(100%,352px)!important;
   margin:0 auto 16px!important;
-  grid-template-columns:68px minmax(0,1fr)!important;
-  gap:9px!important;
-  align-items:center!important;
-  justify-content:center!important;
   justify-items:stretch!important;
 }
 #lesson .question-frame.deen-premium-fill .deen-character-question-avatar.v998-companion-hero{
-  width:68px!important;
-  min-width:68px!important;
-  height:90px!important;
   justify-self:center!important;
-  align-self:center!important;
-  margin:0!important;
 }
 #lesson .question-frame.deen-premium-fill .v9926-mascot{
-  width:66px!important;
-  height:82px!important;
   justify-self:center!important;
 }
 #lesson .question-frame.deen-premium-fill .v9929-companion-svg{
@@ -218,58 +53,19 @@
   height:58px!important;
   margin:0 auto!important;
 }
-#lesson .question-frame.deen-premium-fill .deen-character-question-bubble{
-  width:100%!important;
-  min-width:0!important;
-  min-height:92px!important;
-  margin:0!important;
-  padding:14px 39px 14px 17px!important;
-  box-sizing:border-box!important;
-}
 #lesson .question-frame.deen-premium-fill .deen-character-question-text{
   width:100%!important;
-  text-align:left!important;
-  font-size:17px!important;
-  line-height:1.28!important;
 }
 
 /* Align answers and CTA to the same centered content column. */
-#lesson .question-frame.deen-premium-fill .v710-word-bank{
-  width:min(100%,352px)!important;
-  margin-left:auto!important;
-  margin-right:auto!important;
-}
-#lesson .question-frame.deen-premium-fill .v710-word-bank + .template-action{
-  width:min(100%,352px)!important;
-  margin-left:auto!important;
-  margin-right:auto!important;
-}
 
 @media(max-width:420px){
   #lesson .question-frame.deen-premium-fill .deen-character-question-row{
     width:min(100%,340px)!important;
-    grid-template-columns:64px minmax(0,1fr)!important;
-    gap:8px!important;
-  }
-  #lesson .question-frame.deen-premium-fill .deen-character-question-avatar.v998-companion-hero{
-    width:64px!important;
-    min-width:64px!important;
-    height:86px!important;
-  }
-  #lesson .question-frame.deen-premium-fill .v9926-mascot{
-    width:62px!important;
-    height:78px!important;
   }
   #lesson .question-frame.deen-premium-fill .v9929-companion-svg{
     width:55px!important;
     height:55px!important;
-  }
-  #lesson .question-frame.deen-premium-fill .deen-character-question-bubble{
-    min-height:90px!important;
-    padding:13px 37px 13px 15px!important;
-  }
-  #lesson .question-frame.deen-premium-fill .deen-character-question-text{
-    font-size:16.5px!important;
   }
   #lesson .question-frame.deen-premium-fill .v710-word-bank,
   #lesson .question-frame.deen-premium-fill .v710-word-bank + .template-action{
@@ -614,15 +410,6 @@
 #lesson .question-frame.deen-premium-fill .v9926-mascot-glyph{
   font-size:52px!important;
 }
-#lesson .question-frame.deen-premium-fill .deen-character-question-bubble{
-  min-height:98px!important;
-  padding:15px 40px 15px 18px!important;
-  border-radius:21px!important;
-}
-#lesson .question-frame.deen-premium-fill .deen-character-question-text{
-  font-size:17.5px!important;
-  line-height:1.28!important;
-}
 
 /* Slightly more generous answer rhythm to visually occupy the center area. */
 #lesson .question-frame.deen-premium-fill .v710-word-bank{
@@ -737,100 +524,17 @@
 <style id="deen-v9936-companion-runtime-css">
 /* Runtime companion artwork must work on every supported question type, not only fill-blank. */
 #lesson .question-frame .deen-character-question-avatar.deen-companion-runtime-ready{
-  width:96px!important;
-  min-width:96px!important;
-  height:124px!important;
-  overflow:visible!important;
-  display:grid!important;
-  place-items:end center!important;
-  position:relative!important;
-  background:none!important;
-  border:0!important;
-  border-radius:0!important;
-  box-shadow:none!important;
-  filter:none!important;
   -webkit-mask-image:none!important;
   mask-image:none!important;
-  font-size:0!important;
 }
 #lesson .question-frame .deen-companion-runtime-img{
-  display:block!important;
-  width:116px!important;
-  max-width:none!important;
-  height:124px!important;
-  object-fit:contain!important;
-  object-position:center bottom!important;
-  pointer-events:none!important;
-  user-select:none!important;
-  -webkit-user-drag:none!important;
   filter:drop-shadow(0 14px 16px rgba(0,0,0,.28))!important;
-  transform-origin:50% 88%!important;
   transition:opacity .16s ease,transform .16s ease!important;
 }
 
 /* Reserve real grid space for the artwork so it never sits underneath the bubble. */
-#lesson .question-frame .deen-character-question-row.deen-companion-runtime-row{
-  grid-template-columns:96px minmax(0,1fr)!important;
-  gap:8px!important;
-  align-items:center!important;
-  overflow:visible!important;
-}
-#lesson .question-frame .deen-character-question-row.deen-companion-runtime-row[data-companion-animal="lion"]{
-  grid-template-columns:118px minmax(0,1fr)!important;
-}
-#lesson .question-frame .deen-character-question-row.deen-companion-runtime-row[data-companion-animal="wolf"],
-#lesson .question-frame .deen-character-question-row.deen-companion-runtime-row[data-companion-animal="cat"]{
-  grid-template-columns:104px minmax(0,1fr)!important;
-}
-#lesson .question-frame .deen-character-question-row.deen-companion-runtime-row[data-companion-animal="turtle"]{
-  grid-template-columns:100px minmax(0,1fr)!important;
-}
-#lesson .question-frame .deen-character-question-row.deen-companion-runtime-row[data-companion-animal="eagle"],
-#lesson .question-frame .deen-character-question-row.deen-companion-runtime-row[data-companion-animal="owl"]{
-  grid-template-columns:92px minmax(0,1fr)!important;
-}
 
 /* Per-animal art sizing. */
-#lesson .question-frame .deen-character-question-avatar[data-animal="lion"].deen-companion-runtime-ready{
-  width:118px!important;
-  min-width:118px!important;
-  height:132px!important;
-}
-#lesson .question-frame .deen-character-question-avatar[data-animal="lion"] .deen-companion-runtime-img{
-  width:136px!important;
-  height:132px!important;
-}
-#lesson .question-frame .deen-character-question-avatar[data-animal="wolf"].deen-companion-runtime-ready,
-#lesson .question-frame .deen-character-question-avatar[data-animal="cat"].deen-companion-runtime-ready{
-  width:104px!important;
-  min-width:104px!important;
-  height:126px!important;
-}
-#lesson .question-frame .deen-character-question-avatar[data-animal="wolf"] .deen-companion-runtime-img,
-#lesson .question-frame .deen-character-question-avatar[data-animal="cat"] .deen-companion-runtime-img{
-  width:124px!important;
-  height:126px!important;
-}
-#lesson .question-frame .deen-character-question-avatar[data-animal="turtle"].deen-companion-runtime-ready{
-  width:100px!important;
-  min-width:100px!important;
-  height:120px!important;
-}
-#lesson .question-frame .deen-character-question-avatar[data-animal="turtle"] .deen-companion-runtime-img{
-  width:118px!important;
-  height:120px!important;
-}
-#lesson .question-frame .deen-character-question-avatar[data-animal="eagle"].deen-companion-runtime-ready,
-#lesson .question-frame .deen-character-question-avatar[data-animal="owl"].deen-companion-runtime-ready{
-  width:92px!important;
-  min-width:92px!important;
-  height:120px!important;
-}
-#lesson .question-frame .deen-character-question-avatar[data-animal="eagle"] .deen-companion-runtime-img,
-#lesson .question-frame .deen-character-question-avatar[data-animal="owl"] .deen-companion-runtime-img{
-  width:108px!important;
-  height:120px!important;
-}
 
 #lesson .question-frame .deen-character-question-avatar[data-deen-companion-mood="correct"] .deen-companion-runtime-img{
   animation:deenCompanionCorrect .42s cubic-bezier(.2,.9,.2,1) both;
@@ -871,25 +575,6 @@
   #lesson .question-frame .deen-companion-runtime-img{
     width:98px!important;
     height:110px!important;
-  }
-  #lesson .question-frame .deen-character-question-row.deen-companion-runtime-row[data-companion-animal="lion"]{
-    grid-template-columns:104px minmax(0,1fr)!important;
-  }
-  #lesson .question-frame .deen-character-question-avatar[data-animal="lion"].deen-companion-runtime-ready{
-    width:104px!important;
-    min-width:104px!important;
-    height:120px!important;
-  }
-  #lesson .question-frame .deen-character-question-avatar[data-animal="lion"] .deen-companion-runtime-img{
-    width:120px!important;
-    height:120px!important;
-  }
-  #lesson .question-frame .deen-character-question-row.deen-companion-runtime-row[data-companion-animal="wolf"],
-  #lesson .question-frame .deen-character-question-row.deen-companion-runtime-row[data-companion-animal="cat"]{
-    grid-template-columns:92px minmax(0,1fr)!important;
-  }
-  #lesson .question-frame .deen-character-question-row.deen-companion-runtime-row[data-companion-animal="turtle"]{
-    grid-template-columns:90px minmax(0,1fr)!important;
   }
 }
 
@@ -1268,3 +953,303 @@
      image:!!frame()?.querySelector('.deen-companion-runtime-img'),
      animal:frame()?.querySelector('.deen-character-question-avatar')?.dataset?.animal||null,
      mood:desiredMood(),
+     repairCount,
+     polling:false
+   })
+ };
+})();
+</script>
+
+
+
+<!-- DEEN v9.9.39 — Complete six-animal companion pack -->
+<script id="deen-v9939-all-companions-js">
+(()=>{
+ if(window.__deenV9939AllCompanions)return;
+ window.__deenV9939AllCompanions=true;
+
+ const VERSION='9.9.40-LION-ASSET-FIX';
+ const ANIMALS=['lion','wolf','owl','turtle','eagle','cat'];
+
+ function apply(){
+   try{window.DEEN_COMPANION_ASSETS?.preload?.()}catch(_){}
+   try{window.DEEN_COMPANION_LOCK?.apply?.()}catch(_){}
+ }
+
+ window.DEEN_ALL_COMPANIONS={
+   version:VERSION,
+   animals:[...ANIMALS],
+   states:['lesson_idle','correct','try_again','celebrate','avatar'],
+   apply,
+   snapshot:()=>({
+     selected:window.DEEN_COMPANION_ASSETS?.selected?.()||null,
+     animal:document.querySelector('#lesson .deen-character-question-avatar')?.dataset?.animal||null,
+     mood:document.querySelector('#lesson .deen-character-question-avatar')?.dataset?.deenCompanionMood||null,
+     image:document.querySelector('#lesson .deen-companion-runtime-img')?.getAttribute('src')||null
+   })
+ };
+
+ [120,420,900,1600].forEach(ms=>setTimeout(apply,ms));
+})();
+</script>
+
+
+
+<!-- DEEN v9.9.41 — Premium true/false + companion crop repair -->
+<style id="deen-v9941-boolean-screen-repair-css">
+#lesson .question-frame.deen-premium-boolean{
+  padding-top:66px!important;
+}
+#lesson .question-frame.deen-premium-boolean .v950-age-badge,
+#lesson .question-frame.deen-premium-boolean .v710-type-pill,
+#lesson .question-frame.deen-premium-boolean .question-type-pill,
+#lesson .question-frame.deen-premium-boolean .lesson-age-pill,
+#lesson .question-frame.deen-premium-boolean .v960-narration-bar,
+#lesson .question-frame.deen-premium-boolean .v960-narration-note,
+#lesson .question-frame.deen-premium-boolean .audio-panel{
+  display:none!important;
+}
+#lesson .question-frame.deen-premium-boolean .deen-character-question-row{
+  width:100%!important;
+  margin:clamp(28px,7vh,66px) 0 18px!important;
+  align-items:center!important;
+}
+#lesson .question-frame.deen-premium-boolean .deen-character-question-bubble{
+  min-height:108px!important;
+  padding:17px 48px 17px 18px!important;
+  border-radius:22px!important;
+  border:1.35px solid rgba(233,195,115,.76)!important;
+  background:linear-gradient(145deg,rgba(9,40,47,.96),rgba(6,30,39,.94))!important;
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.022),0 13px 30px rgba(0,0,0,.20)!important;
+}
+#lesson .question-frame.deen-premium-boolean .deen-character-question-bubble:before{
+  left:-7px!important;
+  top:38px!important;
+  width:13px!important;
+  height:13px!important;
+  background:rgba(8,37,45,.98)!important;
+  border-left:1.35px solid rgba(233,195,115,.76)!important;
+  border-bottom:1.35px solid rgba(233,195,115,.76)!important;
+}
+#lesson .question-frame.deen-premium-boolean .deen-character-question-text{
+  font-family:Georgia,"Times New Roman",serif!important;
+  font-size:clamp(16px,4.15vw,20px)!important;
+  line-height:1.27!important;
+  font-weight:700!important;
+  letter-spacing:-.12px!important;
+  overflow-wrap:normal!important;
+  word-break:normal!important;
+  hyphens:none!important;
+}
+#lesson .question-frame.deen-premium-boolean .deen-boolean-narration{
+  position:absolute!important;
+  right:10px!important;
+  top:50%!important;
+  transform:translateY(-50%)!important;
+  width:34px!important;
+  height:34px!important;
+  min-width:34px!important;
+  min-height:34px!important;
+  padding:0!important;
+  border-radius:50%!important;
+  display:grid!important;
+  place-items:center!important;
+  border:1px solid rgba(111,187,190,.42)!important;
+  background:rgba(10,44,53,.88)!important;
+  color:#8ee8d3!important;
+  box-shadow:none!important;
+  font-size:15px!important;
+}
+#lesson .question-frame.deen-premium-boolean #answerArea{
+  width:100%!important;
+  margin-top:0!important;
+}
+#lesson .question-frame.deen-premium-boolean #answerArea .options,
+#lesson .question-frame.deen-premium-boolean #answerArea .option-grid,
+#lesson .question-frame.deen-premium-boolean #answerArea .template-options{
+  gap:10px!important;
+}
+#lesson .question-frame.deen-premium-boolean .template-action{
+  width:100%!important;
+  min-height:56px!important;
+  margin-top:14px!important;
+  border-radius:18px!important;
+}
+@media(max-width:420px){
+  #lesson .question-frame.deen-premium-boolean .deen-character-question-row{
+    margin-top:clamp(18px,5vh,42px)!important;
+  }
+  #lesson .question-frame.deen-premium-boolean .deen-character-question-bubble{
+    min-height:102px!important;
+    padding:15px 44px 15px 16px!important;
+  }
+}
+</style>
+
+<script id="deen-v9941-boolean-screen-repair-js">
+(()=>{
+ if(window.__deenV9941BooleanRepair)return;
+ window.__deenV9941BooleanRepair=true;
+
+ const VERSION='9.9.41-BOOLEAN-SCREEN-REPAIR';
+ const qNow=()=>session?.questions?.[session?.index]||null;
+ const frame=()=>document.querySelector('#lesson .question-frame');
+
+ function isBoolean(q){
+   return String(q?.activity_type||q?.question_type||q?.type||'').toLowerCase()==='true_false';
+ }
+
+ function mountBubbleAudio(f){
+   const bubble=f.querySelector('.deen-character-question-bubble');
+   if(!bubble||bubble.querySelector('.deen-boolean-narration'))return;
+   const button=document.createElement('button');
+   button.type='button';
+   button.className='deen-character-question-audio deen-boolean-narration';
+   button.textContent='🔊';
+   button.setAttribute('aria-label',window.DEEN_ARABIC_UI?.active?.()?'استمع إلى السؤال':'Soruyu dinle');
+   button.title=window.DEEN_ARABIC_UI?.active?.()?'استمع إلى السؤال':'Soruyu dinle';
+   button.onclick=e=>{
+     e.preventDefault();
+     e.stopPropagation();
+     try{window.DEEN_NARRATION?.speakQuestion?.()}catch(_){}
+   };
+   bubble.appendChild(button);
+ }
+
+ function apply(){
+   const f=frame(),q=qNow();
+   if(!f)return;
+
+   if(!isBoolean(q)){
+     f.classList.remove('deen-premium-boolean');
+     return;
+   }
+
+   f.classList.add('deen-premium-boolean');
+
+   /* Remove legacy age/type/narration chrome after old renderers re-inject it. */
+   [
+     '.v950-age-badge','.v710-type-pill','.question-type-pill','.lesson-age-pill',
+     '.v960-narration-bar','.v960-narration-note','.audio-panel'
+   ].forEach(sel=>f.querySelectorAll(sel).forEach(el=>el.style.setProperty('display','none','important')));
+
+   mountBubbleAudio(f);
+
+   const action=f.querySelector('.template-action');
+   if(action && /kararını\s+kilitle/i.test(action.textContent||'')) action.textContent='Kontrol Et';
+
+   try{window.DEEN_COMPANION_ASSETS?.renderLesson?.('lesson_idle')}catch(_){}
+   try{window.DEEN_COMPANION_LOCK?.apply?.()}catch(_){}
+   try{window.DEEN_MOBILE_LESSON?.fit?.()}catch(_){}
+ }
+
+ document.addEventListener('deen:question-rendered',event=>{
+  if(!window.DEEN_RUNTIME_SCHEDULE?.question?.('v9941',event?.detail,apply,{"raf":true,"delays":[70,180,420,850]}))apply();
+ });
+ document.addEventListener('deen:question-graded',event=>{
+  if(!window.DEEN_RUNTIME_SCHEDULE?.question?.('v9941',event?.detail,apply,{"raf":false,"delays":[90]}))apply();
+ });
+
+ window.DEEN_BOOLEAN_SCREEN_REPAIR={
+   version:VERSION,
+   apply,
+   snapshot:()=>({
+     active:!!frame()?.classList.contains('deen-premium-boolean'),
+     type:qNow()?.activity_type||null,
+     animal:frame()?.querySelector('.deen-character-question-avatar')?.dataset?.animal||null,
+     image:!!frame()?.querySelector('.deen-companion-runtime-img'),
+     legacyNarration:!!frame()?.querySelector('.v960-narration-bar:not([style*="display: none"])')
+   })
+ };
+
+ [250,650,1200].forEach(ms=>setTimeout(apply,ms));
+})();
+</script>
+
+
+
+<!-- DEEN v9.9.42 — Per-animal visual polish -->
+<style id="deen-v9942-companion-polish-css">
+/*
+  Final visual normalization for the six selectable companions.
+  Positioning uses width/height/top/left instead of transform so the
+  correct/try-again/celebrate transform animations stay intact.
+*/
+
+/* Lion — wide silhouette, keep the full robe/body visible. */
+#lesson .question-frame .deen-character-question-avatar[data-animal="lion"].deen-companion-runtime-ready{
+  width:124px!important;
+  min-width:124px!important;
+  height:136px!important;
+}
+
+/* Wolf — slightly wider than the bird companions. */
+#lesson .question-frame .deen-character-question-avatar[data-animal="wolf"].deen-companion-runtime-ready{
+  width:108px!important;
+  min-width:108px!important;
+  height:128px!important;
+}
+
+/* Owl + eagle — lift them slightly so faces align with question text. */
+#lesson .question-frame .deen-character-question-avatar[data-animal="owl"].deen-companion-runtime-ready,
+#lesson .question-frame .deen-character-question-avatar[data-animal="eagle"].deen-companion-runtime-ready{
+  width:96px!important;
+  min-width:96px!important;
+  height:124px!important;
+}
+
+/* Turtle — lower centre of gravity. */
+#lesson .question-frame .deen-character-question-avatar[data-animal="turtle"].deen-companion-runtime-ready{
+  width:102px!important;
+  min-width:102px!important;
+  height:122px!important;
+}
+
+/* Cat — was visually too small on 390–420 px phones; enlarge it. */
+#lesson .question-frame .deen-character-question-avatar[data-animal="cat"].deen-companion-runtime-ready{
+  width:110px!important;
+  min-width:110px!important;
+  height:130px!important;
+}
+
+/* Mobile tuning: preserve enough bubble width while keeping companions prominent. */
+@media(max-width:420px){
+  #lesson .question-frame .deen-character-question-row.deen-companion-runtime-row[data-companion-animal="lion"]{
+    grid-template-columns:108px minmax(0,1fr)!important;
+  }
+  #lesson .question-frame .deen-character-question-avatar[data-animal="lion"].deen-companion-runtime-ready{
+    width:108px!important;
+    min-width:108px!important;
+    height:124px!important;
+  }
+
+  #lesson .question-frame .deen-character-question-row.deen-companion-runtime-row[data-companion-animal="wolf"]{
+    grid-template-columns:96px minmax(0,1fr)!important;
+  }
+  #lesson .question-frame .deen-character-question-avatar[data-animal="wolf"].deen-companion-runtime-ready{
+    width:96px!important;
+    min-width:96px!important;
+    height:118px!important;
+  }
+
+  #lesson .question-frame .deen-character-question-row.deen-companion-runtime-row[data-companion-animal="owl"],
+  #lesson .question-frame .deen-character-question-row.deen-companion-runtime-row[data-companion-animal="eagle"]{
+    grid-template-columns:88px minmax(0,1fr)!important;
+  }
+  #lesson .question-frame .deen-character-question-avatar[data-animal="owl"].deen-companion-runtime-ready,
+  #lesson .question-frame .deen-character-question-avatar[data-animal="eagle"].deen-companion-runtime-ready{
+    width:88px!important;
+    min-width:88px!important;
+    height:116px!important;
+  }
+
+  #lesson .question-frame .deen-character-question-row.deen-companion-runtime-row[data-companion-animal="turtle"]{
+    grid-template-columns:92px minmax(0,1fr)!important;
+  }
+  #lesson .question-frame .deen-character-question-avatar[data-animal="turtle"].deen-companion-runtime-ready{
+    width:92px!important;
+    min-width:92px!important;
+    height:114px!important;
+  }
+
+  #lesson .question-frame .deen-character-question-row.deen-companion-runtime-row[data-companion-animal="cat"]{

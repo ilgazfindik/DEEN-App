@@ -1,16 +1,6 @@
 
 /* Stop treating the companion like a badge. Make it read as a character beside the speech bubble. */
-#lesson .question-frame.deen-premium-fill .deen-character-question-row{
-  grid-template-columns:74px minmax(0,1fr)!important;
-  gap:7px!important;
-  align-items:center!important;
-  min-height:104px!important;
-  margin:0 0 15px!important;
-}
 #lesson .question-frame.deen-premium-fill .deen-character-question-avatar.v998-companion-hero{
-  width:74px!important;
-  height:96px!important;
-  min-width:74px!important;
   display:grid!important;
   place-items:center!important;
   position:relative!important;
@@ -55,43 +45,16 @@
 }
 
 /* Give the bubble a calmer, less cramped proportion. */
-#lesson .question-frame.deen-premium-fill .deen-character-question-bubble{
-  min-height:94px!important;
-  padding:14px 39px 14px 17px!important;
-  border-radius:20px!important;
-}
 #lesson .question-frame.deen-premium-fill .deen-character-question-bubble:before{
   left:-7px!important;
   top:33px!important;
 }
 #lesson .question-frame.deen-premium-fill .deen-character-question-text{
-  font-size:17px!important;
-  line-height:1.28!important;
-  font-weight:600!important;
-  letter-spacing:-.05px!important;
   text-wrap:pretty!important;
 }
 
 /* Keep the answer stack visually quiet and consistent. */
-#lesson .question-frame.deen-premium-fill .v710-word-chip{
-  min-height:48px!important;
-  border-radius:15px!important;
-  font-size:16px!important;
-}
-#lesson .question-frame.deen-premium-fill .v710-word-bank + .template-action{
-  min-height:53px!important;
-  border-radius:16px!important;
-}
 @media(max-width:420px){
-  #lesson .question-frame.deen-premium-fill .deen-character-question-row{
-    grid-template-columns:68px minmax(0,1fr)!important;
-    gap:6px!important;
-  }
-  #lesson .question-frame.deen-premium-fill .deen-character-question-avatar.v998-companion-hero{
-    width:68px!important;
-    min-width:68px!important;
-    height:90px!important;
-  }
   #lesson .question-frame.deen-premium-fill .v9926-mascot,
   #lesson .question-frame.deen-premium-fill .v9925-mascot-medallion{
     width:68px!important;
@@ -100,8 +63,5 @@
   #lesson .question-frame.deen-premium-fill .v9926-mascot-glyph,
   #lesson .question-frame.deen-premium-fill .v9925-mascot-glyph{
     font-size:53px!important;
-  }
-  #lesson .question-frame.deen-premium-fill .deen-character-question-text{
-    font-size:16.5px!important;
   }
 }

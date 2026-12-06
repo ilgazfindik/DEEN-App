@@ -322,9 +322,3 @@ function renderQuestion(){
      const badge=document.createElement('span');badge.className='option-badge';badge.textContent=letters[idx]||String(idx+1);
      const label=document.createElement('span');label.className='option-label';label.textContent=opt;
      b.appendChild(badge);
-     if((wrap.classList.contains('grid') || useCardGrid) && !useTF){
-        const icon=document.createElement('span');icon.className='option-icon';icon.textContent=optionVisualSymbol(opt);b.appendChild(icon);
-     }
-     b.appendChild(label);
-     b.onclick=()=>{if(document.getElementById('feedback').classList.contains('show'))return;wrap.querySelectorAll('.option').forEach(x=>x.classList.remove('selected'));b.classList.add('selected');currentChoiceSelection={value:opt,button:b};cta.disabled=false;cta.textContent='Kontrol Et'};
-     wrap.appendChild(b);

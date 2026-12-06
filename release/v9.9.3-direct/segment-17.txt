@@ -1,3 +1,28 @@
+      {key:'concept_check',title:'Kavram Kontrolü',goal:'Farklı soru biçimleriyle anlayışını doğrula.',types:['multiple_choice','matching','fill_blank','error_spotting','scenario','true_false'],cog:['recall','application','recognition'],dif:['medium','hard'],target:5,accent:'#e1c47c'}
+    ],
+    apply:[
+      {key:'guided_apply',title:'Duruma Uyarla',goal:'Öğrendiğin ilkeyi basit bir duruma uygula.',types:['scenario','multiple_choice','true_false'],cog:['application','recognition'],dif:['easy','medium'],target:5,accent:'#63d7ba'},
+      {key:'decision',title:'Doğru Kararı Ver',goal:'Günlük bir durumda en doğru yaklaşımı seç.',types:['scenario','multiple_choice','error_spotting'],cog:['application'],dif:['medium','easy'],target:5,accent:'#55cfae'},
+      {key:'error',title:'Hatayı Yakala',goal:'Yanlış genellemeyi veya hatalı uygulamayı fark et.',types:['error_spotting','scenario','true_false','multiple_choice'],cog:['application','recall'],dif:['medium','hard'],target:5,accent:'#e0b96f'},
+      {key:'mixed_apply',title:'Karma Uygulama',goal:'Farklı durumlarda bilgiyi bağımsız kullan.',types:['scenario','error_spotting','multiple_choice','fill_blank','matching'],cog:['application','recall'],dif:['medium','hard'],target:5,accent:'#e2c47d'}
+    ],
+    recall3:[
+      {key:'active_recall',title:'Aktif Hatırlama',goal:'Cevabı görmeden bilgiyi zihninden geri çağır.',types:['progressive_recall','fill_blank','missing_item','true_false'],cog:['recall'],dif:['medium','easy'],target:6,accent:'#6bcfda'},
+      {key:'weak_spots',title:'Zayıf Noktalar',goal:'Yanlış yaptığın ve karıştırdığın kavramları güçlendir.',types:['error_spotting','scenario','multiple_choice','fill_blank','matching'],cog:['recall','application'],dif:['medium','hard'],target:6,accent:'#d8ad71',adaptive:true},
+      {key:'mastery_rehearsal',title:'Ustalık Provası',goal:'Challenge öncesi karma ve daha zor bir prova yap.',types:['scenario','error_spotting','progressive_recall','multiple_choice','matching','fill_blank'],cog:['recall','application'],dif:['medium','hard'],target:6,accent:'#e5cf87',adaptive:true}
+    ],
+    recall4:[
+      {key:'active_recall',title:'Aktif Hatırlama',goal:'Temel yapıyı ipucusuz geri çağır.',types:['progressive_recall','fill_blank','next_word','missing_item'],cog:['recall'],dif:['easy','medium'],target:5,accent:'#6bcfda'},
+      {key:'structure',title:'Sırayı Kur',goal:'Öğrendiklerini doğru sıra ve yapı içinde hatırla.',types:['build_sequence','next_word','matching','fill_blank'],cog:['recall','application'],dif:['easy','medium'],target:5,accent:'#75cbd2'},
+      {key:'weak_spots',title:'Zayıf Noktalar',goal:'Karıştırdığın yerleri hedefli tekrar ile güçlendir.',types:['error_spotting','scenario','multiple_choice','progressive_recall'],cog:['recall','application'],dif:['medium','hard'],target:5,accent:'#d8ad71',adaptive:true},
+      {key:'mastery_rehearsal',title:'Ustalık Provası',goal:'Challenge öncesi tüm yapıyı karma biçimde kullan.',types:['scenario','error_spotting','build_sequence','progressive_recall','multiple_choice','matching'],cog:['application','recall'],dif:['medium','hard'],target:6,accent:'#e5cf87',adaptive:true}
+    ],
+    listen:[
+      {key:'listen_recognize',title:'Sesi Tanı',goal:'Resmî kaydı dinleyerek doğru ifadeyi tanı.',types:['listening_select','multiple_choice','true_false'],cog:['recognition'],dif:['easy','medium'],target:4,accent:'#66d5e6',audio:true},
+      {key:'listen_meaning',title:'Anlamı Seç',goal:'Dinlediğin ifadenin anlamını doğru seçenekle eşleştir.',types:['listening_meaning','listening_select','multiple_choice'],cog:['recognition','recall'],dif:['easy','medium'],target:4,accent:'#70cadf',audio:true},
+      {key:'listen_retrieve',title:'Dinle ve Hatırla',goal:'Dinledikten sonra ifadeyi ve anlamını geri çağır.',types:['listening_meaning','listening_select','fill_blank','multiple_choice'],cog:['recall','application'],dif:['medium','hard'],target:4,accent:'#dfc979',audio:true}
+    ],
+    mastery:[
       {key:'mastery',title:'Ünite Challenge',goal:'Ünitenin temel kavramlarını farklı soru biçimleriyle ustalık seviyesinde kullan.',types:['scenario','error_spotting','progressive_recall','multiple_choice','matching','fill_blank','true_false','build_sequence'],cog:['application','recall','recognition'],dif:['hard','medium','easy'],target:10,accent:'#e8cf78',adaptive:true,challenge:true}
     ]
   };
@@ -540,42 +565,3 @@
 <style id="deen-v633-retention-css">
 /* DEEN v6.3.3 — durable review memory + mini-lesson debrief. */
 .v633-debrief{margin-top:12px;border:1px solid rgba(104,205,188,.24);background:linear-gradient(180deg,rgba(8,39,47,.82),rgba(7,28,36,.9));border-radius:16px;padding:12px;text-align:left}
-.v633-debrief .head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:9px}.v633-debrief .head b{font-size:11px;color:#e9f4f2}.v633-debrief .head span{font-size:7px;letter-spacing:1px;color:#d9c27d;font-weight:900}
-.v633-debrief-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}.v633-debrief-grid>div{border:1px solid rgba(79,119,130,.34);border-radius:12px;padding:8px 6px;background:rgba(5,26,34,.72);text-align:center}.v633-debrief-grid strong{display:block;font-size:13px;color:#f1f6f4}.v633-debrief-grid small{display:block;margin-top:3px;font-size:7px;color:#8fa6ac;letter-spacing:.45px}
-.v633-debrief p{margin:9px 0 0;font-size:9px;line-height:1.45;color:#b8cccf}.v633-debrief .next{color:#e2c97f}
-@media(max-width:390px){.v633-debrief{padding:10px}.v633-debrief-grid{gap:5px}.v633-debrief-grid>div{padding:7px 4px}.v633-debrief-grid strong{font-size:12px}}
-</style>
-<script id="deen-v633-retention-js">
-(() => {
-  if(window.__deenV633RetentionApplied)return;
-  window.__deenV633RetentionApplied=true;
-  window.DEEN_RETENTION_SCHEDULER_VERSION='6.3.3';
-  window.DEEN_V633={version:'6.3.3',stateVersion:10};
-  const clone633=x=>{try{return JSON.parse(JSON.stringify(x))}catch(e){return x}};
-  function ensureTelemetry(){
-    state.pedagogyTelemetry=state.pedagogyTelemetry&&typeof state.pedagogyTelemetry==='object'?state.pedagogyTelemetry:{};
-    state.pedagogyTelemetry.version='6.3.3';
-    state.pedagogyTelemetry.lessons=state.pedagogyTelemetry.lessons&&typeof state.pedagogyTelemetry.lessons==='object'?state.pedagogyTelemetry.lessons:{};
-    return state.pedagogyTelemetry;
-  }
-  function counts(items,key){return (items||[]).reduce((m,q)=>{const k=q?.[key]||'unknown';m[k]=(m[k]||0)+1;return m},{})}
-  function scheduleSummary(s){
-    const ids=(s?.questions||[]).map(q=>q.id),now=Date.now();let durable=0,dueSoon=0;
-    for(const id of ids){const r=state.reviewSchedule?.[id];if(!r)continue;if(Number(r.stability)>0&&Number(r.nextReview)>Number(r.lastSeen))durable++;if(Number(r.nextReview)>now&&Number(r.nextReview)<=now+DAY)dueSoon++}
-    return {durable,dueSoon};
-  }
-  function record(s,pct){
-    if(!s?.macroStage)return null;const t=ensureTelemetry(),key=`${s.macroId}:L${s.lessonNo}`,prev=t.lessons[key]||{},responses=Array.isArray(s.v5responses)?s.v5responses:[];
-    const row={macroId:s.macroId,unit:s.stage?.unit||null,role:s.macroRole,lessonNo:s.lessonNo,profileKey:s.pedagogyProfile?.key||null,profileTitle:s.pedagogyProfile?.title||null,attempts:(Number(prev.attempts)||0)+1,lastScore:pct,lastAt:Date.now(),questionIds:(s.questions||[]).map(q=>q.id),wrongIds:responses.filter(r=>!r.correct).map(r=>r.id),activityCounts:counts(s.questions,'activity_type'),cognitiveCounts:counts(s.questions,'cognitive_level'),difficultyCounts:counts(s.questions,'difficulty'),review:scheduleSummary(s)};
-    t.lessons[key]=row;const keys=Object.keys(t.lessons);if(keys.length>225)keys.sort((a,b)=>(t.lessons[a]?.lastAt||0)-(t.lessons[b]?.lastAt||0)).slice(0,keys.length-225).forEach(k=>delete t.lessons[k]);return row;
-  }
-  function debrief(s,row){
-    const host=document.getElementById('v5ResultExtra');if(!host||!s?.macroStage||!row)return;host.querySelector('.v633-debrief')?.remove();
-    const d=s.macroDef,m=window.DEEN_FIVE_STAGE?.meta?.(d.id),passed=row.lastScore>=70,nextNo=Math.min(d.lessons,(Number(m?.completedLessons)||0)+1),next=window.DEEN_PEDAGOGY?.profile?.(d.id,nextNo),types=Object.keys(row.activityCounts||{}).filter(k=>k!=='unknown').length,wrong=row.wrongIds.length;
-    const box=document.createElement('div');box.className='v633-debrief';box.innerHTML=`<div class="head"><b>${esc(row.profileTitle||'Mini ders')} · öğrenme özeti</b><span>HAFIZA PLANI AKTİF</span></div><div class="v633-debrief-grid"><div><strong>${types}</strong><small>ETKİNLİK TÜRÜ</small></div><div><strong>${wrong}</strong><small>TEKRAR ÖNCELİĞİ</small></div><div><strong>${row.review.durable}/${row.questionIds.length}</strong><small>KALICI PLAN</small></div></div><p>${passed?(m?.completedLessons>=d.lessons?'Bu macro aşama tamamlandı; bir sonraki düğüm artık açılabilir.':`Sıradaki mini ders: <span class="next">${esc(next?.title||'sonraki adım')}</span>.`):'Aynı atanmış soru seti korunur; tekrar denemesi yeni first-pass içeriği tüketmez.'}</p>`;host.append(box);
-  }
-  let v633PendingResult=null;
-  document.addEventListener('deen:lesson-result-before',e=>{
-    const s=e?.detail?.session;
-    if(!s?.macroStage){v633PendingResult=null;return}
-    const total=s.questions?.length||0;

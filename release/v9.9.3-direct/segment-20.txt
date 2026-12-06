@@ -1,3 +1,41 @@
+  function openReward(kind){
+    closeExisting(); const st=status(),c=safe(kind==='weekly'?st.weeklyChest:st.dailyChest),m=meta(kind,c),claimed=!!c.claimed,ready=!!c.ready,next=nextTarget(kind);
+    const d=document.createElement('dialog');d.className='v670-reward';d.setAttribute('aria-labelledby','v670Title');
+    d.innerHTML=`<div class="v670-card ${m.medium?'medium':''} ${claimed?'claimed opened':''}"><div class="v670-glow"></div><div class="v670-rings"></div><button class="v670-close" aria-label="Kapat">×</button><div class="v670-tier">${m.tier}</div><h2 id="v670Title">${esc670(m.title)}</h2><p class="v670-sub">${esc670(m.sub)}</p><div class="v670-chest-stage"><div class="v670-rays"></div><div class="v670-chest"><div class="v670-chest-lid"></div><div class="v670-chest-base"></div><div class="v670-chest-band"></div><div class="v670-lock"></div></div><div class="v670-sparks"><i>✦</i><i>✦</i><i>✦</i><i>✦</i><i>✦</i><i>✦</i></div></div><div class="v670-progress"><div class="v670-progress-row"><span>${kind==='daily'?'Görev mühürleri':'Tamamlanmış günler'}</span><b>${esc670(m.progress)}</b></div><div class="v670-track"><i style="--pct:${m.pct}%"></i></div></div><button class="v670-open" ${(!ready||claimed)?'disabled':''}>${claimed?'DAHA ÖNCE AÇILDI':ready?'SANDIĞI AÇ':'SANDIK HENÜZ KİLİTLİ'}</button><div class="v670-reveal"><div class="v670-loot"></div><div class="v670-next"><div class="v670-next-icon">${esc670(next.icon)}</div><div><b>${esc670(next.title)}</b><small>${esc670(next.copy)}</small></div></div><button class="v670-continue">${next.action==='weekly'?'HAFTALIK SANDIĞA GEÇ':'YOLCULUĞA DÖN'}</button></div><div class="v670-safety">Ödül öğrenme ve hatırlama davranışına aittir; ibadetin kendisi puanlanmaz. Premium dini içeriği kilitlemez.</div></div>`;
+    document.getElementById('phone')?.append(d); d.showModal();
+    const card=d.querySelector('.v670-card'),open=d.querySelector('.v670-open'),reveal=d.querySelector('.v670-reveal'),loot=d.querySelector('.v670-loot'),cont=d.querySelector('.v670-continue'),x=d.querySelector('.v670-close');let busy=false;
+    const close=()=>{try{d.close()}catch(e){}d.remove()};x.onclick=close;d.oncancel=e=>{e.preventDefault();close()};
+    if(claimed){renderLoot(loot,rewardsFor(kind,c,null));reveal.style.display='block';reveal.style.opacity='1';reveal.style.transform='none'}
+    open.onclick=()=>{
+      if(busy||!ready||claimed)return;busy=true;open.disabled=true;open.textContent='AÇILIYOR…';
+      let res;try{res=kind==='daily'?BASE_CLAIM_DAILY?.():BASE_CLAIM_WEEKLY?.()}catch(e){res={claimed:false,error:String(e)}}
+      if(!res?.claimed){busy=false;open.textContent='TEKRAR DENE';open.disabled=false;return}
+      card.classList.add('opened');try{sound?.('unlock');DEENFeel?.haptic?.('complete')}catch(e){}if(!off())try{DEENFeel?.particles?.(d.querySelector('.v670-chest-stage'),8,'reward','gold',900)}catch(e){}
+      renderLoot(loot,rewardsFor(kind,c,res));
+      setTimeout(()=>{open.hidden=true;reveal.style.display='block';requestAnimationFrame(()=>{reveal.style.opacity='1';reveal.style.transform='none';cont.focus()})},off()?0:420);
+      try{state.rewardPresentationMeta={version:VERSION,lastReveal:{at:Date.now(),kind,reward:res.reward}};saveState()}catch(e){}
+    };
+    cont.onclick=()=>{const goWeekly=next.action==='weekly';close();if(goWeekly)setTimeout(()=>openReward('weekly'),50)};
+    return d;
+  }
+  if(window.DEEN_ECONOMY){
+    window.DEEN_ECONOMY.openDailyChest=()=>openReward('daily');
+    window.DEEN_ECONOMY.openWeeklyChest=()=>openReward('weekly');
+  }
+  document.addEventListener('deen:ceremony-opened',event=>{
+    const e=event?.detail?.event;
+    if(e?.type==='unit_complete'||e?.type==='section_complete')setTimeout(()=>{const d=document.querySelector('dialog.v623-ceremony[open]');if(!d)return;d.classList.add('v670-grand');const k=d.querySelector('.v623-kicker');if(k)k.dataset.v670Tier=e.type==='section_complete'?'USTALIK SANDIĞI':'BÜYÜK SANDIK';const note=d.querySelector('.v623-stage-note');if(note&&!/SIRADAKİ HEDEF/i.test(note.textContent||'')){const html=note.innerHTML.replace(/<b>Sıradaki adım:<\/b>/i,'<b>SIRADAKİ HEDEF:</b>');note.innerHTML=html}},0);
+  });
+  document.addEventListener('deen:profile-rendered',()=>{try{const f=document.querySelector('#profileScreenBody .v5-footer-note');if(f)f.innerHTML='DEEN 6.7.0 · Reward Presentation<br>XP ve Pırıltı yalnız öğrenme sistemini oyunlaştırır; ibadet puanlanmaz.'}catch(e){}});
+  window.DEEN_REWARD_PRESENTATION={version:VERSION,openDaily:()=>openReward('daily'),openWeekly:()=>openReward('weekly'),nextTarget:(kind='daily')=>nextTarget(kind),status:()=>({daily:safe(status().dailyChest),weekly:safe(status().weeklyChest),lastReveal:state.rewardPresentationMeta?.lastReveal||null})};
+  window.DEEN_REWARD_PRESENTATION_QA={version:VERSION,dialogState:()=>{const d=document.querySelector('dialog.v670-reward[open]');return d?{open:true,opened:d.querySelector('.v670-card')?.classList.contains('opened'),tier:d.querySelector('.v670-tier')?.textContent,title:d.querySelector('h2')?.textContent,loot:[...d.querySelectorAll('.v670-loot-item')].map(x=>x.textContent.trim()),next:d.querySelector('.v670-next b')?.textContent}: {open:false}},grandState:()=>{const d=document.querySelector('dialog.v623-ceremony[open]');return d?{open:true,unified:d.classList.contains('v670-grand'),tier:d.querySelector('.v623-kicker')?.dataset?.v670Tier||null,metric:d.querySelector('.v623-metric strong')?.textContent}: {open:false}}};
+  try{saveState()}catch(e){}
+})();
+</script>
+
+
+<style id="deen-v680-next-best-action-css">
+/* DEEN v6.8.0 — Session Start / End + Next-Best-Action Loop */
 .v680-nba{padding:19px 18px 17px!important;border-color:#4f7678!important;background:
  radial-gradient(circle at 88% 7%,rgba(238,210,143,.13),transparent 27%),
  linear-gradient(145deg,rgba(12,55,61,.99),rgba(7,31,40,.99))!important}
@@ -243,42 +281,3 @@ function renderHome(){
 .v710-case{border:1px solid #6f6650;background:radial-gradient(circle at 90% 0,rgba(236,201,117,.09),transparent 33%),#202f31;border-radius:18px;padding:15px;margin:2px 0 12px}.v710-case .tag{font-size:9px;letter-spacing:1.35px;font-weight:950;color:#e2c67e}.v710-case blockquote{margin:9px 0 0;font-size:15px;line-height:1.55;color:#f0eee6;font-weight:650}.v710-clues{display:grid;gap:9px}.v710-clue{width:100%;text-align:left;border:1px solid #536f79;background:#173640;color:#edf3f2;border-radius:14px;padding:13px 14px;font-size:14px;line-height:1.42;cursor:pointer;position:relative}.v710-clue:before{content:'⌕';display:inline-grid;place-items:center;width:28px;height:28px;margin-right:9px;border-radius:9px;background:#233f47;color:#d9c27e;font-weight:900}.v710-clue.selected{border-color:#d9bd6e;background:#3b3727}.v710-clue.correct{border-color:#82d6b1;background:#234b40}.v710-clue.wrong{border-color:#db8b91;background:#4b3037}
 .v710-story{border:1px solid #486773;background:linear-gradient(180deg,#132f39,#102832);border-radius:19px;padding:14px;margin:0 0 12px}.v710-story-top{display:flex;align-items:center;gap:10px;margin-bottom:11px}.v710-story-avatar{width:37px;height:37px;border-radius:12px;display:grid;place-items:center;border:1px solid #5e7d84;background:#24434b;color:#e2c47d;font-weight:950}.v710-story-top b{display:block;font-size:12px}.v710-story-top small{display:block;font-size:9px;color:#94afb6;margin-top:2px}.v710-story-text{font-size:15px;line-height:1.55;color:#edf3f1}.v710-decisions{display:grid;gap:9px}.v710-decision{border:1px solid #56747e;background:#173640;color:#eef4f2;border-radius:15px;padding:13px 14px;text-align:left;cursor:pointer;font-size:14px;line-height:1.42;min-height:54px}.v710-decision:before{content:'→';display:inline-block;margin-right:9px;color:#89d9c3}.v710-decision.selected{border-color:#8ce2cb;background:#285448}.v710-lock{margin-top:11px}.v710-branch-preview{display:none;margin:10px 0 0;padding:10px 12px;border-left:3px solid #d8bd75;background:#222f31;border-radius:0 12px 12px 0;color:#cddadc;font-size:12px;line-height:1.45}.v710-branch-preview.show{display:block}
 .v710-listen-shell{border:1px solid #476f78;background:#112e38;border-radius:18px;padding:12px;margin-bottom:11px}.v710-wave{height:34px;display:flex;align-items:center;justify-content:center;gap:3px;margin:3px 0 9px}.v710-wave i{display:block;width:3px;border-radius:99px;background:#71d7ca;opacity:.72;animation:v710wave 1.2s ease-in-out infinite}.v710-wave i:nth-child(2n){animation-delay:-.35s}.v710-wave i:nth-child(3n){animation-delay:-.7s}.v710-listen-options{display:grid;grid-template-columns:1fr 1fr;gap:9px}.v710-listen-option{border:1px solid #54727b;background:#173741;color:#eef4f3;border-radius:15px;min-height:68px;padding:11px;font-size:13px;line-height:1.35;font-weight:700;cursor:pointer}.v710-listen-option.selected{border-color:#87dfc8;background:#285448}.v710-listen-option.correct{border-color:#83d6b2;background:#234b40}.v710-listen-option.wrong{border-color:#dc8d92;background:#4a3037}
-.v710-rapid{border:1px solid #4c7079;background:#122f38;border-radius:18px;padding:13px;margin-bottom:11px}.v710-rapid-top{display:flex;align-items:center;justify-content:space-between;gap:10px}.v710-rapid-top b{font-size:11px;letter-spacing:.8px;color:#a9e8d7}.v710-timer{font-variant-numeric:tabular-nums;color:#e3c67b;font-size:12px;font-weight:950}.v710-timer-bar{height:5px;border-radius:99px;background:#27444d;overflow:hidden;margin-top:9px}.v710-timer-bar i{display:block;height:100%;width:100%;background:#79d8c1;transform-origin:left;transition:width .1s linear}.v710-rapid.expired .v710-timer{color:#aebdc1}.v710-rapid.expired .v710-timer-bar i{background:#71858a}.v710-binary{display:grid;grid-template-columns:1fr 1fr;gap:10px}.v710-binary button{min-height:92px;border:1px solid #58747c;border-radius:18px;background:#173640;color:#f0f5f3;font-size:17px;font-weight:900;cursor:pointer}.v710-binary button:first-child:before{content:'✓';display:block;color:#84dfbc;font-size:23px;margin-bottom:6px}.v710-binary button:last-child:before{content:'×';display:block;color:#e8aaad;font-size:24px;margin-bottom:5px}.v710-binary button.selected{border-color:#d9bf75;background:#3d3928}.v710-binary button.correct{border-color:#82d6b1;background:#234b40}.v710-binary button.wrong{border-color:#dc8d92;background:#4b3037}
-.v710-type-pill{display:inline-flex;align-items:center;gap:6px;margin-bottom:8px;padding:6px 9px;border:1px solid #466872;border-radius:999px;background:#15323b;color:#a9d9cf;font-size:9px;font-weight:950;letter-spacing:.8px}.v710-type-pill:before{content:'✦';color:#d9bd72}
-@keyframes v710shake{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}@keyframes v710wave{0%,100%{height:8px}50%{height:28px}}
-.v5-reduce .v710-wave i{animation:none!important;height:15px!important}@media(prefers-reduced-motion:reduce){.v710-wave i{animation:none!important;height:15px!important}}
-@media(max-width:390px){.v710-match-card{font-size:11px;min-height:54px;padding:9px 7px}.v710-listen-options{grid-template-columns:1fr}.v710-binary button{min-height:78px}.v710-story-text{font-size:14px}.v710-clue,.v710-decision{font-size:13px}}
-</style>
-<script id="deen-v710-interactive-engine-js">
-(() => {
- if(window.__deenV710Applied)return;window.__deenV710Applied=true;
- const VERSION='7.1.0',STATE_VERSION=18;
- window.DEEN_RELEASE_VERSION=VERSION;window.DEEN_INTERACTION_VERSION=VERSION;document.title='DEEN v7.1 — Interactive Question Engine';
- const safe=o=>o&&typeof o==='object'?o:{};
- function ensure710(){
-   if(!state||typeof state!=='object')return;
-   state.stateVersion=Math.max(STATE_VERSION,Number(state.stateVersion)||0);
-   const m=safe(state.interactionEngine);m.version=VERSION;m.renders=Number(m.renders)||0;m.answers=Number(m.answers)||0;m.byMode=safe(m.byMode);m.last=m.last&&typeof m.last==='object'?m.last:null;state.interactionEngine=m;
-   if(state.releaseCandidateMeta&&typeof state.releaseCandidateMeta==='object'){state.releaseCandidateMeta.featureFreeze=false;state.releaseCandidateMeta.version=VERSION;}
-   if(state.productPolicy&&typeof state.productPolicy==='object')state.productPolicy.version=VERSION;
- }
- function modeFor(q){
-   if(!q)return'fallback';
-   if(q.activity_type==='matching'&&Array.isArray(q.pairs))return'native_matching';
-   if(q.activity_type==='build_sequence'&&Array.isArray(q.items))return'word_builder';
-   if(q.activity_type==='error_spotting'&&Array.isArray(q.options_tr))return'bug_hunt';
-   if(q.activity_type==='scenario'&&Array.isArray(q.options_tr))return'branch_scenario';
-   if((q.activity_type==='listening_select'||q.activity_type==='listening_meaning')&&q.asset_requirement)return'listen_pick';
-   if(q.activity_type==='fill_blank'&&Array.isArray(q.options_tr))return'native_fill';
-   if(q.activity_type==='next_word')return'word_choice';
-   if((q.activity_type==='speed_review'||(session?.review&&q.activity_type==='true_false'))&&Array.isArray(q.options_tr)&&q.options_tr.length===2)return'rapid_recall';
-   if(q.activity_type==='true_false'&&Array.isArray(q.options_tr)&&q.options_tr.length===2)return'binary';
-   if(Array.isArray(q.options_tr))return'choice_cards';
-   return q.activity_type==='progressive_recall'?'typed_recall':'fallback';
- }
- function setMode(mode,q){const f=document.querySelector('.question-frame');if(f)f.dataset.v710Mode=mode;const meta=document.getElementById('qMeta'),type=document.getElementById('qType');const labels={drag_match:['SÜRÜKLE & EŞLEŞTİR','Bir kavramı açıklamasının üzerine sürükle. Dokunarak eşleştirme de çalışır.'],word_builder:['KELİME BLOKLARI','Parçaları doğru sıraya kur. İstersen dokun, istersen sürükle.'],bug_hunt:['HATA AVI','Şüpheli ifadeyi incele ve hatayı açıklayan ipucuna dokun.'],branch_scenario:['KARAR ANI','Durumu oku, bir yol seç ve kararını kilitle.'],listen_pick:['DİNLE & SEÇ','Yalnız doğrulanmış kaydı dinleyip doğru kartı seç.'],word_choice:['KELİME SEÇ','Eksik parçayı kelime bankasından tamamla.'],rapid_recall:['HIZLI HATIRLAMA','Daha önce gördüğün bilgiyi hızlıca çağır. Süre dolsa da cevaplayabilirsin.'],binary:['HIZLI KONTROL','İki seçenekten birini seç.'],choice_cards:['CEVAP KARTLARI','Harf ezberleme yok; doğrudan anlamı olan kartı seç.'],typed_recall:['AKTİF HATIRLAMA','Cevabı seçenek görmeden kendin üret.']};if(labels[mode]){if(meta)meta.textContent=labels[mode][0];if(type)type.textContent=labels[mode][1]}
-   ensure710();state.interactionEngine.renders++;state.interactionEngine.byMode[mode]=(Number(state.interactionEngine.byMode[mode])||0)+1;state.interactionEngine.last={mode,questionId:q?.id||null,at:Date.now()};
- }
- function disableAll(root){root.querySelectorAll('button,input').forEach(x=>x.disabled=true)}
- function finishChoice(root,q,value,button){if(document.getElementById('feedback')?.classList.contains('show'))return;const ok=normalize(value)===normalize(q.correct_answer);root.querySelectorAll('[data-value]').forEach(el=>{if(normalize(el.dataset.value)===normalize(q.correct_answer))el.classList.add('correct');else if(el===button&&!ok)el.classList.add('wrong')});disableAll(root);completeQuestion(ok,q)}
- function actionButton(label='Kontrol Et'){const b=document.createElement('button');b.type='button';b.className='template-action';b.textContent=label;return b}

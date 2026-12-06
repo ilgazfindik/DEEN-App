@@ -1,4 +1,3 @@
-      redraw();
       return {memorized:false,nextAyah:next,nextLevel:session.targetLevel};
     }
     redraw();

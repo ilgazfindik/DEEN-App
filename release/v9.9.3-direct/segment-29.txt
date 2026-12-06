@@ -1,3 +1,11 @@
+
+<!-- DEEN v9.1.0 — U01-S01 Learning Loop -->
+<style id="deen-v910-learning-loop-css">
+.v910-phasebar{position:relative;z-index:2;margin:0 0 16px;padding:12px;border:1px solid rgba(135,211,188,.26);border-radius:16px;background:rgba(7,28,35,.58)}
+.v910-phase-copy{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:10px}.v910-phase-copy b{color:#a7ead5;font:900 11px/1 system-ui,sans-serif;letter-spacing:1.5px}.v910-phase-copy span{color:#b9ccce;font:650 11px/1.25 system-ui,sans-serif;text-align:right}
+.v910-phase-steps{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}.v910-phase-steps i{display:flex;align-items:center;justify-content:center;gap:5px;min-height:27px;border:1px solid #405c64;border-radius:999px;color:#879da3;font:800 8px/1 system-ui,sans-serif;letter-spacing:.55px;font-style:normal}.v910-phase-steps i span{display:grid;place-items:center;width:15px;height:15px;border-radius:50%;background:#29434b;color:#a9bcc0;font-size:8px}.v910-phase-steps i.done{border-color:#537d70;color:#92bfae}.v910-phase-steps i.done span{background:#376354;color:#cbe9dd}.v910-phase-steps i.active{border-color:#b8d9ca;background:#315e53;color:#e5f5ee}.v910-phase-steps i.active span{background:#d8eee4;color:#245045}
+.v910-overlay{position:absolute;z-index:160;inset:0;display:grid;place-items:center;padding:24px;background:rgba(3,14,20,.88);backdrop-filter:blur(9px);overflow:auto}.v910-card{width:min(100%,360px);padding:30px 24px 24px;border:1px solid #73998e;border-radius:34px 34px 20px 20px;background:radial-gradient(ellipse at 50% 0,rgba(79,139,119,.28),transparent 60%),linear-gradient(165deg,#17343d,#0c242e);box-shadow:0 22px 60px rgba(0,0,0,.42);text-align:center;color:#edf5f1}.v910-card.transition{border-color:#a89565;background:radial-gradient(ellipse at 50% 0,rgba(176,149,79,.22),transparent 60%),linear-gradient(165deg,#263936,#10242c)}.v910-card-mark{display:grid;place-items:center;width:58px;height:58px;margin:0 auto 18px;border:1px solid #79b49f;border-radius:50%;background:#214c42;color:#c8efdf;font-size:24px}.v910-card.transition .v910-card-mark{border-color:#bba86d;background:#4a452d;color:#f0d996}.v910-card-eyebrow{color:#9ed8c5;font:900 10px/1.2 system-ui,sans-serif;letter-spacing:1.6px}.v910-card.transition .v910-card-eyebrow{color:#d8c27f}.v910-card h2{margin:14px 0 12px;color:#f1efe5;font:500 27px/1.25 Georgia,serif}.v910-card p{margin:0;color:#c7d7d5;font:550 15px/1.65 system-ui,sans-serif}.v910-memory{margin:18px 0 0;padding:11px 13px;border:1px solid rgba(139,207,184,.2);border-radius:13px;background:rgba(43,94,78,.24);color:#bce7d7;font:750 12px/1.45 system-ui,sans-serif}.v910-card-button{width:100%;min-height:52px;margin-top:22px;padding:13px;border:1px solid #d8d2a8;border-radius:13px;background:linear-gradient(145deg,#eadcab,#c8af75);box-shadow:0 3px 0 #75674c;color:#393220;font:900 12px/1.3 system-ui,sans-serif;letter-spacing:.55px;cursor:pointer}
+.v910-result-summary{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:22px 0 8px;text-align:center}.v910-result-summary div{padding:14px 6px;border:1px solid #405d64;border-radius:14px;background:#16343d}.v910-result-summary div.mastered{border-color:#6e9d8e;background:#24483f}.v910-result-summary span,.v910-result-summary small{display:block}.v910-result-summary span{color:#a9bdc1;font:850 8px/1.25 system-ui,sans-serif;letter-spacing:.7px}.v910-result-summary strong{display:block;margin:7px 0 5px;color:#dcebe6;font:900 19px/1 system-ui,sans-serif}.v910-result-summary small{color:#96acb1;font:600 9px/1.35 system-ui,sans-serif}.v910-result-summary .mastered strong{color:#bfead9}
 @media(max-width:380px){.v910-overlay{padding:16px}.v910-card{padding:24px 18px 20px}.v910-card h2{font-size:24px}.v910-result-summary{gap:5px}.v910-result-summary div{padding:12px 4px}.v910-result-summary strong{font-size:17px}}
 @media(prefers-reduced-motion:reduce){.v910-overlay{backdrop-filter:none}}
 </style>
@@ -268,57 +276,3 @@
   if(window.__deenV940SpacedReview)return;window.__deenV940SpacedReview=true;
   const VERSION=config.version,BUILD=config.build,DAY=config.day,TARGETS=config.targets,CHECKPOINTS=config.checkpoints;
   const KEY='u01SpacedReviews',RETRY='__deenReviewRetry';let scheduled=0,started=0,completed=0,last=null;
-  const clone=value=>JSON.parse(JSON.stringify(value));
-  function getSession(){let value=null;try{value=session}catch(_){try{value=window.session}catch(__){}}return value}
-  function store(){if(!state[KEY]||typeof state[KEY]!=='object'||Array.isArray(state[KEY]))state[KEY]={};return state[KEY]}
-  function checkpointTemplate(key,learnedAt){const rule=CHECKPOINTS[key];return{key,label:rule.label,dueAt:learnedAt+rule.days*DAY,completedAt:null,firstCorrect:null,total:rule.positions.length,score:null}}
-  function normalize(){
-   const data=store();let changed=false;
-   for(const [stageId,entry] of Object.entries(data)){
-    if(!TARGETS.includes(stageId)||!entry||typeof entry!=='object'){delete data[stageId];changed=true;continue}
-    const learnedAt=Number(entry.learnedAt)||Date.now();entry.learnedAt=learnedAt;entry.stageId=stageId;entry.checkpoints=entry.checkpoints&&typeof entry.checkpoints==='object'?entry.checkpoints:{};
-    for(const key of Object.keys(CHECKPOINTS)){
-     const base=checkpointTemplate(key,learnedAt),current=entry.checkpoints[key];
-     entry.checkpoints[key]={...base,...(current&&typeof current==='object'?current:{})};
-     entry.checkpoints[key].dueAt=base.dueAt;entry.checkpoints[key].total=base.total;
-    }
-   }
-   return changed;
-  }
-  function stageQuestionIds(stageId){let questions=[];try{questions=typeof chooseQuestions==='function'?chooseQuestions(stageId):window.chooseQuestions?.(stageId)||[]}catch(_){}return[...new Set(questions.map(q=>String(q?.id||'')).filter(Boolean))]}
-  function syncQuestionSchedule(stageId,nextReview,lastSeen,stability){
-   if(!state.reviewSchedule||typeof state.reviewSchedule!=='object')state.reviewSchedule={};
-   for(const id of stageQuestionIds(stageId)){
-    const current=state.reviewSchedule[id]&&typeof state.reviewSchedule[id]==='object'?state.reviewSchedule[id]:{};
-    state.reviewSchedule[id]={lastSeen:Number(current.lastSeen)||Number(lastSeen)||0,correctCount:Number(current.correctCount)||0,wrongCount:Number(current.wrongCount)||0,nextReview:Number(nextReview)||0,stability:Number(stability)||0,recent:Array.isArray(current.recent)?current.recent.slice(-5):[],spacedReviewManaged:true,spacedReviewStage:stageId};
-   }
-  }
-  function scheduleStage(stageId,learnedAt=Date.now()){
-   if(!TARGETS.includes(stageId))return null;normalize();const data=store();
-   if(data[stageId])return clone(data[stageId]);
-   const at=Number(learnedAt)||Date.now();data[stageId]={version:VERSION,stageId,learnedAt:at,createdAt:Date.now(),checkpoints:{d1:checkpointTemplate('d1',at),d7:checkpointTemplate('d7',at)}};
-   syncQuestionSchedule(stageId,data[stageId].checkpoints.d1.dueAt,at,1);
-   scheduled++;last={type:'scheduled',stageId,at};try{saveState()}catch(_){}renderPanel();return clone(data[stageId]);
-  }
-  function migrateCompleted(){
-   normalize();let changed=false;
-   for(const stageId of TARGETS){
-    if(!state.completed?.includes(stageId)||store()[stageId])continue;
-    const history=[...(state.history||[])].reverse().find(item=>item?.stage===stageId&&!item?.review),at=Number(history?.at)||Date.now();scheduleStage(stageId,at);changed=true;
-   }
-   if(changed)try{saveState()}catch(_){}
-  }
-  function pending(now=Date.now()){
-   normalize();const rows=[];
-   for(const stageId of TARGETS){const entry=store()[stageId];if(!entry)continue;
-    for(const key of ['d1','d7']){const checkpoint=entry.checkpoints[key];if(checkpoint.completedAt)continue;rows.push({stageId,key,...clone(checkpoint),learnedAt:entry.learnedAt,due:checkpoint.dueAt<=now});break}
-   }
-   return rows.sort((a,b)=>a.dueAt-b.dueAt);
-  }
-  function due(now=Date.now()){return pending(now).filter(item=>item.due)}
-  function markComplete(stageId,key,firstCorrect,total,at=Date.now()){
-   normalize();const entry=store()[stageId],checkpoint=entry?.checkpoints?.[key];if(!checkpoint||checkpoint.completedAt)return checkpoint?clone(checkpoint):null;
-   const count=Math.max(0,Math.min(Number(total)||checkpoint.total,Number(firstCorrect)||0)),size=Math.max(1,Number(total)||checkpoint.total);
-   checkpoint.completedAt=Number(at)||Date.now();checkpoint.firstCorrect=count;checkpoint.total=size;checkpoint.score=Math.round(count/size*100);
-   if(key==='d1')syncQuestionSchedule(stageId,entry.checkpoints.d7.dueAt,checkpoint.completedAt,7);
-   else syncQuestionSchedule(stageId,checkpoint.completedAt+30*DAY,checkpoint.completedAt,30);

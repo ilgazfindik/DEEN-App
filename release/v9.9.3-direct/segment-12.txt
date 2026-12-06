@@ -1,3 +1,23 @@
+const DEENSound=(()=>{
+ let context=null,master=null,serial=0,variation=0,lastAt=-Infinity,lastKind='',unlocked=false;
+ const groups=new Set(),voices=new Set(),stats={contexts:0,played:0,oscillators:0,maxVoices:0};
+ const motifs={
+  correct:[[587.33,0,.12],[783.99,.075,.145]],correct2:[[622.25,0,.12],[830.61,.07,.15]],correct3:[[659.25,0,.11],[880,.065,.15]],
+  combo:[[659.25,0,.115],[880,.052,.14],[1046.5,.115,.115]],
+  combo3:[[659.25,0,.11],[880,.052,.135],[1046.5,.115,.11]],
+  combo5:[[698.46,0,.11],[932.33,.05,.14],[1108.73,.11,.13]],
+  combo7:[[783.99,0,.105],[987.77,.048,.135],[1174.66,.105,.14],[1318.51,.185,.115]],
+  wrong:[[246.94,0,.10],[196,.052,.12]],review:[[293.66,0,.15],[261.63,.105,.16]],click:[[420,0,.035]],
+  complete:[[392,0,.18],[523.25,.10,.18],[659.25,.22,.22]],
+  perfect:[[523.25,0,.17],[659.25,.10,.17],[783.99,.20,.20],[1046.5,.31,.24]],
+  unlock:[[440,0,.13],[587.33,.075,.14],[783.99,.15,.20]],
+  unit:[[392,0,.36],[493.88,.10,.35],[587.33,.20,.36],[783.99,.40,.42]],
+  section:[[392,0,.38],[523.25,.13,.36],[659.25,.26,.36],[783.99,.43,.44],[1046.5,.62,.40]],
+  gold:[[440,0,.34],[554.37,.11,.35],[659.25,.24,.38],[880,.40,.44],[1108.73,.61,.43]],
+  level:[[392,0,.15],[493.88,.09,.16],[659.25,.18,.18],[783.99,.29,.24]],
+  reward:[[523.25,0,.13],[698.46,.09,.19]]
+ };
+ function enabled(){return !!state.settings.sound&&!document.hidden}
  function ensure(){if(context)return context;const Audio=window.AudioContext||window.webkitAudioContext;if(!Audio)return null;context=new Audio();stats.contexts++;master=context.createGain();master.gain.value=.245;master.connect(context.destination);return context}
  function unlock(){if(!enabled())return;try{const c=ensure();if(!c)return;unlocked=true;if(c.state==='suspended')Promise.resolve(c.resume()).catch(()=>{})}catch(_){}}
  function release(group){if(group.released)return;group.released=true;clearTimeout(group.timer);for(const voice of group.voices){try{voice.o.onended=null;voice.o.stop();voice.o.disconnect();voice.g.disconnect()}catch(_){}voices.delete(voice)}group.voices.clear();try{group.gain.disconnect()}catch(_){}groups.delete(group)}
@@ -518,42 +538,3 @@ window.DEEN_GAMEPLAY_FEEL_VERSION='5.2.0';
       }
 
       // Never allow three identical interaction types consecutively when an alternative exists.
-      const last=ctx.out[ctx.out.length-1],prev=ctx.out[ctx.out.length-2];
-      if(last&&prev&&last.activity_type===prev.activity_type){
-        const alternate=candidates.filter(q=>q.activity_type!==last.activity_type);
-        if(alternate.length)candidates=alternate;
-      }
-
-      // Normal lesson replays strongly prefer unseen questions.
-      // Smart Review is allowed to intentionally repeat due/mistake items.
-      if(!ctx.reviewMode&&ctx.recent?.size){
-        const unseen=candidates.filter(q=>!ctx.recent.has(q.id));
-        if(unseen.length)candidates=unseen;
-      }
-
-      return weightedChoice(candidates,q=>Math.max(.01,weight(q))*this.fit(q,slot,ctx));
-    },
-    compose(stageId){
-      const target=stageId.endsWith('S07')?10:7;
-      const pool=poolFor(stageId).filter(q=>!audioBlocked(q)&&!deenRetired(q));
-      if(pool.length<target)return [];
-      const profile=this.profileFor(stageId);
-      const slots=this.slotProfiles(target,profile);
-      const ctx={
-        out:[],used:new Set(),recent:new Set(this.recent(stageId)),
-        typeCounts:{},conceptCounts:{},variantCounts:{},profile,reviewMode:false
-      };
-      const desiredDiversity=Math.min(target===10?5:3,new Set(pool.map(q=>q.activity_type)).size);
-      const hardAvailable=profile.challenge&&pool.some(q=>q.difficulty==='hard');
-      for(let si=0;si<slots.length;si++){
-        const slot={...slots[si]};
-        const distinct=Object.keys(ctx.typeCounts).length;
-        const remaining=slots.length-si;
-        const diversityNeeded=desiredDiversity-distinct;
-        if(diversityNeeded>=remaining)slot.newType=true;
-        if(hardAvailable&&si===slots.length-1&&!ctx.out.some(q=>q.difficulty==='hard'))slot.forceHard=true;
-
-        let q=this.pick(pool,slot,ctx);
-        if(!q)q=this.pick(pool,{newType:slot.newType,forceHard:slot.forceHard},ctx);
-        if(!q)break;
-        ctx.out.push(q);ctx.used.add(q.id);

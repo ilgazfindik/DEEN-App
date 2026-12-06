@@ -5,7 +5,7 @@
 .v994-animal-card .animal{font-size:45px;line-height:1.05}.v994-animal-card b{font-size:14px}.v994-animal-card small{font-size:10px;color:#9fb9b8;letter-spacing:.3px;text-transform:uppercase}
 .v994-picker-note{font-size:11px;line-height:1.55;color:#9eb4b7;margin:5px 0 12px}
 .v994-profile-animal{font-size:42px;line-height:1;display:block;filter:drop-shadow(0 6px 10px #0004)}
-#profileScreenBody .v5-profilehead .v5-avatar.large.v994-companion-avatar{cursor:pointer;background:linear-gradient(145deg,#173b3e,#0c252d);border-color:#5d8e84;overflow:visible}
+#profileScreenBody .v5-profilehead .v5-avatar.large.v994-companion-avatar{cursor:pointer;border-color:#5d8e84}
 #profileScreenBody .v5-profilehead .v5-avatar.large.v994-companion-avatar:after{content:"değiştir";position:absolute;transform:translateY(49px);font-size:8px;letter-spacing:.6px;text-transform:uppercase;color:#86aaa4;white-space:nowrap}
 #profileScreenBody .v5-profilehead .v5-avatar.large.v994-companion-avatar{position:relative}
 .v994-streak-companion{display:flex;align-items:center;gap:13px;padding:13px 14px;margin:0 0 14px;border:1px solid rgba(128,217,193,.22);border-radius:16px;background:linear-gradient(135deg,rgba(17,59,60,.78),rgba(9,35,43,.82))}

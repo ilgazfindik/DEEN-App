@@ -1,385 +1,3 @@
-  display:grid!important;
-  place-items:end center!important;
-  overflow:hidden!important;
-  position:relative!important;
-  background:none!important;
-  border:0!important;
-  border-radius:0!important;
-  box-shadow:none!important;
-  filter:none!important;
-  font-size:0!important;
-}
-
-#lesson .question-frame .deen-companion-runtime-img{
-  width:var(--deen-companion-art-w)!important;
-  max-width:var(--deen-companion-slot)!important;
-  height:var(--deen-companion-art-h)!important;
-  max-height:var(--deen-companion-height)!important;
-  left:var(--deen-companion-art-x)!important;
-  top:var(--deen-companion-art-y)!important;
-  position:relative!important;
-  display:block!important;
-  object-fit:contain!important;
-  object-position:center bottom!important;
-  pointer-events:none!important;
-  user-select:none!important;
-  -webkit-user-drag:none!important;
-  transform-origin:50% 88%!important;
-}
-
-/* Same slot, small visual-normalization differences inside the slot only. */
-#lesson .question-frame .deen-character-question-avatar[data-animal="lion"]{
-  --deen-companion-art-w:108px;
-  --deen-companion-art-h:124px;
-  --deen-companion-art-y:1px;
-}
-#lesson .question-frame .deen-character-question-avatar[data-animal="wolf"]{
-  --deen-companion-art-w:104px;
-  --deen-companion-art-h:122px;
-}
-#lesson .question-frame .deen-character-question-avatar[data-animal="owl"]{
-  --deen-companion-art-w:106px;
-  --deen-companion-art-h:124px;
-  --deen-companion-art-y:-2px;
-}
-#lesson .question-frame .deen-character-question-avatar[data-animal="turtle"]{
-  --deen-companion-art-w:104px;
-  --deen-companion-art-h:118px;
-  --deen-companion-art-y:2px;
-}
-#lesson .question-frame .deen-character-question-avatar[data-animal="eagle"]{
-  --deen-companion-art-w:104px;
-  --deen-companion-art-h:124px;
-  --deen-companion-art-y:-2px;
-}
-#lesson .question-frame .deen-character-question-avatar[data-animal="cat"]{
-  --deen-companion-art-w:106px;
-  --deen-companion-art-h:122px;
-}
-
-/* Standard talking position for every companion. */
-#lesson .question-frame .deen-character-question-bubble{
-  min-width:0!important;
-  width:100%!important;
-  min-height:92px!important;
-  box-sizing:border-box!important;
-  display:flex!important;
-  align-items:center!important;
-  margin:0!important;
-  padding:15px 48px 15px 17px!important;
-  border-radius:20px!important;
-}
-#lesson .question-frame .deen-character-question-bubble:before{
-  width:13px!important;
-  height:13px!important;
-  left:-7px!important;
-  top:50%!important;
-  transform:translateY(-50%) rotate(45deg)!important;
-}
-#lesson .question-frame .deen-character-question-text{
-  width:100%!important;
-  min-width:0!important;
-  max-width:100%!important;
-  margin:0!important;
-  font-size:clamp(17px,4.35vw,21px)!important;
-  line-height:1.22!important;
-  letter-spacing:-.18px!important;
-  overflow-wrap:break-word!important;
-  word-break:normal!important;
-  hyphens:none!important;
-}
-#lesson .question-frame .deen-character-question-audio,
-#lesson .question-frame .deen-boolean-narration{
-  right:10px!important;
-  top:50%!important;
-  transform:translateY(-50%)!important;
-}
-
-/* Long prompts shrink only slightly; the bubble is allowed to grow vertically. */
-#lesson .question-frame .deen-character-question-row.deen-question-long .deen-character-question-bubble{
-  min-height:102px!important;
-}
-#lesson .question-frame .deen-character-question-row.deen-question-long .deen-character-question-text{
-  font-size:clamp(16px,4.05vw,19.5px)!important;
-  line-height:1.20!important;
-}
-#lesson .question-frame .deen-character-question-row.deen-question-very-long .deen-character-question-bubble{
-  min-height:112px!important;
-}
-#lesson .question-frame .deen-character-question-row.deen-question-very-long .deen-character-question-text{
-  font-size:clamp(15px,3.8vw,18px)!important;
-  line-height:1.18!important;
-  letter-spacing:-.12px!important;
-}
-#lesson .question-frame .deen-character-question-row.deen-question-ultra-long .deen-character-question-bubble{
-  min-height:122px!important;
-  padding-top:13px!important;
-  padding-bottom:13px!important;
-}
-#lesson .question-frame .deen-character-question-row.deen-question-ultra-long .deen-character-question-text{
-  font-size:clamp(14.5px,3.62vw,17px)!important;
-  line-height:1.17!important;
-}
-
-/* Previous per-animal widths are intentionally neutralized by the unified slot. */
-#lesson .question-frame .deen-character-question-row.deen-companion-runtime-row[data-companion-animal="lion"],
-#lesson .question-frame .deen-character-question-row.deen-companion-runtime-row[data-companion-animal="wolf"],
-#lesson .question-frame .deen-character-question-row.deen-companion-runtime-row[data-companion-animal="owl"],
-#lesson .question-frame .deen-character-question-row.deen-companion-runtime-row[data-companion-animal="turtle"],
-#lesson .question-frame .deen-character-question-row.deen-companion-runtime-row[data-companion-animal="eagle"],
-#lesson .question-frame .deen-character-question-row.deen-companion-runtime-row[data-companion-animal="cat"]{
-  grid-template-columns:var(--deen-companion-slot) minmax(0,1fr)!important;
-}
-
-@media(max-width:420px){
-  #lesson .question-frame .deen-character-question-row.deen-companion-runtime-row{
-    --deen-companion-slot:96px;
-    --deen-companion-height:116px;
-    --deen-companion-art-w:96px;
-    --deen-companion-art-h:116px;
-    column-gap:8px!important;
-  }
-
-  #lesson .question-frame .deen-character-question-avatar[data-animal="lion"]{
-    --deen-companion-art-w:96px;
-    --deen-companion-art-h:116px;
-  }
-  #lesson .question-frame .deen-character-question-avatar[data-animal="wolf"]{
-    --deen-companion-art-w:94px;
-    --deen-companion-art-h:114px;
-  }
-  #lesson .question-frame .deen-character-question-avatar[data-animal="owl"]{
-    --deen-companion-art-w:96px;
-    --deen-companion-art-h:116px;
-    --deen-companion-art-y:-2px;
-  }
-  #lesson .question-frame .deen-character-question-avatar[data-animal="turtle"]{
-    --deen-companion-art-w:94px;
-    --deen-companion-art-h:111px;
-    --deen-companion-art-y:2px;
-  }
-  #lesson .question-frame .deen-character-question-avatar[data-animal="eagle"]{
-    --deen-companion-art-w:95px;
-    --deen-companion-art-h:116px;
-    --deen-companion-art-y:-2px;
-  }
-  #lesson .question-frame .deen-character-question-avatar[data-animal="cat"]{
-    --deen-companion-art-w:96px;
-    --deen-companion-art-h:114px;
-  }
-
-  #lesson .question-frame .deen-character-question-bubble{
-    min-height:88px!important;
-    padding:14px 45px 14px 15px!important;
-    border-radius:18px!important;
-  }
-  #lesson .question-frame .deen-character-question-text{
-    font-size:16.5px!important;
-    line-height:1.20!important;
-  }
-  #lesson .question-frame .deen-character-question-row.deen-question-long .deen-character-question-text{
-    font-size:15.6px!important;
-  }
-  #lesson .question-frame .deen-character-question-row.deen-question-very-long .deen-character-question-text{
-    font-size:14.8px!important;
-  }
-  #lesson .question-frame .deen-character-question-row.deen-question-ultra-long .deen-character-question-text{
-    font-size:14px!important;
-  }
-}
-
-@media(max-width:370px){
-  #lesson .question-frame .deen-character-question-row.deen-companion-runtime-row{
-    --deen-companion-slot:88px;
-    --deen-companion-height:110px;
-    --deen-companion-art-w:88px;
-    --deen-companion-art-h:110px;
-    column-gap:7px!important;
-  }
-  #lesson .question-frame .deen-character-question-text{
-    font-size:15.5px!important;
-  }
-  #lesson .question-frame .deen-character-question-row.deen-question-long .deen-character-question-text{
-    font-size:14.8px!important;
-  }
-  #lesson .question-frame .deen-character-question-row.deen-question-very-long .deen-character-question-text,
-  #lesson .question-frame .deen-character-question-row.deen-question-ultra-long .deen-character-question-text{
-    font-size:13.9px!important;
-  }
-}
-</style>
-
-<script id="deen-v9946-unified-companion-layout-js">
-(()=>{
- if(window.__deenV9946UnifiedCompanionLayout)return;
- window.__deenV9946UnifiedCompanionLayout=true;
-
- const VERSION='9.9.56-UNIFIED-COMPANION-EVENT-LAYOUT';
- let applyCount=0;
-
- function dirty(source){
-   try{document.dispatchEvent(new CustomEvent('deen:layout-dirty',{detail:{source}}))}catch(_){}
- }
-
- function classify(){
-   const row=document.querySelector('#lesson .deen-character-question-row.deen-companion-runtime-row');
-   const text=row?.querySelector('.deen-character-question-text');
-   const avatar=row?.querySelector('.deen-character-question-avatar.deen-companion-runtime-ready');
-   if(!row||!text||!avatar)return false;
-
-   const animal=avatar.dataset.animal||row.dataset.companionAnimal||'';
-   if(animal)row.dataset.companionAnimal=animal;
-
-   const raw=(text.textContent||'').replace(/\s+/g,' ').trim();
-   const len=raw.length;
-   const before=row.className;
-
-   row.classList.remove('deen-question-long','deen-question-very-long','deen-question-ultra-long');
-
-   /*
-     Length-only classification is deterministic. The old ResizeObserver used
-     measured line count, then changed font/width, which could retrigger itself.
-   */
-   if(len>=112){
-     row.classList.add('deen-question-ultra-long');
-   }else if(len>=82){
-     row.classList.add('deen-question-very-long');
-   }else if(len>=55){
-     row.classList.add('deen-question-long');
-   }
-
-   row.dataset.deenUnifiedCompanion='9956';
-   row.dataset.deenPromptLength=String(len);
-   delete row.dataset.deenPromptLines;
-   applyCount++;
-
-   if(before!==row.className)dirty('companion-classify');
-   return true;
- }
-
- function apply(){return classify()}
-
- document.addEventListener('deen:question-rendered',()=>requestAnimationFrame(apply));
- document.addEventListener('deen:companion-rendered',()=>requestAnimationFrame(apply));
- window.addEventListener('resize',()=>requestAnimationFrame(apply),{passive:true});
-
- window.DEEN_UNIFIED_COMPANION_LAYOUT={
-   version:VERSION,
-   apply,
-   snapshot:()=>({
-     animal:document.querySelector('#lesson .deen-character-question-avatar')?.dataset?.animal||null,
-     promptLength:document.querySelector('#lesson .deen-character-question-row')?.dataset?.deenPromptLength||null,
-     long:document.querySelector('#lesson .deen-character-question-row')?.classList.contains('deen-question-long')||false,
-     veryLong:document.querySelector('#lesson .deen-character-question-row')?.classList.contains('deen-question-very-long')||false,
-     ultraLong:document.querySelector('#lesson .deen-character-question-row')?.classList.contains('deen-question-ultra-long')||false,
-     applyCount,
-     resizeObserver:false
-   })
- };
-})();
-</script>
-
-
-
-<!-- DEEN v9.9.47 — Final companion stabilization -->
-<style id="deen-v9947-final-companion-stabilization-css">
-/*
-  Final companion normalization:
-  - one stable box for every mood/state
-  - state artwork may change, layout never jumps
-  - wolf gets a slightly wider safe slot for its full-body silhouette
-  - no companion can enter the speech-bubble column
-*/
-#lesson .question-frame .deen-character-question-row.deen-companion-runtime-row{
-  --deen-final-slot:108px;
-  --deen-final-h:124px;
-  --deen-final-art-w:104px;
-  --deen-final-art-h:122px;
-  grid-template-columns:var(--deen-final-slot) minmax(0,1fr)!important;
-  column-gap:10px!important;
-  align-items:center!important;
-}
-
-#lesson .question-frame .deen-character-question-avatar.deen-companion-runtime-ready{
-  width:var(--deen-final-slot)!important;
-  min-width:var(--deen-final-slot)!important;
-  max-width:var(--deen-final-slot)!important;
-  height:var(--deen-final-h)!important;
-  min-height:var(--deen-final-h)!important;
-  max-height:var(--deen-final-h)!important;
-  overflow:hidden!important;
-  display:grid!important;
-  place-items:end center!important;
-  align-self:center!important;
-  justify-self:center!important;
-  background:none!important;
-  border:0!important;
-  border-radius:0!important;
-  box-shadow:none!important;
-}
-
-#lesson .question-frame .deen-character-question-avatar.deen-companion-runtime-ready .deen-companion-runtime-img{
-  width:var(--deen-final-art-w)!important;
-  max-width:var(--deen-final-slot)!important;
-  height:var(--deen-final-art-h)!important;
-  max-height:var(--deen-final-h)!important;
-  position:relative!important;
-  left:0!important;
-  top:0!important;
-  display:block!important;
-  object-fit:contain!important;
-  object-position:center bottom!important;
-  transform-origin:50% 88%!important;
-}
-
-/* Full-body wolf needs a touch more breathing room than the other mascots. */
-#lesson .question-frame .deen-character-question-row.deen-companion-runtime-row[data-companion-animal="wolf"]{
-  --deen-final-slot:116px;
-  --deen-final-h:126px;
-  --deen-final-art-w:112px;
-  --deen-final-art-h:124px;
-}
-
-/* Keep perceived weight consistent without changing the reserved column. */
-#lesson .question-frame .deen-character-question-row.deen-companion-runtime-row[data-companion-animal="lion"]{
-  --deen-final-art-w:106px;
-  --deen-final-art-h:124px;
-}
-#lesson .question-frame .deen-character-question-row.deen-companion-runtime-row[data-companion-animal="owl"]{
-  --deen-final-art-w:104px;
-  --deen-final-art-h:124px;
-}
-#lesson .question-frame .deen-character-question-row.deen-companion-runtime-row[data-companion-animal="turtle"]{
-  --deen-final-art-w:102px;
-  --deen-final-art-h:118px;
-}
-#lesson .question-frame .deen-character-question-row.deen-companion-runtime-row[data-companion-animal="eagle"]{
-  --deen-final-art-w:104px;
-  --deen-final-art-h:124px;
-}
-#lesson .question-frame .deen-character-question-row.deen-companion-runtime-row[data-companion-animal="cat"]{
-  --deen-final-art-w:106px;
-  --deen-final-art-h:122px;
-}
-
-/*
-  Every visual state uses exactly the same geometry. Only the artwork and
-  animation change, so correct/wrong/celebrate cannot resize or crop the row.
-*/
-#lesson .question-frame .deen-character-question-row[data-companion-state="lesson_idle"] .deen-companion-runtime-img,
-#lesson .question-frame .deen-character-question-row[data-companion-state="correct"] .deen-companion-runtime-img,
-#lesson .question-frame .deen-character-question-row[data-companion-state="try_again"] .deen-companion-runtime-img,
-#lesson .question-frame .deen-character-question-row[data-companion-state="celebrate"] .deen-companion-runtime-img{
-  width:var(--deen-final-art-w)!important;
-  height:var(--deen-final-art-h)!important;
-  max-width:var(--deen-final-slot)!important;
-  max-height:var(--deen-final-h)!important;
-  object-fit:contain!important;
-  object-position:center bottom!important;
-}
-
-/* Wrong answer: gentle, premium reaction rather than a harsh shake. */
-#lesson .question-frame .deen-character-question-row[data-companion-state="try_again"] .deen-companion-runtime-img{
   filter:saturate(.94) brightness(.97) drop-shadow(0 12px 14px rgba(0,0,0,.24))!important;
 }
 
@@ -826,7 +444,6 @@
   position:fixed!important;
   inset:0!important;
   z-index:2147483000!important;
-  display:flex!important;
   align-items:center!important;
   justify-content:center!important;
   pointer-events:none!important;
@@ -1194,3 +811,375 @@ try{window.DEEN_NO_HUMAN_GUIDE?.apply?.()}catch(_){}
      const out=LEGACY_CEREMONY.call(this,event,finish,...rest);
      ceremonies++;
      dispatch('deen:ceremony-opened',{event,count:ceremonies});
+     return out;
+   };
+   guardedCeremony.__deen9953=true;
+   guardedCeremony.__deen9953Original=LEGACY_CEREMONY;
+   window.ceremony=guardedCeremony;
+   try{ceremony=guardedCeremony}catch(_){}
+ }
+
+ if(typeof LEGACY_SECTION_RESULT==='function'){
+   const guardedSectionResult=function(...args){
+     let activeSession=null;
+     try{activeSession=session||null}catch(_){}
+     dispatch('deen:section-result-before',{session:activeSession});
+     const out=LEGACY_SECTION_RESULT.apply(this,args);
+     sectionResults++;
+     dispatch('deen:section-result',{session:activeSession,count:sectionResults});
+     return out;
+   };
+   guardedSectionResult.__deen9953=true;
+   guardedSectionResult.__deen9953Original=LEGACY_SECTION_RESULT;
+   window.showSectionFinalResult=guardedSectionResult;
+   try{showSectionFinalResult=guardedSectionResult}catch(_){}
+ }
+
+
+ if(typeof LEGACY_SAVE_STATE==='function'){
+   const guardedSaveState=function(...args){
+     dispatch('deen:state-saving',{count:stateSaves+1});
+     const out=LEGACY_SAVE_STATE.apply(this,args);
+     stateSaves++;
+     dispatch('deen:state-saved',{count:stateSaves,result:out});
+     return out;
+   };
+   guardedSaveState.__deen9953=true;
+   guardedSaveState.__deen9953Original=LEGACY_SAVE_STATE;
+   window.saveState=guardedSaveState;
+   try{saveState=guardedSaveState}catch(_){}
+ }
+
+ if(typeof LEGACY_COMMIT==='function'){
+   const guardedCommit=function(...args){
+     let activeSession=null;
+     try{activeSession=session||null}catch(_){}
+     dispatch('deen:commit-before',{session:activeSession,args});
+     const out=LEGACY_COMMIT.apply(this,args);
+     commits++;
+     dispatch('deen:committed',{session:activeSession,args,result:out,count:commits});
+     return out;
+   };
+   guardedCommit.__deen9953=true;
+   guardedCommit.__deen9953Original=LEGACY_COMMIT;
+   window.commit=guardedCommit;
+   try{commit=guardedCommit}catch(_){}
+ }
+
+ if(typeof LEGACY_NEXT_QUESTION==='function'){
+   const releaseAdvanceLock=()=>{
+     advanceBusy=false;
+     advanceSession=null;
+     advanceIndex=-1;
+     advanceKey='';
+   };
+
+   document.addEventListener('deen:question-rendered',releaseAdvanceLock);
+   document.addEventListener('deen:lesson-result',releaseAdvanceLock);
+   document.addEventListener('deen:lesson-closed',releaseAdvanceLock);
+
+   const guardedNextQuestion=function(...args){
+     let activeSession=null,index=0,key='';
+     try{activeSession=session||null;index=Number(session?.index)||0;key=questionKey()}catch(_){}
+
+     /*
+       The legacy game-feel nextQuestion schedules the real advance ~110 ms
+       later. Keep the authoritative boundary locked until the next render or
+       result so manual clicks and old auto-advance timers cannot create a
+       second transition lifecycle for the same question.
+     */
+     if(!activeSession||advanceBusy||activeSession?.transitioning===true){
+       blockedQuestionAdvances++;
+       return false;
+     }
+
+     advanceBusy=true;
+     advanceSession=activeSession;
+     advanceIndex=index;
+     advanceKey=key;
+     cancelAllQuestionJobs();
+     dispatch('deen:question-advancing',{session:activeSession,index,key});
+
+     let out;
+     try{
+       out=LEGACY_NEXT_QUESTION.apply(this,args);
+       questionAdvances++;
+     }catch(err){
+       releaseAdvanceLock();
+       throw err;
+     }
+
+     dispatch('deen:question-advance-requested',{session:activeSession,index,key,count:questionAdvances,result:out});
+
+     // Defensive unlock only when the legacy transition failed to reach render/result.
+     setTimeout(()=>{
+       if(!advanceBusy||advanceSession!==activeSession)return;
+       let live=null,liveIndex=-1,transitioning=false;
+       try{live=session||null;liveIndex=Number(session?.index)||0;transitioning=session?.transitioning===true}catch(_){}
+       if(live!==activeSession||liveIndex!==index||!transitioning)releaseAdvanceLock();
+     },900);
+
+     return out;
+   };
+   guardedNextQuestion.__deen9953=true;
+   guardedNextQuestion.__deen9953Original=LEGACY_NEXT_QUESTION;
+   window.nextQuestion=guardedNextQuestion;
+   try{nextQuestion=guardedNextQuestion}catch(_){}
+ }
+
+ if(typeof LEGACY_CLOSE_LESSON==='function'){
+   const guardedCloseLesson=function(...args){
+     cancelAllQuestionJobs();
+     let activeSession=null;
+     try{activeSession=session||null}catch(_){}
+     dispatch('deen:lesson-closing',{session:activeSession});
+     const out=LEGACY_CLOSE_LESSON.apply(this,args);
+     lessonCloses++;
+     dispatch('deen:lesson-closed',{session:activeSession,count:lessonCloses,result:out});
+     return out;
+   };
+   guardedCloseLesson.__deen9953=true;
+   guardedCloseLesson.__deen9953Original=LEGACY_CLOSE_LESSON;
+   window.closeLesson=guardedCloseLesson;
+   try{closeLesson=guardedCloseLesson}catch(_){}
+ }
+
+ if(typeof LEGACY_NAVIGATE==='function'){
+   const guardedNavigate=function(id,...args){
+     cancelAllQuestionJobs();
+     const requested=String(id||'');
+     dispatch('deen:navigating',{id:requested});
+     const out=LEGACY_NAVIGATE.call(this,id,...args);
+     navigations++;
+     let activeScreen='';
+     try{activeScreen=document.querySelector('.screen.active')?.id||''}catch(_){}
+     dispatch('deen:navigated',{id:requested,activeScreen,count:navigations,result:out});
+     return out;
+   };
+   guardedNavigate.__deen9953=true;
+   guardedNavigate.__deen9953Original=LEGACY_NAVIGATE;
+   window.navigate=guardedNavigate;
+   try{navigate=guardedNavigate}catch(_){}
+ }
+
+ if(typeof LEGACY_SETTINGS_PANEL==='function'){
+   const guardedSettingsPanel=function(...args){
+     dispatch('deen:settings-rendering',{count:settingsOpens+1});
+     const out=LEGACY_SETTINGS_PANEL.apply(this,args);
+     settingsOpens++;
+     dispatch('deen:settings-rendered',{count:settingsOpens,result:out});
+     return out;
+   };
+   guardedSettingsPanel.__deen9953=true;
+   guardedSettingsPanel.__deen9953Original=LEGACY_SETTINGS_PANEL;
+   window.settingsPanel=guardedSettingsPanel;
+   try{settingsPanel=guardedSettingsPanel}catch(_){}
+ }
+
+ if(typeof LEGACY_START_REVIEW==='function'){
+   const guardedStartReview=function(...args){
+     if(window.DEEN_APP_LOCALE?.get?.()==='ar'&&!window.DEEN_ARABIC_PILOT?.ready)return window.DEEN_ARABIC_PILOT?.notice?.('AR_BANK_NOT_READY');
+     let before=null;
+     try{before=session||null}catch(_){}
+     dispatch('deen:review-starting',{session:before,args});
+     const out=LEGACY_START_REVIEW.apply(this,args);
+     let active=null;
+     try{active=session||null}catch(_){}
+     const started=!!active&&active!==before&&active.review===true;
+     if(started)reviewStarts++;
+     dispatch('deen:review-started',{session:active,previousSession:before,args,started,count:reviewStarts,result:out});
+     return out;
+   };
+   guardedStartReview.__deen9953=true;
+   guardedStartReview.__deen9953Original=LEGACY_START_REVIEW;
+   window.startSmartReview=guardedStartReview;
+   try{startSmartReview=guardedStartReview}catch(_){}
+ }
+
+ 
+ if(typeof LEGACY_START_MACRO==='function'){
+   const guardedStartMacro=function(stageId,...rest){
+     if(window.DEEN_APP_LOCALE?.get?.()==='ar'&&!window.DEEN_ARABIC_PILOT?.ready)return window.DEEN_ARABIC_PILOT?.notice?.('AR_BANK_NOT_READY');
+     cancelAllQuestionJobs();
+     let before=null;
+     try{before=session||null}catch(_){}
+     const id=String(stageId||'');
+     dispatch('deen:macro-stage-starting',{stageId:id,session:before});
+     const out=LEGACY_START_MACRO.call(this,stageId,...rest);
+     let active=null;
+     try{active=session||null}catch(_){}
+     const started=!!active&&active!==before&&active.macroStage===true;
+     if(started)macroStarts++;
+     dispatch('deen:macro-stage-started',{stageId:id,session:active,previousSession:before,started,count:macroStarts,result:out});
+     return out;
+   };
+   guardedStartMacro.__deen9953=true;
+   guardedStartMacro.__deen9953Original=LEGACY_START_MACRO;
+   window.startMacroStage=guardedStartMacro;
+   try{startMacroStage=guardedStartMacro}catch(_){}
+ }
+
+ for(const [name,original] of Object.entries(LEGACY_SECTION_FINALS)){
+   if(typeof original!=='function')continue;
+   const guardedSectionFinal=function(...args){
+     cancelAllQuestionJobs();
+     let before=null;
+     try{before=session||null}catch(_){}
+     const section=name==='startSectionFinal'?1:name==='startSection2Final'?2:3;
+     dispatch('deen:section-final-starting',{name,section,session:before,args});
+     const out=original.apply(this,args);
+     let active=null;
+     try{active=session||null}catch(_){}
+     const started=!!active&&active!==before&&active.final===true;
+     if(started)sectionFinalStarts++;
+     dispatch('deen:section-final-started',{name,section,session:active,previousSession:before,args,started,count:sectionFinalStarts,result:out});
+     return out;
+   };
+   guardedSectionFinal.__deen9953=true;
+   guardedSectionFinal.__deen9953Original=original;
+   window[name]=guardedSectionFinal;
+ }
+
+ if(typeof LEGACY_STREAK_PANEL==='function'){
+   const guardedStreakPanel=function(...args){
+     dispatch('deen:streak-rendering',{count:streakOpens+1});
+     const out=LEGACY_STREAK_PANEL.apply(this,args);
+     streakOpens++;
+     dispatch('deen:streak-rendered',{count:streakOpens,result:out});
+     return out;
+   };
+   guardedStreakPanel.__deen9953=true;
+   guardedStreakPanel.__deen9953Original=LEGACY_STREAK_PANEL;
+   window.streakPanel=guardedStreakPanel;
+   try{streakPanel=guardedStreakPanel}catch(_){}
+ }
+
+ if(typeof LEGACY_SHOW_ENERGY==='function'){
+   const guardedShowEnergy=function(...args){
+     let beforeEnergy=null;
+     try{beforeEnergy=Number(state?.energy)}catch(_){}
+     dispatch('deen:energy-rendering',{count:energyOpens+1,beforeEnergy});
+     const out=LEGACY_SHOW_ENERGY.apply(this,args);
+     energyOpens++;
+     let afterEnergy=null;
+     try{afterEnergy=Number(state?.energy)}catch(_){}
+     dispatch('deen:energy-rendered',{count:energyOpens,beforeEnergy,afterEnergy,result:out});
+     return out;
+   };
+   guardedShowEnergy.__deen9953=true;
+   guardedShowEnergy.__deen9953Original=LEGACY_SHOW_ENERGY;
+   window.showEnergy=guardedShowEnergy;
+   try{showEnergy=guardedShowEnergy}catch(_){}
+ }
+
+ if(typeof LEGACY_REWARD_AD==='function'){
+   const guardedRewardAd=function(...args){
+     let beforeEnergy=null;
+     try{beforeEnergy=Number(state?.energy)}catch(_){}
+     dispatch('deen:reward-ad-starting',{beforeEnergy,args});
+     const out=LEGACY_REWARD_AD.apply(this,args);
+     rewardAds++;
+     let afterEnergy=null;
+     try{afterEnergy=Number(state?.energy)}catch(_){}
+     dispatch('deen:reward-ad-completed',{beforeEnergy,afterEnergy,args,count:rewardAds,result:out});
+     return out;
+   };
+   guardedRewardAd.__deen9953=true;
+   guardedRewardAd.__deen9953Original=LEGACY_REWARD_AD;
+   window.rewardAd=guardedRewardAd;
+   try{rewardAd=guardedRewardAd}catch(_){}
+ }
+
+if(typeof LEGACY_RENDER==='function'){
+   const guardedRender=function(...args){
+     /*
+       One canonical render boundary. Pre-render cleanup/planning runs through
+       deen:question-rendering; visual decorators run through question-rendered.
+     */
+     if(renderBusy)return false;
+     renderBusy=true;
+     cancelAllQuestionJobs();
+     const nextEpoch=renderEpoch+1;
+     dispatch('deen:question-rendering',{
+       epoch:nextEpoch,
+       index:(()=>{try{return Number(session?.index)||0}catch(_){return 0}})(),
+       key:questionKey()
+     });
+     const renderLocale=window.DEEN_APP_LOCALE?.get?.()||'tr';
+     if(!['tr','ar'].includes(renderLocale)){
+       const translated=window.DEEN_CONTENT_LOCALE?.translateQuestion?.(session?.questions?.[session.index],renderLocale);
+       if(!translated){renderBusy=false;window.DEEN_BOOT?.unavailable?.();return false;}
+       session.questions[session.index]=translated;
+     }
+     if(window.DEEN_APP_LOCALE?.get?.()==='ar'){
+       const bank=window.DEEN_ARABIC_PILOT;
+       const q=session?.questions?.[session.index];
+       const translated=bank?.translateQuestion?.(q);
+       if(!translated){renderBusy=false;bank?.notice?.(q?.id);return false}
+       session.questions[session.index]=translated;
+     }
+     renderEpoch=nextEpoch;
+     gradedEpoch=-1;
+     lastGradeKey='';
+     let out;
+     try{
+       out=LEGACY_RENDER.apply(this,args);
+       renders++;
+     }finally{
+       renderBusy=false;
+     }
+     const epoch=renderEpoch;
+     queueMicrotask(()=>dispatch('deen:question-rendered',{
+       epoch,
+       index:(()=>{try{return Number(session?.index)||0}catch(_){return 0}})(),
+       key:questionKey()
+     }));
+     return out;
+   };
+   guardedRender.__deen9953=true;
+   guardedRender.__deen9953Original=LEGACY_RENDER;
+   window.renderQuestion=guardedRender;
+   try{renderQuestion=guardedRender}catch(_){}
+ }
+
+ if(typeof LEGACY_COMPLETE==='function'){
+   const guardedComplete=function(correct,q,...rest){
+     /*
+       completeQuestion mutates answered/correct/combo immediately. A double
+       click or duplicated template callback therefore may grade one render
+       epoch only once. Features that must run before grading use the canonical
+       synchronous deen:question-grading event instead of wrapping this method.
+     */
+     let actualQuestion=q;
+     try{actualQuestion=actualQuestion||session?.questions?.[Number(session?.index)||0]||null}catch(_){}
+     const key=questionKey(actualQuestion);
+
+     if(gradedEpoch===renderEpoch){
+       blockedGrades++;
+       return false;
+     }
+
+     gradedEpoch=renderEpoch;
+     lastGradeKey=key;
+
+     dispatch('deen:question-grading',{
+       epoch:renderEpoch,
+       key,
+       correct:correct===true,
+       combo:(()=>{try{return Number(session?.combo)||0}catch(_){return 0}})(),
+       index:(()=>{try{return Number(session?.index)||0}catch(_){return 0}})(),
+       question:actualQuestion
+     });
+
+     let out;
+     try{
+       out=LEGACY_COMPLETE.call(this,correct,q,...rest);
+       completedGrades++;
+     }catch(err){
+       gradedEpoch=-1;
+       lastGradeKey='';
+       throw err;
+     }
+
+     const detail={
+       epoch:renderEpoch,

@@ -1,3 +1,42 @@
+      const last=ctx.out[ctx.out.length-1],prev=ctx.out[ctx.out.length-2];
+      if(last&&prev&&last.activity_type===prev.activity_type){
+        const alternate=candidates.filter(q=>q.activity_type!==last.activity_type);
+        if(alternate.length)candidates=alternate;
+      }
+
+      // Normal lesson replays strongly prefer unseen questions.
+      // Smart Review is allowed to intentionally repeat due/mistake items.
+      if(!ctx.reviewMode&&ctx.recent?.size){
+        const unseen=candidates.filter(q=>!ctx.recent.has(q.id));
+        if(unseen.length)candidates=unseen;
+      }
+
+      return weightedChoice(candidates,q=>Math.max(.01,weight(q))*this.fit(q,slot,ctx));
+    },
+    compose(stageId){
+      const target=stageId.endsWith('S07')?10:7;
+      const pool=poolFor(stageId).filter(q=>!audioBlocked(q)&&!deenRetired(q));
+      if(pool.length<target)return [];
+      const profile=this.profileFor(stageId);
+      const slots=this.slotProfiles(target,profile);
+      const ctx={
+        out:[],used:new Set(),recent:new Set(this.recent(stageId)),
+        typeCounts:{},conceptCounts:{},variantCounts:{},profile,reviewMode:false
+      };
+      const desiredDiversity=Math.min(target===10?5:3,new Set(pool.map(q=>q.activity_type)).size);
+      const hardAvailable=profile.challenge&&pool.some(q=>q.difficulty==='hard');
+      for(let si=0;si<slots.length;si++){
+        const slot={...slots[si]};
+        const distinct=Object.keys(ctx.typeCounts).length;
+        const remaining=slots.length-si;
+        const diversityNeeded=desiredDiversity-distinct;
+        if(diversityNeeded>=remaining)slot.newType=true;
+        if(hardAvailable&&si===slots.length-1&&!ctx.out.some(q=>q.difficulty==='hard'))slot.forceHard=true;
+
+        let q=this.pick(pool,slot,ctx);
+        if(!q)q=this.pick(pool,{newType:slot.newType,forceHard:slot.forceHard},ctx);
+        if(!q)break;
+        ctx.out.push(q);ctx.used.add(q.id);
         ctx.typeCounts[q.activity_type]=(ctx.typeCounts[q.activity_type]||0)+1;
         ctx.conceptCounts[q.concept_id]=(ctx.conceptCounts[q.concept_id]||0)+1;
         if(q.variant_group_id)ctx.variantCounts[q.variant_group_id]=(ctx.variantCounts[q.variant_group_id]||0)+1;
@@ -912,63 +951,3 @@
   // so a snapshot Set would silently wipe their mistakes and spaced-review history on every save.
   const QUESTION_ID_PATTERN=/^DEEN-U(?:0[1-9]|1[0-9]|2[0-9]|30)-S\d{2}-[A-Z0-9-]{1,24}$/;
   let questionIdCache=null,questionIdCount=-1;
-  const validQuestionIds={has(id){
-    if(QUESTION_ID_PATTERN.test(id))return true;
-    if(questionIdCount!==QUESTIONS.length){questionIdCache=new Set(QUESTIONS.map(q=>q.id));questionIdCount=QUESTIONS.length}
-    return questionIdCache.has(id);
-  }};
-
-  function finite(n,fallback=0,min=-Infinity,max=Infinity){
-    n=Number(n);return Number.isFinite(n)?Math.max(min,Math.min(max,n)):fallback;
-  }
-  function uniqueValid(arr,set,cap=5000){
-    if(!Array.isArray(arr))return[];
-    return [...new Set(arr.filter(x=>typeof x==='string'&&set.has(x)))].slice(0,cap);
-  }
-  function safeObj(x){return x&&typeof x==='object'&&!Array.isArray(x)?x:{}}
-
-  function sanitizeState(s){
-    s=safeObj(s);
-    s.completed=uniqueValid(s.completed,validStageIds,210);
-    s.mistakes=uniqueValid(s.mistakes,validQuestionIds,1000);
-    s.energy=finite(s.energy,30,0,30);
-    s.xp=finite(s.xp,0,0,100_000_000);
-    s.streak=finite(s.streak,0,0,100_000);
-    s.currency=finite(s.currency,0,0,100_000_000);
-    s.dailyGoal=[1,2,3].includes(Number(s.dailyGoal))?Number(s.dailyGoal):2;
-    s.minutes=[5,10,15].includes(Number(s.minutes))?Number(s.minutes):10;
-
-    const scores={};
-    for(const[id,v]of Object.entries(safeObj(s.stageScores))){
-      if(validStageIds.has(id))scores[id]=finite(v,0,0,100);
-    }
-    s.stageScores=scores;
-
-    const attempts={};
-    for(const[k,v]of Object.entries(safeObj(s.stageAttempts))){
-      if(/^\d{4}-\d{2}-\d{2}:U\d{2}-S\d{2}$/.test(k)||/^\d{4}-\d{2}-\d{2}:SMART$/.test(k)){
-        attempts[k]=finite(v,0,0,1000);
-      }
-    }
-    s.stageAttempts=attempts;
-
-    const review={};
-    for(const[id,r0]of Object.entries(safeObj(s.reviewSchedule))){
-      if(!validQuestionIds.has(id))continue;
-      const r=safeObj(r0);
-      const lastSeen=finite(r.lastSeen,0,0,Number.MAX_SAFE_INTEGER);
-      const nextReview=finite(r.nextReview,0,0,Number.MAX_SAFE_INTEGER);
-      const inferredStability=(lastSeen&&nextReview>lastSeen)?Math.max(0,Math.min(60,(nextReview-lastSeen)/DAY)):0;
-      review[id]={
-        lastSeen,
-        nextReview,
-        correctCount:finite(r.correctCount,0,0,100000),
-        wrongCount:finite(r.wrongCount,0,0,100000),
-        stability:finite(r.stability,inferredStability,0,60),
-        recent:Array.isArray(r.recent)?r.recent.slice(-10).map(x=>x?1:0):[]
-      };
-    }
-    s.reviewSchedule=review;
-
-    const lessonHistory={};
-    for(const[stage,ids]of Object.entries(safeObj(s.lessonHistory))){
