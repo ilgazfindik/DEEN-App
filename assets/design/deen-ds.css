@@ -13,10 +13,13 @@
 /* Sky: the screen background follows the time of day (assets/design/brand.js sets html[data-deen-sky]):
    fajr (dawn, rose and violet), day (open blue, a warm sun glow), maghrib (sunset, amber into plum), night (the deep blue it
    always was). Every sky stays dark enough for the light text and cards above it; the change is in tone and glow only. */
-:root,html[data-deen-sky="night"]{--ds-sky:radial-gradient(70% 38% at 85% 0%,rgba(255,196,92,.10),transparent 70%),radial-gradient(80% 45% at 8% 100%,rgba(122,108,255,.16),transparent 70%),linear-gradient(180deg,#14213f 0%,#0c1a33 55%,#091426 100%)}
-html[data-deen-sky="fajr"]{--ds-sky:radial-gradient(90% 40% at 50% 100%,rgba(255,150,170,.20),transparent 70%),radial-gradient(70% 40% at 15% 0%,rgba(150,120,255,.22),transparent 70%),linear-gradient(180deg,#221d48 0%,#1a2148 50%,#2a2048 100%)}
-html[data-deen-sky="day"]{--ds-sky:radial-gradient(60% 34% at 88% 0%,rgba(255,224,150,.22),transparent 70%),radial-gradient(80% 45% at 8% 100%,rgba(90,170,255,.16),transparent 70%),linear-gradient(180deg,#1f4278 0%,#173462 55%,#112850 100%)}
-html[data-deen-sky="maghrib"]{--ds-sky:radial-gradient(100% 42% at 50% 0%,rgba(255,150,80,.26),transparent 72%),radial-gradient(80% 45% at 90% 100%,rgba(200,80,140,.18),transparent 70%),linear-gradient(180deg,#3a2140 0%,#25203f 50%,#121a33 100%)}
+/* Pattern: a faint eight-pointed star lattice (two squares, one turned 45°, joined to the next tile) laid over every sky,
+   so the ground reads as crafted rather than flat. White at 5.5 % opacity: felt more than seen, never behind text contrast. */
+:root{--ds-pattern:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='72' viewBox='0 0 72 72'%3E%3Cg fill='none' stroke='%23fff' stroke-opacity='.055' stroke-width='1'%3E%3Cpath d='M36 16L56 36L36 56L16 36Z'/%3E%3Cpath d='M21.9 21.9H50.1V50.1H21.9Z'/%3E%3Cpath d='M0 0L16 16M72 0L56 16M0 72L16 56M72 72L56 56M36 0V16M36 56V72M0 36H16M56 36H72'/%3E%3C/g%3E%3C/svg%3E") center top/72px 72px repeat}
+:root,html[data-deen-sky="night"]{--ds-sky:var(--ds-pattern),radial-gradient(70% 38% at 85% 0%,rgba(255,196,92,.10),transparent 70%),radial-gradient(80% 45% at 8% 100%,rgba(122,108,255,.16),transparent 70%),linear-gradient(180deg,#14213f 0%,#0c1a33 55%,#091426 100%)}
+html[data-deen-sky="fajr"]{--ds-sky:var(--ds-pattern),radial-gradient(90% 40% at 50% 100%,rgba(255,150,170,.20),transparent 70%),radial-gradient(70% 40% at 15% 0%,rgba(150,120,255,.22),transparent 70%),linear-gradient(180deg,#221d48 0%,#1a2148 50%,#2a2048 100%)}
+html[data-deen-sky="day"]{--ds-sky:var(--ds-pattern),radial-gradient(60% 34% at 88% 0%,rgba(255,224,150,.22),transparent 70%),radial-gradient(80% 45% at 8% 100%,rgba(90,170,255,.16),transparent 70%),linear-gradient(180deg,#1f4278 0%,#173462 55%,#112850 100%)}
+html[data-deen-sky="maghrib"]{--ds-sky:var(--ds-pattern),radial-gradient(100% 42% at 50% 0%,rgba(255,150,80,.26),transparent 72%),radial-gradient(80% 45% at 90% 100%,rgba(200,80,140,.18),transparent 70%),linear-gradient(180deg,#3a2140 0%,#25203f 50%,#121a33 100%)}
 :root{
  /* Color — derived from the existing DEEN palette (--bg, --teal, --gold …). */
  --ds-bg:#081b25;
