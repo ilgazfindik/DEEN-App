@@ -1,240 +1,1212 @@
+   guardedCommit.__deen9953=true;
+   guardedCommit.__deen9953Original=LEGACY_COMMIT;
+   window.commit=guardedCommit;
+   try{commit=guardedCommit}catch(_){}
+ }
 
-<style id="deen-v10931-quran-mobile-polish-css">
-:root{
-  --deen-quran-sheet-gap:clamp(12px,3.2vw,18px);
-  --deen-quran-radius:clamp(14px,4vw,20px);
+ if(typeof LEGACY_NEXT_QUESTION==='function'){
+   const releaseAdvanceLock=()=>{
+     advanceBusy=false;
+     advanceSession=null;
+     advanceIndex=-1;
+     advanceKey='';
+   };
+
+   document.addEventListener('deen:question-rendered',releaseAdvanceLock);
+   document.addEventListener('deen:lesson-result',releaseAdvanceLock);
+   document.addEventListener('deen:lesson-closed',releaseAdvanceLock);
+
+   const guardedNextQuestion=function(...args){
+     let activeSession=null,index=0,key='';
+     try{activeSession=session||null;index=Number(session?.index)||0;key=questionKey()}catch(_){}
+
+     /*
+       The legacy game-feel nextQuestion schedules the real advance ~110 ms
+       later. Keep the authoritative boundary locked until the next render or
+       result so manual clicks and old auto-advance timers cannot create a
+       second transition lifecycle for the same question.
+     */
+     if(!activeSession||advanceBusy||activeSession?.transitioning===true){
+       blockedQuestionAdvances++;
+       return false;
+     }
+
+     advanceBusy=true;
+     advanceSession=activeSession;
+     advanceIndex=index;
+     advanceKey=key;
+     cancelAllQuestionJobs();
+     dispatch('deen:question-advancing',{session:activeSession,index,key});
+
+     let out;
+     try{
+       out=LEGACY_NEXT_QUESTION.apply(this,args);
+       questionAdvances++;
+     }catch(err){
+       releaseAdvanceLock();
+       throw err;
+     }
+
+     dispatch('deen:question-advance-requested',{session:activeSession,index,key,count:questionAdvances,result:out});
+
+     // Defensive unlock only when the legacy transition failed to reach render/result.
+     setTimeout(()=>{
+       if(!advanceBusy||advanceSession!==activeSession)return;
+       let live=null,liveIndex=-1,transitioning=false;
+       try{live=session||null;liveIndex=Number(session?.index)||0;transitioning=session?.transitioning===true}catch(_){}
+       if(live!==activeSession||liveIndex!==index||!transitioning)releaseAdvanceLock();
+     },900);
+
+     return out;
+   };
+   guardedNextQuestion.__deen9953=true;
+   guardedNextQuestion.__deen9953Original=LEGACY_NEXT_QUESTION;
+   window.nextQuestion=guardedNextQuestion;
+   try{nextQuestion=guardedNextQuestion}catch(_){}
+ }
+
+ if(typeof LEGACY_CLOSE_LESSON==='function'){
+   const guardedCloseLesson=function(...args){
+     cancelAllQuestionJobs();
+     let activeSession=null;
+     try{activeSession=session||null}catch(_){}
+     dispatch('deen:lesson-closing',{session:activeSession});
+     const out=LEGACY_CLOSE_LESSON.apply(this,args);
+     lessonCloses++;
+     dispatch('deen:lesson-closed',{session:activeSession,count:lessonCloses,result:out});
+     return out;
+   };
+   guardedCloseLesson.__deen9953=true;
+   guardedCloseLesson.__deen9953Original=LEGACY_CLOSE_LESSON;
+   window.closeLesson=guardedCloseLesson;
+   try{closeLesson=guardedCloseLesson}catch(_){}
+ }
+
+ if(typeof LEGACY_NAVIGATE==='function'){
+   const guardedNavigate=function(id,...args){
+     cancelAllQuestionJobs();
+     const requested=String(id||'');
+     dispatch('deen:navigating',{id:requested});
+     const out=LEGACY_NAVIGATE.call(this,id,...args);
+     navigations++;
+     let activeScreen='';
+     try{activeScreen=document.querySelector('.screen.active')?.id||''}catch(_){}
+     dispatch('deen:navigated',{id:requested,activeScreen,count:navigations,result:out});
+     return out;
+   };
+   guardedNavigate.__deen9953=true;
+   guardedNavigate.__deen9953Original=LEGACY_NAVIGATE;
+   window.navigate=guardedNavigate;
+   try{navigate=guardedNavigate}catch(_){}
+ }
+
+ if(typeof LEGACY_SETTINGS_PANEL==='function'){
+   const guardedSettingsPanel=function(...args){
+     dispatch('deen:settings-rendering',{count:settingsOpens+1});
+     const out=LEGACY_SETTINGS_PANEL.apply(this,args);
+     settingsOpens++;
+     dispatch('deen:settings-rendered',{count:settingsOpens,result:out});
+     return out;
+   };
+   guardedSettingsPanel.__deen9953=true;
+   guardedSettingsPanel.__deen9953Original=LEGACY_SETTINGS_PANEL;
+   window.settingsPanel=guardedSettingsPanel;
+   try{settingsPanel=guardedSettingsPanel}catch(_){}
+ }
+
+ if(typeof LEGACY_START_REVIEW==='function'){
+   const guardedStartReview=function(...args){
+     if(window.DEEN_APP_LOCALE?.get?.()==='ar'&&!window.DEEN_ARABIC_PILOT?.ready)return window.DEEN_ARABIC_PILOT?.notice?.('AR_BANK_NOT_READY');
+     let before=null;
+     try{before=session||null}catch(_){}
+     dispatch('deen:review-starting',{session:before,args});
+     const out=LEGACY_START_REVIEW.apply(this,args);
+     let active=null;
+     try{active=session||null}catch(_){}
+     const started=!!active&&active!==before&&active.review===true;
+     if(started)reviewStarts++;
+     dispatch('deen:review-started',{session:active,previousSession:before,args,started,count:reviewStarts,result:out});
+     return out;
+   };
+   guardedStartReview.__deen9953=true;
+   guardedStartReview.__deen9953Original=LEGACY_START_REVIEW;
+   window.startSmartReview=guardedStartReview;
+   try{startSmartReview=guardedStartReview}catch(_){}
+ }
+
+ 
+ if(typeof LEGACY_START_MACRO==='function'){
+   const guardedStartMacro=function(stageId,...rest){
+     if(window.DEEN_APP_LOCALE?.get?.()==='ar'&&!window.DEEN_ARABIC_PILOT?.ready)return window.DEEN_ARABIC_PILOT?.notice?.('AR_BANK_NOT_READY');
+     cancelAllQuestionJobs();
+     let before=null;
+     try{before=session||null}catch(_){}
+     const id=String(stageId||'');
+     dispatch('deen:macro-stage-starting',{stageId:id,session:before});
+     const out=LEGACY_START_MACRO.call(this,stageId,...rest);
+     let active=null;
+     try{active=session||null}catch(_){}
+     const started=!!active&&active!==before&&active.macroStage===true;
+     if(started)macroStarts++;
+     dispatch('deen:macro-stage-started',{stageId:id,session:active,previousSession:before,started,count:macroStarts,result:out});
+     return out;
+   };
+   guardedStartMacro.__deen9953=true;
+   guardedStartMacro.__deen9953Original=LEGACY_START_MACRO;
+   window.startMacroStage=guardedStartMacro;
+   try{startMacroStage=guardedStartMacro}catch(_){}
+ }
+
+ for(const [name,original] of Object.entries(LEGACY_SECTION_FINALS)){
+   if(typeof original!=='function')continue;
+   const guardedSectionFinal=function(...args){
+     cancelAllQuestionJobs();
+     let before=null;
+     try{before=session||null}catch(_){}
+     const section=name==='startSectionFinal'?1:name==='startSection2Final'?2:3;
+     dispatch('deen:section-final-starting',{name,section,session:before,args});
+     const out=original.apply(this,args);
+     let active=null;
+     try{active=session||null}catch(_){}
+     const started=!!active&&active!==before&&active.final===true;
+     if(started)sectionFinalStarts++;
+     dispatch('deen:section-final-started',{name,section,session:active,previousSession:before,args,started,count:sectionFinalStarts,result:out});
+     return out;
+   };
+   guardedSectionFinal.__deen9953=true;
+   guardedSectionFinal.__deen9953Original=original;
+   window[name]=guardedSectionFinal;
+ }
+
+ if(typeof LEGACY_STREAK_PANEL==='function'){
+   const guardedStreakPanel=function(...args){
+     dispatch('deen:streak-rendering',{count:streakOpens+1});
+     const out=LEGACY_STREAK_PANEL.apply(this,args);
+     streakOpens++;
+     dispatch('deen:streak-rendered',{count:streakOpens,result:out});
+     return out;
+   };
+   guardedStreakPanel.__deen9953=true;
+   guardedStreakPanel.__deen9953Original=LEGACY_STREAK_PANEL;
+   window.streakPanel=guardedStreakPanel;
+   try{streakPanel=guardedStreakPanel}catch(_){}
+ }
+
+ if(typeof LEGACY_SHOW_ENERGY==='function'){
+   const guardedShowEnergy=function(...args){
+     let beforeEnergy=null;
+     try{beforeEnergy=Number(state?.energy)}catch(_){}
+     dispatch('deen:energy-rendering',{count:energyOpens+1,beforeEnergy});
+     const out=LEGACY_SHOW_ENERGY.apply(this,args);
+     energyOpens++;
+     let afterEnergy=null;
+     try{afterEnergy=Number(state?.energy)}catch(_){}
+     dispatch('deen:energy-rendered',{count:energyOpens,beforeEnergy,afterEnergy,result:out});
+     return out;
+   };
+   guardedShowEnergy.__deen9953=true;
+   guardedShowEnergy.__deen9953Original=LEGACY_SHOW_ENERGY;
+   window.showEnergy=guardedShowEnergy;
+   try{showEnergy=guardedShowEnergy}catch(_){}
+ }
+
+ if(typeof LEGACY_REWARD_AD==='function'){
+   const guardedRewardAd=function(...args){
+     let beforeEnergy=null;
+     try{beforeEnergy=Number(state?.energy)}catch(_){}
+     dispatch('deen:reward-ad-starting',{beforeEnergy,args});
+     const out=LEGACY_REWARD_AD.apply(this,args);
+     rewardAds++;
+     let afterEnergy=null;
+     try{afterEnergy=Number(state?.energy)}catch(_){}
+     dispatch('deen:reward-ad-completed',{beforeEnergy,afterEnergy,args,count:rewardAds,result:out});
+     return out;
+   };
+   guardedRewardAd.__deen9953=true;
+   guardedRewardAd.__deen9953Original=LEGACY_REWARD_AD;
+   window.rewardAd=guardedRewardAd;
+   try{rewardAd=guardedRewardAd}catch(_){}
+ }
+
+if(typeof LEGACY_RENDER==='function'){
+   const guardedRender=function(...args){
+     /*
+       One canonical render boundary. Pre-render cleanup/planning runs through
+       deen:question-rendering; visual decorators run through question-rendered.
+     */
+     if(renderBusy)return false;
+     renderBusy=true;
+     cancelAllQuestionJobs();
+     const nextEpoch=renderEpoch+1;
+     dispatch('deen:question-rendering',{
+       epoch:nextEpoch,
+       index:(()=>{try{return Number(session?.index)||0}catch(_){return 0}})(),
+       key:questionKey()
+     });
+     const renderLocale=window.DEEN_APP_LOCALE?.get?.()||'tr';
+     if(!['tr','ar'].includes(renderLocale)){
+       const translated=window.DEEN_CONTENT_LOCALE?.translateQuestion?.(session?.questions?.[session.index],renderLocale);
+       if(!translated){renderBusy=false;window.DEEN_BOOT?.unavailable?.();return false;}
+       session.questions[session.index]=translated;
+     }
+     if(window.DEEN_APP_LOCALE?.get?.()==='ar'){
+       const bank=window.DEEN_ARABIC_PILOT;
+       const q=session?.questions?.[session.index];
+       const translated=bank?.translateQuestion?.(q);
+       if(!translated){renderBusy=false;bank?.notice?.(q?.id);return false}
+       session.questions[session.index]=translated;
+     }
+     renderEpoch=nextEpoch;
+     gradedEpoch=-1;
+     lastGradeKey='';
+     let out;
+     try{
+       out=LEGACY_RENDER.apply(this,args);
+       renders++;
+     }finally{
+       renderBusy=false;
+     }
+     const epoch=renderEpoch;
+     queueMicrotask(()=>dispatch('deen:question-rendered',{
+       epoch,
+       index:(()=>{try{return Number(session?.index)||0}catch(_){return 0}})(),
+       key:questionKey()
+     }));
+     return out;
+   };
+   guardedRender.__deen9953=true;
+   guardedRender.__deen9953Original=LEGACY_RENDER;
+   window.renderQuestion=guardedRender;
+   try{renderQuestion=guardedRender}catch(_){}
+ }
+
+ if(typeof LEGACY_COMPLETE==='function'){
+   const guardedComplete=function(correct,q,...rest){
+     /*
+       completeQuestion mutates answered/correct/combo immediately. A double
+       click or duplicated template callback therefore may grade one render
+       epoch only once. Features that must run before grading use the canonical
+       synchronous deen:question-grading event instead of wrapping this method.
+     */
+     let actualQuestion=q;
+     try{actualQuestion=actualQuestion||session?.questions?.[Number(session?.index)||0]||null}catch(_){}
+     const key=questionKey(actualQuestion);
+
+     if(gradedEpoch===renderEpoch){
+       blockedGrades++;
+       return false;
+     }
+
+     gradedEpoch=renderEpoch;
+     lastGradeKey=key;
+
+     dispatch('deen:question-grading',{
+       epoch:renderEpoch,
+       key,
+       correct:correct===true,
+       combo:(()=>{try{return Number(session?.combo)||0}catch(_){return 0}})(),
+       index:(()=>{try{return Number(session?.index)||0}catch(_){return 0}})(),
+       question:actualQuestion
+     });
+
+     let out;
+     try{
+       out=LEGACY_COMPLETE.call(this,correct,q,...rest);
+       completedGrades++;
+     }catch(err){
+       gradedEpoch=-1;
+       lastGradeKey='';
+       throw err;
+     }
+
+     const detail={
+       epoch:renderEpoch,
+       key,
+       correct:correct===true,
+       combo:(()=>{try{return Number(session?.combo)||0}catch(_){return 0}})(),
+       index:(()=>{try{return Number(session?.index)||0}catch(_){return 0}})(),
+       question:actualQuestion
+     };
+     queueMicrotask(()=>dispatch('deen:question-graded',detail));
+     return out;
+   };
+   guardedComplete.__deen9953=true;
+   guardedComplete.__deen9953Original=LEGACY_COMPLETE;
+   window.completeQuestion=guardedComplete;
+   try{completeQuestion=guardedComplete}catch(_){}
+ }
+
+ if(typeof LEGACY_RESULT==='function'){
+   const guardedResult=function(...args){
+     let activeSession=null;
+     try{activeSession=session||null}catch(_){}
+     dispatch('deen:lesson-result-before',{
+       session:activeSession,
+       correct:(()=>{try{return Number(activeSession?.correct)||0}catch(_){return 0}})(),
+       total:(()=>{try{return Number(activeSession?.questions?.length)||0}catch(_){return 0}})()
+     });
+     const out=LEGACY_RESULT.apply(this,args);
+     queueMicrotask(()=>dispatch('deen:lesson-result',{
+       session:activeSession,
+       correct:(()=>{try{return Number(activeSession?.correct)||0}catch(_){return 0}})(),
+       total:(()=>{try{return Number(activeSession?.questions?.length)||0}catch(_){return 0}})()
+     }));
+     return out;
+   };
+   guardedResult.__deen9953=true;
+   guardedResult.__deen9953Original=LEGACY_RESULT;
+   window.showResult=guardedResult;
+   try{showResult=guardedResult}catch(_){}
+ }
+
+
+ if(typeof LEGACY_UPDATE==='function'){
+   const guardedUpdate=function(...args){
+     const outer=uiDepth===0;
+     if(outer)dispatch('deen:ui-updating',{count:uiUpdates+1});
+     uiDepth++;
+     let out;
+     try{
+       out=LEGACY_UPDATE.apply(this,args);
+       if(outer)uiUpdates++;
+     }finally{
+       uiDepth=Math.max(0,uiDepth-1);
+     }
+     if(outer)queueMicrotask(()=>dispatch('deen:ui-updated',{count:uiUpdates}));
+     return out;
+   };
+   guardedUpdate.__deen9953=true;
+   guardedUpdate.__deen9953Original=LEGACY_UPDATE;
+   window.updateUI=guardedUpdate;
+   try{updateUI=guardedUpdate}catch(_){}
+ }
+
+ window.DEEN_RUNTIME_SCHEDULE={
+   question:scheduleQuestion,
+   cancel:cancelQuestionJobs,
+   cancelAll:cancelAllQuestionJobs,
+   snapshot:()=>({
+     groups:questionJobs.size,
+     cancelled:cancelledQuestionJobs,
+     executed:executedQuestionJobs
+   })
+ };
+ window.DEEN_RUNTIME_ARBITER={
+   version:VERSION,
+   snapshot:()=>({
+     renderEpoch,
+     gradedEpoch,
+     lastGradeKey,
+     renderBusy,
+     blockedGrades,
+     completedGrades,
+     renders,
+     renderGuarded:!!window.renderQuestion?.__deen9953,
+     gradeGuarded:!!window.completeQuestion?.__deen9953,
+     resultGuarded:!!window.showResult?.__deen9953,
+     uiGuarded:!!window.updateUI?.__deen9953,
+     uiDepth,
+     uiUpdates,
+     preRenderEvent:true,
+     preGradeEvent:true,
+     preResultEvent:true,
+     uiLifecycleEvents:true,
+     lessonStarts,
+     blockedLessonStarts,
+     lessonFinishes,
+     pathRenders,
+     startGuarded:!!window.startStage?.__deen9953,
+     finishGuarded:!!window.finishLesson?.__deen9953,
+     pathsGuarded:!!window.renderPaths?.__deen9953,
+     lessonLifecycleEvents:true,
+     pathLifecycleEvents:true,
+     returnCardRenders,
+     profileRenders,
+     ceremonies,
+     sectionResults,
+     returnCardGuarded:!!window.returnCard?.__deen9953,
+     profileGuarded:!!window.profileView?.__deen9953,
+     ceremonyGuarded:!!window.ceremony?.__deen9953,
+     sectionResultGuarded:!!window.showSectionFinalResult?.__deen9953,
+     viewLifecycleEvents:true,
+     sectionResultLifecycleEvents:true,
+     leagueRenders,
+     leagueGuarded:!!window.leagueView?.__deen9953,
+     leagueLifecycleEvents:true,
+     stateSaves,
+     commits,
+     saveGuarded:!!window.saveState?.__deen9953,
+     commitGuarded:!!window.commit?.__deen9953,
+     stateLifecycleEvents:true,
+     commitLifecycleEvents:true,
+     pendingQuestionJobGroups:questionJobs.size,
+     cancelledQuestionJobs,
+     executedQuestionJobs,
+     staleQuestionGuard:true,
+     questionAdvances,
+     blockedQuestionAdvances,
+     advanceBusy,
+     advanceIndex,
+     advanceKey,
+     lessonCloses,
+     navigations,
+     settingsOpens,
+     reviewStarts,
+     macroStarts,
+     sectionFinalStarts,
+     streakOpens,
+     energyOpens,
+     rewardAds,
+     nextGuarded:!!window.nextQuestion?.__deen9953,
+     closeGuarded:!!window.closeLesson?.__deen9953,
+     navigateGuarded:!!window.navigate?.__deen9953,
+     settingsGuarded:!!window.settingsPanel?.__deen9953,
+     reviewGuarded:!!window.startSmartReview?.__deen9953,
+     macroGuarded:!!window.startMacroStage?.__deen9953,
+     sectionFinalGuards:Object.fromEntries(Object.keys(LEGACY_SECTION_FINALS).map(name=>[name,!!window[name]?.__deen9953])),
+     streakGuarded:!!window.streakPanel?.__deen9953,
+     energyGuarded:!!window.showEnergy?.__deen9953,
+     rewardAdGuarded:!!window.rewardAd?.__deen9953,
+     flowLifecycleEvents:true,
+     crossCutLifecycleEvents:true
+   })
+ };
+})();
+</script>
+
+<!-- DEEN v9.9.93 — Stable feedback-to-next-question transition -->
+<style id="deen-v9993-question-transition-css">
+#lesson .question-frame.deen9993-transitioning #continueBtn{
+  pointer-events:none!important;
 }
-#v5Sheet{
-  max-height:min(94dvh,820px)!important;
-  padding-left:max(var(--deen-quran-sheet-gap),env(safe-area-inset-left))!important;
-  padding-right:max(var(--deen-quran-sheet-gap),env(safe-area-inset-right))!important;
-  padding-bottom:max(20px,env(safe-area-inset-bottom))!important;
-  scroll-padding-bottom:max(28px,env(safe-area-inset-bottom))!important;
+#lesson .question-frame.deen9993-transitioning{
+  contain:layout paint style;
 }
-#v5SheetBody{padding-bottom:max(12px,env(safe-area-inset-bottom))}
-#v5Sheet :where(
-  .deen-quran-surah-card,.deen-ikhlas-card,.deen-mem-card,.deen-practice-card,
-  .deen-srs-card,.deen-dailyverse-card,.deen-dailyverse-question,.deen-wbw-card,
-  .deen-wbw-frequent,.deen-qprog-section,.deen-qprog-stat
-){
-  border-radius:var(--deen-quran-radius);
+</style>
+<script id="deen-v9993-question-transition-js">
+(()=>{
+ if(window.__deenV9993QuestionTransition)return;
+ window.__deenV9993QuestionTransition=true;
+
+ const VERSION='9.9.93-QUESTION-TRANSITION';
+ const BUILD='9993transition1';
+ let advances=0,renderResets=0,blockedSynthetic=0,last=null;
+
+ const frame=()=>document.querySelector('#lesson .question-frame');
+
+ function fadeStreak(){
+   const ov=document.getElementById('deenStreakOverlay');
+   if(ov&&ov.isConnected)ov.classList.add('closing');
+ }
+
+ function clearTransient(source='rendering'){
+   const f=frame();
+   try{window.DEEN_FEEDBACK_LAYOUT?.reset?.()}catch(_){}
+   try{window.DEEN_COMPANION_REACTIONS?.clear?.()}catch(_){}
+   try{window.DEEN_RUNTIME_SCHEDULE?.cancel?.('v9992-feedback-companion')}catch(_){}
+   window.__DEEN_COMPANION_REACTION_LOCK=0;
+
+   const fb=document.getElementById('feedback');
+   fb?.classList.remove('show');
+   if(fb)fb.scrollTop=0;
+   const box=document.getElementById('feedbackBox');
+   if(box)box.scrollTop=0;
+
+   if(f){
+     f.classList.remove(
+       'v9945-feedback-mode','v9945-feedback-correct','v9945-feedback-wrong',
+       'v9944-feedback-correct','v9944-feedback-wrong','v9944-feedback-celebrate'
+     );
+     f.querySelectorAll('.v9944-reaction-chip,.v9944-particles').forEach(el=>el.remove());
+   }
+
+   if(source==='rendering')renderResets++;
+   return true;
+ }
+
+ function onAdvancing(event){
+   advances++;
+   const f=frame();
+   f?.classList.add('deen9993-transitioning');
+   const btn=document.getElementById('continueBtn');
+   if(btn)btn.disabled=true;
+   fadeStreak();
+   last={
+     at:Date.now(),
+     index:Number(event?.detail?.index)||0,
+     key:String(event?.detail?.key||'')
+   };
+ }
+
+ function onRendering(){
+   clearTransient('rendering');
+ }
+
+ function onRendered(){
+   const f=frame();
+   f?.classList.remove('deen9993-transitioning','gf-question-out');
+   const sc=document.querySelector('#quizView .qarea');
+   if(sc){sc.scrollTop=0;requestAnimationFrame(()=>{if(sc.isConnected)sc.scrollTop=0})}
+   try{window.DEEN_COMPANION_ASSETS?.renderLesson?.('lesson_idle')}catch(_){}
+ }
+
+ /*
+   Old v8.5x minigames call continueBtn.click() about one second after a
+   correct answer. Feedback is now intentionally user-paced. Reject only those
+   synthetic button clicks; real pointer/keyboard activation remains normal.
+ */
+ document.addEventListener('click',event=>{
+   const btn=event.target?.closest?.('#continueBtn');
+   if(!btn||event.isTrusted)return;
+   if(window.__DEEN_ALLOW_PROGRAMMATIC_CONTINUE===true)return;
+   event.preventDefault();
+   event.stopImmediatePropagation();
+   blockedSynthetic++;
+ },true);
+
+ document.addEventListener('deen:question-advancing',onAdvancing);
+ document.addEventListener('deen:question-rendering',onRendering);
+ document.addEventListener('deen:question-rendered',onRendered);
+ document.addEventListener('deen:lesson-result',()=>{
+   frame()?.classList.remove('deen9993-transitioning');
+   fadeStreak();
+ });
+
+ window.DEEN_QUESTION_TRANSITION={
+   version:VERSION,
+   build:BUILD,
+   clear:clearTransient,
+   snapshot:()=>({
+     version:VERSION,
+     build:BUILD,
+     advances,
+     renderResets,
+     blockedSynthetic,
+     transitioning:!!frame()?.classList.contains('deen9993-transitioning'),
+     feedbackVisible:!!document.getElementById('feedback')?.classList.contains('show'),
+     runtime:window.DEEN_RUNTIME_ARBITER?.snapshot?.()||null,
+     last:last?{...last}:null
+   })
+ };
+})();
+</script>
+
+<!-- DEEN v9.9.87 — Runtime regression guard: non-destructive ownership/lifecycle self-check -->
+<script id="deen-v9988-runtime-regression-js">
+(()=>{
+ if(window.__deenV9988RuntimeRegression)return;
+ window.__deenV9988RuntimeRegression=true;
+ const VERSION='9.10.9-RUNTIME-REGRESSION';
+ const BUILD='9109wolfhd1';
+ let last=null,runs=0;
+
+ function checks(){
+  const finals=['startSectionFinal','startSection2Final','startSection3Final'];
+  return {
+   renderOwner:!!window.renderQuestion?.__deen9953,
+   gradeOwner:!!window.completeQuestion?.__deen9953,
+   resultOwner:!!window.showResult?.__deen9953,
+   uiOwner:!!window.updateUI?.__deen9953,
+   startOwner:!!window.startStage?.__deen9953,
+   finishOwner:!!window.finishLesson?.__deen9953,
+   nextOwner:!!window.nextQuestion?.__deen9953,
+   closeOwner:!!window.closeLesson?.__deen9953,
+   navigateOwner:!!window.navigate?.__deen9953,
+   reviewOwner:!!window.startSmartReview?.__deen9953,
+   macroOwner:!!window.startMacroStage?.__deen9953,
+   finalOwners:finals.every(name=>!!window[name]?.__deen9953),
+   streakOwner:!!window.streakPanel?.__deen9953,
+   energyOwner:!!window.showEnergy?.__deen9953,
+   rewardOwner:!!window.rewardAd?.__deen9953,
+   scheduler:typeof window.DEEN_RUNTIME_SCHEDULE?.question==='function',
+   arbiter:window.DEEN_RUNTIME_ARBITER?.version==='9.9.93-RUNTIME-ARBITER',
+   noLateRenderWrapper:!window.renderQuestion?.__v873&&!window.renderQuestion?.__v890&&!window.renderQuestion?.__v891,
+   noLateStartWrapper:!window.startStage?.__v910LearningLoop,
+   build:!window.DEEN_BUILD_ID||window.DEEN_BUILD_ID===(window.DEEN_BOOT?.build||BUILD)
+  };
+ }
+
+ function run(){
+  const values=checks(),failed=Object.entries(values).filter(([,ok])=>ok!==true).map(([name])=>name);
+  last={version:VERSION,build:BUILD,at:Date.now(),run:++runs,pass:failed.length===0,failed,checks:values};
+  document.documentElement.dataset.deenRuntimeRegression=last.pass?'pass':'fail';
+  if(!last.pass)try{console.error('DEEN runtime regression guard failed',last)}catch(_){}
+  return JSON.parse(JSON.stringify(last));
+ }
+
+ window.DEEN_RUNTIME_REGRESSION={
+  version:VERSION,
+  build:BUILD,
+  run,
+  snapshot:()=>last?JSON.parse(JSON.stringify(last)):run()
+ };
+
+ [0,250,1200,2500].forEach(ms=>setTimeout(run,ms));
+})();
+</script>
+
+<!-- DEEN v9.9.91 — Bridge authoritative graded lifecycle to companion streak reactions -->
+<script id="deen-v9991-streak-reaction-bridge-js">/* deen-v9991-streak-reaction-bridge-js: retired in Faz 3. The combo is drawn only by deen-v9103-direct-combo-js (#216), whose flags made every
+   function here return at once; measured over 115 tests, nothing here showed a combo. What remained ran at load or on
+   each question: an unused image preload and clean-up of overlays nothing creates any more. The tag stays because
+   validateRelease in index.html expects this id. */
+</script>
+
+<!-- DEEN v9.9.92 — Preserve the visible lesson companion through feedback -->
+<style id="deen-v9992-feedback-companion-persistence-css">
+#lesson .question-frame.v9945-feedback-mode .deen-character-question-row,
+#lesson .question-frame.v9945-feedback-mode .deen-character-question-avatar,
+#lesson .question-frame.v9945-feedback-mode .deen-companion-runtime-img{
+  visibility:visible!important;
+  opacity:1!important;
 }
-#v5Sheet :where(
-  .deen-ikhlas-arabic,.deen-mem-arabic,.deen-practice-arabic,
-  .deen-srs-arabic,.deen-dailyverse-arabic,.deen-wbw-verse
-){
-  font-size:clamp(24px,7.3vw,31px)!important;
-  line-height:1.82!important;
-  padding-inline:clamp(10px,3vw,16px)!important;
-  text-wrap:pretty;
-}
-#v5Sheet :where(
-  .deen-ikhlas-btn,.deen-mem-btn,.deen-practice-btn,.deen-srs-btn,
-  .deen-dailyverse-option,.deen-wbw-btn,.deen-qprog-chip,
-  .deen-practice-chip,.deen-wbw-word,.deen-quran-surah-card
-){
-  min-height:44px;
-}
-#v5Sheet :where(
-  .deen-ikhlas-btn,.deen-mem-btn,.deen-practice-btn,.deen-srs-btn,
-  .deen-dailyverse-option,.deen-wbw-btn
-){
-  font-size:max(9px,2.45vw);
-}
-#v5Sheet .deen-quran-surah-card{
-  padding:clamp(12px,3.4vw,15px);
-}
-#v5Sheet .deen-quran-surah-name b{
-  font-size:clamp(12px,3.5vw,14px);
-}
-#v5Sheet .deen-quran-surah-status{
-  max-width:42%;
-  overflow:hidden;
-  text-overflow:ellipsis;
-}
-#v5Sheet .deen-quran-quick{
+#lesson .question-frame.v9945-feedback-mode .deen-character-question-avatar{
   display:grid!important;
-  grid-template-columns:repeat(2,minmax(0,1fr))!important;
-  gap:8px!important;
 }
-#v5Sheet .deen-quran-quick>button{
-  min-width:0!important;
-  min-height:72px;
+#lesson .question-frame.v9945-feedback-mode .deen-companion-runtime-img{
+  display:block!important;
 }
-#v5Sheet .deen-quran-quick>button b,
-#v5Sheet .deen-quran-quick>button small{
-  overflow-wrap:anywhere;
+</style>
+<script id="deen-v9992-feedback-companion-persistence-js">
+(()=>{
+ if(window.__deenV9992FeedbackCompanionPersistence)return;
+ window.__deenV9992FeedbackCompanionPersistence=true;
+
+ const VERSION='9.9.92-FEEDBACK-COMPANION-PERSISTENCE';
+ const BUILD='9992companionpersist1';
+ let repairs=0,last=null;
+
+ async function ensure(detail){
+   const f=document.querySelector('#lesson .question-frame');
+   if(!f)return false;
+
+   let row=f.querySelector('.deen-character-question-row');
+   if(!row){
+     try{window.DEEN_CHARACTER_QUESTION?.apply?.()}catch(_){}
+     row=f.querySelector('.deen-character-question-row');
+   }
+   if(!row)return false;
+
+   let avatar=row.querySelector('.deen-character-question-avatar');
+   if(!avatar)return false;
+
+   avatar.style.setProperty('display','grid','important');
+   avatar.style.setProperty('visibility','visible','important');
+   avatar.style.setProperty('opacity','1','important');
+
+   let img=avatar.querySelector('.deen-companion-runtime-img');
+   if(!img){
+     try{await window.DEEN_COMPANION_ASSETS?.renderLesson?.('lesson_idle')}catch(_){}
+     avatar=row.querySelector('.deen-character-question-avatar');
+     img=avatar?.querySelector('.deen-companion-runtime-img')||null;
+     if(img)repairs++;
+   }
+
+   if(img){
+     img.style.setProperty('display','block','important');
+     img.style.setProperty('visibility','visible','important');
+     img.style.setProperty('opacity','1','important');
+   }
+
+   last={
+     at:Date.now(),
+     epoch:Number(detail?.epoch)||0,
+     key:String(detail?.key||''),
+     correct:detail?.correct===true,
+     row:!!row,
+     avatar:!!avatar,
+     image:!!img,
+     animal:avatar?.dataset?.animal||null
+   };
+   return !!img;
+ }
+
+ document.addEventListener('deen:question-graded',event=>{
+   const detail=event?.detail||{};
+   const run=()=>ensure(detail);
+   if(!window.DEEN_RUNTIME_SCHEDULE?.question?.(
+     'v9992-feedback-companion',
+     detail,
+     run,
+     {raf:true,delays:[24,120,360]}
+   )){
+     requestAnimationFrame(run);
+     setTimeout(run,120);
+   }
+ });
+
+ window.DEEN_FEEDBACK_COMPANION_PERSISTENCE={
+   version:VERSION,
+   build:BUILD,
+   ensure,
+   snapshot:()=>({
+     version:VERSION,
+     build:BUILD,
+     repairs,
+     row:!!document.querySelector('#lesson .deen-character-question-row'),
+     avatar:!!document.querySelector('#lesson .deen-character-question-avatar'),
+     image:!!document.querySelector('#lesson .deen-companion-runtime-img'),
+     last:last?{...last}:null
+   })
+ };
+})();
+</script>
+
+<!-- DEEN v9.9.94 — 3-correct combo media celebration -->
+<style id="deen-v9994-combo-media-css">
+#deenComboMediaOverlay{
+  position:fixed!important;
+  inset:0!important;
+  z-index:2147483050!important;
+  display:grid!important;
+  place-items:center!important;
+  pointer-events:none!important;
+  background:rgba(2,17,23,.18)!important;
+  backdrop-filter:blur(1.5px)!important;
+  -webkit-backdrop-filter:blur(1.5px)!important;
+  opacity:0!important;
+  animation:deen9994OverlayIn .16s ease forwards!important;
 }
-#v5Sheet .deen-wbw-verse{
-  display:flex;
-  flex-wrap:wrap;
-  justify-content:center;
-  align-items:center;
-  gap:4px;
+#deenComboMediaOverlay.closing{
+  animation:deen9994OverlayOut .2s ease forwards!important;
 }
-#v5Sheet .deen-wbw-word{
-  flex:0 1 auto;
-  margin:2px!important;
-  padding:7px 9px!important;
+#deenComboMediaOverlay .deen9994-media{
+  width:min(74vw,300px)!important;
+  max-height:min(58vh,430px)!important;
+  object-fit:contain!important;
+  display:block!important;
+  border-radius:28px!important;
+  filter:drop-shadow(0 24px 38px rgba(0,0,0,.42))!important;
+  transform-origin:50% 80%!important;
+  animation:deen9994MediaPop .68s cubic-bezier(.18,.9,.22,1.14) both!important;
 }
-#v5Sheet .deen-practice-chips{
-  gap:7px!important;
+#deenComboMediaOverlay.variant-b .deen9994-media{
+  animation-name:deen9994MediaPopB!important;
 }
-#v5Sheet .deen-practice-chip{
-  max-width:100%;
-  white-space:normal;
-  overflow-wrap:anywhere;
+#deenComboMediaOverlay .deen9994-badge{
+  position:absolute!important;
+  left:50%!important;
+  top:calc(50% + min(31vh,230px))!important;
+  transform:translateX(-50%)!important;
+  min-width:max-content!important;
+  padding:8px 14px!important;
+  border-radius:999px!important;
+  border:1px solid rgba(235,194,91,.72)!important;
+  background:rgba(6,39,46,.94)!important;
+  color:#f4d675!important;
+  font:950 13px/1 "Inter",system-ui,"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif!important;
+  letter-spacing:.35px!important;
+  box-shadow:0 10px 26px rgba(0,0,0,.28)!important;
+  animation:deen9994Badge .52s .12s ease both!important;
 }
-#v5Sheet .deen-qprog-week{
-  grid-template-columns:repeat(7,minmax(0,1fr))!important;
+@keyframes deen9994OverlayIn{to{opacity:1}}
+@keyframes deen9994OverlayOut{to{opacity:0}}
+@keyframes deen9994MediaPop{
+  0%{opacity:0;transform:translateY(30px) scale(.76) rotate(-2deg)}
+  58%{opacity:1;transform:translateY(-6px) scale(1.055) rotate(1deg)}
+  100%{opacity:1;transform:translateY(0) scale(1) rotate(0)}
 }
-#v5Sheet .deen-qprog-day{
-  min-width:0;
-  padding-inline:1px!important;
+@keyframes deen9994MediaPopB{
+  0%{opacity:0;transform:translateY(34px) scale(.74) rotate(2deg)}
+  58%{opacity:1;transform:translateY(-8px) scale(1.06) rotate(-1deg)}
+  100%{opacity:1;transform:translateY(0) scale(1) rotate(0)}
 }
-@media(max-width:390px){
-  #v5Sheet :where(.deen-quran-surah-top,.deen-dailyverse-head,.deen-qprog-head){
-    gap:8px!important;
+@keyframes deen9994Badge{
+  from{opacity:0;transform:translate(-50%,8px) scale(.9)}
+  to{opacity:1;transform:translate(-50%,0) scale(1)}
+}
+@media(max-width:420px){
+  #deenComboMediaOverlay .deen9994-media{
+    width:min(76vw,270px)!important;
+    max-height:52vh!important;
   }
-  #v5Sheet .deen-quran-library-summary{
-    gap:5px!important;
-  }
-  #v5Sheet .deen-quran-library-summary div{
-    padding-inline:4px!important;
-  }
-  #v5Sheet .deen-quran-library-summary strong{
-    font-size:14px!important;
+  #deenComboMediaOverlay .deen9994-badge{
+    top:calc(50% + min(28vh,205px))!important;
+    font-size:12px!important;
   }
 }
-@media(max-width:350px){
-  #v5Sheet .deen-quran-quick{
-    grid-template-columns:1fr!important;
-  }
-  #v5Sheet .deen-quran-quick>button{
-    min-height:58px;
-  }
-  #v5Sheet :where(.deen-quran-surah-top,.deen-quran-surah-foot,.deen-dailyverse-head,.deen-qprog-head){
-    align-items:flex-start!important;
-  }
-  #v5Sheet .deen-quran-surah-status{
-    max-width:46%;
-    font-size:7px!important;
-  }
-  #v5Sheet .deen-qprog-week{
-    gap:3px!important;
-  }
-}
-@media(max-height:680px){
-  #v5Sheet{
-    max-height:96dvh!important;
-  }
-  #v5Sheet :where(.deen-ikhlas-card,.deen-mem-card,.deen-practice-card,.deen-srs-card,.deen-dailyverse-card,.deen-wbw-card){
-    padding-top:12px!important;
-    padding-bottom:12px!important;
+@media(prefers-reduced-motion:reduce){
+  #deenComboMediaOverlay,
+  #deenComboMediaOverlay *{
+    animation-duration:.01ms!important;
+    animation-iteration-count:1!important;
   }
 }
 </style>
-<script id="deen-v10931-quran-device-audit-js">
-(()=>{
-  if(window.__deenV10931QuranDeviceAudit)return;
-  window.__deenV10931QuranDeviceAudit=true;
-
-  const ROOT_SELECTORS=[
-    '.deen-quran-library-wrap','.deen-ikhlas-session','.deen-mem-session',
-    '.deen-practice-session','.deen-srs-session','.deen-dailyverse',
-    '.deen-wbw','.deen-qprog'
-  ];
-  const ARABIC_SELECTORS=[
-    '.deen-ikhlas-arabic','.deen-mem-arabic','.deen-practice-arabic',
-    '.deen-srs-arabic','.deen-dailyverse-arabic','.deen-wbw-verse','.deen-wbw-ar'
-  ];
-  const BUTTON_SELECTORS=[
-    '.deen-ikhlas-btn','.deen-mem-btn','.deen-practice-btn','.deen-srs-btn',
-    '.deen-dailyverse-option','.deen-wbw-btn','.deen-practice-chip','.deen-wbw-word'
-  ];
-
-  function visible(el){
-    if(!el||typeof el.getBoundingClientRect!=='function')return false;
-    const r=el.getBoundingClientRect();
-    return r.width>0&&r.height>0;
-  }
-  function audit(){
-    const sheet=document.getElementById?.('v5Sheet');
-    const viewport={
-      width:window.innerWidth||document.documentElement?.clientWidth||0,
-      height:window.innerHeight||document.documentElement?.clientHeight||0,
-      dpr:window.devicePixelRatio||1
-    };
-    const issues=[];
-    const details={roots:0,arabic:0,buttons:0};
-
-    if(sheet&&visible(sheet)){
-      const sr=sheet.getBoundingClientRect();
-      if(sr.left<-1||sr.right>viewport.width+1)issues.push({type:'sheet-horizontal-overflow',left:sr.left,right:sr.right,viewport:viewport.width});
-      if(sr.height>viewport.height+1)issues.push({type:'sheet-vertical-overflow',height:sr.height,viewport:viewport.height});
-      if(sheet.scrollWidth>sheet.clientWidth+2)issues.push({type:'sheet-scrollwidth',scrollWidth:sheet.scrollWidth,clientWidth:sheet.clientWidth});
-    }
-
-    for(const sel of ROOT_SELECTORS){
-      for(const el of document.querySelectorAll?.(sel)||[]){
-        if(!visible(el))continue;
-        details.roots++;
-        if(el.scrollWidth>el.clientWidth+2)issues.push({type:'content-horizontal-overflow',selector:sel,scrollWidth:el.scrollWidth,clientWidth:el.clientWidth});
-      }
-    }
-
-    for(const sel of ARABIC_SELECTORS){
-      for(const el of document.querySelectorAll?.(sel)||[]){
-        if(!visible(el))continue;
-        details.arabic++;
-        const cs=window.getComputedStyle?.(el);
-        if(cs&&cs.direction!=='rtl')issues.push({type:'arabic-not-rtl',selector:sel,direction:cs.direction});
-        if(el.scrollWidth>el.clientWidth+2)issues.push({type:'arabic-overflow',selector:sel});
-      }
-    }
-
-    for(const sel of BUTTON_SELECTORS){
-      for(const el of document.querySelectorAll?.(sel)||[]){
-        if(!visible(el))continue;
-        details.buttons++;
-        const r=el.getBoundingClientRect();
-        if(r.height<40)issues.push({type:'small-tap-target',selector:sel,height:Math.round(r.height)});
-        if(r.right>viewport.width+1||r.left<-1)issues.push({type:'button-horizontal-overflow',selector:sel});
-      }
-    }
-
-    const result={
-      ok:issues.length===0,
-      viewport,
-      issues,
-      details,
-      at:new Date().toISOString()
-    };
-    document.documentElement.dataset.deenQuranDeviceQa=result.ok?'pass':'warn';
-    window.__deenLastQuranDeviceAudit=result;
-    return result;
-  }
-
-  let timer=null;
-  function schedule(){
-    if(timer)clearTimeout(timer);
-    timer=setTimeout(()=>{timer=null;audit()},120);
-  }
-
-  document.addEventListener?.('deen:navigated',schedule);
-  document.addEventListener?.('click',e=>{
-    if(e.target?.closest?.('#v5Sheet,.deen-quran-quick,#leagueScreen'))schedule();
-  },true);
-  window.addEventListener?.('resize',schedule);
-  window.addEventListener?.('orientationchange',schedule);
-
-  if(typeof MutationObserver!=='undefined'){
-    const obs=new MutationObserver(m=>{if(m.some(x=>x.addedNodes?.length||x.removedNodes?.length))schedule()});
-    const root=document.getElementById?.('v5Sheet')||document.body;
-    if(root)obs.observe(root,{childList:true,subtree:true});
-  }
-
-  window.DEEN_QURAN_DEVICE_QA={audit,schedule,last:()=>window.__deenLastQuranDeviceAudit||null};
-  schedule();
-})();
+<script id="deen-v9994-combo-media-js">/* deen-v9994-combo-media-js: retired in Faz 3. The combo is drawn only by deen-v9103-direct-combo-js (#216), whose flags made every
+   function here return at once; measured over 115 tests, nothing here showed a combo. What remained ran at load or on
+   each question: an unused image preload and clean-up of overlays nothing creates any more. The tag stays because
+   validateRelease in index.html expects this id. */
 </script>
+
+<!-- DEEN v9.9.95 — Guaranteed 3-correct celebration trigger -->
+<style id="deen-v9995-combo-ensure-css">
+#deenComboMediaOverlay{
+  background:
+    radial-gradient(circle at 50% 43%,rgba(107,238,199,.22),transparent 30%),
+    rgba(2,15,22,.46)!important;
+}
+#deenComboMediaOverlay .deen9994-media{
+  width:min(80vw,340px)!important;
+  max-height:min(62vh,470px)!important;
+}
+#deenComboMediaOverlay .deen9995-ring{
+  position:absolute!important;
+  left:50%!important;
+  top:50%!important;
+  width:min(72vw,330px)!important;
+  aspect-ratio:1!important;
+  transform:translate(-50%,-50%) scale(.65)!important;
+  border-radius:50%!important;
+  border:2px solid rgba(238,200,92,.42)!important;
+  box-shadow:
+    0 0 0 14px rgba(99,231,194,.055),
+    0 0 55px rgba(99,231,194,.20),
+    inset 0 0 45px rgba(238,200,92,.08)!important;
+  animation:deen9995Ring .85s cubic-bezier(.16,.88,.25,1) both!important;
+  pointer-events:none!important;
+}
+#deenComboMediaOverlay .deen9995-spark{
+  position:absolute!important;
+  left:50%!important;
+  top:50%!important;
+  width:8px!important;
+  height:8px!important;
+  border-radius:50%!important;
+  background:#83e6ca!important;
+  box-shadow:0 0 12px rgba(131,230,202,.65)!important;
+  animation:deen9995Spark .92s cubic-bezier(.2,.8,.2,1) both!important;
+}
+#deenComboMediaOverlay .deen9995-spark:nth-of-type(even){
+  background:#f1ca61!important;
+  box-shadow:0 0 12px rgba(241,202,97,.6)!important;
+}
+#deenComboMediaOverlay .deen9995-spark.s0{--x:-128px;--y:-105px}
+#deenComboMediaOverlay .deen9995-spark.s1{--x:-70px;--y:-145px}
+#deenComboMediaOverlay .deen9995-spark.s2{--x:8px;--y:-158px}
+#deenComboMediaOverlay .deen9995-spark.s3{--x:84px;--y:-132px}
+#deenComboMediaOverlay .deen9995-spark.s4{--x:135px;--y:-72px}
+#deenComboMediaOverlay .deen9995-spark.s5{--x:145px;--y:18px}
+#deenComboMediaOverlay .deen9995-spark.s6{--x:105px;--y:105px}
+#deenComboMediaOverlay .deen9995-spark.s7{--x:20px;--y:145px}
+#deenComboMediaOverlay .deen9995-spark.s8{--x:-78px;--y:130px}
+#deenComboMediaOverlay .deen9995-spark.s9{--x:-142px;--y:54px}
+@keyframes deen9995Ring{
+  0%{opacity:0;transform:translate(-50%,-50%) scale(.55)}
+  55%{opacity:1;transform:translate(-50%,-50%) scale(1.06)}
+  100%{opacity:.72;transform:translate(-50%,-50%) scale(1)}
+}
+@keyframes deen9995Spark{
+  0%{opacity:0;transform:translate(-50%,-50%) scale(.3)}
+  18%{opacity:1}
+  100%{opacity:0;transform:translate(calc(-50% + var(--x)),calc(-50% + var(--y))) scale(1.1)}
+}
+</style>
+<script id="deen-v9995-combo-ensure-js">/* deen-v9995-combo-ensure-js: retired in Faz 3. The combo is drawn only by deen-v9103-direct-combo-js (#216), whose flags made every
+   function here return at once; measured over 115 tests, nothing here showed a combo. What remained ran at load or on
+   each question: an unused image preload and clean-up of overlays nothing creates any more. The tag stays because
+   validateRelease in index.html expects this id. */
+</script>
+
+<!-- DEEN v9.9.96 — Transparent 3-correct WEBM celebration -->
+<style id="deen-v9996-combo-webm-css">
+#deenComboWebmOverlay{
+  position:fixed!important;
+  inset:0!important;
+  z-index:2147483060!important;
+  display:grid!important;
+  place-items:center!important;
+  pointer-events:none!important;
+  background:transparent!important;
+  opacity:1!important;
+}
+#deenComboWebmOverlay.closing{animation:deen9996Out .18s ease forwards!important}
+#deenComboWebmOverlay .deen9996-wrap{
+  position:relative!important;
+  width:min(76vw,330px)!important;
+  display:grid!important;
+  place-items:center!important;
+}
+#deenComboWebmOverlay .deen9996-video{
+  display:block!important;
+  width:100%!important;
+  height:auto!important;
+  max-height:64vh!important;
+  object-fit:contain!important;
+  background:transparent!important;
+  filter:drop-shadow(0 18px 30px rgba(0,0,0,.28))!important;
+  animation:deen9996Pop .34s cubic-bezier(.18,.9,.22,1.12) both!important;
+}
+#deenComboWebmOverlay .deen9996-badge{
+  position:absolute!important;
+  left:50%!important;
+  bottom:2px!important;
+  transform:translateX(-50%)!important;
+  min-width:max-content!important;
+  padding:8px 14px!important;
+  border-radius:999px!important;
+  border:1px solid rgba(235,196,91,.72)!important;
+  background:rgba(6,39,46,.94)!important;
+  color:#f5d97a!important;
+  font:950 13px/1 "Inter",system-ui,"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif!important;
+  letter-spacing:.35px!important;
+  box-shadow:0 10px 24px rgba(0,0,0,.24)!important;
+}
+@keyframes deen9996Pop{
+  0%{opacity:0;transform:translateY(20px) scale(.84)}
+  62%{opacity:1;transform:translateY(-5px) scale(1.035)}
+  100%{opacity:1;transform:translateY(0) scale(1)}
+}
+@keyframes deen9996Out{to{opacity:0}}
+@media(max-width:420px){
+  #deenComboWebmOverlay .deen9996-wrap{width:min(80vw,290px)!important}
+  #deenComboWebmOverlay .deen9996-badge{font-size:12px!important}
+}
+</style>
+<script id="deen-v9996-combo-webm-js">/* deen-v9996-combo-webm-js: retired in Faz 3. The combo is drawn only by deen-v9103-direct-combo-js (#216), whose flags made every
+   function here return at once; measured over 115 tests, nothing here showed a combo. What remained ran at load or on
+   each question: an unused image preload and clean-up of overlays nothing creates any more. The tag stays because
+   validateRelease in index.html expects this id. */
+</script>
+
+<!-- DEEN v9.10.1 — Single selected companion, no card/no random media -->
+<style id="deen-v9101-single-companion-marker"></style>
+<!-- DEEN v9.10.0 — Final combo visibility: allow keyframes to own opacity/transform -->
+<style id="deen-v9100-combo-visibility-final-marker"></style>
+<!-- DEEN v9.9.99 — Combo visibility watchdog: never stay opacity:0 -->
+<style id="deen-v9999-combo-visibility-marker"></style>
+<!-- DEEN v9.9.98 — Combo motion/quality refinement: bottom-up + DPR-aware canvas -->
+<style id="deen-v9998-combo-motion-marker"></style>
+<!-- DEEN v9.9.97 — Lion combo canvas: black-matte removal + lesson-centered overlay -->
+<style id="deen-v9997-combo-canvas-css">
+#quizView{position:relative!important}
+#deenComboCanvasOverlay{
+  position:absolute!important;
+  left:0!important;
+  right:0!important;
+  bottom:0!important;
+  z-index:2147483065!important;
+  display:grid!important;
+  place-items:center!important;
+  pointer-events:none!important;
+  overflow:hidden!important;
+  background:transparent!important;
+  opacity:1!important;
+}
+#deenComboCanvasOverlay.closing{animation:deen9997OverlayOut .18s ease forwards!important}
+#deenComboCanvasOverlay .deen9997-stage{
+  position:relative!important;
+  width:min(76%,315px)!important;
+  max-height:78%!important;
+  display:grid!important;
+  place-items:center!important;
+  opacity:0;
+  transform:translate3d(0,clamp(220px,36vh,360px),0) scale(.90);
+  visibility:hidden!important;
+  will-change:transform,opacity!important;
+}
+#deenComboCanvasOverlay .deen9997-stage.deen9998-ready{
+  visibility:visible!important;
+  animation:deen9998RiseFromBottom .78s cubic-bezier(.16,.92,.22,1.04) both!important;
+}
+#deenComboCanvasOverlay .deen9997-canvas{
+  display:block!important;
+  width:100%!important;
+  height:auto!important;
+  max-height:100%!important;
+  object-fit:contain!important;
+  background:transparent!important;
+  filter:drop-shadow(0 18px 28px rgba(0,0,0,.20))!important;
+}
+#deenComboCanvasOverlay .deen9997-video-source{
+  position:absolute!important;
+  width:1px!important;
+  height:1px!important;
+  opacity:0!important;
+  pointer-events:none!important;
+  left:-9999px!important;
+  top:-9999px!important;
+}
+@keyframes deen9998RiseFromBottom{
+  0%{opacity:0;transform:translate3d(0,clamp(220px,36vh,360px),0) scale(.90)}
+  58%{opacity:1;transform:translate3d(0,-16px,0) scale(1.035)}
+  78%{opacity:1;transform:translate3d(0,5px,0) scale(.995)}
+  100%{opacity:1;transform:translate3d(0,0,0) scale(1)}
+}
+@keyframes deen9997OverlayOut{to{opacity:0}}
+@media(max-width:420px){
+  #deenComboCanvasOverlay .deen9997-stage{width:min(78%,292px)!important}
+}
+@media(prefers-reduced-motion:reduce){
+  #deenComboCanvasOverlay .deen9997-stage,
+  #deenComboCanvasOverlay.closing{animation-duration:.01ms!important}
+}
+</style>
+<script id="deen-v9997-combo-canvas-js">/* deen-v9997-combo-canvas-js: retired in Faz 3. The combo is drawn only by deen-v9103-direct-combo-js (#216), whose flags made every
+   function here return at once; measured over 115 tests, nothing here showed a combo. What remained ran at load or on
+   each question: an unused image preload and clean-up of overlays nothing creates any more. The tag stays because
+   validateRelease in index.html expects this id. */
+</script>
+
+<!-- DEEN v9.10.1 — Single selected companion combo celebration -->
+<style id="deen-v9101-single-companion-combo-css">
+#deenSingleCompanionCombo{
+  position:absolute!important;
+  inset:0!important;
+  z-index:2147483070!important;
+  display:flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  pointer-events:none!important;
+  overflow:hidden!important;
+  background:transparent!important;
+}
+#deenSingleCompanionCombo.closing{
+  animation:deen9101OverlayOut .18s ease forwards!important;
+}
+#deenSingleCompanionCombo .deen9101-companion{
+  display:block!important;
+  width:min(72%,330px)!important;
+  max-height:68%!important;
+  height:auto!important;
+  object-fit:contain!important;
+  object-position:center!important;
+  background:transparent!important;
+  border:0!important;
+  border-radius:0!important;
+  box-shadow:none!important;
+  filter:drop-shadow(0 20px 30px rgba(0,0,0,.24))!important;
+  opacity:0;
+  transform:translate3d(0,42vh,0) scale(.94);
+  animation:deen9101Rise .82s cubic-bezier(.16,.92,.22,1.03) forwards!important;
+  will-change:transform,opacity!important;
+}
+@keyframes deen9101Rise{
+  0%{
+    opacity:0;
+    transform:translate3d(0,42vh,0) scale(.94);
+  }
+  58%{
+    opacity:1;
+    transform:translate3d(0,-14px,0) scale(1.025);
+  }
+  78%{
+    opacity:1;
+    transform:translate3d(0,4px,0) scale(.995);
+  }
+  100%{
+    opacity:1;
+    transform:translate3d(0,0,0) scale(1);
+  }
+}
+@keyframes deen9101OverlayOut{
+  to{opacity:0}
+}
+@media(max-width:420px){
+  #deenSingleCompanionCombo .deen9101-companion{
+    width:min(76%,300px)!important;
+    max-height:64%!important;
+  }
+}
+@media(prefers-reduced-motion:reduce){
+  #deenSingleCompanionCombo .deen9101-companion,
+  #deenSingleCompanionCombo.closing{
+    animation-duration:.01ms!important;
+  }
+}
+</style>
+<script id="deen-v9101-single-companion-combo-js">/* deen-v9101-single-companion-combo-js: retired in Faz 3. The combo is drawn only by deen-v9103-direct-combo-js (#216), whose flags made every
+   function here return at once; measured over 115 tests, nothing here showed a combo. What remained ran at load or on
+   each question: an unused image preload and clean-up of overlays nothing creates any more. The tag stays because
+   validateRelease in index.html expects this id. */
+</script>
+
+<!-- DEEN v9.10.2 — One authoritative combo visual: selected companion only -->
+<style id="deen-v9102-authoritative-combo-css">
+#deenAuthoritativeCombo{
+  position:absolute!important;
+  inset:0!important;
+  z-index:2147483100!important;
+  pointer-events:none!important;
+  overflow:hidden!important;
+  background:transparent!important;
+}
+#deenAuthoritativeCombo .deen9102-animal{
+  position:absolute!important;
+  left:50%!important;
+  top:50%!important;
+  width:min(74%,320px)!important;
+  max-height:58%!important;
+  height:auto!important;
+  object-fit:contain!important;
+  object-position:center!important;
+  transform:translate3d(-50%,95vh,0) scale(.96);
+  transform-origin:50% 100%!important;
+  opacity:1!important;
+  background:transparent!important;
+  border:0!important;
+  border-radius:0!important;
+  box-shadow:none!important;
+  image-rendering:auto!important;
+  filter:drop-shadow(0 20px 30px rgba(0,0,0,.24))!important;
+  animation:deen9102Rise .84s cubic-bezier(.16,.92,.22,1.03) forwards!important;
+  will-change:transform!important;
+}
+#deenAuthoritativeCombo.closing .deen9102-animal{
+  animation:deen9102Leave .22s ease-in forwards!important;
+}
+@keyframes deen9102Rise{
+  0%{transform:translate3d(-50%,95vh,0) scale(.96)}
+  62%{transform:translate3d(-50%,-54%,0) scale(1.035)}
+  80%{transform:translate3d(-50%,-48%,0) scale(.995)}
+  100%{transform:translate3d(-50%,-50%,0) scale(1)}
+}
+@keyframes deen9102Leave{
+  from{opacity:1;transform:translate3d(-50%,-50%,0) scale(1)}
+  to{opacity:0;transform:translate3d(-50%,-42%,0) scale(.98)}
+}
+@media(max-width:420px){
+  #deenAuthoritativeCombo .deen9102-animal{
+    width:min(78%,300px)!important;
+    max-height:56%!important;
+  }
+}
+@media(prefers-reduced-motion:reduce){
+  #deenAuthoritativeCombo .deen9102-animal,
+  #deenAuthoritativeCombo.closing .deen9102-animal{
+    animation-duration:.01ms!important;
+  }
+}
+</style>
+<script id="deen-v9102-authoritative-combo-js">/* deen-v9102-authoritative-combo-js: retired in Faz 3. The combo is drawn only by deen-v9103-direct-combo-js (#216), whose flags made every
+   function here return at once; measured over 115 tests, nothing here showed a combo. What remained ran at load or on
+   each question: an unused image preload and clean-up of overlays nothing creates any more. The tag stays because
+   validateRelease in index.html expects this id. */
+</script>
+
+<!-- DEEN v9.10.9 — 3-correct / 5-correct per-companion asset tiers -->
+<!-- deen-v9293-live-combo-source-fix: active 9103 renderer, lion + cat WebP only -->
+<style id="deen-v9106-combo-tier-marker"></style>
+<!-- DEEN v9.10.5 — Complete lion source asset + cache refresh -->
+<style id="deen-v9105-lion-asset-fix-marker"></style>
+<!-- DEEN v9.10.4 — User-supplied high-quality lion combo source -->
+<style id="deen-v9104-lion-hires-marker"></style>
+<!-- DEEN v9.10.3 — Direct 3-correct companion rise; bypass all legacy combo chains -->
+<style id="deen-v9103-direct-combo-css">
+/* All previous celebration overlays are retired. */
+#deenStreakOverlay,
+#deenComboMediaOverlay,
+#deenComboWebmOverlay,
+#deenComboCanvasOverlay,
+#deenSingleCompanionCombo,
+#deenAuthoritativeCombo{
+  display:none!important;
+}
+
+#deenDirectComboRise{
+  position:absolute!important;
+  inset:0!important;
+  z-index:2147483200!important;
+  pointer-events:none!important;
+  overflow:hidden!important;
+  background:transparent!important;

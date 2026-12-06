@@ -29,7 +29,7 @@ Segmentler elle düzenlenmez; `src/` içinden üretilir.
 |---|---|
 | `src/shell.html` | Sayfa iskeleti; her blok için `@@SRC:NNNN@@` yer tutucusu |
 | `src/blocks/NNNN-<kimlik>.js` / `.css` | 368 blok, sayfadaki sırasıyla. Sonraki blok öncekini ezebilir. |
-| `src/build.json` | Blok listesi, sayfanın SHA'sı ve segment uzunlukları |
+| `src/build.json` | Blok listesi (sıra, etiket, id, dosya) |
 
 Hangi bloğun ne yaptığı: `docs/src-envanteri.md` (`node scripts/inventory-src.mjs` üretir).
 Emekliye ayrılan bloklar silinmedi; içerikleri neden kaldırıldıklarını anlatan bir yorumdur.
@@ -37,7 +37,7 @@ Emekliye ayrılan bloklar silinmedi; içerikleri neden kaldırıldıklarını an
 ## Değişiklik yapma
 
 ```bash
-# 1. src/blocks/ altında bloğu düzenle (her derlemede tek bir yer!)
+# 1. src/blocks/ altında blokları düzenle (birden çok blok tek derlemede olur)
 node scripts/build-release.mjs            # segmentleri üretir
 node scripts/build-release-manifest.mjs   # index.html'deki hash'leri günceller
 # 2. Doğrula
@@ -45,7 +45,7 @@ node scripts/build-release.mjs --check
 node scripts/build-release-manifest.mjs --check
 ```
 
-Ayrıntılar ve tuzaklar (tek düzenleme kuralı, iki segmente yayılan bloklar, segment numarasına bakan testler):
+Ayrıntılar ve tuzaklar (segment numarası kullanmama, `BUILD`, rebase çakışmaları):
 **`docs/gelistirme.md`**.
 
 `assets/` altındaki dosyalar doğrudan düzenlenir; açılışta yüklenenler değişirse `build-release-manifest.mjs`

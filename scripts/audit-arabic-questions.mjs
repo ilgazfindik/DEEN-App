@@ -5,10 +5,12 @@ import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { dirname } from 'node:path';
+import { engineBlockFile } from './lib/release-source.mjs';
 
 const root=resolve(dirname(fileURLToPath(import.meta.url)),'..');
-const segment=n=>readFileSync(resolve(root,'release/v9.9.3-direct/segment-'+String(n).padStart(2,'0')+'.txt'),'utf8');
-const assembled=Array.from({length:7},(_,i)=>segment(i+2)).join('');
+// The base bank is the first line of the engine block (src/blocks/, see scripts/lib/release-source.mjs).
+const engine=readFileSync(engineBlockFile(),'utf8').replace(/^\s+/,'');
+const assembled=engine.slice(0,engine.indexOf('\n'));
 const header='const QUESTIONS=';
 if(!assembled.startsWith(header))throw Error('Question-bank prefix changed');
 if(!assembled.trimEnd().endsWith('];'))throw Error('Question-bank suffix changed');
@@ -60,7 +62,7 @@ for(const q of sourceQuestions){
 const extras=Object.keys(drafts).filter(id=>!ids.has(id));
 extras.forEach(id=>issues.push(id+':unknown_translation_id'));
 const report={
- source:'release/v9.9.3-direct/segment-02..08',
+ source:'src engine block (const QUESTIONS)',
  base_questions:sourceQuestions.length,
  unique_base_question_ids:ids.size,
  translated_drafts:matched,

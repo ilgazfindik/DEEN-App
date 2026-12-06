@@ -1,605 +1,951 @@
-
-
-<style id="deen-v10962-quran-universal-audio-css">
-[data-deen-ayah-audio="1"] .deen-qaudio{display:none!important}
-.deen-ayah-audio-row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:4px}
-.deen-ayah-audio-row h2{margin:0!important;min-width:0}
-.deen-ayah-inline-speaker{
-  width:38px;height:38px;flex:0 0 38px;display:flex;align-items:center;justify-content:center;
-  border:1px solid rgba(103,207,181,.28);border-radius:12px;background:#123b3b;color:#a7ead7;
-  cursor:pointer;font:900 16px/1 system-ui,sans-serif;box-shadow:0 5px 14px rgba(0,0,0,.12)
-}
-.deen-ayah-inline-speaker.playing{background:#1a4b45;border-color:rgba(126,231,200,.42);transform:scale(.98)}
-.deen-ayah-inline-speaker:active{transform:scale(.95)}
-.deen-ayah-inline-hint{margin:5px 0 0!important;color:#789995!important;font-size:7px!important;line-height:1.35!important}
-.deen-ayah-inline-hint.error{color:#dfa18b!important}
-.deen-ayah-sync-word{
-  display:inline;color:rgba(235,248,244,.42);
-  transition:color .16s ease,background .16s ease,text-shadow .16s ease;
-  border-radius:7px;padding:0 2px
-}
-.deen-ayah-sync-word.past{color:rgba(173,229,214,.78)}
-.deen-ayah-sync-word.current{
-  color:#effffb;background:rgba(87,205,176,.16);
-  text-shadow:0 0 12px rgba(109,224,195,.28)
-}
-.deen-ayah-sync-track{
-  height:3px;margin:9px auto 0;max-width:88%;overflow:hidden;
-  border-radius:999px;background:rgba(111,154,150,.12)
-}
-.deen-ayah-sync-track i{
-  display:block;width:0%;height:100%;border-radius:inherit;
-  background:linear-gradient(90deg,#5fcbb3,#a9ead8);transition:width .08s linear
-}
-@media(max-width:340px){.deen-ayah-inline-speaker{width:36px;height:36px;flex-basis:36px}}
-</style>
-
-
-<script id="deen-v10962-quran-universal-audio-js">
-(()=>{
-if(window.__deenV10960QuranUniversalAudio)return;
-window.__deenV10960QuranUniversalAudio=true;
-
-const BUILD='9268wordtimingready1';
-const CONFIG={"fatiha":{"name":"Fâtiha","count":7,"root":".deen-qmulti-session","base":"./assets/quran/audio/fatiha/","files":["fatiha_1.mp3","fatiha_2.mp3","fatiha_3.mp3","fatiha_4.mp3","fatiha_5.mp3","fatiha_6.mp3","fatiha_7.mp3"],"leadMax":0.18,"leadFactor":0.075,"tailMax":0.14,"tailFactor":0.055,"id":"fatiha"},"ikhlas":{"name":"İhlâs","count":4,"root":".deen-ikhlas-session","base":"./assets/quran/audio/ikhlas/","files":["ihlas_1.mp3","ihlas_2.mp3","ihlas_3.mp3","ihlas_4.mp3"],"leadMax":0.16,"leadFactor":0.07,"tailMax":0.12,"tailFactor":0.05,"id":"ikhlas"},"falaq":{"name":"Felak","count":5,"root":".deen-qmulti-session","base":"./assets/quran/audio/falaq/","files":["felak_1.mp3","felak_2.mp3","felak_3.mp3","felak_4.mp3","felak_5.mp3"],"leadMax":0.16,"leadFactor":0.07,"tailMax":0.12,"tailFactor":0.05,"id":"falaq"},"nas":{"name":"Nâs","count":6,"root":".deen-qmulti-session","base":"./assets/quran/audio/nas/","files":["nas_1.mp3","nas_2.mp3","nas_3.mp3","nas_4.mp3","nas_5.mp3","nas_6.mp3"],"leadMax":0.16,"leadFactor":0.07,"tailMax":0.12,"tailFactor":0.05,"id":"nas"},"kawthar":{"name":"Kevser","count":3,"root":".deen-qmulti-session","base":"./assets/quran/audio/kawthar/","files":["kevser_1.mp3","kevser_2.mp3","kevser_3.mp3"],"leadMax":0.16,"leadFactor":0.07,"tailMax":0.12,"tailFactor":0.05,"id":"kawthar"},"asr":{"name":"Asr","count":3,"root":".deen-qmulti-session","base":"./assets/quran/audio/asr/","files":["asr_1.mp3","asr_2.mp3","asr_3.mp3"],"leadMax":0.16,"leadFactor":0.07,"tailMax":0.12,"tailFactor":0.05,"id":"asr"},"kafirun":{"name":"Kâfirûn","count":6,"root":".deen-qmulti-session","base":"./assets/quran/audio/kafirun/","files":["kafirun_1.mp3","kafirun_2.mp3","kafirun_3.mp3","kafirun_4.mp3","kafirun_5.mp3","kafirun_6.mp3"],"leadMax":0.16,"leadFactor":0.07,"tailMax":0.12,"tailFactor":0.05,"id":"kafirun"},"nasr":{"name":"Nasr","count":3,"root":".deen-qmulti-session","base":"./assets/quran/audio/nasr/","files":["nasr_1.mp3","nasr_2.mp3","nasr_3.mp3"],"leadMax":0.16,"leadFactor":0.07,"tailMax":0.12,"tailFactor":0.05,"id":"nasr"},"masad":{"name":"Tebbet","count":5,"root":".deen-qmulti-session","base":"./assets/quran/audio/masad/","files":["tebbet_1.mp3","tebbet_2.mp3","tebbet_3.mp3","tebbet_4.mp3","tebbet_5.mp3"],"leadMax":0.16,"leadFactor":0.07,"tailMax":0.12,"tailFactor":0.05,"id":"masad"},"fil":{"name":"Fîl","count":5,"root":".deen-qmulti-session","base":"./assets/quran/audio/fil/","files":["fil_1.mp3","fil_2.mp3","fil_3.mp3","fil_4.mp3","fil_5.mp3"],"leadMax":0.16,"leadFactor":0.07,"tailMax":0.12,"tailFactor":0.05,"id":"fil"},"quraysh":{"name":"Kureyş","count":4,"root":".deen-qmulti-session","base":"./assets/quran/audio/quraysh/","files":["kureys_1.mp3","kureys_2.mp3","kureys_3.mp3","kureys_4.mp3"],"leadMax":0.16,"leadFactor":0.07,"tailMax":0.12,"tailFactor":0.05,"id":"quraysh"},"maun":{"name":"Mâûn","count":7,"root":".deen-qmulti-session","base":"./assets/quran/audio/maun/","files":["maun_1.mp3","maun_2.mp3","maun_3.mp3","maun_4.mp3","maun_5.mp3","maun_6.mp3","maun_7.mp3"],"leadMax":0.16,"leadFactor":0.07,"tailMax":0.12,"tailFactor":0.05,"id":"maun"},"sharh":{"name":"İnşirah","count":8,"root":".deen-qmulti-session","base":"./assets/quran/audio/sharh/","files":["inshirah_1.mp3","inshirah_2.mp3","inshirah_3.mp3","inshirah_4.mp3","inshirah_5.mp3","inshirah_6.mp3","inshirah_7.mp3","inshirah_8.mp3"],"leadMax":0.16,"leadFactor":0.07,"tailMax":0.12,"tailFactor":0.05,"id":"sharh"},"tin":{"name":"Tîn","count":8,"root":".deen-qmulti-session","base":"./assets/quran/audio/tin/","files":["tin_1.mp3","tin_2.mp3","tin_3.mp3","tin_4.mp3","tin_5.mp3","tin_6.mp3","tin_7.mp3","tin_8.mp3"],"leadMax":0.16,"leadFactor":0.07,"tailMax":0.12,"tailFactor":0.05,"id":"tin"},"bayyina":{"name":"Beyyine","count":8,"root":".deen-qmulti-session","base":"./assets/quran/audio/bayyina/","files":["beyyine_1.mp3","beyyine_2.mp3","beyyine_3.mp3","beyyine_4.mp3","beyyine_5.mp3","beyyine_6.mp3","beyyine_7.mp3","beyyine_8.mp3"],"leadMax":0.16,"leadFactor":0.07,"tailMax":0.12,"tailFactor":0.05,"id":"bayyina"},"zilzal":{"name":"Zilzâl","count":8,"root":".deen-qmulti-session","base":"./assets/quran/audio/zilzal/","files":["zilzal_1.mp3","zilzal_2.mp3","zilzal_3.mp3","zilzal_4.mp3","zilzal_5.mp3","zilzal_6.mp3","zilzal_7.mp3","zilzal_8.mp3"],"leadMax":0.16,"leadFactor":0.07,"tailMax":0.12,"tailFactor":0.05,"id":"zilzal"}};
-const IDS=Object.keys(CONFIG);
-const TOTAL_AYAHS=IDS.reduce((sum,id)=>sum+CONFIG[id].count,0);
-const TIMING_URL='./assets/quran/audio/word-timings.json';
-let exactTimingEntries={};
-let timingStatus='idle';
-let timingLoadedAt=null;
-
-let player=null;
-let activeSurah=null;
-let currentAyah=null;
-let status='idle';
-let journeyQuizAudio=false;
-function visibleQuizPrompt(){
- const node=document.querySelector?.('#v5Sheet .deen-qj2-quiz .deen-qj2-audio-prompt');
- return !!node&&(typeof node.getClientRects!=='function'||node.getClientRects().length>0);
-}
-let rafId=0;
-let timer=null;
-
-function q(){
-  try{return DEEN_QURAN?.ensureState?.()||DEEN_QURAN?.state?.()||state?.quranJourney||null}catch(_){
-    return state?.quranJourney||null;
-  }
-}
-function cfg(id){
-  const x=CONFIG[id];
-  return x?x:null;
-}
-function currentId(){
-  const id=q()?.profile?.currentSurah||q()?.currentSurah||null;
-  if(CONFIG[id])return id;
-  const roots=[
-    document.querySelector?.('.deen-ikhlas-session'),
-    document.querySelector?.('.deen-qmulti-session')
-  ].filter(Boolean);
-  for(const root of roots){
-    const text=(root.querySelector?.('.deen-ikhlas-progresshead b')?.textContent||'').toLocaleLowerCase('tr-TR');
-    if(!text)continue;
-    for(const sid of IDS){
-      if(text.includes(CONFIG[sid].name.toLocaleLowerCase('tr-TR')))return sid;
+      q.memorizedSurahs=Array.isArray(q.memorizedSurahs)?q.memorizedSurahs.filter(x=>x!==id):[];
+    }else if(learned.length===ayahs.length&&learned.every(a=>a.state==='solid'&&num(a.memorizationLevel,0)>=5)){
+      surah.status='memorized';
+      surah.memorizedAt=surah.memorizedAt||new Date().toISOString();
+    }else{
+      surah.status='learning';
+      q.memorizedSurahs=Array.isArray(q.memorizedSurahs)?q.memorizedSurahs.filter(x=>x!==id):[];
     }
   }
-  return null;
-}
-function currentCfg(){
-  const id=currentId();
-  return id?CONFIG[id]:null;
-}
-function rootFor(c){
-  if(!c)return null;
-  return document.querySelector?.(c.root)||null;
-}
-function cardFor(root){
-  return root?.querySelector?.('.deen-ikhlas-card')||null;
-}
-function isListenCard(card){return card?.dataset?.deenLearningStep==='listen'}
-function visibleAyah(c,root=rootFor(c)){
-  if(!c)return 1;
-  const text=root?.querySelector?.('.deen-ikhlas-progresshead b')?.textContent||
-             root?.querySelector?.('.deen-ikhlas-card h2')?.textContent||'';
-  const m=String(text).match(/(?:Ayet|الآية|آية)\s*(\d+)/i);
-  const fallback=Number(q()?.profile?.currentAyah)||1;
-  const n=Number(root?.dataset?.deenAyah)||(m?Number(m[1]):fallback);
-  return Math.max(1,Math.min(c.count,Number.isFinite(n)?n:1));
-}
-function fileFor(c,n){
-  return c?.files?.[n-1]||null;
-}
-function audioUrl(c,n){
-  const file=fileFor(c,n);
-  return file?c.base+file+'?v='+BUILD:null;
-}
-async function loadExactTimings(){
-  timingStatus='loading';
-  try{
-    const res=await fetch(TIMING_URL+'?build='+encodeURIComponent(BUILD)+'&t='+Date.now(),{cache:'no-store'});
-    if(!res.ok)throw new Error('HTTP '+res.status);
-    const data=await res.json();
-    exactTimingEntries=data?.entries&&typeof data.entries==='object'?data.entries:{};
-    timingStatus='ready';
-    timingLoadedAt=new Date().toISOString();
-    document.documentElement.dataset.deenQuranWordTimings='ready';
-    syncText();
-    return {ok:true,entries:Object.keys(exactTimingEntries).length};
-  }catch(e){
-    exactTimingEntries={};
-    timingStatus='fallback';
-    timingLoadedAt=new Date().toISOString();
-    document.documentElement.dataset.deenQuranWordTimings='fallback';
-    return {ok:false,error:String(e?.message||e)};
-  }
-}
-function exactWords(c,n,spanCount){
-  const row=exactTimingEntries[c.id+':'+Number(n)];
-  const words=Array.isArray(row?.words)?row.words:[];
-  if(!words.length||words.length!==spanCount)return null;
-  const clean=words.map(w=>({start:Number(w.start),end:Number(w.end)}));
-  if(clean.some(w=>!Number.isFinite(w.start)||!Number.isFinite(w.end)||w.end<w.start))return null;
-  return clean;
-}
-function cleanWord(w){
-  return String(w||'')
-    .replace(/[\u064B-\u065F\u0670\u06D6-\u06ED]/g,'')
-    .replace(/[^\u0621-\u064A]/g,'');
-}
-function hint(msg,error=false,c=currentCfg()){
-  const root=rootFor(c);
-  const h=root?.querySelector?.('.deen-ayah-inline-hint');
-  if(!h)return false;
-  h.textContent=msg;
-  h.classList.toggle('error',!!error);
-  return true;
-}
-function arabicEl(c,root=rootFor(c)){
-  return root?.querySelector?.('.deen-ikhlas-card .deen-ikhlas-arabic')||null;
-}
-function prepareSyncedText(c=currentCfg()){
-  if(!c)return null;
-  const root=rootFor(c);
-  const ar=arabicEl(c,root);
-  if(!ar)return null;
-  const n=visibleAyah(c,root);
-  if(ar.dataset.deenAudioSync==='1'&&ar.dataset.syncSurah===c.id&&Number(ar.dataset.syncAyah)===n)return ar;
+  function record(id,n,outcome='good',source='review'){
+    if(!OUTCOMES.includes(outcome))outcome='good';
+    const info=ensureMeta(id,n);
+    if(!info)return null;
+    const {ayah:a,srs:s}=info;
+    if(!a.completedAt)return null;
 
-  const raw=String(ar.textContent||'').trim();
-  if(!raw)return null;
-  const list=raw.split(/\s+/).filter(Boolean);
-  ar.innerHTML=list.map((w,i)=>
-    '<span class="deen-ayah-sync-word" data-sync-index="'+i+'" data-sync-weight="'+
-    Math.max(1,cleanWord(w).length)+'">'+w+'</span>'
-  ).join(' ')+'<div class="deen-ayah-sync-track" aria-hidden="true"><i></i></div>';
-  ar.dataset.deenAudioSync='1';
-  ar.dataset.syncSurah=c.id;
-  ar.dataset.syncAyah=String(n);
-  return ar;
-}
-function resetSyncedText(clearProgress=true,c=activeSurah?cfg(activeSurah):currentCfg()){
-  if(!c)return false;
-  const ar=arabicEl(c);
-  if(!ar)return false;
-  for(const w of ar.querySelectorAll('.deen-ayah-sync-word'))w.classList.remove('past','current');
-  if(clearProgress){
-    const bar=ar.querySelector('.deen-ayah-sync-track i');
-    if(bar)bar.style.width='0%';
-  }
-  return true;
-}
-function syncText(){
-  const c=activeSurah?cfg(activeSurah):currentCfg();
-  if(!c||!player||currentAyah!==visibleAyah(c))return false;
-  const ar=prepareSyncedText(c);
-  if(!ar)return false;
-
-  const spans=[...ar.querySelectorAll('.deen-ayah-sync-word')];
-  const bar=ar.querySelector('.deen-ayah-sync-track i');
-  const dur=Number(player.duration),t=Number(player.currentTime)||0;
-  if(!Number.isFinite(dur)||dur<=0||!spans.length)return false;
-
-  const progress=Math.max(0,Math.min(1,t/dur));
-  if(bar)bar.style.width=(progress*100).toFixed(2)+'%';
-
-  if(status==='ended'){
-    spans.forEach(w=>{w.classList.add('past');w.classList.remove('current')});
-    return true;
-  }
-
-  const exact=exactWords(c,currentAyah,spans.length);
-  if(exact){
-    let active=-1;
-    for(let i=0;i<exact.length;i++){
-      if(t>=exact[i].start&&t<exact[i].end){active=i;break}
+    const at=nowMs();
+    if(outcome==='again'){
+      s.successStreak=0;
+      s.lapseCount++;
+    }else if(outcome==='hard'){
+      s.successStreak=Math.max(0,s.successStreak);
+    }else{
+      s.successStreak++;
     }
-    spans.forEach((w,i)=>{
-      w.classList.toggle('past',t>=exact[i].end);
-      w.classList.toggle('current',i===active);
+    s.reviewCount++;
+    s.lastOutcome=outcome;
+    s.lastReviewAt=iso(at);
+
+    const plan=intervalFor(a,s,outcome);
+    s.stabilityDays=plan.stability;
+    a.state=plan.nextState;
+    a.lastStudiedAt=iso(at);
+    a.nextReviewAt=iso(at+plan.ms);
+
+    const q=qstate();
+    q.review.history=Array.isArray(q.review.history)?q.review.history:[];
+    q.review.history.push({
+      id:id+':'+Number(n)+':'+at,
+      surahId:id,
+      ayah:Number(n),
+      outcome,
+      source:String(source||'review'),
+      reviewedAt:iso(at),
+      dueAt:a.nextReviewAt,
+      state:a.state,
+      stabilityDays:s.stabilityDays
     });
-    ar.dataset.syncMode='exact';
-    return true;
-  }
+    if(q.review.history.length>500)q.review.history=q.review.history.slice(-500);
 
-  const lead=Math.min(c.leadMax,dur*c.leadFactor);
-  const tail=Math.min(c.tailMax,dur*c.tailFactor);
-  const usable=Math.max(.1,dur-lead-tail);
-  const p=Math.max(0,Math.min(.999,(t-lead)/usable));
-  const weights=spans.map(w=>Math.max(1,Number(w.dataset.syncWeight)||1));
-  const total=weights.reduce((a,b)=>a+b,0);
-  let acc=0,idx=0;
-  for(let i=0;i<weights.length;i++){
-    acc+=weights[i]/total;
-    if(p<acc){idx=i;break}
-  }
-  spans.forEach((w,i)=>{
-    w.classList.toggle('past',i<idx);
-    w.classList.toggle('current',i===idx&&t>=lead);
-  });
-  ar.dataset.syncMode='weighted';
-  return true;
-}
-function stopRaf(){
-  if(rafId&&typeof cancelAnimationFrame==='function')cancelAnimationFrame(rafId);
-  rafId=0;
-}
-function startRaf(){
-  stopRaf();
-  const step=()=>{
-    syncText();
-    if(status==='playing'&&typeof requestAnimationFrame==='function')rafId=requestAnimationFrame(step);
-  };
-  if(typeof requestAnimationFrame==='function')rafId=requestAnimationFrame(step);
-}
-function ensurePlayer(){
-  if(player)return player;
-  if(typeof Audio!=='function')return null;
-  player=new Audio();
-  player.preload='auto';
-  player.addEventListener('play',()=>{
-    status='playing';syncButton();prepareSyncedText(activeSurah?cfg(activeSurah):currentCfg());startRaf();syncText();
-  });
-  player.addEventListener('pause',()=>{
-    if(status!=='error'&&status!=='ended')status='paused';
-    stopRaf();syncButton();syncText();
-  });
-  player.addEventListener('ended',()=>{
-    status='ended';stopRaf();syncButton();syncText();
-    hint('Ayet sesi tamamlandı. Tekrar dinlemek için hoparlöre dokun.',false,activeSurah?cfg(activeSurah):currentCfg());
-  });
-  player.addEventListener('error',()=>{
-    status='error';stopRaf();syncButton();
-    hint('Ayet sesi yüklenemedi. Sayfayı yenileyip tekrar dene.',true,activeSurah?cfg(activeSurah):currentCfg());
-  });
-  player.addEventListener('loadedmetadata',syncText);
-  player.addEventListener('timeupdate',syncText);
-  return player;
-}
-function buttonFor(c=currentCfg()){
-  return rootFor(c)?.querySelector?.('.deen-ayah-inline-speaker')||null;
-}
-function syncButton(c=currentCfg()){
-  if(!c)return false;
-  const b=buttonFor(c);
-  if(!b)return false;
-  const n=visibleAyah(c);
-  const playing=status==='playing'&&activeSurah===c.id&&currentAyah===n&&player&&!player.paused;
-  b.classList.toggle('playing',playing);
-  b.textContent=playing?'Ⅱ':'🔊';
-  const label=window.DEEN_ARABIC_UI?.active?.()?(playing?'أوقف تلاوة الآية مؤقتًا':'استمع إلى تلاوة الآية '+n):(playing?'Ayet sesini duraklat':'Ayet '+n+' sesini dinle');
-  if(b.getAttribute('aria-label')!==label)b.setAttribute('aria-label',label);
-  b.setAttribute('data-ayah-audio',String(n));
-  b.setAttribute('data-surah-audio',c.id);
-  return true;
-}
-async function play(n,surahId=currentId(),context=null){
-  const c=cfg(surahId);
-  if(!c)return false;
-  n=Math.max(1,Math.min(c.count,Number(n)||1));
-  journeyQuizAudio=context==='journey-quiz';
-  const p=ensurePlayer();
-  if(!p){hint('Bu tarayıcı ses oynatmayı desteklemiyor.',true,c);return false}
+    DEEN_QURAN.scheduleReview(id,n,a.nextReviewAt,'srs:'+outcome);
+    q.review.lastRunAt=iso(at);
+    updateSurahStatus(id);
+    DEEN_QURAN.persistState?.();
 
-  if(activeSurah!==c.id||currentAyah!==n||!p.src){
-    const previous=activeSurah?cfg(activeSurah):null;
-    try{p.pause()}catch(_){}
-    if(previous)resetSyncedText(true,previous);
-    activeSurah=c.id;
-    currentAyah=n;
-    resetSyncedText(true,c);
-    prepareSyncedText(c);
-    p.src=audioUrl(c,n)||'';
-    try{p.currentTime=0}catch(_){}
-  }else if(status==='ended'){
-    try{p.currentTime=0}catch(_){}
-    resetSyncedText(true,c);
+    return {
+      surahId:id,ayah:Number(n),outcome,
+      state:a.state,
+      dueAt:a.nextReviewAt,
+      intervalMs:plan.ms,
+      stabilityDays:s.stabilityDays,
+      successStreak:s.successStreak,
+      lapseCount:s.lapseCount
+    };
   }
-
-  hint('Ayet '+n+' dinleniyor…',false,c);
-  try{
-    const out=p.play();
-    if(out&&typeof out.then==='function')await out;
-    status='playing';syncButton(c);startRaf();syncText();
-    DEEN_QURAN_ANALYTICS?.track?.('audio_play',{surahId:c.id,mode:'ayah_local_universal'});
-    return true;
-  }catch(e){
-    status='error';journeyQuizAudio=false;syncButton(c);
-    hint('Ayet sesi açılamadı: '+String(e?.message||e),true,c);
-    return false;
-  }
-}
-function pause(surahId=activeSurah||currentId()){
-  const c=cfg(surahId);
-  if(!player||!c)return false;
-  try{player.pause()}catch(_){}
-  status='paused';stopRaf();syncButton(c);syncText();
-  hint('Ayet sesi duraklatıldı.',false,c);
-  return true;
-}
-async function toggle(surahId=currentId()){
-  const c=cfg(surahId);
-  if(!c)return false;
-  const n=visibleAyah(c);
-  if(player&&activeSurah===c.id&&currentAyah===n&&!player.paused&&status==='playing')return pause(c.id);
-  return play(n,c.id);
-}
-function stop(){
-  journeyQuizAudio=false;
-  const old=activeSurah?cfg(activeSurah):null;
-  if(player){try{player.pause();player.currentTime=0}catch(_){}}
-  status='idle';stopRaf();
-  if(old)resetSyncedText(true,old);
-  activeSurah=null;currentAyah=null;
-  if(old)syncButton(old);
-  const now=currentCfg();if(now&&now!==old)syncButton(now);
-  return true;
-}
-function decorate(){
-  // Learning-card auto-stop must not interrupt the question audio.
-  // On close/hide, getClientRects() becomes empty and playback stops.
-  if(journeyQuizAudio){
-    if(!visibleQuizPrompt())stop();
-    return false;
-  }
-  const c=currentCfg();
-  if(!c)return false;
-  const root=rootFor(c);
-  if(!root)return false;
-  const card=cardFor(root);
-  if(!card)return false;
-
-  if(!isListenCard(card)){
-    root.removeAttribute('data-deen-ayah-audio');
-    if(activeSurah===c.id&&status==='playing')stop();
-    return false;
-  }
-
-  root.setAttribute('data-deen-ayah-audio','1');
-  root.setAttribute('data-deen-audio-surah',c.id);
-
-  let row=card.querySelector('.deen-ayah-audio-row');
-  const h2=card.querySelector('h2');
-  if(!row&&h2){
-    row=document.createElement('div');
-    row.className='deen-ayah-audio-row';
-    h2.parentNode.insertBefore(row,h2);
-    row.appendChild(h2);
-  }
-
-  let button=card.querySelector('.deen-ayah-inline-speaker');
-  if(!button&&row){
-    button=document.createElement('button');
-    button.type='button';
-    button.className='deen-ayah-inline-speaker';
-    row.appendChild(button);
-  }
-  if(button&&button.dataset.deenAudioBound!=='1'){
-    button.dataset.deenAudioBound='1';
-    button.addEventListener('click',()=>{
-      const id=button.dataset.surahAudio||currentId();
-      return toggle(id);
-    });
-  }
-
-  let h=card.querySelector('.deen-ayah-inline-hint');
-  if(!h){
-    h=document.createElement('p');
-    h.className='deen-ayah-inline-hint';
-    row?.insertAdjacentElement('afterend',h);
-  }
-  if(h&&!h.classList.contains('error')){const text='Hoparlöre dokun: Ayet '+visibleAyah(c,root)+' kaydını dinle.';const value=window.DEEN_ARABIC_UI?.active?.()?DEEN_ARABIC_UI.translate(text):text;if(h.textContent!==value)h.textContent=value;}
-
-  const n=visibleAyah(c,root);
-  if(activeSurah&&activeSurah!==c.id)stop();
-  if(activeSurah===c.id&&currentAyah!==null&&currentAyah!==n)stop();
-
-  prepareSyncedText(c);
-  syncText();
-  syncButton(c);
-  return true;
-}
-function schedule(){
-  clearTimeout(timer);
-  timer=setTimeout(decorate,25);
-}
-function bindRecitations(){
-  let bound=0,missing=0;
-  for(const id of IDS){
-    const c=CONFIG[id];
-    for(let n=1;n<=c.count;n++){
-      const base=DEEN_QURAN_CONTENT?.internalGet?.(id,n);
-      if(!base){missing++;continue}
-      const url=c.base+c.files[n-1];
-      try{
-        DEEN_QURAN_CONTENT.register({
-          ...base,
-          recitation:{
-            audio_url:url,
-            qari:'Samir - Modern Arabic',
-            riwayah:'Hafs',
-            source:{
-              provider:'DEEN user-provided ElevenLabs generation',
-              edition:c.name+' ayah audio',
-              reference:c.name+' '+n,
-              url,
-              license:'User-provided generated asset',
-              rights_reference:'Generated/provided by DEEN project owner for in-app use'
-            },
-            verification_status:'production_ready',
-            rights_status:'cleared'
-          },
-          updated_at:new Date().toISOString()
-        });
-        bound++;
-      }catch(_){missing++}
+  function bootstrap(id,n){
+    const info=ensureMeta(id,n);
+    if(!info||!info.ayah.completedAt)return null;
+    if(info.ayah.nextReviewAt)return null;
+    if(info.srs.reviewCount===0&&num(info.ayah.memorizationLevel,0)<5){
+      info.ayah.state='new';
     }
+    return record(id,n,'good','learning_complete');
   }
-  return {bound,missing,total:TOTAL_AYAHS};
-}
-function filesAudit(){
-  return IDS.flatMap(id=>CONFIG[id].files.map((file,i)=>({
-    surahId:id,ayah:i+1,file,url:CONFIG[id].base+file
-  })));
-}
-function regressionAudit(){
-  const files=filesAudit();
-  const duplicateUrls=files.filter((x,i,a)=>a.findIndex(y=>y.url===x.url)!==i).map(x=>x.url);
-  const configIssues=IDS.flatMap(id=>{
-    const c=CONFIG[id],issues=[];
-    if(c.id!==id)issues.push(id+':id_mismatch');
-    if(c.files.length!==c.count)issues.push(id+':file_count');
-    if(!c.root)issues.push(id+':root_missing');
-    return issues;
-  });
-  const registryRows=files.map(x=>({
-    ...x,
-    contentReady:!!DEEN_QURAN_CONTENT?.internalGet?.(x.surahId,x.ayah),
-    verifiedAudio:!!DEEN_QURAN_AUDIO?.verifiedAudio?.(x.surahId,x.ayah)
-  }));
-  const failedRegistry=registryRows.filter(x=>!x.contentReady||!x.verifiedAudio);
-  const ok=IDS.length===16&&TOTAL_AYAHS===90&&files.length===90&&
-    !duplicateUrls.length&&!configIssues.length&&!failedRegistry.length;
-  document.documentElement.dataset.deenQuranAudioQa=ok?'pass':'fail';
-  return {
-    ok,version:'v10962',build:BUILD,
-    surahs:IDS.length,ayahs:TOTAL_AYAHS,files:files.length,
-    duplicateUrls,configIssues,
-    registryReady:registryRows.length-failedRegistry.length,
-    registryTotal:registryRows.length,
-    failedRegistry,
-    exactTimingAyahs:Object.keys(exactTimingEntries).filter(k=>Array.isArray(exactTimingEntries[k]?.words)&&exactTimingEntries[k].words.length).length,
-    timingStatus,
-    timingLoadedAt,
-    singlePlayer:true,
-    singleObserver:true,
-    dynamicSharedButton:true,
-    wikimediaKept:!!window.DEEN_QURAN_CHAPTER_AUDIO
+  function dueItems(includeToday=true){
+    const q=qstate();
+    const limit=includeToday?(()=>{const d=new Date();d.setHours(23,59,59,999);return d.getTime()})():nowMs();
+    const map=new Map();
+    for(const item of q.review.queue||[]){
+      const t=Date.parse(item?.dueAt);
+      if(!Number.isFinite(t)||t>limit)continue;
+      const id=String(item.surahId||'');
+      const n=Number(item.ayah);
+      const a=q?.progress?.surahs?.[id]?.ayahs?.[n];
+      if(!a?.completedAt)continue;
+      map.set(id+':'+n,{
+        id:id+':'+n,surahId:id,ayah:n,dueAt:item.dueAt,
+        state:a.state||'new',
+        memorizationLevel:num(a.memorizationLevel,0),
+        srs:clone(a.srs||{})
+      });
+    }
+    return [...map.values()].sort((a,b)=>Date.parse(a.dueAt)-Date.parse(b.dueAt));
+  }
+  function risk(item){
+    const overdue=Math.max(0,nowMs()-Date.parse(item.dueAt||0))/DAY;
+    const lapses=num(item.srs?.lapseCount,0);
+    const stability=Math.max(.1,num(item.srs?.stabilityDays,.1));
+    return Math.round((overdue+1)*(1+lapses*.45)*100/stability);
+  }
+  function nextDue(){
+    return dueItems(true).sort((a,b)=>risk(b)-risk(a))[0]||null;
+  }
+  function timeLabel(isoDate){
+    const diff=Date.parse(isoDate)-nowMs();
+    if(diff<=0){
+      const hours=Math.floor(Math.abs(diff)/HOUR);
+      return hours<1?'Şimdi':'Gecikmiş · '+hours+' sa';
+    }
+    const hours=Math.round(diff/HOUR);
+    if(hours<24)return hours+' sa sonra';
+    return Math.round(hours/24)+' gün sonra';
+  }
+  function reviewHtml(){
+    const items=dueItems(true);
+    if(!items.length){
+      return '<div class="deen-srs-session"><div class="deen-srs-empty"><strong>Bugün için tekrar kalmadı</strong>'+
+        '<span>Yeni tekrar zamanı ayetlerin forgetting-risk planına göre otomatik oluşacak.</span></div></div>';
+    }
+    const item=reviewSession?.item||nextDue();
+    reviewSession=reviewSession&&reviewSession.item?.id===item.id?reviewSession:{item,revealed:false};
+    const rec=DEEN_QURAN_CONTENT?.getAyah?.(item.surahId,item.ayah);
+    if(!rec)return '<div class="deen-quran-pending">Doğrulanmamış içerik tekrar ekranında gösterilmedi.</div>';
+
+    return '<div class="deen-srs-session">'+
+      '<div class="deen-srs-head">'+
+        '<span><b>Kur’an Tekrarı</b><small>'+esc(SURAH_NAMES[item.surahId]||item.surahId)+' · Ayet '+item.ayah+'</small></span>'+
+        '<span class="deen-srs-count">'+items.length+' tekrar</span>'+
+      '</div>'+
+      '<div class="deen-srs-card">'+
+        '<div class="deen-srs-kicker">'+esc(stateLabel(item.state).toUpperCase())+' · RİSK '+risk(item)+'</div>'+
+        '<h2>Ayetin tamamını hatırla</h2>'+
+        '<p>Önce metne bakmadan zihninden getir. Sonra metni aç ve kendi hatırlamanı değerlendir.</p>'+
+        (reviewSession.revealed
+          ?'<div class="deen-srs-arabic" lang="ar">'+esc(rec.arabic.text)+'</div>'
+          :'<div class="deen-srs-prompt"><strong>Metin gizli</strong><span>Hazır olduğunda kontrol için ayeti göster.</span></div>')+
+        '<div class="deen-srs-meta">'+
+          '<div><strong>'+Math.round(num(item.memorizationLevel,0))+'/5</strong><small>EZBER</small></div>'+
+          '<div><strong>'+num(item.srs?.successStreak,0)+'</strong><small>DOĞRU SERİ</small></div>'+
+          '<div><strong>'+num(item.srs?.lapseCount,0)+'</strong><small>UNUTMA</small></div>'+
+        '</div>'+
+      '</div>'+
+      (!reviewSession.revealed
+        ?'<button class="deen-srs-btn good" type="button" onclick="DEEN_QURAN_SRS.reveal()">AYETİ GÖSTER</button>'
+        :'<div class="deen-srs-actions">'+
+          '<button class="deen-srs-btn again" type="button" onclick="DEEN_QURAN_SRS.grade(\'again\')">UNUTTUM</button>'+
+          '<button class="deen-srs-btn hard" type="button" onclick="DEEN_QURAN_SRS.grade(\'hard\')">ZORLANDIM</button>'+
+          '<button class="deen-srs-btn good" type="button" onclick="DEEN_QURAN_SRS.grade(\'good\')">HATIRLADIM</button>'+
+        '</div>')+
+    '</div>';
+  }
+  function redrawReview(){
+    const mount=document.querySelector('.deen-srs-session');
+    if(!mount)return false;
+    const holder=document.createElement('div');
+    holder.innerHTML=reviewHtml();
+    mount.replaceWith(holder.firstElementChild);
+    return true;
+  }
+  function openReview(){
+    reviewSession=null;
+    sheet('Kur’an Tekrarı',reviewHtml());
+    document.documentElement.dataset.deenQuranSrs='v10925';
+    return true;
+  }
+  function reveal(){
+    if(!reviewSession)return false;
+    reviewSession.revealed=true;
+    redrawReview();
+    return true;
+  }
+  function grade(outcome){
+    if(!reviewSession?.item||!OUTCOMES.includes(outcome))return false;
+    const item=reviewSession.item;
+    const result=record(item.surahId,item.ayah,outcome,'review_session');
+    reviewSession=null;
+    redrawReview();
+    return result;
+  }
+  function inspect(id,n){
+    const q=qstate();
+    const a=q?.progress?.surahs?.[id]?.ayahs?.[n];
+    if(!a)return null;
+    return {
+      surahId:id,ayah:Number(n),
+      state:a.state,
+      memorizationLevel:num(a.memorizationLevel,0),
+      nextReviewAt:a.nextReviewAt||null,
+      srs:clone(a.srs||{}),
+      queued:(q.review.queue||[]).find(x=>x.surahId===id&&Number(x.ayah)===Number(n))||null
+    };
+  }
+  function audit(){
+    const q=qstate(),rows=[];
+    for(const [id,surah] of Object.entries(q.progress.surahs||{})){
+      for(const [n,a] of Object.entries(surah.ayahs||{})){
+        if(!a.completedAt)continue;
+        rows.push(inspect(id,Number(n)));
+      }
+    }
+    return rows;
+  }
+  function bootstrapAll(){
+    const q=qstate();
+    let count=0;
+    for(const [id,surah] of Object.entries(q.progress.surahs||{})){
+      for(const [n,a] of Object.entries(surah.ayahs||{})){
+        if(a.completedAt&&!a.nextReviewAt){
+          if(bootstrap(id,Number(n)))count++;
+        }
+      }
+    }
+    return count;
+  }
+  function wrapResult(obj,name,successOutcome='good',failureOutcome='again'){
+    const base=obj?.[name];
+    if(typeof base!=='function'||base.__deenSrsWrapped)return;
+    const wrapped=function(){
+      const before=obj.model?.();
+      const out=base.apply(this,arguments);
+      const after=obj.model?.();
+      const ayah=Number(before?.ayah||after?.ayah);
+      if(Number.isFinite(ayah)){
+        if(name==='retry')record('ikhlas',ayah,failureOutcome,'memorization');
+        else if(name==='remembered')record('ikhlas',ayah,successOutcome,'memorization');
+      }
+      return out;
+    };
+    wrapped.__deenSrsWrapped=true;
+    obj[name]=wrapped;
+  }
+  function wrapPractice(){
+    const obj=window.DEEN_QURAN_PRACTICE;
+    const base=obj?.choose;
+    if(typeof base!=='function'||base.__deenSrsWrapped)return;
+    const wrapped=function(){
+      const before=obj.model?.();
+      const out=base.apply(this,arguments);
+      const after=obj.model?.();
+      const ayah=Number(before?.ayah||after?.ayah);
+      if(Number.isFinite(ayah)){
+        const wrongDelta=num(after?.stats?.wrong,0)-num(before?.stats?.wrong,0);
+        const correctDelta=num(after?.stats?.correct,0)-num(before?.stats?.correct,0);
+        if(wrongDelta>0)record('ikhlas',ayah,'again','practice');
+        else if(correctDelta>0)record('ikhlas',ayah,'good','practice');
+      }
+      return out;
+    };
+    wrapped.__deenSrsWrapped=true;
+    obj.choose=wrapped;
+  }
+  function wrapLearning(){
+    const obj=window.DEEN_QURAN_IKHLAS;
+    const base=obj?.finishAyah;
+    if(typeof base!=='function'||base.__deenSrsWrapped)return;
+    const wrapped=function(){
+      const before=obj.model?.();
+      const out=base.apply(this,arguments);
+      const ayah=Number(before?.ayah);
+      if(Number.isFinite(ayah))bootstrap('ikhlas',ayah);
+      return out;
+    };
+    wrapped.__deenSrsWrapped=true;
+    obj.finishAyah=wrapped;
+  }
+
+  window.DEEN_QURAN=window.DEEN_QURAN||{};
+  window.DEEN_QURAN.review=openReview;
+  window.DEEN_QURAN_SRS={
+    record,bootstrap,bootstrapAll,
+    dueItems,nextDue,risk,inspect,audit,
+    openReview,reveal,grade,
+    outcomes:[...OUTCOMES]
   };
-}
-function audit(){
-  const qa=regressionAudit();
-  const files=filesAudit();
-  return {
-    ...qa,
-    version:'v10962',
-    build:BUILD,
-    surahs:IDS.length,
-    ayahs:TOTAL_AYAHS,
-    files:files.length,
-    currentSurah:currentId(),
-    wikimediaKept:!!window.DEEN_QURAN_CHAPTER_AUDIO,
-    singlePlayer:true,
-    singleObserver:true,
-    configs:JSON.parse(JSON.stringify(CONFIG))
-  };
-}
-function stateNow(){
-  return {
-    status,activeSurah,currentAyah,journeyQuizAudio,
-    src:player?.src||null,
-    currentTime:player?.currentTime||0,
-    duration:Number.isFinite(player?.duration)?player.duration:null
-  };
-}
-function compat(id){
-  return {
-    toggle:()=>toggle(id),
-    play:n=>play(n,id),
-    pause:()=>pause(id),
-    stop,
-    decorate,
-    syncButton:()=>syncButton(cfg(id)),
-    syncText,
-    prepareSyncedText:()=>prepareSyncedText(cfg(id)),
-    ayah:()=>visibleAyah(cfg(id)),
-    audit,
-    state:stateNow
-  };
-}
-
-document.addEventListener?.('click',e=>{if(e.target?.closest?.('#v5Sheet'))schedule()},true);
-document.addEventListener?.('deen:navigating',stop);
-document.addEventListener?.('deen:navigated',schedule);
-document.addEventListener?.('close',e=>{if(e.target?.id==='v5Sheet')stop()},true);
-if(typeof MutationObserver!=='undefined')new MutationObserver(schedule).observe(document.body,{childList:true,subtree:true});
-setInterval(()=>{decorate();const c=currentCfg();if(c)syncButton(c)},350);
-
-window.DEEN_QURAN_AYAH_AUDIO={
-  play,pause,stop,toggle,decorate,syncText,prepareSyncedText,audit,regressionAudit,bindRecitations,loadExactTimings,state:stateNow,
-  timing:()=>({status:timingStatus,loadedAt:timingLoadedAt,exactAyahs:Object.keys(exactTimingEntries).length}),
-  config:id=>cfg(id)?JSON.parse(JSON.stringify(cfg(id))):null,
-  configs:()=>JSON.parse(JSON.stringify(CONFIG))
-};
-
-const registryBindResult=bindRecitations();
-
-window.DEEN_QURAN_FATIHA_INLINE_AUDIO=compat('fatiha');
-window.DEEN_QURAN_IKHLAS_INLINE_AUDIO=compat('ikhlas');
-window.DEEN_QURAN_FALAQ_INLINE_AUDIO=compat('falaq');
-window.DEEN_QURAN_NAS_INLINE_AUDIO=compat('nas');
-window.DEEN_QURAN_KAWTHAR_INLINE_AUDIO=compat('kawthar');
-window.DEEN_QURAN_ASR_INLINE_AUDIO=compat('asr');
-window.DEEN_QURAN_KAFIRUN_INLINE_AUDIO=compat('kafirun');
-window.DEEN_QURAN_NASR_INLINE_AUDIO=compat('nasr');
-window.DEEN_QURAN_MASAD_INLINE_AUDIO=compat('masad');
-window.DEEN_QURAN_FIL_INLINE_AUDIO=compat('fil');
-window.DEEN_QURAN_QURAYSH_INLINE_AUDIO=compat('quraysh');
-window.DEEN_QURAN_MAUN_INLINE_AUDIO=compat('maun');
-window.DEEN_QURAN_SHARH_INLINE_AUDIO=compat('sharh');
-window.DEEN_QURAN_TIN_INLINE_AUDIO=compat('tin');
-window.DEEN_QURAN_BAYYINA_INLINE_AUDIO=compat('bayyina');
-window.DEEN_QURAN_ZILZAL_INLINE_AUDIO=compat('zilzal');
-
-// Backward-compatible Fâtiha metadata API; playback is now handled by the universal engine.
-window.DEEN_QURAN_FATIHA_AUDIO={
-  bind:()=>CONFIG.fatiha.count,
-  audit,
-  files:()=>Object.fromEntries(CONFIG.fatiha.files.map((file,i)=>[i+1,file])),
-  count:()=>CONFIG.fatiha.count
-};
-
-window.__deenV10945FatihaLocalAudio=true;
-window.__deenV10946FatihaInlineAudio=true;
-window.__deenV10947FatihaDirectInline=true;
-window.__deenV10949IkhlasInlineAudio=true;
-window.__deenV10950FalaqInlineAudio=true;
-window.__deenV10951NasInlineAudio=true;
-window.__deenV10952KawtharInlineAudio=true;
-window.__deenV10953AsrInlineAudio=true;
-window.__deenV10954KafirunInlineAudio=true;
-window.__deenV10955NasrInlineAudio=true;
-window.__deenV10956MasadInlineAudio=true;
-window.__deenV10957FilInlineAudio=true;
-window.__deenV10958QurayshInlineAudio=true;
-window.__deenV10959MaunInlineAudio=true;
-
-document.documentElement.dataset.deenQuranUniversalAudio='v10962';
-document.documentElement.dataset.deenFatihaAudio='v10962';
-document.documentElement.dataset.deenFatihaInlineAudio='v10962';
-document.documentElement.dataset.deenQuranAudioRegistry=registryBindResult.bound===TOTAL_AYAHS?'ready':'incomplete';
-setTimeout(()=>regressionAudit(),0);
-loadExactTimings();
-schedule();
+  wrapLearning();
+  wrapResult(window.DEEN_QURAN_MEM,'remembered','good','again');
+  wrapResult(window.DEEN_QURAN_MEM,'retry','good','again');
+  wrapPractice();
+  bootstrapAll();
+  document.documentElement.dataset.deenQuranSrs='v10925';
 })();
 </script>
+
+
+<!-- DEEN v10.9.26 — verified daily verse -->
+<style id="deen-v10926-quran-daily-verse-css">
+.deen-dailyverse{display:grid;gap:11px}
+.deen-dailyverse-head{
+  display:flex;align-items:flex-start;justify-content:space-between;gap:12px
+}
+.deen-dailyverse-head b{
+  display:block;color:#eefaf7;
+  font:900 13px/1.2 var(--deen-font-ui,Inter,system-ui,sans-serif)
+}
+.deen-dailyverse-head small{
+  display:block;margin-top:4px;color:#769491;
+  font:650 8.5px/1.4 var(--deen-font-ui,Inter,system-ui,sans-serif)
+}
+.deen-dailyverse-date{
+  flex:0 0 auto;padding:7px 9px;border:1px solid rgba(101,207,180,.18);
+  border-radius:11px;background:#103139;color:#8bd7c2;
+  font:800 8px/1 var(--deen-font-ui,Inter,system-ui,sans-serif)
+}
+.deen-dailyverse-card{
+  padding:16px;border:1px solid rgba(88,147,148,.21);border-radius:20px;
+  background:
+    radial-gradient(circle at 92% 3%,rgba(105,217,187,.07),transparent 30%),
+    linear-gradient(180deg,#0d3037,#09262e)
+}
+.deen-dailyverse-kicker{
+  color:#83c8b7;font:850 8px/1.2 var(--deen-font-ui,Inter,system-ui,sans-serif);
+  letter-spacing:.6px
+}
+.deen-dailyverse-arabic{
+  margin-top:13px;padding:18px 11px;border:1px solid rgba(108,198,177,.15);
+  border-radius:16px;background:#071f27;color:#fff;text-align:center;direction:rtl;
+  font-family:"Noto Naskh Arabic","Amiri","Scheherazade New",serif;
+  font-size:29px;line-height:1.85
+}
+.deen-dailyverse-meaning,
+.deen-dailyverse-note{
+  margin-top:11px;padding:12px;border-radius:14px
+}
+.deen-dailyverse-meaning{
+  border:1px solid rgba(191,160,82,.18);background:rgba(91,70,29,.11)
+}
+.deen-dailyverse-note{
+  border:1px solid rgba(98,185,163,.16);background:rgba(31,94,80,.11)
+}
+.deen-dailyverse-meaning b,
+.deen-dailyverse-note b{
+  display:block;margin-bottom:5px;font:850 8px/1.2 var(--deen-font-ui,Inter,system-ui,sans-serif)
+}
+.deen-dailyverse-meaning b{color:#d7c48f}
+.deen-dailyverse-note b{color:#91d9c5}
+.deen-dailyverse-meaning p,
+.deen-dailyverse-note p{
+  margin:0;color:#e6e2d4;font:650 10.5px/1.5 var(--deen-font-ui,Inter,system-ui,sans-serif)
+}
+.deen-dailyverse-note p{color:#cfe7e0}
+.deen-dailyverse-source{
+  margin-top:10px;color:#668582;
+  font:650 7.5px/1.45 var(--deen-font-ui,Inter,system-ui,sans-serif)
+}
+.deen-dailyverse-question{
+  padding:15px;border:1px solid rgba(87,145,146,.2);border-radius:18px;background:#0a2931
+}
+.deen-dailyverse-question h3{
+  margin:0;color:#eaf7f3;font:850 12px/1.4 var(--deen-font-ui,Inter,system-ui,sans-serif)
+}
+.deen-dailyverse-options{display:grid;gap:7px;margin-top:11px}
+.deen-dailyverse-option{
+  min-height:43px;padding:9px 11px;border:1px solid rgba(84,139,142,.19);
+  border-radius:12px;background:#0c3036;color:#cfe2de;text-align:left;
+  font:750 9px/1.3 var(--deen-font-ui,Inter,system-ui,sans-serif)
+}
+.deen-dailyverse-option.correct{
+  border-color:rgba(99,207,178,.33);background:#15423e;color:#a1e7d2
+}
+.deen-dailyverse-option.wrong{
+  border-color:rgba(214,136,102,.25);background:rgba(112,58,41,.17);color:#dfa18a
+}
+.deen-dailyverse-result{
+  margin-top:9px;padding:9px 10px;border-radius:11px;
+  font:750 8px/1.4 var(--deen-font-ui,Inter,system-ui,sans-serif)
+}
+.deen-dailyverse-result.good{
+  border:1px solid rgba(98,204,176,.2);background:rgba(31,106,88,.14);color:#8cdbc5
+}
+.deen-dailyverse-result.bad{
+  border:1px solid rgba(215,137,103,.19);background:rgba(112,58,41,.13);color:#dda087
+}
+</style>
+<script id="deen-v10926-quran-daily-verse-js">
+(()=>{
+  if(window.__deenV10926QuranDailyVerse)return;
+  window.__deenV10926QuranDailyVerse=true;
+
+  const NOTES={
+    'ikhlas:1':{
+      text:'Bu ayetin mealinde Allah’ın tekliği vurgulanır.',
+      source:{provider:'Vikikaynak',edition:'Muhammed Hamdi Yazır, 1938',reference:'İhlâs 1. ayet',url:"https://tr.wikisource.org/wiki/Kur%27an/%C4%B0hl%C3%A2s_Suresi"},
+      question:'Bu ayetin mealinde hangi ana fikir öne çıkıyor?',
+      correct:'Allah’ın tek olması',
+      options:['Allah’ın tek olması','Bir yolculuk anlatımı','Bir zaman ölçüsü','Bir tabiat olayı']
+    },
+    'ikhlas:2':{
+      text:'Bu ayetin mealinde Allah için “samed” ifadesi yer alır.',
+      source:{provider:'Vikikaynak',edition:'Muhammed Hamdi Yazır, 1938',reference:'İhlâs 2. ayet',url:"https://tr.wikisource.org/wiki/Kur%27an/%C4%B0hl%C3%A2s_Suresi"},
+      question:'Meal içinde Allah için hangi ifade kullanılıyor?',
+      correct:'Samed',
+      options:['Samed','Yolcu','Sabah','Yağmur']
+    },
+    'ikhlas:3':{
+      text:'Bu ayet doğurmama ve doğurulmama ifadelerini birlikte verir.',
+      source:{provider:'Vikikaynak',edition:'Muhammed Hamdi Yazır, 1938',reference:'İhlâs 3. ayet',url:"https://tr.wikisource.org/wiki/Kur%27an/%C4%B0hl%C3%A2s_Suresi"},
+      question:'Bu ayetin mealinde hangi iki ifade birlikte geçiyor?',
+      correct:'Doğurmadı ve doğurulmadı',
+      options:['Doğurmadı ve doğurulmadı','Geldi ve gitti','Uyudu ve uyandı','Yürüdü ve durdu']
+    },
+    'ikhlas:4':{
+      text:'Bu ayetin mealinde Allah’a hiçbir küfüv olmadığı ifade edilir.',
+      source:{provider:'Vikikaynak',edition:'Muhammed Hamdi Yazır, 1938',reference:'İhlâs 4. ayet',url:"https://tr.wikisource.org/wiki/Kur%27an/%C4%B0hl%C3%A2s_Suresi"},
+      question:'Bu ayetin mealinde hangi fikir ifade ediliyor?',
+      correct:'Ona hiçbir küfüv olmadığı',
+      options:['Ona hiçbir küfüv olmadığı','Bir günün uzunluğu','Bir yolun yönü','Bir mevsimin gelişi']
+    }
+  };
+
+  const esc=v=>String(v??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+  const qstate=()=>DEEN_QURAN?.ensureState?.()||state.quranJourney;
+  const todayKey=()=>{
+    const d=new Date();
+    return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+  };
+  const prettyDate=()=>new Date().toLocaleDateString('tr-TR',{day:'numeric',month:'short'});
+  const stableHash=str=>{
+    let h=2166136261;
+    for(let i=0;i<str.length;i++){h^=str.charCodeAt(i);h=Math.imul(h,16777619)}
+    return h>>>0;
+  };
+  function readyPool(){
+    const out=[];
+    for(let n=1;n<=4;n++){
+      const rec=DEEN_QURAN_CONTENT?.getAyah?.('ikhlas',n);
+      const note=NOTES['ikhlas:'+n];
+      if(rec&&note)out.push({id:'ikhlas:'+n,surahId:'ikhlas',ayah:n,record:rec,note});
+    }
+    return out;
+  }
+  function ensureDailyState(){
+    const q=qstate();
+    q.dailyVerse=q.dailyVerse&&typeof q.dailyVerse==='object'?q.dailyVerse:{};
+    const d=q.dailyVerse;
+    const date=todayKey();
+    if(d.date!==date){
+      q.dailyVerse={
+        date,
+        selectedId:null,
+        answered:false,
+        correct:null,
+        attempts:0,
+        answeredAt:null
+      };
+    }
+    return q.dailyVerse;
+  }
+  function selection(){
+    const pool=readyPool();
+    if(!pool.length)return null;
+    const d=ensureDailyState();
+    if(d.selectedId){
+      const existing=pool.find(x=>x.id===d.selectedId);
+      if(existing)return existing;
+    }
+    const selected=pool[stableHash(d.date)%pool.length];
+    d.selectedId=selected.id;
+    DEEN_QURAN.persistState?.();
+    return selected;
+  }
+  function injectVerifiedNote(item){
+    const current=DEEN_QURAN_CONTENT?.internalGet?.(item.surahId,item.ayah);
+    if(!current)return false;
+    const note=item.note;
+    DEEN_QURAN_CONTENT.register({
+      ...current,
+      learning_note:{
+        text:note.text,
+        source:{...note.source},
+        verification_status:'production_ready'
+      }
+    });
+    return !!DEEN_QURAN_CONTENT?.getAyah?.(item.surahId,item.ayah)?.learning_note?.text;
+  }
+  function verifyAllNotes(){
+    const pool=readyPool();
+    for(const item of pool)injectVerifiedNote(item);
+    return pool.length;
+  }
+  function itemNow(){
+    verifyAllNotes();
+    const selected=selection();
+    if(!selected)return null;
+    const rec=DEEN_QURAN_CONTENT?.getAyah?.(selected.surahId,selected.ayah);
+    if(!rec?.learning_note?.text)return null;
+    return {...selected,record:rec,note:{...selected.note,text:rec.learning_note.text}};
+  }
+  function optionClass(text,state){
+    if(!state.answered)return '';
+    if(text===itemNow()?.note?.correct)return ' correct';
+    if(state.correct===false&&text===state.lastChoice)return ' wrong';
+    return '';
+  }
+  function html(){
+    const item=itemNow();
+    if(!item){
+      return '<div class="deen-dailyverse"><div class="deen-quran-pending">Bugünün Ayeti için production-ready içerik ve kaynaklı öğrenme notu bulunamadı.</div></div>';
+    }
+    const d=ensureDailyState();
+    const r=item.record;
+    const note=item.note;
+    return '<div class="deen-dailyverse">'+
+      '<div class="deen-dailyverse-head">'+
+        '<span><b>Bugünün Ayeti</b><small>Doğrulanmış günlük öğrenme kartı</small></span>'+
+        '<span class="deen-dailyverse-date">'+esc(prettyDate())+'</span>'+
+      '</div>'+
+      '<section class="deen-dailyverse-card">'+
+        '<div class="deen-dailyverse-kicker">İHLÂS · '+item.ayah+'. AYET</div>'+
+        '<div class="deen-dailyverse-arabic" lang="ar">'+esc(r.arabic.text)+'</div>'+
+        (window.DEEN_QURAN_LEARNING_TRANSLATION?.html?.(r)||'')+
+        '<div class="deen-dailyverse-note"><b>KISA ÖĞRENME NOTU</b><p>'+esc(note.text)+'</p></div>'+
+        '<div class="deen-dailyverse-source">Arapça: '+esc(r.arabic.source.provider||'—')+' · Meal/Not: Muhammed Hamdi Yazır (1938), Vikikaynak</div>'+
+      '</section>'+
+      '<section class="deen-dailyverse-question">'+
+        '<h3>'+esc(note.question)+'</h3>'+
+        '<div class="deen-dailyverse-options">'+
+          note.options.map(text=>
+            '<button type="button" class="deen-dailyverse-option'+optionClass(text,d)+'" '+(d.answered?'disabled':'')+
+            ' onclick="DEEN_QURAN_DAILY.answer(\''+esc(text).replace(/&#39;/g,"\\'")+'\')">'+esc(text)+'</button>'
+          ).join('')+
+        '</div>'+
+        (d.answered
+          ?'<div class="deen-dailyverse-result '+(d.correct?'good':'bad')+'">'+
+            (d.correct?'Doğru. Meal ve kısa nottaki ana fikri yakaladın.':'Bu turda doğru seçenek: '+esc(note.correct)+'.')+
+          '</div>'
+          :'')+
+      '</section>'+
+    '</div>';
+  }
+  function redraw(){
+    const mount=document.querySelector('.deen-dailyverse');
+    if(!mount)return false;
+    const holder=document.createElement('div');
+    holder.innerHTML=html();
+    mount.replaceWith(holder.firstElementChild);
+    return true;
+  }
+  function open(){
+    const item=itemNow();
+    sheet('Bugünün Ayeti',html());
+    document.documentElement.dataset.deenQuranDailyVerse='v10926';
+    return !!item;
+  }
+  function answer(choice){
+    const item=itemNow();
+    if(!item)return false;
+    const d=ensureDailyState();
+    if(d.answered)return d.correct===true;
+    d.attempts=Math.max(0,Number(d.attempts)||0)+1;
+    d.lastChoice=String(choice);
+    d.correct=String(choice)===item.note.correct;
+    d.answered=true;
+    d.answeredAt=new Date().toISOString();
+    const q=qstate();
+    q.dailyVerse=d;
+    q.profile.lastMode='daily_verse';
+    q.profile.lastSessionAt=d.answeredAt;
+    DEEN_QURAN.persistState?.();
+    if(window.DEEN_QURAN_SRS?.record){
+      DEEN_QURAN_SRS.record(item.surahId,item.ayah,d.correct?'good':'hard','daily_verse');
+    }
+    redraw();
+    return d.correct;
+  }
+  function model(){
+    const item=itemNow();
+    const d=ensureDailyState();
+    return item?{
+      date:d.date,
+      selectedId:item.id,
+      ayah:item.ayah,
+      answered:d.answered,
+      correct:d.correct,
+      attempts:d.attempts,
+      arabic:item.record.arabic.text,
+      meal:item.record.translation.text,
+      note:item.note.text,
+      question:item.note.question,
+      answer:item.note.correct,
+      ready:true
+    }:{date:d.date,ready:false};
+  }
+
+  verifyAllNotes();
+  window.DEEN_QURAN=window.DEEN_QURAN||{};
+  window.DEEN_QURAN.dailyVerse=open;
+  window.DEEN_QURAN_DAILY={
+    open,answer,model,selection,readyPool:()=>readyPool().map(x=>({id:x.id,ayah:x.ayah}))
+  };
+})();
+</script>
+
+
+<!-- DEEN v10.9.27 — verified word-by-word Quran layer -->
+<style id="deen-v10927-quran-word-by-word-css">
+.deen-wbw{display:grid;gap:11px}
+.deen-wbw-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.deen-wbw-head b{display:block;color:#eefaf7;font:900 13px/1.2 var(--deen-font-ui,Inter,system-ui,sans-serif)}
+.deen-wbw-head small{display:block;margin-top:4px;color:#769491;font:650 8.5px/1.4 var(--deen-font-ui,Inter,system-ui,sans-serif)}
+.deen-wbw-score{
+  flex:0 0 auto;min-height:24px;display:inline-flex;align-items:center;padding:0 8px;
+  border:1px solid rgba(103,209,181,.2);border-radius:999px;background:#103239;color:#8ddbc5;
+  font:850 8px/1 var(--deen-font-ui,Inter,system-ui,sans-serif)
+}
+.deen-wbw-tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.deen-wbw-tab{
+  min-height:35px;border:1px solid rgba(82,137,139,.18);border-radius:11px;
+  background:#0a2931;color:#789694;font:850 8px/1 var(--deen-font-ui,Inter,system-ui,sans-serif)
+}
+.deen-wbw-tab.active{border-color:rgba(102,211,182,.28);background:#123c3e;color:#9ae2cd}
+.deen-wbw-card{
+  padding:15px;border:1px solid rgba(88,147,148,.21);border-radius:19px;
+  background:linear-gradient(180deg,#0d3037,#09262e)
+}
+.deen-wbw-kicker{
+  color:#83c8b7;font:850 8px/1.2 var(--deen-font-ui,Inter,system-ui,sans-serif);letter-spacing:.55px
+}
+.deen-wbw-verse{
+  margin-top:11px;padding:16px 10px;border:1px solid rgba(107,198,177,.15);border-radius:15px;
+  background:#071f27;direction:rtl;text-align:center
+}
+.deen-wbw-word{
+  display:inline-flex;align-items:center;justify-content:center;
+  margin:4px;padding:8px 10px;border:1px solid rgba(93,153,151,.22);border-radius:12px;
+  background:#0c3036;color:#fff;
+  font-family:"Noto Naskh Arabic","Amiri","Scheherazade New",serif;font-size:21px;line-height:1.25
+}
+.deen-wbw-word.known{border-color:rgba(102,210,181,.32);background:#15413d;color:#a5ead6}
+.deen-wbw-word.selected{border-color:rgba(199,168,88,.34);background:#40371f;color:#eadbad}
+.deen-wbw-detail{
+  margin-top:12px;padding:13px;border:1px solid rgba(84,140,141,.18);border-radius:14px;background:#09272f
+}
+.deen-wbw-ar{
+  color:#fff;font-family:"Noto Naskh Arabic","Amiri","Scheherazade New",serif;
+  font-size:27px;line-height:1.4;text-align:center
+}
+.deen-wbw-trans{
+  margin-top:6px;color:#9ddfcd;text-align:center;
+  font:800 10px/1.3 var(--deen-font-ui,Inter,system-ui,sans-serif)
+}
+.deen-wbw-gloss{
+  margin-top:12px;padding:10px;border-radius:11px;background:#0b3036;color:#dbece8;
+  font:750 9px/1.45 var(--deen-font-ui,Inter,system-ui,sans-serif)
+}
+.deen-wbw-gloss b{color:#8cd9c3}
+.deen-wbw-meta{
+  display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:9px
+}
+.deen-wbw-meta div{padding:9px;border-radius:11px;background:#082129}
+.deen-wbw-meta strong{display:block;color:#dcece8;font-size:9px}
+.deen-wbw-meta small{display:block;margin-top:4px;color:#688684;font-size:7px;line-height:1.25}
+.deen-wbw-actions{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:10px}
+.deen-wbw-btn{
+  min-height:42px;border-radius:12px;border:1px solid rgba(99,204,177,.22);
+  background:#12423e;color:#9de5d0;font:850 8.5px/1.2 var(--deen-font-ui,Inter,system-ui,sans-serif)
+}
+.deen-wbw-btn.secondary{border-color:rgba(82,136,139,.18);background:#0a2931;color:#8ba9a6}
+.deen-wbw-source{
+  margin-top:10px;color:#657f7d;
+  font:650 7px/1.45 var(--deen-font-ui,Inter,system-ui,sans-serif)
+}
+.deen-wbw-frequent{padding:14px;border:1px solid rgba(84,139,141,.18);border-radius:17px;background:#0a2931}
+.deen-wbw-frequent h3{margin:0;color:#e6f5f1;font:850 11px/1.3 var(--deen-font-ui,Inter,system-ui,sans-serif)}
+.deen-wbw-frequent-list{display:grid;gap:6px;margin-top:9px}
+.deen-wbw-frequent-row{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 10px;
+  border-radius:11px;background:#0c3036
+}
+.deen-wbw-frequent-row span{color:#dbece8;font:750 8.5px/1.3 var(--deen-font-ui,Inter,system-ui,sans-serif)}
+.deen-wbw-frequent-row b{color:#8ed8c4;font:850 8px/1 var(--deen-font-ui,Inter,system-ui,sans-serif)}
+</style>
+<script id="deen-v10927-quran-word-by-word-js">
+(()=>{
+  if(window.__deenV10927QuranWordByWord)return;
+  window.__deenV10927QuranWordByWord=true;
+
+  const SOURCE={
+    morphology:{
+      provider:'Quranic Arabic Corpus',
+      reference:'Surah 112 word-by-word morphology',
+      url:'https://corpus.quran.com/wordbyword.jsp?chapter=112&verse=1'
+    },
+    context:{
+      provider:'Quran.com',
+      reference:'Surah 112 Turkish verse context',
+      url:'https://quran.com/tr/ihlas'
+    }
+  };
+
+  const WORDS={
+    1:[
+      {id:'112:1:1',key:'qul',arabic:'قُلْ',trans:'qul',gloss:'De / söyle',grammar:'Emir fiili'},
+      {id:'112:1:2',key:'huwa',arabic:'هُوَ',trans:'huwa',gloss:'O',grammar:'Zamir'},
+      {id:'112:1:3',key:'allah',arabic:'ٱللَّهُ',trans:'allāhu',gloss:'Allah',grammar:'Özel isim'},
+      {id:'112:1:4',key:'ahad',arabic:'أَحَدٌ',trans:'aḥadun',gloss:'Bir / tek',grammar:'İsim'}
+    ],
+    2:[
+      {id:'112:2:1',key:'allah',arabic:'ٱللَّهُ',trans:'allāhu',gloss:'Allah',grammar:'Özel isim'},
+      {id:'112:2:2',key:'samad',arabic:'ٱلصَّمَدُ',trans:'al-ṣamadu',gloss:'Samed',grammar:'İsim'}
+    ],
+    3:[
+      {id:'112:3:1',key:'lam',arabic:'لَمْ',trans:'lam',gloss:'Olumsuzluk: …medi / …madı',grammar:'Olumsuzluk edatı'},
+      {id:'112:3:2',key:'yalid',arabic:'يَلِدْ',trans:'yalid',gloss:'Doğurur',grammar:'Fiil'},
+      {id:'112:3:3',key:'walam',arabic:'وَلَمْ',trans:'wa-lam',gloss:'Ve …medi / …madı',grammar:'Bağlaç + olumsuzluk'},
+      {id:'112:3:4',key:'yulad',arabic:'يُولَدْ',trans:'yūlad',gloss:'Doğurulur',grammar:'Edilgen fiil'}
+    ],
+    4:[
+      {id:'112:4:1',key:'walam',arabic:'وَلَمْ',trans:'wa-lam',gloss:'Ve … değil / olmadı',grammar:'Bağlaç + olumsuzluk'},
+      {id:'112:4:2',key:'yakun',arabic:'يَكُن',trans:'yakun',gloss:'Olur / vardır',grammar:'Fiil'},
+      {id:'112:4:3',key:'lahu',arabic:'لَّهُۥ',trans:'lahu',gloss:'O’na / O’nun için',grammar:'Edat + zamir'},
+      {id:'112:4:4',key:'kufuwan',arabic:'كُفُوًا',trans:'kufuwan',gloss:'Denk / eş',grammar:'İsim'},
+      {id:'112:4:5',key:'ahad',arabic:'أَحَدٌۢ',trans:'aḥadun',gloss:'Hiç kimse / biri',grammar:'İsim'}
+    ]
+  };
+
+  let view={ayah:1,selectedId:null};
+  const esc=v=>String(v??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+  const qstate=()=>DEEN_QURAN?.ensureState?.()||state.quranJourney;
+
+  function ensureProgress(){
+    const q=qstate();
+    q.wordByWord=q.wordByWord&&typeof q.wordByWord==='object'?q.wordByWord:{};
+    const w=q.wordByWord;
+    w.words=w.words&&typeof w.words==='object'?w.words:{};
+    w.totalInteractions=Math.max(0,Number(w.totalInteractions)||0);
+    w.lastAyah=Math.max(1,Math.min(4,Number(w.lastAyah)||1));
+    w.lastWordId=typeof w.lastWordId==='string'?w.lastWordId:null;
+    for(const list of Object.values(WORDS)){
+      for(const item of list){
+        const p=w.words[item.key]=w.words[item.key]&&typeof w.words[item.key]==='object'?w.words[item.key]:{};
+        p.seenCount=Math.max(0,Number(p.seenCount)||0);
+        p.known=p.known===true;
+        p.firstSeenAt=typeof p.firstSeenAt==='string'?p.firstSeenAt:null;
+        p.lastSeenAt=typeof p.lastSeenAt==='string'?p.lastSeenAt:null;
+      }
+    }
+    return w;
+  }
+  function occurrences(){
+    const map={};
+    for(const list of Object.values(WORDS)){
+      for(const item of list){
+        map[item.key]=(map[item.key]||0)+1;
+      }
+    }
+    return map;
+  }
+  function uniqueKeys(){return Object.keys(ensureProgress().words)}
+  function knownCount(){
+    const p=ensureProgress();
+    return uniqueKeys().filter(k=>p.words[k]?.known).length;
+  }
+  function selected(){
+    const list=WORDS[view.ayah]||[];
+    return list.find(x=>x.id===view.selectedId)||null;
+  }
+  function inspectWord(item,write=true){
+    if(!item)return null;
+    const p=ensureProgress();
+    const now=new Date().toISOString();
+    if(write){
+      const row=p.words[item.key];
+      row.seenCount++;
+      row.firstSeenAt=row.firstSeenAt||now;
+      row.lastSeenAt=now;
+      p.totalInteractions++;
+      p.lastAyah=view.ayah;
+      p.lastWordId=item.id;
+      DEEN_QURAN.persistState?.();
+    }
+    return {...item,progress:{...p.words[item.key]}};
+  }
+  function choose(id){
+    const item=(WORDS[view.ayah]||[]).find(x=>x.id===id);
+    if(!item)return false;
+    view.selectedId=id;
+    inspectWord(item,true);
+    redraw();
+    return true;
+  }
+  function setAyah(n){
+    n=Math.max(1,Math.min(4,Number(n)||1));
+    view.ayah=n;
+    view.selectedId=null;
+    ensureProgress().lastAyah=n;
+    DEEN_QURAN.persistState?.();
+    redraw();
+    return n;
+  }
+  function toggleKnown(){
+    const item=selected();
+    if(!item)return false;
+    const p=ensureProgress();
+    p.words[item.key].known=!p.words[item.key].known;
+    DEEN_QURAN.persistState?.();
+    redraw();
+    return p.words[item.key].known;
+  }
+  function detailHtml(){
+    const item=selected();
+    if(!item){
+      return '<div class="deen-wbw-detail"><div class="deen-wbw-gloss"><b>Bir kelime seç</b><br>Transliterasyon, bağlamsal kısa karşılık ve dil bilgisi burada görünecek.</div></div>';
+    }
+    const row=ensureProgress().words[item.key];
+    return '<div class="deen-wbw-detail">'+
+      '<div class="deen-wbw-ar" lang="ar">'+esc(item.arabic)+'</div>'+
+      '<div class="deen-wbw-trans">'+esc(item.trans)+'</div>'+
+      '<div class="deen-wbw-gloss"><b>BAĞLAMSAL KISA KARŞILIK</b><br>'+esc(item.gloss)+'</div>'+
+      '<div class="deen-wbw-meta">'+
+        '<div><strong>'+esc(item.grammar)+'</strong><small>DİL BİLGİSİ</small></div>'+
+        '<div><strong>'+row.seenCount+'</strong><small>GÖRÜLME</small></div>'+
+      '</div>'+
+      '<div class="deen-wbw-actions">'+
+        '<button class="deen-wbw-btn '+(row.known?'secondary':'')+'" type="button" onclick="DEEN_QURAN_WBW.toggleKnown()">'+(row.known?'ÖĞRENİLDİ ✓':'BUNU ÖĞRENDİM')+'</button>'+
+        '<button class="deen-wbw-btn secondary" type="button" onclick="DEEN_QURAN_WBW.nextWord()">SONRAKİ KELİME</button>'+
+      '</div>'+
+      '<div class="deen-wbw-source">Transliterasyon/morfoloji: Quranic Arabic Corpus · Türkçe kısa karşılık: ayet bağlamı Quran.com Türkçe metniyle çapraz kontrol edilmiştir.</div>'+
+    '</div>';
+  }
+  function frequentHtml(){
+    const occ=occurrences(),p=ensureProgress();
+    const rows=Object.keys(occ).filter(k=>occ[k]>1).sort((a,b)=>occ[b]-occ[a]||a.localeCompare(b));
+    const label={allah:'ٱللَّهُ · Allah',ahad:'أَحَدٌ · aḥadun',walam:'وَلَمْ · wa-lam'};
+    return '<div class="deen-wbw-frequent">'+
+      '<h3>Bu pakette tekrar eden kelimeler</h3>'+
+      '<div class="deen-wbw-frequent-list">'+
+        rows.map(k=>'<div class="deen-wbw-frequent-row"><span>'+esc(label[k]||k)+'</span><b>'+occ[k]+'× · '+(p.words[k]?.known?'öğrenildi':'çalışılıyor')+'</b></div>').join('')+
+      '</div>'+
+    '</div>';
+  }
+  function html(){
+    const p=ensureProgress();
+    const list=WORDS[view.ayah]||[];
+    const total=uniqueKeys().length;
+    return '<div class="deen-wbw">'+
+      '<div class="deen-wbw-head">'+
+        '<span><b>Kelime Kelime İhlâs</b><small>Kelimeye dokun · transliterasyon ve kısa bağlamsal karşılığı gör</small></span>'+
+        '<span class="deen-wbw-score">'+knownCount()+'/'+total+' öğrenildi</span>'+
+      '</div>'+
+      '<div class="deen-wbw-tabs">'+[1,2,3,4].map(n=>
+        '<button class="deen-wbw-tab'+(view.ayah===n?' active':'')+'" type="button" onclick="DEEN_QURAN_WBW.setAyah('+n+')">Ayet '+n+'</button>'
+      ).join('')+'</div>'+
+      '<section class="deen-wbw-card">'+
+        '<div class="deen-wbw-kicker">İHLÂS · '+view.ayah+'. AYET</div>'+
+        '<div class="deen-wbw-verse">'+
+          list.map(item=>{
+            const row=p.words[item.key]||{};
+            return '<button class="deen-wbw-word'+(row.known?' known':'')+(view.selectedId===item.id?' selected':'')+'" type="button" onclick="DEEN_QURAN_WBW.choose(\''+esc(item.id)+'\')">'+esc(item.arabic)+'</button>';
+          }).join('')+
+        '</div>'+
+        detailHtml()+
+      '</section>'+
+      frequentHtml()+
+      '<div class="deen-quran-note">Buradaki Türkçe alan tam cümle meali değildir; kelimenin bu ayetteki kısa bağlamsal karşılığıdır. Ayrıntılı anlam için ayetin doğrulanmış mealini kullan.</div>'+
+    '</div>';
+  }
+  function redraw(){
+    const mount=document.querySelector('.deen-wbw');
+    if(!mount)return false;
+    const holder=document.createElement('div');
+    holder.innerHTML=html();
+    mount.replaceWith(holder.firstElementChild);
+    return true;
+  }
+  function open(ayah){
+    const p=ensureProgress();
+    view={ayah:Math.max(1,Math.min(4,Number(ayah)||p.lastAyah||1)),selectedId:null};
+    sheet('Kelime Kelime Kur’an',html());
+    document.documentElement.dataset.deenQuranWordByWord='v10927';
+    return true;
+  }
+  function nextWord(){
+    const list=WORDS[view.ayah]||[];
+    if(!list.length)return false;
+    const current=list.findIndex(x=>x.id===view.selectedId);
+    const next=list[(current+1+list.length)%list.length];
+    return choose(next.id);
+  }
+  function model(){
+    const p=ensureProgress();
+    return {
+      ayah:view.ayah,
+      selected:selected()?.id||null,
+      uniqueWords:uniqueKeys().length,
+      known:knownCount(),
+      totalInteractions:p.totalInteractions,
+      progress:JSON.parse(JSON.stringify(p.words))
+    };
+  }
+  function injectDashboard(){
+    const quick=document.querySelector('.deen-quran-quick');
+    if(!quick||quick.querySelector('[data-quran-wordbyword]'))return false;
+    const btn=document.createElement('button');
+    btn.type='button';
+    btn.setAttribute('data-quran-wordbyword','1');
+    btn.innerHTML='<i>ك</i><b>Kelime Kelime</b><small>Transliterasyon ve anlam</small>';
+    btn.onclick=()=>open();
+    quick.appendChild(btn);
+    return true;
+  }
+
+  window.DEEN_QURAN=window.DEEN_QURAN||{};
+  window.DEEN_QURAN.wordByWord=open;
+  window.DEEN_QURAN.openWordByWord=open;
+  window.DEEN_QURAN_WBW={
+    open,choose,setAyah,toggleKnown,nextWord,model,
+    words:()=>JSON.parse(JSON.stringify(WORDS)),
+    source:()=>JSON.parse(JSON.stringify(SOURCE)),
+    occurrences
+  };
+
+  const oldDashboard=DEEN_QURAN.dashboardRender||DEEN_QURAN.render;
+  if(typeof oldDashboard==='function'&&!oldDashboard.__deenWbwWrapped){
+    const wrapped=function(){
+      const out=oldDashboard.apply(this,arguments);
+      injectDashboard();
+      return out;
+    };
+    wrapped.__deenWbwWrapped=true;
+    DEEN_QURAN.dashboardRender=wrapped;
+    DEEN_QURAN.render=wrapped;
+    window.leagueView=wrapped;
+    try{leagueView=wrapped}catch(_){}
+  }
+  document.addEventListener('deen:navigated',()=>{
+    if(document.querySelector('.screen.active')?.id==='leagueScreen')setTimeout(injectDashboard,0);
+  });
+  if(document.querySelector('.screen.active')?.id==='leagueScreen')setTimeout(injectDashboard,0);
+})();
+</script>
+
+
+<style id="deen-v10928-quran-goals-progress-css">
+.deen-qprog{display:grid;gap:11px}.deen-qprog-head{display:flex;justify-content:space-between;gap:12px}.deen-qprog-head b{display:block;color:#eefaf7;font:900 13px/1.2 var(--deen-font-ui,Inter,system-ui,sans-serif)}.deen-qprog-head small{display:block;margin-top:4px;color:#769491;font:650 8.5px/1.4 var(--deen-font-ui,Inter,system-ui,sans-serif)}.deen-qprog-strength{min-width:64px;padding:8px 9px;border:1px solid rgba(103,209,181,.2);border-radius:12px;background:#103239;text-align:center}.deen-qprog-strength strong{display:block;color:#a0e5d1;font:900 14px/1}.deen-qprog-strength span{display:block;margin-top:4px;color:#739491;font:750 7px/1}.deen-qprog-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:7px}.deen-qprog-stat,.deen-qprog-section{padding:12px;border:1px solid rgba(82,137,139,.18);border-radius:14px;background:#0a2931}.deen-qprog-stat strong{display:block;color:#e7f6f2;font:900 17px/1}.deen-qprog-stat span{display:block;margin-top:5px;color:#769491;font:750 8px/1.2}.deen-qprog-stat small,.deen-qprog-section p{display:block;margin:5px 0 0;color:#607d7a;font:650 7.5px/1.4}.deen-qprog-section h3{margin:0;color:#e8f6f2;font:850 11px/1.3}.deen-qprog-goals{display:grid;gap:8px;margin-top:11px}.deen-qprog-goal{padding:10px;border-radius:12px;background:#0c3036}.deen-qprog-goal-top{display:flex;justify-content:space-between;gap:10px}.deen-qprog-goal-top b{color:#dfeeea;font:850 9px/1.2}.deen-qprog-goal-top span{color:#8fdac5;font:850 8px/1}.deen-qprog-bar{height:6px;margin-top:8px;border-radius:999px;background:#071e25;overflow:hidden}.deen-qprog-bar i{display:block;height:100%;background:linear-gradient(90deg,#56c8ae,#9ae7d0)}.deen-qprog-options{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}.deen-qprog-chip{min-height:31px;padding:0 9px;border:1px solid rgba(83,139,141,.18);border-radius:999px;background:#09272f;color:#789693;font:800 7.5px/1}.deen-qprog-chip.on{border-color:rgba(102,211,182,.27);background:#123b3d;color:#9ae3ce}.deen-qprog-week{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;margin-top:11px}.deen-qprog-day{padding:8px 2px;border-radius:10px;background:#08232b;text-align:center;color:#607e7b;font:750 7px/1.2}.deen-qprog-day.on{background:#123b3d;color:#9ae3ce}.deen-qprog-day b{display:block;margin-bottom:4px;font-size:9px}
+</style>
+<script id="deen-v10928-quran-goals-progress-js">
+(()=>{
+if(window.__deenV10928QuranGoalsProgress)return;window.__deenV10928QuranGoalsProgress=true;
+const DAY=86400000,SCORE={new:15,learning:35,strengthening:65,solid:95};let lastTick=null,timer=null;
+const q=()=>DEEN_QURAN?.ensureState?.()||state.quranJourney,n=(v,d=0)=>Number.isFinite(Number(v))?Number(v):d,c=(v,a,b)=>Math.min(b,Math.max(a,n(v,a)));
+const dk=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'),today=()=>dk(new Date());
+function activity(){const s=q();s.quranActivity=s.quranActivity&&typeof s.quranActivity==='object'?s.quranActivity:{};s.quranActivity.days=s.quranActivity.days&&typeof s.quranActivity.days==='object'?s.quranActivity.days:{};return s.quranActivity}
+function touch(kind='quran',seconds=0,actions=1){const s=q(),a=activity(),k=today(),r=a.days[k]=a.days[k]||{seconds:0,actions:0};r.seconds=Math.max(0,n(r.seconds))+Math.max(0,Math.min(120,n(seconds)));r.actions=Math.max(0,n(r.actions))+Math.max(0,n(actions));r.lastKind=kind;r.lastAt=new Date().toISOString();a.lastActiveAt=r.lastAt;if(s.daily?.date===k)s.daily.minutes=Math.max(n(s.daily.minutes),Math.floor(r.seconds/60));DEEN_QURAN.persistState?.();return r}
+function active(){return !document.hidden&&document.querySelector?.('.screen.active')?.id==='leagueScreen'}
+function tick(now=Date.now()){if(!active()){lastTick=null;return 0}if(lastTick==null){lastTick=now;return 0}const d=Math.max(0,Math.min(35000,now-lastTick));lastTick=now;if(d>=1000)touch('active_time',d/1000,0);return d}
+function ayahs(){const out=[];for(const [sid,s] of Object.entries(q().progress?.surahs||{}))for(const [i,a] of Object.entries(s.ayahs||{}))out.push({sid,ayah:Number(i),...a});return out}
+function due(){const seen=new Set(),now=Date.now();for(const x of q().review?.queue||[]){const t=Date.parse(x?.dueAt);if(Number.isFinite(t)&&t<=now)seen.add(x.surahId+':'+x.ayah)}return seen.size}
+function strengthOne(a){if(!a.completedAt)return null;const ss=SCORE[a.state]??15,ms=c(n(a.memorizationLevel)*20,0,100),ok=Math.max(0,n(a.correctRecalls)),bad=Math.max(0,n(a.wrongRecalls)),rs=ok+bad?ok/(ok+bad)*100:ss,st=c(n(a.srs?.stabilityDays)/30*100,0,100);let p=0,dr=Date.parse(a.nextReviewAt||'');if(Number.isFinite(dr)&&dr<Date.now())p=Math.min(40,10+(Date.now()-dr)/DAY*7);return c(ss*.35+ms*.30+rs*.20+st*.15-p,0,100)}
+function memory(){const v=ayahs().map(strengthOne).filter(x=>x!=null);return v.length?Math.round(v.reduce((a,b)=>a+b,0)/v.length):0}
+function monday(){const d=new Date(),x=(d.getDay()+6)%7;d.setHours(0,0,0,0);d.setDate(d.getDate()-x);return d}
+function week(){const a=activity(),m=monday(),labs=['Pzt','Sal','Çar','Per','Cum','Cmt','Paz'],out=[];for(let i=0;i<7;i++){const d=new Date(m);d.setDate(m.getDate()+i);const k=dk(d),r=a.days[k]||{};out.push({key:k,label:labs[i],active:n(r.actions)>0||n(r.seconds)>=30})}return out}

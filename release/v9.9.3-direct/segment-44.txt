@@ -1,25 +1,977 @@
+      }
+    });
 
-<style id="deen-v10937-quran-mem-v2-css">
-.deen-qm2{display:grid;gap:10px}.deen-qm2-card{padding:14px;border:1px solid rgba(86,140,141,.18);border-radius:16px;background:#0a2931}.deen-qm2-card h3{margin:0;color:#e7f6f2;font-size:12px}.deen-qm2-card p{margin:5px 0 0;color:#789692;font-size:8px;line-height:1.45}.deen-qm2-ar{margin-top:11px;padding:15px;border-radius:13px;background:#071f27;color:#fff;text-align:center;direction:rtl;font-family:"Noto Naskh Arabic","Amiri",serif;font-size:27px;line-height:1.75}.deen-qm2-actions{display:grid;grid-template-columns:1fr 1fr;gap:7px}.deen-qm2-btn{min-height:42px;border:1px solid #31535a;border-radius:12px;background:#12343c;color:#9fe4d0;font-size:8px;font-weight:850}.deen-qm2-btn.warn{background:#3c281f;color:#dfa38e}.deen-qm2-seq{display:grid;gap:7px}.deen-qm2-seq button{min-height:42px;padding:8px;border:1px solid #31535a;border-radius:11px;background:#0b2c33;color:#d7ebe6;direction:rtl;font-family:"Noto Naskh Arabic","Amiri",serif;font-size:17px}
-</style>
-<script id="deen-v10937-quran-mem-v2-js">
-(()=>{if(window.__deenV10937QuranMemV2)return;window.__deenV10937QuranMemV2=true;
-const IDS=['fatiha','ikhlas','falaq','nas','kafirun','nasr','masad','fil','quraysh','maun','sharh','tin','bayyina','zilzal','kawthar','asr'];let session=null;
-const qs=()=>DEEN_QURAN.ensureState(),rec=(id,n)=>DEEN_QURAN_CONTENT?.getAyah?.(id,n),esc=v=>String(v??'').replace(/[&<>"']/g,x=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[x]));
-function learned(){const out=[];for(const id of IDS){const s=qs().progress?.surahs?.[id];for(const [n,a] of Object.entries(s?.ayahs||{}))if(a.completedAt&&rec(id,Number(n)))out.push({id,n:Number(n),a})}return out}
-function weakScore(x){const a=x.a,wrong=Number(a.wrongRecalls)||0,ok=Number(a.correctRecalls)||0,lapse=Number(a.srs?.lapseCount)||0;let overdue=0;const d=Date.parse(a.nextReviewAt||'');if(Number.isFinite(d)&&d<Date.now())overdue=Math.min(10,(Date.now()-d)/86400000);return Math.round(wrong*4+lapse*5+overdue*2-ok+Math.max(0,5-(Number(a.memorizationLevel)||0))*2)}
-function weak(limit=10){return learned().map(x=>({...x,score:weakScore(x)})).sort((a,b)=>b.score-a.score).slice(0,limit)}
-function firstWords(text,n=2){return String(text||'').trim().split(/\s+/).slice(0,n).join(' ')}
-function continuousHtml(){const x=session.items[session.i],r=rec(x.id,x.n);return'<div class="deen-qm2"><div class="deen-qm2-card"><h3>Kesintisiz Ezber · '+x.id+' '+x.n+'</h3><p>'+(session.revealed?'Kontrol et ve kendini değerlendir.':'Önce ayeti tamamen ezberden söyle. Başlangıç ipucu aşağıda.')+'</p><div class="deen-qm2-ar">'+(session.revealed?esc(r.arabic.text):esc(firstWords(r.arabic.text,1))+' …')+'</div></div><div class="deen-qm2-actions">'+(!session.revealed?'<button class="deen-qm2-btn" onclick="DEEN_QURAN_MEM_V2.reveal()">METNİ GÖSTER</button>':'<button class="deen-qm2-btn warn" onclick="DEEN_QURAN_MEM_V2.grade(false)">ZORLANDIM</button><button class="deen-qm2-btn" onclick="DEEN_QURAN_MEM_V2.grade(true)">HATIRLADIM</button>')+'</div></div>'}
-function redraw(){const x=document.querySelector?.('.deen-qm2');if(!x)return false;const h=document.createElement('div');h.innerHTML=continuousHtml();x.replaceWith(h.firstElementChild);return true}
-function openContinuous(id){let items=learned().filter(x=>!id||x.id===id);if(!items.length)return false;items.sort((a,b)=>a.id.localeCompare(b.id)||a.n-b.n);session={mode:'continuous',items,i:0,revealed:false};sheet('Kesintisiz Ezber',continuousHtml());return true}
-function openWeak(){const items=weak(12);if(!items.length)return false;session={mode:'weak',items,i:0,revealed:false};sheet('Zayıf Ayetler',continuousHtml());return true}
-function reveal(){if(!session)return false;session.revealed=true;redraw();return true}
-function grade(ok){if(!session)return false;const x=session.items[session.i],a=x.a;DEEN_QURAN.updateAyah(x.id,x.n,{correctRecalls:(Number(a.correctRecalls)||0)+(ok?1:0),wrongRecalls:(Number(a.wrongRecalls)||0)+(ok?0:1),lastStudiedAt:new Date().toISOString()});DEEN_QURAN_SRS?.record?.(x.id,x.n,ok?'good':'again','memorization_v2');session.i++;session.revealed=false;if(session.i>=session.items.length){const m=document.querySelector?.('.deen-qm2');if(m)m.innerHTML='<div class="deen-quran-pending">Bu ezber turu tamamlandı.</div>';return{done:true}}redraw();return{done:false,next:session.items[session.i]}}
-function sequenceHtml(id){const rows=learned().filter(x=>x.id===id).sort((a,b)=>a.n-b.n),sh=shuffle(rows);return'<div class="deen-qm2"><div class="deen-qm2-card"><h3>Ayet sıralaması</h3><p>Ayet başlangıçlarını sure sırasına göre seç.</p><div class="deen-qm2-seq">'+sh.map(x=>'<button onclick="DEEN_QURAN_MEM_V2.sequencePick(\''+id+'\','+x.n+')">'+esc(firstWords(rec(id,x.n)?.arabic?.text,2))+'</button>').join('')+'</div></div></div>'}
-let seq={id:null,next:1};
-function openSequence(id){const rows=learned().filter(x=>x.id===id);if(rows.length<2)return false;seq={id,next:Math.min(...rows.map(x=>x.n))};sheet('Ayet Sıralaması',sequenceHtml(id));return true}
-function sequencePick(id,n){if(id!==seq.id)return false;const ok=n===seq.next;const a=qs().progress.surahs[id].ayahs[n];if(ok){seq.next++;DEEN_QURAN_SRS?.record?.(id,n,'good','sequence')}else if(a?.completedAt)DEEN_QURAN_SRS?.record?.(id,n,'hard','sequence');return ok}
-window.DEEN_QURAN_MEM_V2={weak,openWeak,openContinuous,openSequence,reveal,grade,sequencePick,weakScore};document.documentElement.dataset.deenQuranMemV2='v10937';
+    clearSelectedVisual();
+    if(s.selected){
+      const selected=findCard(s.selected);
+      if(selected&&!selected.disabled)selected.classList.add('selected');
+    }
+
+    updateFooter(s);
+    document.documentElement.dataset.deenMatchingInteraction='dom-state-v1057';
+    return true;
+  }
+
+  function expectedRight(leftDesc){
+    const q=question();
+    if(!q||!Array.isArray(q.pairs)||!leftDesc)return null;
+    const pair=q.pairs.find(p=>norm(p?.left)===norm(leftDesc.text));
+    return pair?String(pair.right??''):null;
+  }
+
+  function correct(leftDesc,rightDesc){
+    const expected=expectedRight(leftDesc);
+    return expected!==null && norm(expected)===norm(rightDesc?.text);
+  }
+
+  function select(card,s){
+    const d=descriptor(card);
+    if(!d)return;
+    s.selected=d;
+    paintSelected(card);
+    document.documentElement.dataset.deenMatchingLast='selected';
+  }
+
+  function clearSelection(s){
+    s.selected=null;
+    clearSelectedVisual();
+  }
+
+  function finish(s){
+    const q=question();
+    if(!s||!q||s.finished)return;
+    const done=document.querySelectorAll('#lesson .v1017-left .v1017-card.matched').length;
+    if(done!==q.pairs.length)return;
+
+    s.finished=true;
+    clearSelection(s);
+    updateFooter(s);
+    document.documentElement.dataset.deenMatchingFinished='1';
+
+    const savedKey=s.key;
+    setTimeout(()=>{
+      if(!state||state.key!==savedKey)return;
+      try{window.completeQuestion?.(s.errors===0,q)}
+      catch(err){console.error('DEEN isolated matching completion failed',err)}
+    },220);
+  }
+
+  function good(leftDesc,rightDesc,s){
+    const leftCard=findCard(leftDesc);
+    const rightCard=findCard(rightDesc);
+    if(!leftCard||!rightCard)return;
+
+    try{navigator.vibrate?.(14)}catch(_){}
+
+    s.matchedLeft.add(leftDesc.token);
+    s.matchedRight.add(rightDesc.token);
+    s.selected=null;
+    correctPairs++;
+
+    paintMatched(leftCard);
+    paintMatched(rightCard);
+    updateFooter(s);
+    document.documentElement.dataset.deenMatchingLast='correct';
+
+    finish(s);
+  }
+
+  function bad(leftDesc,rightDesc,s){
+    const leftCard=findCard(leftDesc);
+    const rightCard=findCard(rightDesc);
+
+    s.errors++;
+    s.selected=null;
+    wrongPairs++;
+    clearSelectedVisual();
+
+    try{navigator.vibrate?.([10,22,10])}catch(_){}
+
+    [leftCard,rightCard].forEach(card=>card?.classList?.add('wrong'));
+    setTimeout(()=>{
+      [leftCard,rightCard].forEach(card=>card?.classList?.remove('wrong'));
+    },300);
+
+    document.documentElement.dataset.deenMatchingLast='wrong';
+  }
+
+  function syncStateFromDOM(s){
+    if(!s)return;
+    s.matchedLeft=new Set(
+      [...document.querySelectorAll('#lesson .v1017-left .v1017-card.matched')]
+        .map(descriptor).filter(Boolean).map(d=>d.token)
+    );
+    s.matchedRight=new Set(
+      [...document.querySelectorAll('#lesson .v1017-right .v1017-card.matched')]
+        .map(descriptor).filter(Boolean).map(d=>d.token)
+    );
+    const selectedCard=document.querySelector('#lesson .v1017-card.selected:not(.matched):not(:disabled)');
+    s.selected=selectedCard?descriptor(selectedCard):null;
+  }
+
+  function handle(card){
+    if(!active()||!card||card.disabled)return false;
+
+    const s=ensureState();
+    const current=descriptor(card);
+    if(!s||!current||s.finished)return false;
+
+    clicks++;
+
+    /*
+      v10.5.7: DOM is authoritative for the transient selection.
+      The visual .selected state is demonstrably stable even when the previous
+      JS selection object is lost between taps. Reconstruct state from DOM
+      before every interaction.
+    */
+    syncStateFromDOM(s);
+
+    const selectedCard=document.querySelector('#lesson .v1017-card.selected:not(.matched):not(:disabled)');
+    const previous=selectedCard?descriptor(selectedCard):null;
+
+    if(!previous){
+      select(card,s);
+      return true;
+    }
+
+    if(previous.token===current.token){
+      clearSelection(s);
+      document.documentElement.dataset.deenMatchingLast='cleared';
+      return true;
+    }
+
+    if(previous.side===current.side){
+      select(card,s);
+      document.documentElement.dataset.deenMatchingLast='reselected';
+      return true;
+    }
+
+    const left=previous.side==='left'?previous:current;
+    const right=previous.side==='right'?previous:current;
+
+    if(correct(left,right))good(left,right,s);
+    else bad(left,right,s);
+
+    syncStateFromDOM(s);
+    updateFooter(s);
+    return true;
+  }
+
+  function arm(){
+    if(!active())return false;
+    arms++;
+    ensureState();
+    cards().forEach(card=>{
+      card.onclick=null;
+      card.removeAttribute('onclick');
+      card.dataset.deenMatchEngine='v1057';
+    });
+    rehydrate();
+    return true;
+  }
+
+  /*
+    v10.5.5: live diagnostics proved the failure happens between pointerdown
+    and click (2 pointerdowns, only 1 click). Matching therefore owns the
+    interaction at pointerdown, which is the reliable event on this screen.
+    The subsequent synthetic/native click is swallowed so one tap is handled
+    exactly once.
+  */
+  let suppressClickUntil=0;
+  let lastPointerCard=null;
+
+  let lastEngineError=null;
+
+  function safeHandle(card,source,event){
+    try{
+      const result=handle(card);
+      lastEngineError=null;
+      document.documentElement.dataset.deenMatchingInputSource=source;
+      delete document.documentElement.dataset.deenMatchingError;
+      return result;
+    }catch(err){
+      lastEngineError=String(err?.stack||err?.message||err);
+      document.documentElement.dataset.deenMatchingError=String(err?.message||err||'unknown').slice(0,180);
+      console.error('DEEN matching input error',err,{source,card});
+      return false;
+    }
+  }
+
+  /*
+    v10.5.6: diagnostics proved pointerdown reaches window even when the
+    corresponding click disappears. Own matching input at the earliest stable
+    capture point: window. stopPropagation still allows other listeners on
+    window (including diagnostics) to observe the same event, while preventing
+    legacy target handlers from competing with this engine.
+  */
+  window.addEventListener('pointerdown',event=>{
+    const card=event.target?.closest?.('#lesson .v1017-card');
+    if(!card||!active())return;
+    if(event.pointerType==='mouse'&&event.button!==0)return;
+
+    event.preventDefault();
+    event.stopPropagation();
+
+    lastPointerCard=card;
+    suppressClickUntil=Date.now()+700;
+    safeHandle(card,'window-pointerdown',event);
+  },true);
+
+  window.addEventListener('click',event=>{
+    const card=event.target?.closest?.('#lesson .v1017-card');
+    if(!card||!active())return;
+
+    event.preventDefault();
+    event.stopPropagation();
+
+    if(Date.now()<=suppressClickUntil){
+      lastPointerCard=null;
+      return;
+    }
+
+    // Keyboard / assistive activation fallback.
+    safeHandle(card,'window-click-fallback',event);
+  },true);
+
+  document.addEventListener('deen:question-rendering',()=>{
+    const q=question();
+    if(!q||String(q.activity_type||'').toLowerCase()!=='matching'){
+      state=null;
+      document.documentElement.dataset.deenMatchingInteraction='idle';
+    }
+  });
+
+  document.addEventListener('deen:question-rendered',event=>{
+    const run=()=>arm();
+    if(!window.DEEN_RUNTIME_SCHEDULE?.question?.(
+      'v1053-isolated-matching',
+      event?.detail,
+      run,
+      {raf:true,delays:[0,80,220]}
+    )){
+      requestAnimationFrame(run);
+      setTimeout(run,80);
+      setTimeout(run,220);
+    }
+  });
+
+  window.DEEN_ISOLATED_MATCHING={
+    version:VERSION,
+    build:BUILD,
+    arm,
+    rehydrate,
+    snapshot:()=>({
+      version:VERSION,
+      build:BUILD,
+      active:active(),
+      key:state?.key||null,
+      selected:state?.selected?{...state.selected}:null,
+      matchedLeft:document.querySelectorAll('#lesson .v1017-left .v1017-card.matched').length,
+      matchedRight:document.querySelectorAll('#lesson .v1017-right .v1017-card.matched').length,
+      domSelected:descriptor(document.querySelector('#lesson .v1017-card.selected:not(.matched):not(:disabled)')),
+      errors:state?.errors||0,
+      finished:state?.finished||false,
+      clicks,
+      correctPairs,
+      wrongPairs,
+      arms,
+      inputSource:document.documentElement.dataset.deenMatchingInputSource||null,
+      lastEngineError,
+      renderer:document.documentElement.dataset.deenMatchingRenderer||null
+    })
+  };
 })();
 </script>
+
+
+<script id="deen-v1054-matching-debug-js">
+(()=>{
+  if(window.__deenV1054MatchingDebug)return;
+  window.__deenV1054MatchingDebug=true;
+
+  const enabled=new URLSearchParams(location.search).get('debugmatch')==='1';
+  if(!enabled)return;
+
+  let pointerdowns=0,windowClicks=0,lastPointer=null,lastClick=null;
+
+  function q(){
+    try{return session?.questions?.[Number(session?.index)||0]||null}catch(_){return null}
+  }
+
+  function describe(target){
+    const card=target?.closest?.('#lesson .v1017-card');
+    const label=card?.querySelector?.('.v1017-card-label')?.textContent?.trim()||'';
+    return {
+      tag:String(target?.tagName||'').toLowerCase(),
+      cls:String(target?.className||'').slice(0,80),
+      card:!!card,
+      label,
+      side:card?.closest?.('.v1017-left')?'left':(card?.closest?.('.v1017-right')?'right':'?'),
+      pair:card?.dataset?.pair||''
+    };
+  }
+
+  function ensure(){
+    let el=document.getElementById('deenMatchDebug');
+    if(el)return el;
+    el=document.createElement('pre');
+    el.id='deenMatchDebug';
+    el.style.cssText='position:fixed;left:8px;right:8px;bottom:8px;z-index:2147483647;margin:0;padding:9px 10px;border:1px solid rgba(129,236,201,.7);border-radius:10px;background:rgba(1,12,18,.94);color:#bff7e5;font:700 10px/1.35 ui-monospace,SFMono-Regular,Menlo,monospace;white-space:pre-wrap;pointer-events:none;max-height:155px;overflow:hidden;box-shadow:0 10px 30px rgba(0,0,0,.45)';
+    document.body.appendChild(el);
+    return el;
+  }
+
+  function paint(){
+    const el=ensure();
+    const snap=window.DEEN_ISOLATED_MATCHING?.snapshot?.()||null;
+    const question=q();
+    const selectedCards=[...document.querySelectorAll('#lesson .v1017-card.selected')].map(x=>x.querySelector('.v1017-card-label')?.textContent?.trim());
+    const matched=[...document.querySelectorAll('#lesson .v1017-card.matched')].map(x=>x.querySelector('.v1017-card-label')?.textContent?.trim());
+    el.textContent=[
+      'MATCH DEBUG v10.5.4',
+      'question: '+String(question?.id||question?.activity_type||'none'),
+      'engine: '+String(snap?.version||'MISSING')+' active='+String(snap?.active),
+      'window pointer/click: '+pointerdowns+'/'+windowClicks+' engineClicks='+String(snap?.clicks??'—'),
+      'last pointer: '+JSON.stringify(lastPointer),
+      'last click: '+JSON.stringify(lastClick),
+      'engine selected: '+JSON.stringify(snap?.selected||null),
+      'DOM selected: '+JSON.stringify(selectedCards),
+      'matched L/R: '+String(snap?.matchedLeft??'—')+'/'+String(snap?.matchedRight??'—')+' DOM='+matched.length,
+      'last state: '+String(document.documentElement.dataset.deenMatchingLast||'—'),
+      'input source: '+String(document.documentElement.dataset.deenMatchingInputSource||'—'),
+      'engine error: '+String(document.documentElement.dataset.deenMatchingError||snap?.lastEngineError||'—'),
+      'renderer: '+String(document.documentElement.dataset.deenMatchingRenderer||'—')
+    ].join('\n');
+  }
+
+  window.addEventListener('pointerdown',e=>{
+    const card=e.target?.closest?.('#lesson .v1017-card');
+    if(!card)return;
+    pointerdowns++;
+    lastPointer=describe(e.target);
+    requestAnimationFrame(paint);
+  },true);
+
+  window.addEventListener('click',e=>{
+    const card=e.target?.closest?.('#lesson .v1017-card');
+    if(!card)return;
+    windowClicks++;
+    lastClick=describe(e.target);
+    setTimeout(paint,0);
+    setTimeout(paint,60);
+  },true);
+
+  document.addEventListener('deen:question-rendered',()=>{
+    setTimeout(paint,100);
+  });
+
+  window.DEEN_MATCHING_DEBUG={
+    version:'10.5.4-MATCH-DEBUG',
+    paint,
+    snapshot:()=>({pointerdowns,windowClicks,lastPointer,lastClick,engine:window.DEEN_ISOLATED_MATCHING?.snapshot?.()||null})
+  };
+
+  setTimeout(paint,300);
+})();
+</script>
+
+<!-- DEEN v10.5.9 — Matching freeze / regression guard -->
+<script id="deen-v1059-matching-freeze-js">
+(()=>{
+  if(window.__deenV1059MatchingFreeze)return;
+  window.__deenV1059MatchingFreeze=true;
+
+  const VERSION='10.5.9-MATCHING-FREEZE';
+  const BUILD='9159matchfreeze1';
+  let runs=0;
+  let last=null;
+
+  function q(){
+    try{return session?.questions?.[Number(session?.index)||0]||null}catch(_){return null}
+  }
+
+  function active(){
+    return String(q()?.activity_type||'').toLowerCase()==='matching';
+  }
+
+  function inspect(reason='manual'){
+    const question=q();
+    const frame=document.querySelector('#lesson .question-frame');
+    const debugEnabled=new URLSearchParams(location.search).get('debugmatch')==='1';
+    const debugPanel=document.getElementById('deenMatchDebug');
+
+    if(!active()||!frame){
+      last={
+        version:VERSION,build:BUILD,run:++runs,at:Date.now(),reason,
+        active:false,pass:true,failed:[],checks:{}
+      };
+      return {...last};
+    }
+
+    const pairs=Array.isArray(question?.pairs)?question.pairs.length:0;
+    const cards=[...frame.querySelectorAll('.v1017-card')];
+    const normalizer=window.DEEN_MATCHING_CARD_NORMALIZER?.check?.()||null;
+    const engine=window.DEEN_ISOLATED_MATCHING?.snapshot?.()||null;
+    const baseline=window.DEEN_MATCHING_BASELINE?.snapshot?.()||null;
+
+    const checks={
+      owner:document.documentElement.dataset.deenMatchingOwner==='segment-09',
+      renderer:document.documentElement.dataset.deenMatchingRenderer==='core09-v1050',
+      engineVersion:window.DEEN_ISOLATED_MATCHING?.version==='10.5.7-DOM-STATE-MATCHING',
+      normalizerVersion:window.DEEN_MATCHING_CARD_NORMALIZER?.version==='10.5.8-CARD-NORMALIZER-STABLE',
+      normalizerDirectOnly:normalizer?.observerMode==='answerArea-direct-child-only',
+      baselinePass:baseline?.pass!==false,
+      cardCount:pairs>=2&&cards.length===pairs*2,
+      noLegacyGrid:!frame.querySelector('.match-grid'),
+      noFrameScale:(frame.style.transform||'')===''||(frame.style.transform||'')==='none',
+      noFitClass:!document.getElementById('lesson')?.classList.contains('v9913-fitted'),
+      debugHiddenByDefault:debugEnabled||!debugPanel,
+      noEngineError:!engine?.lastEngineError&&!document.documentElement.dataset.deenMatchingError
+    };
+
+    const failed=Object.entries(checks).filter(([,ok])=>ok!==true).map(([name])=>name);
+    last={
+      version:VERSION,
+      build:BUILD,
+      run:++runs,
+      at:Date.now(),
+      reason,
+      active:true,
+      pass:failed.length===0,
+      failed,
+      checks,
+      pairs,
+      cards:cards.length,
+      progress:document.documentElement.dataset.deenMatchingProgress||null,
+      engine:engine?{
+        version:engine.version,
+        clicks:engine.clicks,
+        matchedLeft:engine.matchedLeft,
+        matchedRight:engine.matchedRight,
+        errors:engine.errors,
+        finished:engine.finished
+      }:null,
+      normalizer:normalizer?{
+        version:normalizer.version,
+        runs:normalizer.runs,
+        repairs:normalizer.repairs,
+        observerMode:normalizer.observerMode
+      }:null
+    };
+
+    document.documentElement.dataset.deenMatchingFreeze=last.pass?'pass':'fail';
+    if(!last.pass){
+      try{console.error('DEEN matching freeze regression',last)}catch(_){}
+    }
+    return JSON.parse(JSON.stringify(last));
+  }
+
+  function schedule(reason,detail){
+    const run=()=>inspect(reason);
+    if(window.DEEN_RUNTIME_SCHEDULE?.question){
+      window.DEEN_RUNTIME_SCHEDULE.question(
+        'v1059-matching-freeze-'+reason,
+        detail||{},
+        run,
+        {raf:true,delays:[100,320]}
+      );
+    }else{
+      requestAnimationFrame(run);
+      setTimeout(run,180);
+    }
+  }
+
+  document.addEventListener('deen:question-rendered',e=>schedule('rendered',e?.detail));
+  document.addEventListener('deen:question-graded',e=>schedule('graded',e?.detail));
+  document.addEventListener('deen:question-advancing',()=>{
+    document.documentElement.dataset.deenMatchingFreeze='idle';
+  });
+
+  window.DEEN_MATCHING_FREEZE={
+    version:VERSION,
+    build:BUILD,
+    frozen:true,
+    inspect,
+    snapshot:()=>last?JSON.parse(JSON.stringify(last)):inspect('snapshot')
+  };
+})();
+</script>
+
+<!-- DEEN v10.6.0 — Matching visual polish only -->
+<style id="deen-v1060-matching-polish-css">
+/*
+  Visual-only layer.
+  Do not modify interaction, state, renderer ownership or observer behavior.
+*/
+
+#lesson .question-frame.v1017-match-screen .v1017-card{
+  will-change:transform,box-shadow,border-color,background;
+}
+
+#lesson .question-frame.v1017-match-screen .v1017-card:not(:disabled):hover{
+  border-color:rgba(116,192,181,.72)!important;
+  box-shadow:
+    inset 0 1px rgba(255,255,255,.035),
+    0 10px 24px rgba(0,0,0,.16),
+    0 0 0 1px rgba(114,226,188,.035)!important;
+}
+
+#lesson .question-frame.v1017-match-screen .v1017-card.selected{
+  animation:v1060MatchSelect .34s ease-out both!important;
+}
+
+#lesson .question-frame.v1017-match-screen .v1017-card.selected .v1017-choice-indicator{
+  animation:v1060IndicatorPulse .8s ease-in-out infinite alternate!important;
+}
+
+#lesson .question-frame.v1017-match-screen .v1017-card.matched{
+  animation:v1060MatchSuccess .46s cubic-bezier(.22,.92,.28,1.22) both!important;
+  opacity:.92!important;
+}
+
+#lesson .question-frame.v1017-match-screen .v1017-card.matched .v1017-card-label{
+  opacity:.92!important;
+}
+
+#lesson .question-frame.v1017-match-screen .v1017-card.matched .v1017-choice-indicator{
+  animation:v1060CheckPop .42s cubic-bezier(.2,.9,.25,1.3) both!important;
+}
+
+#lesson .question-frame.v1017-match-screen .v1017-card.wrong{
+  animation:v1060WrongClean .32s ease both!important;
+}
+
+#lesson .question-frame.v1017-match-screen .v1017-meter{
+  position:relative!important;
+  overflow:hidden!important;
+}
+
+#lesson .question-frame.v1017-match-screen .v1017-meter i{
+  position:relative!important;
+  overflow:hidden!important;
+  transition:width .28s cubic-bezier(.2,.8,.25,1)!important;
+}
+
+#lesson .question-frame.v1017-match-screen .v1017-meter i:after{
+  content:""!important;
+  position:absolute!important;
+  top:0!important;
+  bottom:0!important;
+  left:-34%!important;
+  width:34%!important;
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,.42),transparent)!important;
+  transform:skewX(-18deg)!important;
+  animation:v1060MeterShine 1.6s ease-in-out infinite!important;
+}
+
+#lesson .question-frame.v1017-match-screen .v1017-count{
+  transition:transform .18s ease,color .18s ease!important;
+}
+
+#lesson .question-frame.v1017-match-screen .v1017-card:disabled{
+  cursor:default!important;
+}
+
+@keyframes v1060MatchSelect{
+  0%{transform:scale(.985)}
+  55%{transform:scale(1.018)}
+  100%{transform:translateY(-1px) scale(1)}
+}
+
+@keyframes v1060IndicatorPulse{
+  from{box-shadow:inset 0 0 0 5px #123f40,0 0 0 0 rgba(124,230,191,.20)}
+  to{box-shadow:inset 0 0 0 5px #123f40,0 0 0 7px rgba(124,230,191,.035)}
+}
+
+@keyframes v1060MatchSuccess{
+  0%{transform:scale(.97)}
+  55%{transform:scale(1.028)}
+  100%{transform:scale(1)}
+}
+
+@keyframes v1060CheckPop{
+  0%{transform:scale(.55);opacity:.3}
+  65%{transform:scale(1.16);opacity:1}
+  100%{transform:scale(1);opacity:1}
+}
+
+@keyframes v1060WrongClean{
+  0%,100%{transform:translateX(0)}
+  22%{transform:translateX(-5px)}
+  50%{transform:translateX(4px)}
+  76%{transform:translateX(-2px)}
+}
+
+@keyframes v1060MeterShine{
+  0%,30%{left:-36%;opacity:0}
+  48%{opacity:.85}
+  70%,100%{left:108%;opacity:0}
+}
+
+@media(max-width:420px){
+  #lesson .question-frame.v1017-match-screen .v1017-card.matched{
+    opacity:.94!important;
+  }
+}
+
+@media(prefers-reduced-motion:reduce){
+  #lesson .question-frame.v1017-match-screen .v1017-card.selected,
+  #lesson .question-frame.v1017-match-screen .v1017-card.selected .v1017-choice-indicator,
+  #lesson .question-frame.v1017-match-screen .v1017-card.matched,
+  #lesson .question-frame.v1017-match-screen .v1017-card.matched .v1017-choice-indicator,
+  #lesson .question-frame.v1017-match-screen .v1017-card.wrong,
+  #lesson .question-frame.v1017-match-screen .v1017-meter i:after{
+    animation:none!important;
+  }
+}
+</style>
+
+<!-- DEEN v10.6.1 — Final matching settle polish -->
+<style id="deen-v1061-matching-final-polish-css">
+/*
+  FINAL MATCHING POLISH
+  CSS only. No renderer/state/input/observer changes.
+*/
+
+/* Completed pairs visually step back without changing layout. */
+#lesson .question-frame.v1017-match-screen .v1017-card.matched{
+  animation:v1061PairSettle .52s cubic-bezier(.2,.88,.24,1.18) both!important;
+  opacity:.74!important;
+  filter:saturate(.88) brightness(.98)!important;
+  transform-origin:center!important;
+}
+
+#lesson .question-frame.v1017-match-screen .v1017-card.matched .v1017-card-label{
+  opacity:.84!important;
+}
+
+#lesson .question-frame.v1017-match-screen .v1017-card.matched .v1017-choice-indicator{
+  animation:v1061FinalCheck .44s cubic-bezier(.2,.92,.22,1.28) both!important;
+}
+
+/* When every card is matched, give the board one compact completion pulse. */
+#lesson .question-frame.v1017-match-screen .v1017-board:not(:has(.v1017-card:not(.matched))){
+  animation:v1061BoardComplete .36s ease-out both!important;
+}
+
+#lesson .question-frame.v1017-match-screen .v1017-board:not(:has(.v1017-card:not(.matched))) + .v1017-footer .v1017-count{
+  color:#9df0cf!important;
+  animation:v1061CountComplete .36s ease-out both!important;
+}
+
+#lesson .question-frame.v1017-match-screen .v1017-board:not(:has(.v1017-card:not(.matched))) + .v1017-footer .v1017-meter{
+  border-color:rgba(139,236,203,.58)!important;
+  box-shadow:0 0 18px rgba(111,226,188,.18)!important;
+}
+
+#lesson .question-frame.v1017-match-screen .v1017-board:not(:has(.v1017-card:not(.matched))) + .v1017-footer .v1017-meter i{
+  box-shadow:0 0 16px rgba(126,235,199,.42)!important;
+}
+
+/* Keep unfinished cards visually dominant. */
+#lesson .question-frame.v1017-match-screen .v1017-card:not(.matched):not(.selected){
+  opacity:1!important;
+}
+
+/* Matched cards should no longer look interactive. */
+#lesson .question-frame.v1017-match-screen .v1017-card.matched{
+  cursor:default!important;
+}
+
+@keyframes v1061PairSettle{
+  0%{
+    opacity:1;
+    transform:scale(.965);
+    filter:saturate(1.08) brightness(1.06);
+  }
+  46%{
+    opacity:1;
+    transform:scale(1.026);
+    filter:saturate(1.06) brightness(1.04);
+  }
+  100%{
+    opacity:.74;
+    transform:scale(.985);
+    filter:saturate(.88) brightness(.98);
+  }
+}
+
+@keyframes v1061FinalCheck{
+  0%{transform:scale(.58);opacity:.25}
+  62%{transform:scale(1.18);opacity:1}
+  100%{transform:scale(1);opacity:1}
+}
+
+@keyframes v1061BoardComplete{
+  0%{transform:scale(.992)}
+  55%{transform:scale(1.008)}
+  100%{transform:scale(1)}
+}
+
+@keyframes v1061CountComplete{
+  0%{transform:scale(.96);opacity:.72}
+  60%{transform:scale(1.08);opacity:1}
+  100%{transform:scale(1);opacity:1}
+}
+
+@media(max-width:420px){
+  #lesson .question-frame.v1017-match-screen .v1017-card.matched{
+    opacity:.78!important;
+  }
+}
+
+@media(prefers-reduced-motion:reduce){
+  #lesson .question-frame.v1017-match-screen .v1017-card.matched,
+  #lesson .question-frame.v1017-match-screen .v1017-card.matched .v1017-choice-indicator,
+  #lesson .question-frame.v1017-match-screen .v1017-board:not(:has(.v1017-card:not(.matched))),
+  #lesson .question-frame.v1017-match-screen .v1017-board:not(:has(.v1017-card:not(.matched))) + .v1017-footer .v1017-count{
+    animation:none!important;
+  }
+}
+</style>
+
+<!-- DEEN v10.6.4 — High-resolution 10-badge artwork -->
+<style id="deen-v1062-badge-art-css">
+/*
+  Premium achievement artwork.
+  Visual-only badge layer: achievement conditions remain authoritative in badges().
+*/
+#profileScreen .v5-badges{
+  gap:12px!important;
+}
+
+#profileScreen .v5-badge{
+  position:relative!important;
+  min-height:206px!important;
+  padding:12px 10px 13px!important;
+  gap:5px!important;
+  overflow:hidden!important;
+  border-color:rgba(75,111,122,.72)!important;
+  background:
+    radial-gradient(circle at 50% 8%,rgba(76,157,143,.08),transparent 48%),
+    linear-gradient(180deg,#102c36 0%,#102832 100%)!important;
+  box-shadow:inset 0 1px rgba(255,255,255,.025)!important;
+}
+
+#profileScreen .v5-badge .deen-badge-art{
+  display:block!important;
+  flex:0 0 auto!important;
+  width:96px!important;
+  height:96px!important;
+  margin:-1px auto 2px!important;
+  background-image:url("assets/badges/deen-badges-atlas.webp?v=9212badgecleanup1")!important;
+  background-repeat:no-repeat!important;
+  background-size:500% 200%!important;
+  background-position:0 0;
+  image-rendering:auto!important;
+  filter:grayscale(.86) saturate(.28) brightness(.62) contrast(.92)!important;
+  opacity:.48!important;
+  transform:scale(.94)!important;
+  transition:filter .2s ease,opacity .2s ease,transform .2s ease!important;
+}
+
+#profileScreen .v5-badge[data-badge-id="first"] .deen-badge-art{background-position:0% 0%!important}
+#profileScreen .v5-badge[data-badge-id="streak7"] .deen-badge-art{background-position:25% 0%!important}
+#profileScreen .v5-badge[data-badge-id="lessons25"] .deen-badge-art{background-position:50% 0%!important}
+#profileScreen .v5-badge[data-badge-id="master"] .deen-badge-art{background-position:75% 0%!important}
+#profileScreen .v5-badge[data-badge-id="final"] .deen-badge-art{background-position:100% 0%!important}
+#profileScreen .v5-badge[data-badge-id="xp1000"] .deen-badge-art{background-position:0% 100%!important}
+#profileScreen .v5-badge[data-badge-id="perfect10"] .deen-badge-art{background-position:25% 100%!important}
+#profileScreen .v5-badge[data-badge-id="reviews10"] .deen-badge-art{background-position:50% 100%!important}
+#profileScreen .v5-badge[data-badge-id="lessons50"] .deen-badge-art{background-position:75% 100%!important}
+#profileScreen .v5-badge[data-badge-id="xp5000"] .deen-badge-art{background-position:100% 100%!important}
+
+#profileScreen .v5-badge strong{
+  margin-top:1px!important;
+  color:#f5f9f7!important;
+  font-size:14px!important;
+  font-weight:850!important;
+  line-height:1.15!important;
+}
+
+#profileScreen .v5-badge small{
+  font-size:10.5px!important;
+  line-height:1.28!important;
+  color:#aac0c4!important;
+}
+
+#profileScreen .v5-badge .deen-badge-status{
+  margin-top:auto!important;
+  padding:3px 8px!important;
+  border-radius:999px!important;
+  border:1px solid rgba(101,137,147,.32)!important;
+  background:rgba(5,28,36,.36)!important;
+  color:#81999f!important;
+  font-size:9.5px!important;
+  font-weight:760!important;
+}
+
+/* Earned achievements reveal the full artwork. */
+#profileScreen .v5-badge.earned{
+  border-color:rgba(202,168,92,.72)!important;
+  background:
+    radial-gradient(circle at 50% 14%,rgba(83,210,170,.12),transparent 46%),
+    radial-gradient(circle at 50% 0%,rgba(222,186,101,.09),transparent 44%),
+    linear-gradient(180deg,#183236 0%,#202d2b 100%)!important;
+  box-shadow:
+    inset 0 1px rgba(255,255,255,.045),
+    0 7px 22px rgba(0,0,0,.12)!important;
+}
+
+#profileScreen .v5-badge.earned .deen-badge-art{
+  filter:
+    saturate(1.08)
+    brightness(1.05)
+    drop-shadow(0 6px 9px rgba(0,0,0,.42))
+    drop-shadow(0 0 7px rgba(83,224,178,.16))!important;
+  opacity:1!important;
+  transform:scale(1)!important;
+}
+
+#profileScreen .v5-badge.earned .deen-badge-status{
+  border-color:rgba(207,174,93,.48)!important;
+  background:rgba(104,77,25,.18)!important;
+  color:#efdca7!important;
+}
+
+#profileScreen .v5-badge.earned:hover .deen-badge-art{
+  transform:scale(1.035)!important;
+}
+
+/* In case an older renderer leaves the placeholder glyph in the card. */
+#profileScreen .v5-badge>span:not(.deen-badge-art){
+  display:none!important;
+}
+
+@media(max-width:390px){
+  #profileScreen .v5-badge{
+    min-height:188px!important;
+    padding:10px 8px 11px!important;
+  }
+  #profileScreen .v5-badge .deen-badge-art{
+    width:84px!important;
+    height:84px!important;
+  }
+  #profileScreen .v5-badge strong{font-size:13px!important}
+  #profileScreen .v5-badge small{font-size:9.5px!important}
+}
+
+@media(prefers-reduced-motion:reduce){
+  #profileScreen .v5-badge .deen-badge-art{transition:none!important}
+}
+</style>
+<script id="deen-v1062-badge-art-js">
+(()=>{
+  const IDS=['first','streak7','lessons25','master','final','xp1000','perfect10','reviews10','lessons50','xp5000'];
+  const POSITIONS={
+    first:'0% 0%',
+    streak7:'25% 0%',
+    lessons25:'50% 0%',
+    master:'75% 0%',
+    final:'100% 0%',
+    xp1000:'0% 100%',
+    perfect10:'25% 100%',
+    reviews10:'50% 100%',
+    lessons50:'75% 100%',
+    xp5000:'100% 100%'
+  };
+  const ASSET='assets/badges/deen-badges-atlas.webp?v=9212badgecleanup1';
+
+  function known(id){return IDS.includes(String(id||''))}
+  function apply(el,id,{size=null}={}){
+    if(!el||!known(id))return false;
+    const key=String(id);
+    el.dataset.badgeId=key;
+    el.classList.add('deen-badge-art');
+    const url=new URL(ASSET,document.baseURI).href;
+    el.style.setProperty('background-image',`url("${url}")`,'important');
+    el.style.setProperty('background-repeat','no-repeat','important');
+    el.style.setProperty('background-size','500% 200%','important');
+    el.style.setProperty('background-position',POSITIONS[key],'important');
+    el.style.setProperty('image-rendering','auto','important');
+    if(size){
+      el.style.setProperty('width',size+'px','important');
+      el.style.setProperty('height',size+'px','important');
+    }
+    return true;
+  }
+
+  function hydrate(root=document){
+    let count=0;
+    root.querySelectorAll?.('[data-badge-id] .deen-badge-art,.deen-badge-art[data-badge-id],.deen-reward-badge-art[data-badge-id],.deen-result-badge-art[data-badge-id]').forEach(el=>{
+      const id=el.dataset.badgeId||el.closest?.('[data-badge-id]')?.dataset?.badgeId;
+      if(apply(el,id))count++;
+    });
+    return count;
+  }
+
+  window.DEEN_BADGE_ART={
+    version:'10.9.11-BADGE-REGISTRY',
+    build:'9212badgecleanup1',
+    asset:ASSET,
+    ids:IDS,
+    positions:POSITIONS,
+    known,
+    apply,
+    hydrate,
+    check:()=>{
+      const cards=[...document.querySelectorAll('#profileScreen .v5-badge[data-badge-id]')];
+      const present=cards.map(el=>el.dataset.badgeId).filter(Boolean);
+      const missing=IDS.filter(id=>!present.includes(id));
+      const unknown=present.filter(id=>!known(id));
+      const art=document.querySelectorAll('#profileScreen .deen-badge-art').length;
+      const popup=document.querySelector('.gf-reward-modal .deen-reward-badge-art[data-badge-id]');
+      const result=document.querySelector('#resultMedal.deen-result-badge-art[data-badge-id]');
+      return{
+        expected:IDS.length,
+        cards:cards.length,
+        art,
+        earned:document.querySelectorAll('#profileScreen .v5-badge.earned').length,
+        missing,
+        unknown,
+        popup:popup?.dataset.badgeId||null,
+        result:result?.dataset.badgeId||null,
+        pass:cards.length===IDS.length&&art===IDS.length&&missing.length===0&&unknown.length===0
+      };
+    }
+  };
+
+  const obs=new MutationObserver(records=>{
+    for(const r of records){
+      for(const node of r.addedNodes||[]){
+        if(node?.nodeType===1){
+          if(node.matches?.('[data-badge-id] .deen-badge-art,.deen-badge-art[data-badge-id],.deen-reward-badge-art[data-badge-id],.deen-result-badge-art[data-badge-id]')){
+            const id=node.dataset.badgeId||node.closest?.('[data-badge-id]')?.dataset?.badgeId;
+            apply(node,id);
+          }
+          hydrate(node);
+        }
+      }
+    }
+  });
+  obs.observe(document.documentElement,{childList:true,subtree:true});
+  queueMicrotask(()=>hydrate(document));
+  document.documentElement.dataset.deenBadgeArt='v10910registry';
+})();
+</script>
+
+
+<!-- DEEN v10.7.3 — Authoritative inline onboarding animal atlas -->
+<style id="deen-v1073-onboarding-inline-atlas-css">
+#v998Onboarding[data-step="3"] .v998-animal{
+  position:relative!important;
+  overflow:hidden!important;
+}
+#v998Onboarding[data-step="3"] .v998-animal:before{
+  content:""!important;
+  display:block!important;
+  position:absolute!important;
+  left:0!important;
+  right:0!important;
+  top:0!important;
+  width:100%!important;
+  height:112px!important;
+  opacity:1!important;
+  z-index:0!important;
+  background-image:
+    linear-gradient(180deg,rgba(2,17,23,.01) 42%,rgba(3,25,32,.90) 100%),

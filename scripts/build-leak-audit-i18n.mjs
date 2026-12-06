@@ -1,10 +1,11 @@
 // Builds the 2026-10 Turkish-leak translations for the Arabic and French UI layers from one source file.
-// AR: an idempotent <script> block at the end of release segment 66 (registers only keys Arabic cannot translate yet).
+// AR: the deen-leak-audit-2026-10-ar block in src/blocks/ (registers only keys Arabic cannot translate yet).
 // FR: a staging pack that fr/runtime-ui.js merges after its reviewed packs (existing keys always win).
 // DE: a staging pack that de/runtime-ui.js uses only when the German packs have no translation.
-// Run `node scripts/build-release-manifest.mjs` afterwards to refresh the segment hashes.
+// Run `node scripts/build-release.mjs` and `node scripts/build-release-manifest.mjs` afterwards.
 import {readFileSync,writeFileSync} from 'node:fs';
 import {fileURLToPath} from 'node:url';
+import {writeBlock} from './lib/release-source.mjs';
 const root=fileURLToPath(new URL('../',import.meta.url));
 const source=JSON.parse(readFileSync(root+'scripts/i18n/leak-audit-2026-10.source.json','utf8'));
 // Static groups share one key space; a null slot means that language already covers the key.
@@ -60,9 +61,8 @@ const block=`${START}
 })();
 </script>
 ${END}`;
-const segPath=root+'release/v9.9.3-direct/segment-66.txt';
-let seg=readFileSync(segPath,'utf8');
-const a=seg.indexOf(START),b=seg.indexOf(END);
-seg=a>=0&&b>a?seg.slice(0,a)+block+seg.slice(b+END.length):seg.replace(/\s*$/,'')+'\n'+block+'\n';
-writeFileSync(segPath,seg);
+// src/shell.html holds the START/END comments and the <script> tag; the block file is what goes between the tags.
+const OPEN='<script id="deen-leak-audit-2026-10-ar">';
+const inner=block.slice(block.indexOf(OPEN)+OPEN.length,block.lastIndexOf('</script>'));
+writeBlock('deen-leak-audit-2026-10-ar',inner);
 console.log('DE pack:',dePack.translation_count,'· FR pack:',frPack.translation_count,'· AR static:',Object.keys(pick(STATIC_GROUPS,0)).length,'· AR dynamic:',Object.keys(pick(['dynamic'],0)).length);

@@ -1,228 +1,236 @@
-<!-- DEEN v10.9.73 — Quran native mobile integration -->
-<style id="deen-v10973-quran-mobile-integration-css">
-/* Mobile-only shell integration. Desktop phone preview remains unchanged. */
-@media (max-width:499px){
-  html,body{
-    width:100%;
-    min-width:100%;
-    height:100%;
-    min-height:100%;
-    overflow:hidden;
-    overscroll-behavior:none;
-  }
-  body{
-    align-items:stretch;
-    justify-content:stretch;
-  }
-  .phone{
-    width:100vw!important;
-    max-width:none!important;
-    height:100vh!important;
-    height:100dvh!important;
-    max-height:none!important;
-    aspect-ratio:auto!important;
-    border:0!important;
-    border-radius:0!important;
-    box-shadow:none!important;
-  }
+ Object.assign(dict,{"Surah Journey":"رحلة السورة","Surah Final":"الاختبار النهائي للسورة","Ayah Test":"اختبار الآيات","Meaning Test":"اختبار المعاني","English meaning:":"المعنى بالإنجليزية:","English meaning":"المعنى بالإنجليزية","Source ↗":"المصدر ↗","Kaynak ↗":"المصدر ↗","Öğren → Ezberle → Test Et → Final → Ustalaş":"تعلّم ← احفظ ← اختبر ← النهائي ← أتقن","SEVİYE":"المستوى","USTALIK":"الإتقان","GÜÇLENDİR":"عزّز","Yeni rekor":"رقم قياسي جديد","Bu tekrar alıştırması ilerleme puanını değiştirmedi.":"هذا التدريب للمراجعة لم يغيّر نقاط التقدّم.","Bu aşamayı geçtin. Bir sonraki adım için sure yolculuğuna dönebilirsin.":"اجتزت هذه المرحلة؛ يمكنك العودة إلى رحلة السورة للخطوة التالية.","gerekiyor. Yanlışlarını çalışıp yeniden dene.":"مطلوبة للنجاح؛ راجع أخطاءك ثم حاول مجددًا.","Hatalı Sorular · Tekrar":"مراجعة الأسئلة الخاطئة","Test henüz hazır değil":"الاختبار غير جاهز بعد","doğru":"صحيحة","Surah milestones":"إنجازات السورة","Biriktirilebilir ilerleme madalyaları. Ek XP verilmez.":"أوسمة قابلة للجمع مقابل التقدّم؛ لا تمنح نقاط خبرة إضافية.","Sure Oyunu":"لعبة السورة","Öğren · ezberle · test et · ustalaş":"تعلّم · احفظ · اختبر · أتقن","Soru dili":"لغة الأسئلة","Bu dil için doğrulanmış meal hazır değil. Anlam Testi ve Sure Finali kilitli.":"لا تتوفر معانٍ موثّقة بهذه اللغة؛ اختبار المعاني والاختبار النهائي مقفلان.","Eksik kelimeyi tamamla":"أكمل الكلمة الناقصة","Bu ayetten sonra hangisi gelir?":"ما الآية التي تأتي بعد هذه؟","Dinlediğin ayetin anlamını seç":"اختر معنى الآية التي سمعتها","Dinlediğin ayet kaçıncı ayet?":"ما رقم الآية التي سمعتها؟","Ayetin doğru devamını seç":"اختر التكملة الصحيحة للآية","Bu meal kaçıncı ayete ait?":"إلى أي رقم آية ينتمي هذا المعنى؟","Bu ayetin anlamı hangisi?":"ما معنى هذه الآية؟","Bu sure içinde kaçıncı ayet?":"ما ترتيب هذه الآية في السورة؟","Dinlediğin ayetin anlamını seç.":"اختر معنى الآية التي سمعتها.","Dinlediğin ayetin numarasını seç.":"اختر رقم الآية التي سمعتها.","Bir kelimeye dokun veya boşluğa sürükle.":"اضغط كلمة أو اسحبها إلى الفراغ.","Başka bir kelime seçebilirsin.":"يمكنك اختيار كلمة أخرى.","Doğru!":"صحيح!","Doğru cevap:":"الإجابة الصحيحة:","SONUCU GÖR":"عرض النتائج","AYETİ DİNLE":"استمع إلى الآية","🔊 AYETİ DİNLE":"🔊 استمع إلى الآية","🔊 PLAY AYAH":"🔊 استمع إلى الآية","Bir soru seç":"اختر سؤالًا","Dengeli sorular · öğrendikçe uyarlanır":"أسئلة متوازنة تتكيّف مع تقدّمك","Geçildi · en iyi %":"تم الاجتياز · أفضل نتيجة ٪","Tamamlandı · en iyi %":"مكتمل · أفضل نتيجة ٪","Biriktirilebilir ilerleme madalyaları":"أوسمة التقدّم القابلة للجمع","Metin doğrulama":"التحقق من النص","İçerik hazır değil":"المحتوى غير جاهز","Bu aşamayı geçmek için en az":"لا بد من تحقيق","Tekrar edilecek ilgili ayetler:":"الآيات المطلوب مراجعتها:","Yeni soru":"سؤال جديد","5 questions about this surah":"٥ أسئلة عن هذه السورة","5 questions about meanings":"٥ أسئلة عن المعاني","Pass Ayah + Meaning to unlock · 8 questions":"اجتز اختباري الآيات والمعاني لفتح ٨ أسئلة","Unlock after final":"يُفتح بعد الاختبار النهائي","Spaced review":"المراجعة المتباعدة","ayahs learned":"آيات تم تعلّمها","ayahs memorized":"آيات محفوظة","Collectible progress medals. No extra XP is issued.":"أوسمة للتقدّم دون منح نقاط خبرة إضافية.","Doğru. Devam edebilirsin.":"إجابة صحيحة؛ يمكنك المتابعة.","Doğru cevap işaretlendi. Bir sonraki soruda tekrar dene.":"تم تحديد الإجابة الصحيحة؛ حاول مجددًا في السؤال التالي.","Karışık":"متنوّع","Boşluk":"فراغ","Devamı":"التكملة","Sonraki Ayet":"الآية التالية","Ayet No":"رقم الآية","Tüm 90 Ayet":"الآيات التسعون كلها","Bu Sure":"هذه السورة","Öğrendiklerim":"ما تعلّمته","Eksik kelimeyi bul":"حدّد الكلمة الناقصة","Ayetin devamını seç":"اختر تتمة الآية","Doğru meali bul":"اختر المعنى الصحيح","Bu ayet hangi surede?":"إلى أي سورة تنتمي هذه الآية؟","Dinlediğin ayeti bul":"حدّد الآية التي سمعتها","Bundan sonra hangi ayet gelir?":"ما الآية التالية؟","Bu kaçıncı ayet?":"ما رقم هذه الآية؟","DEVAMINI BUL":"اختر التكملة","SUREYİ BUL":"حدّد السورة","SESİ BUL":"حدّد الآية المسموعة","AYET SIRASI":"ترتيب الآيات","AYET NUMARASI":"رقم الآية","KUR’AN PRATİĞİ":"التدريب القرآني","AYET · MEAL":"الآية · المعنى","BOŞLUK DOLDURMA":"أكمل الفراغ","Soru Arenası":"ساحة الأسئلة","Kur’an Soru Arenası":"ساحة أسئلة القرآن","Soru & Oyunlar":"الأسئلة والألعاب","16 sure · 90 ayet":"١٦ سورة · ٩٠ آية","7 soru türü · tüm surelerden karışık":"٧ أنماط أسئلة متنوعة من مختلف السور","Sesi Bul":"حدّد الآية المسموعة","Meali Bul":"اختر معنى الآية","Hangi Sure?":"أي سورة؟","Dinlediğin ayeti seç":"اختر الآية التي سمعتها","Ayet ile kayıtlı meali eşleştir":"طابق الآية مع معناها المحفوظ","Ayetin ait olduğu sureyi bul":"حدّد السورة التي تنتمي إليها الآية","Kaynaklı Arapça metin ve kayıtlı meal verisinden otomatik oluşturuldu.":"أُنشئت باستخدام النص العربي الموثّق والمعاني المسجّلة.","10 Soruluk Challenge":"تحدّي ١٠ أسئلة","Kur’an Challenge":"تحدّي القرآن","Kur’an Ustalığı":"إتقان القرآن","90 ayetlik mevcut havuzdan 10 soru. Zorluk arttıkça tanıma soruları azalır, aktif hatırlama ve ayet sırası soruları artar.":"يتكوّن التحدّي من ١٠ أسئلة من مجموعة تضم ٩٠ آية؛ تزداد أسئلة التذكّر النشط وترتيب الآيات مع ارتفاع الصعوبة.","Seviye yalnız soru çözerek yükselir; yüksek puan kadar yeterli tekrar sayısı da gerekir.":"يرتفع مستوى الإتقان بحل الأسئلة والمراجعة المتكررة، وليس بالنتيجة العالية وحدها.","Temel tanıma":"تعرّف أساسي","Aktif hatırlama":"تذكّر نشط","Ezber baskısı":"اختبار حفظ متقدّم","İyi gidiyor":"تقدّم جيد","Tekrar gerekli":"تحتاج إلى مراجعة","Challenge Sonucu":"نتيجة التحدّي","Sağlam":"متين","Hatırlama":"التذكّر","Tanıma":"التعرّف","YENİ REKOR":"رقم قياسي جديد","· Zayıf Ayetler":"· آيات تحتاج إلى مراجعة","İLK ÖDÜL":"المكافأة الأولى","riskli ayetten kişisel tur":"جولة مخصّصة للآيات التي تحتاج إلى مراجعة","Performansına göre otomatik açılır":"يُفتح تلقائيًا حسب أدائك","Yanlış yaptığın, ezber seviyesi düşük veya tekrar zamanı geçmiş en az iki ayet oluştuğunda bu mod otomatik açılır.":"يُفتح هذا الوضع تلقائيًا عند وجود آيتين على الأقل تحتاجان إلى تقوية بسبب خطأ سابق أو ضعف الحفظ أو تأخر المراجعة.","Kur’an günlük görevleri tamamlandı":"اكتملت المهام القرآنية اليومية","Challenge ödülü":"مكافأة التحدّي","Zayıf Ayet Challenge":"تحدّي الآيات الصعبة","Zayıf Ayetler":"آيات تحتاج إلى مراجعة","Challenge XP’si aynı gün tekrarlandıkça %100 → %50 → %25 → %0 düşer. Günlük görev bonusu günde bir kez verilir.":"تنخفض نقاط التحدّي عند تكراره في اليوم نفسه من ١٠٠٪ إلى ٥٠٪ ثم ٢٥٪ ثم ٠٪. تُمنح مكافأة المهام اليومية مرة واحدة.","Kur’an günlük görevleri":"المهام القرآنية اليومية","Bir challenge ile üç görevi birlikte ilerletebilirsin.":"يمكنك التقدّم في المهام الثلاث عبر تحدٍّ واحد.","✓ ALINDI":"✓ تم الاستلام","Bu surede henüz öğrenecek yeni ayet yok":"لا توجد آيات جديدة للتعلّم في هذه السورة","İlerlemeni güçlendir":"عزّز تقدّمك"});
+ Object.assign(dict,{"Ayet kıraati":"تلاوة الآية","Kıraat hazırlanıyor…":"جارٍ تجهيز التلاوة…","Ses oynatılamadı. İnternet bağlantısını kontrol et.":"تعذّر تشغيل الصوت؛ تحقّق من اتصال الإنترنت.","Bu ayet için doğrulanmış kıraat kaydı henüz bağlı değil. Metinden öğrenmeye devam edebilirsin.":"لا يتوفر تسجيل تلاوة موثّق لهذه الآية بعد؛ يمكنك مواصلة التعلّم من النص.","Doğrulanmış kıraat kaydı hazırlanıyor…":"جارٍ تجهيز تسجيل التلاوة الموثّق…","Kayıt doğrulama gate’inden geçmedi.":"لم يستوفِ التسجيل متطلبات التحقق.","Kıraat açılamadı:":"تعذّر تشغيل التلاوة:","Kayıt gerektiğinde güvenli backend’den alınır":"يُجلب التسجيل من الخادم الآمن عند الحاجة","Ses kaydı henüz bağlı değil":"لم يُربط تسجيل صوتي بعد","Dinlemek için oynat düğmesine dokun.":"اضغط زر التشغيل للاستماع.","İlk dokunuşta kayıt doğrulanıp hazırlanır.":"يُتحقّق من التسجيل ويُجهّز عند الضغط للمرة الأولى.","Bu kayıt olmadan uygulama sentetik Kur’an sesi üretmez.":"لن يُولّد التطبيق تلاوة اصطناعية دون التسجيل المعتمد.","Kıraat kaydı production’a yalnız kaynak, lisans ve kullanım hakkı doğrulanınca açılır.":"لا تُتاح التلاوة للنشر إلا بعد التحقق من المصدر والترخيص وحق الاستخدام.","Sureyi Dinle":"استمع إلى السورة","▶ DİNLE":"▶ استمع","DURAKLAT":"إيقاف مؤقت","Wikimedia Commons kıraati":"تلاوة من ويكيميديا كومنز","Ayet sesi tamamlandı. Tekrar dinlemek için hoparlöre dokun.":"انتهى تشغيل الآية؛ اضغط رمز مكبر الصوت للاستماع مجددًا.","Ayet sesi yüklenemedi. Sayfayı yenileyip tekrar dene.":"تعذّر تحميل صوت الآية؛ أعد تحميل الصفحة وحاول مجددًا.","Ayet sesini duraklat":"إيقاف تلاوة الآية مؤقتًا","sesini dinle":"استمع إلى التلاوة","Bu tarayıcı ses oynatmayı desteklemiyor.":"هذا المتصفح لا يدعم تشغيل الصوت.","Ayet sesi açılamadı:":"تعذّر تشغيل صوت الآية:","Ayet sesi duraklatıldı.":"تم إيقاف صوت الآية مؤقتًا.","Hoparlöre dokun: Ayet":"اضغط مكبر الصوت: الآية","kaydını dinle.":"استمع إلى تسجيلها.","Kayıt bulunamadı.":"لم يُعثر على سجل.","Henüz uzman işlemi yok.":"لا توجد مراجعات من خبير بعد.","UZMAN ONAYLI":"معتمد من الخبير","İNCELEMEDE":"قيد المراجعة","ÖĞRENME NOTU":"ملاحظة تعلّم","TASLAĞI KAYDET":"حفظ المسودة","YAYINA ONAYLA":"الموافقة على النشر","İNCELEMEYE GERİ AL":"إعادة للمراجعة","SONRAKİ BEKLEYEN":"العنصر المعلّق التالي","KUR’AN · UZMAN DOĞRULAMA":"القرآن · مراجعة الخبير","KAYNAK GÖRÜNÜR":"المصدر ظاهر","SES KAYDI HAZIR":"التسجيل الصوتي جاهز","UZMAN ONAYI BEKLİYOR":"بانتظار موافقة الخبير","Arapça metin":"النص العربي","Öğrenme notu":"ملاحظة التعلّم","Kelime zamanları":"توقيت الكلمات","BEKLİYOR":"بانتظار المراجعة","PRODUCTION RELEASE BLOKLU · Kaynak çapraz kontrolü uzman onayı değildir.":"النشر موقوف: التحقق من المصادر لا يُعد موافقة من خبير.","Uzman adı gerekli.":"يلزم إدخال اسم الخبير.","Metin veya kaynak eksik.":"النص أو المصدر غير مكتمل.","Doğrulanmış ayet ses kaydı registry içinde hazır değil.":"لا يوجد تسجيل صوتي موثّق للآية في سجل المحتوى.","Zorunlu kontroller tamamlanmadı.":"لم تُستكمل عمليات التحقق المطلوبة.","Yayına onaylandı":"تمت الموافقة على النشر","İncelemeye geri alındı":"أُعيد للمراجعة","Tanımlı değil":"غير محدد","Geçersiz ayet":"آية غير صالحة","Geçersiz sure":"سورة غير صالحة","Backend audio endpoint yapılandırılmadı.":"لم يُضبط مسار الصوت في الخادم.","UZMAN REVIEW":"مراجعة الخبير","Sık Kur’an Kelimeleri":"كلمات قرآنية متكررة","Cüz Amma":"جزء عمّ","İnfitâr":"الانفطار","İnşikâk":"الانشقاق","Târık":"الطارق","Gâşiye":"الغاشية","Şems":"الشمس","İnşirâh":"الشرح","Tekâsür":"التكاثر","Hümeze":"الهمزة","Kesintisiz Ezber":"الحفظ المتواصل","Kontrol et ve kendini değerlendir.":"تحقّق وقيّم حفظك.","Önce ayeti tamamen ezberden söyle. Başlangıç ipucu aşağıda.":"ردّد الآية كاملة من ذاكرتك أولًا؛ يظهر تلميح البداية أدناه.","Bu ezber turu tamamlandı.":"اكتملت جولة الحفظ.","Ayet sıralaması":"ترتيب الآيات","Ayet başlangıçlarını sure sırasına göre seç.":"اختر بدايات الآيات حسب ترتيب السورة.","Metni gizle":"أخفِ النص","Ayet hedefi":"هدف الآيات","Aktif süre":"الوقت النشط","Haftalık düzen":"انتظام الأسبوع","Tekrar bekliyor":"المراجعات المستحقة","Hedefleri ayarla":"ضبط الأهداف","İlk adım":"الخطوة الأولى","Kur’an · Product Analytics":"القرآن · تحليلات المنتج","KUR’AN · PRODUCT ANALYTICS":"القرآن · تحليلات المنتج","Harici endpoint:":"نقطة اتصال خارجية:","Kapatıldı":"أُغلق","kapalı":"معطّل","yapılandırıldı":"تم الضبط","İlerleme analizleri":"تحليلات التقدّم","Öğrenme analizi":"تحليل التعلّم","Günlük çalışma":"الدراسة اليومية","Günlük aktif gün":"يوم تعلّم نشط","Riskli ayet":"آية تحتاج إلى مراجعة","Riskli ayetler":"آيات تحتاج إلى مراجعة","Bu pakette tekrar eden kelimeler":"كلمات متكررة في هذه المجموعة","Yanlışların ve zayıf ayetler":"الأخطاء والآيات التي تحتاج إلى تقوية","Hızlı ayet tekrarı":"مراجعة سريعة للآيات","İlk surede başla":"ابدأ بالسورة الأولى","Kaynaklı metin":"نص موثّق","Bu tekrar alıştırması ilerleme puanını değiştirmedi.":"لم يغيّر تمرين المراجعة هذا نقاط تقدّمك."});
+ Object.assign(dict,{"Bu sürüm self-check kullanır: uygulama kıraatini otomatik olarak “doğru” ilan etmez. Metni zihninden söyledikten sonra kendin kontrol et.":"يعتمد هذا الإصدار على التقييم الذاتي: لا يحكم التطبيق على تلاوتك تلقائيًا؛ استدعِ الآية من ذاكرتك ثم تحقّق بنفسك.","Ses kaydı bekleniyor":"بانتظار التسجيل الصوتي","Bugünkü çalışma":"دراسة اليوم","Kur’an öğrenme merkezi":"مركز تعلّم القرآن","Kaynaklı ayet metni ·":"نص آية موثّق ·","Kıraat oynatılıyor ·":"التلاوة قيد التشغيل ·","Gecikmiş ·":"متأخرة ·","ENGLISH MEANING":"المعنى بالإنجليزية","ÜBERSETZUNG":"الترجمة","· Scholarly review pending":"· بانتظار المراجعة العلمية","Arapça:":"العربية:","English meaning unavailable":"المعنى بالإنجليزية غير متاح","Türkçe meal bekleniyor":"بانتظار المعنى بالتركية","Uthmani display":"نص بالرسم العثماني","İHLÂS":"الإخلاص","İhlâs 1. ayet":"سورة الإخلاص · الآية الأولى","İhlâs 2. ayet":"سورة الإخلاص · الآية الثانية","İhlâs 3. ayet":"سورة الإخلاص · الآية الثالثة","İhlâs 4. ayet":"سورة الإخلاص · الآية الرابعة","Şu an buradasın":"أنت هنا الآن","çalışıldı":"دُرست","tamamlandı":"مكتمل","Yeni rozet ·":"وسام جديد ·","Yeni rozet":"وسام جديد","Başarı rozeti":"وسام إنجاز","ALTIN USTALIK":"الإتقان الذهبي","DEEN ADMIN":"إدارة DEEN","P · DEVELOPER CONTROL CENTER":"P · لوحة تحكم المطوّر","ROZET + RUNTIME AUDIT":"مراجعة الأوسمة وسير التطبيق","STATE JSON KOPYALA":"نسخ بيانات الحالة بصيغة JSON","TAM SIFIRLAMA":"إعادة ضبط كاملة","Admin panelini kapat":"إغلاق لوحة الإدارة","Bu ders henüz kilitli":"هذا الدرس مقفل حاليًا","Önce bir önceki ünitenin son aşamasını tamamla.":"أكمل المرحلة الأخيرة من الوحدة السابقة أولًا.","Kısım 1 · Temeller Ustalığı finalini geçmelisin.":"اجتز الاختبار النهائي لإتقان أساسيات القسم الأول.","Yol arkadaşın":"رفيق رحلتك","Değiştirmek için dokun.":"اضغط للتغيير.","PEKİŞTİRME":"تعزيز التعلّم","KISA DERS":"درس قصير","“Giriş ekranına dön” mevcut progress’i silmez. “Onboarding’i baştan aç” sadece onboarding tamamlandı bayrağını sıfırlar.":"العودة إلى شاشة البداية لا تمسح تقدّمك؛ إعادة خطوات البداية تعيد ضبط علامة اكتمال الإعداد فقط.","Tüm bölüm ilerlemesi sıfırlandı.":"أُعيد ضبط تقدّم جميع الأقسام.","Tüm içerik tamamlandı ·":"اكتمل جميع المحتوى ·","Aşama bulunamadı.":"تعذّر العثور على المرحلة.","geri alındı.":"تم التراجع عنها.","ilerlemesi geri alındı.":"تم التراجع عن تقدّمها.","finali sıfırlandı.":"أُعيد ضبط الاختبار النهائي.","Admin tarafından açılan achievement kayıtları temizlendi.":"أُعيد ضبط سجلات الأوسمة التي فتحها المسؤول.","Sınırsız enerji açıldı (admin premium flag).":"تم تفعيل الطاقة غير المحدودة في وضع المسؤول.","Normal enerji sistemi geri açıldı.":"أُعيد نظام الطاقة العادي.","Tüm kilitler geçici açıldı.":"فُتحت جميع الأقفال مؤقتًا.","Normal kilit sistemi geri açıldı.":"أُعيد نظام الأقفال الاعتيادي.","İlerleme sıfırlandı; profil korundu.":"أُعيد ضبط التقدّم مع الاحتفاظ بالملف الشخصي.","TÜM yerel oyun verisi sıfırlansın mı? Profil, onboarding, ilerleme ve ayarlar silinir.":"هل تريد مسح جميع بيانات اللعبة المحلية؟ سيُحذف الملف الشخصي وخطوات البداية والتقدّم والإعدادات.","State JSON panoya kopyalandı.":"نُسخت بيانات الحالة بصيغة JSON.","Panoya kopyalama desteklenmedi.":"لا يدعم الجهاز النسخ إلى الحافظة.","Biriktirilebilir ilerleme madalyaları. Ek XP verilmez.":"أوسمة تجمعها مع التقدّم دون نقاط خبرة إضافية.","Doğru cevabı seçerek devam et.":"اختر الإجابة الصحيحة للمتابعة.","Bu surenin Arapça ayet veya meal verisi hazır değil. Eksik içerikten soru üretilmez.":"نص الآيات أو معاني هذه السورة غير جاهزين بعد؛ لا تُنشأ أسئلة من محتوى ناقص.","Bu sure için doğrulanmış sorular hazırlanamadı.":"لم يتوفر عدد كافٍ من الأسئلة الموثّقة لهذه السورة.","Seçtiğin sureye özel Ayet · Anlam · Final":"اختبار الآيات والمعاني والاختبار النهائي لسورتك","Hatırlamayı ve ayet sırasını ayrı egzersizlerle çalış.":"درّب التذكّر وترتيب الآيات في تمارين منفصلة.","Öğrenme, tekrar ve sure ustalığını birlikte izle.":"تابع التعلّم والمراجعة وإتقان السور في مكان واحد.","HENÜZ YETERLİ VERİ YOK":"لا توجد بيانات كافية بعد","DOĞRULUK":"الدقة","DOĞRU":"صحيح","EN İYİ SERİ":"أفضل سلسلة","KONTROL ET":"تحقّق","SONRAKİ SORU →":"السؤال التالي ←","Sonraki soruya geç":"انتقل إلى السؤال التالي","Testi tekrar dene":"أعد الاختبار","Tekrarla":"راجع","Düzenle":"تعديل"});
+ Object.assign(dict,{"Bugün":"اليوم","Şu an ne yapman gerektiğini tek yerde gör.":"اطّلع على خطواتك التالية في مكان واحد.","Günlük akış":"الخطة اليومية","Öğren":"تعلّم","Sureleri keşfet, anlamı ve yapıyı adım adım çalış.":"اكتشف السور وتعرّف على معانيها وبنائها خطوة بخطوة.","16 sure · 90 ayet":"١٦ سورة · ٩٠ آية","Sureler":"السور","16 surelik öğrenme kütüphanesi":"مكتبة تعليمية تضم ١٦ سورة","Sure Oyunu":"لعبة السور","Öğren · ezberle · test et":"تعلّم · احفظ · اختبر","Sık Kelimeler":"الكلمات المتكررة","Tekrar eden kelimeleri tanı":"تعرّف على الكلمات القرآنية المتكررة","Cüz Amma Haritası":"خريطة جزء عمّ","Hazır ve sıradaki sureleri gör":"استكشف السور المتاحة والسور القادمة","Oyna":"العب","Bilgiyi aktif hatırlamayla sınayıp güçlendir.":"اختبر ما تعلمته وعزّزه بالتذكّر النشط.","7+ soru modu":"أكثر من ٧ أنماط للأسئلة","Sure Testleri":"اختبارات السور","Seçtiğin sureye özel Ayet · Anlam · Final":"اختبارات الآيات والمعاني والاختبار النهائي للسورة المختارة","Ezber":"الحفظ","Hatırlamayı ve ayet sırasını ayrı egzersizlerle çalış.":"تدرّب على تذكّر الآيات وترتيبها من خلال تمارين منفصلة.","Ezber araçları":"أدوات الحفظ","Ezbere Başla":"ابدأ الحفظ","Mevcut surede hatırlama turu":"جولة تذكّر لسورتك الحالية","Kesintisiz Ezber":"حفظ متواصل","Öğrendiğin ayetleri art arda çağır":"استدعِ الآيات التي تعلمتها واحدة تلو الأخرى","Zayıf Ayetler":"آيات تحتاج إلى مراجعة","Riskli ayetleri önce güçlendir":"راجع أولًا الآيات التي تحتاج إلى تعزيز","Ayet Sıralaması":"ترتيب الآيات","Sure içindeki doğru sırayı kur":"رتّب آيات السورة ترتيبًا صحيحًا","İlerleme":"التقدّم","Öğrenme, tekrar ve sure ustalığını birlikte izle.":"تابع تقدّمك في التعلّم والمراجعة وإتقان السور معًا.","Kişisel ölçüm":"تقييم شخصي","İlerleme Merkezi":"مركز التقدّم","Hedefler ve hafıza gücü":"الأهداف وقوة الحفظ","Sure Ustalığı":"إتقان السور","Seviye ve performans puanları":"المستوى ونقاط الأداء","Tekrar Planı":"خطة المراجعة","Bugün zamanı gelen ayetler":"الآيات المستحقة للمراجعة اليوم","Kişisel Plan":"خطتك الشخصية","Günlük çalışma temposunu ayarla":"اضبط وتيرة تعلّمك اليومية","Kur’an alanı yalnız kayıtlı ayet, meal, ses ve ilerleme verilerini kullanır.":"يستخدم قسم القرآن نصوص الآيات والمعاني والتلاوات والتقدّم المسجّل فقط.","16 SURE · 90 AYET":"١٦ سورة · ٩٠ آية","görev":"مهمة","zayıf ayet":"آية تحتاج إلى مراجعة","Challenge hazır":"التحدّي جاهز","tekrar bugün":"مراجعات اليوم","Ustalık %":"الإتقان ٪"});
+ Object.assign(dict,{"ANLA":"افهم","UYGULA":"طبّق","ÖĞREN":"تعلّم","HATIRLA":"تذكّر","USTALAŞ":"أتقن","DİNLE":"استمع","ÖĞRENME":"التعلّم","PEKİŞTİRME":"التعزيز","KISA DERS":"درس قصير","ÜNİTE CHALLENGE":"تحدّي الوحدة","Öncelikli":"أولوية عالية","Gelişiyor":"يتحسّن","Dengeli":"متوازن","Ahlak nedir":"ما الأخلاق؟","Ahlak nedir?":"ما الأخلاق؟","Ahlak Nedir?":"ما الأخلاق؟","İnanç ilişkisi":"العلاقة بالإيمان","Kavramları eşleştirme":"مطابقة المفاهيم","Temel kavramlar":"المفاهيم الأساسية","İbadet Bilinci":"الوعي بالعبادة","İslam Nedir?":"ما الإسلام؟","Allah’a iman":"الإيمان بالله","Allah'a iman":"الإيمان بالله","Tevhid ve İman":"التوحيد والإيمان","İslam'la Tanış":"تعرّف على الإسلام","Müslüman Kimdir?":"من المسلم؟","Günlük Hayat":"الحياة اليومية","Bildiklerini Kullan":"طبّق ما تعلمته","Akıllı Tekrar":"مراجعة ذكية","Ünite Challenge":"تحدّي الوحدة","1 günlük tekrar":"مراجعة بعد يوم واحد","7 günlük tekrar":"مراجعة بعد سبعة أيام","Hazır":"جاهز","Yarın":"غدًا","ARALIKLI TEKRAR":"المراجعة المتباعدة","1. gün + 7. gün":"اليوم الأول + اليوم السابع","Dersi bitirdiğin gün değil, unutma başlamadan hemen önce hatırla.":"راجع قبل أن تبدأ بالنسيان، وليس فقط في يوم إنهاء الدرس.","SIRADAKİ TEKRARI BAŞLAT":"ابدأ المراجعة التالية","ŞİMDİLİK TAMAM":"اكتمل المطلوب حاليًا","Bir U01 dersi tamamladığında tekrar takvimin burada oluşacak.":"ستظهر هنا مواعيد المراجعة بعد إكمال درس في الوحدة الأولى.","Yanlışlar aynı derste düzeltilir; kalıcı öğrenme 1. ve 7. gün kontrol edilir.":"تُراجع الأخطاء خلال الدرس نفسه، ويُتحقّق من ثبات التعلّم في اليومين الأول والسابع.","kontrol noktası tamamlandı":"اكتملت نقاط التحقّق","Haftalık ritim":"الإيقاع الأسبوعي","HAFTALIK RİTİM":"الإيقاع الأسبوعي","5 farklı günde öğren":"تعلّم في خمسة أيام مختلفة","Oturum sayısı değil, düzenli geri dönüş ödüllendirilir.":"المكافأة للاستمرار في التعلّم على أيام مختلفة، وليس لعدد الجلسات.","Bu haftanın ödülü kazanıldı":"حصلت على مكافأة هذا الأسبوع","✓ Bu haftanın ödülü kazanıldı":"✓ حصلت على مكافأة هذا الأسبوع","Ödül: +60 XP · +20 Pırıltı":"المكافأة: +٦٠ XP · +٢٠ بريق","✓ Bu haftanın +60 XP · +20 Pırıltı ödülü kazanıldı":"✓ حصلت على مكافأة الأسبوع: +٦٠ XP و+٢٠ بريق","Ödül:":"المكافأة:","Ödül":"المكافأة","Pırıltı":"بريق","PIRILTI":"بريق","Pırıltı mağazası":"متجر البريق","◇ Pırıltı mağazası":"◇ متجر البريق","4 doğru seri":"سلسلة من ٤ إجابات صحيحة","1 adaptif tekrar":"مراجعة تكيفية واحدة","16 soru cevapla":"أجب عن ١٦ سؤالًا","1 kusursuz ders":"درس واحد دون أخطاء","Sandık mührü kazanıldı":"تم الحصول على ختم الصندوق","✦ Sandık mührü kazanıldı":"✦ تم الحصول على ختم الصندوق","Tamamlandığında günlük sandığa 1 mühür ekler. Doğrudan para/XP basmaz.":"عند إكمال المهمة يُضاف ختم واحد إلى صندوق اليوم، دون منح عملة أو نقاط خبرة مباشرة.","3 görev mührü + Bugünkü Yolculuk tamamlaması gerekir.":"يتطلّب فتح الصندوق ثلاثة أختام للمهام وإكمال رحلة اليوم.","Günlük sandık":"صندوق اليوم","Günlük sandık hazır":"صندوق اليوم جاهز","✓ Günlük sandık açıldı":"✓ تم فتح صندوق اليوم","SANDIK KİLİTLİ":"الصندوق مقفل","SANDIĞI AÇ":"افتح الصندوق","Bugünün yan hedef ödülü toplandı.":"تم استلام مكافأة المهمة الإضافية اليوم.","Bugünkü sandık yeniden açılamaz.":"لا يمكن فتح صندوق اليوم مرة أخرى.","Bu sandık daha önce açıldı. Aynı dönem içinde ikinci kez ödül vermez.":"فُتح هذا الصندوق سابقًا؛ لا يمكن الحصول على مكافأته مرتين في الفترة نفسها.","Sandık henüz hazır değil. Dini içerik veya Premium erişim bu mekanizma tarafından kilitlenmez.":"الصندوق ليس جاهزًا بعد؛ ولا يقيّد هذا النظام الوصول إلى المحتوى الديني أو العضوية المميزة.","Ödül yalnız öğrenme/hatırlama davranışına aittir; ibadetin kendisi puanlanmaz.":"المكافآت على التعلّم والتذكّر فقط؛ ولا تُمنح نقاط للعبادة.","KÜÇÜK SANDIK":"الصندوق الصغير","ORTA SANDIK":"الصندوق المتوسط","Günlük sandık açıldı":"تم فتح صندوق اليوم","Günlük sandık alındı":"تم استلام صندوق اليوم","Yarın yeniden dolar":"يتجدّد غدًا","Quest → mühür":"مهمة ← ختم","Haftalık sandık hazır":"صندوق الأسبوع جاهز","Haftalık ritim sandığı":"صندوق الإيقاع الأسبوعي","5 farklı günde Bugünkü Yolculuk'u tamamla":"أكمل رحلة اليوم في خمسة أيام مختلفة","5 farklı günde Bugünkü Yolculuk'u tamamla.":"أكمل رحلة اليوم في خمسة أيام مختلفة.","Bu haftanın ödülü toplandı.":"تم استلام مكافأة هذا الأسبوع.","Haftalık sandık alındı":"تم استلام صندوق الأسبوع","Yeni hafta bekleniyor":"بانتظار الأسبوع الجديد","Tam günlük yolculuklar":"رحلات يومية مكتملة","Seri koruması":"حماية سلسلة الأيام","Sıradaki seri kilometre taşı":"المحطة التالية في سلسلة الأيام","İlk Adım":"الخطوة الأولى","İstikrar":"الاستمرارية","Bilgi Yolcusu":"رحّالة المعرفة","Usta Öğrenci":"المتعلّم المتقن","Kısım Ustası":"متقن القسم","Keskin Odak":"تركيز حاد","Hatırlama Ritmi":"إيقاع المراجعة","Uzun Yol":"رحلة طويلة","Bilgi Birikimi":"حصيلة المعرفة","İlk dersini tamamla":"أكمل درسك الأول","7 günlük öğrenme serisi":"سبعة أيام متتالية من التعلّم","25 ders tamamla":"أكمل ٢٥ درسًا","Bir ünitede %100 ustalık":"أتقن إحدى الوحدات بنسبة ١٠٠٪","Bir kısım finalini geç":"اجتز اختبار قسم نهائي","Öğrenerek 1000 XP kazan":"اكسب ١٠٠٠ نقطة خبرة من التعلّم","10 kusursuz ders tamamla":"أكمل ١٠ دروس دون أخطاء","10 tekrar dersi tamamla":"أكمل ١٠ جلسات مراجعة","50 ders tamamla":"أكمل ٥٠ درسًا","Öğrenerek 5000 XP kazan":"اكسب ٥٠٠٠ نقطة خبرة من التعلّم","Kazanıldı":"تم الحصول عليه","Henüz kazanılmadı":"لم يُكتسب بعد","ÖĞRENME ANALİZİ":"تحليل التعلّم","Soru performansın":"أداؤك في الأسئلة","İlk dersinden sonra kişisel analiz oluşur.":"ستظهر إحصاءاتك الشخصية بعد إكمال أول درس.","cevap":"إجابة","ortalama":"المتوسط","tekrar hata":"أخطاء متكررة","GENEL DOĞRULUK":"الدقة الإجمالية","ORT. CEVAP SÜRESİ":"متوسط زمن الإجابة","İLK KARŞILAŞMA":"المحاولة الأولى","TEKRAR EDEN HATA":"الأخطاء المتكررة","BUGÜNKÜ SİNYAL":"مؤشر اليوم","TEMEL ANALİZ":"التحليل الأساسي","KAVRAM BAZINDA":"بحسب المفهوم","SORU TÜRÜ BAZINDA":"بحسب نوع السؤال","Kavram verisi henüz yok.":"لا تتوفر بيانات للمفاهيم بعد.","Soru türü verisi henüz yok.":"لا تتوفر بيانات عن أنواع الأسئلة بعد.","Belirgin tekrar eden hata yok. Sistem yeni cevaplarla öğrenme profilini güncellemeye devam edecek.":"لا توجد أخطاء متكررة واضحة؛ سيواصل النظام تحديث ملف التعلّم مع الإجابات الجديدة.","İlk cevaplarından sonra sistem hangi soru ve kavramlarda zorlandığını göstermeye başlayacak.":"بعد أول إجاباتك سيبدأ النظام بإظهار الأسئلة والمفاهيم التي تحتاج إلى مراجعتها.","Henüz analiz edilecek cevap yok. İlk mini dersi tamamladığında doğruluk, cevap süresi, soru türleri ve tekrar eden hatalar burada oluşacak.":"لا توجد إجابات كافية للتحليل بعد؛ بعد درسك الأول ستظهر الدقة وزمن الإجابة وأنواع الأسئلة والأخطاء المتكررة.","Premium’da kavram bazlı zayıflıklar, tekrar eden soru hataları ve ayrıntılı soru türü karşılaştırmaları açılır. Dinî içerik erişimi değişmez.":"تتيح العضوية المميزة تحليل المفاهيم والأخطاء المتكررة وأنواع الأسئلة دون تغيير الوصول إلى المحتوى الديني.","Öğrenme oyunlaştırılır; ibadet puanlanmaz. Dini içerikler uzman incelemesi bekler.":"يُقدَّم التعلّم بأسلوب الألعاب، ولا تُمنح نقاط للعبادة. المحتوى الديني بانتظار مراجعة المختصين.","Öğrenme oyunlaştırılır; ibadet puanlanmaz. Dinî içerikler uzman incelemesi bekler.":"يُقدَّم التعلّم بأسلوب الألعاب، ولا تُمنح نقاط للعبادة. المحتوى الديني بانتظار مراجعة المختصين.","XP ve Pırıltı yalnız öğrenme sistemini oyunlaştırır; ibadet puanlanmaz.":"تُستخدم نقاط الخبرة والبريق لتشجيع التعلّم فقط، ولا تُمنح نقاط للعبادة.","XP ve Pırıltı öğrenmeyi oyunlaştırır; ibadet puanlanmaz. Dinî içerikler uzman incelemesi bekler.":"تُشجّع نقاط الخبرة والبريق التعلّم بأسلوب الألعاب، ولا تُمنح نقاط للعبادة. المحتوى الديني بانتظار مراجعة المختصين.","Seri ilk öğrenme oturumuyla korunur; ödül kilometre taşları yalnız Bugünkü Yolculuk tamamlandığında verilir. Seri koruması ibadet puanı değildir.":"تستمر سلسلة الأيام مع أول جلسة تعلّم؛ وتُمنح مكافآت الإنجاز بعد إكمال رحلة اليوم، ولا تقيس حماية السلسلة العبادة."});
+ Object.assign(dict,{"TEMEL BİLGİLER":"المفاهيم الأساسية","HIZLI KONTROL":"تحقّق سريع","BOŞLUĞU TAMAMLA":"أكمل الفراغ","EKSİĞİ BUL":"اختر العنصر الناقص","BİLGİNİ PEKİŞTİR":"عزّز معرفتك","HATAYI YAKALA":"اكتشف الخطأ","HATIRLA VE TAMAMLA":"تذكّر وأكمل","KAVRAMLARI EŞLEŞTİR":"طابق المفاهيم","HIZLI TEKRAR":"مراجعة سريعة","SIRALA":"رتّب","ÖĞRENME ADIMI":"خطوة التعلّم","İlerliyorsun":"أنت تتقدّم","Bir kart seç":"اختر بطاقة","CEVABINI YAZ":"اكتب إجابتك","Eksik kelimeyi yaz…":"اكتب الكلمة الناقصة…","Cevabını yaz":"اكتب إجابتك","Cevabını yaz…":"اكتب إجابتك…","Hatırladığın cevabı yaz…":"اكتب الإجابة التي تتذكّرها…","Kontrol Et":"تحقّق من الإجابة","Devam Et":"تابع","Bilgini güçlendir":"عزّز معرفتك","Bilgi küçük adımlarla büyür.":"تنمو المعرفة بخطوات صغيرة.","Şıkları dikkatle inceleyip en doğru cevabı seç.":"اقرأ الخيارات بعناية واختر الإجابة الصحيحة.","Dört kart arasından en doğru seçimi yap.":"اختر الإجابة الصحيحة من البطاقات الأربع.","Doğru veya yanlış seçimini yaparak devam et.":"اختر صحيح أو خطأ للمتابعة.","Hızlı ilerleme":"تقدّم سريع","Kartını seç":"اختر البطاقة","Her doğru cevap, daha sağlam bir yarın demektir.":"كل إجابة صحيحة تعزّز تعلّمك.","Seçilen kelime:":"الكلمة المختارة:","Boşluk":"فراغ"});
+ const active=()=>window.DEEN_APP_LOCALE?.get?.()==='ar';
 
-  /* Bottom navigation follows the device safe area. */
-  .bottomnav{
-    height:calc(76px + env(safe-area-inset-bottom))!important;
-    padding:7px max(12px,env(safe-area-inset-right)) calc(5px + env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left))!important;
-    border-radius:24px 24px 0 0!important;
+ const deenArabicDynamicRules=[
+  [/^(\d+)\s+tekrar vadesi geldi;\s*kısa plan en önemlileri seçer\.$/i,m=>m[1]+' مراجعة مستحقة؛ تختار الخطة القصيرة أهم الأسئلة.'],
+  [/^(\d+)\s*\/\s*(\d+)\s*[·•-]\s*Hatırla$/i,m=>m[1]+' / '+m[2]+' · تذكّر'],
+  [/^(\d+)\s*\/\s*(\d+)\s*(Görev|Haftalık)$/i,m=>m[1]+' / '+m[2]+' '+(m[3].toLowerCase()==='görev'?'مهام':'أسبوعيًا')],
+  [/^(\d+)\s+günlük seri$/i,m=>m[1]+' يومًا متتابعًا'],
+  [/^(\d+)\s+günlük seri\s*[·•]\s*Sonraki ödül\s*(\d+)\s*gün$/i,m=>m[1]+' يومًا متتابعًا · المكافأة بعد '+m[2]+' أيام'],
+  [/^Sonraki ödül\s*(\d+)\s*gün(?:\s+sonra)?$/i,m=>'المكافأة التالية بعد '+m[1]+' أيام'],
+  [/^(\d+)\.\s*KISIM\s*[·•]\s*(\d+)\.\s*ÜNİTE\s*[·•]\s*[✓✔]\s*TAMAMLANDI$/i,m=>'القسم '+m[1]+' · الوحدة '+m[2]+' · ✓ مكتمل'],
+  [/^(\d+)\.\s*KISIM\s*[·•]\s*(\d+)\.\s*ÜNİTE\s*[·•]\s*[✓✔]$/i,m=>'القسم '+m[1]+' · الوحدة '+m[2]+' · ✓'],
+  [/^(\d+)\s*\/\s*(\d+)\s*aşama\s*[·•]\s*Ustalık\s*%?(\d+)%?$/i,m=>m[1]+' / '+m[2]+' مراحل · الإتقان '+m[3]+'٪'],
+  [/^Ustalık\s*%?(\d+)%?$/i,m=>'الإتقان '+m[1]+'٪'],
+  [/^ADAPTİF TEKRARI BAŞLAT\s*[·•]\s*(\d+)\s*SORU$/i,m=>'ابدأ المراجعة التكيفية · '+m[1]+' أسئلة'],
+  [/^(\d+)\s*SORULUK HATIRLAMA$/i,m=>'مراجعة من '+m[1]+' أسئلة'],
+  [/^Seviye\s+(\d+)$/i,m=>'المستوى '+m[1]],
+  [/^Sonraki seviyeye\s+(\d+)\s*XP$/i,m=>'يتبقى '+m[1]+' نقطة خبرة للمستوى التالي'],
+  [/^(\d+)\s+mini ders\s*[·•]\s*(\d+)\s*dk$/i,m=>m[1]+' دروس قصيرة · '+m[2]+' دقائق'],
+  [/^Günlük hedef\s*[·•]\s*(\d+)\s*ders$/i,m=>'الهدف اليومي · '+m[1]+' دروس'],
+  [/^(\d+)\s*kavram\s*[·•]\s*(\d+)\s*enerji$/i,m=>m[1]+' مفهومًا · '+m[2]+' طاقة'],
+  [/^(\d+)\s*soru\s*[·•]\s*Ücretsiz$/i,m=>m[1]+' أسئلة · مجانًا'],
+  [/^(\d+)\s*soru\s*[·•]\s*(\d+)\s*enerji$/i,m=>m[1]+' أسئلة · '+m[2]+' طاقة'],
+  [/^(\d+)\s+öğrenilmiş kavram\s*[·•]\s*(\d+)\s+güçlendirilecek\s*[·•]\s*(\d+)\s+vadesi gelen$/i,m=>m[1]+' مفهومًا متعلّمًا · '+m[2]+' يحتاج إلى تعزيز · '+m[3]+' مراجعات مستحقة'],
+  [/^(\d+)\s+tekrar bekliyor$/i,m=>m[1]+' مراجعات منتظرة'],
+  [/^(\d+)\s+soru tekrar bekliyor\.?$/i,m=>m[1]+' أسئلة تنتظر المراجعة'],
+  [/^(\d+)\s+vadesi gelen$/i,m=>m[1]+' مراجعات مستحقة'],
+  [/^(\d+)\s+soru$/i,m=>m[1]+' أسئلة'],
+  [/^(\d+)\s+kavram$/i,m=>m[1]+' مفهومًا'],
+  [/^(\d+)\s+enerji$/i,m=>m[1]+' طاقة'],
+  [/^(\d+)\s+gün$/i,m=>m[1]+' أيام'],
+  [/^(\d+)\s+aktif gün$/i,m=>m[1]+' أيام نشاط'],
+  [/^(\d+)\s+ders$/i,m=>m[1]+' دروس'],
+  [/^(\d+)\s+ünite\s*[·•]\s*(\d+)\s+enerji$/i,m=>m[1]+' وحدة · '+m[2]+' طاقة'],
+  [/^(\d+)\s*\/\s*(\d+)\s*(?:görev|Görev)$/i,m=>m[1]+' / '+m[2]+' مهام'],
+  [/^(\d+)\s*\/\s*(\d+)\s*(?:Haftalık|haftalık)$/i,m=>m[1]+' / '+m[2]+' أسبوعيًا'],
+  [/^Doğruluk:\s*(%?\d+)$/i,m=>'الدقة: '+m[1]],
+  [/^(\d+)\s*\/\s*(\d+)\s+doğru$/i,m=>m[1]+' / '+m[2]+' صحيحة'],
+  [/^(\d+)\s+günlük hedef$/i,m=>'هدف يومي: '+m[1]],
+  [/^(\d+)\s*\/\s*(\d+)\s*tekrar$/i,m=>m[1]+' / '+m[2]+' مراجعات'],
+  [/^Bugünkü Yolculuk\s*[·•]\s*(\d+)\s*\/\s*(\d+)$/i,m=>'رحلة اليوم · '+m[1]+' / '+m[2]],
+  [/^Hafıza planı:\s*(\d+)\s+vadesi gelen\s*[·•]\s*(\d+)\s+yanlış önceliği\s*[·•]\s*(\d+)\s+kavram$/i,m=>'خطة المراجعة: '+m[1]+' مستحقة · '+m[2]+' أخطاء أولًا · '+m[3]+' مفاهيم'],
+  [/^(\d+)\s*\/\s*(\d+)\s*aşama\s*[·•]\s*Ustalık\s*%(\d+)\s*$/i,m=>m[1]+' / '+m[2]+' مراحل · الإتقان '+m[3]+'٪']
+ ];
+ function translateDynamicUI(trim){
+  if(trim.length>220)return null;
+  for(const [pattern,build] of deenArabicDynamicRules){
+   const hit=pattern.exec(trim);
+   if(hit)return build(hit);
   }
-  .navbtn{
-    min-width:44px;
-    min-height:44px;
-    touch-action:manipulation;
-  }
-  .navbtn svg{width:23px;height:23px}
-  .scroll{
-    inset:0 0 calc(76px + env(safe-area-inset-bottom))!important;
-  }
+  return null;
+ }
 
-  /* Quran screen: use the real phone width instead of the desktop dashboard canvas. */
-  #leagueScreenBody{
-    padding-left:0!important;
-    padding-right:0!important;
-    padding-bottom:0!important;
-    overscroll-behavior-y:contain;
-    -webkit-overflow-scrolling:touch;
-  }
-  #leagueScreenBody .deen-quran-shell.deen-quran-dashboard{
-    width:100%!important;
-    max-width:none!important;
-    margin:0!important;
-    padding:
-      max(12px,env(safe-area-inset-top))
-      max(13px,env(safe-area-inset-right))
-      calc(28px + env(safe-area-inset-bottom))
-      max(13px,env(safe-area-inset-left))!important;
-  }
 
-  /* Keep the section switcher reachable with one thumb and inside the viewport. */
-  .deen-qia-nav{
-    width:100%;
-    max-width:100%;
-    gap:6px;
-    margin:0 0 11px!important;
-    padding:2px 0 4px;
-    overflow-x:auto;
-    overscroll-behavior-x:contain;
-    scroll-snap-type:x proximity;
-    -webkit-overflow-scrolling:touch;
-  }
-  .deen-qia-nav button{
-    min-height:38px;
-    padding:0 12px;
-    scroll-snap-align:start;
-    touch-action:manipulation;
-  }
+ const deenQuranDashboardMetricRules=[
+ [/^(\d+)\s*\/\s*(\d+)\s*görev$/i,m=>m[1]+' / '+m[2]+' مهام'],
+ [/^(\d+)\s*zayıf ayet$/i,m=>m[1]+' آيات تحتاج إلى مراجعة'],
+ [/^%(\d+)\s*hafıza$/i,m=>'قوة الحفظ '+m[1]+'٪']
+ ];
+ function translateQuranDashboardMetricUI(t){
+  if(t.length>90)return null;
+  for(const [pattern,build] of deenQuranDashboardMetricRules){const m=pattern.exec(t);if(m)return build(m);}
+  return null;
+ }
+ const deenQuranToastRules=[
+ [/^Kur’an günlük görevleri tamamlandı\s*[·•]\s*\+(\d+)\s*XP(?:\s*[·•]\s*\+(\d+)\s*Pırıltı)?$/i,m=>'اكتملت المهام القرآنية اليومية · +'+m[1]+' XP'+(m[2]?' · +'+m[2]+' نقاط':'')],
+ [/^Challenge ödülü\s*[·•]\s*\+(\d+)\s*XP(?:\s*[·•]\s*\+(\d+)\s*Pırıltı)?$/i,m=>'مكافأة التحدّي · +'+m[1]+' XP'+(m[2]?' · +'+m[2]+' نقاط':'')],
+ [/^(\d+)\s*(?:günlük|gün)\s*tekrar\s*bekliyor$/i,m=>m[1]+' مراجعات مستحقة'],
+ [/^Kıraat oynatılıyor\s*[·•]\s*(.+)$/i,m=>'التلاوة قيد التشغيل · '+(dict[m[1]]||m[1])]
+ ];
+ function translateQuranToastUI(text){
+  if(text.length>220)return null;
+  for(const [pattern,build] of deenQuranToastRules){const match=pattern.exec(text);if(match)return build(match);}
+  return null;
+ }
 
-  .deen-qia-section{
-    width:100%;
-    max-width:100%;
-    margin-bottom:13px;
-  }
-  .deen-qia-section-body,
-  .deen-quran-hero,
-  .deen-quran-today-grid,
-  .deen-qreward-daily,
-  .deen-qarena-hub,
-  .deen-quran-overview{
-    width:100%;
-    max-width:100%;
-    min-width:0;
-  }
+ const deenArabicRemainingRules=[
+ [/^SEVİYE\s*(\d+)$/i,m=>'المستوى '+m[1]],
+ [/^AŞAMA\s*(\d+)$/i,m=>'المرحلة '+m[1]],
+ [/^SURE\s*(\d+)$/i,m=>'السورة '+m[1]],
+ [/^ÜNİTE\s*(\d+)\s*[·•]\s*AŞAMA\s*(\d+)\s*[·•]\s*(.+)$/i,m=>'الوحدة '+m[1]+' · المرحلة '+m[2]+' · '+(dict[m[3]]||m[3])],
+ [/^(\d+)\s*soru\s*[·•]\s*(\d+)\s*enerji\s*[·•]\s*\+(\d+)\s*baz XP\s*[·•]\s*Ustalık\s*%?(\d+)$/i,m=>m[1]+' أسئلة · '+m[2]+' طاقة · +'+m[3]+' XP · الإتقان '+m[4]+'٪'],
+ [/^(.+?)\s+Suresi\s*[·•]\s*(\d+)\s*ayet$/i,m=>dict[m[1]]?'سورة '+dict[m[1]]+' · '+m[2]+' آيات':null],
+ [/^(\d+)\s*\/\s*(\d+)\s*Görev$/i,m=>m[1]+' / '+m[2]+' مهام'],
+ [/^(\d+)\s*soru\s+tekrar\s+bekliyor\.?$/i,m=>m[1]+' أسئلة تنتظر المراجعة'],
+ [/^(\d+)\s+günlük\s+seri\s*[·•]\s*Sonraki\s+ödül\s+(\d+)\s+gün$/i,m=>'سلسلة '+m[1]+' أيام · المكافأة التالية بعد '+m[2]+' أيام'],
+ [/^(\d+)\s*\/\s*(\d+)\s*ayet\s+öğrenildi$/i,m=>m[1]+' / '+m[2]+' آيات تم تعلمها']
+ ];
+ function translateRemainingUI(trim){
+  if(trim.length>200)return null;
+  for(const [re,build] of deenArabicRemainingRules){const m=re.exec(trim);if(m){const out=build(m);if(out)return out;}}
+  return null;
+ }
 
-  /* Reference hero scaled for a phone, without changing its contents or actions. */
-  .deen-quran-dashboard .deen-quran-hero{
-    padding:16px!important;
-    border-radius:20px!important;
+ const deenQuranDynamicRules=[
+ [/^(.+?)\s*[·•]\s*Sure Yolculuğu$/i,m=>(dict[m[1]]||m[1])+' · رحلة السورة'],
+ [/^(.+?)\s*[·•]\s*Ayet\s*(\d+)\s*[·•]\s*(\d+)\s*ayetlik havuz$/i,m=>(dict[m[1]]||m[1])+' · الآية '+m[2]+' · '+m[3]+' آيات في المجموعة'],
+ [/^(.+?)\s*[·•]\s*Wikimedia Commons kıraati$/i,m=>(dict[m[1]]||m[1])+' · تلاوة من ويكيميديا كومنز'],
+ [/^(.+?)\s*Suresi$/i,m=>dict[m[1]]?'سورة '+dict[m[1]]:null],
+ [/^(.+?)\s*Ezberi$/i,m=>dict[m[1]]?'حفظ سورة '+dict[m[1]]:null],
+ [/^(.+?)\s*Pratik$/i,m=>dict[m[1]]?'تدريبات سورة '+dict[m[1]]:null],
+ [/^(.+?)\s*\bSuresi\b\s*[·•]\s*(\d+)\s*ayet$/i,m=>dict[m[1]]?'سورة '+dict[m[1]]+' · '+m[2]+' آيات':null],
+ [/^(\d+)\s*\/\s*(\d+)\s*ayet öğrenildi$/i,m=>m[1]+' / '+m[2]+' آيات تم تعلّمها'],
+ [/^(\d+)\s*\/\s*(\d+)\s*ayet(?:\s*5\/5)?\s*\+\s*Solid$/i,m=>m[1]+' / '+m[2]+' آيات محفوظة بإتقان'],
+ [/^(\d+)\s*\/\s*(\d+)\s*ayet tamamlandı$/i,m=>m[1]+' / '+m[2]+' آيات مكتملة'],
+ [/^(\d+)\s*\/\s*(\d+)\s*ayet$/i,m=>m[1]+' / '+m[2]+' آيات'],
+ [/^Geçildi\s*[·•]\s*en iyi\s*%?(\d+)$/i,m=>'تم الاجتياز · أفضل نتيجة '+m[1]+'٪'],
+ [/^Tamamlandı\s*[·•]\s*en iyi\s*%?(\d+)$/i,m=>'مكتمل · أفضل نتيجة '+m[1]+'٪'],
+ [/^(\d+)\s*\/\s*(\d+)\s*ayet çalışıldı\s*[·•]\s*kişisel tekrar etkin$/i,m=>m[1]+' / '+m[2]+' آيات دُرست · المراجعة الشخصية مفعّلة'],
+ [/^(\d+)\s*ayet\s*[·•]\s*Dinle\s*→\s*parçala\s*→\s*anla\s*→\s*hatırla\s*→\s*ezberden tamamla$/i,m=>m[1]+' آيات · استمع ← قسّم ← افهم ← تذكّر ← أكمل من الحفظ'],
+ [/^(\d+)\s*TEKRAR BEKLİYOR$/i,m=>m[1]+' مراجعات منتظرة'],
+ [/^ÖĞRENME AKIŞI\s*[·•]\s*(\d+)\s*AYET$/i,m=>'مسار التعلّم · '+m[1]+' آيات'],
+ [/^(\d+)\.\s*sure\s*[·•]\s*(\d+)\s*ayet(?:\s*[·•]\s*Şu an buradasın)?$/i,m=>'السورة رقم '+m[1]+' · '+m[2]+' آيات'+(m[0].includes('Şu an buradasın')?' · أنت هنا الآن':'')],
+ [/^İHLÂS\s*[·•]\s*(\d+)\.\s*AYET$/i,m=>'الإخلاص · الآية '+m[1]],
+ [/^İhlâs\s+(\d+)\.\s*ayeti hatırla$/i,m=>'تذكّر الآية '+m[1]+' من سورة الإخلاص'],
+ [/^(.+?)\s+(\d+)\.\s*ayeti hatırla$/i,m=>dict[m[1]]?'تذكّر الآية '+m[2]+' من سورة '+dict[m[1]]:null],
+ [/^(\d+)\s*\/\s*(\d+)\s*AYET$/i,m=>m[1]+' / '+m[2]+' آيات'],
+ [/^(\d+)\s*ayetlik yapı içinde$/i,m=>'ضمن مجموعة من '+m[1]+' آيات'],
+ [/^Hedef\s*(\d+)\s*gün$/i,m=>'الهدف '+m[1]+' أيام'],
+ [/^(\d+)\s*tekrar\s*[·•]\s*(\d+)\s*sure(?:\s*[·•]\s*öğrenildi)?$/i,m=>m[1]+' مراجعات · '+m[2]+' سور'+(m[0].includes('öğrenildi')?' · تم تعلّمها':'')],
+ [/^(\d+)\s*×\s*[·•]\s*(öğrenildi|çalışılıyor)$/i,m=>m[1]+' مرات · '+(m[2]==='öğrenildi'?'تم التعلّم':'جارٍ التعلّم')],
+ [/^(\d+)\s*doğru\s*[·•]\s*(\d+)\s*tekrar$/i,m=>m[1]+' صحيحة · '+m[2]+' مراجعات'],
+ [/^Self-check toplamı:\s*(\d+)\s*başarılı hatırlama\s*[·•]\s*(\d+)\s*tekrar isteği$/i,m=>'نتيجة التقييم الذاتي: '+m[1]+' استدعاءات ناجحة · '+m[2]+' تحتاج إلى مراجعة'],
+ [/^(\d+)\s*tekrar$/i,m=>m[1]+' مراجعات'],
+ [/^İHLÂS\s*[·•]\s*(\d+)\.\s*AYET$/i,m=>'الإخلاص · الآية '+m[1]],
+ [/^(\d+)\s*sa sonra$/i,m=>'بعد '+m[1]+' ساعات'],
+ [/^(\d+)\s*gün sonra$/i,m=>'بعد '+m[1]+' أيام'],
+ [/^Gecikmiş\s*[·•]\s*(\d+)$/i,m=>'مراجعات متأخرة · '+m[1]],
+ [/^(.+?)\s*[·•]\s*RİSK\s*(\d+)$/i,m=>(dict[m[1]]||m[1])+' · مستوى المخاطرة '+m[2]],
+ [/^Kesintisiz Ezber\s*[·•]\s*(.+?)\s*(\d+)$/i,m=>'حفظ متواصل · '+(dict[m[1]]||m[1])+' '+m[2]],
+ [/^(\d+)\s*SORULUK CHALLENGE\s*[·•]\s*(KOLAY|ORTA|ZOR)$/i,m=>'تحدّي '+m[1]+' أسئلة · '+({KOLAY:'سهل',ORTA:'متوسط',ZOR:'صعب'}[m[2].toUpperCase()]||m[2])],
+ [/^Seviye\s+(\d+)\s+(Kolay|Orta|Zor|Başlangıç|Gelişiyor|Sağlam|Ustalık)$/i,m=>'المستوى '+m[1]+' · '+(dict[m[2]]||m[2])],
+ [/^(\d+)\s*riskli ayetten kişisel tur$/i,m=>'جولة خاصة من '+m[1]+' آيات تحتاج إلى مراجعة'],
+ [/^(\d+)\s*soru\s*[·•]\s*(\d+)\s*doğru\s*[·•]\s*(\d+)\s*yanlış$/i,m=>m[1]+' أسئلة · '+m[2]+' صحيحة · '+m[3]+' خاطئة'],
+ [/^(\d+)\s*ayetlik havuz$/i,m=>'مجموعة من '+m[1]+' آيات'],
+ [/^(.+?)\s*[·•]\s*Seviye\s+(\d+)\s+(.+)$/i,m=>(dict[m[1]]||m[1])+' · المستوى '+m[2]+' '+(dict[m[3]]||m[3])],
+ [/^Ustalık\s*%?\s*(\d+)$/i,m=>'الإتقان '+m[1]+'٪'],
+ [/^(\d+)\s*[·•]\s*(\d+)\s*AYET$/i,m=>m[1]+' · '+m[2]+' آيات'],
+ [/^(\d+)\s*\/\s*(\d+)\s*AYET$/i,m=>m[1]+' / '+m[2]+' آيات'],
+ [/^(\d+)\s+ayet$/i,m=>m[1]+' آيات'],
+ [/^(\d+)\s+sure$/i,m=>m[1]+' سور'],
+ [/^(\d+)\s+öğrenildi$/i,m=>m[1]+' تم تعلّمها'],
+ [/^(\d+)\s+tekrar bugün$/i,m=>m[1]+' مراجعات اليوم']
+ ];
+ function translateQuranDynamicUI(trim){
+  if(trim.length>230)return null;
+  for(const [pattern,build] of deenQuranDynamicRules){
+   const hit=pattern.exec(trim);
+   if(hit){const out=build(hit);if(out)return out;}
   }
-  .deen-quran-dashboard .deen-quran-hero h2{
-    margin-top:10px;
-    font-size:clamp(21px,6.1vw,25px)!important;
-  }
-  .deen-quran-dashboard .deen-quran-hero-meta{
-    font-size:clamp(9px,2.55vw,11px)!important;
-  }
-  .deen-quran-dashboard .deen-quran-primary{
-    min-height:48px!important;
-    margin-top:12px!important;
-    touch-action:manipulation;
-  }
+  return null;
+ }
 
-  .deen-quran-today-grid{
-    grid-template-columns:repeat(2,minmax(0,1fr))!important;
-    gap:7px!important;
-  }
-  .deen-quran-today-card{
-    min-width:0!important;
-    padding:11px!important;
-    border-radius:15px!important;
-  }
-  .deen-quran-today-card strong{
-    font-size:clamp(17px,5vw,21px)!important;
-  }
-  .deen-quran-today-card small{
-    min-height:0!important;
-    font-size:7.6px!important;
-    line-height:1.35!important;
-  }
 
-  /* Daily missions remain compact and fully inside the phone canvas. */
-  .deen-qreward-daily{
-    padding:11px!important;
-    border-radius:15px!important;
-  }
-  .deen-qreward-daily-head{gap:7px!important}
-  .deen-qreward-daily-head b{font-size:10px!important}
-  .deen-qreward-bonus{
-    max-width:44%;
-    padding:5px 7px!important;
-    font-size:6.8px!important;
-    white-space:nowrap;
-    overflow:hidden;
-    text-overflow:ellipsis;
-  }
-  .deen-qreward-missions{gap:5px!important;margin-top:8px!important}
-  .deen-qreward-mission{
-    grid-template-columns:18px minmax(0,1fr) auto!important;
-    gap:6px!important;
-    padding:7px!important;
-  }
-  .deen-qreward-mission i{width:18px!important;height:18px!important}
-  .deen-qreward-mission span{
-    min-width:0;
-    overflow:hidden;
-    text-overflow:ellipsis;
-    white-space:nowrap;
-  }
+ // v9.12.20: text-only Arabic localization of review, streak, mission and analytics counters.
+ // These are display strings, not lesson questions; preserve original progress metrics.
 
-  .deen-qia-actions{
-    grid-template-columns:repeat(2,minmax(0,1fr))!important;
-    gap:7px!important;
+ function deenArabicPendingReviews(v){
+  const n=Number(v);
+  if(n===0)return 'لا توجد مراجعات منتظرة';
+  if(n===1)return 'مراجعة واحدة منتظرة';
+  if(n===2)return 'مراجعتان منتظرتان';
+  return String(v)+' مراجعات منتظرة';
+ }
+ function deenArabicCompletedCheckpoints(v){
+  const n=Number(v);
+  if(n===0)return 'لم تكتمل أي نقطة تحقّق بعد';
+  if(n===1)return 'اكتملت نقطة تحقّق واحدة';
+  if(n===2)return 'اكتملت نقطتا تحقّق';
+  return 'اكتملت '+v+' نقاط تحقّق';
+ }
+ const deenReviewBadgeArabicRules=[
+ [/^(.+?)\s*[·•]\s*(Öncelikli|Gelişiyor|Dengeli)(?:\s*[·•]\s*(\d+)\s+tekrar bekliyor)?$/i,m=>(dict[m[1]]||m[1])+' · '+(dict[m[2]]||m[2])+(m[3]?' · '+deenArabicPendingReviews(m[3]):'')],
+ [/^(.+?)\s*[·•]\s*(\d+)\s+tekrar bekliyor$/i,m=>(dict[m[1]]||m[1])+' · '+deenArabicPendingReviews(m[2])],
+ [/^(\d+)\s+kontrol noktası tamamlandı$/i,m=>deenArabicCompletedCheckpoints(m[1])],
+ [/^(\d+)\s+HAZIR$/i,m=>m[1]+' جاهزة'],
+ [/^(\d+)\.\s*gün\s*\+\s*(\d+)\.\s*gün$/i,m=>'اليوم '+m[1]+' + اليوم '+m[2]],
+ [/^(\d+)\s+günlük tekrar$/i,m=>'مراجعة بعد '+m[1]+' أيام'],
+ [/^(✓\s*)?(\d+)\s+doğru seri$/i,m=>(m[1]?'✓ ':'')+'سلسلة من '+(Number(m[2])===1?'إجابة صحيحة واحدة':m[2]+' إجابات صحيحة')],
+ [/^(\d+)\s+soru cevapla$/i,m=>'أجب عن '+m[1]+' سؤالًا'],
+ [/^(\d+)\s+adaptif tekrar$/i,m=>Number(m[1])===1?'مراجعة تكيفية واحدة':m[1]+' مراجعات تكيفية'],
+ [/^(\d+)\s+kusursuz ders$/i,m=>Number(m[1])===1?'درس واحد دون أخطاء':m[1]+' دروس دون أخطاء'],
+ [/^(\d+)\s+doğru cevap$/i,m=>Number(m[1])===1?'إجابة صحيحة واحدة':m[1]+' إجابات صحيحة'],
+ [/^(\d+)\s+farklı günde öğren$/i,m=>'تعلّم في '+m[1]+' أيام مختلفة'],
+ [/^(\d+)\s+günlük öğrenme serisi$/i,m=>m[1]+' أيام متتالية من التعلّم'],
+ [/^(\d+)\s+ders tamamla$/i,m=>'أكمل '+m[1]+' درسًا'],
+ [/^(\d+)\s+kusursuz ders tamamla$/i,m=>'أكمل '+(Number(m[1])===1?'درسًا واحدًا دون أخطاء':m[1]+' دروس دون أخطاء')],
+ [/^(\d+)\s+tekrar dersi tamamla$/i,m=>'أكمل '+m[1]+' جلسات مراجعة'],
+ [/^Öğrenerek\s+(\d+)\s+XP kazan$/i,m=>'اكسب '+m[1]+' نقطة خبرة من التعلّم'],
+ [/^(\d+)\s+soruda hata tekrar ediyor\.\s*Akıllı tekrar bu sinyalleri önceliklendirecek\.$/i,m=>'تتكرر الأخطاء في '+m[1]+' أسئلة؛ ستعطيها المراجعة الذكية الأولوية.'],
+ [/^(\d+)\s+kavram henüz dengeli değil\.\s*Tekrar planında bunlar daha görünür olacak\.$/i,m=>'لا تزال '+m[1]+' مفاهيم بحاجة إلى تقوية؛ ستبرز في خطة المراجعة.'],
+ [/^Son cevaplarında doğruluk önceki döneme göre\s+(\d+)\s+puan yükseldi\.$/i,m=>'ارتفعت دقة إجاباتك الأخيرة بمقدار '+m[1]+' نقاط مقارنة بالفترة السابقة.'],
+ [/^(\d+)\s+cevap\s*[·•]\s*(\d+)\s+yanlış(?:\s*[·•]\s*ort\.\s*(.+))?$/i,m=>m[1]+' إجابات · '+m[2]+' أخطاء'+(m[3]?' · المتوسط '+m[3]:'')],
+ [/^Ödül:\s*\+(\d+)\s+XP\s*[·•]\s*\+(\d+)\s+Pırıltı(?:\s*[·•]\s*\+(\d+)\s+seri koruma)?$/i,m=>'المكافأة: +'+m[1]+' XP · +'+m[2]+' بريق'+(m[3]?' · +'+m[3]+' حماية السلسلة':'')],
+ [/^\+(\d+)\s+XP\s*[·•]\s*\+(\d+)\s+Pırıltı(?:\s*[·•]\s*\+(\d+)\s+seri koruma)?$/i,m=>'+'+m[1]+' XP · +'+m[2]+' بريق'+(m[3]?' · +'+m[3]+' حماية السلسلة':'')],
+ [/^Günlük sandık\s*[·•]\s*(\d+)\s*\/\s*(\d+)\s*mühür$/i,m=>'صندوق اليوم · '+m[1]+' / '+m[2]+' أختام'],
+ [/^Günlük sandık\s+(\d+)\s*\/\s*(\d+)$/i,m=>'صندوق اليوم '+m[1]+' / '+m[2]],
+ [/^Haftalık ritim\s+(\d+)\s*\/\s*(\d+)$/i,m=>'الإيقاع الأسبوعي '+m[1]+' / '+m[2]],
+ [/^(\d+)\s*\/\s*(\d+)\s+görev mührü$/i,m=>m[1]+' / '+m[2]+' أختام للمهام'],
+ [/^(\d+)\s*\/\s*(\d+)\s+tamamlanmış günlük yolculuk$/i,m=>m[1]+' / '+m[2]+' رحلات يومية مكتملة'],
+ [/^(.+?)\s*·\s*Öncelikli\s*·\s*(\d+)\s+tekrar bekliyor$/i,m=>(dict[m[1]]||m[1])+' · أولوية عالية · '+deenArabicPendingReviews(m[2])]
+ ];
+ function translateReviewBadgeUI(t){
+  if(t.length>280)return null;
+  for(const [re,format] of deenReviewBadgeArabicRules){
+   const hit=re.exec(t);
+   if(hit){const result=format(hit);if(result)return result;}
   }
-  .deen-qia-action{
-    min-width:0!important;
-    min-height:76px!important;
-    padding:10px!important;
-    border-radius:14px!important;
-    touch-action:manipulation;
-  }
+  return null;
+ }
 
-  .deen-qia-section-head{
-    align-items:center!important;
-    gap:7px!important;
-  }
-  .deen-qia-section-head h2{font-size:13px!important}
-  .deen-qia-section-head p{font-size:7.4px!important}
-  .deen-qia-section-head em{
-    max-width:45%!important;
-    padding:5px 7px!important;
-    font-size:6.8px!important;
-  }
-
-  /* Prevent horizontal layout leaks on narrow devices. */
-  #leagueScreenBody .deen-quran-dashboard,
-  #leagueScreenBody .deen-quran-dashboard *{
-    max-inline-size:100%;
-  }
-  #leagueScreenBody .deen-quran-dashboard button{
-    -webkit-touch-callout:none;
-  }
-}
-
-@media (max-width:359px){
-  #leagueScreenBody .deen-quran-shell.deen-quran-dashboard{
-    padding-left:10px!important;
-    padding-right:10px!important;
-  }
-  .deen-qia-nav button{padding:0 10px}
-  .deen-quran-today-grid{grid-template-columns:1fr!important}
-  .deen-qia-actions{gap:6px!important}
-}
-
-@media (min-width:500px){
-  /* Preserve the existing desktop phone preview exactly. */
-  .phone{max-width:432px}
-}
-</style>
-<script id="deen-v10973-quran-mobile-integration-js">
-(()=>{
-if(window.__deenV10973QuranMobileIntegration)return;
-window.__deenV10973QuranMobileIntegration=true;
-document.documentElement.dataset.deenQuranMobileIntegration='v10973';
-window.DEEN_QURAN_MOBILE_INTEGRATION={
-  audit:()=>({
-    build:'9290quranmobile1',
-    viewport:{w:window.innerWidth,h:window.innerHeight},
-    phone:!!document.querySelector?.('.phone'),
-    quran:!!document.querySelector?.('#leagueScreenBody .deen-quran-dashboard'),
-    bottomNav:!!document.querySelector?.('.bottomnav')
-  })
-};
-})();
-</script>
+ Object.assign(dict,{'Dinledikten sonra ifadeyi ve anlamını daha az ipucuyla geri çağır.':'بعد الاستماع، استرجع العبارة ومعناها بمساعدة أقل من التلميحات.','Cevap seçenekleri':'خيارات الإجابة','Eksik kelime':'الكلمة الناقصة','Test ilerlemesi':'تقدّم الاختبار','Yeni ilerleme':'تقدّم جديد','Seri detayları':'تفاصيل سلسلة الأيام','aşama':'مراحل','Soruyu dinle':'استمع إلى السؤال','BÖLÜME BAŞLA':'ابدأ المرحلة','Ders ilerlemesi':'تقدّم الدرس','Dersten çık':'اخرج من الدرس','Pencereyi kapat':'أغلق النافذة','Bölüm girişinden geri dön':'عُد من مقدمة المرحلة'});
+ const extensions=[];
+ function register(fn,entries={}){Object.assign(dict,entries);if(typeof fn==='function'&&!extensions.includes(fn))extensions.push(fn);originals=new WeakMap();attrs=new WeakMap();}
+ function translate(value){
+  const text=String(value??''),trim=text.trim();if(!trim)return text;
+  let out=dict[trim];
+  if(!out){
+   const a=trim.match(/^(\d+)\. Aşama · (\d+) dk$/),b=trim.match(/^Ünite (\d+) · Aşama (\d+)$/),c=trim.match(/^(\d+) mini ders$/),d=trim.match(/^(\d+) dakika$/),e=trim.match(/^(Çocuk|Genç|Yetişkin) \(([^)]+)\)$/);
+   if(a)out='المرحلة '+a[1]+' · '+a[2]+' دقائق';
+   else if(b)out='الوحدة '+b[1]+' · المرحلة '+b[2];
+   else if(c)out=c[1]+' دروس قصيرة';
+   else if(d)out=d[1]+' دقائق';
+   else if(e)out=dict[e[1]]+' ('+e[2]+')';
+   else{
+    const surah=trim.match(/^(.+?) Suresi$/);
+    const verse=trim.match(/^Ayet\s*(\d+)\s*\/\s*(\d+)(?:\s*[·•]\s*Son çalışma:\s*(.+))?$/);
+    const overdue=trim.match(/^(\d+)\s+gecikmiş tekrar dahil$/);
+    const tasks=trim.match(/^görev\s*(\d+)\s*\/\s*(\d+)$/i);
+    const goal=trim.match(/^(Kur'an sorusu çöz|doğru cevap ver|challenge tamamla)\s+(\d+)$/);
+    const learned=trim.match(/^(\d+)\s*\/\s*(\d+)\s*ayet tamamlandı$/);

@@ -2,11 +2,12 @@ import {readFileSync} from 'node:fs';
 import {resolve,dirname} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import assert from 'node:assert/strict';
+import {questionBank,blockText,releaseHtml} from './lib/release-source.mjs';
 const root=resolve(dirname(fileURLToPath(import.meta.url)),'..');
 const read=p=>readFileSync(resolve(root,p),'utf8');
-const seg=n=>read('release/v9.9.3-direct/segment-'+String(n).padStart(2,'0')+'.txt');
-const base=JSON.parse(Array.from({length:7},(_,i)=>seg(i+2)).join('').replace(/^const QUESTIONS=/,'').trim().replace(/;$/,''));
-const source=seg(66).match(/<script id="deen-v91223-arabic-fullbank-js">([\s\S]*?)<\/script>/)[1];
+const base=questionBank();
+const source=blockText('deen-v91223-arabic-fullbank-js');
+const html=releaseHtml();
 const W={DEEN_APP_LOCALE:{get:()=> 'ar'},DEEN_ARABIC_UI:{register:()=>{}},alert:()=>{}};
 const D={readyState:'loading',addEventListener:()=>{}};
 const fetchLocal=async url=>({ok:true,json:async()=>JSON.parse(read(url.split('?')[0].replace(/^\.\//,'')))});
@@ -25,6 +26,6 @@ for(const q of base){const t=bank.translateQuestion(q);assert(t,q.id);
 for(let n=1;n<=15;n++){const file=JSON.parse(read('assets/i18n/questions/ar/units/U'+String(n).padStart(2,'0')+'.json'));assert.equal(file.release_ready,false);assert.equal(file.verified_by_religious_expert,false);assert.equal(Object.keys(file.translations).length,100);}
 assert.equal(Object.keys(bank.live_translations).length,84);assert.equal(Object.keys(bank.runtime_variants).length,20);
 // The full-bank localizer must never read script/style contents.
-assert(!seg(66).includes('while((n=walker.nextNode()))nodes.push(n)'));
-assert(!seg(48).includes('deen-v91221-arabic-question-pilot-js'));
+assert(!source.includes('while((n=walker.nextNode()))nodes.push(n)'));
+assert(!html.includes('deen-v91221-arabic-question-pilot-js'));
 console.log(JSON.stringify({result:'PASS',base:base.length,stages:Object.keys(report.byStage).length,options,matching,sequence,blanks,live:84,variants:20,sourceMismatchRejects:base.length,expertApproved:0},null,2));

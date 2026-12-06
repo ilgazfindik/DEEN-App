@@ -1,532 +1,327 @@
-<!-- DEEN v10.5.3 — Isolated matching interaction engine -->
-<script id="deen-v1053-isolated-matching-engine-js">
-(()=>{
-  if(window.__deenV1053IsolatedMatchingEngine)return;
-  window.__deenV1053IsolatedMatchingEngine=true;
-
-  const VERSION='10.5.7-DOM-STATE-MATCHING';
-  const BUILD='9157domstate1';
-
-  let state=null;
-  let clicks=0;
-  let correctPairs=0;
-  let wrongPairs=0;
-  let arms=0;
-
-  const norm=v=>String(v??'')
-    .toLocaleLowerCase('tr-TR')
-    .trim()
-    .replace(/[.,;:!?'"“”‘’()]/g,'')
-    .replace(/\s+/g,' ');
-
-  function question(){
-    try{return session?.questions?.[Number(session?.index)||0]||null}catch(_){return null}
+  function getSession(){let s=null;try{s=session}catch(_){try{s=window.session}catch(__){}}return s}
+  function current(s=getSession()){return s?.questions?.[Number(s?.index)||0]||null}
+  function stageId(s=getSession()){return String(s?.stage?.id||'')}
+  function isPilot(s=getSession()){
+   const id=stageId(s),qs=s?.questions;
+   return /^U01-S0[1-7]$/.test(id)&&Array.isArray(qs)&&qs.some(q=>Number(q?.pilot_order)>0);
   }
-
-  function active(){
-    const q=question();
-    return !!q &&
-      String(q.activity_type||'').toLowerCase()==='matching' &&
-      Array.isArray(q.pairs) &&
-      !!document.querySelector('#lesson .v1017-shell');
+  function originId(q){return String(q?.__deenReviewOriginId||q?.id||q?.question_id||q?.concept_id||'question')}
+  function phaseFor(q){
+   if(q?.[RETRY])return{id:'review',label:'PEKİŞTİR',title:'Kaçırdığını tamamla',index:3};
+   const order=Number(q?.pilot_order)||1;
+   const found=PHASES.find(p=>order>=p.range[0]&&order<=p.range[1])||PHASES[0];
+   return{...found,index:PHASES.indexOf(found)};
   }
-
-  function key(){
-    const q=question();
-    let idx=0;
-    try{idx=Number(session?.index)||0}catch(_){}
-    let run='lesson';
-    try{
-      if(session && !session.__deenV1053RunId){
-        session.__deenV1053RunId='m-'+Date.now()+'-'+Math.random().toString(36).slice(2,7);
-      }
-      run=session?.__deenV1053RunId||run;
-    }catch(_){}
-    return run+'::'+idx+'::'+String(q?.id||q?.question_id||q?.question_tr||'matching');
+  function ensure(s=getSession()){
+   if(!isPilot(s))return null;
+   if(!s[META]){
+    let priorScore=0;
+    try{priorScore=Number(state?.stageScores?.[stageId(s)])||0}catch(_){}
+    const baseCount=s.questions.filter(q=>!q?.[RETRY]).length||12;
+    s[META]={version:VERSION,baseCount,firstAttempts:{},firstCorrect:0,mastered:{},seenCards:{},seenTransitions:{},priorScore,startedAt:Date.now()};
+    sessions++;
+   }
+   return s[META];
   }
-
-  function sideOf(card){
-    if(!card)return null;
-    if(card.closest('.v1017-left'))return'left';
-    if(card.closest('.v1017-right'))return'right';
-    return null;
+  function metrics(s=getSession()){
+   const m=ensure(s);if(!m)return null;
+   const total=Number(m.baseCount)||12;
+   const firstCorrect=Math.max(0,Number(m.firstCorrect)||0);
+   const mastered=Math.min(total,Object.keys(m.mastered||{}).filter(k=>m.mastered[k]).length);
+   return{firstCorrect,total,firstPct:Math.round(firstCorrect/Math.max(1,total)*100),mastered,recovered:Math.max(0,mastered-firstCorrect)};
   }
-
-  function textOf(card){
-    return String(card?.querySelector?.('.v1017-card-label')?.textContent||card?.textContent||'').trim();
+  function emit(type,detail={}){
+   last={type,at:Date.now(),...detail};
+   try{document.dispatchEvent(new CustomEvent('deen:learning-loop:'+type,{detail:{version:VERSION,build:BUILD,...last}}))}catch(_){}
   }
-
-  function descriptor(card){
-    const side=sideOf(card);
-    if(!side)return null;
-    return {
-      side,
-      pair:String(card.dataset.pair??''),
-      text:textOf(card),
-      token:side+'::'+String(card.dataset.pair??'')+'::'+norm(textOf(card))
-    };
+  function removeOverlay(){document.querySelectorAll('.v910-overlay').forEach(el=>el.remove())}
+  function showOverlay(kind,data,onContinue){
+   const lesson=document.getElementById('lesson');if(!lesson||lesson.querySelector('.v910-overlay'))return false;
+   const overlay=document.createElement('div');overlay.className='v910-overlay';overlay.setAttribute('role','dialog');overlay.setAttribute('aria-modal','true');
+   overlay.innerHTML='<div class="v910-card '+kind+'"><div class="v910-card-mark" aria-hidden="true">'+(kind==='transition'?'◆':'✦')+'</div><div class="v910-card-eyebrow"></div><h2></h2><p></p><div class="v910-memory"></div><button class="v910-card-button" type="button"></button></div>';
+   overlay.querySelector('.v910-card-eyebrow').textContent=data.eyebrow||'';
+   overlay.querySelector('h2').textContent=data.title||'';
+   overlay.querySelector('p').textContent=data.body||'';
+   const memory=overlay.querySelector('.v910-memory');memory.textContent=data.memory||'';memory.hidden=!data.memory;
+   const button=overlay.querySelector('button');button.textContent=data.button||'ÖĞRENDİM · SORUYA GEÇ';
+   button.onclick=()=>{overlay.remove();onContinue?.();emit(kind==='transition'?'transition-continued':'teaching-continued',{id:data.id||''})};
+   lesson.append(overlay);setTimeout(()=>button.focus(),30);return true;
   }
+  function transitionFor(q,m){
+   if(q?.[RETRY])return null;
+   const order=Number(q?.pilot_order)||0;
+   if(order===5&&!m.seenTransitions.apply)return{id:'apply',eyebrow:'2. AŞAMA · UYGULA',title:'Şimdi bilgiyi kullan.',body:'İlk dört kartta ana fikirleri gördün. Sıradaki sorularda bu bilgileri yeni durumlara uygulayacaksın.',button:'UYGULAMAYA BAŞLA'};
+   if(order===9&&!m.seenTransitions.recall)return{id:'recall',eyebrow:'3. AŞAMA · HATIRLA',title:'Şimdi kendi başına hatırla.',body:'İpuçları geride kaldı. Son dört soruda öğrendiklerini hafızandan çağır.',button:'HATIRLAMA TURUNA BAŞLA'};
+   return null;
+  }
+  function decorate(){
+   const s=getSession(),m=ensure(s),q=current(s);if(!m||!q)return false;
+   document.getElementById('lesson')?.classList.add('v910-learning-loop');
+   const frame=document.querySelector('.question-frame');if(!frame)return false;
+   frame.querySelectorAll('.v910-phasebar').forEach(el=>el.remove());
+   const phase=phaseFor(q),bar=document.createElement('div');bar.className='v910-phasebar';
+   const activeIndex=phase.id==='review'?3:phase.index;
+   bar.innerHTML='<div class="v910-phase-copy"><b>'+phase.label+'</b><span>'+phase.title+'</span></div><div class="v910-phase-steps">'+PHASES.map((p,i)=>'<i class="'+(i<activeIndex?'done':i===activeIndex?'active':'')+'"><span>'+(i+1)+'</span>'+p.label+'</i>').join('')+'</div>';
+   const anchor=document.getElementById('qStage')||frame.firstElementChild;if(anchor?.parentNode===frame)frame.insertBefore(bar,anchor);else frame.prepend(bar);
+   if(!q[RETRY]){
+    const order=Number(q.pilot_order)||1;
+    const count=document.getElementById('quizCount');if(count)count.textContent=order+' / '+m.baseCount;
+    const stage=document.getElementById('qStage');if(stage)stage.textContent='Öğrenme döngüsü · '+phase.label;
+   }
+   const transition=transitionFor(q,m);
+   if(transition){m.seenTransitions[transition.id]=true;showOverlay('transition',transition);return true}
+   const lesson=q.teaching_card||TEACHING[originId(q)];
+   if(!q[RETRY]&&lesson&&!m.seenCards[originId(q)]){
+    m.seenCards[originId(q)]=true;cardsShown++;showOverlay('teaching',{...lesson,id:originId(q)});emit('teaching-shown',{id:originId(q),order:Number(q.pilot_order)||0});
+   }
+   return true;
+  }
+  function decorateResult(s,m){
+   const data=metrics(s);if(!data)return;
+   removeOverlay();document.getElementById('lesson')?.classList.remove('v910-learning-loop');
+   const rv=document.getElementById('resultView');if(!rv)return;
+   document.getElementById('resultTitle').textContent=data.mastered===data.total?'Ders öğrenildi':'Ders tamamlandı';
+   document.getElementById('resultPct').textContent=data.firstPct+'%';
+   document.getElementById('resultSubtitle').textContent='İlk deneme doğruluğu';
+   document.getElementById('resultCorrect').textContent=data.firstCorrect+'/'+data.total;
+   rv.querySelector('.v910-result-summary')?.remove();
+   const summary=document.createElement('div');summary.className='v910-result-summary';
+   summary.innerHTML='<div><span>İLK DENEME</span><strong>'+data.firstCorrect+' / '+data.total+'</strong><small>Yardım almadan doğru</small></div><div class="mastered"><span>ÖĞRENİLEN</span><strong>'+data.mastered+' / '+data.total+'</strong><small>Tekrarlarla tamamlanan</small></div><div><span>GERİ KAZANILAN</span><strong>'+data.recovered+'</strong><small>Yanlıştan doğruya</small></div>';
+   const grid=rv.querySelector('.result-grid');if(grid)rv.insertBefore(summary,grid);else rv.append(summary);
+   resultsShown++;emit('result',{...data});
+  }
+  function onLessonStarting(){removeOverlay()}
 
-  function ensureState(){
-    if(!active())return null;
-    const k=key();
-    if(!state||state.key!==k){
-      state={
-        key:k,
-        selected:null,
-        matchedLeft:new Set(),
-        matchedRight:new Set(),
-        errors:0,
-        finished:false
-      };
+  function onRendered(){
+   requestAnimationFrame(()=>decorate());
+  }
+  function onGrading(e){
+   const s=getSession(),m=ensure(s);
+   const actual=e?.detail?.question||current(s);
+   if(m&&actual){
+    const id=originId(actual),ok=e?.detail?.correct===true,isRetry=!!actual[RETRY];
+    if(!isRetry&&!Object.prototype.hasOwnProperty.call(m.firstAttempts,id)){
+      m.firstAttempts[id]=ok;
+      if(ok)m.firstCorrect++;
     }
-    return state;
+    if(ok)m.mastered[id]=true;
+    emit('answer',{id,correct:ok,retry:isRetry,...metrics(s)});
+   }
   }
-
-  function cards(){
-    return [...document.querySelectorAll('#lesson .v1017-card')];
+  function onResultBefore(){
+   const s=getSession(),m=ensure(s);
+   if(!m){pendingResult=null;return}
+   const data=metrics(s);
+   if(!data){pendingResult=null;return}
+   s.correct=data.firstCorrect;
+   pendingResult={s,m,data};
   }
-
-  function findCard(desc){
-    if(!desc)return null;
-    return cards().find(card=>{
-      const d=descriptor(card);
-      return d &&
-        d.side===desc.side &&
-        d.pair===desc.pair &&
-        norm(d.text)===norm(desc.text);
-    })||null;
+  function onResult(){
+   const p=pendingResult;
+   pendingResult=null;
+   if(!p)return;
+   const {s,m,data}=p;
+   try{
+    const id=stageId(s);
+    state.stageScores[id]=Math.max(Number(m.priorScore)||0,data.firstPct);
+    if(!Array.isArray(state.completed))state.completed=[];
+    if(data.mastered===data.total&&!state.completed.includes(id))state.completed.push(id);
+    saveState();
+    updateUI();
+   }catch(_){}
+   decorateResult(s,m);
   }
-
-  function clearSelectedVisual(){
-    cards().forEach(card=>card.classList.remove('selected'));
+  function install(){
+   document.addEventListener('deen:lesson-starting',onLessonStarting);
+   document.addEventListener('deen:question-rendered',onRendered);
+   document.addEventListener('deen:question-grading',onGrading);
+   document.addEventListener('deen:lesson-result-before',onResultBefore);
+   document.addEventListener('deen:lesson-result',onResult);
+   document.documentElement.dataset.deenLearningLoop='ready';
+   emit('ready',{installed:true,eventDriven:true,startLifecycle:true});
   }
+  window.DEEN_U01_S01_LEARNING_LOOP={version:VERSION,build:BUILD,phases:PHASES,teaching:TEACHING,metrics,decorate,check:()=>({version:VERSION,build:BUILD,ready:true,sessions,cardsShown,resultsShown,last,active:isPilot(),eventDriven:true,startWrapped:false,startLifecycle:true})};
+  install();
+ })({"version":"9.1.0-U01-S01-LEARNING-LOOP","build":"910loop1","target":"U01-S01","phases":[{"id":"learn","label":"ÖĞREN","range":[1,4],"title":"Önce fikri keşfet"},{"id":"apply","label":"UYGULA","range":[5,8],"title":"Şimdi bilgiyi kullan"},{"id":"recall","label":"HATIRLA","range":[9,12],"title":"Bakmadan hatırla"}],"teaching":{"DEEN-U01-S01-P01":{"eyebrow":"1 · ANA FİKİR","title":"İslam, Allah'a yönelmektir.","body":"İslam; Allah'a güvenmeyi, O'nun rehberliğini kabul etmeyi ve bunu hayata taşımayı öğretir.","memory":"Kısa ipucu: Yönel · Güven · Yaşa"},"DEEN-U01-S01-P02":{"eyebrow":"2 · ÜÇLÜ HARİTA","title":"İman, ibadet ve ahlak birlikte anlam kazanır.","body":"İman kalpteki kabul, ibadet Allah'a kulluk, ahlak ise bunun davranışlara yansımasıdır.","memory":"Kısa ipucu: İnan · Kulluk et · Güzel davran"},"DEEN-U01-S01-P03":{"eyebrow":"3 · EVRENSEL KİMLİK","title":"Müslümanlık bir ülkeye bağlı değildir.","body":"Farklı dilleri konuşan ve farklı kültürlerde yaşayan insanlar İslam'ı benimseyebilir.","memory":"Kısa ipucu: İnanç var, coğrafya şartı yok"},"DEEN-U01-S01-P04":{"eyebrow":"4 · TESLİMİYET","title":"Teslim olmak, Allah'ın rehberliğini benimsemektir.","body":"Bu ifade düşünmeden hareket etmek değil; Allah’a güvenerek O’nun gösterdiği iyi yolu seçmek anlamına gelir.","memory":"Kısa ipucu: Yönünü Allah’ın rehberliğine çevir"}}});</script>
 
-  function paintSelected(card){
-    clearSelectedVisual();
-    if(card&&!card.disabled&&!card.classList.contains('matched')){
-      card.classList.add('selected');
-    }
+<!-- DEEN v9.2.0 — U01 Full Unit -->
+<script id="deen-v920-u01-full-unit">(function runtime(config){
+  if(window.__deenV920FullUnit)return;window.__deenV920FullUnit=true;
+  const VERSION=config.version,BUILD=config.build,TARGETS=config.targets,FORMATS=config.formats,COURSES=config.courses;
+  const clone=v=>JSON.parse(JSON.stringify(v));let templates=null,installs=0,lastAudit=null;
+  function bank(){try{if(Array.isArray(QUESTIONS))return QUESTIONS}catch(_){}return Array.isArray(window.QUESTIONS)?window.QUESTIONS:null}
+  function kindFields(kind){
+   if(kind==='card_choice')return{type:'card',question_type:'card',activity_type:'card_choice'};
+   if(kind==='matching')return{type:'match',question_type:'match',activity_type:'matching'};
+   return{type:kind,question_type:kind,activity_type:kind};
   }
-
-  function paintMatched(card){
-    if(!card)return;
-    card.classList.remove('selected','wrong');
-    card.classList.add('matched');
-    card.disabled=true;
-    const indicator=card.querySelector('.v1017-choice-indicator');
-    if(indicator)indicator.textContent='✓';
-  }
-
-  function setIndicatorNeutral(card){
-    if(!card||card.classList.contains('matched'))return;
-    const indicator=card.querySelector('.v1017-choice-indicator');
-    if(indicator)indicator.textContent='';
-  }
-
-  function updateFooter(s=ensureState()){
-    if(!s)return;
-    const q=question();
-    const total=Array.isArray(q?.pairs)?q.pairs.length:0;
-    const done=document.querySelectorAll('#lesson .v1017-left .v1017-card.matched').length;
-    const count=document.querySelector('#lesson .v1017-count');
-    const fill=document.querySelector('#lesson .v1017-meter i');
-    if(count)count.textContent=done+' / '+total+' eşleşme';
-    if(fill)fill.style.width=(total?Math.round(done/total*100):0)+'%';
-    document.documentElement.dataset.deenMatchingProgress=done+'/'+total;
-  }
-
-  function rehydrate(){
-    if(!active())return false;
-    const s=ensureState();
-    if(!s)return false;
-
-    cards().forEach(card=>{
-      const d=descriptor(card);
-      if(!d)return;
-      card.onclick=null;
-      card.removeAttribute('onclick');
-      card.dataset.deenMatchEngine='v1057';
-
-      if(d.side==='left'&&s.matchedLeft.has(d.token))paintMatched(card);
-      else if(d.side==='right'&&s.matchedRight.has(d.token))paintMatched(card);
-      else{
-        card.disabled=false;
-        card.classList.remove('matched','wrong');
-        setIndicatorNeutral(card);
-      }
+  function createTemplates(all){
+   const byId=new Map(all.map(q=>[String(q?.id||''),q]));templates={};
+   for(const stage of TARGETS){
+    const course=COURSES[stage];templates[stage]=course.questions.map((spec,index)=>{
+     const base=byId.get(spec.source);if(!base)throw new Error('Eksik kaynak soru: '+spec.source);
+     const item={...clone(base),...clone(spec.override||{}),...kindFields(spec.kind)};
+     item.id='DEEN-'+stage+'-P'+String(index+1).padStart(2,'0');item.stage_id=stage;item.pilot_order=index+1;item.unit_loop_order=index+1;
+     item.original_question_id=spec.source;item.format_system_version=VERSION;item.religious_release_ready=false;item.source_release_ready=false;
+     item.verification_status='needs_review';item.source_audit_status='full_unit_rewrite_needs_expert_review';
+     item.tags=[...(Array.isArray(item.tags)?item.tags:[]),'v9.2-full-unit',spec.kind,'phase-'+(index<4?'learn':index<8?'apply':'recall')];
+     if(index<4)item.teaching_card=clone(course.teaching[index]);
+     if(spec.kind!=='matching'){delete item.pairs;delete item.items;delete item.correct_order;delete item.sequence}
+     if(spec.kind==='fill_blank')item.fill_choices=clone(item.options_tr||[]);
+     return item;
     });
-
-    clearSelectedVisual();
-    if(s.selected){
-      const selected=findCard(s.selected);
-      if(selected&&!selected.disabled)selected.classList.add('selected');
-    }
-
-    updateFooter(s);
-    document.documentElement.dataset.deenMatchingInteraction='dom-state-v1057';
-    return true;
+   }
   }
-
-  function expectedRight(leftDesc){
-    const q=question();
-    if(!q||!Array.isArray(q.pairs)||!leftDesc)return null;
-    const pair=q.pairs.find(p=>norm(p?.left)===norm(leftDesc.text));
-    return pair?String(pair.right??''):null;
-  }
-
-  function correct(leftDesc,rightDesc){
-    const expected=expectedRight(leftDesc);
-    return expected!==null && norm(expected)===norm(rightDesc?.text);
-  }
-
-  function select(card,s){
-    const d=descriptor(card);
-    if(!d)return;
-    s.selected=d;
-    paintSelected(card);
-    document.documentElement.dataset.deenMatchingLast='selected';
-  }
-
-  function clearSelection(s){
-    s.selected=null;
-    clearSelectedVisual();
-  }
-
-  function finish(s){
-    const q=question();
-    if(!s||!q||s.finished)return;
-    const done=document.querySelectorAll('#lesson .v1017-left .v1017-card.matched').length;
-    if(done!==q.pairs.length)return;
-
-    s.finished=true;
-    clearSelection(s);
-    updateFooter(s);
-    document.documentElement.dataset.deenMatchingFinished='1';
-
-    const savedKey=s.key;
-    setTimeout(()=>{
-      if(!state||state.key!==savedKey)return;
-      try{window.completeQuestion?.(s.errors===0,q)}
-      catch(err){console.error('DEEN isolated matching completion failed',err)}
-    },220);
-  }
-
-  function good(leftDesc,rightDesc,s){
-    const leftCard=findCard(leftDesc);
-    const rightCard=findCard(rightDesc);
-    if(!leftCard||!rightCard)return;
-
-    try{navigator.vibrate?.(14)}catch(_){}
-
-    s.matchedLeft.add(leftDesc.token);
-    s.matchedRight.add(rightDesc.token);
-    s.selected=null;
-    correctPairs++;
-
-    paintMatched(leftCard);
-    paintMatched(rightCard);
-    updateFooter(s);
-    document.documentElement.dataset.deenMatchingLast='correct';
-
-    finish(s);
-  }
-
-  function bad(leftDesc,rightDesc,s){
-    const leftCard=findCard(leftDesc);
-    const rightCard=findCard(rightDesc);
-
-    s.errors++;
-    s.selected=null;
-    wrongPairs++;
-    clearSelectedVisual();
-
-    try{navigator.vibrate?.([10,22,10])}catch(_){}
-
-    [leftCard,rightCard].forEach(card=>card?.classList?.add('wrong'));
-    setTimeout(()=>{
-      [leftCard,rightCard].forEach(card=>card?.classList?.remove('wrong'));
-    },300);
-
-    document.documentElement.dataset.deenMatchingLast='wrong';
-  }
-
-  function syncStateFromDOM(s){
-    if(!s)return;
-    s.matchedLeft=new Set(
-      [...document.querySelectorAll('#lesson .v1017-left .v1017-card.matched')]
-        .map(descriptor).filter(Boolean).map(d=>d.token)
-    );
-    s.matchedRight=new Set(
-      [...document.querySelectorAll('#lesson .v1017-right .v1017-card.matched')]
-        .map(descriptor).filter(Boolean).map(d=>d.token)
-    );
-    const selectedCard=document.querySelector('#lesson .v1017-card.selected:not(.matched):not(:disabled)');
-    s.selected=selectedCard?descriptor(selectedCard):null;
-  }
-
-  function handle(card){
-    if(!active()||!card||card.disabled)return false;
-
-    const s=ensureState();
-    const current=descriptor(card);
-    if(!s||!current||s.finished)return false;
-
-    clicks++;
-
-    /*
-      v10.5.7: DOM is authoritative for the transient selection.
-      The visual .selected state is demonstrably stable even when the previous
-      JS selection object is lost between taps. Reconstruct state from DOM
-      before every interaction.
-    */
-    syncStateFromDOM(s);
-
-    const selectedCard=document.querySelector('#lesson .v1017-card.selected:not(.matched):not(:disabled)');
-    const previous=selectedCard?descriptor(selectedCard):null;
-
-    if(!previous){
-      select(card,s);
-      return true;
-    }
-
-    if(previous.token===current.token){
-      clearSelection(s);
-      document.documentElement.dataset.deenMatchingLast='cleared';
-      return true;
-    }
-
-    if(previous.side===current.side){
-      select(card,s);
-      document.documentElement.dataset.deenMatchingLast='reselected';
-      return true;
-    }
-
-    const left=previous.side==='left'?previous:current;
-    const right=previous.side==='right'?previous:current;
-
-    if(correct(left,right))good(left,right,s);
-    else bad(left,right,s);
-
-    syncStateFromDOM(s);
-    updateFooter(s);
-    return true;
-  }
-
-  function arm(){
-    if(!active())return false;
-    arms++;
-    ensureState();
-    cards().forEach(card=>{
-      card.onclick=null;
-      card.removeAttribute('onclick');
-      card.dataset.deenMatchEngine='v1057';
+  function unitQuestions(stage){return clone(templates?.[stage]||[]).sort((a,b)=>a.pilot_order-b.pilot_order)}
+  function audit(){
+   const all=bank()||[],stages={};let pass=true;
+   for(const stage of TARGETS){
+    const qs=all.filter(q=>q.stage_id===stage).sort((a,b)=>a.pilot_order-b.pilot_order),counts={},issues=[];
+    qs.forEach((q,index)=>{
+     counts[q.activity_type]=(counts[q.activity_type]||0)+1;
+     if(q.pilot_order!==index+1)issues.push(q.id+':order');
+     if(index<4&&!q.teaching_card)issues.push(q.id+':teaching');
+     if(q.activity_type==='matching'&&(!Array.isArray(q.pairs)||q.pairs.length<2))issues.push(q.id+':pairs');
+     if(['card_choice','true_false','fill_blank','scenario','odd_one_out'].includes(q.activity_type)&&(!Array.isArray(q.options_tr)||!q.options_tr.includes(q.correct_answer)))issues.push(q.id+':answer');
+     if(q.religious_release_ready!==false)issues.push(q.id+':release');
     });
-    rehydrate();
-    return true;
+    if(qs.length!==12)issues.push('question_count');
+    FORMATS.forEach(type=>{if(counts[type]!==2)issues.push(type+':'+(counts[type]||0))});
+    stages[stage]={total:qs.length,counts,issues,pass:issues.length===0};if(issues.length)pass=false;
+   }
+   return{version:VERSION,build:BUILD,stages,pass};
   }
+  function install(){
+   const all=bank();if(!all)return false;
+   try{if(!templates)createTemplates(all)}catch(error){console.error('DEEN v9.2 template',error);return false}
+   for(let i=all.length-1;i>=0;i--)if(TARGETS.includes(String(all[i]?.stage_id||'')))all.splice(i,1);
+   TARGETS.forEach(stage=>all.push(...unitQuestions(stage)));
+   try{TARGETS.forEach(id=>{const st=STAGES.find(x=>x.id===id);if(st)st.meta='3 aşama · 12 soru · 6 format'})}catch(_){}
+   installs++;lastAudit=audit();document.documentElement.dataset.deenU01FullUnit=lastAudit.pass?'ready':'check';return lastAudit.pass;
+  }
+  const previousChoose=typeof chooseQuestions==='function'?chooseQuestions:window.chooseQuestions;
+  const choose=function(id){return TARGETS.includes(id)?unitQuestions(id):previousChoose?.(id)||[]};
+  try{window.chooseQuestions=choose;chooseQuestions=choose}catch(_){window.chooseQuestions=choose}
+  install();[60,180,520,1200,2600].forEach(ms=>setTimeout(install,ms));
+  window.DEEN_U01_FULL_UNIT={version:VERSION,build:BUILD,targets:[...TARGETS],formats:[...FORMATS],questions:stage=>unitQuestions(stage),audit,install,check:()=>({version:VERSION,build:BUILD,installs,...audit()})};
+  try{document.dispatchEvent(new CustomEvent('deen:u01-full-unit:installed',{detail:{version:VERSION,build:BUILD,targets:TARGETS}}))}catch(_){}
+ })({"version":"9.2.0-U01-FULL-UNIT","build":"920unit1","targets":["U01-S02","U01-S03","U01-S04","U01-S05","U01-S06","U01-S07"],"formats":["card_choice","matching","true_false","fill_blank","scenario","odd_one_out"],"courses":{"U01-S02":{"teaching":[{"eyebrow":"1 · KİMLİK","title":"Müslüman, İslam’ı benimseyen kişidir.","body":"Bu kimlik ülkeye, dile veya millete değil; inancı benimsemeye dayanır.","memory":"Kısa ipucu: Din İslam, kişi Müslüman"},{"eyebrow":"2 · KAVRAM HARİTASI","title":"Dört kavramın dört ayrı görevi vardır.","body":"İman inanmayı, ibadet kulluğu, ahlak davranışları, Müslüman ise İslam’ı benimseyen kişiyi anlatır.","memory":"Kısa ipucu: İnan · Kulluk et · Güzel davran"},{"eyebrow":"3 · İMAN","title":"İman, kalple inanıp kabul etmektir.","body":"İman yalnızca dışarıdan görülen bir hareket değildir; insanın içten kabulüyle ilgilidir.","memory":"Kısa ipucu: Önce kalpte kabul"},{"eyebrow":"4 · İBADET","title":"İbadetin yönü Allah’ın rızasıdır.","body":"İbadet gösteriş için değil, Allah’a kulluk etmek ve O’nun rızasını gözetmek için yapılır.","memory":"Kısa ipucu: Kulluk · Samimiyet · Rıza"}],"questions":[{"source":"DEEN-U01-S02-001","kind":"card_choice"},{"source":"DEEN-U01-S02-008","kind":"matching"},{"source":"DEEN-U01-S02-003","kind":"true_false"},{"source":"DEEN-U01-S02-006","kind":"fill_blank","override":{"question_tr":"Boşluğu tamamla: İbadetin amacı Allah’a ___ ve O’nun rızasını gözetmektir.","options_tr":["kulluk etmek","gösteriş yapmak","üstün görünmek","yarışmak"],"correct_answer":"kulluk etmek","explanation_tr":"İbadetin temel yönelişi Allah’a kulluk etmek ve O’nun rızasını gözetmektir."}},{"source":"DEEN-U01-S02-010","kind":"scenario"},{"source":"DEEN-U01-S02-014","kind":"odd_one_out","override":{"question_tr":"Üç açıklama doğrudur. Hangisi kavram haritasına uymaz?","options_tr":["İman: kalben inanıp kabul etmek","İbadet: Allah’a kulluk etmek","Ahlak: güzel davranış ve tutumlar","Müslüman: yalnızca belli bir milletten kişi"],"correct_answer":"Müslüman: yalnızca belli bir milletten kişi","explanation_tr":"Müslümanlık belirli bir millete değil, İslam’ı benimsemeye dayanır."}},{"source":"DEEN-U01-S02-009","kind":"card_choice"},{"source":"DEEN-U01-S02-012","kind":"matching"},{"source":"DEEN-U01-S02-011","kind":"true_false"},{"source":"DEEN-U01-S02-005","kind":"fill_blank","override":{"options_tr":["Müslüman","peygamber","melek","misafir"],"correct_answer":"Müslüman"}},{"source":"DEEN-U01-S02-004","kind":"scenario"},{"source":"DEEN-U01-S02-002","kind":"odd_one_out","override":{"question_tr":"Hangisi iman kavramını anlatan ifadelerden biri değildir?","options_tr":["Kalben inanmak","Doğru olduğunu kabul etmek","İçten güvenmek","Yalnızca başkalarına görünmek"],"correct_answer":"Yalnızca başkalarına görünmek","explanation_tr":"İman içten inanma ve kabul ile ilgilidir; başkalarına görünmek iman tanımı değildir."}}]},"U01-S03":{"teaching":[{"eyebrow":"1 · FARKI GÖR","title":"İman ve ibadet aynı kavram değildir.","body":"İman inanıp kabul etmeyi; ibadet ise Allah’a kulluk amacı taşıyan davranışları anlatır.","memory":"Kısa ipucu: İman kabul, ibadet kulluk"},{"eyebrow":"2 · BAĞLANTI KUR","title":"Kavramları anlamlarıyla eşleştir.","body":"Bir kavramı ezberlemek yerine, neyi açıkladığını bilmek kalıcı öğrenmeyi sağlar.","memory":"Kısa ipucu: Her kavrama tek açık görev"},{"eyebrow":"3 · İSİM VE KİŞİ","title":"İslam dinin, Müslüman kişinin adıdır.","body":"Bu iki kavram bağlantılıdır ama aynı anlama gelmez.","memory":"Kısa ipucu: İslam → din · Müslüman → kişi"},{"eyebrow":"4 · ÜÇLÜ BÜTÜN","title":"İman, ibadet ve ahlak ilişkilidir.","body":"İnanç, kulluk ve davranış birbirinden farklıdır; fakat hayatta birbirinden kopuk düşünülmez.","memory":"Kısa ipucu: İnan · Kulluk et · Güzel davran"}],"questions":[{"source":"DEEN-U01-S03-004","kind":"card_choice"},{"source":"DEEN-U01-S03-001","kind":"matching"},{"source":"DEEN-U01-S03-010","kind":"true_false","override":{"question_tr":"İslam dinin adıdır; Müslüman ise İslam’ı benimseyen kişidir.","options_tr":["Doğru","Yanlış"],"correct_answer":"Doğru","explanation_tr":"İslam ve Müslüman bağlantılı fakat farklı kavramlardır."}},{"source":"DEEN-U01-S03-003","kind":"fill_blank","override":{"question_tr":"Boşluğu tamamla: İman, ibadet ve ___ birbiriyle ilişkili alanlardır.","options_tr":["ahlak","milliyet","meslek","şehir"],"correct_answer":"ahlak"}},{"source":"DEEN-U01-S03-008","kind":"scenario"},{"source":"DEEN-U01-S03-006","kind":"odd_one_out","override":{"question_tr":"Hangisi iman, ibadet ve ahlak ilişkisine uymaz?","options_tr":["İman kalpteki kabulle ilgilidir.","İbadet kulluk davranışlarıyla ilgilidir.","Ahlak tutum ve davranışlarla ilgilidir.","Üç kavramın hiçbir bağlantısı yoktur."],"correct_answer":"Üç kavramın hiçbir bağlantısı yoktur.","explanation_tr":"Kavramlar farklıdır; ancak ünitede birbirleriyle ilişkili ele alınır."}},{"source":"DEEN-U01-S03-012","kind":"card_choice"},{"source":"DEEN-U01-S03-002","kind":"matching"},{"source":"DEEN-U01-S03-007","kind":"true_false","override":{"question_tr":"İnancın kulluk davranışlarıyla görünür hâle gelmesi ibadet kavramıyla ilişkilidir.","options_tr":["Doğru","Yanlış"],"correct_answer":"Doğru","explanation_tr":"İbadet, Allah’a kulluk amacı taşıyan davranışları anlatır."}},{"source":"DEEN-U01-S03-014","kind":"fill_blank","override":{"question_tr":"Boşluğu tamamla: Müslümanların temel kutsal kitabı ___.","options_tr":["Kur’an’dır","bir tarih kitabıdır","bir ülke kitabıdır","yalnızca sözlü gelenektir"],"correct_answer":"Kur’an’dır"}},{"source":"DEEN-U01-S03-010","kind":"scenario","override":{"question_tr":"Bir arkadaşın “İslam ile Müslüman aynı kelimedir.” diyor. En doğru açıklama hangisi?"}},{"source":"DEEN-U01-S03-009","kind":"odd_one_out","override":{"question_tr":"Üç eşleştirme doğrudur. Hangisi yanlıştır?","options_tr":["Kur’an — temel kutsal kitap","Peygamber — mesajı ileten örnek rehber","Ahlak — davranış ve tutumlar","İman — yalnızca dış görünüş"],"correct_answer":"İman — yalnızca dış görünüş","explanation_tr":"İman yalnızca dış görünüş değil, kalben inanma ve kabul ile ilgilidir."}}]},"U01-S04":{"teaching":[{"eyebrow":"1 · GÜNLÜK HAYAT","title":"İslam günlük davranışlara da yön verir.","body":"İnanç yalnızca bilgi olarak kalmaz; dürüstlük, saygı ve sorumluluk gibi davranışlara yansır.","memory":"Kısa ipucu: Öğrendiğini davranışa taşı"},{"eyebrow":"2 · DEĞER HARİTASI","title":"Davranışın arkasındaki değeri bul.","body":"Dürüstlük, saygı, sabır ve sorumluluk farklı durumlarda görünür hâle gelir.","memory":"Kısa ipucu: Davranış → değer"},{"eyebrow":"3 · KİMSE GÖRMESE DE","title":"Dürüstlük seyirciye bağlı değildir.","body":"Doğru davranış, yalnızca başkaları gördüğünde yapılan davranış değildir.","memory":"Kısa ipucu: Görülmek değil, doğru olmak"},{"eyebrow":"4 · EMANET VE HAK","title":"Fazla para üstünü geri vermek dürüstlüktür.","body":"Sana ait olmayanı sahibine vermek, başkasının hakkını korumaktır.","memory":"Kısa ipucu: Sana ait değilse geri ver"}],"questions":[{"source":"DEEN-U01-S04-009","kind":"card_choice"},{"source":"DEEN-U01-S04-013","kind":"matching","override":{"question_tr":"Davranışları öne çıkan değerlerle eşleştir.","pairs":[{"left":"Doğruyu söylemek","right":"Dürüstlük"},{"left":"Kırmadan konuşmak","right":"Saygı"},{"left":"Öfkeyi kontrol etmek","right":"Sabır"}],"explanation_tr":"Güzel ahlak farklı durumlarda dürüstlük, saygı ve sabır olarak görünür."}},{"source":"DEEN-U01-S04-008","kind":"true_false","override":{"question_tr":"Kimse görmediğinde de doğruyu söylemek dürüstlüğün bir parçasıdır.","options_tr":["Doğru","Yanlış"],"correct_answer":"Doğru","explanation_tr":"Dürüstlük, başkalarının görmesine bağlı olmayan ahlaki bir tutumdur."}},{"source":"DEEN-U01-S04-012","kind":"fill_blank","override":{"question_tr":"Boşluğu tamamla: Fazla para üstünü geri vermek ___ değerine örnektir.","options_tr":["dürüstlük","kabalık","gösteriş","rekabet"],"correct_answer":"dürüstlük"}},{"source":"DEEN-U01-S04-002","kind":"scenario"},{"source":"DEEN-U01-S04-003","kind":"odd_one_out","override":{"question_tr":"Hangisi ibadet ve ahlak ilişkisine uymaz?","options_tr":["İbadet kulluk bilincini güçlendirebilir.","Güzel davranışlar günlük hayata yansır.","İnanç ve davranış arasında bağ kurulabilir.","İnsanlara nasıl davrandığımızın hiçbir önemi yoktur."],"correct_answer":"İnsanlara nasıl davrandığımızın hiçbir önemi yoktur.","explanation_tr":"Ünite, kulluk ile güzel davranış arasında bağ kurulabileceğini öğretir."}},{"source":"DEEN-U01-S04-013","kind":"card_choice"},{"source":"DEEN-U01-S04-014","kind":"matching","override":{"question_tr":"Durumları doğru davranışlarla eşleştir.","pairs":[{"left":"Yanlış bilgiyi düzeltmek","right":"Nazikçe konuşmak"},{"left":"Haksız suçlama","right":"Sakin ve adil açıklamak"},{"left":"Yapılan hata","right":"Dürüstçe kabul etmek"}],"explanation_tr":"Ahlaki davranış, farklı durumlarda nazik, adil ve dürüst seçimler yapmayı gerektirir."}},{"source":"DEEN-U01-S04-011","kind":"true_false","override":{"question_tr":"İslam yalnızca ibadetlerden oluşur; günlük davranışlarla ilgisi yoktur.","options_tr":["Doğru","Yanlış"],"correct_answer":"Yanlış","explanation_tr":"İslam’ın çerçevesi inanç, ibadet, ahlak ve günlük yaşamı birlikte ele alır."}},{"source":"DEEN-U01-S04-016","kind":"fill_blank","override":{"question_tr":"Boşluğu tamamla: Öfkelendiğinde sakin kalabilmek ___ değerini gösterir.","options_tr":["sabır","kabalık","acelecilik","gösteriş"],"correct_answer":"sabır"}},{"source":"DEEN-U01-S04-005","kind":"scenario"},{"source":"DEEN-U01-S04-015","kind":"odd_one_out","override":{"question_tr":"Üç davranış ahlaki sorumlulukla uyumludur. Hangisi uyumlu değildir?","options_tr":["Emaneti sahibine vermek","Kırmadan doğruyu söylemek","Haksızlık karşısında adil davranmak","Kimse görmüyorsa yalan söylemek"],"correct_answer":"Kimse görmüyorsa yalan söylemek","explanation_tr":"Dürüstlük, kimsenin görmediği durumda da doğru davranmayı gerektirir."}}]},"U01-S05":{"teaching":[{"eyebrow":"1 · BÜTÜN RESİM","title":"İslam inanç, kulluk ve güzel ahlakı birlikte ele alır.","body":"Bu alanlardan yalnız birini seçmek, ünitenin anlattığı bütünlüğü eksik bırakır.","memory":"Kısa ipucu: İman + ibadet + ahlak"},{"eyebrow":"2 · KAVRAMLAR","title":"Her kavramın yerini doğru bul.","body":"İslam genel çerçevedir; iman inancı, ibadet kulluğu, ahlak davranışı anlatır.","memory":"Kısa ipucu: Dört kavram, dört görev"},{"eyebrow":"3 · İÇTEN İNANÇ","title":"İman yalnızca görünür davranış değildir.","body":"İman insanın kalben inanması ve doğru kabul etmesiyle ilgilidir.","memory":"Kısa ipucu: Dışarıdan önce içeride"},{"eyebrow":"4 · NİYET","title":"İbadette amaç Allah’ın rızasıdır.","body":"Kulluk, insanların alkışını kazanmak için değil Allah’a yönelmek için yapılır.","memory":"Kısa ipucu: Gösteriş değil rıza"}],"questions":[{"source":"DEEN-U01-S05-001","kind":"card_choice"},{"source":"DEEN-U01-S05-007","kind":"matching"},{"source":"DEEN-U01-S05-003","kind":"true_false"},{"source":"DEEN-U01-S05-006","kind":"fill_blank","override":{"options_tr":["rızasını","şöhreti","alkışı","yarışını"],"correct_answer":"rızasını"}},{"source":"DEEN-U01-S05-004","kind":"scenario"},{"source":"DEEN-U01-S05-008","kind":"odd_one_out","override":{"question_tr":"Üç ifade kavramları doğru ayırır. Hangisi hatalıdır?","options_tr":["İman inanmayla ilgilidir.","İbadet kullukla ilgilidir.","Ahlak davranışlarla ilgilidir.","İman, ibadet ve ahlak tamamen aynı kelimedir."],"correct_answer":"İman, ibadet ve ahlak tamamen aynı kelimedir.","explanation_tr":"Bu kavramlar ilişkilidir fakat aynı anlama gelmez."}},{"source":"DEEN-U01-S05-005","kind":"card_choice"},{"source":"DEEN-U01-S05-015","kind":"matching"},{"source":"DEEN-U01-S05-011","kind":"true_false"},{"source":"DEEN-U01-S05-002","kind":"fill_blank","override":{"options_tr":["Müslüman","peygamber","melek","misafir"],"correct_answer":"Müslüman"}},{"source":"DEEN-U01-S05-014","kind":"scenario"},{"source":"DEEN-U01-S05-013","kind":"odd_one_out","override":{"question_tr":"Hangisi ünitenin anlattığı bütünlüğe uymaz?","options_tr":["İman kalben inanmayla ilgilidir.","İbadet Allah’a kullukla ilgilidir.","Ahlak güzel davranışlarla ilgilidir.","Bu üç alan birbirinden tamamen kopuktur."],"correct_answer":"Bu üç alan birbirinden tamamen kopuktur.","explanation_tr":"İman, ibadet ve ahlak farklı ancak ilişkili alanlardır."}}]},"U01-S06":{"teaching":[{"eyebrow":"1 · BÜTÜNLÜK","title":"İman, ibadet ve ahlak farklı ama ilişkilidir.","body":"İman inancı, ibadet kulluğu, ahlak davranışı anlatır; birlikte yaşamın bütününü kurarlar.","memory":"Kısa ipucu: İnanç · Kulluk · Davranış"},{"eyebrow":"2 · ROLLER","title":"Kavramların görevlerini karıştırma.","body":"Kur’an rehber, peygamber örnek; iman kabul, ibadet kulluk, ahlak davranıştır.","memory":"Kısa ipucu: Her kavrama net rol"},{"eyebrow":"3 · ÖRNEK REHBER","title":"Peygamberin hayatı davranışlara örnektir.","body":"Hz. Muhammed yalnızca tarihî bir kişi olarak değil, mesajı ileten ve yaşayışıyla örnek olan peygamber olarak tanıtılır.","memory":"Kısa ipucu: Mesajı iletir · Yaşayışıyla örnek olur"},{"eyebrow":"4 · KALPTE KABUL","title":"İman yalnızca söylenen bir söz değildir.","body":"Söz imanı ifade edebilir; fakat iman temelde kalbin inanması ve kabulüyle ilgilidir.","memory":"Kısa ipucu: Söz ifade eder, kalp kabul eder"}],"questions":[{"source":"DEEN-U01-S06-006","kind":"card_choice"},{"source":"DEEN-U01-S06-012","kind":"matching","override":{"question_tr":"Kavramları rollerine göre eşleştir.","pairs":[{"left":"İman","right":"Kalben inanmak"},{"left":"İbadet","right":"Allah’a kulluk etmek"},{"left":"Ahlak","right":"Güzel davranış ve tutumlar"}],"explanation_tr":"İman, ibadet ve ahlak farklı rollere sahip ancak ilişkili kavramlardır."}},{"source":"DEEN-U01-S06-009","kind":"true_false"},{"source":"DEEN-U01-S06-008","kind":"fill_blank","override":{"question_tr":"Boşluğu tamamla: İman temelde ___ inanıp kabul etmekle ilgilidir.","options_tr":["kalben","yalnızca görünüşte","zorla","rastgele"],"correct_answer":"kalben"}},{"source":"DEEN-U01-S06-001","kind":"scenario"},{"source":"DEEN-U01-S06-007","kind":"odd_one_out","override":{"question_tr":"Üç ifade Kur’an’ın rehberliğiyle uyumludur. Hangisi uyumlu değildir?","options_tr":["İnanç konularında yol gösterir.","Ahlaki konularda rehberlik eder.","Müslümanların temel kutsal kitabıdır.","Yalnızca geçmiş olayları anlatan bir tarih kitabıdır."],"correct_answer":"Yalnızca geçmiş olayları anlatan bir tarih kitabıdır.","explanation_tr":"Kur’an’ın işlevi tarih anlatımına indirgenemez; inanç ve ahlak alanlarında da rehberdir."}},{"source":"DEEN-U01-S06-002","kind":"card_choice"},{"source":"DEEN-U01-S06-011","kind":"matching","override":{"question_tr":"Kavramları kısa açıklamalarıyla eşleştir.","pairs":[{"left":"Kur’an","right":"Temel kutsal kitap ve rehber"},{"left":"Peygamber","right":"Mesajı ileten örnek kişi"},{"left":"Müslüman","right":"İslam’ı benimseyen kişi"}],"explanation_tr":"Kur’an, peygamber ve Müslüman kavramlarının rolleri birbirinden farklıdır."}},{"source":"DEEN-U01-S06-003","kind":"true_false"},{"source":"DEEN-U01-S06-010","kind":"fill_blank","override":{"question_tr":"Boşluğu tamamla: Davranışını değerlendirip düzeltmek ahlaki ___ gösterir.","options_tr":["farkındalık","kayıtsızlık","gösteriş","rekabet"],"correct_answer":"farkındalık"}},{"source":"DEEN-U01-S06-005","kind":"scenario"},{"source":"DEEN-U01-S06-004","kind":"odd_one_out","override":{"question_tr":"Hangisi iman, ibadet ve ahlak ilişkisine uymaz?","options_tr":["İman kalpteki kabulü anlatır.","İbadet kulluk davranışlarını anlatır.","Ahlak günlük tutumlara yansır.","İnanç davranışlarla hiçbir şekilde ilişkili değildir."],"correct_answer":"İnanç davranışlarla hiçbir şekilde ilişkili değildir.","explanation_tr":"Ünite iman, ibadet ve ahlakı farklı fakat ilişkili alanlar olarak ele alır."}}]},"U01-S07":{"teaching":[{"eyebrow":"1 · ÜNİTE ÖZETİ","title":"İslam, Allah’a yönelişi hayatın bütünüyle ele alır.","body":"İnanç, kulluk ve güzel davranış ünitenin ana çerçevesini oluşturur.","memory":"Kısa ipucu: Yönel · İnan · Yaşa"},{"eyebrow":"2 · FİNAL HARİTA","title":"Son kez kavramların yerini gör.","body":"İman kabul, ibadet kulluk, ahlak davranış, Kur’an ise temel rehberdir.","memory":"Kısa ipucu: Dört kavram, dört açık anlam"},{"eyebrow":"3 · İMAN","title":"İman kalben inanmakla ilgilidir.","body":"Törenlere katılmak tek başına iman tanımı değildir; içten inanma ve kabul esastır.","memory":"Kısa ipucu: Kalpte inan ve kabul et"},{"eyebrow":"4 · MERKEZ FİKİR","title":"İslam’ın merkezinde Allah’a teslimiyet vardır.","body":"Teslimiyet, Allah’a yönelmek ve O’nun rehberliğini benimsemek anlamında kullanılır.","memory":"Kısa ipucu: Allah’a yönel · Rehberliği benimse"}],"questions":[{"source":"DEEN-U01-S07-001","kind":"card_choice"},{"source":"DEEN-U01-S07-004","kind":"matching"},{"source":"DEEN-U01-S07-003","kind":"true_false"},{"source":"DEEN-U01-S07-008","kind":"fill_blank","override":{"question_tr":"Boşluğu tamamla: İslam’ın merkezindeki fikir Allah’a ___ ve O’nun rehberliğini benimsemektir.","options_tr":["teslimiyet","uzaklık","kayıtsızlık","rekabet"],"correct_answer":"teslimiyet"}},{"source":"DEEN-U01-S07-002","kind":"scenario"},{"source":"DEEN-U01-S07-005","kind":"odd_one_out","override":{"question_tr":"Üç ifade ünitenin ana fikriyle uyumludur. Hangisi uyumlu değildir?","options_tr":["İman kalben inanmayla ilgilidir.","İbadet Allah’a kullukla ilgilidir.","Ahlak davranışlara yansır.","İman, ibadet ve ahlak tamamen kopuktur."],"correct_answer":"İman, ibadet ve ahlak tamamen kopuktur.","explanation_tr":"Ünite bu kavramları farklı fakat ilişkili alanlar olarak ele alır."}},{"source":"DEEN-U01-S07-007","kind":"card_choice"},{"source":"DEEN-U01-S07-012","kind":"matching"},{"source":"DEEN-U01-S07-011","kind":"true_false"},{"source":"DEEN-U01-S07-009","kind":"fill_blank","override":{"question_tr":"Boşluğu tamamla: İbadetin temel amacı Allah’ın ___ kazanmaktır.","options_tr":["rızasını","alkışını","şöhretini","yarışını"],"correct_answer":"rızasını"}},{"source":"DEEN-U01-S07-006","kind":"scenario"},{"source":"DEEN-U01-S07-014","kind":"odd_one_out","override":{"question_tr":"Hangisi İslam’ı bu ünitenin anlattığı çerçevede açıklamaz?","options_tr":["Allah’a yönelmeyi öğretir.","İman, ibadet ve ahlakı birlikte ele alır.","Kur’an’ı temel rehber kabul eder.","Yalnızca belli bir kültüre ait gelenektir."],"correct_answer":"Yalnızca belli bir kültüre ait gelenektir.","explanation_tr":"İslam belirli bir kültüre indirgenemez; inanç, kulluk ve ahlakı kapsayan evrensel bir din olarak tanıtılır."}}]}}});</script>
 
-  /*
-    v10.5.5: live diagnostics proved the failure happens between pointerdown
-    and click (2 pointerdowns, only 1 click). Matching therefore owns the
-    interaction at pointerdown, which is the reliable event on this screen.
-    The subsequent synthetic/native click is swallowed so one tap is handled
-    exactly once.
-  */
-  let suppressClickUntil=0;
-  let lastPointerCard=null;
+<!-- DEEN v9.3.0 — U01 Sequence Variation -->
+<script id="deen-v930-u01-sequence-variation">(function runtime(config){
+  if(window.__deenV930SequenceVariation)return;window.__deenV930SequenceVariation=true;
+  const VERSION=config.version,BUILD=config.build,ORDERS=config.orders,TARGETS=Object.keys(ORDERS);
+  const clone=value=>JSON.parse(JSON.stringify(value));let plans=0,lastAudit=null;
+  function format(q){return String(q?.activity_type||q?.question_type||q?.type||'unknown')}
+  function plan(stage,questions){
+   const order=ORDERS[stage];if(!order||!Array.isArray(questions)||questions.length!==12)return questions||[];
+   const byOriginal=new Map();
+   questions.forEach((question,index)=>{
+    const item=clone(question),source=Number(item.sequence_source_order||item.pilot_order)||index+1;
+    item.sequence_source_order=source;byOriginal.set(source,item);
+   });
+   const result=order.map((source,index)=>{
+    const item=byOriginal.get(source);if(!item)return null;
+    item.pilot_order=index+1;item.sequence_position=index+1;item.sequence_version=VERSION;return item;
+   }).filter(Boolean);
+   if(result.length!==12)return questions;
+   plans++;return result;
+  }
+  const previousChoose=typeof chooseQuestions==='function'?chooseQuestions:window.chooseQuestions;
+  const choose=function(id){const questions=previousChoose?.(id)||[];return TARGETS.includes(id)?plan(id,questions):questions};
+  try{window.chooseQuestions=choose;chooseQuestions=choose}catch(_){window.chooseQuestions=choose}
+  function audit(){
+   const stages={},signatures=new Set();let pass=true;
+   TARGETS.forEach(stage=>{
+    const base=previousChoose?.(stage)||[],questions=plan(stage,base),types=questions.map(format),issues=[];
+    const sourceOrder=questions.map(q=>q.sequence_source_order),expected=ORDERS[stage];
+    if(questions.length!==12)issues.push('question_count');
+    if(JSON.stringify(sourceOrder)!==JSON.stringify(expected))issues.push('order');
+    for(let index=1;index<types.length;index++)if(types[index]===types[index-1])issues.push('repeat:'+index);
+    if(!sourceOrder.slice(0,4).every(n=>n>=1&&n<=4))issues.push('learn_phase');
+    if(!sourceOrder.slice(4,8).every(n=>n>=5&&n<=8))issues.push('apply_phase');
+    if(!sourceOrder.slice(8,12).every(n=>n>=9&&n<=12))issues.push('recall_phase');
+    const signature=types.join('>');signatures.add(signature);
+    stages[stage]={sourceOrder,types,signature,issues,pass:issues.length===0};if(issues.length)pass=false;
+   });
+   if(signatures.size!==TARGETS.length)pass=false;
+   lastAudit={version:VERSION,build:BUILD,uniqueSequences:signatures.size,stages,pass};return clone(lastAudit);
+  }
+  setTimeout(()=>{lastAudit=audit();document.documentElement.dataset.deenSequenceVariation=lastAudit.pass?'ready':'check'},80);
+  window.DEEN_U01_SEQUENCE_VARIATION={version:VERSION,build:BUILD,targets:[...TARGETS],orders:clone(ORDERS),plan,audit,check:()=>({version:VERSION,build:BUILD,plans,...(lastAudit||audit())})};
+ })({"version":"9.3.0-U01-SEQUENCE-VARIATION","build":"930sequence1","orders":{"U01-S01":[1,2,3,4,5,6,7,8,9,10,11,12],"U01-S02":[2,4,1,3,6,8,5,7,10,12,9,11],"U01-S03":[3,1,4,2,7,5,8,6,11,9,12,10],"U01-S04":[4,3,2,1,8,7,6,5,12,11,10,9],"U01-S05":[1,3,2,4,5,7,6,8,9,11,10,12],"U01-S06":[2,1,4,3,6,5,8,7,10,9,12,11],"U01-S07":[3,4,1,2,7,8,5,6,11,12,9,10]}});</script>
 
-  let lastEngineError=null;
-
-  function safeHandle(card,source,event){
-    try{
-      const result=handle(card);
-      lastEngineError=null;
-      document.documentElement.dataset.deenMatchingInputSource=source;
-      delete document.documentElement.dataset.deenMatchingError;
-      return result;
-    }catch(err){
-      lastEngineError=String(err?.stack||err?.message||err);
-      document.documentElement.dataset.deenMatchingError=String(err?.message||err||'unknown').slice(0,180);
-      console.error('DEEN matching input error',err,{source,card});
-      return false;
+<!-- DEEN v9.4.0 — U01 Spaced Review -->
+<style id="deen-v940-spaced-review-css">
+.v940-spaced-panel{margin:16px 0;padding:18px;border:1px solid #52766f;border-radius:18px;background:radial-gradient(ellipse at 100% 0,rgba(95,157,137,.18),transparent 58%),#122f37}.v940-panel-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}.v940-panel-head span{color:#a9dcca;font:850 9px/1.2 system-ui,sans-serif;letter-spacing:1.3px}.v940-panel-head h2{margin:6px 0 0;color:#edf3ec;font:500 24px/1.15 Georgia,serif}.v940-panel-head>strong{padding:7px 9px;border:1px solid #618e80;border-radius:999px;background:#22493f;color:#bfe9d9;font:900 9px/1 system-ui,sans-serif}.v940-spaced-panel>p{margin:12px 0 14px;color:#b8cbcc;font-size:13px;line-height:1.5}.v940-review-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:11px 0;border-top:1px solid rgba(111,145,146,.24)}.v940-review-row div{min-width:0}.v940-review-row b,.v940-review-row span{display:block}.v940-review-row b{color:#e1ece8;font-size:13px}.v940-review-row span{margin-top:3px;color:#99afb2;font-size:11px}.v940-review-row>strong{flex:0 0 auto;color:#abc1c3;font-size:11px}.v940-review-row.due>strong{color:#f0d78f}.v940-empty{padding:14px 0;border-top:1px solid rgba(111,145,146,.24);color:#9fb3b7;font-size:12px;line-height:1.5}.v940-spaced-panel>button{width:100%;min-height:48px;margin-top:12px;border:1px solid #b9dcca;border-radius:12px;background:#8ed5bd;color:#123d34;font-weight:900;font-size:12px;letter-spacing:.4px}.v940-spaced-panel>button:disabled{border-color:#405b61;background:#213c43;color:#92a7aa}.v940-spaced-panel>small{display:block;margin-top:10px;color:#8fa7aa;text-align:center;font-size:10px}.bottomnav .navbtn{position:relative}.v940-due-badge{position:absolute;right:12px;top:5px;display:grid;place-items:center;min-width:18px;height:18px;padding:0 5px;border:1px solid #f2d78c;border-radius:999px;background:#704f24;color:#fff2c7;font:900 9px/1 system-ui,sans-serif}.v940-result-note{margin:14px 0;padding:12px;border:1px solid #54756c;border-radius:12px;background:#173a37;color:#bfe3d5;font-size:12px;line-height:1.5;text-align:center}
+</style>
+<script id="deen-v940-u01-spaced-review">(function runtime(config){
+  if(window.__deenV940SpacedReview)return;window.__deenV940SpacedReview=true;
+  const VERSION=config.version,BUILD=config.build,DAY=config.day,TARGETS=config.targets,CHECKPOINTS=config.checkpoints;
+  const KEY='u01SpacedReviews',RETRY='__deenReviewRetry';let scheduled=0,started=0,completed=0,last=null;
+  const clone=value=>JSON.parse(JSON.stringify(value));
+  function getSession(){let value=null;try{value=session}catch(_){try{value=window.session}catch(__){}}return value}
+  function store(){if(!state[KEY]||typeof state[KEY]!=='object'||Array.isArray(state[KEY]))state[KEY]={};return state[KEY]}
+  function checkpointTemplate(key,learnedAt){const rule=CHECKPOINTS[key];return{key,label:rule.label,dueAt:learnedAt+rule.days*DAY,completedAt:null,firstCorrect:null,total:rule.positions.length,score:null}}
+  function normalize(){
+   const data=store();let changed=false;
+   for(const [stageId,entry] of Object.entries(data)){
+    if(!TARGETS.includes(stageId)||!entry||typeof entry!=='object'){delete data[stageId];changed=true;continue}
+    const learnedAt=Number(entry.learnedAt)||Date.now();entry.learnedAt=learnedAt;entry.stageId=stageId;entry.checkpoints=entry.checkpoints&&typeof entry.checkpoints==='object'?entry.checkpoints:{};
+    for(const key of Object.keys(CHECKPOINTS)){
+     const base=checkpointTemplate(key,learnedAt),current=entry.checkpoints[key];
+     entry.checkpoints[key]={...base,...(current&&typeof current==='object'?current:{})};
+     entry.checkpoints[key].dueAt=base.dueAt;entry.checkpoints[key].total=base.total;
     }
+   }
+   return changed;
   }
-
-  /*
-    v10.5.6: diagnostics proved pointerdown reaches window even when the
-    corresponding click disappears. Own matching input at the earliest stable
-    capture point: window. stopPropagation still allows other listeners on
-    window (including diagnostics) to observe the same event, while preventing
-    legacy target handlers from competing with this engine.
-  */
-  window.addEventListener('pointerdown',event=>{
-    const card=event.target?.closest?.('#lesson .v1017-card');
-    if(!card||!active())return;
-    if(event.pointerType==='mouse'&&event.button!==0)return;
-
-    event.preventDefault();
-    event.stopPropagation();
-
-    lastPointerCard=card;
-    suppressClickUntil=Date.now()+700;
-    safeHandle(card,'window-pointerdown',event);
-  },true);
-
-  window.addEventListener('click',event=>{
-    const card=event.target?.closest?.('#lesson .v1017-card');
-    if(!card||!active())return;
-
-    event.preventDefault();
-    event.stopPropagation();
-
-    if(Date.now()<=suppressClickUntil){
-      lastPointerCard=null;
-      return;
-    }
-
-    // Keyboard / assistive activation fallback.
-    safeHandle(card,'window-click-fallback',event);
-  },true);
-
-  document.addEventListener('deen:question-rendering',()=>{
-    const q=question();
-    if(!q||String(q.activity_type||'').toLowerCase()!=='matching'){
-      state=null;
-      document.documentElement.dataset.deenMatchingInteraction='idle';
-    }
-  });
-
-  document.addEventListener('deen:question-rendered',event=>{
-    const run=()=>arm();
-    if(!window.DEEN_RUNTIME_SCHEDULE?.question?.(
-      'v1053-isolated-matching',
-      event?.detail,
-      run,
-      {raf:true,delays:[0,80,220]}
-    )){
-      requestAnimationFrame(run);
-      setTimeout(run,80);
-      setTimeout(run,220);
-    }
-  });
-
-  window.DEEN_ISOLATED_MATCHING={
-    version:VERSION,
-    build:BUILD,
-    arm,
-    rehydrate,
-    snapshot:()=>({
-      version:VERSION,
-      build:BUILD,
-      active:active(),
-      key:state?.key||null,
-      selected:state?.selected?{...state.selected}:null,
-      matchedLeft:document.querySelectorAll('#lesson .v1017-left .v1017-card.matched').length,
-      matchedRight:document.querySelectorAll('#lesson .v1017-right .v1017-card.matched').length,
-      domSelected:descriptor(document.querySelector('#lesson .v1017-card.selected:not(.matched):not(:disabled)')),
-      errors:state?.errors||0,
-      finished:state?.finished||false,
-      clicks,
-      correctPairs,
-      wrongPairs,
-      arms,
-      inputSource:document.documentElement.dataset.deenMatchingInputSource||null,
-      lastEngineError,
-      renderer:document.documentElement.dataset.deenMatchingRenderer||null
-    })
-  };
-})();
-</script>
-
-
-<script id="deen-v1054-matching-debug-js">
-(()=>{
-  if(window.__deenV1054MatchingDebug)return;
-  window.__deenV1054MatchingDebug=true;
-
-  const enabled=new URLSearchParams(location.search).get('debugmatch')==='1';
-  if(!enabled)return;
-
-  let pointerdowns=0,windowClicks=0,lastPointer=null,lastClick=null;
-
-  function q(){
-    try{return session?.questions?.[Number(session?.index)||0]||null}catch(_){return null}
+  function stageQuestionIds(stageId){let questions=[];try{questions=typeof chooseQuestions==='function'?chooseQuestions(stageId):window.chooseQuestions?.(stageId)||[]}catch(_){}return[...new Set(questions.map(q=>String(q?.id||'')).filter(Boolean))]}
+  function syncQuestionSchedule(stageId,nextReview,lastSeen,stability){
+   if(!state.reviewSchedule||typeof state.reviewSchedule!=='object')state.reviewSchedule={};
+   for(const id of stageQuestionIds(stageId)){
+    const current=state.reviewSchedule[id]&&typeof state.reviewSchedule[id]==='object'?state.reviewSchedule[id]:{};
+    state.reviewSchedule[id]={lastSeen:Number(current.lastSeen)||Number(lastSeen)||0,correctCount:Number(current.correctCount)||0,wrongCount:Number(current.wrongCount)||0,nextReview:Number(nextReview)||0,stability:Number(stability)||0,recent:Array.isArray(current.recent)?current.recent.slice(-5):[],spacedReviewManaged:true,spacedReviewStage:stageId};
+   }
   }
-
-  function describe(target){
-    const card=target?.closest?.('#lesson .v1017-card');
-    const label=card?.querySelector?.('.v1017-card-label')?.textContent?.trim()||'';
-    return {
-      tag:String(target?.tagName||'').toLowerCase(),
-      cls:String(target?.className||'').slice(0,80),
-      card:!!card,
-      label,
-      side:card?.closest?.('.v1017-left')?'left':(card?.closest?.('.v1017-right')?'right':'?'),
-      pair:card?.dataset?.pair||''
-    };
+  function scheduleStage(stageId,learnedAt=Date.now()){
+   if(!TARGETS.includes(stageId))return null;normalize();const data=store();
+   if(data[stageId])return clone(data[stageId]);
+   const at=Number(learnedAt)||Date.now();data[stageId]={version:VERSION,stageId,learnedAt:at,createdAt:Date.now(),checkpoints:{d1:checkpointTemplate('d1',at),d7:checkpointTemplate('d7',at)}};
+   syncQuestionSchedule(stageId,data[stageId].checkpoints.d1.dueAt,at,1);
+   scheduled++;last={type:'scheduled',stageId,at};try{saveState()}catch(_){}renderPanel();return clone(data[stageId]);
   }
-
-  function ensure(){
-    let el=document.getElementById('deenMatchDebug');
-    if(el)return el;
-    el=document.createElement('pre');
-    el.id='deenMatchDebug';
-    el.style.cssText='position:fixed;left:8px;right:8px;bottom:8px;z-index:2147483647;margin:0;padding:9px 10px;border:1px solid rgba(129,236,201,.7);border-radius:10px;background:rgba(1,12,18,.94);color:#bff7e5;font:700 10px/1.35 ui-monospace,SFMono-Regular,Menlo,monospace;white-space:pre-wrap;pointer-events:none;max-height:155px;overflow:hidden;box-shadow:0 10px 30px rgba(0,0,0,.45)';
-    document.body.appendChild(el);
-    return el;
+  function migrateCompleted(){
+   normalize();let changed=false;
+   for(const stageId of TARGETS){
+    if(!state.completed?.includes(stageId)||store()[stageId])continue;
+    const history=[...(state.history||[])].reverse().find(item=>item?.stage===stageId&&!item?.review),at=Number(history?.at)||Date.now();scheduleStage(stageId,at);changed=true;
+   }
+   if(changed)try{saveState()}catch(_){}
   }
-
-  function paint(){
-    const el=ensure();
-    const snap=window.DEEN_ISOLATED_MATCHING?.snapshot?.()||null;
-    const question=q();
-    const selectedCards=[...document.querySelectorAll('#lesson .v1017-card.selected')].map(x=>x.querySelector('.v1017-card-label')?.textContent?.trim());
-    const matched=[...document.querySelectorAll('#lesson .v1017-card.matched')].map(x=>x.querySelector('.v1017-card-label')?.textContent?.trim());
-    el.textContent=[
-      'MATCH DEBUG v10.5.4',
-      'question: '+String(question?.id||question?.activity_type||'none'),
-      'engine: '+String(snap?.version||'MISSING')+' active='+String(snap?.active),
-      'window pointer/click: '+pointerdowns+'/'+windowClicks+' engineClicks='+String(snap?.clicks??'—'),
-      'last pointer: '+JSON.stringify(lastPointer),
-      'last click: '+JSON.stringify(lastClick),
-      'engine selected: '+JSON.stringify(snap?.selected||null),
-      'DOM selected: '+JSON.stringify(selectedCards),
-      'matched L/R: '+String(snap?.matchedLeft??'—')+'/'+String(snap?.matchedRight??'—')+' DOM='+matched.length,
-      'last state: '+String(document.documentElement.dataset.deenMatchingLast||'—'),
-      'input source: '+String(document.documentElement.dataset.deenMatchingInputSource||'—'),
-      'engine error: '+String(document.documentElement.dataset.deenMatchingError||snap?.lastEngineError||'—'),
-      'renderer: '+String(document.documentElement.dataset.deenMatchingRenderer||'—')
-    ].join('\n');
+  function pending(now=Date.now()){
+   normalize();const rows=[];
+   for(const stageId of TARGETS){const entry=store()[stageId];if(!entry)continue;
+    for(const key of ['d1','d7']){const checkpoint=entry.checkpoints[key];if(checkpoint.completedAt)continue;rows.push({stageId,key,...clone(checkpoint),learnedAt:entry.learnedAt,due:checkpoint.dueAt<=now});break}
+   }
+   return rows.sort((a,b)=>a.dueAt-b.dueAt);
   }
-
-  window.addEventListener('pointerdown',e=>{
-    const card=e.target?.closest?.('#lesson .v1017-card');
-    if(!card)return;
-    pointerdowns++;
-    lastPointer=describe(e.target);
-    requestAnimationFrame(paint);
-  },true);
-
-  window.addEventListener('click',e=>{
-    const card=e.target?.closest?.('#lesson .v1017-card');
-    if(!card)return;
-    windowClicks++;
-    lastClick=describe(e.target);
-    setTimeout(paint,0);
-    setTimeout(paint,60);
-  },true);
-
-  document.addEventListener('deen:question-rendered',()=>{
-    setTimeout(paint,100);
-  });
-
-  window.DEEN_MATCHING_DEBUG={
-    version:'10.5.4-MATCH-DEBUG',
-    paint,
-    snapshot:()=>({pointerdowns,windowClicks,lastPointer,lastClick,engine:window.DEEN_ISOLATED_MATCHING?.snapshot?.()||null})
-  };
-
-  setTimeout(paint,300);
-})();
-</script>
+  function due(now=Date.now()){return pending(now).filter(item=>item.due)}
+  function markComplete(stageId,key,firstCorrect,total,at=Date.now()){
+   normalize();const entry=store()[stageId],checkpoint=entry?.checkpoints?.[key];if(!checkpoint||checkpoint.completedAt)return checkpoint?clone(checkpoint):null;
+   const count=Math.max(0,Math.min(Number(total)||checkpoint.total,Number(firstCorrect)||0)),size=Math.max(1,Number(total)||checkpoint.total);
+   checkpoint.completedAt=Number(at)||Date.now();checkpoint.firstCorrect=count;checkpoint.total=size;checkpoint.score=Math.round(count/size*100);
+   if(key==='d1')syncQuestionSchedule(stageId,entry.checkpoints.d7.dueAt,checkpoint.completedAt,7);
+   else syncQuestionSchedule(stageId,checkpoint.completedAt+30*DAY,checkpoint.completedAt,30);
+   completed++;last={type:'completed',stageId,key,score:checkpoint.score,at:checkpoint.completedAt};
+   try{saveState()}catch(_){}renderPanel();return clone(checkpoint);
+  }
+  function stageTitle(stageId){try{return STAGES.find(item=>item.id===stageId)?.title||stageId}catch(_){return stageId}}
+  function reviewQuestions(stageId,key){
+   const rule=CHECKPOINTS[key];if(!rule)return[];let pool=[];
+   try{pool=typeof chooseQuestions==='function'?chooseQuestions(stageId):window.chooseQuestions?.(stageId)||[]}catch(_){}
+   const ordered=[...pool].sort((a,b)=>(Number(a.pilot_order)||0)-(Number(b.pilot_order)||0));
+   return rule.positions.map(position=>ordered[position-1]).filter(Boolean).map(question=>{
+    const item=clone(question);delete item.teaching_card;item.__v940SpacedReview=true;item.__v940ReviewOriginalId=String(question.id);item.__v940Checkpoint=key;return item;
+   });
+  }

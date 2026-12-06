@@ -1,841 +1,298 @@
+ function quoted(text){const m=String(text||'').match(/[“\"]([^”\"]{8,})[”\"]/);return m?m[1]:text}
+ function renderBugHunt(q,area){const qt=document.getElementById('questionText');if(qt){qt.textContent='Şüpheli ifadeyi incele ve hatayı bul.';qt.className='question'}const caseBox=document.createElement('div');caseBox.className='v710-case';caseBox.innerHTML='<div class="tag">⌕ 1 HATA SAKLANIYOR</div><blockquote></blockquote>';caseBox.querySelector('blockquote').textContent=quoted(q.question_tr);const clues=document.createElement('div');clues.className='v710-clues';let sel=null;renderedOptions(q).forEach(opt=>{const b=document.createElement('button');b.type='button';b.className='v710-clue';b.dataset.value=opt;b.textContent=opt;b.onclick=()=>{clues.querySelectorAll('button').forEach(x=>x.classList.remove('selected'));b.classList.add('selected');sel=b;cta.disabled=false};clues.append(b)});const cta=actionButton('Hatayı işaretle');cta.disabled=true;cta.onclick=()=>sel&&finishChoice(clues,q,sel.dataset.value,sel);area.append(caseBox,clues,cta)}
+ function renderScenario(q,area){const qt=document.getElementById('questionText');if(qt){qt.textContent='Durumu değerlendir ve en doğru cevabı seç.';qt.className='question'}const story=document.createElement('div');story.className='v710-story';story.innerHTML='<div class="v710-story-top"><span class="v710-story-avatar">DEEN</span><div><b>Günlük hayat senaryosu</b><small>Kararın sonucu düşünme biçimini ölçer</small></div></div><div class="v710-story-text"></div>';story.querySelector('.v710-story-text').textContent=q.question_tr;const decisions=document.createElement('div');decisions.className='v710-decisions';const preview=document.createElement('div');preview.className='v710-branch-preview';let sel=null;renderedOptions(q).forEach(opt=>{const b=document.createElement('button');b.type='button';b.className='v710-decision';b.dataset.value=opt;b.textContent=opt;b.onclick=()=>{decisions.querySelectorAll('button').forEach(x=>x.classList.remove('selected'));b.classList.add('selected');sel=b;preview.textContent='Bu yolu seçtin. Son kararınsa kilitle; emin değilsen başka bir yolu deneyebilirsin.';preview.classList.add('show');cta.disabled=false};decisions.append(b)});const cta=actionButton('Kararı kilitle');cta.classList.add('v710-lock');cta.disabled=true;cta.onclick=()=>sel&&finishChoice(decisions,q,sel.dataset.value,sel);area.append(story,decisions,preview,cta)}
+ function renderListenPick(q,area){const shell=document.createElement('div');shell.className='v710-listen-shell';const wave=document.createElement('div');wave.className='v710-wave';for(let i=0;i<19;i++){const x=document.createElement('i');x.style.height=(7+(i*13%25))+'px';wave.append(x)}shell.append(wave);try{renderAudioPanel(q,shell)}catch(e){console.warn('V7.1 media panel',e)}const opts=document.createElement('div');opts.className='v710-listen-options';let sel=null;renderedOptions(q).forEach(opt=>{const b=document.createElement('button');b.type='button';b.className='v710-listen-option';b.dataset.value=opt;b.textContent=opt;b.onclick=()=>{opts.querySelectorAll('button').forEach(x=>x.classList.remove('selected'));b.classList.add('selected');sel=b;cta.disabled=false};opts.append(b)});const cta=actionButton('Dinlediğim cevabı kilitle');cta.disabled=true;cta.onclick=()=>sel&&finishChoice(opts,q,sel.dataset.value,sel);area.append(shell,opts,cta)}
+ function renderDragMatch(q,area){const pairs=q.pairs||[],left=shuffle(pairs.map((p,i)=>({text:p.left,i}))),right=shuffle(pairs.map((p,i)=>({text:p.right,i})));let selected=null,matched=new Set(),errors=0,drag=null,ghost=null;const board=document.createElement('div');board.className='v710-match-board';board.innerHTML='<div class="v710-match-head" style="grid-column:1;grid-row:1">KAVRAM</div><div class="v710-match-head" style="grid-column:2;grid-row:1">AÇIKLAMA</div>';const leftMap=new Map(),rightMap=new Map();function progress(){pt.textContent=matched.size+' / '+pairs.length+' eşleşme';bar.style.width=(matched.size/Math.max(1,pairs.length)*100)+'%'}function tryMatch(idx,target){if(idx==null||target==null||matched.has(idx))return;const lb=leftMap.get(idx),rb=rightMap.get(target);if(idx===target){lb?.classList.add('matched');rb?.classList.add('matched');lb&&(lb.disabled=true);rb&&(rb.disabled=true);matched.add(idx);selected=null;progress();if(matched.size===pairs.length)setTimeout(()=>completeQuestion(errors===0,q),170)}else{errors++;lb?.classList.add('error');rb?.classList.add('error');setTimeout(()=>{lb?.classList.remove('error','selected');rb?.classList.remove('error')},300);selected=null}}function endDrag(e){if(drag==null)return;const el=document.elementFromPoint(e.clientX,e.clientY)?.closest?.('.v710-match-card.target');if(el)tryMatch(drag,Number(el.dataset.i));leftMap.get(drag)?.classList.remove('dragging');rightMap.forEach(x=>x.classList.remove('over'));ghost?.remove();ghost=null;drag=null}left.forEach(x=>{const b=document.createElement('button');b.type='button';b.className='v710-match-card source';b.textContent=x.text;b.dataset.i=x.i;b.onclick=()=>{if(b.disabled)return;board.querySelectorAll('.source').forEach(z=>z.classList.remove('selected'));b.classList.add('selected');selected=x.i};b.onpointerdown=e=>{if(b.disabled)return;drag=x.i;b.classList.add('dragging');ghost=b.cloneNode(true);ghost.style.cssText='position:fixed;z-index:9999;pointer-events:none;opacity:.9;width:'+b.offsetWidth+'px;left:'+(e.clientX-b.offsetWidth/2)+'px;top:'+(e.clientY-28)+'px';document.body.append(ghost);b.setPointerCapture?.(e.pointerId)};b.onpointermove=e=>{if(drag!==x.i||!ghost)return;ghost.style.left=(e.clientX-ghost.offsetWidth/2)+'px';ghost.style.top=(e.clientY-28)+'px';rightMap.forEach(z=>z.classList.remove('over'));document.elementFromPoint(e.clientX,e.clientY)?.closest?.('.v710-match-card.target')?.classList.add('over')};b.onpointerup=endDrag;b.onpointercancel=endDrag;b.style.gridColumn='1';b.style.gridRow=String(left.indexOf(x)+2);leftMap.set(x.i,b);board.append(b)});right.forEach(x=>{const b=document.createElement('button');b.type='button';b.className='v710-match-card target';b.textContent=x.text;b.dataset.i=x.i;b.onclick=()=>{if(selected!=null)tryMatch(selected,x.i)};b.style.gridColumn='2';b.style.gridRow=String(right.indexOf(x)+2);rightMap.set(x.i,b);board.append(b)});const pr=document.createElement('div');pr.className='v710-match-progress';const pt=document.createElement('b'),track=document.createElement('span');track.className='v710-mini-bar';const bar=document.createElement('i');track.append(bar);pr.append(pt,track);area.append(board,pr);progress()}
+ function renderWordBuilder(q,area){let chosen=[];const zone=document.createElement('div');zone.className='v710-builder-zone empty';const bank=document.createElement('div');bank.className='v710-word-bank';const hint=document.createElement('div');hint.className='v710-builder-hint';hint.textContent='Dokunarak ekle. Üstteki bir bloğa dokunursan geri gider; sürükleyerek blokların sırasını da değiştirebilirsin.';let dragIndex=null;function paint(){zone.innerHTML='';zone.classList.toggle('empty',chosen.length===0);chosen.forEach((text,idx)=>{const c=document.createElement('button');c.type='button';c.className='v710-builder-piece';c.textContent=text;c.dataset.idx=idx;c.onclick=()=>{if(dragIndex!==null)return;chosen.splice(idx,1);paint()};c.draggable=true;c.ondragstart=()=>dragIndex=idx;c.ondragover=e=>e.preventDefault();c.ondrop=e=>{e.preventDefault();if(dragIndex===null||dragIndex===idx)return;const [m]=chosen.splice(dragIndex,1);chosen.splice(idx,0,m);dragIndex=null;paint()};c.ondragend=()=>dragIndex=null;zone.append(c)});bank.innerHTML='';q.items.forEach(text=>{const used=chosen.filter(x=>x===text).length,total=q.items.filter(x=>x===text).length;const b=document.createElement('button');b.type='button';b.className='v710-word-chip';b.textContent=text;b.disabled=used>=total;b.onclick=()=>{chosen.push(text);paint()};bank.append(b)});cta.disabled=chosen.length!==(q.correct_order||[]).length}const cta=actionButton('Sırayı kontrol et');cta.disabled=true;cta.onclick=()=>{const ok=chosen.length===q.correct_order.length&&chosen.every((x,i)=>normalize(x)===normalize(q.correct_order[i]));zone.style.borderColor=ok?'#83d6b1':'#dc8d92';disableAll(area);completeQuestion(ok,q)};area.append(zone,bank,hint,cta);paint()}
+ function applyInteractiveQuestion(){
+  try{
+   const q=session?.questions?.[session.index],area=document.getElementById('answerArea');
+   if(!q||!area)return false;
+   const mode=modeFor(q);setMode(mode,q);
+   if(mode==='native_matching'||mode==='native_fill')return false;
+   if(mode==='choice_cards'||mode==='typed_recall'||mode==='fallback')return false;
+   area.innerHTML='';
+   document.getElementById('feedback')?.classList.remove('show');
+   if(mode==='drag_match')renderDragMatch(q,area);
+   else if(mode==='word_builder')renderWordBuilder(q,area);
+   else if(mode==='bug_hunt')renderBugHunt(q,area);
+   else if(mode==='branch_scenario')renderScenario(q,area);
+   else if(mode==='listen_pick')renderListenPick(q,area);
+   else if(mode==='word_choice')renderWordChoice(q,area);
+   else if(mode==='rapid_recall')renderBinary(q,area,true);
+   else if(mode==='binary')renderBinary(q,area,false);
+   return true;
+  }catch(e){console.error('V7.1 interactive render',e);return false}
+ }
+ function trackInteractiveAnswer(e){
+  const q=e?.detail?.question;
+  const correct=e?.detail?.correct===true;
+  ensure710();
+  state.interactionEngine.answers++;
+  const mode=modeFor(q);
+  state.interactionEngine.last={mode,questionId:q?.id||null,correct,answeredAt:Date.now()};
+ }
+ document.addEventListener('deen:question-rendered',applyInteractiveQuestion);
+ document.addEventListener('deen:question-grading',trackInteractiveAnswer);
+ document.addEventListener('deen:profile-rendered',()=>{try{const footer=document.querySelector('#profileScreenBody .v5-footer-note');if(footer)footer.innerHTML='DEEN 7.1 · Interactive Question Engine<br>XP ve Pırıltı öğrenmeyi oyunlaştırır; ibadet puanlanmaz. Dinî içerikler uzman incelemesi bekler.'}catch(e){}});
+ document.addEventListener('deen:state-saving',()=>{ensure710()});
+ window.DEEN_INTERACTIONS={version:VERSION,stateVersion:STATE_VERSION,modeFor:q=>modeFor(q),inventory:()=>QUESTIONS.reduce((m,q)=>(m[q.activity_type]=(m[q.activity_type]||0)+1,m),{}),coverage:()=>{const m={};QUESTIONS.forEach(q=>{const k=modeFor(q);m[k]=(m[k]||0)+1});return m},snapshot:()=>JSON.parse(JSON.stringify(state.interactionEngine||{}))};
+ ensure710();try{saveState()}catch(e){};setTimeout(()=>{try{updateUI()}catch(e){}},100);
 })();
 </script>
 
-<!-- DEEN v8.6.2 — Lesson Flow Orchestrator -->
-<script id="deen-v862-flow-runtime">
+
+
+<style id="deen-v711-home-declutter-css">
+/* DEEN v7.1.1 — Home Screen Declutter. Learning Path is the hero; dashboard detail moves one level deeper. */
+.restored-tools{display:none!important}
+#v5Return{margin-top:8px!important}
+#v5Return .v680-nba.v711-compact{padding:14px 14px 13px!important;border-radius:22px!important;margin-bottom:8px!important}
+#v5Return .v680-nba.v711-compact .v680-top{align-items:center!important}
+#v5Return .v680-nba.v711-compact .v680-kicker{font-size:7.4px!important;letter-spacing:1.05px!important}
+#v5Return .v680-nba.v711-compact .v680-badge{min-width:48px!important;min-height:26px!important;padding:0 8px!important;font-size:7.8px!important}
+#v5Return .v680-nba.v711-compact h1{font-size:22px!important;line-height:1.08!important;margin:7px 0 4px!important;letter-spacing:-.28px!important}
+#v5Return .v680-nba.v711-compact>p{font-size:10px!important;line-height:1.38!important;margin:0 0 9px!important;color:#b7cdcb!important;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+#v5Return .v680-nba.v711-compact .v680-why,
+#v5Return .v680-nba.v711-compact .v680-soft{display:none!important}
+.v711-progress-row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:1px 0 9px;min-width:0}
+#v5Return .v680-nba.v711-compact .v680-steps{display:flex!important;align-items:center;gap:6px!important;margin:0!important;min-width:0;flex:0 0 auto}
+#v5Return .v680-nba.v711-compact .v680-step{width:24px!important;height:24px!important;min-width:24px!important;border-radius:999px!important;padding:0!important;display:grid!important;place-items:center!important;overflow:visible!important;background:#0a2932!important}
+#v5Return .v680-nba.v711-compact .v680-step:after{display:none!important}
+#v5Return .v680-nba.v711-compact .v680-step span{width:100%!important;height:100%!important;margin:0!important;border-radius:999px!important;font-size:7.5px!important}
+#v5Return .v680-nba.v711-compact .v680-step b,
+#v5Return .v680-nba.v711-compact .v680-step small{display:none!important}
+#v5Return .v680-nba.v711-compact .v680-step.done{border-color:#4e8578!important;background:#123b36!important}
+#v5Return .v680-nba.v711-compact .v680-step.current{border-color:#79dec5!important;box-shadow:0 0 0 2px rgba(121,222,197,.08),0 0 15px rgba(73,218,187,.12)!important}
+.v711-progress-copy{min-width:0;text-align:right;display:flex;flex-direction:column;align-items:flex-end;gap:1px}
+.v711-progress-copy b{font-size:8px;color:#dff4ee;letter-spacing:.15px;white-space:nowrap}
+.v711-progress-copy small{font-size:6.8px;color:#7f9c9e;white-space:nowrap;max-width:150px;overflow:hidden;text-overflow:ellipsis}
+#v5Return .v680-nba.v711-compact .v680-main{min-height:43px!important;border-radius:14px!important;font-size:12.5px!important;font-weight:900!important;line-height:1!important;letter-spacing:.45px!important;-webkit-text-stroke:.16px currentColor!important;text-rendering:geometricPrecision!important;box-shadow:0 4px 0 #0b7b70!important}
+#v5Return .v680-nba.v711-compact .v680-main.gold{box-shadow:0 4px 0 #80651e!important}
+#v5Return .v680-nba.v711-compact .v680-meta{display:flex!important;gap:5px!important;margin-top:8px!important;justify-content:center!important;flex-wrap:nowrap!important}
+#v5Return .v680-nba.v711-compact .v680-meta div{display:flex!important;align-items:center!important;justify-content:center!important;gap:4px!important;flex:1 1 0!important;border:0!important;border-radius:999px!important;background:rgba(7,30,38,.55)!important;padding:5px 6px!important;min-height:25px!important}
+#v5Return .v680-nba.v711-compact .v680-meta b{display:inline!important;font-size:11.5px!important;font-weight:900!important;line-height:1!important;color:#f7fbf8!important;-webkit-text-stroke:.16px currentColor!important}
+#v5Return .v680-nba.v711-compact .v680-meta small{display:inline!important;margin:0!important;font-size:10.5px!important;font-weight:900!important;line-height:1!important;color:#dce7e1!important;-webkit-text-stroke:.16px currentColor!important;overflow:visible!important;text-overflow:clip!important}
+.v622-streak-panel.v711-streak-strip{margin:7px 0 10px!important;padding:0!important;border-radius:16px!important;border:1px solid rgba(255,173,93,.16)!important;background:linear-gradient(180deg,rgba(27,22,18,.95),rgba(11,29,34,.96))!important;box-shadow:0 10px 25px rgba(0,0,0,.12)!important;display:flex!important;align-items:stretch!important;min-height:50px!important;overflow:hidden!important}
+.v711-streak-main{flex:1 1 auto;min-width:0;border:0;background:transparent;color:inherit;display:flex;align-items:center;gap:9px;padding:8px 10px;text-align:left;cursor:pointer}
+.v711-streak-fire{width:31px;height:31px;border-radius:11px;display:grid;place-items:center;flex:0 0 auto;border:1px solid rgba(255,170,88,.22);background:rgba(74,43,23,.45);font-size:15px}
+.v711-streak-copy{min-width:0;display:block;flex:1 1 auto}
+.v711-streak-copy b{display:block;color:#f3e8dd;font-size:10px;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.v711-streak-copy small{display:block;color:#a99387;font-size:7.5px;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.v711-streak-arrow{color:#c3a992;font-size:17px;flex:0 0 auto}
+.v711-currency{flex:0 0 auto;min-width:58px;border:0;border-left:1px solid rgba(255,255,255,.06);background:rgba(8,31,37,.42);color:#e6d39e;font-size:8px;font-weight:900;letter-spacing:.2px;padding:0 9px;cursor:pointer}
+.restored-learn #v5Paths{margin-top:0!important}
+.restored-learn .restored-unit:first-child{margin-top:0!important}
+@media(max-width:390px){
+ #v5Return{margin-top:5px!important}
+ #v5Return .v680-nba.v711-compact{padding:12px 12px 11px!important}
+ #v5Return .v680-nba.v711-compact h1{font-size:20px!important}
+ #v5Return .v680-nba.v711-compact>p{font-size:9.5px!important}
+ #v5Return .v680-nba.v711-compact .v680-step{width:22px!important;height:22px!important;min-width:22px!important}
+ .v711-progress-copy small{max-width:118px}
+ .v711-streak-main{padding:7px 9px}
+ .v711-streak-fire{width:29px;height:29px}
+ .v711-currency{min-width:54px;padding:0 7px}
+}
+@media(prefers-reduced-motion:reduce){.v711-streak-main,.v711-currency,.v711-progress-row{transition:none!important;animation:none!important}}
+html.v5-reduce .v711-streak-main,html.v5-reduce .v711-currency,html.v5-reduce .v711-progress-row{transition:none!important;animation:none!important}
+</style>
+<script id="deen-v711-home-declutter-js">
 (()=>{
- if(window.__deenV862Flow)return;window.__deenV862Flow=true;
- const VERSION='9.9.63-LESSON-FLOW-EVENT-ORCHESTRATOR',BUILD='9963renderlifecycle1';
- const ALIAS={
-  multiple_choice:'mcq',mcq:'mcq',choice:'mcq',
-  card:'card',card_grid:'card',large_card:'card',
-  true_false:'true_false',boolean:'true_false',
-  fill_blank:'fill_blank',missing_item:'fill_blank',progressive_recall:'fill_blank',next_word:'fill_blank',
-  matching:'match',match:'match',
-  build_sequence:'sequence',sequence:'sequence',ordering:'sequence',
-  scenario:'scenario',case:'scenario',
-  error_spotting:'odd_one_out',odd_one_out:'odd_one_out',find_wrong:'odd_one_out',find_incorrect:'odd_one_out',wrong_one:'odd_one_out',spot_error:'odd_one_out',
-  listening_select:'listen_select',listening_meaning:'listen_select',listen_select:'listen_select','listen-and-select':'listen_select',audio_select:'listen_select',audio_choice:'listen_select',
-  pronunciation:'pronunciation',pronounce:'pronunciation',speaking:'pronunciation',repeat_after_me:'pronunciation',speak:'pronunciation'
- };
- const FAMILY={mcq:'choice',card:'choice',true_false:'binary',fill_blank:'construct',match:'connect',sequence:'order',scenario:'application',odd_one_out:'discriminate',listen_select:'audio',pronunciation:'voice'};
- let plans=0,lastPlan=null;
- const rawType=q=>String(q?.type||q?.question_type||q?.activity_type||'').trim().toLowerCase();
- function classify(q){
-  const raw=rawType(q);if(ALIAS[raw])return ALIAS[raw];
-  if(Array.isArray(q?.pairs))return'match';
-  if(Array.isArray(q?.correct_order)||Array.isArray(q?.sequence))return'sequence';
-  if(Array.isArray(q?.options_tr)||Array.isArray(q?.options))return'mcq';
-  return'fill_blank';
- }
- const concept=q=>String(q?.concept_id||q?.knowledgeKey||q?.skill||q?.objective||q?.topic||'').trim();
- function difficulty(q){
-  const d={easy:0,medium:1,hard:2}[String(q?.difficulty||'').toLowerCase()]??1;
-  const c={recognition:0,recall:1,application:2}[String(q?.cognitive_level||'').toLowerCase()]??1;
-  return d*2+c;
- }
- function desiredDifficulty(pos,total){const x=total<=1?0:pos/(total-1);return x<.24?1:x<.7?2.5:4}
- function analyze(items){
-  const types=(items||[]).map(classify),counts={};types.forEach(t=>counts[t]=(counts[t]||0)+1);
-  let immediateRepeats=0,twoBackRepeats=0;for(let i=1;i<types.length;i++){if(types[i]===types[i-1])immediateRepeats++;if(i>1&&types[i]===types[i-2])twoBackRepeats++}
-  const conceptMap=new Map();(items||[]).forEach((q,i)=>{const c=concept(q);if(!c)return;const arr=conceptMap.get(c)||[];arr.push({i,type:types[i]});conceptMap.set(c,arr)});
-  let crossFormatConcepts=0;for(const arr of conceptMap.values())if(arr.length>1&&new Set(arr.map(x=>x.type)).size>1)crossFormatConcepts++;
-  return{count:types.length,uniqueTypes:Object.keys(counts).length,counts,immediateRepeats,twoBackRepeats,trueFalse:counts.true_false||0,crossFormatConcepts,diverse:immediateRepeats===0&&Object.keys(counts).length>=Math.min(types.length,5)};
- }
- function plan(items,opts={}){
-  const src=Array.isArray(items)?items.filter(Boolean):[];if(src.length<2)return[...src];
-  const pool=src.map((q,i)=>({q,i,type:classify(q),family:FAMILY[classify(q)]||'other',concept:concept(q),difficulty:difficulty(q)}));
-  const out=[],lastConceptPos=new Map(),conceptTypes=new Map(),typeUse={};
-  while(pool.length){
-   const pos=out.length,total=src.length,last=out.at(-1),prev=out.at(-2);
-   let candidates=[...pool];
-   const noImmediate=candidates.filter(x=>!last||x.type!==last.type);if(noImmediate.length)candidates=noImmediate;
-   const noTwoBack=candidates.filter(x=>!prev||x.type!==prev.type);if(noTwoBack.length)candidates=noTwoBack;
-   const spacedConcept=candidates.filter(x=>!x.concept||!lastConceptPos.has(x.concept)||pos-lastConceptPos.get(x.concept)>=3);if(spacedConcept.length)candidates=spacedConcept;
-   const target=desiredDifficulty(pos,total);
-   candidates.sort((a,b)=>{
-    const score=x=>{
-     let s=0;
-     s-=Math.abs(x.difficulty-target)*.58;
-     s-=Number(typeUse[x.type]||0)*.34;
-     if(!typeUse[x.type])s+=1.35;
-     if(last&&x.family!==last.family)s+=.38;
-     if(pos===0&&['card','match','fill_blank','mcq'].includes(x.type))s+=.45;
-     if(pos>=Math.max(1,total-2)&&['scenario','odd_one_out','sequence'].includes(x.type))s+=.72;
-     if(x.type==='true_false'&&pos>=Math.max(1,total-2))s-=.9;
-     if(x.concept&&lastConceptPos.has(x.concept)){
-      const gap=pos-lastConceptPos.get(x.concept),seenTypes=conceptTypes.get(x.concept)||new Set();
-      if(gap>=3&&gap<=5&&!seenTypes.has(x.type))s+=.95;
-      if(gap<3)s-=2.2;
-     }
-     s-=Math.abs(x.i-pos)*.018;
-     return s;
-    };
-    return score(b)-score(a)||a.i-b.i;
-   });
-   const pick=candidates[0]||pool[0];out.push(pick);typeUse[pick.type]=(typeUse[pick.type]||0)+1;
-   if(pick.concept){lastConceptPos.set(pick.concept,pos);const set=conceptTypes.get(pick.concept)||new Set();set.add(pick.type);conceptTypes.set(pick.concept,set)}
-   pool.splice(pool.indexOf(pick),1);
+  if(window.__deenV711HomeDeclutterApplied)return;window.__deenV711HomeDeclutterApplied=true;
+  const VERSION='7.1.1';
+  window.DEEN_RELEASE_VERSION=VERSION;window.DEEN_HOME_DECLUTTER_VERSION=VERSION;document.title='DEEN v7.1.1 — Home Screen Declutter';
+  const esc711=s=>String(s??'').replace(/[&<>\"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','\"':'&quot;',"'":'&#39;'}[c]));
+  function milestone(n){const list=[3,7,14,30,50,100];return list.find(x=>n<x)||(Math.ceil((n+1)/25)*25)}
+  function compactNBA(){
+    const card=document.querySelector('#v5Return .v680-nba');if(!card)return false;card.classList.add('v711-compact');
+    card.querySelector('.v680-why')?.remove();card.querySelector('.v680-soft')?.remove();
+    const steps=card.querySelector('.v680-steps');
+    if(steps&&!steps.closest('.v711-progress-row')){
+      const items=[...steps.querySelectorAll('.v680-step')],done=items.filter(x=>x.classList.contains('done')).length,total=items.length;
+      const cur=items.find(x=>x.classList.contains('current'));
+      const curLabel=cur?.querySelector('b')?.textContent?.trim()||((done>=total&&total)?'Tamamlandı':'Sıradaki adım');
+      const row=document.createElement('div');row.className='v711-progress-row';
+      const copy=document.createElement('div');copy.className='v711-progress-copy';copy.innerHTML=`<b>${done}/${total} · ${esc711(curLabel)}</b><small>Bugünkü yolculuk</small>`;
+      steps.before(row);row.append(steps,copy);
+    }
+    const meta=card.querySelector('.v680-meta');if(meta){
+      const labels=['Görev','Haftalık','Tekrar'];
+      [...meta.children].forEach((x,i)=>{
+        const b=x.querySelector('b'),sm=x.querySelector('small');
+        if(b){
+          b.style.setProperty('font-family','var(--deen-font-ui)','important');
+          b.style.setProperty('font-size','11.5px','important');
+          b.style.setProperty('font-weight','900','important');
+          b.style.setProperty('line-height','1','important');
+          b.style.setProperty('color','#f7fbf8','important');
+          b.style.setProperty('-webkit-text-stroke','.16px currentColor','important');
+        }
+        if(sm){
+          sm.textContent=labels[i]||sm.textContent;
+          sm.style.setProperty('font-family','var(--deen-font-ui)','important');
+          sm.style.setProperty('font-size','10.5px','important');
+          sm.style.setProperty('font-weight','900','important');
+          sm.style.setProperty('line-height','1','important');
+          sm.style.setProperty('color','#dce7e1','important');
+          sm.style.setProperty('-webkit-text-stroke','.16px currentColor','important');
+        }
+      });
+      meta.dataset.deenMetaTypography='bold';
+    }
+    return true;
   }
-  return out.map(x=>x.q);
- }
- function getSession(){let s=null;try{s=session}catch(_){try{s=window.session}catch(__){}}return s}
- function prepareSession(){
-  const s=getSession();
-  if(!s||!Array.isArray(s.questions)||s.questions.length<2||s.index!==0||s.__v862Planned)return false;
-  const before=analyze(s.questions),ordered=plan(s.questions,{final:!!s.final,review:!!s.review,macro:!!s.macroStage});
-  s.questions.splice(0,s.questions.length,...ordered);s.__v862Planned=true;
-  const after=analyze(s.questions);s.questionFlow={version:VERSION,build:BUILD,before,after,types:s.questions.map(classify)};
-  lastPlan={stage:s.stage?.id||'',lessonNo:s.lessonNo||null,final:!!s.final,review:!!s.review,before,after,types:[...s.questionFlow.types],at:Date.now()};plans++;
-  try{document.documentElement.dataset.deenQuestionFlow='ready';document.dispatchEvent(new CustomEvent('deen:flow:planned',{detail:{version:VERSION,...lastPlan}}))}catch(_){}
-  return true;
- }
- function onBeforeRender(){prepareSession()}
- document.addEventListener('deen:question-rendering',onBeforeRender);
- window.DEEN_LESSON_ORCHESTRATOR={version:VERSION,build:BUILD,classify,plan,analyze,prepareSession,check:()=>({version:VERSION,build:BUILD,ready:true,plans,lastPlan,eventDriven:true})};
- document.documentElement.dataset.deenLessonOrchestrator='ready';
+  function compactStreak(){
+    const panel=document.getElementById('v622StreakPanel');if(!panel)return false;
+    const m=state?.streakMeta||{},current=Number(m.currentStreak??state?.streak??0)||0,next=milestone(current),currency=Number(state?.currency)||0;
+    panel.className='v622-streak-panel v711-streak-strip';
+    panel.innerHTML=`<button class="v711-streak-main" type="button" aria-label="Seri detayları"><span class="v711-streak-fire">♨</span><span class="v711-streak-copy"><b>${current} günlük seri</b><small>Sonraki ödül ${next} gün</small></span><span class="v711-streak-arrow">›</span></button><button class="v711-currency" type="button" aria-label="Pırıltı mağazası">◇ ${currency}</button>`;
+    panel.querySelector('.v711-streak-main').onclick=()=>typeof streakPanel==='function'&&streakPanel();
+    panel.querySelector('.v711-currency').onclick=()=>typeof storePanel==='function'&&storePanel();
+    return true;
+  }
+  function cleanHome(){
+    try{compactNBA();compactStreak();const tools=document.querySelector('.restored-tools');if(tools)tools.setAttribute('aria-hidden','true')}catch(e){console.warn('V7.1.1 home declutter',e)}
+  }
+  document.addEventListener('deen:ui-updated',()=>queueMicrotask(cleanHome));
+  document.addEventListener('deen:return-card-rendered',()=>queueMicrotask(cleanHome));
+  document.addEventListener('deen:profile-rendered',()=>{try{const f=document.querySelector('#profileScreenBody .v5-footer-note');if(f)f.innerHTML='DEEN 7.1.1 · Home Screen Declutter<br>XP ve Pırıltı öğrenmeyi oyunlaştırır; ibadet puanlanmaz. Dinî içerikler uzman incelemesi bekler.'}catch(e){}});
+  window.DEEN_HOME_DECLUTTER_QA={version:VERSION,summary:()=>({compactNBA:!!document.querySelector('#v5Return .v680-nba.v711-compact'),streakStrip:!!document.querySelector('#v622StreakPanel.v711-streak-strip'),floatingCurrencyHidden:getComputedStyle(document.querySelector('.restored-tools')||document.body).display==='none',mainCTA:document.querySelectorAll('#v5Return .v680-main').length,metaChips:document.querySelectorAll('#v5Return .v680-meta>div').length,unitTop:Math.round(document.querySelector('#v5Paths .restored-unit')?.getBoundingClientRect().top||0),homeBottom:Math.round(document.querySelector('#v622StreakPanel')?.getBoundingClientRect().bottom||0)})};
+  cleanHome();setTimeout(cleanHome,50);setTimeout(cleanHome,180);
 })();
 </script>
 
-<!-- DEEN v8.6.3 — Question Coverage Audit -->
-<script id="deen-v863-coverage-runtime">/* deen-v863-coverage-runtime: retired in Faz 4. This question coverage audit (DEEN_QUESTION_COVERAGE) scanned the whole
-   bank five times at start-up and again from twelve other blocks. Nothing read its result (no block, style or test); it
-   only set a data attribute and fired an event nobody listened to. Callers use optional chaining
-   (window.DEEN_QUESTION_COVERAGE?.scan?.()), so they now do nothing. See #95 for the start-up measurement. */
-</script>
 
-<!-- DEEN v8.6.4 — U01 S03 Content Enrichment -->
-<script id="deen-v864-u01-s03-runtime">
+<style id="deen-v767-avatar-filters-css">
+#v765AvatarOverlay[data-v767='1'] .v767-quickbar{display:grid;gap:10px;margin:10px 0 14px}
+#v765AvatarOverlay[data-v767='1'] .v767-switch{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+#v765AvatarOverlay[data-v767='1'] .v767-switch button{min-height:40px;border-radius:999px;border:1px solid #28515b;background:#0f2630;color:#bcd0d4;font-size:12px;font-weight:900;letter-spacing:.3px}
+#v765AvatarOverlay[data-v767='1'] .v767-switch button.active{background:linear-gradient(180deg,#3cf0d1,#17bea9);border-color:#93ead7;color:#072124;box-shadow:0 3px 0 #0d7d73}
+#v765AvatarOverlay[data-v767='1'] .v767-filters{display:flex;gap:8px;overflow-x:auto;padding-bottom:2px;scrollbar-width:none}
+#v765AvatarOverlay[data-v767='1'] .v767-filters::-webkit-scrollbar{display:none}
+#v765AvatarOverlay[data-v767='1'] .v767-filters button{flex:0 0 auto;display:inline-flex;align-items:center;gap:6px;min-height:34px;padding:0 10px;border-radius:999px;border:1px solid #274a54;background:#102831;color:#a8bdc3;font-size:10px;font-weight:900;letter-spacing:.3px}
+#v765AvatarOverlay[data-v767='1'] .v767-filters button span{display:inline-grid;place-items:center;min-width:18px;height:18px;padding:0 5px;border-radius:999px;background:#173844;color:#d6ece7;font-size:9px}
+#v765AvatarOverlay[data-v767='1'] .v767-filters button.active{background:#163a43;color:#e8f5f2;border-color:#7bd9c7}
+#v765AvatarOverlay[data-v767='1'] .v767-filters button.active span{background:#8de1cf;color:#09302a}
+#v765AvatarOverlay[data-v767='1'] .v767-empty{padding:18px 14px;border:1px dashed #345963;border-radius:18px;background:#0d2128;text-align:center;display:grid;gap:8px;color:#cfe0e2}
+#v765AvatarOverlay[data-v767='1'] .v767-empty b{font-size:14px}
+#v765AvatarOverlay[data-v767='1'] .v767-empty small{font-size:11px;color:#9eb4ba}
+#v765AvatarOverlay[data-v767='1'] .v767-clear{min-height:38px;border-radius:12px;border:1px solid #83dfcd;background:#10353a;color:#dffaf3;font-size:11px;font-weight:900}
+#v765AvatarOverlay[data-v767='1'] .v766-summary{flex-wrap:wrap}
+</style>
+
+
+<style id="deen-v768-slots-favorites-css">
+#v765AvatarOverlay[data-v768='1'] .v768-slots{margin:10px 14px 12px;padding:12px;border:1px solid #2b4b55;border-radius:20px;background:linear-gradient(180deg,#0f2932,#0b2028);display:grid;gap:9px}
+#v765AvatarOverlay[data-v768='1'] .v768-slots-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+#v765AvatarOverlay[data-v768='1'] .v768-slots-head b{display:block;font-size:13px}.v768-slots-head small{display:block;margin-top:3px;color:#90a8ae;font-size:9px;line-height:1.35}.v768-slots-head>span{flex:0 0 auto;padding:6px 8px;border-radius:999px;background:#19353d;border:1px solid #31525b;color:#e9d18d;font-size:9px;font-weight:900}
+#v765AvatarOverlay[data-v768='1'] .v768-slot{display:grid;grid-template-columns:52px 1fr auto;gap:9px;align-items:center;padding:8px;border:1px solid #284851;border-radius:15px;background:#0d242c;min-width:0}
+#v765AvatarOverlay[data-v768='1'] .v768-slot-preview{width:52px;height:52px;border:1px solid #31545d;border-radius:13px;background:#15323b;overflow:hidden;padding:0;display:grid;place-items:center;color:#91aaaF;font-size:22px}
+#v765AvatarOverlay[data-v768='1'] .v768-slot-preview svg{width:54px;height:70px;transform:translateY(8px)}
+#v765AvatarOverlay[data-v768='1'] .v768-slot-meta{min-width:0}.v768-slot-meta b{display:block;font-size:11px}.v768-slot-meta small{display:block;font-size:8px;color:#8ea6ac;margin-top:2px}.v768-slot-flags{display:flex;gap:4px;margin-top:4px}.v768-slot-flags span{font-size:7px;font-weight:900;padding:3px 5px;border-radius:999px;background:#174139;color:#97ead5}
+#v765AvatarOverlay[data-v768='1'] .v768-slot-actions{display:flex;gap:4px;align-items:center;justify-content:flex-end;flex-wrap:wrap}.v768-slot-actions button{min-height:28px;border:1px solid #31515a;background:#102b34;color:#b9cdd1;border-radius:9px;padding:0 7px;font-size:7.5px;font-weight:900}.v768-slot-actions button.active{background:#1b493f;border-color:#72d8bf;color:#e9fff8}.v768-slot-actions button.danger{color:#eeb3b3}
+#v765AvatarOverlay[data-v768='1'] .v765-opt{position:relative;overflow:visible}
+#v765AvatarOverlay[data-v768='1'] .v768-fav{position:absolute;right:5px;top:5px;z-index:4;width:28px;height:28px;min-height:28px;padding:0;border-radius:999px;border:1px solid rgba(223,197,143,.25);background:#10262ee8;color:#a9bac0;font-size:16px;line-height:1;display:grid;place-items:center;box-shadow:0 4px 12px rgba(0,0,0,.18)}
+#v765AvatarOverlay[data-v768='1'] .v768-fav.active{background:#51401d;color:#f4d878;border-color:#d9b95e}
+#v765AvatarOverlay[data-v768='1'] .v767-filters button[data-filter='favorites']{color:#e4c878}
+#v765AvatarOverlay[data-v768='1'] .v767-filters button[data-filter='favorites'].active{background:#4a3c1c;border-color:#d5b75f;color:#ffe59b}
+@media(max-width:390px){#v765AvatarOverlay[data-v768='1'] .v768-slot{grid-template-columns:46px 1fr}.v768-slot-actions{grid-column:1/-1;justify-content:flex-start!important}.v768-slot-preview{width:46px!important;height:46px!important}}
+</style>
+
+
+<!-- DEEN v7.7.5 — Dünyam canonical avatar + freeze guard -->
+<style id="deen-v992-compact-intro-css">
+#v5Sheet .deen-compact-intro{padding:0 0 2px}
+#v5Sheet .deen-compact-meta{color:#9dbdb9;font-size:11px;font-weight:800;letter-spacing:1.1px;margin-top:3px}
+#v5Sheet .deen-compact-summary{color:#d5e5e3;font-size:15px;line-height:1.5;margin:12px 0 4px}
+#v5Sheet .deen-compact-note{color:#bed0ce;font-size:13px;line-height:1.45;margin:14px 0 2px}
+#v5Sheet .deen-compact-intro .v5-primary{width:100%;min-height:50px;margin:20px 0 0}
+#v5Sheet:has(.deen-compact-intro) h2{font-size:23px;line-height:1.22;margin:12px 0 18px}
+@media(max-width:360px){#v5Sheet .deen-compact-summary{font-size:14px}#v5Sheet:has(.deen-compact-intro) h2{font-size:21px}}
+</style>
+<style id="deen-v993-stage-intro-css">
+#v5Sheet.deen-intro-dialog{position:fixed;inset:0;margin:auto;width:min(432px,calc(100vw - 26px));max-width:none;max-height:calc(100dvh - 26px);padding:0;overflow:auto;border:1.5px solid #ae74d3;border-radius:28px;background:radial-gradient(circle at 50% 21%,#183040 0%,#102832 40%,#0b202b 100%);box-shadow:0 0 0 5px rgba(170,87,213,.08),0 0 36px rgba(169,81,214,.5),0 22px 85px rgba(0,0,0,.7);animation:deenIntroIn .24s ease-out;scrollbar-width:thin}
+#v5Sheet.deen-intro-dialog .v5-sheet-head,#v5Sheet.deen-intro-dialog #v5SheetTitle{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
+#v5Sheet.deen-intro-dialog #v5SheetBody{padding:0}
+#v5Sheet .deen-stage-intro{position:relative;padding:20px 26px 27px;text-align:center;isolation:isolate;overflow:hidden}
+#v5Sheet .deen-stage-intro::before{content:"";position:absolute;z-index:-1;width:220px;height:190px;left:50%;top:35px;transform:translateX(-50%);border-radius:50%;background:radial-gradient(circle,color-mix(in srgb,var(--deen-intro-accent) 23%,transparent),transparent 70%);pointer-events:none}
+#v5Sheet .deen-intro-back{display:inline-flex;align-items:center;gap:8px;float:left;border:0;background:transparent;color:#ecdef8;font-size:14px;font-weight:750;min-height:38px;padding:0 5px;text-shadow:0 0 12px #a261c7}
+#v5Sheet .deen-intro-back span{font-size:24px;line-height:1}
+#v5Sheet .deen-intro-art{clear:both;position:relative;width:104px;height:104px;display:grid;place-items:center;margin:20px auto 14px;color:var(--deen-intro-soft)}
+#v5Sheet .deen-intro-halo{position:absolute;inset:9px;border:1.5px solid color-mix(in srgb,var(--deen-intro-accent) 60%,white);border-radius:28px;transform:rotate(45deg);box-shadow:0 0 24px color-mix(in srgb,var(--deen-intro-accent) 34%,transparent),inset 0 0 19px color-mix(in srgb,var(--deen-intro-accent) 18%,transparent)}
+#v5Sheet .deen-intro-art svg{position:relative;width:58px;height:58px;filter:drop-shadow(0 0 13px var(--deen-intro-accent))}
+#v5Sheet .deen-intro-spark{position:absolute;font-size:10px;font-style:normal;color:#efd0ff;text-shadow:0 0 10px #d692fb}
+#v5Sheet .deen-intro-spark.one{top:2px;right:3px}#v5Sheet .deen-intro-spark.two{bottom:6px;left:1px;font-size:7px}
+#v5Sheet .deen-intro-kicker{font-size:10px;line-height:1.4;letter-spacing:1.05px;font-weight:850;color:var(--deen-intro-soft);text-transform:uppercase}
+#v5Sheet .deen-intro-title{font-size:clamp(22px,6vw,28px);line-height:1.2;letter-spacing:-.4px;font-weight:850;color:#f6e7ff;text-shadow:0 0 16px rgba(196,109,237,.56);margin:10px 0 10px}
+#v5Sheet .deen-intro-desc{color:#e2e9ed;font-size:14px;line-height:1.5;margin:0 auto 18px;max-width:340px}
+#v5Sheet .deen-intro-goal{display:flex;align-items:flex-start;gap:12px;text-align:left;border:1px solid rgba(122,189,191,.31);border-radius:18px;background:rgba(5,30,39,.65);padding:12px 13px;min-height:60px}
+#v5Sheet .deen-intro-goal span{flex:none;color:var(--deen-intro-soft);font-size:9px;font-weight:850;letter-spacing:.8px;margin-top:3px}
+#v5Sheet .deen-intro-goal b{color:#eef5f3;font-size:12px;line-height:1.38;font-weight:650}
+#v5Sheet .deen-intro-reward{display:inline-flex;align-items:center;gap:7px;margin:17px auto 0;color:#efdfb4;font-size:12px;font-weight:850;letter-spacing:.5px}
+#v5Sheet .deen-intro-reward span{color:#ead394;font-size:18px}
+#v5Sheet .deen-stage-intro .v5-primary{display:block;width:100%;min-height:56px;margin:16px 0 0;border:1px solid #e4a5ff;border-radius:18px;background:linear-gradient(110deg,#9021dc,#bc35ed 58%,#9c22d9);box-shadow:inset 0 1px rgba(255,255,255,.3),0 0 0 4px rgba(184,77,226,.1),0 0 25px rgba(178,61,235,.65);color:#fff;font-size:16px;font-weight:900;letter-spacing:.2px;text-shadow:0 1px 4px rgba(49,0,69,.6)}
+#v5Sheet .deen-intro-status{border:1px solid rgba(160,175,182,.3);background:rgba(6,31,39,.65);border-radius:14px;padding:12px;color:#dee5e9;font-size:13px;line-height:1.45;margin:17px 0 0}
+@keyframes deenIntroIn{from{opacity:0;transform:translateY(12px) scale(.98)}to{opacity:1;transform:translateY(0) scale(1)}}
+@media(max-height:680px){#v5Sheet .deen-stage-intro{padding:14px 20px 18px}#v5Sheet .deen-intro-art{width:76px;height:76px;margin:8px auto 9px}#v5Sheet .deen-intro-art svg{width:42px;height:42px}#v5Sheet .deen-intro-halo{inset:7px;border-radius:21px}#v5Sheet .deen-intro-desc{margin-bottom:12px}#v5Sheet .deen-intro-reward{margin-top:10px}#v5Sheet .deen-stage-intro .v5-primary{min-height:50px;margin-top:11px}}
+@media(prefers-reduced-motion:reduce){#v5Sheet.deen-intro-dialog{animation:none}}
+</style>
+<!-- deen-v993-release-guard retired: DEEN_BOOT owns build identity. -->
+</body></html>
+
+<style id="deen-v730-playful-learning-css">
+/* DEEN v7.3 — Playful Learning U01 pilot. The learning interaction is playful; worship itself is not scored. */
+.question-frame.v730-playful{--p:#71dfc4;--p2:#d8be75;--p3:#9d95ef;background:radial-gradient(circle at 92% 2%,rgba(113,223,196,.12),transparent 28%),linear-gradient(180deg,#0b2832 0%,#081f29 100%);border-color:rgba(88,177,164,.34)!important;padding-top:18px!important}
+.question-frame.v730-playful .question-ornament{opacity:.3}
+.question-frame.v730-playful #questionIcon{display:none!important}
+.question-frame.v730-playful #qStage{display:block!important;width:100%!important;font-size:8px!important;color:#77989f!important;letter-spacing:1.15px!important;margin:0 0 6px!important;text-align:center!important}
+.question-frame.v730-playful #qMeta{display:flex!important;align-items:center;gap:5px;width:max-content!important;max-width:100%!important;margin:0 auto 9px!important;padding:5px 8px!important;border:1px solid rgba(125,214,194,.22);border-radius:999px;background:rgba(14,59,65,.5);font-size:7px!important;letter-spacing:.8px!important;color:#a8e6d7!important}
+.v730-presenter{display:grid;grid-template-columns:78px minmax(0,1fr);gap:10px;align-items:end;margin:0 0 10px;position:relative}
+.v730-avatar-wrap{height:86px;display:flex;align-items:flex-end;justify-content:center;position:relative}
+.v730-avatar-wrap:after{content:'';position:absolute;left:10px;right:10px;bottom:0;height:16px;border-radius:50%;background:rgba(0,0,0,.22);filter:blur(7px)}
+.v730-avatar{width:74px;height:82px;position:relative;z-index:1;filter:drop-shadow(0 8px 9px rgba(0,0,0,.2));transform-origin:50% 90%}
+.v730-avatar svg{display:block;width:100%;height:100%;overflow:visible}
+.v730-bubble{position:relative;min-height:68px;border:1px solid rgba(131,199,190,.3);border-radius:18px 18px 18px 7px;background:linear-gradient(180deg,rgba(25,65,72,.96),rgba(15,48,57,.98));padding:11px 12px 10px;box-shadow:0 8px 22px rgba(0,0,0,.12)}
+.v730-bubble:before{content:'';position:absolute;left:-8px;bottom:12px;width:15px;height:15px;background:#10343d;border-left:1px solid rgba(131,199,190,.3);border-bottom:1px solid rgba(131,199,190,.3);transform:rotate(45deg);border-radius:0 0 0 4px}
+.v730-speaker{display:block;font-size:7px;letter-spacing:1px;font-weight:950;color:#efcc7c;margin-bottom:4px;text-transform:uppercase}
+.v730-line{display:block;font-size:12px;line-height:1.38;font-weight:740;color:#edf8f6}
+.question-frame.v730-playful #questionText{font-family:inherit!important;font-size:clamp(18px,5.1vw,23px)!important;line-height:1.17!important;text-align:left!important;letter-spacing:-.25px!important;margin:6px 0 7px!important;max-width:none!important;color:#fff!important}
+.question-frame.v730-playful #qType{font-size:9px!important;line-height:1.4!important;color:#91adb3!important;text-align:left!important;margin:0 0 12px!important}
+.question-frame.v730-playful #answerArea{gap:9px!important}
+.question-frame.v730-playful .options,.question-frame.v730-playful .v710-decisions,.question-frame.v730-playful .v710-clues{gap:8px!important}
+.question-frame.v730-playful .option,.question-frame.v730-playful .v710-decision,.question-frame.v730-playful .v710-clue,.question-frame.v730-playful .fill-choice{border-radius:16px!important;border-color:rgba(99,147,156,.36)!important;background:linear-gradient(180deg,rgba(21,59,69,.98),rgba(13,43,52,.98))!important;min-height:54px!important;box-shadow:0 3px 0 rgba(4,24,30,.65)!important}
+.question-frame.v730-playful .option:nth-child(2n),.question-frame.v730-playful .v710-decision:nth-child(2n){background:linear-gradient(180deg,rgba(38,54,75,.96),rgba(25,42,61,.98))!important;border-color:rgba(142,148,220,.28)!important}
+.question-frame.v730-playful .option.selected,.question-frame.v730-playful .v710-decision.selected,.question-frame.v730-playful .v710-clue.selected,.question-frame.v730-playful .fill-choice.selected{border-color:#76ddc1!important;background:linear-gradient(180deg,#1d5b53,#174a46)!important;transform:translateY(-1px)}
+.question-frame.v730-playful .option-label,.question-frame.v730-playful .v710-decision,.question-frame.v730-playful .v710-clue{font-size:12px!important;line-height:1.3!important;font-weight:760!important}
+.question-frame.v730-playful .option-badge,.question-frame.v730-playful .fill-choice-badge{display:none!important}
+.question-frame.v730-playful .template-action{border-radius:15px!important;min-height:48px!important;font-size:9px!important;letter-spacing:.8px!important;background:linear-gradient(180deg,#64e1c1,#2ebda9)!important;color:#042a2d!important;box-shadow:0 4px 0 #0b796f!important}
+.question-frame.v730-playful .template-action:disabled{background:#183d45!important;color:#68868b!important;box-shadow:0 3px 0 #0b272e!important}
+.question-frame.v730-playful .v710-case{border-radius:18px!important;background:radial-gradient(circle at 90% 0,rgba(237,200,115,.12),transparent 35%),#172f35!important}
+.question-frame.v730-playful .v710-story{border-radius:18px!important;background:linear-gradient(180deg,#173a46,#112f3a)!important}
+.question-frame.v730-playful .v710-story-avatar{background:#1b6559!important;color:#dff7ed!important}
+.question-frame.v730-playful .v710-binary button{border-radius:18px!important;min-height:82px!important;font-size:18px!important}
+.question-frame.v730-playful .v710-word-chip{border-radius:15px!important;background:linear-gradient(180deg,#254b58,#193a45)!important;min-height:50px!important}
+.question-frame.v730-playful .v710-match-card{border-radius:15px!important;min-height:58px!important}
+.question-frame.v730-playful .v710-rapid{border-radius:17px!important}
+.question-frame.v730-playful .feedback-box{border-radius:18px!important}
+.question-frame.v730-playful .feedback-box:not(.bad){background:linear-gradient(180deg,rgba(21,75,62,.95),rgba(14,56,49,.98))!important;border-color:rgba(112,222,183,.45)!important}
+.question-frame.v730-playful .feedback-box.bad{background:linear-gradient(180deg,rgba(88,65,37,.92),rgba(58,48,34,.98))!important;border-color:rgba(229,184,102,.45)!important}
+.question-frame.v730-playful .feedback-icon{border-radius:14px!important}
+.v730-feedback-line{display:block;font-size:10px;color:#cdeee4;margin:4px 0 0;font-weight:700}
+.question-frame.v730-playful + .lesson-note{display:none!important}
+.question-frame.v730-playful[data-v710-mode="branch_scenario"] #questionText,.question-frame.v730-playful[data-v710-mode="bug_hunt"] #questionText{font-size:18px!important}
+.v730-playful.v730-correct .v730-avatar{animation:v730yay .44s cubic-bezier(.2,.8,.3,1.25)}
+.v730-playful.v730-wrong .v730-avatar{animation:v730think .4s ease}
+.v730-playful.v730-correct .v730-bubble{border-color:rgba(110,232,188,.56);background:linear-gradient(180deg,rgba(25,87,70,.96),rgba(16,58,51,.98))}
+.v730-playful.v730-wrong .v730-bubble{border-color:rgba(231,189,112,.46);background:linear-gradient(180deg,rgba(74,59,36,.96),rgba(49,44,33,.98))}
+@keyframes v730yay{0%{transform:translateY(0) rotate(0)}45%{transform:translateY(-7px) rotate(-2deg)}100%{transform:translateY(0) rotate(0)}}
+@keyframes v730think{0%,100%{transform:rotate(0)}35%{transform:rotate(-2.5deg)}70%{transform:rotate(2.5deg)}}
+@media(max-width:390px){.v730-presenter{grid-template-columns:66px minmax(0,1fr);gap:8px}.v730-avatar-wrap{height:76px}.v730-avatar{width:64px;height:72px}.v730-bubble{min-height:60px;padding:9px 10px}.v730-line{font-size:10.5px}.question-frame.v730-playful #questionText{font-size:18px!important}.question-frame.v730-playful .option-label,.question-frame.v730-playful .v710-decision,.question-frame.v730-playful .v710-clue{font-size:11px!important}}
+html.v5-reduce .v730-playful .v730-avatar,html.v625-motion-off .v730-playful .v730-avatar{animation:none!important;transition:none!important}
+@media(prefers-reduced-motion:reduce){.v730-playful .v730-avatar{animation:none!important;transition:none!important}}
+</style>
+<script id="deen-v730-playful-learning-js">
 (()=>{
- if(window.__deenV864U01S03)return;window.__deenV864U01S03=true;
- const VERSION='8.6.4-U01-S03-CONTENT-ENRICHMENT',BUILD='864u01s03',TARGET='U01-S03';
- const ITEMS=[
-  {
-   id:'DEEN-U01-S03-015',stage_id:TARGET,unit_id:'U01',type:'fill_blank',question_type:'fill_blank',activity_type:'fill_blank',difficulty:2,
-   topic:'İman, ibadet ve ahlak ilişkisi',concept_id:'u01-triad-relation',
-   question_tr:'İman, ibadet ve ___ birlikte ele alındığında inanç, kulluk ve davranış arasındaki bağ daha açık görülür.',
-   options_tr:['ahlak','soy','şehir','meslek'],fill_choices:['ahlak','soy','şehir','meslek'],correct_answer:'ahlak',
-   explanation_tr:'Bu ünitede iman, ibadet ve ahlak farklı fakat birbiriyle ilişkili alanlar olarak ele alınıyor.',
-   source_reference:'DEEN U01 mevcut kavram çerçevesi',source_evidence_note:'Mevcut U01 soru havuzundaki iman, ibadet ve ahlak ilişkisini farklı bir etkileşim biçimiyle yeniden ölçer.',source_urls:[],
-   terminology_note:'Yeni bir dinî hüküm eklemez; mevcut ünite kavramlarını yeniden ölçer.'
-  },
-  {
-   id:'DEEN-U01-S03-016',stage_id:TARGET,unit_id:'U01',type:'scenario',question_type:'scenario',activity_type:'scenario',difficulty:2,
-   topic:'İman, ibadet ve ahlak ilişkisi',concept_id:'u01-triad-relation',actor_tr:'Mert',
-   question_tr:'Bu düşünceyi en iyi hangi cevap düzeltir?',decision_prompt_tr:'Mert’in düşüncesini en iyi hangi cevap düzeltir?',
-   scenario_tr:'Mert, “İnanç benim içimde; ibadet ve davranışlarımla hiçbir ilgisi yok.” diyor.',
-   options_tr:[
-    'İman, ibadet ve ahlak farklı alanlardır ama birbirleriyle ilişkilidir.',
-    'Sadece davranışlar önemlidir; inanç önemli değildir.',
-    'İbadet yalnızca başkalarının gördüğü davranışlardan oluşur.',
-    'Ahlakın dinî öğrenmeyle hiçbir ilişkisi yoktur.'
-   ],
-   correct_answer:'İman, ibadet ve ahlak farklı alanlardır ama birbirleriyle ilişkilidir.',
-   explanation_tr:'Ünite, iman, ibadet ve ahlakı aynı şey saymadan aralarındaki ilişkiyi kurmayı hedefliyor.',
-   source_reference:'DEEN U01 mevcut kavram çerçevesi',source_evidence_note:'U01-S03 ve U01-S06 içindeki mevcut kavram ilişkilerinin senaryo biçiminde yeniden ölçümüdür.',source_urls:[],
-   terminology_note:'Yeni bir dinî hüküm eklemez; mevcut ünite kavramlarını yeniden ölçer.'
-  },
-  {
-   id:'DEEN-U01-S03-017',stage_id:TARGET,unit_id:'U01',type:'odd_one_out',question_type:'odd_one_out',activity_type:'odd_one_out',difficulty:2,
-   topic:'İslam ve Müslüman kavramları',concept_id:'u01-islam-muslim-relation',
-   question_tr:'Üç ifade bu ünitedeki kavramlarla uyumlu. Hangisi hatalı?',
-   options_tr:[
-    'Kur’an Müslümanlar için temel bir rehberdir.',
-    'Hz. Muhammed Müslümanlar için rehberlik eden peygamberdir.',
-    'Ahlak insanın davranışlarıyla ilgilidir.',
-    'Müslüman olmak belirli bir millete mensup olmayı gerektirir.'
-   ],
-   correct_answer:'Müslüman olmak belirli bir millete mensup olmayı gerektirir.',
-   explanation_tr:'Bu ünitedeki anlatıma göre Müslüman kimliği belirli bir ülke, soy veya millete bağlı değildir.',
-   source_reference:'DEEN U01 mevcut kavram çerçevesi',source_evidence_note:'U01-S01 ve U01-S06 içindeki mevcut Müslüman kimliği anlatımını hata bulma formatında yeniden ölçer.',source_urls:[],
-   terminology_note:'Yeni bir dinî hüküm eklemez; mevcut ünite kavramlarını yeniden ölçer.'
-  },
-  {
-   id:'DEEN-U01-S03-018',stage_id:TARGET,unit_id:'U01',type:'multiple_choice',question_type:'multiple_choice',activity_type:'multiple_choice',difficulty:2,
-   topic:'İslam ve Müslüman kavramları',concept_id:'u01-islam-muslim-relation',
-   question_tr:'İslam ile Müslüman arasındaki ilişkiyi en doğru hangi ifade kurar?',
-   options_tr:[
-    'İslam dinin adıdır; Müslüman İslam’ı benimseyen kişidir.',
-    'İslam bir milletin adıdır; Müslüman o milletten doğan kişidir.',
-    'İslam yalnızca ibadetlerin adıdır; Müslüman yalnızca ibadet sırasında kullanılan bir addır.',
-    'İslam ve Müslüman tamamen aynı kavramdır.'
-   ],
-   correct_answer:'İslam dinin adıdır; Müslüman İslam’ı benimseyen kişidir.',
-   explanation_tr:'Kavramlar bağlantılıdır fakat aynı şeyi ifade etmez: İslam dinin adıdır; Müslüman ise İslam’ı benimseyen kişidir.',
-   source_reference:'DEEN U01 mevcut kavram çerçevesi',source_evidence_note:'U01-S03 içindeki mevcut “İslam ile Müslüman arasındaki bağ” kazanımını ikinci bir formatla yeniden ölçer.',source_urls:[],
-   terminology_note:'Yeni bir dinî hüküm eklemez; mevcut ünite kavramlarını yeniden ölçer.'
-  }
- ];
- let installed=false,added=0,beforeCount=0,afterCount=0,attempts=0;
- function bank(){let q=[];try{if(Array.isArray(QUESTIONS))q=QUESTIONS}catch(_){};if(!q.length&&Array.isArray(window.QUESTIONS))q=window.QUESTIONS;return Array.isArray(q)?q:null}
- function install(){
-  attempts++;const q=bank();if(!q)return false;
-  const targetBefore=q.filter(x=>String(x?.stage_id||x?.stageId||'')===TARGET);beforeCount=targetBefore.length;
-  const ids=new Set(q.map(x=>String(x?.id||'')));
-  ITEMS.forEach(item=>{if(!ids.has(item.id)){q.push({...item,options_tr:Array.isArray(item.options_tr)?[...item.options_tr]:item.options_tr,fill_choices:Array.isArray(item.fill_choices)?[...item.fill_choices]:item.fill_choices,source_urls:Array.isArray(item.source_urls)?[...item.source_urls]:[]});ids.add(item.id);added++}});
-  afterCount=q.filter(x=>String(x?.stage_id||x?.stageId||'')===TARGET).length;installed=true;
-  document.documentElement.dataset.deenU01S03Enrichment='ready';
-  try{document.dispatchEvent(new CustomEvent('deen:content:enriched',{detail:{version:VERSION,build:BUILD,target:TARGET,added,ids:ITEMS.map(x=>x.id)}}))}catch(_){}
-  setTimeout(()=>{try{window.DEEN_QUESTION_COVERAGE?.scan?.()}catch(_){}},0);
-  return true;
- }
- [0,120,420,1000,2200].forEach(ms=>setTimeout(()=>{if(!installed)install()},ms));
- window.DEEN_CONTENT_ENRICHMENT_V864={
-  version:VERSION,build:BUILD,target:TARGET,ids:ITEMS.map(x=>x.id),install,
-  check:()=>({version:VERSION,build:BUILD,ready:installed,target:TARGET,attempts,added,beforeCount,afterCount,formats:['fill_blank','scenario','odd_one_out','mcq'],conceptPairs:['u01-triad-relation','u01-islam-muslim-relation']})
- };
-})();
-</script>
-
-<!-- DEEN v8.6.5 — U01 S04 Content Enrichment -->
-<script id="deen-v865-u01-s04-runtime">
-(()=>{
- if(window.__deenV865U01S04)return;window.__deenV865U01S04=true;
- const VERSION='8.6.5-U01-S04-CONTENT-ENRICHMENT',BUILD='865u01s04',TARGET='U01-S04';
- const ITEMS=[
-  {
-   id:'DEEN-U01-S04-017',stage_id:TARGET,unit_id:'U01',type:'fill_blank',question_type:'fill_blank',activity_type:'fill_blank',difficulty:2,
-   topic:'Dürüstlük ve günlük hayat',concept_id:'u01-daily-honesty',
-   question_tr:'Kasada sana yanlışlıkla fazla para üstü verildi. Onu geri vermek ___ değerine güçlü bir örnektir.',
-   options_tr:['dürüstlük','kabalık','umursamazlık','acelecilik'],fill_choices:['dürüstlük','kabalık','umursamazlık','acelecilik'],correct_answer:'dürüstlük',
-   explanation_tr:'Ünitedeki örnekte fazla para üstünü geri vermek dürüst davranışın günlük hayattaki karşılığı olarak ele alınıyor.',
-   source_reference:'DEEN U01-S04 mevcut içerik',source_evidence_note:'U01-S04-012 içindeki fazla para üstünü geri verme örneğini boşluk doldurma formatında yeniden ölçer.',source_urls:[],
-   terminology_note:'Yeni bir dinî hüküm eklemez; mevcut ünitedeki davranış örneğini farklı formatta ölçer.'
-  },
-  {
-   id:'DEEN-U01-S04-018',stage_id:TARGET,unit_id:'U01',type:'match',question_type:'match',activity_type:'matching',difficulty:2,
-   topic:'Günlük davranış ve değer eşleştirme',concept_id:'u01-values-in-action',
-   question_tr:'Davranışları öne çıkan değerlerle eşleştir.',
-   pairs:[
-    {left:'Fazla para üstünü geri vermek',right:'Dürüstlük'},
-    {left:'Haksız suçlamada sakin ve adil konuşmak',right:'Adalet'},
-    {left:'Yanlış bilgiyi küçümsemeden düzeltmek',right:'Saygı'}
-   ],
-   explanation_tr:'Aynı değer farklı durumlarda davranışa dönüşebilir; burada ünitedeki üç günlük hayat örneği eşleştiriliyor.',
-   source_reference:'DEEN U01-S04 mevcut içerik',source_evidence_note:'U01-S04-012, U01-S04-014 ve U01-S04-016 içindeki örnekleri eşleştirme formatında yeniden ölçer.',source_urls:[],
-   terminology_note:'Değer adları mevcut soru ifadelerinden türetilmiştir; yeni hüküm içermez.'
-  },
-  {
-   id:'DEEN-U01-S04-019',stage_id:TARGET,unit_id:'U01',type:'odd_one_out',question_type:'odd_one_out',activity_type:'odd_one_out',difficulty:2,
-   topic:'Ahlaki sorumluluk',concept_id:'u01-daily-ethics',
-   question_tr:'Üç davranış bu bölümdeki ahlaki sorumluluk anlayışıyla uyumlu. Hangisi uyumlu değildir?',
-   options_tr:[
-    'Hata yaptıktan sonra özür dilemek',
-    'Dedikoduya katılmamak',
-    'Fazla para üstünü geri vermek',
-    'Kimse görmüyorsa yalan söylemenin sorun olmadığını düşünmek'
-   ],
-   correct_answer:'Kimse görmüyorsa yalan söylemenin sorun olmadığını düşünmek',
-   explanation_tr:'Bu bölüm dürüstlük, özür, saygı ve sorumluluk gibi değerlerin yalnızca başkaları görürken değil günlük davranışlarda da önemli olduğunu vurguluyor.',
-   source_reference:'DEEN U01-S04 mevcut içerik',source_evidence_note:'U01-S04-006, U01-S04-010 ve U01-S04-012 içindeki günlük davranış örneklerinden türetilmiş hata bulma etkinliğidir.',source_urls:[],
-   terminology_note:'Yeni bir dinî hüküm eklemez; mevcut ahlak örneklerini karşılaştırır.'
-  },
-  {
-   id:'DEEN-U01-S04-020',stage_id:TARGET,unit_id:'U01',type:'card',question_type:'card',activity_type:'card_choice',difficulty:2,
-   topic:'İbadet ve ahlak ilişkisi',concept_id:'u01-worship-ethics-link',
-   question_tr:'İbadetlerine önem veren biri çevresine karşı da dürüst ve saygılı davranıyor. Bu tablo en iyi neyi gösterir?',
-   options_tr:[
-    'İbadet ile ahlakın günlük hayatta ilişki kurabildiğini',
-    'Ahlakın ibadetle hiçbir ilgisinin olmadığını',
-    'Sadece dışarıdan görünen davranışların önemli olduğunu',
-    'İyi davranışların yalnızca belirli ortamlarda gerekli olduğunu'
-   ],
-   correct_answer:'İbadet ile ahlakın günlük hayatta ilişki kurabildiğini',
-   explanation_tr:'Ünitede ibadet ve ahlak aynı şey sayılmıyor; ancak birbirinden tamamen kopuk da ele alınmıyor.',
-   source_reference:'DEEN U01-S04 mevcut içerik',source_evidence_note:'U01-S04-003, U01-S04-013 ve U01-S04-015 içindeki ibadet-ahlak bağlantısını kart seçim formatında yeniden ölçer.',source_urls:[],
-   terminology_note:'Mevcut ünite çerçevesini yeniden ifade eder; yeni hüküm eklemez.'
-  },
-  {
-   id:'DEEN-U01-S04-021',stage_id:TARGET,unit_id:'U01',type:'multiple_choice',question_type:'multiple_choice',activity_type:'multiple_choice',difficulty:2,
-   topic:'Günlük hayatta ahlak',concept_id:'u01-values-in-action',
-   question_tr:'Bir kişi haksız yere suçlandığında bağırmak yerine sakin ve adil konuşuyor. Burada hangi iki özellik birlikte öne çıkıyor?',
-   options_tr:['Sakinlik ve adalet','Öfke ve acelecilik','Gösteriş ve rekabet','Umursamazlık ve kabalık'],
-   correct_answer:'Sakinlik ve adalet',
-   explanation_tr:'Bölümde aynı durum, tepkiyi kontrol etme ve adil davranma örneği olarak kullanılıyor.',
-   source_reference:'DEEN U01-S04 mevcut içerik',source_evidence_note:'U01-S04-016 içindeki örneği hızlı seçim formatında yeniden ölçer.',source_urls:[],
-   terminology_note:'Mevcut davranış örneğini farklı biçimde ölçer; yeni hüküm eklemez.'
-  },
-  {
-   id:'DEEN-U01-S04-022',stage_id:TARGET,unit_id:'U01',type:'fill_blank',question_type:'fill_blank',activity_type:'fill_blank',difficulty:2,
-   topic:'Saygılı iletişim',concept_id:'u01-values-in-action',
-   question_tr:'Yanlış bir bilgiyi karşıdaki kişiyi küçümsemeden düzeltmek, iletişimde ___ değerini öne çıkarır.',
-   options_tr:['saygı','kabalık','alay','umursamazlık'],fill_choices:['saygı','kabalık','alay','umursamazlık'],correct_answer:'saygı',
-   explanation_tr:'Ünitedeki Selin örneğinde yanlış bilgiyi düzeltirken küçümsememek saygılı bir tutum olarak ele alınıyor.',
-   source_reference:'DEEN U01-S04 mevcut içerik',source_evidence_note:'U01-S04-014 içindeki örneği boşluk doldurma formatında yeniden ölçer.',source_urls:[],
-   terminology_note:'Yeni bir dinî hüküm eklemez; mevcut davranış örneğini farklı formatta ölçer.'
-  }
- ];
- let installed=false,added=0,beforeCount=0,afterCount=0,attempts=0;
- function bank(){let q=[];try{if(Array.isArray(QUESTIONS))q=QUESTIONS}catch(_){};if(!q.length&&Array.isArray(window.QUESTIONS))q=window.QUESTIONS;return Array.isArray(q)?q:null}
- function install(){
-  attempts++;const q=bank();if(!q)return false;
-  beforeCount=q.filter(x=>String(x?.stage_id||x?.stageId||'')===TARGET).length;
-  const ids=new Set(q.map(x=>String(x?.id||'')));
-  ITEMS.forEach(item=>{if(!ids.has(item.id)){q.push({...item,options_tr:Array.isArray(item.options_tr)?[...item.options_tr]:item.options_tr,fill_choices:Array.isArray(item.fill_choices)?[...item.fill_choices]:item.fill_choices,pairs:Array.isArray(item.pairs)?item.pairs.map(p=>({...p})):item.pairs,source_urls:Array.isArray(item.source_urls)?[...item.source_urls]:[]});ids.add(item.id);added++}});
-  afterCount=q.filter(x=>String(x?.stage_id||x?.stageId||'')===TARGET).length;installed=true;
-  document.documentElement.dataset.deenU01S04Enrichment='ready';
-  try{document.dispatchEvent(new CustomEvent('deen:content:enriched',{detail:{version:VERSION,build:BUILD,target:TARGET,added,ids:ITEMS.map(x=>x.id)}}))}catch(_){}
-  setTimeout(()=>{try{window.DEEN_QUESTION_COVERAGE?.scan?.()}catch(_){}},0);
-  return true;
- }
- [0,120,420,1000,2200].forEach(ms=>setTimeout(()=>{if(!installed)install()},ms));
- window.DEEN_CONTENT_ENRICHMENT_V865={
-  version:VERSION,build:BUILD,target:TARGET,ids:ITEMS.map(x=>x.id),install,
-  check:()=>({version:VERSION,build:BUILD,ready:installed,target:TARGET,attempts,added,beforeCount,afterCount,formats:['fill_blank','match','odd_one_out','card','mcq'],concepts:['u01-daily-honesty','u01-values-in-action','u01-daily-ethics','u01-worship-ethics-link']})
- };
-})();
-</script>
-
-<!-- DEEN v8.6.6 — U01 S06 Content Enrichment -->
-<script id="deen-v866-u01-s06-runtime">
-(()=>{
- if(window.__deenV866U01S06)return;window.__deenV866U01S06=true;
- const VERSION='8.6.6-U01-S06-CONTENT-ENRICHMENT',BUILD='866u01s06',TARGET='U01-S06';
- const ITEMS=[
-  {
-   id:'DEEN-U01-S06-013',stage_id:TARGET,unit_id:'U01',type:'fill_blank',question_type:'fill_blank',activity_type:'fill_blank',difficulty:2,
-   topic:'İman, ibadet ve ahlak ilişkisi',concept_id:'u01-s06-faith-worship-ethics',
-   question_tr:'Bu ünitede iman, ibadet ve ___ birbirinden kopuk değil, ilişkili alanlar olarak ele alınır.',
-   options_tr:['ahlak','soy','şehir','meslek'],fill_choices:['ahlak','soy','şehir','meslek'],correct_answer:'ahlak',
-   explanation_tr:'Ünitenin temel çerçevesinde iman, ibadet ve ahlak aynı şey değildir; fakat birbirinden tamamen kopuk da düşünülmez.',
-   source_reference:'DEEN U01-S06 mevcut içerik',source_evidence_note:'U01-S06-004, U01-S06-006 ve U01-S06-012 içindeki iman-ibadet-ahlak ilişkisini boşluk doldurma biçiminde yeniden ölçer.',source_urls:[],
-   terminology_note:'Yeni bir dinî hüküm eklemez; mevcut ünite ilişkisini farklı formatta ölçer.'
-  },
-  {
-   id:'DEEN-U01-S06-014',stage_id:TARGET,unit_id:'U01',type:'card',question_type:'card',activity_type:'card_choice',difficulty:2,
-   topic:'İman, ibadet ve ahlak ilişkisi',concept_id:'u01-s06-faith-worship-ethics',
-   question_tr:'“İnanç zihinde kalır; ibadet ve ahlakla bağlantısı yoktur.” cümlesini en iyi hangi kart düzeltir?',
-   options_tr:[
-    'İman, ibadet ve ahlak ilişki kurabilen alanlardır.',
-    'İman yalnızca sözden ibarettir.',
-    'İbadet sadece başkalarının gördüğü davranışlardır.',
-    'Ahlakın inançla hiçbir ilişkisi yoktur.'
-   ],
-   correct_answer:'İman, ibadet ve ahlak ilişki kurabilen alanlardır.',
-   explanation_tr:'Bölümde bu üç alan eşitlenmeden, aralarındaki bağın fark edilmesi hedefleniyor.',
-   source_reference:'DEEN U01-S06 mevcut içerik',source_evidence_note:'U01-S06-004 ve U01-S06-006 içindeki aynı kazanımı büyük kart seçimiyle yeniden ölçer.',source_urls:[],
-   terminology_note:'Mevcut ünite anlatımını yeniden ifade eder; yeni hüküm eklemez.'
-  },
-  {
-   id:'DEEN-U01-S06-015',stage_id:TARGET,unit_id:'U01',type:'match',question_type:'match',activity_type:'matching',difficulty:2,
-   topic:'Temel rehberlik kavramları',concept_id:'u01-s06-guidance-basics',
-   question_tr:'Kavramları bu ünitedeki rollerine göre eşleştir.',
-   pairs:[
-    {left:'Kur’an',right:'Temel rehber'},
-    {left:'Hz. Muhammed',right:'Peygamber ve örnek rehber'},
-    {left:'İbadet',right:'Kulluk davranışları'},
-    {left:'Ahlak',right:'Davranış ve tutumlar'}
-   ],
-   explanation_tr:'Bu eşleştirme, bölüm boyunca tekrar edilen Kur’an, peygamber, ibadet ve ahlak kavramlarını birlikte hatırlatır.',
-   source_reference:'DEEN U01 mevcut kavram çerçevesi',source_evidence_note:'U01-S06-007, U01-S06-009, U01-S06-011 ve önceki U01 aşamalarındaki mevcut kavram açıklamalarını eşleştirme biçiminde toplar.',source_urls:[],
-   terminology_note:'Yalnızca mevcut kavram rollerini tekrar eder; yeni dinî ayrıntı eklemez.'
-  },
-  {
-   id:'DEEN-U01-S06-016',stage_id:TARGET,unit_id:'U01',type:'odd_one_out',question_type:'odd_one_out',activity_type:'odd_one_out',difficulty:2,
-   topic:'Müslüman kimliği ve rehberlik',concept_id:'u01-s06-guidance-basics',
-   question_tr:'Üç ifade bu ünitedeki bilgilerle uyumlu. Hangisi uyumlu değildir?',
-   options_tr:[
-    'Kur’an Müslümanlar için rehberdir.',
-    'Peygamberin hayatı davranışlar için örnek olabilir.',
-    'Müslüman olmak belirli bir soydan gelmeyi gerektirir.',
-    'İslam günlük hayatla da ilişki kurar.'
-   ],
-   correct_answer:'Müslüman olmak belirli bir soydan gelmeyi gerektirir.',
-   explanation_tr:'Bu ünitede Müslüman kimliğinin belirli bir soy veya millete bağlı olmadığı özellikle vurgulanıyor.',
-   source_reference:'DEEN U01-S06 mevcut içerik',source_evidence_note:'U01-S06-002, U01-S06-005, U01-S06-007 ve U01-S06-009 içindeki mevcut bilgileri hata avı formatında karşılaştırır.',source_urls:[],
-   terminology_note:'Yeni hüküm eklemez; mevcut bölüm ifadelerinden doğru-yanlış ayrımı yaptırır.'
-  },
-  {
-   id:'DEEN-U01-S06-017',stage_id:TARGET,unit_id:'U01',type:'multiple_choice',question_type:'multiple_choice',activity_type:'multiple_choice',difficulty:2,
-   topic:'Kur’an ve günlük rehberlik',concept_id:'u01-s06-guidance-basics',
-   question_tr:'“Kur’an yalnızca geçmiş olayları anlatan bir tarih kitabıdır.” ifadesindeki eksikliği en iyi hangi seçenek açıklar?',
-   options_tr:[
-    'Kur’an aynı zamanda inanç ve yaşam konusunda rehberlik eder.',
-    'Kur’an sadece belirli bir millete hitap eder.',
-    'Kur’an yalnızca ezberlenmek için vardır.',
-    'Kur’an günlük davranışlarla hiçbir bağ kurmaz.'
-   ],
-   correct_answer:'Kur’an aynı zamanda inanç ve yaşam konusunda rehberlik eder.',
-   explanation_tr:'Bölümde Kur’an yalnızca geçmişe ait bilgi olarak değil, Müslümanlar için rehber olarak ele alınıyor.',
-   source_reference:'DEEN U01-S06 mevcut içerik',source_evidence_note:'U01-S06-007 içindeki mevcut kazanımı hızlı seçim formatında yeniden ölçer.',source_urls:[],
-   terminology_note:'Mevcut bölüm içeriğini yeniden ölçer; yeni dinî hüküm eklemez.'
-  }
- ];
- let installed=false,added=0,beforeCount=0,afterCount=0,attempts=0;
- function bank(){let q=[];try{if(Array.isArray(QUESTIONS))q=QUESTIONS}catch(_){};if(!q.length&&Array.isArray(window.QUESTIONS))q=window.QUESTIONS;return Array.isArray(q)?q:null}
- function install(){
-  attempts++;const q=bank();if(!q)return false;
-  beforeCount=q.filter(x=>String(x?.stage_id||x?.stageId||'')===TARGET).length;
-  const ids=new Set(q.map(x=>String(x?.id||'')));
-  ITEMS.forEach(item=>{if(!ids.has(item.id)){q.push({...item,options_tr:Array.isArray(item.options_tr)?[...item.options_tr]:item.options_tr,fill_choices:Array.isArray(item.fill_choices)?[...item.fill_choices]:item.fill_choices,pairs:Array.isArray(item.pairs)?item.pairs.map(p=>({...p})):item.pairs,source_urls:Array.isArray(item.source_urls)?[...item.source_urls]:[]});ids.add(item.id);added++}});
-  afterCount=q.filter(x=>String(x?.stage_id||x?.stageId||'')===TARGET).length;installed=true;
-  document.documentElement.dataset.deenU01S06Enrichment='ready';
-  try{document.dispatchEvent(new CustomEvent('deen:content:enriched',{detail:{version:VERSION,build:BUILD,target:TARGET,added,ids:ITEMS.map(x=>x.id)}}))}catch(_){}
-  setTimeout(()=>{try{window.DEEN_QUESTION_COVERAGE?.scan?.()}catch(_){}},0);
-  return true;
- }
- [0,120,420,1000,2200].forEach(ms=>setTimeout(()=>{if(!installed)install()},ms));
- window.DEEN_CONTENT_ENRICHMENT_V866={
-  version:VERSION,build:BUILD,target:TARGET,ids:ITEMS.map(x=>x.id),install,
-  check:()=>({version:VERSION,build:BUILD,ready:installed,target:TARGET,attempts,added,beforeCount,afterCount,formats:['fill_blank','card','match','odd_one_out','mcq'],conceptPairs:['u01-s06-faith-worship-ethics','u01-s06-guidance-basics']})
- };
-})();
-</script>
-
-<!-- DEEN v8.6.7 — U01 S07 Final Mastery Enrichment -->
-<script id="deen-v867-u01-s07-runtime">
-(()=>{
- if(window.__deenV867U01S07)return;window.__deenV867U01S07=true;
- const VERSION='8.6.7-U01-S07-FINAL-MASTERY',BUILD='867u01s07',TARGET='U01-S07';
- const ITEMS=[
-  {
-   id:'DEEN-U01-S07-015',stage_id:TARGET,unit_id:'U01',type:'fill_blank',question_type:'fill_blank',activity_type:'fill_blank',difficulty:2,
-   topic:'Dürüstlük ve ahlak',concept_id:'u01-final-ethics',
-   question_tr:'Kimse görmese bile doğruyu söylemek ve emanete sahip çıkmak ___ değerini gösterir.',
-   options_tr:['dürüstlük','kabalık','gösteriş','umursamazlık'],fill_choices:['dürüstlük','kabalık','gösteriş','umursamazlık'],correct_answer:'dürüstlük',
-   explanation_tr:'Final bölümündeki “kimse görmese bile dürüst davranmak” vurgusu, ahlakın yalnızca başkaları görürken değil her durumda önemli olduğunu hatırlatır.',
-   source_reference:'DEEN U01-S07 mevcut içerik',source_evidence_note:'U01-S07-002 içindeki görünmeyen durumda dürüstlük kazanımını boşluk doldurma formatında yeniden ölçer.',source_urls:[],
-   terminology_note:'Yeni dinî hüküm eklemez; mevcut ahlak örneğini farklı formatta ölçer.'
-  },
-  {
-   id:'DEEN-U01-S07-016',stage_id:TARGET,unit_id:'U01',type:'match',question_type:'match',activity_type:'matching',difficulty:2,
-   topic:'Ünite temel kavramları',concept_id:'u01-final-core-map',
-   question_tr:'Final kavram haritasını tamamla: kavramları doğru açıklamalarla eşleştir.',
-   pairs:[
-    {left:'İslam',right:'Allah’a teslimiyet ve kulluk merkezli yaşam anlayışı'},
-    {left:'Müslüman',right:'İslam’ı benimseyen kişi'},
-    {left:'Kur’an',right:'Temel rehber'},
-    {left:'Hz. Muhammed',right:'Peygamber ve örnek rehber'}
-   ],
-   explanation_tr:'Bu eşleştirme, ünitenin başından finale kadar tekrar edilen dört temel kavram arasındaki bağı birlikte hatırlatır.',
-   source_reference:'DEEN U01 mevcut kavram çerçevesi',source_evidence_note:'U01-S01, U01-S06 ve U01-S07 içindeki İslam, Müslüman, Kur’an ve peygamber kavramlarını final eşleştirmesinde toplar.',source_urls:[],
-   terminology_note:'Mevcut ünite tanımlarını yeniden düzenler; yeni dinî ayrıntı eklemez.'
-  },
-  {
-   id:'DEEN-U01-S07-017',stage_id:TARGET,unit_id:'U01',type:'scenario',question_type:'scenario',activity_type:'scenario',difficulty:3,
-   topic:'Günlük hayatta dürüstlük',concept_id:'u01-final-ethics',
-   question_tr:'Bir arkadaşın “Kimse görmüyorsa küçük bir yalanın önemi yok.” diyor. Bu ünitedeki anlayışa göre en uygun tepki hangisi?',
-   options_tr:[
-    'Kimse görmese de dürüst davranmaya çalışırım.',
-    'Yakalanmayacaksam yalan söyleyebilirim.',
-    'Sadece büyük yalanlardan kaçınırım.',
-    'Doğruyu söylemek yalnızca kalabalıkta önemlidir.'
-   ],
-   correct_answer:'Kimse görmese de dürüst davranmaya çalışırım.',
-   explanation_tr:'Ünitede dürüstlük, başkalarının görüp görmemesine bağlı bir davranış olarak değil ahlaki bir tutum olarak ele alınıyor.',
-   source_reference:'DEEN U01-S07 mevcut içerik',source_evidence_note:'U01-S07-002 içindeki dürüstlük kazanımını günlük hayat senaryosuna dönüştürür.',source_urls:[],
-   terminology_note:'Yeni dinî hüküm eklemez; mevcut ahlak kazanımını uygulama düzeyinde ölçer.'
-  },
-  {
-   id:'DEEN-U01-S07-018',stage_id:TARGET,unit_id:'U01',type:'odd_one_out',question_type:'odd_one_out',activity_type:'odd_one_out',difficulty:3,
-   topic:'İman, ibadet ve ahlak ilişkisi',concept_id:'u01-final-faith-worship-ethics',
-   question_tr:'Üç ifade bu ünitenin ana fikriyle uyumlu. Hangisi uyumlu değildir?',
-   options_tr:[
-    'İman kalple inanmayı da içerir.',
-    'İbadet kulluk davranışlarıyla ilgilidir.',
-    'Ahlak günlük davranış ve tutumlarla ilgilidir.',
-    'İman, ibadet ve ahlak tamamen kopuk üç ayrı alandır.'
-   ],
-   correct_answer:'İman, ibadet ve ahlak tamamen kopuk üç ayrı alandır.',
-   explanation_tr:'Ünitede bu alanlar aynı şey sayılmıyor; ancak birbirinden tamamen kopuk da ele alınmıyor.',
-   source_reference:'DEEN U01-S07 mevcut içerik',source_evidence_note:'U01-S07-003, U01-S07-005 ve U01-S07-013 içindeki temel ilişkiyi hata avı formatında ölçer.',source_urls:[],
-   terminology_note:'Mevcut ünite ilişkisini karşılaştırır; yeni hüküm eklemez.'
-  },
-  {
-   id:'DEEN-U01-S07-019',stage_id:TARGET,unit_id:'U01',type:'card',question_type:'card',activity_type:'card_choice',difficulty:2,
-   topic:'Kur’an ve ahlak',concept_id:'u01-final-guidance',
-   question_tr:'Kur’an’ın ahlaki rehberliğinin günlük hayata yansımasını en iyi hangi kart anlatır?',
-   options_tr:[
-    'Rehberlik, davranış ve tutumlara da yön verebilir.',
-    'Kur’an ahlakla ilgili hiçbir rehberlik sunmaz.',
-    'Rehberlik yalnızca geçmiş olayları öğrenmek içindir.',
-    'Ahlakın günlük davranışlarla hiçbir ilişkisi yoktur.'
-   ],
-   correct_answer:'Rehberlik, davranış ve tutumlara da yön verebilir.',
-   explanation_tr:'Kur’an’ın rehberliği yalnızca bilgi düzeyinde değil, ahlaki davranış ve tutumları anlamada da yol gösterici bir çerçevede ele alınır.',
-   source_reference:'DEEN U01-S07 mevcut içerik',source_evidence_note:'U01-S07-011 ile near-duplicate oluşturan eski doğru/yanlış ifadesi, aynı kazanımı farklı ve uygulamalı bir kart formatında ölçmek için ayrıştırıldı.',source_urls:[],
-   terminology_note:'Yeni dinî hüküm eklemez; mevcut U01 rehberlik kazanımını farklı formatta ölçer.'
-  },
-  {
-   id:'DEEN-U01-S07-020',stage_id:TARGET,unit_id:'U01',type:'card',question_type:'card',activity_type:'card_choice',difficulty:3,
-   topic:'Ünite genel özeti',concept_id:'u01-final-summary',
-   question_tr:'Üniteyi tek kartla kapat: İslam’ı bu bölümün anlattığı çerçevede en iyi hangi ifade özetler?',
-   options_tr:[
-    'İman, ibadet ve ahlakı birlikte ele alan; Kur’an ve peygamber rehberliğiyle şekillenen bir yaşam anlayışı.',
-    'Sadece belirli ibadetlerden oluşan ve günlük hayatla ilgisi olmayan bir yapı.',
-    'Yalnızca belirli bir millet veya kültüre ait bir gelenek.',
-    'Sadece geçmiş olayları öğrenmeye dayanan bir bilgi alanı.'
-   ],
-   correct_answer:'İman, ibadet ve ahlakı birlikte ele alan; Kur’an ve peygamber rehberliğiyle şekillenen bir yaşam anlayışı.',
-   explanation_tr:'Ünite boyunca İslam; iman, kulluk, ahlak, Kur’an rehberliği ve peygamber örnekliği arasında bağ kuran bütüncül bir çerçevede anlatılıyor.',
-   source_reference:'DEEN U01-S07 mevcut içerik',source_evidence_note:'U01-S07-001, U01-S07-004, U01-S07-007, U01-S07-012, U01-S07-013 ve U01-S07-014 içindeki final özetini tek kart seçiminde birleştirir.',source_urls:[],
-   terminology_note:'Yalnızca mevcut U01 kazanımlarını özetler; yeni dinî hüküm eklemez.'
-  }
- ];
- let installed=false,added=0,beforeCount=0,afterCount=0,attempts=0;
- function bank(){let q=[];try{if(Array.isArray(QUESTIONS))q=QUESTIONS}catch(_){};if(!q.length&&Array.isArray(window.QUESTIONS))q=window.QUESTIONS;return Array.isArray(q)?q:null}
- function install(){
-  attempts++;const q=bank();if(!q)return false;
-  beforeCount=q.filter(x=>String(x?.stage_id||x?.stageId||'')===TARGET).length;
-  const ids=new Set(q.map(x=>String(x?.id||'')));
-  ITEMS.forEach(item=>{if(!ids.has(item.id)){q.push({...item,options_tr:Array.isArray(item.options_tr)?[...item.options_tr]:item.options_tr,fill_choices:Array.isArray(item.fill_choices)?[...item.fill_choices]:item.fill_choices,pairs:Array.isArray(item.pairs)?item.pairs.map(p=>({...p})):item.pairs,source_urls:Array.isArray(item.source_urls)?[...item.source_urls]:[]});ids.add(item.id);added++}});
-  afterCount=q.filter(x=>String(x?.stage_id||x?.stageId||'')===TARGET).length;installed=true;
-  document.documentElement.dataset.deenU01S07Enrichment='ready';
-  try{document.dispatchEvent(new CustomEvent('deen:content:enriched',{detail:{version:VERSION,build:BUILD,target:TARGET,added,ids:ITEMS.map(x=>x.id)}}))}catch(_){}
-  setTimeout(()=>{try{window.DEEN_QUESTION_COVERAGE?.scan?.()}catch(_){}},0);
-  return true;
- }
- [0,120,420,1000,2200].forEach(ms=>setTimeout(()=>{if(!installed)install()},ms));
- window.DEEN_CONTENT_ENRICHMENT_V867={
-  version:VERSION,build:BUILD,target:TARGET,ids:ITEMS.map(x=>x.id),install,
-  check:()=>({version:VERSION,build:BUILD,ready:installed,target:TARGET,attempts,added,beforeCount,afterCount,formats:['fill_blank','match','scenario','odd_one_out','card'],concepts:['u01-final-ethics','u01-final-core-map','u01-final-faith-worship-ethics','u01-final-guidance','u01-final-summary']})
- };
-})();
-</script>
-
-<!-- DEEN v8.6.8 — U01 S02 Content Enrichment -->
-<script id="deen-v868-u01-s02-runtime">
-(()=>{
- if(window.__deenV868U01S02)return;window.__deenV868U01S02=true;
- const VERSION='8.6.8-U01-S02-CONTENT-ENRICHMENT',BUILD='868u01s02',TARGET='U01-S02';
- const BASE_FIX={
-  id:'DEEN-U01-S02-006',
-  question_tr:'Boşluğu tamamla: İbadetin amacı Allah’a ___ ve O’nun rızasını kazanmaktır.',
-  options_tr:['yakınlaşmak','uzaklaşmak','gösteriş yapmak','başkalarını etkilemek'],
-  correct_answer:'yakınlaşmak'
- };
- const ITEMS=[
-  {
-   id:'DEEN-U01-S02-015',stage_id:TARGET,unit_id:'U01',type:'card',question_type:'card',activity_type:'card_choice',difficulty:2,
-   topic:'Müslüman kimliği',concept_id:'u01-s02-muslim-identity',
-   question_tr:'“Müslüman” kelimesini en doğru anlatan kart hangisi?',
-   options_tr:[
-    'İslam’ı benimseyen kişi',
-    'Belirli bir ülkede doğan kişi',
-    'Sadece Arapça konuşan kişi',
-    'Yalnızca belirli bir kültüre ait kişi'
-   ],
-   correct_answer:'İslam’ı benimseyen kişi',
-   explanation_tr:'Bu ünitede Müslüman kimliği bir ülke, dil veya millete değil İslam’ı benimsemeye bağlanıyor.',
-   source_reference:'DEEN U01-S02 mevcut içerik',source_evidence_note:'U01-S02-001 ve U01-S02-005 içindeki Müslüman kavramını kart seçim formatında yeniden ölçer.',source_urls:[],
-   terminology_note:'Yeni bir dinî hüküm eklemez; mevcut kavram tanımını farklı formatta ölçer.'
-  },
-  {
-   id:'DEEN-U01-S02-016',stage_id:TARGET,unit_id:'U01',type:'scenario',question_type:'scenario',activity_type:'scenario',difficulty:2,
-   topic:'Müslüman kimliği',concept_id:'u01-s02-muslim-identity',
-   question_tr:'Bir arkadaşın “Müslüman olmak için belli bir milletten gelmek gerekir.” diyor. Bu ünitedeki bilgiye göre en uygun cevap hangisi?',
-   options_tr:[
-    'Hayır; İslam’ı benimsemek belirli bir millete bağlı değildir.',
-    'Evet; Müslümanlık yalnızca tek bir millete aittir.',
-    'Sadece aynı dili konuşanlar Müslüman olabilir.',
-    'Müslümanlık yalnızca doğum yerine göre belirlenir.'
-   ],
-   correct_answer:'Hayır; İslam’ı benimsemek belirli bir millete bağlı değildir.',
-   explanation_tr:'Ünitenin temel çerçevesinde Müslüman kimliği belirli bir soy, ülke veya millet şartına bağlanmıyor.',
-   source_reference:'DEEN U01 mevcut içerik',source_evidence_note:'U01-S02-001 ve U01-S02-005 kavramını U01 içindeki evrensellik vurgusuyla günlük konuşma senaryosunda tekrar ölçer.',source_urls:[],
-   terminology_note:'Mevcut U01 kazanımını uygular; yeni dinî ayrıntı eklemez.'
-  },
-  {
-   id:'DEEN-U01-S02-017',stage_id:TARGET,unit_id:'U01',type:'odd_one_out',question_type:'odd_one_out',activity_type:'odd_one_out',difficulty:2,
-   topic:'İman, ibadet ve ahlak kavramları',concept_id:'u01-s02-core-concepts',
-   question_tr:'Üç açıklama bu ünitedeki kavramlarla uyumlu. Hangisi uyumlu değildir?',
-   options_tr:[
-    'İman: kalben inanma ve kabul etme ile ilgilidir.',
-    'İbadet: Allah’a kulluk yönü taşıyan davranışlarla ilgilidir.',
-    'Ahlak: davranış ve tutumlarla ilgilidir.',
-    'Müslümanlık: yalnızca belirli bir millete ait olmaktır.'
-   ],
-   correct_answer:'Müslümanlık: yalnızca belirli bir millete ait olmaktır.',
-   explanation_tr:'İlk üç ifade bölümdeki iman, ibadet ve ahlak ayrımına uygundur; Müslüman kimliği ise belirli bir millete bağlanmaz.',
-   source_reference:'DEEN U01-S02 mevcut içerik',source_evidence_note:'U01-S02-002, U01-S02-004, U01-S02-014 ve Müslüman kavramını tek hata avı etkinliğinde karşılaştırır.',source_urls:[],
-   terminology_note:'Mevcut kavram açıklamalarını karşılaştırır; yeni hüküm eklemez.'
-  },
-  {
-   id:'DEEN-U01-S02-018',stage_id:TARGET,unit_id:'U01',type:'card',question_type:'card',activity_type:'card_choice',difficulty:2,
-   topic:'İman, ibadet ve ahlak ilişkisi',concept_id:'u01-s02-core-concepts',
-   question_tr:'İman, ibadet ve ahlak arasındaki ilişkiyi en iyi hangi kart anlatır?',
-   options_tr:[
-    'Farklı kavramlardır ama birbirinden tamamen kopuk değildir.',
-    'Üçü tam olarak aynı kavramdır.',
-    'Birbirleriyle hiçbir ilişkileri yoktur.',
-    'Sadece ahlak önemlidir; diğer ikisi gereksizdir.'
-   ],
-   correct_answer:'Farklı kavramlardır ama birbirinden tamamen kopuk değildir.',
-   explanation_tr:'Bölümde iman, ibadet ve ahlak birbirine eşitlenmeden aralarındaki bağın fark edilmesi hedefleniyor.',
-   source_reference:'DEEN U01-S02 mevcut içerik',source_evidence_note:'U01-S02-011 ve U01-S02-012 içindeki ilişki kazanımını büyük kart formatında yeniden ölçer.',source_urls:[],
-   terminology_note:'Mevcut ünite ilişkisini yeniden ifade eder; yeni dinî hüküm eklemez.'
-  },
-  {
-   id:'DEEN-U01-S02-019',stage_id:TARGET,unit_id:'U01',type:'scenario',question_type:'scenario',activity_type:'scenario',difficulty:2,
-   topic:'Kur’an ve peygamber rehberliği',concept_id:'u01-s02-guidance',
-   question_tr:'Bir arkadaşın “Kur’an ve peygamber bu ünitede neden birlikte anlatılıyor?” diye soruyor. En uygun cevap hangisi?',
-   options_tr:[
-    'Kur’an temel rehberdir; Hz. Muhammed de peygamber ve örnek rehberdir.',
-    'İkisi de yalnızca tarih öğrenmek içindir.',
-    'Kur’an günlük hayatla ilgili değildir.',
-    'Peygamberin rehberliği sadece yaşadığı dönemle sınırlıdır.'
-   ],
-   correct_answer:'Kur’an temel rehberdir; Hz. Muhammed de peygamber ve örnek rehberdir.',
-   explanation_tr:'Ünitede Kur’an temel rehber, Hz. Muhammed ise peygamber ve örnek rehber olarak ele alınıyor.',
-   source_reference:'DEEN U01-S02 mevcut içerik',source_evidence_note:'U01-S02-009 ve U01-S02-010 içindeki Kur’an ve peygamber rollerini senaryo formatında birlikte ölçer.',source_urls:[],
-   terminology_note:'Mevcut bölümdeki rehberlik rollerini birleştirir; yeni dinî ayrıntı eklemez.'
-  },
-  {
-   id:'DEEN-U01-S02-020',stage_id:TARGET,unit_id:'U01',type:'odd_one_out',question_type:'odd_one_out',activity_type:'odd_one_out',difficulty:3,
-   topic:'Kur’an ve peygamber rehberliği',concept_id:'u01-s02-guidance',
-   question_tr:'Üç ifade bölümdeki rehberlik anlayışıyla uyumlu. Hangisi uyumlu değildir?',
-   options_tr:[
-    'Kur’an Müslümanlar için temel rehberdir.',
-    'Hz. Muhammed peygamber ve örnek rehberdir.',
-    'Kur’an ve peygamber bilgisi davranışları anlamaya da yardım eder.',
-    'Kur’an yalnızca geçmiş olayları anlatan bir tarih kitabıdır.'
-   ],
-   correct_answer:'Kur’an yalnızca geçmiş olayları anlatan bir tarih kitabıdır.',
-   explanation_tr:'Ünitede Kur’an yalnızca geçmiş bilgisi veren bir metin olarak değil, Müslümanlar için rehber olarak ele alınıyor.',
-   source_reference:'DEEN U01 mevcut içerik',source_evidence_note:'U01-S02-009 ve U01-S02-010 içindeki rehberlik kazanımını U01’deki Kur’an vurgusuyla hata avı formatında tekrar ölçer.',source_urls:[],
-   terminology_note:'Mevcut U01 içeriğini karşılaştırır; yeni dinî hüküm eklemez.'
-  }
- ];
- let installed=false,added=0,beforeCount=0,afterCount=0,attempts=0,baseFixed=0;
- function bank(){let q=[];try{if(Array.isArray(QUESTIONS))q=QUESTIONS}catch(_){};if(!q.length&&Array.isArray(window.QUESTIONS))q=window.QUESTIONS;return Array.isArray(q)?q:null}
- function repairBase(q){
-  const item=q.find(x=>String(x?.id||'')===BASE_FIX.id);if(!item)return false;
-  const changed=String(item.question_tr||'')!==BASE_FIX.question_tr||String(item.correct_answer||'')!==BASE_FIX.correct_answer||!Array.isArray(item.options_tr)||item.options_tr.length!==BASE_FIX.options_tr.length||item.options_tr.some((v,i)=>String(v)!==BASE_FIX.options_tr[i]);
-  item.question_tr=BASE_FIX.question_tr;item.options_tr=[...BASE_FIX.options_tr];item.correct_answer=BASE_FIX.correct_answer;
-  if(changed)baseFixed++;
-  return true;
- }
- function install(){
-  attempts++;const q=bank();if(!q)return false;
-  repairBase(q);
-  beforeCount=q.filter(x=>String(x?.stage_id||x?.stageId||'')===TARGET).length;
-  const ids=new Set(q.map(x=>String(x?.id||'')));
-  ITEMS.forEach(item=>{if(!ids.has(item.id)){q.push({...item,options_tr:Array.isArray(item.options_tr)?[...item.options_tr]:item.options_tr,source_urls:Array.isArray(item.source_urls)?[...item.source_urls]:[]});ids.add(item.id);added++}});
-  afterCount=q.filter(x=>String(x?.stage_id||x?.stageId||'')===TARGET).length;installed=true;
-  document.documentElement.dataset.deenU01S02Enrichment='ready';
-  try{document.dispatchEvent(new CustomEvent('deen:content:enriched',{detail:{version:VERSION,build:BUILD,target:TARGET,added,baseFixed,ids:ITEMS.map(x=>x.id)}}))}catch(_){}
-  setTimeout(()=>{try{window.DEEN_QUESTION_COVERAGE?.scan?.()}catch(_){}},0);
-  return true;
- }
- [0,120,420,1000,2200].forEach(ms=>setTimeout(()=>{if(!installed)install()},ms));
- window.DEEN_CONTENT_ENRICHMENT_V868={
-  version:VERSION,build:BUILD,target:TARGET,ids:ITEMS.map(x=>x.id),install,
-  check:()=>({version:VERSION,build:BUILD,ready:installed,target:TARGET,attempts,added,baseFixed,beforeCount,afterCount,formats:['card','scenario','odd_one_out'],conceptPairs:['u01-s02-muslim-identity','u01-s02-core-concepts','u01-s02-guidance']})
- };
-})();
-</script>
-
-<!-- DEEN v8.6.9 — U01 S01 Content Enrichment -->
-<script id="deen-v869-u01-s01-runtime">
-(()=>{
- if(window.__deenV869U01S01)return;window.__deenV869U01S01=true;
- const VERSION='8.6.9-U01-S01-CONTENT-ENRICHMENT',BUILD='869u01s01',TARGET='U01-S01';
- const ITEMS=[
-  {
-   id:'DEEN-U01-S01-015',stage_id:TARGET,unit_id:'U01',type:'match',question_type:'match',activity_type:'matching',difficulty:1,
-   topic:'Temel İslam kavramları',concept_id:'u01-s01-core-concepts',
-   question_tr:'İlk kavram haritasını tamamla: kavramları doğru açıklamalarla eşleştir.',
-   pairs:[
-    {left:'İslam',right:'Allah’a teslimiyet ve kulluk merkezli yaşam anlayışı'},
-    {left:'Müslüman',right:'İslam’ı benimseyen kişi'},
-    {left:'İman',right:'Kalben inanma ve kabul etme'},
-    {left:'Ahlak',right:'Davranış ve tutumlarla ilgili alan'}
-   ],
-   explanation_tr:'Bu dört kavram ünitenin girişinde birbirinden ayrılarak tanıtılıyor; amaç kavramları karıştırmadan temel anlamlarını eşleştirmek.',
-   source_reference:'DEEN U01-S01 mevcut içerik',source_evidence_note:'U01-S01-001, U01-S01-004, U01-S01-008 ve U01-S01-007/014 içindeki temel kavramları eşleştirme formatında toplar.',source_urls:[],
-   terminology_note:'Yeni dinî hüküm eklemez; mevcut giriş kavramlarını farklı formatta ölçer.'
-  },
-  {
-   id:'DEEN-U01-S01-016',stage_id:TARGET,unit_id:'U01',type:'card',question_type:'card',activity_type:'card_choice',difficulty:1,
-   topic:'İslam’ın merkezindeki fikir',concept_id:'u01-s01-islam-meaning',
-   question_tr:'İslam’ın temelindeki fikri en iyi hangi kart anlatır?',
-   options_tr:[
-    'Allah’a teslimiyet ve kulluk',
-    'Belirli bir millete ait olmak',
-    'Sadece tarih bilgisi öğrenmek',
-    'Yalnızca tek bir ibadeti yapmak'
-   ],
-   correct_answer:'Allah’a teslimiyet ve kulluk',
-   explanation_tr:'Ünite girişinde İslam’ın temelinde Allah’a teslimiyet ve kulluk düşüncesi vurgulanıyor.',
-   source_reference:'DEEN U01-S01 mevcut içerik',source_evidence_note:'U01-S01-001 ve U01-S01-006 içindeki teslimiyet/kulluk kazanımını kart seçimiyle yeniden ölçer.',source_urls:[],
-   terminology_note:'Mevcut ünite ifadesini kullanır; yeni dinî ayrıntı eklemez.'
-  },
-  {
-   id:'DEEN-U01-S01-017',stage_id:TARGET,unit_id:'U01',type:'scenario',question_type:'scenario',activity_type:'scenario',difficulty:2,
-   topic:'Müslüman kimliği',concept_id:'u01-s01-muslim-identity',
-   question_tr:'Yeni tanıştığın biri “Müslüman olmak belirli bir ülke veya millete bağlı mı?” diye soruyor. En uygun cevap hangisi?',
-   options_tr:[
-    'Hayır; İslam’ı benimsemek belirli bir ülke veya millete bağlı değildir.',
-    'Evet; yalnızca belirli bir ülkede doğanlar Müslüman olabilir.',
-    'Sadece aynı dili konuşanlar Müslüman olabilir.',
-    'Müslümanlık yalnızca kültürel kökene göre belirlenir.'
-   ],
-   correct_answer:'Hayır; İslam’ı benimsemek belirli bir ülke veya millete bağlı değildir.',
-   explanation_tr:'Bu bölüm Müslüman kimliğini belirli bir ülke, millet veya kültüre değil İslam’ı benimsemeye bağlar.',
-   source_reference:'DEEN U01-S01 mevcut içerik',source_evidence_note:'U01-S01-004, U01-S01-005 ve U01-S01-014 içindeki Müslüman kimliği/evrensellik vurgusunu senaryoya dönüştürür.',source_urls:[],
-   terminology_note:'Mevcut U01-S01 kazanımını uygular; yeni hüküm eklemez.'
-  },
-  {
-   id:'DEEN-U01-S01-018',stage_id:TARGET,unit_id:'U01',type:'odd_one_out',question_type:'odd_one_out',activity_type:'odd_one_out',difficulty:2,
-   topic:'İbadet kavramı',concept_id:'u01-s01-worship',
-   question_tr:'Üç ifade bu bölümdeki ibadet anlayışıyla uyumlu. Hangisi uyumlu değildir?',
-   options_tr:[
-    'İbadet Allah’a kullukla ilgilidir.',
-    'İbadet yalnızca namazdan ibaret değildir.',
-    'Farklı kulluk davranışları ibadet kapsamında ele alınabilir.',
-    'İbadet sadece başkalarına iyi görünmek için yapılır.'
-   ],
-   correct_answer:'İbadet sadece başkalarına iyi görünmek için yapılır.',
-   explanation_tr:'Bölümde ibadet yalnızca namazla sınırlandırılmıyor ve kulluk yönüyle anlatılıyor; gösteriş amacı bu çerçeveyle uyumlu değildir.',
-   source_reference:'DEEN U01-S01 mevcut içerik',source_evidence_note:'U01-S01-009 ve U01-S01-010 içindeki ibadet kapsamını hata avı formatında yeniden ölçer.',source_urls:[],
-   terminology_note:'Yeni bir hüküm eklemez; mevcut ibadet çerçevesini karşılaştırır.'
-  },
-  {
-   id:'DEEN-U01-S01-019',stage_id:TARGET,unit_id:'U01',type:'true_false',question_type:'true_false',activity_type:'true_false',difficulty:1,
-   topic:'Kur’an ve rehberlik',concept_id:'u01-s01-guidance',
-   question_tr:'Kur’an Müslümanlar için temel bir rehberdir.',
-   options_tr:['Doğru','Yanlış'],correct_answer:'Doğru',
-   explanation_tr:'Ünite girişinde Kur’an’ın Müslümanlar için temel rehber olduğu özellikle vurgulanıyor.',
-   source_reference:'DEEN U01-S01 mevcut içerik',source_evidence_note:'U01-S01-012 içindeki Kur’an’ın önemi kazanımını tek bir düşük frekanslı doğru/yanlış etkileşimiyle ölçer.',source_urls:[],
-   terminology_note:'Mevcut bölüm bilgisini tekrar eder; yeni dinî hüküm eklemez.'
-  },
-  {
-   id:'DEEN-U01-S01-020',stage_id:TARGET,unit_id:'U01',type:'card',question_type:'card',activity_type:'card_choice',difficulty:2,
-   topic:'Kur’an ve peygamber rehberliği',concept_id:'u01-s01-guidance',
-   question_tr:'Kur’an ve Hz. Muhammed’in bu ünitedeki rehberlik rolünü en iyi hangi kart özetler?',
-   options_tr:[
-    'Kur’an temel rehberdir; Hz. Muhammed peygamber ve örnek rehberdir.',
-    'İkisi de yalnızca geçmiş olayları öğrenmek içindir.',
-    'Kur’an günlük hayatla ilgisizdir; peygamberin örnekliği de yalnızca geçmiştedir.',
-    'Rehberlik yalnızca kültürel geleneklerden gelir.'
-   ],
-   correct_answer:'Kur’an temel rehberdir; Hz. Muhammed peygamber ve örnek rehberdir.',
-   explanation_tr:'Bölüm Kur’an’ı temel rehber, Hz. Muhammed’i ise peygamber ve örnek rehber olarak tanıtıyor.',
-   source_reference:'DEEN U01-S01 mevcut içerik',source_evidence_note:'U01-S01-012 ve U01-S01-013 içindeki Kur’an ve peygamber rehberliğini tek kart sorusunda birleştirir.',source_urls:[],
-   terminology_note:'Mevcut giriş içeriğini özetler; yeni dinî ayrıntı eklemez.'
-  }
- ];
- let installed=false,added=0,beforeCount=0,afterCount=0,attempts=0;
- function bank(){let q=[];try{if(Array.isArray(QUESTIONS))q=QUESTIONS}catch(_){};if(!q.length&&Array.isArray(window.QUESTIONS))q=window.QUESTIONS;return Array.isArray(q)?q:null}
- function install(){
-  attempts++;const q=bank();if(!q)return false;
-  beforeCount=q.filter(x=>String(x?.stage_id||x?.stageId||'')===TARGET).length;
-  const ids=new Set(q.map(x=>String(x?.id||'')));
-  ITEMS.forEach(item=>{if(!ids.has(item.id)){q.push({...item,options_tr:Array.isArray(item.options_tr)?[...item.options_tr]:item.options_tr,pairs:Array.isArray(item.pairs)?item.pairs.map(p=>({...p})):item.pairs,source_urls:Array.isArray(item.source_urls)?[...item.source_urls]:[]});ids.add(item.id);added++}});
-  afterCount=q.filter(x=>String(x?.stage_id||x?.stageId||'')===TARGET).length;installed=true;
-  document.documentElement.dataset.deenU01S01Enrichment='ready';
-  try{document.dispatchEvent(new CustomEvent('deen:content:enriched',{detail:{version:VERSION,build:BUILD,target:TARGET,added,ids:ITEMS.map(x=>x.id)}}))}catch(_){}
-  setTimeout(()=>{try{window.DEEN_QUESTION_COVERAGE?.scan?.()}catch(_){}},0);
-  return true;
- }
- [0,120,420,1000,2200].forEach(ms=>setTimeout(()=>{if(!installed)install()},ms));
- window.DEEN_CONTENT_ENRICHMENT_V869={
-  version:VERSION,build:BUILD,target:TARGET,ids:ITEMS.map(x=>x.id),install,
-  check:()=>({version:VERSION,build:BUILD,ready:installed,target:TARGET,attempts,added,beforeCount,afterCount,formats:['match','card','scenario','odd_one_out','true_false'],conceptPairs:['u01-s01-core-concepts','u01-s01-islam-meaning','u01-s01-muslim-identity','u01-s01-worship','u01-s01-guidance']})
- };
-})();
-</script>
-
-<!-- DEEN v8.7.0 — U01 S05 Content Enrichment -->
-<script id="deen-v870-u01-s05-runtime">
-(()=>{
- if(window.__deenV870U01S05)return;window.__deenV870U01S05=true;
- const VERSION='8.7.0-U01-S05-CONTENT-ENRICHMENT',BUILD='870u01s05',TARGET='U01-S05';
- const ITEMS=[
-  {
-   id:'DEEN-U01-S05-017',stage_id:TARGET,unit_id:'U01',type:'card',question_type:'card',activity_type:'card_choice',difficulty:2,
-   topic:'İslam ve yaşam anlayışı',concept_id:'u01-s05-life-framework',
-   question_tr:'İslam’ın bu ünitede anlatılan yaşam anlayışını en iyi hangi kart özetler?',
-   options_tr:[
-    'İman, ibadet ve ahlakı birlikte ele alan bir yaşam anlayışı',
-    'Sadece belirli ibadetlerden oluşan dar bir alan',
-    'Yalnızca belirli bir kültüre ait gelenek',
-    'Günlük hayatla ilgisi olmayan tarih bilgisi'
-   ],
-   correct_answer:'İman, ibadet ve ahlakı birlikte ele alan bir yaşam anlayışı',
-   explanation_tr:'Bu aşamada İslam; iman, ibadet ve ahlak arasında bağ kuran ve günlük hayata da yansıyan bir çerçevede ele alınıyor.',
-   source_reference:'DEEN U01-S05 mevcut içerik',source_evidence_note:'U01-S05-001, U01-S05-005, U01-S05-011 ve U01-S05-013 içindeki mevcut kazanımları kart seçimiyle birlikte ölçer.',source_urls:[],
-   terminology_note:'Yeni dinî hüküm eklemez; mevcut S05 kazanımlarını özetler.'
-  },
-  {
-   id:'DEEN-U01-S05-018',stage_id:TARGET,unit_id:'U01',type:'odd_one_out',question_type:'odd_one_out',activity_type:'odd_one_out',difficulty:2,
-   topic:'İman ve davranış ilişkisi',concept_id:'u01-s05-faith-action',
-   question_tr:'Üç ifade bu bölümdeki iman ve davranış anlayışıyla uyumlu. Hangisi uyumlu değildir?',
-   options_tr:[
-    'İman yalnızca dışarıdan görülen davranışlarla ölçülemez.',
-    'İman kalben inanmayla da ilgilidir.',
-    'Davranışlar inancın hayata yansımasına yardım edebilir.',
-    'İman sadece insanların dışarıdan gördüğü davranışlardan ibarettir.'
-   ],
-   correct_answer:'İman sadece insanların dışarıdan gördüğü davranışlardan ibarettir.',
-   explanation_tr:'Bölümde iman yalnızca dışarıdan görülen davranışlara indirgenmiyor; kalpte inanma ve bunun hayata yansıması birlikte ele alınıyor.',
-   source_reference:'DEEN U01-S05 mevcut içerik',source_evidence_note:'U01-S05-003 ve U01-S05-013 içindeki iman-davranış ilişkisinin hata avı formatında yeniden ölçümüdür.',source_urls:[],
-   terminology_note:'Mevcut bölüm anlatımını karşılaştırır; yeni hüküm eklemez.'
-  },
-  {
-   id:'DEEN-U01-S05-019',stage_id:TARGET,unit_id:'U01',type:'scenario',question_type:'scenario',activity_type:'scenario',difficulty:3,
-   topic:'İbadet ve günlük sorumluluk',concept_id:'u01-s05-worship-ethics',
-   question_tr:'Bir arkadaşın “İbadetlerimi yapıyorum; insanlara karşı nasıl davrandığımın pek önemi yok.” diyor. Bu ünitedeki anlayışa göre en uygun cevap hangisi?',
-   options_tr:[
-    'İbadet önemlidir; güzel ahlak ve insanlara karşı sorumluluk da önemlidir.',
-    'İbadet varsa davranışların hiçbir önemi yoktur.',
-    'Ahlak yalnızca ibadet etmeyenler için gereklidir.',
-    'İnsanlara karşı davranışlar dinî hayatla tamamen ilgisizdir.'
-   ],
-   correct_answer:'İbadet önemlidir; güzel ahlak ve insanlara karşı sorumluluk da önemlidir.',
-   explanation_tr:'Bu bölüm ibadet ile ahlakı aynı şey saymıyor; ancak insanlara karşı sorumlulukları dinî yaşamdan tamamen kopuk da görmüyor.',
-   source_reference:'DEEN U01-S05 mevcut içerik',source_evidence_note:'U01-S05-014 ve U01-S05-016 içindeki ibadet-ahlak bağlantısını günlük konuşma senaryosunda yeniden ölçer.',source_urls:[],
-   terminology_note:'Mevcut S05 çerçevesini uygular; yeni dinî hüküm eklemez.'
-  },
-  {
-   id:'DEEN-U01-S05-020',stage_id:TARGET,unit_id:'U01',type:'true_false',question_type:'true_false',activity_type:'true_false',difficulty:2,
-   topic:'Kur’an ve günlük yaşam',concept_id:'u01-s05-guidance',
-   question_tr:'Kur’an’ın rehberliği günlük yaşam ve davranışlarla da ilişkilidir.',
-   options_tr:['Doğru','Yanlış'],correct_answer:'Doğru',
-   explanation_tr:'Bu aşamada Kur’an yalnızca geçmişe ait bilgi olarak değil, günlük yaşamda da rehberlik eden temel kaynak olarak ele alınıyor.',
-   source_reference:'DEEN U01-S05 mevcut içerik',source_evidence_note:'U01-S05-011 içindeki mevcut kazanımı düşük frekanslı doğru/yanlış formatında yeniden ölçer.',source_urls:[],
-   terminology_note:'Mevcut bölüm bilgisini tekrar eder; yeni hüküm eklemez.'
-  },
-  {
-   id:'DEEN-U01-S05-021',stage_id:TARGET,unit_id:'U01',type:'card',question_type:'card',activity_type:'card_choice',difficulty:3,
-   topic:'Kur’an ve peygamber rehberliği',concept_id:'u01-s05-guidance',
-   question_tr:'Kur’an ve Hz. Muhammed’in bu ünitedeki rolünü en dengeli hangi kart anlatır?',
-   options_tr:[
-    'Kur’an temel rehberdir; Hz. Muhammed peygamber ve örnek rehberdir.',
-    'İkisi de yalnızca tarih öğrenmek için önemlidir.',
-    'Kur’an günlük yaşama yön vermez; peygamberin örnekliği de geçmişte kalmıştır.',
-    'Rehberlik yalnızca kişisel tercihlerden oluşur.'
-   ],
-   correct_answer:'Kur’an temel rehberdir; Hz. Muhammed peygamber ve örnek rehberdir.',
-   explanation_tr:'Bölüm Kur’an’ın rehberliğini ve Hz. Muhammed’in örnekliğini birlikte hatırlatıyor.',
-   source_reference:'DEEN U01-S05 mevcut içerik',source_evidence_note:'U01-S05-010, U01-S05-011 ve U01-S05-015 içindeki mevcut rehberlik kazanımlarını kart formatında birleştirir.',source_urls:[],
-   terminology_note:'Yalnızca mevcut U01 kavramlarını yeniden ölçer; yeni dinî ayrıntı eklemez.'
-  }
- ];
- let installed=false,added=0,beforeCount=0,afterCount=0,attempts=0;
- function bank(){let q=[];try{if(Array.isArray(QUESTIONS))q=QUESTIONS}catch(_){};if(!q.length&&Array.isArray(window.QUESTIONS))q=window.QUESTIONS;return Array.isArray(q)?q:null}
- function install(){
-  attempts++;const q=bank();if(!q)return false;
-  beforeCount=q.filter(x=>String(x?.stage_id||x?.stageId||'')===TARGET).length;
-  const ids=new Set(q.map(x=>String(x?.id||'')));
-  ITEMS.forEach(item=>{if(!ids.has(item.id)){q.push({...item,options_tr:Array.isArray(item.options_tr)?[...item.options_tr]:item.options_tr,source_urls:Array.isArray(item.source_urls)?[...item.source_urls]:[]});ids.add(item.id);added++}});
-  afterCount=q.filter(x=>String(x?.stage_id||x?.stageId||'')===TARGET).length;installed=true;
-  document.documentElement.dataset.deenU01S05Enrichment='ready';
-  try{document.dispatchEvent(new CustomEvent('deen:content:enriched',{detail:{version:VERSION,build:BUILD,target:TARGET,added,ids:ITEMS.map(x=>x.id)}}))}catch(_){}
-  setTimeout(()=>{try{window.DEEN_QUESTION_COVERAGE?.scan?.()}catch(_){}},0);
-  return true;
- }
- [0,120,420,1000,2200].forEach(ms=>setTimeout(()=>{if(!installed)install()},ms));
- window.DEEN_CONTENT_ENRICHMENT_V870={
-  version:VERSION,build:BUILD,target:TARGET,ids:ITEMS.map(x=>x.id),install,
-  check:()=>({version:VERSION,build:BUILD,ready:installed,target:TARGET,attempts,added,beforeCount,afterCount,formats:['card','odd_one_out','scenario','true_false'],conceptPairs:['u01-s05-life-framework','u01-s05-faith-action','u01-s05-worship-ethics','u01-s05-guidance']})
- };
-})();
-</script>
-
-<!-- DEEN v8.7.1 — U01 Final QA -->
-<script id="deen-v871-u01-final-qa-runtime">/* deen-v871-u01-final-qa-runtime: retired in Faz 4. This U01 quality audit (DEEN_U01_FINAL_QA) ran five times at
-   start-up, comparing every question's text with every other. Nothing read its result (no block, style or test); it
-   only set a data attribute and fired an event nobody listened to. Measured on main with this and the coverage audit
-   (#87) off: the start-up veil lifts ~2.4 s sooner and the first 6 s use ~2.5 s less CPU. Callers use optional
-   chaining (window.DEEN_U01_FINAL_QA?.run?.()), so they now do nothing. */
+ if(window.__deenV730Applied)return;window.__deenV730Applied=true;
+ const VERSION='7.3.0',PILOT='U01';
+ window.DEEN_PLAYFUL_LEARNING_VERSION=VERSION;window.DEEN_RELEASE_VERSION=VERSION;document.title='DEEN v7.3 — Playful Learning';

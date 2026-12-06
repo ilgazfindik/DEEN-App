@@ -1,23 +1,1377 @@
-<!-- DEEN v10.9.72 — Quran Daily Center retired from visible UI -->
-<style id="deen-v10939-quran-daily-center-css">
-.deen-qdc{display:none!important}
-</style>
-<script id="deen-v10939-quran-daily-center-js">
-(()=>{
-if(window.__deenV10939QuranDailyCenter)return;
-window.__deenV10939QuranDailyCenter=true;
-function remove(){
-  let count=0;
-  document.querySelectorAll?.('.deen-qdc')?.forEach?.(node=>{node.remove();count++});
-  return count;
+  background-size:100% 100%,200% 300%!important;
+  background-repeat:no-repeat,no-repeat!important;
 }
-function inject(){remove();return false}
-function refresh(){remove();return false}
-function html(){return ''}
-window.DEEN_QURAN_DAILY_CENTER={inject,refresh,html,remove,audit:()=>({visible:false,count:document.querySelectorAll?.('.deen-qdc')?.length||0})};
-remove();
-document.addEventListener?.('deen:navigated',remove);
-if(typeof MutationObserver!=='undefined')new MutationObserver(()=>remove()).observe(document.body,{childList:true,subtree:true});
-document.documentElement.dataset.deenQuranDailyCenter='retired';
+#v998Onboarding[data-step="3"] .v998-animal[data-animal="lion"]:before{background-position:center center,0 0!important}
+#v998Onboarding[data-step="3"] .v998-animal[data-animal="wolf"]:before{background-position:center center,100% 0!important}
+#v998Onboarding[data-step="3"] .v998-animal[data-animal="owl"]:before{background-position:center center,0 50%!important}
+#v998Onboarding[data-step="3"] .v998-animal[data-animal="turtle"]:before{background-position:center center,100% 50%!important}
+#v998Onboarding[data-step="3"] .v998-animal[data-animal="eagle"]:before{background-position:center center,0 100%!important}
+#v998Onboarding[data-step="3"] .v998-animal[data-animal="cat"]:before{background-position:center center,100% 100%!important}
+#v998Onboarding[data-step="3"] .v998-animal .emoji{display:none!important}
+#v998Onboarding[data-step="3"] .v998-animal b,
+#v998Onboarding[data-step="3"] .v998-animal small{position:relative!important;z-index:3!important}
+#v998Onboarding[data-step="3"] .v998-animal .check{z-index:4!important}
+</style>
+<script id="deen-v1073-onboarding-inline-atlas-js">
+window.DEEN_ONBOARDING_INLINE_ATLAS={
+ version:'10.7.3',
+ bytes:73976,
+ b64:98636,
+ checksum:'0x723440df',
+ verify:()=>({
+   step:document.getElementById('v998Onboarding')?.dataset?.step||null,
+   cards:document.querySelectorAll('#v998Onboarding[data-step="3"] .v998-animal').length,
+   css:!!document.getElementById('deen-v1073-onboarding-inline-atlas-css'),
+   lionImage:getComputedStyle(document.querySelector('#v998Onboarding[data-step="3"] .v998-animal[data-animal="lion"]')||document.documentElement,'::before').backgroundImage
+ })
+};
+</script>
+
+<!-- DEEN v10.7.2 — Onboarding HQ atlas asset loader -->
+<style id="deen-v1072-onboarding-atlas-loader-css">
+#v998Onboarding[data-step="3"] .v998-animal .emoji{
+  display:block!important;
+  position:absolute!important;
+  left:50%!important;
+  top:21px!important;
+  transform:translateX(-50%)!important;
+  z-index:2!important;
+  font-size:54px!important;
+  opacity:.9!important;
+}
+#v998Onboarding[data-step="3"][data-hq-atlas-ready="1"] .v998-animal .emoji{
+  display:none!important;
+}
+#v998Onboarding[data-step="3"] .v998-animal:before{
+  background-size:200% 300%!important;
+  background-repeat:no-repeat!important;
+}
+#v998Onboarding[data-step="3"] .v998-animal[data-animal="lion"]:before{background-position:0 0!important}
+#v998Onboarding[data-step="3"] .v998-animal[data-animal="wolf"]:before{background-position:100% 0!important}
+#v998Onboarding[data-step="3"] .v998-animal[data-animal="owl"]:before{background-position:0 50%!important}
+#v998Onboarding[data-step="3"] .v998-animal[data-animal="turtle"]:before{background-position:100% 50%!important}
+#v998Onboarding[data-step="3"] .v998-animal[data-animal="eagle"]:before{background-position:0 100%!important}
+#v998Onboarding[data-step="3"] .v998-animal[data-animal="cat"]:before{background-position:100% 100%!important}
+</style>
+<script id="deen-v1072-onboarding-atlas-loader-js">
+(()=>{
+ if(window.__deenV1072AtlasLoader)return;
+ window.__deenV1072AtlasLoader=true;
+ const VERSION='9171onboardingatlasasset1';
+ const base='./release/v9.9.3-direct/assets/onboarding-hq/atlas.part';
+ const urls=[0,1,2,3,4].map(i=>base+i+'.txt?v='+VERSION);
+ async function load(){
+   const parts=await Promise.all(urls.map(async u=>{
+     const r=await fetch(u,{cache:'no-store'});
+     if(!r.ok)throw new Error('atlas HTTP '+r.status);
+     return (await r.text()).trim();
+   }));
+   const b64=parts.join('');
+   if(b64.length!==98636)throw new Error('atlas length '+b64.length);
+   const src='data:image/webp;base64,'+b64;
+   const test=new Image();
+   await new Promise((resolve,reject)=>{
+     test.onload=resolve;
+     test.onerror=()=>reject(new Error('atlas decode'));
+     test.src=src;
+   });
+   let style=document.getElementById('deen-v1072-onboarding-atlas-image-css');
+   if(!style){
+     style=document.createElement('style');
+     style.id='deen-v1072-onboarding-atlas-image-css';
+     document.head.appendChild(style);
+   }
+   style.textContent='#v998Onboarding[data-step="3"] .v998-animal:before{background-image:linear-gradient(180deg,rgba(2,17,23,.02) 44%,rgba(3,25,32,.90) 100%),url("'+src+'")!important}';
+   const mark=()=>{
+     const root=document.getElementById('v998Onboarding');
+     if(root?.dataset?.step==='3')root.dataset.hqAtlasReady='1';
+   };
+   mark();
+   new MutationObserver(mark).observe(document.documentElement,{childList:true,subtree:true});
+   window.DEEN_ONBOARDING_ATLAS_HOTFIX={
+     version:'10.7.2',
+     ready:true,
+     bytes:73976,
+     b64:b64.length,
+     verify:()=>({
+       rootStep:document.getElementById('v998Onboarding')?.dataset?.step||null,
+       ready:document.getElementById('v998Onboarding')?.dataset?.hqAtlasReady||'0',
+       imageStyle:!!document.getElementById('deen-v1072-onboarding-atlas-image-css'),
+       cards:document.querySelectorAll('#v998Onboarding[data-step="3"] .v998-animal').length
+     })
+   };
+ }
+ load().catch(err=>{
+   console.error('DEEN HQ atlas load failed',err);
+   window.DEEN_ONBOARDING_ATLAS_HOTFIX={
+     version:'10.7.2',
+     ready:false,
+     error:String(err?.message||err)
+   };
+ });
 })();
 </script>
+
+<!-- DEEN v10.7.7 — Restore original transparent profile mascot assets -->
+<style id="deen-v1077-profile-avatar-assets-css">
+#profileScreenBody .v5-profilehead .v5-avatar.large.v994-companion-avatar{
+  display:grid!important;
+  place-items:center!important;
+  padding:0!important;
+  overflow:hidden!important;
+  font-size:0!important;
+  background:linear-gradient(145deg,#173b3e,#0c252d)!important;
+}
+#profileScreenBody .v1077-profile-mascot{
+  width:82%!important;
+  height:82%!important;
+  display:block!important;
+  object-fit:contain!important;
+  object-position:center!important;
+  background:none!important;
+  border:0!important;
+  filter:drop-shadow(0 5px 8px rgba(0,0,0,.22))!important;
+  pointer-events:none!important;
+}
+#profileScreenBody .v994-profile-animal,
+#profileScreenBody .v1076-profile-mascot{
+  display:none!important;
+}
+</style>
+<script id="deen-v1077-profile-avatar-assets-js">
+(()=>{
+ if(window.__deenV1077ProfileAvatarAssets)return;
+ window.__deenV1077ProfileAvatarAssets=true;
+
+ const VERSION='10.7.7';
+ const ASSETS={
+   lion:'./assets/companions/lion/lion_avatar.png',
+   wolf:'./assets/companions/wolf/wolf_avatar.png',
+   owl:'./assets/companions/owl/owl_avatar.png',
+   turtle:'./assets/companions/turtle/turtle_avatar.png',
+   eagle:'./assets/companions/eagle/eagle_avatar.png',
+   cat:'./assets/companions/cat/cat_avatar.png'
+ };
+ const LABELS={
+   lion:'Aslan',
+   wolf:'Kurt',
+   owl:'Baykuş',
+   turtle:'Kaplumbağa',
+   eagle:'Kartal',
+   cat:'Kedi'
+ };
+
+ function selected(){
+   try{
+     const id=String(state?.profile?.companion||'').trim().toLowerCase();
+     return ASSETS[id]?id:'';
+   }catch(_){return ''}
+ }
+
+ function apply(){
+   const root=document.getElementById('profileScreenBody');
+   const avatar=root?.querySelector('.v5-profilehead .v5-avatar.large');
+   const id=selected();
+   if(!avatar||!id)return false;
+
+   const wanted=ASSETS[id];
+   const existing=avatar.querySelector('.v1077-profile-mascot');
+   if(existing&&existing.dataset.animal===id&&existing.getAttribute('src')?.includes(wanted)){
+     return true;
+   }
+
+   avatar.classList.add('v994-companion-avatar','v1077-profile-avatar');
+   avatar.innerHTML='';
+
+   const img=document.createElement('img');
+   img.className='v1077-profile-mascot';
+   img.dataset.animal=id;
+   img.src=wanted+'?v=9178profileavatarrestore1';
+   img.alt='';
+   img.setAttribute('aria-hidden','true');
+   avatar.appendChild(img);
+
+   const label=LABELS[id]||id;
+   avatar.title=label;
+   avatar.setAttribute('aria-label','Yol arkadaşın '+label+'. Değiştirmek için dokun.');
+   if(typeof window.DEEN_COMPANION?.open==='function'){
+     avatar.onclick=()=>window.DEEN_COMPANION.open('profile');
+   }
+
+   avatar.dataset.mascotAsset='original-avatar';
+   avatar.dataset.animal=id;
+   document.documentElement.dataset.deenProfileMascot=id;
+   return true;
+ }
+
+ function schedule(){
+   requestAnimationFrame(apply);
+   setTimeout(apply,40);
+   setTimeout(apply,120);
+ }
+
+ document.addEventListener('deen:profile-rendered',schedule);
+ document.addEventListener('deen:ui-updated',schedule);
+ document.addEventListener('deen:navigated',schedule);
+
+ const body=document.getElementById('profileScreenBody');
+ if(body)new MutationObserver(schedule).observe(body,{childList:true,subtree:true});
+
+ const baseSelect=window.DEEN_COMPANION?.select;
+ if(typeof baseSelect==='function'&&!baseSelect.__deenV1077Wrapped){
+   const wrapped=function(){
+     const out=baseSelect.apply(this,arguments);
+     schedule();
+     return out;
+   };
+   wrapped.__deenV1077Wrapped=true;
+   window.DEEN_COMPANION.select=wrapped;
+ }
+
+ window.DEEN_PROFILE_AVATAR_ASSETS={
+   version:VERSION,
+   assets:{...ASSETS},
+   apply,
+   check:()=>({
+     selected:selected(),
+     src:document.querySelector('#profileScreenBody .v1077-profile-mascot')?.getAttribute('src')||null,
+     rendered:document.querySelector('#profileScreenBody .v1077-profile-mascot')?.dataset?.animal||null
+   })
+ };
+
+ schedule();
+})();
+</script>
+
+
+<!-- DEEN v10.8.8 — Legacy neon persistence + real neon stage intro -->
+<style id="deen-v1088-legacy-neon-persist-css">
+/* Keep the original DEEN neon alive after every path re-render. */
+.restored-unit .hero{
+  border-color:color-mix(in srgb,var(--unit-accent) 62%,#24414a)!important;
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.025),
+    0 0 0 1px color-mix(in srgb,var(--unit-accent) 8%,transparent),
+    0 0 24px color-mix(in srgb,var(--unit-accent) 16%,transparent),
+    0 14px 34px rgba(0,0,0,.18)!important;
+}
+.restored-unit .hero::before{
+  opacity:.9!important;
+}
+.restored-unit .hero-progress i{
+  box-shadow:
+    0 0 8px color-mix(in srgb,var(--unit-accent) 58%,transparent),
+    0 0 20px color-mix(in srgb,var(--unit-accent) 30%,transparent)!important;
+}
+.restored-unit .hero-arrow{
+  border-color:color-mix(in srgb,var(--unit-accent) 70%,#173944)!important;
+  box-shadow:0 0 14px color-mix(in srgb,var(--unit-accent) 18%,transparent)!important;
+}
+
+/* Open/completed nodes keep a visible neon edge; locked nodes stay quiet. */
+.restored-path.deen-old-path .lp-node:not(.locked){
+  border-color:color-mix(in srgb,var(--unit-accent) 66%,#6a8580)!important;
+  box-shadow:
+    0 6px 0 #081e26,
+    0 0 0 2px color-mix(in srgb,var(--unit-accent) 8%,transparent),
+    0 0 16px color-mix(in srgb,var(--unit-accent) 16%,transparent),
+    0 10px 20px rgba(0,0,0,.20)!important;
+}
+.restored-path.deen-old-path .lp-node.completed{
+  border-color:color-mix(in srgb,var(--unit-accent) 72%,#8fb0a5)!important;
+  box-shadow:
+    0 5px 0 #0a252b,
+    0 0 12px color-mix(in srgb,var(--unit-accent) 20%,transparent),
+    0 0 24px color-mix(in srgb,var(--unit-accent) 8%,transparent)!important;
+}
+.restored-path.deen-old-path .lp-node.current{
+  border-color:#b9ffec!important;
+  background:
+    radial-gradient(circle at 35% 25%,rgba(255,255,255,.18),transparent 33%),
+    linear-gradient(145deg,#77f4d9,#35c7af)!important;
+  box-shadow:
+    0 6px 0 #267c6c,
+    0 0 0 8px rgba(49,239,207,.10),
+    0 0 22px rgba(49,239,207,.38),
+    0 0 44px rgba(49,239,207,.16)!important;
+  animation:deenLegacyNeonPulse 2.65s ease-in-out infinite!important;
+}
+.restored-path.deen-old-path .lp-node.current .lp-symbol{
+  color:#0a3530!important;
+}
+.restored-path.deen-old-path .lp-node.mastered,
+.restored-path.deen-old-path .lp-node.challenge{
+  border-color:#e0c889!important;
+  box-shadow:
+    0 5px 0 #263332,
+    0 0 14px rgba(224,200,137,.24),
+    0 0 28px rgba(224,200,137,.10)!important;
+}
+.restored-path.deen-old-path .lp-node.matching:not(.locked){
+  border-color:#8f79ff!important;
+  box-shadow:
+    0 5px 0 #171d31,
+    0 0 14px rgba(143,121,255,.22),
+    0 0 28px rgba(143,121,255,.08)!important;
+}
+.restored-path.deen-old-path .lp-link.filled{
+  stroke:color-mix(in srgb,var(--unit-accent) 82%,#8db5a7)!important;
+  filter:
+    drop-shadow(0 0 3px color-mix(in srgb,var(--unit-accent) 55%,transparent))
+    drop-shadow(0 0 8px color-mix(in srgb,var(--unit-accent) 20%,transparent))!important;
+}
+.restored-path.deen-old-path .deen-path-dot{
+  filter:drop-shadow(0 0 6px color-mix(in srgb,var(--unit-accent) 55%,transparent))!important;
+}
+.restored-path.deen-old-path .lp-now{
+  background:#65f6da!important;
+  color:#07362e!important;
+  box-shadow:0 0 12px rgba(49,239,207,.30)!important;
+}
+
+/* The old neon stage intro must stay neon for the entire time the dialog is open. */
+#v5Sheet.deen-intro-dialog{
+  border-color:#ae74d3!important;
+  background:
+    radial-gradient(circle at 50% 21%,rgba(177,73,225,.13),transparent 34%),
+    radial-gradient(circle at 50% 21%,#183040 0%,#102832 40%,#0b202b 100%)!important;
+  box-shadow:
+    0 0 0 5px rgba(170,87,213,.10),
+    0 0 22px rgba(196,83,241,.42),
+    0 0 52px rgba(169,81,214,.30),
+    0 22px 85px rgba(0,0,0,.70)!important;
+}
+#v5Sheet.deen-intro-dialog .deen-intro-halo{
+  box-shadow:
+    0 0 18px color-mix(in srgb,var(--deen-intro-accent) 58%,transparent),
+    0 0 36px color-mix(in srgb,var(--deen-intro-accent) 30%,transparent),
+    inset 0 0 19px color-mix(in srgb,var(--deen-intro-accent) 18%,transparent)!important;
+}
+#v5Sheet.deen-intro-dialog .deen-intro-art svg{
+  filter:
+    drop-shadow(0 0 8px var(--deen-intro-accent))
+    drop-shadow(0 0 18px color-mix(in srgb,var(--deen-intro-accent) 45%,transparent))!important;
+}
+#v5Sheet.deen-intro-dialog .deen-intro-title{
+  text-shadow:
+    0 0 10px rgba(196,109,237,.62),
+    0 0 24px rgba(196,109,237,.34)!important;
+}
+#v5Sheet.deen-intro-dialog .deen-stage-intro .v5-primary{
+  border-color:#e4a5ff!important;
+  background:linear-gradient(110deg,#9021dc,#bc35ed 58%,#9c22d9)!important;
+  box-shadow:
+    inset 0 1px rgba(255,255,255,.30),
+    0 0 0 4px rgba(184,77,226,.12),
+    0 0 18px rgba(178,61,235,.62),
+    0 0 38px rgba(178,61,235,.28)!important;
+}
+
+@keyframes deenLegacyNeonPulse{
+  0%,100%{
+    box-shadow:
+      0 6px 0 #267c6c,
+      0 0 0 8px rgba(49,239,207,.09),
+      0 0 20px rgba(49,239,207,.34),
+      0 0 40px rgba(49,239,207,.14)
+  }
+  50%{
+    box-shadow:
+      0 6px 0 #267c6c,
+      0 0 0 11px rgba(49,239,207,.11),
+      0 0 28px rgba(49,239,207,.46),
+      0 0 52px rgba(49,239,207,.20)
+  }
+}
+@media(prefers-reduced-motion:reduce){
+  .restored-path.deen-old-path .lp-node.current{animation:none!important}
+}
+</style>
+<script id="deen-v1088-legacy-neon-persist-js">
+(()=>{
+  if(window.__deenV1088LegacyNeonPersist)return;
+  window.__deenV1088LegacyNeonPersist=true;
+
+  const VERSION='10.8.8';
+  const BASE_PREVIEW=typeof window.preview==='function'?window.preview:null;
+
+  const safeEsc=x=>{
+    try{return typeof esc==='function'?esc(String(x??'')):String(x??'')}catch(_){return String(x??'')}
+  };
+
+  function stageIcon(kind,done,locked){
+    if(locked)return '<path d="M8 11V8a4 4 0 0 1 8 0v3"/><rect x="6" y="11" width="12" height="9" rx="2"/>';
+    if(done)return '<path d="m5 12 4 4L19 6"/>';
+    if(kind==='challenge')return '<path d="m12 3 2.5 5.3L20 9l-4 3.9.9 5.6L12 16l-4.9 2.5.9-5.6L4 9l5.5-.7L12 3Z"/>';
+    if(kind==='review')return '<path d="M20 7v5h-5"/><path d="M19 12a7 7 0 1 1-2-5"/>';
+    return '<path d="M5 5.5A2.5 2.5 0 0 1 7.5 3H12v17H7.5A2.5 2.5 0 0 0 5 22V5.5Z"/><path d="M19 5.5A2.5 2.5 0 0 0 16.5 3H12v17h4.5A2.5 2.5 0 0 1 19 22V5.5Z"/>';
+  }
+
+  function neonPreview(id){
+    try{
+      const stg=STAGES.find(x=>x.id===id);
+      if(!stg)return BASE_PREVIEW?.(id);
+
+      const unit=stg.unit;
+      const stages=unitStages(unit);
+      const index=stages.indexOf(stg);
+      const status=stageState(unit,index);
+      const qs=chooseQuestions(id);
+      const due=poolFor(id).filter(q=>state.reviewSchedule[q.id]?.nextReview<=Date.now()).length;
+      const desc=DESC[Number(unit.slice(1))-1]||'';
+      const mastery=masteryFor(unit);
+      const label=stg.kind==='challenge'?'USTALIK':stg.kind==='review'?'PEKİŞTİRME':'KISA DERS';
+      const accent=stg.kind==='challenge'?'#d9bc79':stg.kind==='review'?'#8d79ff':'#bc35ed';
+      const soft=stg.kind==='challenge'?'#f1dca6':stg.kind==='review'?'#d9d2ff':'#efd0ff';
+      const locked=!!status.locked;
+      const done=!!status.done;
+      const reason=Number(unit.slice(1))>=6&&!state.sectionFinal.completed
+        ?'Kısım 1 · Temeller Ustalığı finalini geçmelisin.'
+        :index>0
+          ?'Önce “'+safeEsc(stages[index-1].title)+'” aşamasını tamamla.'
+          :'Önce bir önceki ünitenin son aşamasını tamamla.';
+
+      const action=locked
+        ?'<div class="deen-intro-status">⌑ '+reason+'</div>'
+        :!qs.length
+          ?'<div class="deen-intro-status">Doğrulanmış uygun soru henüz bağlı değil. Enerji harcanmaz.</div>'
+          :'<button class="v5-primary" type="button" onclick="startStage(\''+safeEsc(id)+'\')">'+(done?'TEKRAR BAŞLA':'BAŞLA')+'</button>';
+
+      const reinforce=due>=2&&!locked
+        ?'<button class="v5-listbtn" type="button" onclick="startStage(\''+safeEsc(id)+'\')"><span>↻ Bu konuyu pekiştir</span><b>→</b></button>'
+        :'';
+
+      const body=
+        '<div class="deen-stage-intro" style="--deen-intro-accent:'+accent+';--deen-intro-soft:'+soft+'">'+
+          '<button class="deen-intro-back" type="button" onclick="closeSheet()"><span>‹</span> Öğrenme yoluna dön</button>'+
+          '<div class="deen-intro-art">'+
+            '<span class="deen-intro-halo"></span>'+
+            '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">'+stageIcon(stg.kind,done,locked)+'</svg>'+
+            '<i class="deen-intro-spark one">✦</i><i class="deen-intro-spark two">✧</i>'+
+          '</div>'+
+          '<div class="deen-intro-kicker">ÜNİTE '+Number(unit.slice(1))+' · AŞAMA '+(index+1)+' · '+label+'</div>'+
+          '<div class="deen-intro-title">'+safeEsc(stg.title)+'</div>'+
+          '<p class="deen-intro-desc">'+safeEsc(desc)+'</p>'+
+          '<div class="deen-intro-goal"><span>HEDEF</span><b>'+qs.length+' soru · '+stg.energy+' enerji · +'+stg.xp+' baz XP · Ustalık %'+mastery+'</b></div>'+
+          '<div class="deen-intro-reward"><span>✦</span> Yaklaşık '+(stg.kind==='challenge'?5:3)+' dakika</div>'+
+          action+reinforce+
+          '<div class="deen-intro-status">Gün içindeki tekrarlarında XP azalır.</div>'+
+        '</div>';
+
+      sheet(locked?'Bu ders henüz kilitli':stg.title,body);
+      ensureDialog();
+      return true;
+    }catch(err){
+      console.warn('Legacy neon preview fallback',err);
+      return BASE_PREVIEW?.(id);
+    }
+  }
+
+  function ensureDialog(){
+    const d=document.getElementById('v5Sheet');
+    if(!d)return false;
+    const hasIntro=!!d.querySelector('.deen-stage-intro');
+    if(hasIntro&&!d.classList.contains('deen-intro-dialog')){
+      d.classList.add('deen-intro-dialog');
+    }
+    return hasIntro;
+  }
+
+  window.preview=neonPreview;
+  try{preview=neonPreview}catch(_){}
+
+  const d=document.getElementById('v5Sheet');
+  if(d&&'MutationObserver' in window){
+    new MutationObserver(()=>{
+      if(d.querySelector('.deen-stage-intro')&&!d.classList.contains('deen-intro-dialog')){
+        d.classList.add('deen-intro-dialog');
+      }
+    }).observe(d,{childList:true,subtree:true,attributes:true,attributeFilter:['class']});
+  }
+
+  document.addEventListener('deen:path-rendered',()=>{
+    document.documentElement.dataset.deenLegacyNeon='persistent';
+  });
+
+  window.DEEN_LEGACY_NEON={
+    version:VERSION,
+    preview:neonPreview,
+    ensureDialog,
+    check:()=>({
+      current:document.querySelectorAll('.restored-path.deen-old-path .lp-node.current').length,
+      intro:!!document.querySelector('#v5Sheet.deen-intro-dialog .deen-stage-intro'),
+      css:!!document.getElementById('deen-v1088-legacy-neon-persist-css')
+    })
+  };
+
+  document.documentElement.dataset.deenLegacyNeon='persistent';
+})();
+</script>
+
+
+<!-- DEEN v10.8.9 — Multilingual Typography V1 -->
+<style id="deen-v1089-multilingual-typography-css">
+@import url('https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;500;600;700;800;900&family=Noto+Sans:wght@400;500;600;700;800;900&family=Noto+Sans+Arabic:wght@400;500;600;700;800;900&display=swap');
+
+:root{
+  --deen-font-ui:"Nunito Sans","Noto Sans","Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif;
+  --deen-font-ar:"Noto Sans Arabic","Noto Sans",Tahoma,Arial,sans-serif;
+  --deen-font-cjk:"Noto Sans CJK SC","Noto Sans SC","Noto Sans JP","Noto Sans KR","Hiragino Sans","Yu Gothic",system-ui,sans-serif;
+  --deen-font-weight-body:500;
+  --deen-font-weight-ui:600;
+  --deen-font-weight-strong:700;
+}
+
+/* Locale-aware font routing */
+html:lang(ar),
+html:lang(fa),
+html:lang(ur){
+  --deen-font-ui:var(--deen-font-ar);
+}
+html:lang(zh),
+html:lang(ja),
+html:lang(ko){
+  --deen-font-ui:var(--deen-font-cjk);
+}
+
+/* One readable family across the product. Neon/color system is untouched. */
+html,body,.phone,.screen,
+button,input,select,textarea,
+.app-header,.brand-name,.page-title,.hero,.hero *,
+.v5-page,.v5-page *,
+.bottomnav,.bottomnav *,
+.lesson,.lesson *,
+.question-frame,.question-frame *,
+.feedback,.feedback *,
+.result,.result *,
+#v5Sheet,#v5Sheet *,
+#v998Onboarding,#v998Onboarding *,
+.restored-learn,.restored-learn *,
+.lp-unit,.lp-unit *,
+.lp-path,.lp-path *,
+.v5-profilehead,.v5-profilehead *,
+.v5-profilemetrics,.v5-profilemetrics *,
+.v5-badge,.v5-badge *{
+  font-family:var(--deen-font-ui)!important;
+}
+
+/* Explicitly retire remaining legacy serif/condensed title styles. */
+.hero h1,
+.lp-gate h2,
+.restore-world-card h2,
+.restored-unit .hero h1,
+.lp-unitintro h2,
+.lp-world h2,
+.result h2,
+#v5Sheet .deen-intro-title,
+#v5Sheet:not(.deen-intro-dialog) h2,
+#v998Onboarding .v998-copy h1,
+#profileScreenBody .v5-profilehead h1,
+#profileScreenBody .v5-premium h2,
+.question,
+.deen-character-question-text{
+  font-family:var(--deen-font-ui)!important;
+}
+
+/* Duolingo-like hierarchy: friendly, clear, never overly heavy. */
+body,
+button,input,select,textarea{
+  font-weight:var(--deen-font-weight-body)!important;
+}
+
+.question,
+.deen-character-question-text,
+.option,
+.fill-choice,
+.v710-word-chip,
+.v710-decision,
+.v710-clue,
+.v5-listbtn,
+.navbtn{
+  font-weight:600!important;
+}
+
+button,
+.btn,
+.v5-primary,
+.template-action,
+#continueBtn,
+#resultContinueBtn,
+.v9912-authbtn,
+.v998-primary{
+  font-weight:700!important;
+}
+
+.page-title,
+.hero h1,
+.restored-unit .hero h1,
+.lp-unitintro h2,
+.lp-world h2,
+.result h2,
+#v5Sheet .deen-intro-title,
+#v998Onboarding .v998-copy h1,
+#profileScreenBody .v5-profilehead h1{
+  font-weight:700!important;
+  letter-spacing:-.02em!important;
+}
+
+.brand-name{
+  font-weight:800!important;
+  letter-spacing:.24em!important;
+}
+
+.v5-kicker,
+.qmeta,
+.eyebrow,
+.deen-intro-kicker,
+.v998-brand{
+  font-weight:700!important;
+}
+
+/* Readability tuning */
+body{
+  font-feature-settings:"kern" 1,"liga" 1!important;
+  font-synthesis:none!important;
+  -webkit-font-smoothing:antialiased!important;
+  text-rendering:optimizeLegibility!important;
+}
+
+.question,
+.deen-character-question-text{
+  line-height:1.30!important;
+  letter-spacing:-.012em!important;
+}
+
+.option,
+.fill-choice,
+.v710-word-chip,
+.v710-decision,
+.v710-clue{
+  line-height:1.34!important;
+  letter-spacing:-.006em!important;
+}
+
+p,
+.v5-muted,
+.qtype,
+.feedback-text,
+.deen-intro-desc,
+.v998-copy p{
+  line-height:1.52!important;
+}
+
+input,
+textarea,
+select{
+  font-size:16px;
+}
+
+/* Arabic-script languages need more vertical breathing room. */
+html:lang(ar) body,
+html:lang(fa) body,
+html:lang(ur) body{
+  line-height:1.62!important;
+}
+html:lang(ar) .question,
+html:lang(fa) .question,
+html:lang(ur) .question,
+html:lang(ar) .deen-character-question-text,
+html:lang(fa) .deen-character-question-text,
+html:lang(ur) .deen-character-question-text{
+  line-height:1.58!important;
+  letter-spacing:0!important;
+}
+
+/* Basic RTL readiness for future translations. */
+html[dir="rtl"] .question,
+html[dir="rtl"] .deen-character-question-text,
+html[dir="rtl"] .qtype,
+html[dir="rtl"] .feedback-text,
+html[dir="rtl"] .deen-intro-desc,
+html[dir="rtl"] .v998-copy p{
+  text-align:right!important;
+}
+html[dir="rtl"] .deen-intro-back span{
+  transform:scaleX(-1);
+}
+html[dir="rtl"] input,
+html[dir="rtl"] textarea{
+  text-align:right;
+}
+
+/* CJK: avoid fake bold and excessive tracking. */
+html:lang(zh) *,
+html:lang(ja) *,
+html:lang(ko) *{
+  letter-spacing:normal;
+}
+</style>
+<script id="deen-v1089-multilingual-typography-js">
+(()=>{
+  if(window.__deenV1089Typography)return;
+  window.__deenV1089Typography=true;
+
+  const RTL=new Set(['ar','fa','ur','he']);
+  const normalize=locale=>String(locale||'tr').trim().toLowerCase().replace('_','-');
+
+  function setLocale(locale){
+    const value=normalize(locale);
+    const base=value.split('-')[0]||'tr';
+    document.documentElement.lang=value;
+    document.documentElement.dir=RTL.has(base)?'rtl':'ltr';
+    document.documentElement.dataset.deenLocale=value;
+    return {locale:value,dir:document.documentElement.dir};
+  }
+
+  const current=normalize(document.documentElement.lang||'tr');
+  if(!document.documentElement.dir){
+    document.documentElement.dir=RTL.has(current.split('-')[0])?'rtl':'ltr';
+  }
+  document.documentElement.dataset.deenTypography='multilingual-v1';
+
+  if(document.fonts?.ready){
+    document.fonts.ready.then(()=>{
+      document.documentElement.dataset.deenFontsReady='1';
+    }).catch(()=>{});
+  }
+
+  window.DEEN_TYPOGRAPHY={
+    version:'10.8.9',
+    build:'9190multitype1',
+    primary:'Nunito Sans',
+    fallback:'Noto Sans',
+    arabic:'Noto Sans Arabic',
+    setLocale,
+    check:()=>({
+      locale:document.documentElement.lang,
+      dir:document.documentElement.dir,
+      font:getComputedStyle(document.body).fontFamily,
+      ready:document.documentElement.dataset.deenFontsReady||'0',
+      css:!!document.getElementById('deen-v1089-multilingual-typography-css')
+    })
+  };
+})();
+</script>
+
+
+<!-- DEEN v10.9.0 — Global Readability Guard -->
+<style id="deen-v1090-readability-guard-css">
+:root{
+  --deen-readable-xs:11px;
+  --deen-readable-sm:12.5px;
+  --deen-readable-body:14px;
+  --deen-readable-muted:#aec2c4;
+  --deen-readable-soft:#c7d7d8;
+}
+
+/* Global floor for genuinely textual small-print.
+   Decorative icons and badges are excluded by selector. */
+.phone small:not(.lp-perfect):not(.lp-due),
+#v5Sheet small,
+#v998Onboarding small{
+  font-size:max(10.5px,.76em)!important;
+  line-height:1.38!important;
+}
+
+/* Top HUD */
+.stat-copy strong{
+  font-size:15px!important;
+  line-height:1.05!important;
+  font-weight:700!important;
+}
+.stat-copy small{
+  font-size:10.5px!important;
+  line-height:1.15!important;
+  margin-top:3px!important;
+  color:#b6c7d1!important;
+  font-weight:600!important;
+}
+@media(max-width:385px){
+  .stat-copy strong{font-size:14px!important}
+  .stat-copy small{font-size:10px!important}
+}
+
+/* Learn screen — section/card hierarchy */
+.restored-currency-pill{
+  font-size:11.5px!important;
+  line-height:1.2!important;
+}
+.restore-section-divider,
+.unit-divider{
+  font-size:10.5px!important;
+  line-height:1.25!important;
+  letter-spacing:1.35px!important;
+}
+.restored-unit .hero .eyebrow,
+.hero .eyebrow{
+  font-size:11.5px!important;
+  line-height:1.25!important;
+  letter-spacing:1.35px!important;
+}
+.restored-unit .hero p,
+.hero p{
+  font-size:13px!important;
+  line-height:1.52!important;
+  color:#d3e1e5!important;
+}
+.restored-unit .hero-count,
+.hero-count{
+  font-size:11.5px!important;
+  line-height:1.2!important;
+  color:#d2dde2!important;
+  font-weight:600!important;
+}
+.lp-progress span{
+  font-size:11.5px!important;
+  line-height:1.25!important;
+  color:#c8d8d6!important;
+}
+.lp-mastery{
+  font-size:10.5px!important;
+  line-height:1.3!important;
+  letter-spacing:1px!important;
+  font-weight:700!important;
+}
+.restored-path .lp-label strong,
+.restored-path.deen-old-path .lp-label strong,
+.lp-label strong{
+  font-size:13px!important;
+  line-height:1.28!important;
+  font-weight:700!important;
+  color:#dce8e5!important;
+}
+.restored-path .lp-label small,
+.restored-path.deen-old-path .lp-label small,
+.lp-label small{
+  font-size:11px!important;
+  line-height:1.32!important;
+  color:#a9bec2!important;
+  margin-top:4px!important;
+}
+.lp-now{
+  font-size:10px!important;
+  line-height:1.15!important;
+  letter-spacing:.55px!important;
+  font-weight:800!important;
+}
+.restore-world-card p,
+.lp-world p,
+.lp-unitintro p{
+  font-size:12.5px!important;
+  line-height:1.55!important;
+  color:#afc3c6!important;
+}
+.lp-unitintro .v5-kicker,
+.lp-return .v5-kicker{
+  font-size:11px!important;
+  line-height:1.2!important;
+}
+#learnScreen.active ~ .bottomnav .navbtn,
+.bottomnav .navbtn{
+  font-size:11.5px!important;
+  line-height:1.15!important;
+  font-weight:600!important;
+}
+
+/* Generic UI labels */
+.v5-kicker,
+.qmeta,
+.eyebrow{
+  font-size:max(11px,.72rem)!important;
+  line-height:1.3!important;
+}
+.v5-muted{
+  color:#bccdd0!important;
+  font-size:max(12.5px,.8rem)!important;
+  line-height:1.55!important;
+}
+.v5-footer-note,
+.v5-leaguekey,
+.v5-rank>span small,
+.v5-rank strong small{
+  font-size:11.5px!important;
+  line-height:1.45!important;
+}
+
+/* Lesson HUD */
+.lesson-brand-sub{
+  font-size:10.5px!important;
+  line-height:1.2!important;
+  color:#c2d3d7!important;
+}
+.lesson-count{
+  font-size:12.5px!important;
+  font-weight:600!important;
+}
+.lesson-chip,
+.lesson-chip.fire{
+  font-size:12px!important;
+  line-height:1.2!important;
+}
+.question-stage{
+  font-size:12px!important;
+  line-height:1.25!important;
+}
+.qmeta{
+  font-size:11px!important;
+  letter-spacing:1.25px!important;
+  color:#a9e0d2!important;
+}
+.qtype{
+  font-size:13.5px!important;
+  line-height:1.5!important;
+  color:#c5d5d8!important;
+}
+.question-frame.card-grid-layout .qtype,
+.question-frame.fill-layout .qtype,
+.tf-layout .qtype{
+  font-size:12px!important;
+}
+.option-label,
+.mc-standard .option-label,
+.premium-grid .option-label,
+.tf-options .option-label{
+  font-size:16px!important;
+  line-height:1.42!important;
+  font-weight:600!important;
+}
+.options.grid.premium-grid .option .option-label{
+  font-size:14.5px!important;
+  line-height:1.35!important;
+}
+.fill-answer-label{
+  font-size:11.5px!important;
+  line-height:1.3!important;
+}
+.match-column-title{
+  font-size:11.5px!important;
+  line-height:1.3!important;
+}
+.matching-progress,
+.matching-progress span,
+.activity-hint{
+  font-size:13px!important;
+  line-height:1.5!important;
+}
+.lesson-note small,
+.lesson-note.minimal small,
+.lesson-note.mc-minimal small{
+  font-size:11px!important;
+  line-height:1.38!important;
+}
+.lesson-note strong,
+.lesson-note.minimal strong{
+  font-size:12.5px!important;
+  line-height:1.35!important;
+}
+
+/* Feedback and results */
+.feedback-title{
+  font-size:14px!important;
+  line-height:1.3!important;
+}
+.feedback-text{
+  font-size:12.5px!important;
+  line-height:1.55!important;
+  color:#c2d2d0!important;
+}
+#resultSubtitle{
+  font-size:12.5px!important;
+  line-height:1.45!important;
+}
+.result-grid span,
+.final-metrics span,
+.final-insight small{
+  font-size:10.5px!important;
+  line-height:1.3!important;
+}
+
+/* Profile */
+#profileScreenBody .v5-profilemetrics small,
+#profileScreenBody .v5-panel small,
+#profileScreenBody .v5-badge small{
+  font-size:11.5px!important;
+  line-height:1.4!important;
+  color:#b5c7c4!important;
+}
+#profileScreenBody .v5-badge .deen-badge-status{
+  font-size:10px!important;
+  line-height:1.2!important;
+}
+#profileScreenBody .v5-listbtn{
+  font-size:13px!important;
+  line-height:1.35!important;
+}
+
+/* Onboarding */
+#v998Onboarding .v998-copy p{
+  font-size:14px!important;
+  line-height:1.58!important;
+  color:#b7c8c5!important;
+}
+#v998Onboarding .v998-helper{
+  font-size:11.5px!important;
+  line-height:1.4!important;
+}
+#v998Onboarding .v998-choice small,
+#v998Onboarding .v998-animal small{
+  font-size:11px!important;
+  line-height:1.35!important;
+  color:#a9bcba!important;
+}
+#v998Onboarding .v9912-auth-title,
+#v998Onboarding .v9912-or em{
+  font-size:10.5px!important;
+  line-height:1.25!important;
+}
+#v998Onboarding .v9912-authbtn b{
+  font-size:12.5px!important;
+  line-height:1.3!important;
+}
+
+/* Sheets/settings */
+#v5Sheet p{
+  font-size:14px!important;
+  line-height:1.58!important;
+}
+#v5Sheet .v5-muted{
+  font-size:12.5px!important;
+}
+#v5Sheet .v5-toggle,
+#v5Sheet .v5-label{
+  font-size:14px!important;
+}
+#v5Sheet .deen-intro-kicker{
+  font-size:11px!important;
+  line-height:1.3!important;
+}
+#v5Sheet .deen-intro-desc{
+  font-size:13px!important;
+  line-height:1.55!important;
+}
+#v5Sheet .deen-intro-goal span{
+  font-size:10.5px!important;
+}
+#v5Sheet .deen-intro-goal b{
+  font-size:12px!important;
+  line-height:1.45!important;
+}
+#v5Sheet .deen-intro-status{
+  font-size:12px!important;
+  line-height:1.5!important;
+}
+
+/* Keep text readable on small phones instead of shrinking further. */
+@media(max-width:390px){
+  .restored-unit .hero p,
+  .hero p{font-size:12.5px!important}
+  .restored-unit .hero-count,
+  .hero-count{font-size:11px!important}
+  .restored-path .lp-label strong,
+  .restored-path.deen-old-path .lp-label strong,
+  .lp-label strong{font-size:12.5px!important}
+  .restored-path .lp-label small,
+  .restored-path.deen-old-path .lp-label small,
+  .lp-label small{font-size:10.5px!important}
+  #learnScreen.active ~ .bottomnav .navbtn,
+  .bottomnav .navbtn{font-size:11px!important}
+}
+
+/* Arabic scripts need extra line height, not smaller text. */
+html:lang(ar) .phone,
+html:lang(fa) .phone,
+html:lang(ur) .phone{
+  --deen-readable-xs:11.5px;
+}
+html:lang(ar) .lp-label strong,
+html:lang(fa) .lp-label strong,
+html:lang(ur) .lp-label strong,
+html:lang(ar) .lp-label small,
+html:lang(fa) .lp-label small,
+html:lang(ur) .lp-label small,
+html:lang(ar) .qtype,
+html:lang(fa) .qtype,
+html:lang(ur) .qtype{
+  line-height:1.6!important;
+  letter-spacing:0!important;
+}
+</style>
+<script id="deen-v1090-readability-guard-js">
+(()=>{
+  if(window.__deenV1090Readability)return;
+  window.__deenV1090Readability=true;
+  document.documentElement.dataset.deenReadability='v1';
+  window.DEEN_READABILITY={
+    version:'10.9.0',
+    build:'9191readability1',
+    check:()=>({
+      css:!!document.getElementById('deen-v1090-readability-guard-css'),
+      stat:getComputedStyle(document.querySelector('.stat-copy small')||document.body).fontSize,
+      path:getComputedStyle(document.querySelector('.lp-label small')||document.body).fontSize,
+      nav:getComputedStyle(document.querySelector('.bottomnav .navbtn')||document.body).fontSize
+    })
+  };
+})();
+</script>
+
+
+<!-- DEEN v10.9.1 — Typography Freeze -->
+<style id="deen-v1091-typography-freeze-css">
+:root{
+  --deen-font-ui:"Nunito Sans","Noto Sans","Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif!important;
+  --deen-font-ar:"Noto Sans Arabic","Noto Sans",Tahoma,Arial,sans-serif!important;
+}
+
+/* Frozen DEEN typography contract.
+   Visual neon/theme rules are intentionally untouched. */
+html,body,.phone,.screen,
+button,input,select,textarea,
+.app-header,.brand-name,.page-title,
+.hero,.hero *,
+.v5-page,.v5-page *,
+.bottomnav,.bottomnav *,
+.lesson,.lesson *,
+.question-frame,.question-frame *,
+.feedback,.feedback *,
+.result,.result *,
+#v5Sheet,#v5Sheet *,
+#v998Onboarding,#v998Onboarding *,
+.restored-learn,.restored-learn *,
+.lp-unit,.lp-unit *,
+.lp-path,.lp-path *,
+.v5-profilehead,.v5-profilehead *,
+.v5-profilemetrics,.v5-profilemetrics *,
+.v5-badge,.v5-badge *{
+  font-family:var(--deen-font-ui)!important;
+}
+
+html:lang(ar),
+html:lang(fa),
+html:lang(ur){
+  --deen-font-ui:var(--deen-font-ar)!important;
+}
+
+/* Locked hierarchy */
+.question,
+.deen-character-question-text,
+.option,
+.fill-choice,
+.v710-word-chip,
+.v710-decision,
+.v710-clue{
+  font-weight:600!important;
+}
+
+.btn,
+.v5-primary,
+.template-action,
+#continueBtn,
+#resultContinueBtn,
+#v998Onboarding .v998-primary{
+  font-weight:700!important;
+}
+
+.page-title,
+.hero h1,
+.restored-unit .hero h1,
+.lp-unitintro h2,
+.lp-world h2,
+.result h2,
+#v5Sheet .deen-intro-title,
+#v998Onboarding .v998-copy h1,
+#profileScreenBody .v5-profilehead h1{
+  font-family:var(--deen-font-ui)!important;
+  font-weight:700!important;
+  letter-spacing:-.02em!important;
+}
+
+/* Minimum readability contract */
+.stat-copy small{font-size:10.5px!important}
+.restored-path .lp-label small,
+.restored-path.deen-old-path .lp-label small,
+.lp-label small{font-size:11px!important}
+.restored-path .lp-label strong,
+.restored-path.deen-old-path .lp-label strong,
+.lp-label strong{font-size:13px!important}
+.qtype{font-size:13.5px!important}
+.bottomnav .navbtn{font-size:11.5px!important}
+
+@media(max-width:390px){
+  .stat-copy small{font-size:10px!important}
+  .restored-path .lp-label small,
+  .restored-path.deen-old-path .lp-label small,
+  .lp-label small{font-size:10.5px!important}
+  .restored-path .lp-label strong,
+  .restored-path.deen-old-path .lp-label strong,
+  .lp-label strong{font-size:12.5px!important}
+  .bottomnav .navbtn{font-size:11px!important}
+}
+</style>
+<script id="deen-v1091-typography-freeze-js">
+(()=>{
+  if(window.__deenV1091TypographyFreeze)return;
+  window.__deenV1091TypographyFreeze=true;
+
+  const IDS=[
+    'deen-v1089-multilingual-typography-css',
+    'deen-v1090-readability-guard-css',
+    'deen-v1091-typography-freeze-css',
+    'deen-v1092-luxury-neon-home-css'
+  ];
+
+  function enforce(){
+    const head=document.head;
+    if(!head)return false;
+
+    const nodes=IDS.map(id=>document.getElementById(id)).filter(Boolean);
+    if(!nodes.length)return false;
+
+    // Only reorder when necessary. Never keep observing <head>;
+    // the previous observer could create an append -> mutation -> append loop on mobile.
+    let lastIndex=-1;
+    let inOrder=true;
+    const children=[...head.children];
+    for(const node of nodes){
+      const idx=children.indexOf(node);
+      if(idx<=lastIndex){inOrder=false;break;}
+      lastIndex=idx;
+    }
+
+    const freeze=nodes[nodes.length-1];
+    const alreadyLast=freeze===head.lastElementChild;
+    if(!inOrder||!alreadyLast){
+      const frag=document.createDocumentFragment();
+      for(const node of nodes)frag.appendChild(node);
+      head.appendChild(frag);
+    }
+
+    document.documentElement.dataset.deenTypographyLocked='1';
+    return true;
+  }
+
+  // One initial pass is enough because these styles ship in the final release segment.
+  // A second delayed pass covers any late parser/layout timing without a permanent observer.
+  // Moving parser-owned style nodes during document.write can stall the parser.
+  // Enforce the cascade only after the assembled document has finished parsing.
+  const ready=()=>{enforce();setTimeout(enforce,120)};
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',ready,{once:true});
+  else ready();
+
+  window.DEEN_TYPOGRAPHY_LOCK={
+    version:'10.9.6',
+    build:'9200metacascadefix1',
+    family:'Nunito Sans',
+    neonPreserved:true,
+    multilingual:true,
+    observer:false,
+    enforce,
+    check:()=>({
+      locked:document.documentElement.dataset.deenTypographyLocked==='1',
+      font:getComputedStyle(document.body).fontFamily,
+      typography:!!document.getElementById('deen-v1089-multilingual-typography-css'),
+      readability:!!document.getElementById('deen-v1090-readability-guard-css'),
+      freeze:!!document.getElementById('deen-v1091-typography-freeze-css'),
+      observer:false
+    })
+  };
+})();
+</script>
+
+
+<!-- DEEN v10.9.2 — Luxury Neon Home V1 -->
+<style id="deen-v1092-luxury-neon-home-css">
+/* DEEN v10.9.5 — Luxury Neon Home V1.3: visibly bold phone typography. */
+/* Main-screen-only polish.
+   Typography freeze, lesson engine, onboarding, profile and mascots stay untouched. */
+#learnScreen .restored-learn{
+  background:
+    radial-gradient(circle at 50% 13%,rgba(49,239,207,.050),transparent 30%),
+    radial-gradient(circle at 82% 68%,rgba(217,188,121,.018),transparent 21%),
+    linear-gradient(180deg,#031611 0%,#02120e 52%,#010b08 100%)!important;
+}
+
+/* HEADER — quieter shell, clearer hierarchy */
+#learnScreen .restored-header{
+  padding-top:2px!important;
+}
+#learnScreen .restored-header .stats{
+  gap:7px!important;
+}
+#learnScreen .restored-header .stat{
+  min-height:47px!important;
+  border:1px solid rgba(78,183,145,.20)!important;
+  border-radius:15px!important;
+  background:linear-gradient(180deg,rgba(7,35,28,.84),rgba(4,26,21,.90))!important;
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.018),
+    0 8px 20px rgba(0,0,0,.09)!important;
+}
+#learnScreen .restored-header .stat-icon.energy{
+  color:#31efcf!important;
+  filter:drop-shadow(0 0 5px rgba(49,239,207,.20))!important;
+}
+#learnScreen .restored-header .stat-icon.star{
+  color:#d9bc79!important;
+  filter:none!important;
+}
+#learnScreen .restored-header .stat-icon.fire{
+  filter:none!important;
+}
+
+/* DAILY CARD — neon becomes the action, not the whole surface */
+#learnScreen #v5Return .v680-nba.v711-compact{
+  border:1px solid rgba(49,239,207,.24)!important;
+  border-radius:18px!important;
+  background:
+    radial-gradient(circle at 90% 0,rgba(49,239,207,.045),transparent 32%),
+    linear-gradient(180deg,rgba(9,42,33,.95),rgba(5,29,23,.985))!important;
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.018),
+    0 14px 30px rgba(0,0,0,.13)!important;
+}
+#learnScreen #v5Return .v680-nba.v711-compact .v680-badge{
+  border:1px solid rgba(217,188,121,.28)!important;
+  background:rgba(74,59,27,.28)!important;
+  color:#e5cf96!important;
+  box-shadow:none!important;
+}
+#learnScreen #v5Return .v680-nba.v711-compact .v680-kicker{
+  color:#70dbc7!important;
+  text-shadow:none!important;
+}
+#learnScreen #v5Return .v680-nba.v711-compact h1{
+  color:#f2f7f4!important;
+}
+#learnScreen #v5Return .v680-nba.v711-compact>p{
+  color:#aac0c2!important;
+}
+#learnScreen #v5Return .v680-nba.v711-compact .v680-step{
+  border:1px solid rgba(93,143,151,.24)!important;
+  background:#09291f!important;
+  box-shadow:none!important;
+}
+#learnScreen #v5Return .v680-nba.v711-compact .v680-step.current{
+  border-color:rgba(49,239,207,.66)!important;
+  background:#0d3b30!important;
+  box-shadow:0 0 0 2px rgba(49,239,207,.05),0 0 12px rgba(49,239,207,.11)!important;
+}
+#learnScreen #v5Return .v680-nba.v711-compact .v680-step.done{
+  border-color:rgba(96,188,166,.34)!important;
+  background:#11372c!important;
+}
+#learnScreen .v711-progress-copy b{
+  color:#dceae6!important;
+}
+#learnScreen .v711-progress-copy small{
+  color:#859fa1!important;
+}
+
+/* Keep the heritage neon CTA, but remove the plastic/arcade depth. */
+#learnScreen #v5Return .v680-nba.v711-compact .v680-main{
+  min-height:44px!important;
+  border:1px solid rgba(182,255,237,.30)!important;
+  border-radius:13px!important;
+  background:linear-gradient(180deg,#49e8bc 0%,#20c59c 100%)!important;
+  color:#042720!important;
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.18),

@@ -1,177 +1,1198 @@
+  --deen-companion-art-y:2px;
+}
+#lesson .question-frame .deen-character-question-avatar[data-animal="eagle"]{
+  --deen-companion-art-w:104px;
+  --deen-companion-art-h:124px;
+  --deen-companion-art-y:-2px;
+}
+#lesson .question-frame .deen-character-question-avatar[data-animal="cat"]{
+  --deen-companion-art-w:106px;
+  --deen-companion-art-h:122px;
+}
 
-<style id="deen-v10930-quran-final-qa-css">
-/* Final Quran mobile/sheet guard. */
-#v5Sheet{
-  width:min(100%,480px)!important;
-  max-width:100vw!important;
-  overflow-x:hidden!important;
-  overscroll-behavior:contain!important;
+/* Standard talking position for every companion. */
+#lesson .question-frame .deen-character-question-bubble{
+  min-width:0!important;
+  width:100%!important;
+  min-height:92px!important;
+  box-sizing:border-box!important;
+  display:flex!important;
+  align-items:center!important;
+  margin:0!important;
+  padding:15px 48px 15px 17px!important;
+  border-radius:20px!important;
 }
-#v5SheetBody,
-#v5Sheet .deen-quran-hub,
-#v5Sheet .deen-quran-library-wrap,
-#v5Sheet .deen-ikhlas-session,
-#v5Sheet .deen-mem-session,
-#v5Sheet .deen-practice-session,
-#v5Sheet .deen-srs-session,
-#v5Sheet .deen-dailyverse,
-#v5Sheet .deen-wbw,
-#v5Sheet .deen-qprog{
-  width:100%;
-  min-width:0;
-  max-width:100%;
+#lesson .question-frame .deen-character-question-bubble:before{
+  width:13px!important;
+  height:13px!important;
+  left:-7px!important;
+  top:50%!important;
+  transform:translateY(-50%) rotate(45deg)!important;
 }
-#v5Sheet :where(
-  .deen-ikhlas-arabic,
-  .deen-mem-arabic,
-  .deen-practice-arabic,
-  .deen-srs-arabic,
-  .deen-dailyverse-arabic,
-  .deen-wbw-verse,
-  .deen-wbw-ar
-){
-  max-width:100%;
-  overflow-wrap:anywhere;
-  word-break:normal;
-  direction:rtl;
-  unicode-bidi:plaintext;
+#lesson .question-frame .deen-character-question-text{
+  width:100%!important;
+  min-width:0!important;
+  max-width:100%!important;
+  margin:0!important;
+  font-size:clamp(17px,4.35vw,21px)!important;
+  line-height:1.22!important;
+  letter-spacing:-.18px!important;
+  overflow-wrap:break-word!important;
+  word-break:normal!important;
+  hyphens:none!important;
 }
-#v5Sheet :where(
-  .deen-quran-surah-top,
-  .deen-quran-surah-progress-row,
-  .deen-quran-surah-foot,
-  .deen-ikhlas-progresshead,
-  .deen-mem-head,
-  .deen-practice-head,
-  .deen-srs-head,
-  .deen-dailyverse-head,
-  .deen-wbw-head,
-  .deen-qprog-head
-)>*{min-width:0}
-#v5Sheet button{touch-action:manipulation}
-@media(max-width:360px){
-  #v5Sheet{padding-left:16px!important;padding-right:16px!important}
-  .deen-qprog-grid{grid-template-columns:1fr!important}
-  .deen-wbw-tabs{grid-template-columns:repeat(2,minmax(0,1fr))!important}
-  .deen-srs-actions,
-  .deen-mem-actions,
-  .deen-practice-actions{grid-template-columns:1fr!important}
-  .deen-quran-library-summary{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+#lesson .question-frame .deen-character-question-audio,
+#lesson .question-frame .deen-boolean-narration{
+  right:10px!important;
+  top:50%!important;
+  transform:translateY(-50%)!important;
 }
-@media(max-width:320px){
-  #v5Sheet{padding-left:12px!important;padding-right:12px!important}
-  #v5Sheet :where(.deen-ikhlas-arabic,.deen-mem-arabic,.deen-practice-arabic,.deen-srs-arabic,.deen-dailyverse-arabic){
-    font-size:24px!important;
-    line-height:1.75!important;
+
+/* Long prompts shrink only slightly; the bubble is allowed to grow vertically. */
+#lesson .question-frame .deen-character-question-row.deen-question-long .deen-character-question-bubble{
+  min-height:102px!important;
+}
+#lesson .question-frame .deen-character-question-row.deen-question-long .deen-character-question-text{
+  font-size:clamp(16px,4.05vw,19.5px)!important;
+  line-height:1.20!important;
+}
+#lesson .question-frame .deen-character-question-row.deen-question-very-long .deen-character-question-bubble{
+  min-height:112px!important;
+}
+#lesson .question-frame .deen-character-question-row.deen-question-very-long .deen-character-question-text{
+  font-size:clamp(15px,3.8vw,18px)!important;
+  line-height:1.18!important;
+  letter-spacing:-.12px!important;
+}
+#lesson .question-frame .deen-character-question-row.deen-question-ultra-long .deen-character-question-bubble{
+  min-height:122px!important;
+  padding-top:13px!important;
+  padding-bottom:13px!important;
+}
+#lesson .question-frame .deen-character-question-row.deen-question-ultra-long .deen-character-question-text{
+  font-size:clamp(14.5px,3.62vw,17px)!important;
+  line-height:1.17!important;
+}
+
+/* Previous per-animal widths are intentionally neutralized by the unified slot. */
+#lesson .question-frame .deen-character-question-row.deen-companion-runtime-row[data-companion-animal="lion"],
+#lesson .question-frame .deen-character-question-row.deen-companion-runtime-row[data-companion-animal="wolf"],
+#lesson .question-frame .deen-character-question-row.deen-companion-runtime-row[data-companion-animal="owl"],
+#lesson .question-frame .deen-character-question-row.deen-companion-runtime-row[data-companion-animal="turtle"],
+#lesson .question-frame .deen-character-question-row.deen-companion-runtime-row[data-companion-animal="eagle"],
+#lesson .question-frame .deen-character-question-row.deen-companion-runtime-row[data-companion-animal="cat"]{
+  grid-template-columns:var(--deen-companion-slot) minmax(0,1fr)!important;
+}
+
+@media(max-width:420px){
+  #lesson .question-frame .deen-character-question-row.deen-companion-runtime-row{
+    --deen-companion-slot:96px;
+    --deen-companion-height:116px;
+    --deen-companion-art-w:96px;
+    --deen-companion-art-h:116px;
+    column-gap:8px!important;
+  }
+
+  #lesson .question-frame .deen-character-question-avatar[data-animal="lion"]{
+    --deen-companion-art-w:96px;
+    --deen-companion-art-h:116px;
+  }
+  #lesson .question-frame .deen-character-question-avatar[data-animal="wolf"]{
+    --deen-companion-art-w:94px;
+    --deen-companion-art-h:114px;
+  }
+  #lesson .question-frame .deen-character-question-avatar[data-animal="owl"]{
+    --deen-companion-art-w:96px;
+    --deen-companion-art-h:116px;
+    --deen-companion-art-y:-2px;
+  }
+  #lesson .question-frame .deen-character-question-avatar[data-animal="turtle"]{
+    --deen-companion-art-w:94px;
+    --deen-companion-art-h:111px;
+    --deen-companion-art-y:2px;
+  }
+  #lesson .question-frame .deen-character-question-avatar[data-animal="eagle"]{
+    --deen-companion-art-w:95px;
+    --deen-companion-art-h:116px;
+    --deen-companion-art-y:-2px;
+  }
+  #lesson .question-frame .deen-character-question-avatar[data-animal="cat"]{
+    --deen-companion-art-w:96px;
+    --deen-companion-art-h:114px;
+  }
+
+  #lesson .question-frame .deen-character-question-bubble{
+    min-height:88px!important;
+    padding:14px 45px 14px 15px!important;
+    border-radius:18px!important;
+  }
+  #lesson .question-frame .deen-character-question-text{
+    font-size:16.5px!important;
+    line-height:1.20!important;
+  }
+  #lesson .question-frame .deen-character-question-row.deen-question-long .deen-character-question-text{
+    font-size:15.6px!important;
+  }
+  #lesson .question-frame .deen-character-question-row.deen-question-very-long .deen-character-question-text{
+    font-size:14.8px!important;
+  }
+  #lesson .question-frame .deen-character-question-row.deen-question-ultra-long .deen-character-question-text{
+    font-size:14px!important;
+  }
+}
+
+@media(max-width:370px){
+  #lesson .question-frame .deen-character-question-row.deen-companion-runtime-row{
+    --deen-companion-slot:88px;
+    --deen-companion-height:110px;
+    --deen-companion-art-w:88px;
+    --deen-companion-art-h:110px;
+    column-gap:7px!important;
+  }
+  #lesson .question-frame .deen-character-question-text{
+    font-size:15.5px!important;
+  }
+  #lesson .question-frame .deen-character-question-row.deen-question-long .deen-character-question-text{
+    font-size:14.8px!important;
+  }
+  #lesson .question-frame .deen-character-question-row.deen-question-very-long .deen-character-question-text,
+  #lesson .question-frame .deen-character-question-row.deen-question-ultra-long .deen-character-question-text{
+    font-size:13.9px!important;
   }
 }
 </style>
-<script id="deen-v10930-quran-final-qa-js">
+
+<script id="deen-v9946-unified-companion-layout-js">
 (()=>{
-  if(window.__deenV10930QuranFinalQa)return;
-  window.__deenV10930QuranFinalQa=true;
+ if(window.__deenV9946UnifiedCompanionLayout)return;
+ window.__deenV9946UnifiedCompanionLayout=true;
 
-  const IDS=['fatiha','ikhlas','falaq','nas','kafirun','nasr','masad','fil','quraysh','maun','sharh','tin','bayyina','zilzal','kawthar','asr'];
-  const COUNTS={fatiha:7,ikhlas:4,falaq:5,nas:6,kafirun:6,nasr:3,masad:5,fil:5,quraysh:4,maun:7,sharh:8,tin:8,bayyina:8,zilzal:8,kawthar:3,asr:3};
-  const qstate=()=>DEEN_QURAN?.ensureState?.()||state?.quranJourney||null;
-  const validDate=v=>typeof v==='string'&&Number.isFinite(Date.parse(v));
+ const VERSION='9.9.56-UNIFIED-COMPANION-EVENT-LAYOUT';
+ let applyCount=0;
 
-  function repairReviewQueue(){
-    const q=qstate();
-    if(!q)return {changed:false,before:0,after:0};
-    q.review=q.review&&typeof q.review==='object'?q.review:{queue:[],legacyQueue:[],history:[]};
-    q.review.queue=Array.isArray(q.review.queue)?q.review.queue:[];
-    q.review.legacyQueue=Array.isArray(q.review.legacyQueue)?q.review.legacyQueue:[];
+ function dirty(source){
+   try{document.dispatchEvent(new CustomEvent('deen:layout-dirty',{detail:{source}}))}catch(_){}
+ }
 
-    const before=q.review.queue.length;
-    const best=new Map();
-    const invalid=[];
-    for(const item of q.review.queue){
-      const sid=String(item?.surahId||'');
-      const ayah=Number(item?.ayah);
-      if(!IDS.includes(sid)||!Number.isInteger(ayah)||ayah<1||ayah>COUNTS[sid]||!validDate(item?.dueAt)){
-        invalid.push(item);
-        continue;
-      }
-      const k=sid+':'+ayah;
-      const prev=best.get(k);
-      if(!prev||Date.parse(item.dueAt)<Date.parse(prev.dueAt))best.set(k,item);
-    }
-    q.review.queue=[...best.values()].sort((a,b)=>Date.parse(a.dueAt)-Date.parse(b.dueAt));
-    if(invalid.length)q.review.legacyQueue.push(...invalid);
-    const changed=before!==q.review.queue.length||invalid.length>0;
-    if(changed)DEEN_QURAN?.persistState?.();
-    return {changed,before,after:q.review.queue.length,invalid:invalid.length};
-  }
+ function classify(){
+   const row=document.querySelector('#lesson .deen-character-question-row.deen-companion-runtime-row');
+   const text=row?.querySelector('.deen-character-question-text');
+   const avatar=row?.querySelector('.deen-character-question-avatar.deen-companion-runtime-ready');
+   if(!row||!text||!avatar)return false;
 
-  function audit(){
-    const q=qstate();
-    const checks={};
-    checks.schema=!!q&&Number(q.schemaVersion)===2&&Number(q.version)===2;
-    checks.currentSurah=!!q&&IDS.includes(q.profile?.currentSurah||q.currentSurah||'fatiha');
-    const sid=q?.profile?.currentSurah||q?.currentSurah||'fatiha';
-    const ayah=Number(q?.profile?.currentAyah||1);
-    checks.currentAyah=IDS.includes(sid)&&Number.isInteger(ayah)&&ayah>=1&&ayah<=COUNTS[sid];
+   const animal=avatar.dataset.animal||row.dataset.companionAnimal||'';
+   if(animal)row.dataset.companionAnimal=animal;
 
-    const content={};
-    for(const id of IDS){
-      let ready=0;
-      try{ready=DEEN_QURAN_CONTENT?.getSurah?.(id)?.length||0}catch(_){}
-      content[id]={ready,total:COUNTS[id],ok:ready===COUNTS[id]};
-    }
-    checks.contentReady=Object.values(content).every(x=>x.ok);
+   const raw=(text.textContent||'').replace(/\s+/g,' ').trim();
+   const len=raw.length;
+   const before=row.className;
 
-    const queue=Array.isArray(q?.review?.queue)?q.review.queue:[];
-    const keys=queue.map(x=>String(x?.surahId)+':'+Number(x?.ayah));
-    checks.reviewQueueUnique=new Set(keys).size===keys.length;
-    checks.reviewDates=queue.every(x=>validDate(x?.dueAt));
+   row.classList.remove('deen-question-long','deen-question-very-long','deen-question-ultra-long');
 
-    let audioSafe=true;
-    try{
-      const rows=DEEN_QURAN_AUDIO?.audit?.()||[];
-      audioSafe=rows.every(x=>!x.playable||(x.rights_status==='cleared'&&!!x.license&&!!x.rights_reference));
-    }catch(_){audioSafe=false}
-    checks.audioRightsGate=audioSafe;
+   /*
+     Length-only classification is deterministic. The old ResizeObserver used
+     measured line count, then changed font/width, which could retrigger itself.
+   */
+   if(len>=112){
+     row.classList.add('deen-question-ultra-long');
+   }else if(len>=82){
+     row.classList.add('deen-question-very-long');
+   }else if(len>=55){
+     row.classList.add('deen-question-long');
+   }
 
-    checks.sheet=typeof document==='undefined'||!!document.getElementById?.('v5Sheet');
-    checks.quranRoute=typeof document==='undefined'||!!document.getElementById?.('leagueScreen');
-    checks.rtlCss=typeof document==='undefined'||!!document.getElementById?.('deen-v10930-quran-final-qa-css');
+   row.dataset.deenUnifiedCompanion='9956';
+   row.dataset.deenPromptLength=String(len);
+   delete row.dataset.deenPromptLines;
+   applyCount++;
 
-    const failures=Object.entries(checks).filter(([,ok])=>!ok).map(([k])=>k);
-    return {
-      ok:failures.length===0,
-      failures,
-      checks,
-      content,
-      queueCount:queue.length,
-      schemaVersion:q?.schemaVersion||null,
-      current:{surahId:sid,ayah}
-    };
-  }
+   if(before!==row.className)dirty('companion-classify');
+   return true;
+ }
 
-  function stopAudio(){
-    try{DEEN_QURAN_AUDIO?.stop?.(false)}catch(_){}
-  }
+ function apply(){return classify()}
 
-  const repair=repairReviewQueue();
-  const result=audit();
-  document.documentElement.dataset.deenQuranQa=result.ok?'pass':'fail';
+ document.addEventListener('deen:question-rendered',()=>requestAnimationFrame(apply));
+ document.addEventListener('deen:companion-rendered',()=>requestAnimationFrame(apply));
+ window.addEventListener('resize',()=>requestAnimationFrame(apply),{passive:true});
 
-  document.addEventListener?.('close',e=>{
-    if(e.target?.id==='v5Sheet')stopAudio();
-  },true);
-  document.addEventListener?.('deen:navigating',stopAudio);
-  document.addEventListener?.('deen:navigated',()=>{
-    const r=audit();
-    document.documentElement.dataset.deenQuranQa=r.ok?'pass':'fail';
-  });
-
-  window.DEEN_QURAN_QA={
-    audit,
-    repairReviewQueue,
-    stopAudio,
-    initial:{repair,result},
-    version:'10.9.30'
-  };
+ window.DEEN_UNIFIED_COMPANION_LAYOUT={
+   version:VERSION,
+   apply,
+   snapshot:()=>({
+     animal:document.querySelector('#lesson .deen-character-question-avatar')?.dataset?.animal||null,
+     promptLength:document.querySelector('#lesson .deen-character-question-row')?.dataset?.deenPromptLength||null,
+     long:document.querySelector('#lesson .deen-character-question-row')?.classList.contains('deen-question-long')||false,
+     veryLong:document.querySelector('#lesson .deen-character-question-row')?.classList.contains('deen-question-very-long')||false,
+     ultraLong:document.querySelector('#lesson .deen-character-question-row')?.classList.contains('deen-question-ultra-long')||false,
+     applyCount,
+     resizeObserver:false
+   })
+ };
 })();
 </script>
+
+
+
+<!-- DEEN v9.9.47 — Final companion stabilization -->
+<style id="deen-v9947-final-companion-stabilization-css">
+/*
+  Final companion normalization:
+  - one stable box for every mood/state
+  - state artwork may change, layout never jumps
+  - wolf gets a slightly wider safe slot for its full-body silhouette
+  - no companion can enter the speech-bubble column
+*/
+#lesson .question-frame .deen-character-question-row.deen-companion-runtime-row{
+  --deen-final-slot:108px;
+  --deen-final-h:124px;
+  --deen-final-art-w:104px;
+  --deen-final-art-h:122px;
+  grid-template-columns:var(--deen-final-slot) minmax(0,1fr)!important;
+  column-gap:10px!important;
+  align-items:center!important;
+}
+
+#lesson .question-frame .deen-character-question-avatar.deen-companion-runtime-ready{
+  width:var(--deen-final-slot)!important;
+  min-width:var(--deen-final-slot)!important;
+  max-width:var(--deen-final-slot)!important;
+  height:var(--deen-final-h)!important;
+  min-height:var(--deen-final-h)!important;
+  max-height:var(--deen-final-h)!important;
+  overflow:hidden!important;
+  display:grid!important;
+  place-items:end center!important;
+  align-self:center!important;
+  justify-self:center!important;
+  background:none!important;
+  border:0!important;
+  border-radius:0!important;
+  box-shadow:none!important;
+}
+
+#lesson .question-frame .deen-character-question-avatar.deen-companion-runtime-ready .deen-companion-runtime-img{
+  width:var(--deen-final-art-w)!important;
+  max-width:var(--deen-final-slot)!important;
+  height:var(--deen-final-art-h)!important;
+  max-height:var(--deen-final-h)!important;
+  position:relative!important;
+  left:0!important;
+  top:0!important;
+  display:block!important;
+  object-fit:contain!important;
+  object-position:center bottom!important;
+  transform-origin:50% 88%!important;
+}
+
+/* Full-body wolf needs a touch more breathing room than the other mascots. */
+#lesson .question-frame .deen-character-question-row.deen-companion-runtime-row[data-companion-animal="wolf"]{
+  --deen-final-slot:116px;
+  --deen-final-h:126px;
+  --deen-final-art-w:112px;
+  --deen-final-art-h:124px;
+}
+
+/* Keep perceived weight consistent without changing the reserved column. */
+#lesson .question-frame .deen-character-question-row.deen-companion-runtime-row[data-companion-animal="lion"]{
+  --deen-final-art-w:106px;
+  --deen-final-art-h:124px;
+}
+#lesson .question-frame .deen-character-question-row.deen-companion-runtime-row[data-companion-animal="owl"]{
+  --deen-final-art-w:104px;
+  --deen-final-art-h:124px;
+}
+#lesson .question-frame .deen-character-question-row.deen-companion-runtime-row[data-companion-animal="turtle"]{
+  --deen-final-art-w:102px;
+  --deen-final-art-h:118px;
+}
+#lesson .question-frame .deen-character-question-row.deen-companion-runtime-row[data-companion-animal="eagle"]{
+  --deen-final-art-w:104px;
+  --deen-final-art-h:124px;
+}
+#lesson .question-frame .deen-character-question-row.deen-companion-runtime-row[data-companion-animal="cat"]{
+  --deen-final-art-w:106px;
+  --deen-final-art-h:122px;
+}
+
+/*
+  Every visual state uses exactly the same geometry. Only the artwork and
+  animation change, so correct/wrong/celebrate cannot resize or crop the row.
+*/
+#lesson .question-frame .deen-character-question-row[data-companion-state="lesson_idle"] .deen-companion-runtime-img,
+#lesson .question-frame .deen-character-question-row[data-companion-state="correct"] .deen-companion-runtime-img,
+#lesson .question-frame .deen-character-question-row[data-companion-state="try_again"] .deen-companion-runtime-img,
+#lesson .question-frame .deen-character-question-row[data-companion-state="celebrate"] .deen-companion-runtime-img{
+  width:var(--deen-final-art-w)!important;
+  height:var(--deen-final-art-h)!important;
+  max-width:var(--deen-final-slot)!important;
+  max-height:var(--deen-final-h)!important;
+  object-fit:contain!important;
+  object-position:center bottom!important;
+}
+
+/* Wrong answer: gentle, premium reaction rather than a harsh shake. */
+#lesson .question-frame .deen-character-question-row[data-companion-state="try_again"] .deen-companion-runtime-img{
+  filter:saturate(.94) brightness(.97) drop-shadow(0 12px 14px rgba(0,0,0,.24))!important;
+}
+
+/* Correct / lesson complete keep positive visual emphasis. */
+#lesson .question-frame .deen-character-question-row[data-companion-state="correct"] .deen-companion-runtime-img{
+  filter:saturate(1.04) brightness(1.025) drop-shadow(0 14px 16px rgba(73,218,176,.18))!important;
+}
+#lesson .question-frame .deen-character-question-row[data-companion-state="celebrate"] .deen-companion-runtime-img{
+  filter:saturate(1.06) brightness(1.035) drop-shadow(0 15px 18px rgba(240,199,92,.20))!important;
+}
+
+@media(max-width:420px){
+  #lesson .question-frame .deen-character-question-row.deen-companion-runtime-row{
+    --deen-final-slot:96px;
+    --deen-final-h:116px;
+    --deen-final-art-w:94px;
+    --deen-final-art-h:114px;
+    column-gap:8px!important;
+  }
+  #lesson .question-frame .deen-character-question-row.deen-companion-runtime-row[data-companion-animal="wolf"]{
+    --deen-final-slot:104px;
+    --deen-final-h:118px;
+    --deen-final-art-w:100px;
+    --deen-final-art-h:116px;
+  }
+  #lesson .question-frame .deen-character-question-row.deen-companion-runtime-row[data-companion-animal="lion"]{
+    --deen-final-art-w:95px;
+    --deen-final-art-h:116px;
+  }
+  #lesson .question-frame .deen-character-question-row.deen-companion-runtime-row[data-companion-animal="owl"],
+  #lesson .question-frame .deen-character-question-row.deen-companion-runtime-row[data-companion-animal="eagle"]{
+    --deen-final-art-w:94px;
+    --deen-final-art-h:116px;
+  }
+  #lesson .question-frame .deen-character-question-row.deen-companion-runtime-row[data-companion-animal="turtle"]{
+    --deen-final-art-w:92px;
+    --deen-final-art-h:111px;
+  }
+  #lesson .question-frame .deen-character-question-row.deen-companion-runtime-row[data-companion-animal="cat"]{
+    --deen-final-art-w:96px;
+    --deen-final-art-h:114px;
+  }
+}
+
+@media(max-width:370px){
+  #lesson .question-frame .deen-character-question-row.deen-companion-runtime-row{
+    --deen-final-slot:88px;
+    --deen-final-h:110px;
+    --deen-final-art-w:86px;
+    --deen-final-art-h:108px;
+    column-gap:7px!important;
+  }
+  #lesson .question-frame .deen-character-question-row.deen-companion-runtime-row[data-companion-animal="wolf"]{
+    --deen-final-slot:96px;
+    --deen-final-h:112px;
+    --deen-final-art-w:92px;
+    --deen-final-art-h:110px;
+  }
+}
+</style>
+
+<script id="deen-v9947-final-companion-stabilization-js">
+(()=>{
+ if(window.__deenV9947FinalCompanionStabilization)return;
+ window.__deenV9947FinalCompanionStabilization=true;
+
+ const VERSION='9.9.56-FINAL-COMPANION-EVENT-STABILIZATION';
+ let applyCount=0;
+
+ function dirty(source){
+   try{document.dispatchEvent(new CustomEvent('deen:layout-dirty',{detail:{source}}))}catch(_){}
+ }
+
+ function apply(){
+   const row=document.querySelector('#lesson .deen-character-question-row.deen-companion-runtime-row');
+   const avatar=row?.querySelector('.deen-character-question-avatar.deen-companion-runtime-ready');
+   const img=avatar?.querySelector('.deen-companion-runtime-img');
+   if(!row||!avatar||!img)return false;
+
+   const animal=String(avatar.dataset.animal||row.dataset.companionAnimal||'').toLowerCase();
+   const mood=String(avatar.dataset.deenCompanionMood||'lesson_idle').toLowerCase();
+   const stateName=['lesson_idle','correct','try_again','celebrate'].includes(mood)?mood:'lesson_idle';
+
+   let changed=false;
+   if(animal&&row.dataset.companionAnimal!==animal){row.dataset.companionAnimal=animal;changed=true}
+   if(row.dataset.companionState!==stateName){row.dataset.companionState=stateName;changed=true}
+   if(row.dataset.deenCompanionStable!=='9956'){row.dataset.deenCompanionStable='9956';changed=true}
+
+   img.setAttribute('draggable','false');
+   img.setAttribute('aria-hidden','true');
+
+   try{window.DEEN_UNIFIED_COMPANION_LAYOUT?.apply?.()}catch(_){}
+   applyCount++;
+   if(changed)dirty('companion-stable');
+   return true;
+ }
+
+ function mount(){return apply()}
+
+ document.addEventListener('deen:companion-rendered',()=>requestAnimationFrame(mount));
+ document.addEventListener('deen:question-rendered',()=>requestAnimationFrame(mount));
+
+ window.DEEN_FINAL_COMPANION_STABILIZATION={
+   version:VERSION,
+   apply:mount,
+   snapshot:()=>({
+     animal:document.querySelector('#lesson .deen-character-question-avatar')?.dataset?.animal||null,
+     state:document.querySelector('#lesson .deen-character-question-row')?.dataset?.companionState||null,
+     stable:document.querySelector('#lesson .deen-character-question-row')?.dataset?.deenCompanionStable||null,
+     src:document.querySelector('#lesson .deen-companion-runtime-img')?.getAttribute('src')||null,
+     applyCount,
+     observer:false
+   })
+ };
+})();
+</script>
+
+
+
+<!-- DEEN v9.9.48 — Permanently disable legacy human lesson guide -->
+<style id="deen-v9948-no-human-guide-css">
+/*
+  The animal companion is now the only lesson presenter.
+  Legacy human/Meryem reaction avatars are hidden from the first paint,
+  including the brief post-answer frame before the compact feedback layout
+  is applied.
+*/
+#lesson .v732-reaction-avatar,
+#lesson .v732-reaction-name,
+#lesson [class*="v732-reaction-avatar"],
+#lesson [class*="v732-reaction-name"],
+#lesson .v730-presenter,
+#lesson .v730-avatar-wrap,
+#lesson .v730-avatar,
+#lesson [data-legacy-guide],
+#lesson [data-guide-avatar],
+#lesson .legacy-guide-avatar,
+#lesson .legacy-human-guide{
+  display:none!important;
+  visibility:hidden!important;
+  opacity:0!important;
+  pointer-events:none!important;
+  width:0!important;
+  min-width:0!important;
+  max-width:0!important;
+  height:0!important;
+  min-height:0!important;
+  max-height:0!important;
+  margin:0!important;
+  padding:0!important;
+  border:0!important;
+  overflow:hidden!important;
+}
+
+/* Old feedback icon/presenter column is no longer needed. */
+#lesson #feedbackIcon{
+  display:none!important;
+}
+
+/* If an old feedback card still carries the two-column presenter layout,
+   collapse it to one content column immediately. */
+#lesson .feedback-box.v732-feedback,
+#lesson .feedback-box:has(.v732-reaction-avatar),
+#lesson .feedback-box:has([class*="v732-reaction-avatar"]){
+  grid-template-columns:minmax(0,1fr)!important;
+  gap:0!important;
+}
+</style>
+
+<script id="deen-v9948-no-human-guide-js">
+(()=>{
+  if(window.__deenV9948NoHumanGuide)return;
+  window.__deenV9948NoHumanGuide=true;
+
+  const VERSION='9.9.48-NO-HUMAN-GUIDE';
+  let observer=null;
+
+  const SELECTORS=[
+    '#lesson .v732-reaction-avatar',
+    '#lesson .v732-reaction-name',
+    '#lesson [class*="v732-reaction-avatar"]',
+    '#lesson [class*="v732-reaction-name"]',
+    '#lesson .v730-presenter',
+    '#lesson .v730-avatar-wrap',
+    '#lesson .v730-avatar',
+    '#lesson [data-legacy-guide]',
+    '#lesson [data-guide-avatar]',
+    '#lesson .legacy-guide-avatar',
+    '#lesson .legacy-human-guide'
+  ];
+
+  function kill(root=document){
+    let removed=0;
+    SELECTORS.forEach(sel=>{
+      root.querySelectorAll?.(sel)?.forEach(el=>{
+        try{
+          el.style.setProperty('display','none','important');
+          el.style.setProperty('visibility','hidden','important');
+          el.style.setProperty('opacity','0','important');
+          el.setAttribute('aria-hidden','true');
+          el.dataset.deenLegacyGuideDisabled='9948';
+          removed++;
+        }catch(_){}
+      });
+    });
+
+    const icon=document.getElementById('feedbackIcon');
+    if(icon){
+      icon.style.setProperty('display','none','important');
+      icon.setAttribute('aria-hidden','true');
+    }
+
+    document.querySelectorAll('#lesson .feedback-box.v732-feedback').forEach(box=>{
+      box.style.setProperty('grid-template-columns','minmax(0,1fr)','important');
+      box.style.setProperty('gap','0','important');
+    });
+
+    return removed;
+  }
+
+  function watch(){
+    const lesson=document.getElementById('lesson');
+    if(!lesson||!('MutationObserver' in window))return;
+    try{observer?.disconnect?.()}catch(_){}
+    observer=new MutationObserver(mutations=>{
+      let needsKill=false;
+      for(const m of mutations){
+        if(m.addedNodes?.length){needsKill=true;break}
+      }
+      if(needsKill)kill(lesson);
+    });
+    observer.observe(lesson,{childList:true,subtree:true});
+  }
+
+  /*
+    Canonical lifecycle plus the structural observer is enough to suppress
+    legacy guide nodes. This avoids the old multi-timeout render/grade burst.
+  */
+  document.addEventListener('deen:question-rendered',()=>{
+    kill();
+    requestAnimationFrame(()=>kill());
+  });
+  document.addEventListener('deen:question-graded',()=>{
+    kill();
+    requestAnimationFrame(()=>kill());
+  });
+
+  /*
+    Also neutralize the old celebration helper's visible reaction nodes.
+    We keep the object itself intact for compatibility with older code.
+  */
+  function neutralizeCelebration(){
+    try{
+      const c=window.DEEN_CELEBRATION;
+      if(c && !c.__deenNoHumanGuide){
+        c.__deenNoHumanGuide=true;
+        if(typeof c.test==='function'){
+          const original=c.test.bind(c);
+          c.test=(...args)=>{
+            const r=original(...args);
+            kill();
+            requestAnimationFrame(()=>kill());
+            return r;
+          };
+        }
+      }
+    }catch(_){}
+  }
+
+  window.DEEN_NO_HUMAN_GUIDE={
+    version:VERSION,
+    apply:()=>{neutralizeCelebration();return kill()},
+    snapshot:()=>({
+      visibleLegacyGuides:SELECTORS.reduce((n,sel)=>n+[...document.querySelectorAll(sel)].filter(el=>getComputedStyle(el).display!=='none'&&getComputedStyle(el).visibility!=='hidden').length,0),
+      companion:document.querySelector('#lesson .deen-character-question-avatar')?.dataset?.animal||null
+    })
+  };
+
+  kill();
+  watch();
+  neutralizeCelebration();
+  [120,400,900,1600].forEach(ms=>setTimeout(()=>{
+    kill();
+    neutralizeCelebration();
+  },ms));
+})();
+</script>
+
+
+
+<!-- DEEN v9.9.49 — Authoritative companion streak engine -->
+<style id="deen-v9949-companion-streak-css">
+#lesson .question-frame{
+  position:relative!important;
+}
+#lesson .deen-streak-overlay{
+  position:absolute!important;
+  inset:0!important;
+  z-index:80!important;
+  display:grid!important;
+  place-items:center!important;
+  pointer-events:none!important;
+  opacity:0!important;
+  background:
+    radial-gradient(circle at 50% 44%,rgba(78,226,190,.12),transparent 29%),
+    rgba(3,20,26,.18)!important;
+  backdrop-filter:blur(1.5px)!important;
+  -webkit-backdrop-filter:blur(1.5px)!important;
+  animation:deenStreakOverlayIn .16s ease forwards!important;
+}
+#lesson .deen-streak-card{
+  position:relative!important;
+  width:min(78%,270px)!important;
+  min-height:260px!important;
+  display:flex!important;
+  flex-direction:column!important;
+  align-items:center!important;
+  justify-content:center!important;
+  gap:8px!important;
+  padding:18px 18px 16px!important;
+  border-radius:30px!important;
+  border:1px solid rgba(229,190,91,.70)!important;
+  background:
+    radial-gradient(circle at 50% 32%,rgba(100,239,199,.13),transparent 40%),
+    linear-gradient(155deg,rgba(8,47,54,.97),rgba(4,30,39,.98))!important;
+  box-shadow:
+    0 24px 56px rgba(0,0,0,.40),
+    0 0 0 1px rgba(255,255,255,.025) inset,
+    0 0 35px rgba(82,222,187,.09)!important;
+  animation:deenStreakCardPop .64s cubic-bezier(.18,.9,.24,1.18) both!important;
+}
+#lesson .deen-streak-mascot{
+  /*
+    Source sheet is 2 columns × 6 rows. Each sprite cell is landscape, not
+    square. Keep that cell aspect ratio so the mascot is never stretched.
+  */
+  width:200px!important;
+  height:118.46px!important;
+  flex:0 0 118.46px!important;
+  background-image:url("assets/combo/companions-sheet.png?v=9958assetcache1")!important;
+  background-size:200% 600%!important;
+  background-repeat:no-repeat!important;
+  filter:drop-shadow(0 16px 19px rgba(0,0,0,.30))!important;
+  animation:deenStreakMascotBounce .92s cubic-bezier(.2,.85,.2,1) both!important;
+}
+#lesson .deen-streak-count{
+  margin-top:-3px!important;
+  color:#f4cf69!important;
+  font:950 24px/1 "Inter",system-ui,"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif!important;
+  letter-spacing:.4px!important;
+  text-transform:uppercase!important;
+  text-shadow:0 3px 15px rgba(0,0,0,.35)!important;
+}
+#lesson .deen-streak-message{
+  max-width:220px!important;
+  color:#e7f4f0!important;
+  font:800 12px/1.35 "Inter",system-ui,"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif!important;
+  text-align:center!important;
+  opacity:.88!important;
+}
+#lesson .deen-streak-particle{
+  position:absolute!important;
+  left:50%!important;
+  top:44%!important;
+  width:7px!important;
+  height:7px!important;
+  border-radius:50%!important;
+  background:#75e4c7!important;
+  box-shadow:0 0 10px rgba(117,228,199,.45)!important;
+  opacity:0!important;
+  animation:deenStreakParticle .88s cubic-bezier(.2,.8,.2,1) both!important;
+}
+#lesson .deen-streak-particle:nth-of-type(2n){
+  background:#e8c65d!important;
+  box-shadow:0 0 10px rgba(232,198,93,.42)!important;
+}
+#lesson .deen-streak-particle.p0{--sx:-66px;--sy:-73px;animation-delay:0ms!important}
+#lesson .deen-streak-particle.p1{--sx:-35px;--sy:-96px;animation-delay:35ms!important}
+#lesson .deen-streak-particle.p2{--sx:3px;--sy:-103px;animation-delay:55ms!important}
+#lesson .deen-streak-particle.p3{--sx:43px;--sy:-90px;animation-delay:70ms!important}
+#lesson .deen-streak-particle.p4{--sx:69px;--sy:-61px;animation-delay:85ms!important}
+#lesson .deen-streak-particle.p5{--sx:-79px;--sy:-34px;animation-delay:100ms!important}
+#lesson .deen-streak-particle.p6{--sx:82px;--sy:-27px;animation-delay:115ms!important}
+#lesson .deen-streak-particle.p7{--sx:-56px;--sy:10px;animation-delay:130ms!important}
+#lesson .deen-streak-particle.p8{--sx:56px;--sy:13px;animation-delay:145ms!important}
+#lesson .deen-streak-particle.p9{--sx:-8px;--sy:-116px;animation-delay:160ms!important}
+
+@keyframes deenStreakOverlayIn{
+  to{opacity:1}
+}
+@keyframes deenStreakCardPop{
+  0%{opacity:0;transform:translateY(36px) scale(.72)}
+  62%{opacity:1;transform:translateY(-4px) scale(1.045)}
+  100%{opacity:1;transform:translateY(0) scale(1)}
+}
+@keyframes deenStreakMascotBounce{
+  0%{transform:translateY(16px) scale(.82);opacity:0}
+  45%{transform:translateY(-8px) scale(1.08);opacity:1}
+  72%{transform:translateY(0) scale(.98)}
+  100%{transform:translateY(0) scale(1);opacity:1}
+}
+@keyframes deenStreakParticle{
+  0%{opacity:0;transform:translate(-50%,-50%) scale(.35)}
+  18%{opacity:1}
+  100%{opacity:0;transform:translate(calc(-50% + var(--sx)),calc(-50% + var(--sy))) scale(1.18)}
+}
+#lesson .deen-streak-overlay.deen-streak-closing{
+  animation:deenStreakOverlayOut .20s ease forwards!important;
+}
+@keyframes deenStreakOverlayOut{
+  to{opacity:0}
+}
+
+@media(max-width:420px){
+  #lesson .deen-streak-card{
+    width:min(76%,246px)!important;
+    min-height:238px!important;
+    padding:15px 15px 14px!important;
+    border-radius:26px!important;
+  }
+  #lesson .deen-streak-mascot{
+    width:176px!important;
+    height:104.24px!important;
+    flex-basis:104.24px!important;
+  }
+  #lesson .deen-streak-count{font-size:21px!important}
+  #lesson .deen-streak-message{font-size:11px!important}
+}
+
+@media(prefers-reduced-motion:reduce){
+  #lesson .deen-streak-card,
+  #lesson .deen-streak-mascot,
+  #lesson .deen-streak-particle,
+  #lesson .deen-streak-overlay{
+    animation-duration:.01ms!important;
+    animation-iteration-count:1!important;
+  }
+}
+</style>
+
+<!-- deen-v9960-lion-cat-streak-repair -->
+<style id="deen-v9950-companion-streak-css">
+#deenStreakOverlay{
+  position:fixed!important;
+  inset:0!important;
+  z-index:2147483000!important;
+  display:flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  pointer-events:none!important;
+  background:rgba(3,18,23,.34)!important;
+  backdrop-filter:blur(2px)!important;
+  -webkit-backdrop-filter:blur(2px)!important;
+  opacity:0;
+  animation:deen9950OverlayIn .18s ease forwards;
+}
+#deenStreakOverlay.closing{animation:deen9950OverlayOut .2s ease forwards!important}
+#deenStreakOverlay .deen9950-card{
+  position:relative!important;
+  width:min(76vw,280px)!important;
+  min-height:292px!important;
+  display:flex!important;
+  flex-direction:column!important;
+  align-items:center!important;
+  justify-content:center!important;
+  gap:10px!important;
+  padding:20px 20px 18px!important;
+  border-radius:32px!important;
+  border:1px solid rgba(232,194,91,.78)!important;
+  background:
+    radial-gradient(circle at 50% 32%,rgba(89,230,194,.17),transparent 43%),
+    linear-gradient(155deg,rgba(7,48,56,.985),rgba(3,28,37,.99))!important;
+  box-shadow:0 28px 70px rgba(0,0,0,.5),0 0 36px rgba(89,230,194,.10)!important;
+  animation:deen9950CardPop .62s cubic-bezier(.17,.9,.22,1.16) both!important;
+  overflow:visible!important;
+}
+#deenStreakOverlay .deen9950-mascot{
+  /*
+    Preserve the real 2×6 sprite-cell aspect ratio. The previous square box
+    forced the sheet to scale differently on X/Y and visibly squashed mascots.
+  */
+  width:220px!important;
+  height:130.30px!important;
+  flex:0 0 130.30px!important;
+  background-image:url("assets/combo/companions-sheet.png?v=9958assetcache1")!important;
+  background-size:200% 600%!important;
+  background-repeat:no-repeat!important;
+  filter:drop-shadow(0 16px 19px rgba(0,0,0,.33))!important;
+  animation:deen9950Mascot .86s cubic-bezier(.2,.86,.2,1) both!important;
+}
+#deenStreakOverlay .deen9950-count{
+  color:#f3ce67!important;
+  font:950 25px/1 "Inter",system-ui,"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif!important;
+  letter-spacing:.45px!important;
+  text-transform:uppercase!important;
+  text-shadow:0 3px 16px rgba(0,0,0,.38)!important;
+}
+#deenStreakOverlay .deen9950-copy{
+  color:#e6f3ef!important;
+  font:800 12px/1.35 "Inter",system-ui,"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif!important;
+  text-align:center!important;
+  max-width:220px!important;
+  opacity:.9!important;
+}
+#deenStreakOverlay .deen9950-particle{
+  position:absolute!important;
+  left:50%!important;
+  top:45%!important;
+  width:8px!important;
+  height:8px!important;
+  border-radius:50%!important;
+  background:#79e5c9!important;
+  opacity:0!important;
+  box-shadow:0 0 11px rgba(121,229,201,.46)!important;
+  animation:deen9950Particle .95s cubic-bezier(.2,.8,.2,1) both!important;
+}
+#deenStreakOverlay .deen9950-particle:nth-child(2n){
+  background:#e8c45d!important;
+  box-shadow:0 0 11px rgba(232,196,93,.45)!important;
+}
+#deenStreakOverlay .p0{--x:-82px;--y:-88px}
+#deenStreakOverlay .p1{--x:-45px;--y:-118px}
+#deenStreakOverlay .p2{--x:0px;--y:-128px}
+#deenStreakOverlay .p3{--x:48px;--y:-112px}
+#deenStreakOverlay .p4{--x:82px;--y:-76px}
+#deenStreakOverlay .p5{--x:-94px;--y:-38px}
+#deenStreakOverlay .p6{--x:96px;--y:-31px}
+#deenStreakOverlay .p7{--x:-68px;--y:15px}
+#deenStreakOverlay .p8{--x:70px;--y:18px}
+#deenStreakOverlay .p9{--x:-18px;--y:-140px}
+#deenStreakOverlay .p10{--x:24px;--y:-142px}
+#deenStreakOverlay .p11{--x:2px;--y:28px}
+
+@keyframes deen9950OverlayIn{to{opacity:1}}
+@keyframes deen9950OverlayOut{to{opacity:0}}
+@keyframes deen9950CardPop{
+  0%{opacity:0;transform:translateY(42px) scale(.70)}
+  62%{opacity:1;transform:translateY(-5px) scale(1.055)}
+  100%{opacity:1;transform:translateY(0) scale(1)}
+}
+@keyframes deen9950Mascot{
+  0%{opacity:0;transform:translateY(22px) scale(.78) rotate(-3deg)}
+  48%{opacity:1;transform:translateY(-10px) scale(1.10) rotate(2deg)}
+  75%{transform:translateY(0) scale(.98) rotate(-1deg)}
+  100%{opacity:1;transform:translateY(0) scale(1) rotate(0)}
+}
+@keyframes deen9950Particle{
+  0%{opacity:0;transform:translate(-50%,-50%) scale(.35)}
+  16%{opacity:1}
+  100%{opacity:0;transform:translate(calc(-50% + var(--x)),calc(-50% + var(--y))) scale(1.15)}
+}
+@media(max-width:420px){
+  #deenStreakOverlay .deen9950-card{width:min(74vw,250px)!important;min-height:258px!important;padding:16px!important;border-radius:27px!important}
+  #deenStreakOverlay .deen9950-mascot{width:196px!important;height:116.09px!important;flex-basis:116.09px!important}
+  #deenStreakOverlay .deen9950-count{font-size:21px!important}
+  #deenStreakOverlay .deen9950-copy{font-size:11px!important}
+}
+@media(prefers-reduced-motion:reduce){
+  #deenStreakOverlay,#deenStreakOverlay *{animation-duration:.01ms!important;animation-iteration-count:1!important}
+}
+
+/* v9.9.59 — Lion/Cat use their dedicated reaction assets, not sprite-sheet crops. */
+#deenStreakOverlay .deen9950-mascot[data-direct-asset]{
+  width:220px!important;
+  height:180px!important;
+  flex:0 0 180px!important;
+  background-size:contain!important;
+  background-position:center!important;
+  background-repeat:no-repeat!important;
+}
+#deenStreakOverlay .deen9950-mascot[data-direct-asset="lion3"]{
+  background-image:url("assets/companions/lion/lion_combo_3.webp?v=9292lioncatrepaired1")!important;
+}
+#deenStreakOverlay .deen9950-mascot[data-direct-asset="lion5"]{
+  background-image:url("assets/companions/lion/lion_combo_5.webp?v=9292lioncatrepaired1")!important;
+}
+#deenStreakOverlay .deen9950-mascot[data-direct-asset="cat3"]{
+  background-image:url("assets/companions/cat/cat_combo_3.webp?v=9292lioncatrepaired1")!important;
+}
+#deenStreakOverlay .deen9950-mascot[data-direct-asset="cat5"]{
+  background-image:url("assets/companions/cat/cat_combo_5.webp?v=9292lioncatrepaired1")!important;
+}
+@media(max-width:420px){
+  #deenStreakOverlay .deen9950-mascot[data-direct-asset]{
+    width:190px!important;
+    height:156px!important;
+    flex-basis:156px!important;
+  }
+}
+</style>
+
+<script id="deen-v9950-companion-streak-js">/* deen-v9950-companion-streak-js: retired in Faz 3. The combo is drawn only by deen-v9103-direct-combo-js (#216), whose flags made every
+   function here return at once; measured over 115 tests, nothing here showed a combo. What remained ran at load or on
+   each question: an unused image preload and clean-up of overlays nothing creates any more. The tag stays because
+   validateRelease in index.html expects this id. */
+// Kept: the one call with an effect outside the combo (re-applies the legacy-guide clean-up of #185 once at load).
+try{window.DEEN_NO_HUMAN_GUIDE?.apply?.()}catch(_){}
+</script>
+
+
+<!-- DEEN v9.9.53 — Authoritative runtime boundary for question lifecycle -->
+<script id="deen-v9953-runtime-arbiter-js">
+(()=>{
+ if(window.__deenV9953RuntimeArbiter)return;
+ window.__deenV9953RuntimeArbiter=true;
+
+ const VERSION='9.9.93-RUNTIME-ARBITER';
+ const LEGACY_RENDER=window.renderQuestion;
+ const LEGACY_COMPLETE=window.completeQuestion;
+ const LEGACY_RESULT=window.showResult;
+ const LEGACY_UPDATE=window.updateUI;
+ const LEGACY_START=window.startStage;
+ const LEGACY_FINISH=window.finishLesson;
+ const LEGACY_PATHS=window.renderPaths;
+ const LEGACY_RETURN_CARD=window.returnCard;
+ const LEGACY_PROFILE_VIEW=window.profileView;
+ const LEGACY_CEREMONY=window.ceremony;
+ const LEGACY_SECTION_RESULT=window.showSectionFinalResult;
+ const LEGACY_SAVE_STATE=window.saveState;
+ const LEGACY_COMMIT=window.commit;
+ const LEGACY_NEXT_QUESTION=window.nextQuestion;
+ const LEGACY_CLOSE_LESSON=window.closeLesson;
+ const LEGACY_NAVIGATE=window.navigate;
+ const LEGACY_SETTINGS_PANEL=window.settingsPanel;
+ const LEGACY_START_REVIEW=window.startSmartReview;
+ const LEGACY_START_MACRO=window.startMacroStage;
+ const LEGACY_SECTION_FINALS={
+   startSectionFinal:window.startSectionFinal,
+   startSection2Final:window.startSection2Final,
+   startSection3Final:window.startSection3Final
+ };
+ const LEGACY_STREAK_PANEL=window.streakPanel;
+ const LEGACY_SHOW_ENERGY=window.showEnergy;
+ const LEGACY_REWARD_AD=window.rewardAd;
+
+ let renderBusy=false;
+ let renderEpoch=0;
+ let gradedEpoch=-1;
+ let lastGradeKey='';
+ let blockedGrades=0;
+ let completedGrades=0;
+ let renders=0;
+ let uiDepth=0;
+ let uiUpdates=0;
+ let lessonStarts=0;
+ let blockedLessonStarts=0;
+ let lessonFinishes=0;
+ let pathRenders=0;
+ let returnCardRenders=0;
+ let profileRenders=0;
+ let ceremonies=0;
+ let sectionResults=0;
+ let leagueRenders=0;
+ let stateSaves=0;
+ let commits=0;
+ let questionAdvances=0;
+ let blockedQuestionAdvances=0;
+ let advanceBusy=false;
+ let advanceSession=null;
+ let advanceIndex=-1;
+ let advanceKey='';
+ let lessonCloses=0;
+ let navigations=0;
+ let settingsOpens=0;
+ let reviewStarts=0;
+ let macroStarts=0;
+ let sectionFinalStarts=0;
+ let streakOpens=0;
+ let energyOpens=0;
+ let rewardAds=0;
+ const questionJobs=new Map();
+ let cancelledQuestionJobs=0;
+ let executedQuestionJobs=0;
+
+ function cancelQuestionJobs(label){
+   const jobs=questionJobs.get(label);
+   if(!jobs)return;
+   for(const id of jobs.timeouts||[])try{clearTimeout(id)}catch(_){}
+   for(const id of jobs.rafs||[])try{cancelAnimationFrame(id)}catch(_){}
+   questionJobs.delete(label);
+   cancelledQuestionJobs++;
+ }
+ function cancelAllQuestionJobs(){
+   for(const label of [...questionJobs.keys()])cancelQuestionJobs(label);
+ }
+ function scheduleQuestion(label,detail,fn,opts={}){
+   if(typeof fn!=='function')return false;
+   const safeLabel=String(label||'anonymous');
+   cancelQuestionJobs(safeLabel);
+   const epoch=Number(detail?.epoch)||renderEpoch;
+   const key=String(detail?.key||questionKey());
+   const jobs={timeouts:[],rafs:[]};
+   questionJobs.set(safeLabel,jobs);
+   const valid=()=>epoch===renderEpoch&&key===questionKey();
+   const run=()=>{
+     if(!valid())return false;
+     try{fn();executedQuestionJobs++;return true}
+     catch(err){try{console.warn('DEEN scheduled question job failed',safeLabel,err)}catch(_){}return false}
+   };
+   if(opts?.raf===true)jobs.rafs.push(requestAnimationFrame(run));
+   for(const ms of Array.isArray(opts?.delays)?opts.delays:[]){
+     jobs.timeouts.push(setTimeout(run,Math.max(0,Number(ms)||0)));
+   }
+   return true;
+ }
+
+ function questionKey(q){
+   let actual=q;
+   try{actual=actual||session?.questions?.[Number(session?.index)||0]}catch(_){}
+   let id='';
+   try{id=String(actual?.id||actual?.question_id||actual?.prompt||actual?.question||actual?.text||'')}catch(_){}
+   let idx='';
+   try{idx=String(Number(session?.index)||0)}catch(_){idx='0'}
+   return idx+'::'+id;
+ }
+
+ function dispatch(name,detail){
+   try{document.dispatchEvent(new CustomEvent(name,{detail}))}catch(_){}
+ }
+ function dispatchCancelable(name,detail){
+   try{return document.dispatchEvent(new CustomEvent(name,{detail,cancelable:true}))}catch(_){return true}
+ }
+
+ if(typeof LEGACY_START==='function'){
+   const guardedStart=function(stageId,...rest){
+     if(window.DEEN_APP_LOCALE?.get?.()==='ar'&&!window.DEEN_ARABIC_PILOT?.ready)return window.DEEN_ARABIC_PILOT?.notice?.('AR_BANK_NOT_READY');
+     const before=(()=>{try{return session||null}catch(_){return null}})();
+     const detail={stageId:String(stageId||''),session:before};
+     if(!dispatchCancelable('deen:lesson-starting',detail)){
+       blockedLessonStarts++;
+       return false;
+     }
+     const out=LEGACY_START.call(this,stageId,...rest);
+     lessonStarts++;
+     const active=(()=>{try{return session||null}catch(_){return null}})();
+     queueMicrotask(()=>dispatch('deen:lesson-started',{
+       stageId:String(stageId||''),
+       session:active,
+       previousSession:before,
+       started:!!active&&active!==before
+     }));
+     return out;
+   };
+   guardedStart.__deen9953=true;
+   guardedStart.__deen9953Original=LEGACY_START;
+   window.startStage=guardedStart;
+   try{startStage=guardedStart}catch(_){}
+ }
+
+ if(typeof LEGACY_FINISH==='function'){
+   const guardedFinish=function(...args){
+     cancelAllQuestionJobs();
+     const before=(()=>{try{return session||null}catch(_){return null}})();
+     const stageId=String(before?.stage?.id||'');
+     dispatch('deen:lesson-finishing',{session:before,stageId});
+     const out=LEGACY_FINISH.apply(this,args);
+     lessonFinishes++;
+     queueMicrotask(()=>dispatch('deen:lesson-finished',{session:before,stageId}));
+     return out;
+   };
+   guardedFinish.__deen9953=true;
+   guardedFinish.__deen9953Original=LEGACY_FINISH;
+   window.finishLesson=guardedFinish;
+   try{finishLesson=guardedFinish}catch(_){}
+ }
+
+ if(typeof LEGACY_PATHS==='function'){
+   const guardedPaths=function(...args){
+     dispatch('deen:path-rendering',{count:pathRenders+1});
+     const out=LEGACY_PATHS.apply(this,args);
+     pathRenders++;
+     queueMicrotask(()=>dispatch('deen:path-rendered',{count:pathRenders}));
+     return out;
+   };
+   guardedPaths.__deen9953=true;
+   guardedPaths.__deen9953Original=LEGACY_PATHS;
+   window.renderPaths=guardedPaths;
+   try{renderPaths=guardedPaths}catch(_){}
+ }
+
+ if(typeof LEGACY_RETURN_CARD==='function'){
+   const guardedReturnCard=function(...args){
+     dispatch('deen:return-card-rendering',{count:returnCardRenders+1});
+     const out=LEGACY_RETURN_CARD.apply(this,args);
+     returnCardRenders++;
+     dispatch('deen:return-card-rendered',{count:returnCardRenders});
+     return out;
+   };
+   guardedReturnCard.__deen9953=true;
+   guardedReturnCard.__deen9953Original=LEGACY_RETURN_CARD;
+   window.returnCard=guardedReturnCard;
+   try{returnCard=guardedReturnCard}catch(_){}
+ }
+
+ if(typeof LEGACY_PROFILE_VIEW==='function'){
+   const guardedProfileView=function(...args){
+     dispatch('deen:profile-rendering',{count:profileRenders+1});
+     const out=LEGACY_PROFILE_VIEW.apply(this,args);
+     profileRenders++;
+     dispatch('deen:profile-rendered',{count:profileRenders});
+     return out;
+   };
+   guardedProfileView.__deen9953=true;
+   guardedProfileView.__deen9953Original=LEGACY_PROFILE_VIEW;
+   window.profileView=guardedProfileView;
+   try{profileView=guardedProfileView}catch(_){}
+ }
+
+ if(typeof LEGACY_CEREMONY==='function'){
+   const guardedCeremony=function(event,finish,...rest){
+     dispatch('deen:ceremony-opening',{event});
+     const out=LEGACY_CEREMONY.call(this,event,finish,...rest);
+     ceremonies++;
+     dispatch('deen:ceremony-opened',{event,count:ceremonies});
+     return out;
+   };
+   guardedCeremony.__deen9953=true;
+   guardedCeremony.__deen9953Original=LEGACY_CEREMONY;
+   window.ceremony=guardedCeremony;
+   try{ceremony=guardedCeremony}catch(_){}
+ }
+
+ if(typeof LEGACY_SECTION_RESULT==='function'){
+   const guardedSectionResult=function(...args){
+     let activeSession=null;
+     try{activeSession=session||null}catch(_){}
+     dispatch('deen:section-result-before',{session:activeSession});
+     const out=LEGACY_SECTION_RESULT.apply(this,args);
+     sectionResults++;
+     dispatch('deen:section-result',{session:activeSession,count:sectionResults});
+     return out;
+   };
+   guardedSectionResult.__deen9953=true;
+   guardedSectionResult.__deen9953Original=LEGACY_SECTION_RESULT;
+   window.showSectionFinalResult=guardedSectionResult;
+   try{showSectionFinalResult=guardedSectionResult}catch(_){}
+ }
+
+
+ if(typeof LEGACY_SAVE_STATE==='function'){
+   const guardedSaveState=function(...args){
+     dispatch('deen:state-saving',{count:stateSaves+1});
+     const out=LEGACY_SAVE_STATE.apply(this,args);
+     stateSaves++;
+     dispatch('deen:state-saved',{count:stateSaves,result:out});
+     return out;
+   };
+   guardedSaveState.__deen9953=true;
+   guardedSaveState.__deen9953Original=LEGACY_SAVE_STATE;
+   window.saveState=guardedSaveState;
+   try{saveState=guardedSaveState}catch(_){}
+ }
+
+ if(typeof LEGACY_COMMIT==='function'){
+   const guardedCommit=function(...args){
+     let activeSession=null;
+     try{activeSession=session||null}catch(_){}
+     dispatch('deen:commit-before',{session:activeSession,args});
+     const out=LEGACY_COMMIT.apply(this,args);
+     commits++;
+     dispatch('deen:committed',{session:activeSession,args,result:out,count:commits});
+     return out;
+   };

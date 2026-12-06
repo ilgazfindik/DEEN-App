@@ -1,23 +1,1305 @@
+    0 2px 0 rgba(12,111,97,.70),
+    0 0 14px rgba(49,239,207,.09)!important;
+  letter-spacing:.35px!important;
+}
+#learnScreen #v5Return .v680-nba.v711-compact .v680-main:active{
+  transform:translateY(1px)!important;
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.16),
+    0 1px 0 rgba(12,111,97,.62),
+    0 0 10px rgba(49,239,207,.08)!important;
+}
+#learnScreen #v5Return .v680-nba.v711-compact .v680-meta div{
+  border:0!important;
+  background:rgba(4,27,21,.38)!important;
+}
+#learnScreen #v5Return .v680-nba.v711-compact .v680-meta b{
+  color:#d5e5e1!important;
+}
+#learnScreen #v5Return .v680-nba.v711-compact .v680-meta small{
+  color:#789295!important;
+}
 
-<style id="deen-v10940-quran-analytics-css">
-.deen-qan{margin-top:10px;padding:10px;border:1px solid #27444a;border-radius:12px;background:#09242c;color:#86a39f;font:700 7.5px/1.4 Inter,system-ui,sans-serif}
+/* STREAK — single quiet gold accent */
+#learnScreen .v622-streak-panel.v711-streak-strip{
+  min-height:48px!important;
+  border:1px solid rgba(217,188,121,.18)!important;
+  border-radius:14px!important;
+  background:linear-gradient(180deg,rgba(21,27,21,.88),rgba(6,29,23,.94))!important;
+  box-shadow:0 9px 22px rgba(0,0,0,.10)!important;
+}
+#learnScreen .v711-streak-fire{
+  border-color:rgba(217,188,121,.24)!important;
+  background:rgba(72,52,28,.30)!important;
+  box-shadow:none!important;
+}
+#learnScreen .v711-streak-copy b{
+  color:#eee8df!important;
+}
+#learnScreen .v711-streak-copy small{
+  color:#9d948b!important;
+}
+#learnScreen .v711-currency{
+  border-left-color:rgba(217,188,121,.10)!important;
+  background:rgba(7,31,24,.38)!important;
+  color:#d8c38d!important;
+}
+
+/* UNIT HERO — luxury neon: one controlled perimeter + luminous progress */
+#learnScreen .restored-unit .hero{
+  border:1px solid color-mix(in srgb,var(--unit-accent) 46%,#29473b)!important;
+  border-radius:20px!important;
+  background:
+    radial-gradient(circle at 82% 12%,color-mix(in srgb,var(--unit-accent) 4%,transparent),transparent 32%),
+    linear-gradient(145deg,rgba(8,40,31,.975),rgba(4,27,21,.995))!important;
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.018),
+    0 14px 32px rgba(0,0,0,.14)!important;
+}
+#learnScreen .restored-unit .hero::before{
+  opacity:.46!important;
+}
+#learnScreen .restored-unit .hero .arch{
+  opacity:.38!important;
+  border-width:1px!important;
+}
+#learnScreen .restored-unit .hero .arch::before{
+  opacity:.55!important;
+}
+#learnScreen .restored-unit .hero .crescent{
+  background:#d9bc79!important;
+  box-shadow:0 0 15px rgba(217,188,121,.22)!important;
+}
+#learnScreen .restored-unit .hero-progress{
+  border-color:rgba(94,151,129,.14)!important;
+  background:#08271f!important;
+  box-shadow:inset 0 1px 3px rgba(0,0,0,.28)!important;
+}
+#learnScreen .restored-unit .hero-progress i{
+  background:linear-gradient(90deg,#31efcf,#83f3df)!important;
+  box-shadow:0 0 8px rgba(49,239,207,.28),0 0 16px rgba(49,239,207,.10)!important;
+}
+#learnScreen .restored-unit .hero-arrow{
+  border-color:rgba(49,239,207,.28)!important;
+  background:#092d24!important;
+  color:#75e7c3!important;
+  box-shadow:none!important;
+}
+#learnScreen .restored-unit .hero-arrow:active{
+  box-shadow:0 0 12px rgba(49,239,207,.14)!important;
+}
+
+/* LEARNING PATH — only the current choice gets strong neon */
+#learnScreen .restored-path.deen-old-path .lp-link{
+  stroke:#24483b!important;
+  filter:none!important;
+}
+#learnScreen .restored-path.deen-old-path .lp-link.filled{
+  stroke:color-mix(in srgb,var(--unit-accent) 62%,#557c68)!important;
+  filter:drop-shadow(0 0 3px color-mix(in srgb,var(--unit-accent) 22%,transparent))!important;
+}
+#learnScreen .restored-path.deen-old-path .deen-path-dot{
+  opacity:.76!important;
+  filter:drop-shadow(0 0 3px color-mix(in srgb,var(--unit-accent) 30%,transparent))!important;
+}
+#learnScreen .restored-path.deen-old-path .lp-node.deen-old-node{
+  border-width:2px!important;
+  border-color:color-mix(in srgb,var(--unit-accent) 36%,#426154)!important;
+  background:
+    radial-gradient(circle at 36% 28%,color-mix(in srgb,var(--unit-accent) 12%,#173e33),#09281f 68%)!important;
+  box-shadow:
+    0 5px 0 #071d18,
+    0 9px 19px rgba(0,0,0,.17)!important;
+}
+#learnScreen .restored-path.deen-old-path .lp-node.deen-old-node.completed{
+  border-color:color-mix(in srgb,var(--unit-accent) 46%,#6c8a78)!important;
+  background:linear-gradient(145deg,#173f34,#0d3127)!important;
+  box-shadow:0 4px 0 #09231d,0 7px 16px rgba(0,0,0,.13)!important;
+}
+#learnScreen .restored-path.deen-old-path .lp-node.deen-old-node.current{
+  border-color:#b9ffec!important;
+  background:
+    radial-gradient(circle at 35% 25%,rgba(255,255,255,.16),transparent 32%),
+    linear-gradient(145deg,#67efd5,#2cc8ae)!important;
+  box-shadow:
+    0 5px 0 #20796b,
+    0 0 0 5px rgba(49,239,207,.07),
+    0 0 18px rgba(49,239,207,.30),
+    0 0 34px rgba(49,239,207,.11)!important;
+}
+#learnScreen .restored-path.deen-old-path .lp-node.deen-old-node.current .lp-symbol{
+  color:#072f29!important;
+}
+#learnScreen .restored-path.deen-old-path .lp-node.deen-old-node.locked{
+  border-color:#2c493b!important;
+  background:linear-gradient(145deg,#132c24,#0c201a)!important;
+  box-shadow:0 4px 0 #071712!important;
+  opacity:.68!important;
+}
+#learnScreen .restored-path.deen-old-path .lp-node.deen-old-node.matching:not(.locked){
+  border-color:rgba(143,121,255,.54)!important;
+  box-shadow:0 4px 0 #151b2b,0 0 13px rgba(143,121,255,.08)!important;
+}
+#learnScreen .restored-path.deen-old-path .lp-node.deen-old-node.mastered,
+#learnScreen .restored-path.deen-old-path .lp-node.deen-old-node.challenge{
+  border-color:rgba(217,188,121,.58)!important;
+  box-shadow:0 4px 0 #202c2b,0 0 13px rgba(217,188,121,.08)!important;
+}
+
+/* Stage side cards */
+#learnScreen .stage-card{
+  border:1px solid rgba(83,146,121,.18)!important;
+  background:linear-gradient(180deg,rgba(9,39,31,.94),rgba(5,29,23,.97))!important;
+  box-shadow:0 8px 20px rgba(0,0,0,.11)!important;
+}
+#learnScreen .stage-card:not(.locked):hover{
+  border-color:rgba(49,239,207,.30)!important;
+}
+#learnScreen .stage-card.challenge-card{
+  border-color:rgba(217,188,121,.26)!important;
+  box-shadow:0 8px 20px rgba(0,0,0,.11)!important;
+}
+
+/* BOTTOM NAV — cleaner floating dock, heritage neon remains active */
+#learnScreen.active ~ .bottomnav{
+  height:78px!important;
+  border-top:1px solid rgba(65,135,110,.18)!important;
+  border-radius:22px 22px 0 0!important;
+  background:rgba(3,22,17,.97)!important;
+  box-shadow:0 -12px 30px rgba(0,0,0,.18)!important;
+  backdrop-filter:blur(20px)!important;
+}
+#learnScreen.active ~ .bottomnav .navbtn{
+  color:#78958a!important;
+  text-shadow:none!important;
+}
+#learnScreen.active ~ .bottomnav .navbtn.active{
+  color:#65f6da!important;
+  background:rgba(49,239,207,.035)!important;
+  border-radius:12px!important;
+  text-shadow:0 0 10px rgba(49,239,207,.20)!important;
+}
+#learnScreen.active ~ .bottomnav .navbtn.active svg{
+  filter:drop-shadow(0 0 5px rgba(49,239,207,.20))!important;
+}
+#learnScreen.active ~ .bottomnav .navbtn.active::after{
+  width:5px!important;
+  height:5px!important;
+  box-shadow:0 0 7px rgba(49,239,207,.45)!important;
+}
+
+/* MOBILE TEXT — stronger, clearer */
+#learnScreen .restored-header .stat b{
+  color:#f2f8f4!important;
+  font-weight:900!important;
+}
+#learnScreen .restored-header .stat small{
+  color:#b9cbc3!important;
+  font-weight:600!important;
+}
+#learnScreen #v5Return .v680-nba.v711-compact .v680-kicker{
+  font-weight:800!important;
+  letter-spacing:1.15px!important;
+}
+#learnScreen #v5Return .v680-nba.v711-compact h1{
+  font-weight:700!important;
+}
+#learnScreen #v5Return .v680-nba.v711-compact>p{
+  color:#c5d4cf!important;
+  font-weight:600!important;
+}
+#learnScreen .v711-progress-copy b{
+  color:#e6f0eb!important;
+  font-weight:700!important;
+}
+#learnScreen .v711-progress-copy small{
+  color:#a5bab2!important;
+  font-weight:600!important;
+}
+#learnScreen #v5Return .v680-nba.v711-compact .v680-meta b{
+  color:#e4eee9!important;
+  font-weight:900!important;
+}
+#learnScreen #v5Return .v680-nba.v711-compact .v680-meta small{
+  color:#9fb5ad!important;
+  font-weight:600!important;
+}
+#learnScreen .v711-streak-copy b{
+  font-weight:900!important;
+}
+#learnScreen .v711-streak-copy small{
+  color:#b1a79d!important;
+  font-weight:600!important;
+}
+#learnScreen .v711-currency{
+  font-weight:900!important;
+}
+#learnScreen .restored-unit .hero .eyebrow{
+  color:#76e5c4!important;
+  font-weight:900!important;
+}
+#learnScreen .restored-unit .hero h1{
+  color:#f4f8f4!important;
+  font-weight:900!important;
+}
+#learnScreen .restored-unit .hero p{
+  color:#c9d9d1!important;
+  font-weight:600!important;
+}
+#learnScreen .restored-unit .hero-count,
+#learnScreen .restored-unit .lp-progress span,
+#learnScreen .restored-unit .lp-mastery{
+  color:#bfd0c8!important;
+  font-weight:700!important;
+}
+#learnScreen .stage-card strong{
+  color:#eef5f0!important;
+  font-weight:900!important;
+}
+#learnScreen .stage-card small{
+  color:#b1c5bc!important;
+  font-weight:600!important;
+}
+#learnScreen .restored-path .lp-label strong,
+#learnScreen .restored-path.deen-old-path .lp-label strong{
+  color:#edf5f0!important;
+  font-weight:900!important;
+}
+#learnScreen .restored-path .lp-label small,
+#learnScreen .restored-path.deen-old-path .lp-label small{
+  color:#adc2b9!important;
+  font-weight:600!important;
+}
+#learnScreen.active ~ .bottomnav .navbtn{
+  font-weight:700!important;
+}
+#learnScreen.active ~ .bottomnav .navbtn.active{
+  font-weight:900!important;
+}
+
+/* STRONG READABILITY V2 — phone-first */
+/* Keep important text comfortably readable on a real 360–430px phone. */
+#learnScreen #v5Return .v680-nba.v711-compact .v680-kicker{
+  font-size:11.5px!important;
+  line-height:1.3!important;
+  font-weight:900!important;
+  letter-spacing:1.15px!important;
+  color:#8af0cf!important;
+}
+#learnScreen #v5Return .v680-nba.v711-compact h1{
+  font-size:24px!important;
+  line-height:1.16!important;
+  font-weight:900!important;
+  letter-spacing:-.35px!important;
+  color:#f7faf8!important;
+}
+#learnScreen #v5Return .v680-nba.v711-compact>p{
+  font-size:14px!important;
+  line-height:1.55!important;
+  font-weight:800!important;
+  color:#d5e2dc!important;
+  -webkit-line-clamp:3!important;
+}
+#learnScreen .v711-progress-copy b{
+  font-size:12.5px!important;
+  line-height:1.3!important;
+  font-weight:900!important;
+  color:#f0f6f2!important;
+}
+#learnScreen .v711-progress-copy small{
+  font-size:11px!important;
+  line-height:1.35!important;
+  font-weight:800!important;
+  color:#c4d4cd!important;
+}
+#learnScreen #v5Return .v680-nba.v711-compact .v680-meta b{
+  font-size:11px!important;
+  line-height:1.25!important;
+  font-weight:900!important;
+  color:#edf4f0!important;
+}
+#learnScreen #v5Return .v680-nba.v711-compact .v680-meta small{
+  font-size:10.5px!important;
+  line-height:1.25!important;
+  font-weight:800!important;
+  color:#baccc4!important;
+}
+
+/* Header labels */
+#learnScreen .restored-header .stat b,
+#learnScreen .restored-header .stat strong{
+  font-size:16px!important;
+  line-height:1.05!important;
+  font-weight:900!important;
+  color:#f6faf7!important;
+}
+#learnScreen .restored-header .stat small{
+  font-size:11.5px!important;
+  line-height:1.2!important;
+  font-weight:800!important;
+  color:#d0ded8!important;
+}
+
+/* Streak strip */
+#learnScreen .v711-streak-copy b{
+  font-size:12px!important;
+  line-height:1.25!important;
+  font-weight:900!important;
+  color:#f4eee7!important;
+}
+#learnScreen .v711-streak-copy small{
+  font-size:11px!important;
+  line-height:1.3!important;
+  font-weight:700!important;
+  color:#c9beb1!important;
+}
+#learnScreen .v711-currency{
+  font-size:11px!important;
+  font-weight:900!important;
+}
+
+/* Unit card */
+#learnScreen .restored-unit .hero .eyebrow{
+  font-size:12px!important;
+  line-height:1.3!important;
+  font-weight:900!important;
+  letter-spacing:1.15px!important;
+  color:#85efcc!important;
+}
+#learnScreen .restored-unit .hero h1{
+  font-size:31px!important;
+  line-height:1.08!important;
+  font-weight:900!important;
+  letter-spacing:-.55px!important;
+  color:#f7faf7!important;
+}
+#learnScreen .restored-unit .hero p{
+  font-size:14.5px!important;
+  line-height:1.58!important;
+  font-weight:700!important;
+  color:#dce7e1!important;
+}
+#learnScreen .restored-unit .hero-count,
+#learnScreen .restored-unit .lp-progress span,
+#learnScreen .restored-unit .lp-mastery{
+  font-size:12.5px!important;
+  line-height:1.3!important;
+  font-weight:800!important;
+  color:#dbe6e0!important;
+}
+
+/* Learning path text cards */
+#learnScreen .stage-card strong{
+  font-size:14.5px!important;
+  line-height:1.28!important;
+  font-weight:900!important;
+  color:#f5f9f6!important;
+}
+#learnScreen .stage-card small{
+  font-size:11.5px!important;
+  line-height:1.38!important;
+  font-weight:800!important;
+  color:#cbdad3!important;
+}
+#learnScreen .restored-path .lp-label strong,
+#learnScreen .restored-path.deen-old-path .lp-label strong{
+  font-size:14px!important;
+  line-height:1.3!important;
+  font-weight:900!important;
+  color:#f3f8f4!important;
+}
+#learnScreen .restored-path .lp-label small,
+#learnScreen .restored-path.deen-old-path .lp-label small{
+  font-size:11.5px!important;
+  line-height:1.4!important;
+  font-weight:800!important;
+  color:#c7d8d0!important;
+}
+#learnScreen .restored-path.deen-old-path .lp-now{
+  font-size:10.5px!important;
+  line-height:1.15!important;
+  font-weight:900!important;
+  letter-spacing:.50px!important;
+}
+
+/* Bottom nav: labels remain legible even in Safari browser chrome. */
+#learnScreen.active ~ .bottomnav .navbtn{
+  font-size:12px!important;
+  line-height:1.2!important;
+  font-weight:800!important;
+  color:#a5bab2!important;
+}
+#learnScreen.active ~ .bottomnav .navbtn.active{
+  font-weight:900!important;
+  color:#69f2cf!important;
+}
+
+/* Compact phones: preserve readability rather than shrinking back to legacy 7–9px. */
+@media(max-width:390px){
+  #learnScreen #v5Return .v680-nba.v711-compact h1{
+    font-size:22px!important;
+  }
+  #learnScreen #v5Return .v680-nba.v711-compact>p{
+    font-size:13px!important;
+  }
+  #learnScreen .v711-progress-copy b{font-size:11.5px!important}
+  #learnScreen .v711-progress-copy small{font-size:10.5px!important}
+  #learnScreen #v5Return .v680-nba.v711-compact .v680-meta b{font-size:10.5px!important}
+  #learnScreen #v5Return .v680-nba.v711-compact .v680-meta small{font-size:10px!important}
+  #learnScreen .restored-unit .hero h1{font-size:28px!important}
+  #learnScreen .restored-unit .hero p{font-size:13.5px!important}
+  #learnScreen .stage-card strong{font-size:13.5px!important}
+  #learnScreen .stage-card small{font-size:11px!important}
+  #learnScreen .restored-path .lp-label strong,
+  #learnScreen .restored-path.deen-old-path .lp-label strong{font-size:13px!important}
+  #learnScreen .restored-path .lp-label small,
+  #learnScreen .restored-path.deen-old-path .lp-label small{font-size:11px!important}
+  #learnScreen.active ~ .bottomnav .navbtn{font-size:11.5px!important}
+}
+
+/* BOLD RENDER ASSIST */
+/* Very small stroke compensates for thin mobile antialiasing without changing layout. */
+#learnScreen .restored-header .stat b,
+#learnScreen .restored-header .stat small,
+#learnScreen #v5Return .v680-kicker,
+#learnScreen #v5Return .v680-nba.v711-compact>p,
+#learnScreen .v711-progress-copy b,
+#learnScreen .v711-progress-copy small,
+#learnScreen #v5Return .v680-meta b,
+#learnScreen #v5Return .v680-meta small,
+#learnScreen .v711-streak-copy b,
+#learnScreen .v711-streak-copy small,
+#learnScreen .restored-unit .hero .eyebrow,
+#learnScreen .restored-unit .hero p,
+#learnScreen .restored-unit .hero-count,
+#learnScreen .restored-unit .lp-progress span,
+#learnScreen .restored-unit .lp-mastery,
+#learnScreen .stage-card strong,
+#learnScreen .stage-card small,
+#learnScreen .restored-path .lp-label strong,
+#learnScreen .restored-path .lp-label small,
+#learnScreen.active ~ .bottomnav .navbtn{
+  -webkit-text-stroke:.14px currentColor!important;
+  text-rendering:geometricPrecision!important;
+}
+#learnScreen #v5Return .v680-nba.v711-compact h1,
+#learnScreen .restored-unit .hero h1{
+  -webkit-text-stroke:.20px currentColor!important;
+}
+
+/* Keep touch response premium and restrained */
+#learnScreen .restored-header .stat,
+#learnScreen .restored-unit .hero-arrow,
+#learnScreen .stage-card,
+#learnScreen.active ~ .bottomnav .navbtn{
+  transition:border-color .16s ease,background .16s ease,box-shadow .16s ease,transform .12s ease!important;
+}
+
+@media(max-width:390px){
+  #learnScreen .restored-header .stat{
+    min-width:57px!important;
+  }
+  #learnScreen #v5Return .v680-nba.v711-compact{
+    border-radius:17px!important;
+  }
+  #learnScreen .restored-unit .hero{
+    border-radius:19px!important;
+  }
+}
+
+@media(prefers-reduced-motion:reduce){
+  #learnScreen .restored-header .stat,
+  #learnScreen .restored-unit .hero-arrow,
+  #learnScreen .stage-card,
+  #learnScreen.active ~ .bottomnav .navbtn{
+    transition:none!important;
+  }
+}
+
+/* HOME META BOLD FIX */
+#learnScreen #v5Return .v680-nba.v711-compact .v680-meta b,
+#learnScreen #v5Return .v680-nba.v711-compact .v680-meta small{
+  font-family:var(--deen-font-ui)!important;
+  font-weight:900!important;
+  line-height:1!important;
+  -webkit-text-stroke:.16px currentColor!important;
+  text-rendering:geometricPrecision!important;
+}
+#learnScreen #v5Return .v680-nba.v711-compact .v680-meta b{
+  font-size:11.5px!important;
+  color:#f7fbf8!important;
+}
+#learnScreen #v5Return .v680-nba.v711-compact .v680-meta small{
+  font-size:10.5px!important;
+  color:#dce7e1!important;
+  letter-spacing:.05px!important;
+}
 </style>
-<script id="deen-v10940-quran-analytics-js">
-(()=>{if(window.__deenV10940QuranAnalytics)return;window.__deenV10940QuranAnalytics=true;
-const ALLOWED_EVENTS=new Set(['learn_open','mem_open','practice_open','review_open','daily_open','word_open','plan_start','audio_play','correct','wrong']);
-const ALLOWED_KEYS=new Set(['surahId','mode','type','outcome']);
-const day=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
-function root(){const q=DEEN_QURAN.ensureState();q.analytics=q.analytics&&typeof q.analytics==='object'?q.analytics:{days:{},endpoint:'',enabled:true};q.analytics.days=q.analytics.days||{};return q.analytics}
-function cleanProps(p={}){const o={};for(const [k,v] of Object.entries(p))if(ALLOWED_KEYS.has(k)&&typeof v==='string'&&v.length<=32)o[k]=v;return o}
-function track(event,props={}){if(!ALLOWED_EVENTS.has(event)||root().enabled===false)return false;const a=root(),k=day(),d=a.days[k]=a.days[k]||{events:{},dimensions:{}};d.events[event]=(d.events[event]||0)+1;const c=cleanProps(props);for(const [x,v] of Object.entries(c)){const z=x+':'+v;d.dimensions[z]=(d.dimensions[z]||0)+1}const cutoff=new Date(Date.now()-90*86400000);for(const x of Object.keys(a.days))if(new Date(x+'T12:00:00')<cutoff)delete a.days[x];DEEN_QURAN.persistState?.();return true}
-function summary(days=30){const a=root(),cut=Date.now()-days*86400000,out={events:{},dimensions:{},days:0};for(const [k,d] of Object.entries(a.days)){if(Date.parse(k+'T12:00:00')<cut)continue;out.days++;for(const [e,n] of Object.entries(d.events||{}))out.events[e]=(out.events[e]||0)+n;for(const [x,n] of Object.entries(d.dimensions||{}))out.dimensions[x]=(out.dimensions[x]||0)+n}return out}
-function configure(endpoint){root().endpoint=String(endpoint||'').trim();DEEN_QURAN.persistState?.();return root().endpoint}
-async function flush(){const a=root();if(!/^https:\/\//.test(a.endpoint))return{sent:false,reason:'endpoint_not_configured'};const payload={schema:1,period:summary(30),generatedAt:new Date().toISOString()};const r=await fetch(a.endpoint,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(payload)});return{sent:r.ok,status:r.status}}
-function wrap(obj,name,event,props){const b=obj?.[name];if(typeof b!=='function'||b.__qAnalytics)return;const w=function(){track(event,typeof props==='function'?props(arguments):{});return b.apply(this,arguments)};w.__qAnalytics=true;obj[name]=w}
-wrap(DEEN_QURAN,'openSurah','learn_open',a=>({surahId:String(a[0]||'')}));wrap(DEEN_QURAN,'memorize','mem_open',a=>({surahId:String(a[0]||'')}));wrap(DEEN_QURAN,'practice','practice_open',a=>({surahId:String(a[0]||''),type:String(a[1]||'')}));wrap(DEEN_QURAN_SRS,'openReview','review_open');wrap(DEEN_QURAN_DAILY,'open','daily_open');wrap(DEEN_QURAN_WORD_INTEL,'open','word_open');wrap(DEEN_QURAN_PLAN,'start','plan_start');wrap(DEEN_QURAN_AUDIO,'play','audio_play',a=>({surahId:String(a[0]||'')}));
-function audit(){const s=JSON.stringify(root());const banned=['arabic','translation','reviewer','name','email','text'];return{ok:!banned.some(x=>s.includes('"'+x+'"')),days:Object.keys(root().days).length,endpointConfigured:/^https:\/\//.test(root().endpoint)}}
-function injectAdmin(){const b=document.getElementById('deenAdminBody');if(!b||document.getElementById('deenQuranAnalyticsAdmin'))return false;const s=summary(30);b.insertAdjacentHTML('beforeend','<section class="deen-admin-section" id="deenQuranAnalyticsAdmin"><h3>KUR’AN · PRODUCT ANALYTICS</h3><div class="deen-qan">Local-only varsayılan · PII ve ayet/metin içeriği tutulmaz.<br>30 gün event: '+Object.values(s.events).reduce((a,b)=>a+b,0)+' · aktif gün: '+s.days+'<br>Harici endpoint: '+(root().endpoint?'yapılandırıldı':'kapalı')+'</div></section>');return true}
-if(typeof MutationObserver!=='undefined')new MutationObserver(injectAdmin).observe(document.body,{childList:true,subtree:true});
-window.DEEN_QURAN_ANALYTICS={track,summary,configure,flush,audit,allowedEvents:[...ALLOWED_EVENTS]};setTimeout(injectAdmin,0);document.documentElement.dataset.deenQuranAnalytics='v10940';
+
+
+<!-- DEEN v10.9.3 — Animated stage entry -->
+<style id="deen-v1093-stage-transition-css">
+/* Path tap feedback */
+#learnScreen .lp-stop.deen-stage-transition-source .lp-node,
+#learnScreen .lp-stop.deen-stage-transition-source .deen-stage-card{
+  will-change:transform,box-shadow,border-color;
+}
+#learnScreen .lp-stop.deen-stage-transition-source .lp-node{
+  animation:deenStageNodePulse .34s cubic-bezier(.2,.8,.2,1) both!important;
+  z-index:8!important;
+}
+#learnScreen .lp-stop.deen-stage-transition-source .deen-stage-card{
+  animation:deenStageCardPulse .30s ease-out both!important;
+}
+#learnScreen .lp-stop.deen-stage-transition-source::after{
+  content:"";
+  position:absolute;
+  left:var(--node-x,50%);
+  top:46px;
+  width:64px;
+  height:64px;
+  transform:translate(-50%,-50%) scale(.58);
+  border:1px solid rgba(105,242,207,.68);
+  border-radius:999px;
+  pointer-events:none;
+  z-index:7;
+  animation:deenStageRipple .40s ease-out both;
+  box-shadow:0 0 22px rgba(49,239,207,.18);
+}
+@keyframes deenStageNodePulse{
+  0%{transform:translateX(-50%) scale(1);filter:none}
+  42%{transform:translateX(-50%) scale(.94);filter:drop-shadow(0 0 4px rgba(49,239,207,.30))}
+  100%{transform:translateX(-50%) scale(1.055);filter:drop-shadow(0 0 10px rgba(49,239,207,.42))}
+}
+@keyframes deenStageCardPulse{
+  0%{transform:translateY(0);border-color:rgba(91,139,148,.17)}
+  55%{transform:translateY(-2px);border-color:rgba(105,242,207,.55);box-shadow:0 0 14px rgba(49,239,207,.10)}
+  100%{transform:translateY(0)}
+}
+@keyframes deenStageRipple{
+  0%{opacity:.78;transform:translate(-50%,-50%) scale(.55)}
+  100%{opacity:0;transform:translate(-50%,-50%) scale(1.45)}
+}
+
+/* Background recedes very slightly while entering the stage preview. */
+#learnScreen.deen-stage-transition-out .restored-learn{
+  transform:scale(.982);
+  opacity:.72;
+  transition:transform .28s cubic-bezier(.2,.8,.2,1),opacity .24s ease!important;
+  transform-origin:50% 55%;
+}
+#learnScreen.deen-stage-transition-out ~ .bottomnav{
+  opacity:.76;
+  transform:translateY(4px);
+  transition:opacity .22s ease,transform .28s cubic-bezier(.2,.8,.2,1)!important;
+}
+
+/* Existing stage preview remains authoritative; only its entrance is animated. */
+#v5Sheet.deen-stage-enter{
+  transform-origin:50% 64%;
+  animation:deenStageSheetEnter .34s cubic-bezier(.18,.86,.24,1) both!important;
+}
+#v5Sheet.deen-stage-enter::backdrop{
+  animation:deenStageBackdropEnter .30s ease-out both;
+}
+#v5Sheet.deen-stage-enter #v5SheetTitle{
+  animation:deenStageCopyEnter .30s .045s ease-out both;
+}
+#v5Sheet.deen-stage-enter #v5SheetBody{
+  animation:deenStageCopyEnter .34s .085s ease-out both;
+}
+#v5Sheet.deen-stage-enter .v5-primary{
+  animation:deenStageCtaEnter .32s .14s cubic-bezier(.2,.8,.2,1) both;
+}
+@keyframes deenStageSheetEnter{
+  0%{opacity:0;transform:translateY(16px) scale(.982)}
+  55%{opacity:1}
+  100%{opacity:1;transform:translateY(0) scale(1)}
+}
+@keyframes deenStageBackdropEnter{
+  from{background:rgba(0,9,12,.12)}
+  to{background:rgba(0,9,12,.66)}
+}
+@keyframes deenStageCopyEnter{
+  from{opacity:0;transform:translateY(8px)}
+  to{opacity:1;transform:translateY(0)}
+}
+@keyframes deenStageCtaEnter{
+  from{opacity:0;transform:translateY(7px) scale(.985)}
+  to{opacity:1;transform:translateY(0) scale(1)}
+}
+
+@media(prefers-reduced-motion:reduce){
+  #learnScreen .lp-stop.deen-stage-transition-source .lp-node,
+  #learnScreen .lp-stop.deen-stage-transition-source .deen-stage-card,
+  #learnScreen .lp-stop.deen-stage-transition-source::after,
+  #learnScreen.deen-stage-transition-out .restored-learn,
+  #learnScreen.deen-stage-transition-out ~ .bottomnav,
+  #v5Sheet.deen-stage-enter,
+  #v5Sheet.deen-stage-enter::backdrop,
+  #v5Sheet.deen-stage-enter #v5SheetTitle,
+  #v5Sheet.deen-stage-enter #v5SheetBody,
+  #v5Sheet.deen-stage-enter .v5-primary{
+    animation:none!important;
+    transition:none!important;
+    transform:none!important;
+    opacity:1!important;
+  }
+}
+</style>
+
+<script id="deen-v1093-stage-transition-js">
+(()=>{
+  if(window.__deenV1093StageTransition)return;
+  window.__deenV1093StageTransition=true;
+
+  const BASE_PREVIEW=typeof window.preview==='function'?window.preview.bind(window):null;
+  if(!BASE_PREVIEW)return;
+
+  let busy=false,timer=0;
+  const motionOff=()=>{
+    try{
+      return !!state?.settings?.reducedMotion||
+        state?.settings?.animation===false||
+        matchMedia('(prefers-reduced-motion: reduce)').matches;
+    }catch(_){
+      return matchMedia('(prefers-reduced-motion: reduce)').matches;
+    }
+  };
+
+  function sourceFor(id){
+    const node=document.querySelector('#learnScreen .lp-node[data-stage="'+CSS.escape(String(id))+'"]');
+    return node?.closest('.lp-stop')||document.getElementById('stop-'+id)||null;
+  }
+
+  function cleanup(){
+    clearTimeout(timer);
+    document.querySelectorAll('#learnScreen .lp-stop.deen-stage-transition-source')
+      .forEach(x=>x.classList.remove('deen-stage-transition-source'));
+    document.getElementById('learnScreen')?.classList.remove('deen-stage-transition-out');
+    busy=false;
+  }
+
+  function animatePreview(id){
+    if(!id)return BASE_PREVIEW(id);
+    if(busy)return false;
+    if(motionOff())return BASE_PREVIEW(id);
+
+    const source=sourceFor(id);
+    if(!source)return BASE_PREVIEW(id);
+
+    const node=source.querySelector('.lp-node');
+    if(node?.classList.contains('locked'))return BASE_PREVIEW(id);
+
+    busy=true;
+    source.classList.add('deen-stage-transition-source');
+    document.getElementById('learnScreen')?.classList.add('deen-stage-transition-out');
+
+    timer=setTimeout(()=>{
+      try{
+        BASE_PREVIEW(id);
+        const sheet=document.getElementById('v5Sheet');
+        if(sheet?.open){
+          sheet.classList.remove('deen-stage-enter');
+          void sheet.offsetWidth;
+          sheet.classList.add('deen-stage-enter');
+          setTimeout(()=>sheet.classList.remove('deen-stage-enter'),520);
+        }
+      }finally{
+        setTimeout(cleanup,90);
+      }
+    },300);
+    return true;
+  }
+
+  window.preview=animatePreview;
+  try{preview=animatePreview}catch(_){}
+
+  document.addEventListener('close',e=>{
+    if(e.target?.id==='v5Sheet')cleanup();
+  },true);
+
+  window.DEEN_STAGE_TRANSITION={
+    version:'10.9.3',
+    build:'9204stagetransition1',
+    preview:animatePreview,
+    cleanup,
+    snapshot:()=>({
+      busy,
+      source:document.querySelector('.deen-stage-transition-source')?.id||null,
+      sheetAnimated:document.getElementById('v5Sheet')?.classList.contains('deen-stage-enter')||false,
+      reduced:motionOff()
+    })
+  };
 })();
 </script>
+
+
+<!-- DEEN v10.9.4 — Stage CTA -> lesson launch transition -->
+<style id="deen-v1094-stage-launch-css">
+/* Exit the purple stage intro with intent instead of disappearing instantly. */
+#v5Sheet.deen-stage-launch-out{
+  pointer-events:none!important;
+  animation:deenStageIntroExit .19s cubic-bezier(.4,0,.8,.2) both!important;
+}
+#v5Sheet.deen-stage-launch-out .deen-stage-intro .v5-primary{
+  animation:deenStageLaunchButton .19s cubic-bezier(.2,.8,.2,1) both!important;
+}
+#v5Sheet.deen-stage-launch-out .deen-intro-art{
+  animation:deenStageLaunchArt .19s ease-out both!important;
+}
+@keyframes deenStageIntroExit{
+  0%{opacity:1;transform:translateY(0) scale(1)}
+  100%{opacity:0;transform:translateY(-12px) scale(.976)}
+}
+@keyframes deenStageLaunchButton{
+  0%{transform:scale(1);filter:brightness(1)}
+  38%{transform:scale(.975);filter:brightness(1.18);box-shadow:0 0 0 5px rgba(188,53,237,.13),0 0 30px rgba(188,53,237,.65)}
+  100%{transform:scale(1.018);filter:brightness(1.08);opacity:.25}
+}
+@keyframes deenStageLaunchArt{
+  0%{transform:translateY(0) scale(1);opacity:1}
+  100%{transform:translateY(-7px) scale(1.04);opacity:.52}
+}
+
+/* DEEN liquid wipe — Safari-safe DOM transition, single color #31EFCF. */
+#deenStageLaunchCurtain{
+  position:fixed;
+  left:var(--deen-liquid-left,0px);
+  top:var(--deen-liquid-top,0px);
+  width:var(--deen-liquid-width,100vw);
+  height:var(--deen-liquid-height,100dvh);
+  z-index:2147483000;
+  pointer-events:none;
+  overflow:hidden;
+  border-radius:var(--deen-liquid-radius,0px);
+  background:transparent;
+  contain:layout paint;
+  isolation:isolate;
+}
+#deenStageLaunchCurtain .deen-liquid-soft,
+#deenStageLaunchCurtain .deen-liquid-main{
+  position:absolute;
+  left:-12%;
+  top:-135%;
+  width:124%;
+  height:140%;
+  background:#31EFCF;
+  will-change:transform;
+  backface-visibility:hidden;
+  -webkit-backface-visibility:hidden;
+}
+#deenStageLaunchCurtain .deen-liquid-soft{
+  opacity:.30;
+  border-radius:0 0 48% 52% / 0 0 9% 11%;
+  animation:deenLiquidWipeSoft .90s cubic-bezier(.58,.02,.22,.98) both;
+}
+#deenStageLaunchCurtain .deen-liquid-main{
+  border-radius:0 0 43% 57% / 0 0 8% 12%;
+  box-shadow:0 20px 42px rgba(49,239,207,.16);
+  animation:deenLiquidWipeMain .90s cubic-bezier(.58,.02,.22,.98) both;
+}
+#deenStageLaunchCurtain .deen-liquid-main::before,
+#deenStageLaunchCurtain .deen-liquid-main::after{
+  content:"";
+  position:absolute;
+  bottom:-6.5%;
+  height:13%;
+  background:#31EFCF;
+  border-radius:50%;
+}
+#deenStageLaunchCurtain .deen-liquid-main::before{
+  left:4%;
+  width:46%;
+  transform:rotate(-3deg);
+}
+#deenStageLaunchCurtain .deen-liquid-main::after{
+  right:2%;
+  width:54%;
+  bottom:-4.5%;
+  height:11%;
+  transform:rotate(3deg);
+}
+@keyframes deenLiquidWipeMain{
+  0%{transform:translate3d(0,-14%,0)}
+  44%{transform:translate3d(0,96%,0)}
+  58%{transform:translate3d(0,96%,0)}
+  100%{transform:translate3d(0,184%,0)}
+}
+@keyframes deenLiquidWipeSoft{
+  0%{transform:translate3d(0,-18%,0)}
+  42%{transform:translate3d(0,91%,0)}
+  58%{transform:translate3d(0,91%,0)}
+  100%{transform:translate3d(0,179%,0)}
+}
+
+/* First gameplay frame arrives softly after the veil. */
+#lesson.deen-stage-launch-in .lesson-head{
+  animation:deenLessonHeadEnter .30s .035s ease-out both!important;
+}
+#lesson.deen-stage-launch-in .question-frame{
+  animation:deenLessonQuestionEnter .38s .075s cubic-bezier(.18,.86,.24,1) both!important;
+}
+#lesson.deen-stage-launch-in #continueBtn{
+  animation:deenLessonControlEnter .30s .15s ease-out both!important;
+}
+@keyframes deenLessonHeadEnter{
+  from{opacity:0;transform:translateY(-7px)}
+  to{opacity:1;transform:translateY(0)}
+}
+@keyframes deenLessonQuestionEnter{
+  from{opacity:0;transform:translateY(17px) scale(.982)}
+  to{opacity:1;transform:translateY(0) scale(1)}
+}
+@keyframes deenLessonControlEnter{
+  from{opacity:0;transform:translateY(9px)}
+  to{opacity:1;transform:translateY(0)}
+}
+
+@media(prefers-reduced-motion:reduce){
+  #v5Sheet.deen-stage-launch-out,
+  #v5Sheet.deen-stage-launch-out .deen-stage-intro .v5-primary,
+  #v5Sheet.deen-stage-launch-out .deen-intro-art,
+  #deenStageLaunchCurtain,
+  #deenStageLaunchCurtain::before,
+  #deenStageLaunchCurtain::after,
+  #lesson.deen-stage-launch-in .lesson-head,
+  #lesson.deen-stage-launch-in .question-frame,
+  #lesson.deen-stage-launch-in #continueBtn{
+    animation:none!important;
+  }
+}
+</style>
+
+<script id="deen-v1094-stage-launch-js">
+(()=>{
+  if(window.__deenV1094StageLaunch)return;
+  window.__deenV1094StageLaunch=true;
+
+  let lastStage=null;
+  let launchCount=0;
+  let lastAt=0;
+
+  function removeCurtain(){
+    document.getElementById('deenStageLaunchCurtain')?.remove();
+  }
+
+  function curtain(stageId){
+    const now=Date.now();
+    if(now-lastAt<120)return document.getElementById('deenStageLaunchCurtain');
+    lastAt=now;
+    lastStage=String(stageId||'');
+    launchCount++;
+
+    removeCurtain();
+
+    const phone=document.getElementById('phone');
+    const host=document.body||document.documentElement;
+    if(!host)return null;
+
+    const rect=phone?.getBoundingClientRect?.();
+    const left=rect?Math.round(rect.left):0;
+    const top=rect?Math.round(rect.top):0;
+    const width=rect?Math.max(1,Math.round(rect.width)):window.innerWidth;
+    const height=rect?Math.max(1,Math.round(rect.height)):window.innerHeight;
+
+    const el=document.createElement('div');
+    el.id='deenStageLaunchCurtain';
+    el.setAttribute('aria-hidden','true');
+    Object.assign(el.style,{
+      position:'fixed',
+      left:left+'px',
+      top:top+'px',
+      width:width+'px',
+      height:height+'px',
+      overflow:'hidden',
+      pointerEvents:'none',
+      zIndex:'2147483646',
+      background:'transparent',
+      isolation:'isolate'
+    });
+
+    try{
+      el.style.borderRadius=phone?getComputedStyle(phone).borderRadius:'0px';
+    }catch(_){
+      el.style.borderRadius='0px';
+    }
+
+    const soft=document.createElement('div');
+    const main=document.createElement('div');
+    const shine=document.createElement('div');
+
+    for(const layer of [soft,main]){
+      Object.assign(layer.style,{
+        position:'absolute',
+        left:'-12%',
+        top:'-128%',
+        width:'124%',
+        height:'132%',
+        background:'#31EFCF',
+        willChange:'transform',
+        transform:'translate3d(0,-18%,0)',
+        backfaceVisibility:'hidden'
+      });
+    }
+
+    Object.assign(soft.style,{
+      opacity:'.30',
+      borderRadius:'0 0 48% 52% / 0 0 12% 10%'
+    });
+
+    Object.assign(main.style,{
+      borderRadius:'0 0 43% 57% / 0 0 10% 13%',
+      boxShadow:'0 22px 46px rgba(49,239,207,.18)'
+    });
+
+    Object.assign(shine.style,{
+      position:'absolute',
+      left:'-5%',
+      top:'-12px',
+      width:'110%',
+      height:'24px',
+      borderRadius:'50%',
+      background:'#31EFCF',
+      opacity:'.45',
+      filter:'blur(7px)'
+    });
+    main.appendChild(shine);
+
+    el.append(soft,main);
+    host.appendChild(el);
+
+    const timing={duration:940,easing:'cubic-bezier(.58,.02,.22,.98)',fill:'forwards'};
+    const mainAnim=main.animate([
+      {transform:'translate3d(0,-18%,0)',offset:0},
+      {transform:'translate3d(0,97%,0)',offset:.43},
+      {transform:'translate3d(0,97%,0)',offset:.58},
+      {transform:'translate3d(0,190%,0)',offset:1}
+    ],timing);
+
+    soft.animate([
+      {transform:'translate3d(0,-23%,0)',offset:0},
+      {transform:'translate3d(0,91%,0)',offset:.40},
+      {transform:'translate3d(0,91%,0)',offset:.58},
+      {transform:'translate3d(0,184%,0)',offset:1}
+    ],{...timing,duration:980});
+
+    mainAnim.finished
+      .catch(()=>{})
+      .finally(()=>setTimeout(removeCurtain,80));
+
+    return el;
+  }
+
+  function revealLesson(){
+    const lesson=document.getElementById('lesson');
+    if(!lesson)return;
+    lesson.classList.remove('deen-stage-launch-in');
+    void lesson.offsetWidth;
+    lesson.classList.add('deen-stage-launch-in');
+    setTimeout(()=>lesson.classList.remove('deen-stage-launch-in'),620);
+  }
+
+  // Authoritative trigger: Runtime Arbiter emits this immediately before
+  // every real stage start. No button selector or startStage wrapper needed.
+  document.addEventListener('deen:lesson-starting',event=>{
+    const stageId=event?.detail?.stageId||'';
+    curtain(stageId);
+    requestAnimationFrame(()=>requestAnimationFrame(revealLesson));
+  },true);
+
+  // Fallback for any future code path that activates lesson without emitting
+  // the lifecycle event. MutationObserver only fires when lesson becomes active.
+  const lesson=document.getElementById('lesson');
+  if(lesson&&'MutationObserver' in window){
+    let wasActive=lesson.classList.contains('active');
+    new MutationObserver(()=>{
+      const active=lesson.classList.contains('active');
+      if(active&&!wasActive&&!document.getElementById('deenStageLaunchCurtain')){
+        let sid='';
+        try{sid=String(session?.stage?.id||'')}catch(_){}
+        curtain(sid);
+        revealLesson();
+      }
+      wasActive=active;
+    }).observe(lesson,{attributes:true,attributeFilter:['class']});
+  }
+
+  window.DEEN_STAGE_LAUNCH={
+    version:'10.9.8',
+    build:'9209lessonstartingwipe1',
+    start:(stageId)=>curtain(stageId),
+    curtain,
+    snapshot:()=>({
+      lastStage,
+      launchCount,
+      curtain:!!document.getElementById('deenStageLaunchCurtain'),
+      lifecycle:true,
+      fallbackObserver:!!lesson
+    })
+  };
+})();
+</script>
+
+
+<!-- DEEN v10.9.9 — Earned badge reward artwork bridge -->
+<style id="deen-v1099-reward-badge-art-css">
+.gf-reward-modal .gf-reward-medal.deen-reward-badge-art{
+  display:block!important;
+  width:132px!important;
+  height:132px!important;
+  flex:0 0 132px!important;
+  margin:0 auto 8px!important;
+  border:0!important;
+  border-radius:0!important;
+  background-color:transparent!important;
+  background-image:url("assets/badges/deen-badges-atlas.webp?v=9212badgecleanup1")!important;
+  background-repeat:no-repeat!important;
+  background-size:500% 200%!important;
+  background-position:0 0;
+  box-shadow:none!important;
+  color:transparent!important;
+  font-size:0!important;
+  line-height:0!important;
+  opacity:1!important;
+  filter:
+    saturate(1.08)
+    brightness(1.06)
+    drop-shadow(0 10px 16px rgba(0,0,0,.36))
+    drop-shadow(0 0 10px rgba(83,224,178,.13))!important;
+  transform:none!important;
+  image-rendering:auto!important;
+}
+
+.gf-reward-modal .deen-reward-badge-art[data-badge-id="first"]{background-position:0% 0%!important}
+.gf-reward-modal .deen-reward-badge-art[data-badge-id="streak7"]{background-position:25% 0%!important}
+.gf-reward-modal .deen-reward-badge-art[data-badge-id="lessons25"]{background-position:50% 0%!important}
+.gf-reward-modal .deen-reward-badge-art[data-badge-id="master"]{background-position:75% 0%!important}
+.gf-reward-modal .deen-reward-badge-art[data-badge-id="final"]{background-position:100% 0%!important}
+.gf-reward-modal .deen-reward-badge-art[data-badge-id="xp1000"]{background-position:0% 100%!important}
+.gf-reward-modal .deen-reward-badge-art[data-badge-id="perfect10"]{background-position:25% 100%!important}
+.gf-reward-modal .deen-reward-badge-art[data-badge-id="reviews10"]{background-position:50% 100%!important}
+.gf-reward-modal .deen-reward-badge-art[data-badge-id="lessons50"]{background-position:75% 100%!important}
+.gf-reward-modal .deen-reward-badge-art[data-badge-id="xp5000"]{background-position:100% 100%!important}
+
+@media(max-width:390px){
+  .gf-reward-modal .gf-reward-medal.deen-reward-badge-art{
+    width:116px!important;
+    height:116px!important;
+    flex-basis:116px!important;
+  }
+}
+</style>
+<script id="deen-v1099-reward-badge-art-js">
+window.DEEN_REWARD_BADGE_ART={
+  version:'10.9.11',
+  build:'9212badgecleanup1',
+  asset:'assets/badges/deen-badges-atlas.webp',
+  ids:['first','streak7','lessons25','master','final','xp1000','perfect10','reviews10','lessons50','xp5000'],
+  check:()=>({
+    css:!!document.getElementById('deen-v1099-reward-badge-art-css'),
+    openReward:!!document.querySelector('.gf-reward-modal[open]'),
+    art:!!document.querySelector('.gf-reward-modal .deen-reward-badge-art[data-badge-id]')
+  })
+};
+</script>
+
+
+<!-- DEEN v10.9.10 — Badge surface authority + audit -->
+<style id="deen-v10910-badge-surface-audit-css">
+#resultMedal.deen-result-badge-art{
+  width:118px!important;
+  height:118px!important;
+  min-width:118px!important;
+  min-height:118px!important;
+  border:0!important;
+  border-radius:0!important;
+  background-color:transparent!important;
+  background-repeat:no-repeat!important;
+  background-size:500% 200%!important;
+  box-shadow:none!important;
+  color:transparent!important;
+  padding:0!important;
+  overflow:visible!important;
+  filter:
+    saturate(1.08)
+    brightness(1.05)
+    drop-shadow(0 10px 16px rgba(0,0,0,.35))
+    drop-shadow(0 0 10px rgba(83,224,178,.13))!important;
+}
+#resultMedal.deen-result-badge-art svg,
+#resultMedal.deen-result-badge-art>*{
+  display:none!important;
+}
+
+.gf-reward-modal .gf-reward-medal.deen-reward-badge-missing{
+  width:94px!important;
+  height:94px!important;
+  border:1px dashed rgba(145,223,201,.20)!important;
+  border-radius:24px!important;
+  background:rgba(145,223,201,.035)!important;
+  box-shadow:none!important;
+  color:transparent!important;
+  position:relative!important;
+}
+.gf-reward-modal .gf-reward-medal.deen-reward-badge-missing::after{
+  content:"ROZET";
+  position:absolute;
+  inset:0;
+  display:grid;
+  place-items:center;
+  color:#91b9ae;
+  font:700 9px/1 "Manrope","Inter",system-ui,sans-serif;
+  letter-spacing:1.1px;
+}
+
+@media(max-width:390px){
+  #resultMedal.deen-result-badge-art{
+    width:104px!important;
+    height:104px!important;
+    min-width:104px!important;
+    min-height:104px!important;
+  }
+}
+</style>
+<script id="deen-v10910-badge-surface-audit-js">
+(()=>{
+  let lessonBefore=null;
+  let sectionBefore=null;
+  let lastResultBadges=[];
+
+  function achievements(){
+    try{return Array.isArray(state?.achievements)?[...state.achievements]:[]}
+    catch(_){return[]}
+  }
+  function snapshot(){return new Set(achievements())}
+  function diff(before){
+    const b=before||new Set();
+    return achievements().filter(id=>!b.has(id)&&window.DEEN_BADGE_ART?.known?.(id));
+  }
+  function clearResultArt(){
+    const medal=document.getElementById('resultMedal');
+    if(!medal)return;
+    medal.classList.remove('deen-result-badge-art','deen-badge-art');
+    delete medal.dataset.badgeId;
+    medal.style.removeProperty('background-image');
+    medal.style.removeProperty('background-position');
+    medal.style.removeProperty('background-size');
+    medal.style.removeProperty('background-repeat');
+    medal.removeAttribute('role');
+    medal.removeAttribute('aria-label');
+  }
+  function renderResultBadge(ids){
+    const id=(ids||[])[0];
+    if(!id||!window.DEEN_BADGE_ART?.known?.(id))return false;
+    const medal=document.getElementById('resultMedal');
+    if(!medal)return false;
+    medal.classList.add('deen-result-badge-art');
+    medal.dataset.badgeId=id;
+    medal.setAttribute('role','img');
+    let label=id;
+    try{label=badges().find(b=>b.id===id)?.name||id}catch(_){}
+    medal.setAttribute('aria-label','Yeni rozet · '+label);
+    window.DEEN_BADGE_ART.apply(medal,id,{size:118});
+    lastResultBadges=[...ids];
+    return true;
+  }
+
+  document.addEventListener('deen:lesson-result-before',()=>{
+    lessonBefore=snapshot();
+    lastResultBadges=[];
+    clearResultArt();
+  },true);
+  document.addEventListener('deen:lesson-result',()=>{
+    const ids=diff(lessonBefore);
+    lessonBefore=null;
+    if(ids.length)requestAnimationFrame(()=>renderResultBadge(ids));
+  },true);
+
+  document.addEventListener('deen:section-result-before',()=>{
+    sectionBefore=snapshot();
+    lastResultBadges=[];
+    clearResultArt();
+  },true);
+  document.addEventListener('deen:section-result',()=>{
+    const ids=diff(sectionBefore);
+    sectionBefore=null;
+    if(ids.length)requestAnimationFrame(()=>renderResultBadge(ids));
+  },true);
+
+  function audit(){
+    const registry=window.DEEN_BADGE_ART;
+    let defined=[];
+    try{defined=badges().map(b=>String(b.id))}catch(_){}
+    const atlas=registry?.ids?[...registry.ids]:[];
+    const missingAchievementArt=defined.filter(id=>!registry?.known?.(id));
+    const orphanAtlas=atlas.filter(id=>!defined.includes(id));
+    const savedUnknown=achievements().filter(id=>!registry?.known?.(id));
+    let unitTitles=[];
+    try{unitTitles=Array.isArray(UNIT_TITLES)?[...UNIT_TITLES]:[]}catch(_){}
+    const openPopup=document.querySelector('.gf-reward-modal[open],.gf-reward-modal');
+    const popupArt=openPopup?.querySelector('.deen-reward-badge-art[data-badge-id]')||null;
+    const popupMissing=openPopup?.querySelector('.deen-reward-badge-missing')||null;
+    const resultArt=document.querySelector('#resultMedal.deen-result-badge-art[data-badge-id]');
+    const profile=registry?.check?.()||null;
+    const issues=[];
+    if(!registry)issues.push('achievement_registry_missing');
+    if(missingAchievementArt.length)issues.push('achievement_art_missing');
+    if(savedUnknown.length)issues.push('saved_achievement_unknown');
+    if(popupMissing)issues.push('open_reward_badge_missing_art');
+    return{
+      version:'10.9.11',
+      build:'9212badgecleanup1',
+      achievement:{
+        defined,
+        atlas,
+        missingAchievementArt,
+        orphanAtlas,
+        savedUnknown,
+        profile,
+        popup:popupArt?.dataset.badgeId||null,
+        result:resultArt?.dataset.badgeId||null,
+        lastResultBadges:[...lastResultBadges]
+      },
+      unitTitles:{
+        expected:unitTitles.length,
+        values:[...unitTitles],
+        collectible:false,
+        note:'Unit completion labels are progression titles, not collectible badges. They intentionally have no badge artwork.'
+      },
+      issues,
+      pass:issues.length===0
+    };
+  }
+
+  window.DEEN_BADGE_AUDIT={version:'10.9.11',build:'9212badgecleanup1',run:audit,snapshot:audit};
+  document.documentElement.dataset.deenBadgeSurfaces='v10910';
+})();
+</script>
+
+
+<!-- DEEN v10.9.13 — Authoritative comprehensive developer admin panel -->
+<style id="deen-v10913-admin-panel-css">
+#deenAdminPanelV2{
+  width:min(94vw,460px);
+  max-width:460px;
+  max-height:92dvh;
+  margin:auto;
+  padding:0;
+  border:1px solid rgba(107,170,160,.34);
+  border-radius:26px;
+  background:#071b23;
+  color:#eef8f5;
+  box-shadow:0 28px 100px rgba(0,0,0,.68);
+  overflow:hidden;
+}
+#deenAdminPanelV2::backdrop{background:rgba(1,8,12,.78);backdrop-filter:blur(7px)}
+.deen-admin-shell{display:flex;flex-direction:column;max-height:92dvh}
+.deen-admin-head{
+  position:sticky;top:0;z-index:3;
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  padding:16px 17px 14px;
+  border-bottom:1px solid rgba(118,170,164,.16);
+  background:linear-gradient(180deg,#102f35,#0b242d);
+}
+.deen-admin-head b{font:900 16px/1.1 Inter,system-ui,sans-serif;letter-spacing:.2px}

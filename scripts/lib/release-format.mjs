@@ -19,60 +19,37 @@ export function readSegments(root) {
   for (let i = 0; i < SEGMENT_COUNT; i++) parts.push(fs.readFileSync(path.join(root, SEGMENT_DIR, segmentName(i)), 'utf8'));
   return parts;
 }
-/** Cut the joined HTML back into segments of the given lengths (the joiners between them are checked and dropped). */
-export function splitByLengths(html, lengths) {
-  const parts = [];
-  let at = 0;
-  lengths.forEach((len, i) => {
-    parts.push(html.slice(at, at + len));
-    at += len;
-    const j = joinerAfter(i, lengths.length);
-    if (html.slice(at, at + j.length) !== j) throw new Error(`segment ${i}: expected the joiner after it`);
-    at += j.length;
-  });
-  if (at !== html.length) throw new Error('the joined HTML is longer than the recorded segment lengths');
-  return parts;
-}
-/** Cut the joined HTML into SEGMENT_COUNT segments of about equal size. Where the loader adds a newline after a
- *  segment, the cut is made at a newline in the HTML and that newline becomes the joiner. */
-export function splitEvenly(html, n = SEGMENT_COUNT) {
+/** Cut text into n parts of about equal size, each cut at a newline that the joiner (always '\n') replaces. */
+function splitAtNewlines(text, n) {
   const parts = [];
   let at = 0;
   for (let i = 0; i < n; i++) {
     const rest = n - i;
-    if (rest === 1) { parts.push(html.slice(at)); break; }
-    const target = at + Math.round((html.length - at) / rest);
-    const j = joinerAfter(i, n);
-    let cut = target;
-    if (j === '\n') {
-      let back = html.lastIndexOf('\n', target), fwd = html.indexOf('\n', target);
-      if (back < at + 1) back = -1;
-      cut = back < 0 ? fwd : fwd < 0 ? back : target - back <= fwd - target ? back : fwd;
-      if (cut < 0) throw new Error('no newline left to cut at');
-    }
-    parts.push(html.slice(at, cut));
-    at = cut + j.length;
+    if (rest === 1) { parts.push(text.slice(at)); break; }
+    const target = at + Math.round((text.length - at) / rest);
+    let back = text.lastIndexOf('\n', target), fwd = text.indexOf('\n', target);
+    if (back < at + 1) back = -1;
+    const cut = back < 0 ? fwd : fwd < 0 ? back : target - back <= fwd - target ? back : fwd;
+    if (cut < 0) throw new Error('no newline left to cut at');
+    parts.push(text.slice(at, cut));
+    at = cut + 1;
   }
   return parts;
 }
 
-/** Cut the new joined HTML like the old one: segments before and after the edit keep their length, the segment that
- *  holds the edit grows or shrinks by the difference. Returns null when the edit crosses a segment boundary in a way
- *  that cannot be kept (the caller then cuts evenly). */
-export function splitLikeBefore(oldHtml, newHtml, oldLengths) {
-  let p = 0;
-  const max = Math.min(oldHtml.length, newHtml.length);
-  while (p < max && oldHtml.charCodeAt(p) === newHtml.charCodeAt(p)) p++;
-  const delta = newHtml.length - oldHtml.length;
-  // segment that holds position p in the old HTML
-  let start = 0, k = 0;
-  for (; k < oldLengths.length; k++) {
-    const end = start + oldLengths[k] + joinerAfter(k, oldLengths.length).length;
-    if (p < end || k === oldLengths.length - 1) break;
-    start = end;
-  }
-  const lengths = oldLengths.slice();
-  lengths[k] += delta;
-  if (lengths[k] < 0) return null;
-  try { return splitByLengths(newHtml, lengths); } catch { return null; }
+/** The release cut. It follows the loader's joiners: the question bank (the single long line
+ *  `const QUESTIONS=[...];` that opens the engine block) fills segments 2..8, which the loader joins without
+ *  separators, so it can be cut anywhere; everything before it fills segments 0..1 and everything after it 9..66,
+ *  cut at newlines. The result depends only on the HTML. */
+export function splitRelease(html, n = SEGMENT_COUNT) {
+  if (n !== 67) throw new Error('splitRelease is written for the 67-segment loader');
+  const q = html.indexOf('\nconst QUESTIONS=');
+  if (q < 0 || html.indexOf('\nconst QUESTIONS=', q + 1) >= 0) throw new Error('expected one question-bank line');
+  const e = html.indexOf('\n', q + 1);
+  if (e < 0) throw new Error('the question-bank line has no end');
+  const bank = html.slice(q + 1, e), size = Math.ceil(bank.length / 7);
+  const middle = Array.from({ length: 7 }, (_, i) => bank.slice(i * size, (i + 1) * size));
+  const parts = [...splitAtNewlines(html.slice(0, q), 2), ...middle, ...splitAtNewlines(html.slice(e + 1), 58)];
+  if (parts.length !== n || parts.some((p) => !p)) throw new Error('internal: empty or missing segment');
+  return parts;
 }

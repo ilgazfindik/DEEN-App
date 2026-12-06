@@ -1,3 +1,273 @@
+ move(shell.querySelector('[data-qarena-hub]'),play);
+ move(shell.querySelector('.deen-quran-overview'),progress);
+ move(shell.querySelector('.deen-quran-note'),progress);
+ const quick=shell.querySelector('.deen-quran-quick');if(quick)quick.classList.add('deen-qia-legacy-quick');
+ shell.querySelectorAll(':scope > .deen-quran-section-title').forEach(x=>x.style.display='none');
+ updateBadges(root);document.documentElement.dataset.deenQuranHubIA='v10966';return true
+}
+function schedule(){clearTimeout(timer);timer=setTimeout(organize,35)}
+const old=DEEN_QURAN.dashboardRender||DEEN_QURAN.render;
+if(typeof old==='function'&&!old.__deenHubIAWrapped){const w=function(){const r=old.apply(this,arguments);schedule();return r};w.__deenHubIAWrapped=true;DEEN_QURAN.dashboardRender=w;DEEN_QURAN.render=w;window.leagueView=w;try{leagueView=w}catch(_){}}
+document.addEventListener?.('deen:navigated',schedule);
+if(typeof MutationObserver!=='undefined')new MutationObserver(schedule).observe(document.body,{childList:true,subtree:true});
+window.DEEN_QURAN_HUB_V2={organize,action,stats,audit:()=>({build:BUILD,sections:document.querySelectorAll?.('[data-qia-section]')?.length||0,nav:!!document.querySelector?.('[data-qia-nav]'),stats:stats()})};
+schedule();
+})();
+</script>
+
+<!-- DEEN v10.9.73 — Quran native mobile integration -->
+<style id="deen-v10973-quran-mobile-integration-css">
+/* Mobile-only shell integration. Desktop phone preview remains unchanged. */
+@media (max-width:499px){
+  html,body{
+    width:100%;
+    min-width:100%;
+    height:100%;
+    min-height:100%;
+    overflow:hidden;
+    overscroll-behavior:none;
+  }
+  body{
+    align-items:stretch;
+    justify-content:stretch;
+  }
+  .phone{
+    width:100vw!important;
+    max-width:none!important;
+    height:100vh!important;
+    height:100dvh!important;
+    max-height:none!important;
+    aspect-ratio:auto!important;
+    border:0!important;
+    border-radius:0!important;
+    box-shadow:none!important;
+  }
+
+  /* Bottom navigation follows the device safe area. */
+  .bottomnav{
+    height:calc(76px + env(safe-area-inset-bottom))!important;
+    padding:7px max(12px,env(safe-area-inset-right)) calc(5px + env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left))!important;
+    border-radius:24px 24px 0 0!important;
+  }
+  .navbtn{
+    min-width:44px;
+    min-height:44px;
+    touch-action:manipulation;
+  }
+  .navbtn svg{width:23px;height:23px}
+  .scroll{
+    inset:0 0 calc(76px + env(safe-area-inset-bottom))!important;
+  }
+
+  /* Quran screen: use the real phone width instead of the desktop dashboard canvas. */
+  #leagueScreenBody{
+    padding-left:0!important;
+    padding-right:0!important;
+    padding-bottom:0!important;
+    overscroll-behavior-y:contain;
+    -webkit-overflow-scrolling:touch;
+  }
+  #leagueScreenBody .deen-quran-shell.deen-quran-dashboard{
+    width:100%!important;
+    max-width:none!important;
+    margin:0!important;
+    padding:
+      max(12px,env(safe-area-inset-top))
+      max(13px,env(safe-area-inset-right))
+      calc(28px + env(safe-area-inset-bottom))
+      max(13px,env(safe-area-inset-left))!important;
+  }
+
+  /* Keep the section switcher reachable with one thumb and inside the viewport. */
+  .deen-qia-nav{
+    width:100%;
+    max-width:100%;
+    gap:6px;
+    margin:0 0 11px!important;
+    padding:2px 0 4px;
+    overflow-x:auto;
+    overscroll-behavior-x:contain;
+    scroll-snap-type:x proximity;
+    -webkit-overflow-scrolling:touch;
+  }
+  .deen-qia-nav button{
+    min-height:38px;
+    padding:0 12px;
+    scroll-snap-align:start;
+    touch-action:manipulation;
+  }
+
+  .deen-qia-section{
+    width:100%;
+    max-width:100%;
+    margin-bottom:13px;
+  }
+  .deen-qia-section-body,
+  .deen-quran-hero,
+  .deen-quran-today-grid,
+  .deen-qreward-daily,
+  .deen-qarena-hub,
+  .deen-quran-overview{
+    width:100%;
+    max-width:100%;
+    min-width:0;
+  }
+
+  /* Reference hero scaled for a phone, without changing its contents or actions. */
+  .deen-quran-dashboard .deen-quran-hero{
+    padding:16px!important;
+    border-radius:20px!important;
+  }
+  .deen-quran-dashboard .deen-quran-hero h2{
+    margin-top:10px;
+    font-size:clamp(21px,6.1vw,25px)!important;
+  }
+  .deen-quran-dashboard .deen-quran-hero-meta{
+    font-size:clamp(9px,2.55vw,11px)!important;
+  }
+  .deen-quran-dashboard .deen-quran-primary{
+    min-height:48px!important;
+    margin-top:12px!important;
+    touch-action:manipulation;
+  }
+
+  .deen-quran-today-grid{
+    grid-template-columns:repeat(2,minmax(0,1fr))!important;
+    gap:7px!important;
+  }
+  .deen-quran-today-card{
+    min-width:0!important;
+    padding:11px!important;
+    border-radius:15px!important;
+  }
+  .deen-quran-today-card strong{
+    font-size:clamp(17px,5vw,21px)!important;
+  }
+  .deen-quran-today-card small{
+    min-height:0!important;
+    font-size:7.6px!important;
+    line-height:1.35!important;
+  }
+
+  /* Daily missions remain compact and fully inside the phone canvas. */
+  .deen-qreward-daily{
+    padding:11px!important;
+    border-radius:15px!important;
+  }
+  .deen-qreward-daily-head{gap:7px!important}
+  .deen-qreward-daily-head b{font-size:10px!important}
+  .deen-qreward-bonus{
+    max-width:44%;
+    padding:5px 7px!important;
+    font-size:6.8px!important;
+    white-space:nowrap;
+    overflow:hidden;
+    text-overflow:ellipsis;
+  }
+  .deen-qreward-missions{gap:5px!important;margin-top:8px!important}
+  .deen-qreward-mission{
+    grid-template-columns:18px minmax(0,1fr) auto!important;
+    gap:6px!important;
+    padding:7px!important;
+  }
+  .deen-qreward-mission i{width:18px!important;height:18px!important}
+  .deen-qreward-mission span{
+    min-width:0;
+    overflow:hidden;
+    text-overflow:ellipsis;
+    white-space:nowrap;
+  }
+
+  .deen-qia-actions{
+    grid-template-columns:repeat(2,minmax(0,1fr))!important;
+    gap:7px!important;
+  }
+  .deen-qia-action{
+    min-width:0!important;
+    min-height:76px!important;
+    padding:10px!important;
+    border-radius:14px!important;
+    touch-action:manipulation;
+  }
+
+  .deen-qia-section-head{
+    align-items:center!important;
+    gap:7px!important;
+  }
+  .deen-qia-section-head h2{font-size:13px!important}
+  .deen-qia-section-head p{font-size:7.4px!important}
+  .deen-qia-section-head em{
+    max-width:45%!important;
+    padding:5px 7px!important;
+    font-size:6.8px!important;
+  }
+
+  /* Prevent horizontal layout leaks on narrow devices. */
+  #leagueScreenBody .deen-quran-dashboard,
+  #leagueScreenBody .deen-quran-dashboard *{
+    max-inline-size:100%;
+  }
+  #leagueScreenBody .deen-quran-dashboard button{
+    -webkit-touch-callout:none;
+  }
+}
+
+@media (max-width:359px){
+  #leagueScreenBody .deen-quran-shell.deen-quran-dashboard{
+    padding-left:10px!important;
+    padding-right:10px!important;
+  }
+  .deen-qia-nav button{padding:0 10px}
+  .deen-quran-today-grid{grid-template-columns:1fr!important}
+  .deen-qia-actions{gap:6px!important}
+}
+
+@media (min-width:500px){
+  /* Preserve the existing desktop phone preview exactly. */
+  .phone{max-width:432px}
+}
+</style>
+<script id="deen-v10973-quran-mobile-integration-js">
+(()=>{
+if(window.__deenV10973QuranMobileIntegration)return;
+window.__deenV10973QuranMobileIntegration=true;
+document.documentElement.dataset.deenQuranMobileIntegration='v10973';
+window.DEEN_QURAN_MOBILE_INTEGRATION={
+  audit:()=>({
+    build:'9290quranmobile1',
+    viewport:{w:window.innerWidth,h:window.innerHeight},
+    phone:!!document.querySelector?.('.phone'),
+    quran:!!document.querySelector?.('#leagueScreenBody .deen-quran-dashboard'),
+    bottomNav:!!document.querySelector?.('.bottomnav')
+  })
+};
+})();
+</script>
+
+<!-- DEEN_RETIRED_SEGMENT_OK
+DEEN v10.9.60 universal Quran ayah audio migration.
+This legacy per-surah audio segment is intentionally retired.
+Runtime is handled by release/v9.9.3-direct/segment-52.txt.
+-->
+
+<!-- DEEN_RETIRED_SEGMENT_OK
+DEEN v10.9.60 universal Quran ayah audio migration.
+This legacy per-surah audio segment is intentionally retired.
+Runtime is handled by release/v9.9.3-direct/segment-52.txt.
+-->
+
+<!-- DEEN_RETIRED_SEGMENT_OK
+DEEN v10.9.60 universal Quran ayah audio migration.
+This legacy per-surah audio segment is intentionally retired.
+Runtime is handled by release/v9.9.3-direct/segment-52.txt.
+-->
+
+<!-- DEEN_RETIRED_SEGMENT_OK
+DEEN v10.9.60 universal Quran ayah audio migration.
+This legacy per-surah audio segment is intentionally retired.
+Runtime is handled by release/v9.9.3-direct/segment-52.txt.
+-->
+
 <!-- DEEN v10.9.76 — One authoritative Quran test flow, inside each surah -->
 <style id="deen-v10974-quran-ayet-test-css">
 /* The Oyna shortcut opens the actual selected-surah journey; no duplicate test panel. */
@@ -40,3 +310,689 @@ window.DEEN_QURAN_AYET_TEST={
 document.documentElement.dataset.deenQuranAyetTest='surah-journey';
 })();
 </script>
+
+<!-- DEEN_RETIRED_SEGMENT_OK
+DEEN v10.9.60 universal Quran ayah audio migration.
+This legacy per-surah audio segment is intentionally retired.
+Runtime is handled by release/v9.9.3-direct/segment-52.txt.
+-->
+
+<!-- DEEN_RETIRED_SEGMENT_OK
+DEEN v10.9.60 universal Quran ayah audio migration.
+This legacy per-surah audio segment is intentionally retired.
+Runtime is handled by release/v9.9.3-direct/segment-52.txt.
+-->
+
+<!-- DEEN_RETIRED_SEGMENT_OK
+DEEN v10.9.60 universal Quran ayah audio migration.
+This legacy per-surah audio segment is intentionally retired.
+Runtime is handled by release/v9.9.3-direct/segment-52.txt.
+-->
+
+<!-- DEEN v9.12.67 — U01–U14 Arabic UI review + U15 stage-3 audit + unit-aware concept labels + full question-bank runtime (U01–U15) -->
+<style id="deen-v91223-arabic-fullbank-css">
+html:lang(ar) #lesson #questionText,
+html:lang(ar) #lesson #feedbackText,
+/* Preserve spatial layout of lesson cards; change only text direction. */
+html:lang(ar) #lesson #answerArea,
+html:lang(ar) #lesson .v1017-hero,
+html:lang(ar) #lesson .v1017-board{direction:ltr}
+html:lang(ar) #lesson #answerArea :is(.option-label,.fill-choice,input),
+html:lang(ar) #lesson :is(#questionText,#feedbackText,.v1017-title,.v1017-subtitle){direction:rtl;unicode-bidi:plaintext}
+html:lang(ar) #lesson #questionText,
+html:lang(ar) #lesson #feedbackText,
+html:lang(ar) #lesson .v1017-title,
+html:lang(ar) #lesson .v1017-subtitle{text-align:right;unicode-bidi:plaintext}
+html:lang(ar) #lesson #answerArea .option-label,
+html:lang(ar) #lesson #answerArea .fill-choice,
+html:lang(ar) #lesson #answerArea input{direction:rtl;text-align:right;unicode-bidi:plaintext}
+html:lang(ar) #lesson .v1017-hero{direction:rtl!important;text-align:right!important;margin:14px 0 18px!important;padding:0 4px!important;position:relative!important;z-index:2!important}
+html:lang(ar) #lesson .v1017-title{font-size:clamp(24px,7vw,36px)!important;line-height:1.12!important;white-space:normal!important;text-align:right!important;margin:0!important}
+html:lang(ar) #lesson .v1017-subtitle{margin-top:8px!important;text-align:right!important}
+html:lang(ar) #lesson .v960-narration-bar{position:relative!important;z-index:3!important}
+</style>
+<script id="deen-v91223-arabic-fullbank-js">
+(()=>{
+ if(window.__DEEN_ARABIC_FULL_BANK_V91223__)return;
+ window.__DEEN_ARABIC_FULL_BANK_V91223__=true;
+
+ const locale=()=>window.DEEN_APP_LOCALE?.get?.();
+ const pad=n=>String(n).padStart(2,'0');
+ const supportedStages=new Set();
+ const stageMap={};
+ for(let u=1;u<=15;u++){
+  for(let s=1;s<=7;s++){
+   const unit='U'+pad(u),legacy=unit+'-S'+pad(s),macro=unit+'-M'+pad(s);
+   supportedStages.add(legacy);
+   stageMap[macro]=legacy;
+  }
+ }
+
+ const pilot={
+  ready:false,
+  loading:true,
+  failure:'',
+  translations:Object.create(null),
+  runtime_variants:Object.create(null),
+  live_translations:Object.create(null),
+  supportedStages,
+  stageMap,
+  sourceLabel:'الترجمة العربية متاحة لجميع الأسئلة وتنتظر مراجعة مختص.',
+  version:'9390cssarabic1'
+ };
+
+ const sameArray=(a,b)=>{
+  if(!Array.isArray(a))return !Array.isArray(b);
+  return Array.isArray(b)&&a.length===b.length&&a.every((x,i)=>x===b[i]);
+ };
+ const samePairs=(a,b)=>{
+  if(!Array.isArray(a))return !Array.isArray(b)||b.length===0;
+  return Array.isArray(b)&&a.length===b.length&&a.every((x,i)=>x?.left===b[i]?.left&&x?.right===b[i]?.right);
+ };
+ const blankCount=s=>(String(s||'').match(/___/g)||[]).length;
+
+ function userVisibleStrings(t){
+  const out=[t?.question_ar,t?.correct_answer_ar,t?.explanation_ar];
+  (t?.options_ar||[]).forEach(x=>out.push(x));
+  (t?.pairs_ar||[]).forEach(p=>out.push(p?.left,p?.right));
+  (t?.items_ar||[]).forEach(x=>out.push(x));
+  (t?.correct_order_ar||[]).forEach(x=>out.push(x));
+  return out.filter(x=>typeof x==='string'&&x.trim());
+ }
+
+ function validArabicEntry(t){
+  if(!t||t.expert_approved!==false)return false;
+  if(typeof t.question_ar!=='string'||!t.question_ar.trim())return false;
+  if(typeof t.explanation_ar!=='string'||!t.explanation_ar.trim())return false;
+  const values=userVisibleStrings(t);
+  if(values.some(v=>/[A-Za-zÇĞİÖŞÜçğıöşü]/.test(v.replace(/\bDEEN\b/g,''))))return false;
+  if(t.teaching_card_ar&&Object.values(t.teaching_card_ar).some(v=>typeof v!=='string'||!v.trim()||/[A-Za-zÇĞİÖŞÜçğıöşü]/.test(v)))return false;
+  return /[\u0600-\u06FF]/.test(t.question_ar)&&/[\u0600-\u06FF]/.test(t.explanation_ar);
+ }
+
+ const arabicU02ConceptNames={
+  belief_in_allah:'الإيمان بالله',
+  tawhid_basic:'التوحيد',
+  allah_one:'وحدانية الله',
+  worship_allah:'عبادة الله وحده',
+  concept_relationships:'العلاقات بين المفاهيم',
+  creator_basic:'الله الخالق',
+  creator_creation_distinction:'التمييز بين الخالق والمخلوق',
+  gratitude_basic:'الشكر',
+  trust_in_allah_basic:'الثقة بالله',
+  belief_daily_life:'أثر الإيمان في الحياة اليومية',
+  responsibility_from_belief:'المسؤولية الناتجة عن الإيمان'
+ };
+ Object.assign(arabicU02ConceptNames,{
+  angels_article:'الإيمان بالملائكة',
+  source_discipline:'الانضباط بالمصدر',
+  angels_servants:'الملائكة عباد الله',
+  basic_distinctions:'الفروق الأساسية',
+  angels_messengers:'الملائكة رسل',
+  appearance_limits:'حدود وصف هيئة الملائكة',
+  tawhid_boundary:'حدود التوحيد',
+  belief_definition:'تعريف الإيمان بالملائكة',
+  source_method:'منهج التعامل مع المصادر',
+  angel_obedience:'طاعة الملائكة',
+  angel_worship:'عبادة الملائكة لله',
+  angel_no_arrogance:'عدم استكبار الملائكة',
+  angel_traits_sources:'مصادر صفات الملائكة',
+  angel_dependency:'افتقار الملائكة إلى الله',
+  angel_wings:'أجنحة الملائكة',
+  angel_worship_summary:'ملخّص عبادة الملائكة',
+  jibril_revelation:'جبريل والوحي',
+  revelation_permission:'الوحي بإذن الله',
+  revelation_source:'مصدر الوحي',
+  mikail_named:'ذكر ميكال بالاسم',
+  revelation_roles:'أدوار الوحي',
+  respect_angels:'توقير الملائكة',
+  revelation_flow:'مسار الوحي',
+  recording_angels:'الملائكة الكَتَبة',
+  accountability:'المسؤولية',
+  divine_knowledge_recording:'الكتابة وعلم الله',
+  angel_tasks_sources:'مصادر وظائف الملائكة',
+  death_angel:'مَلَك الموت',
+  azrail_source_literacy:'الوعي بالمصدر في اسم عزرائيل',
+  angel_tasks:'وظائف الملائكة',
+  source_limits:'حدود المصدر',
+  angels_pray_believers:'دعاء الملائكة للمؤمنين',
+  prayer_not_independent:'دعاء الملائكة غير مستقل عن الله',
+  accountability_flow:'مسار المسؤولية',
+  task_source_method:'منهج مصادر وظائف الملائكة',
+  belief_application:'أثر الإيمان بالملائكة',
+  unseen_belief:'الإيمان بالغيب',
+  source_accuracy:'دقة المصدر',
+  belief_meaning:'معنى الإيمان بالملائكة',
+  learning_method:'منهج التعلّم',
+  iblis_not_angel:'إبليس ليس من الملائكة',
+  wing_misconception:'تصحيح التصور الخاطئ عن الأجنحة',
+  misconceptions:'تصحيح المفاهيم الخاطئة',
+  mastery_sources:'إتقان التعامل مع المصادر',
+  mastery_accountability:'إتقان مفهوم المسؤولية',
+  mastery_tawhid:'إتقان التوحيد',
+  mastery_revelation:'إتقان مفهوم الوحي',
+  mastery_iblis:'إتقان مسألة إبليس',
+  mastery_summary:'مراجعة الإتقان',
+  mastery_source_discipline:'إتقان الانضباط بالمصدر',
+  mastery_names:'إتقان الأسماء',
+  mastery_prayer:'إتقان مسألة دعاء الملائكة',
+  mastery_wings:'إتقان مسألة الأجنحة',
+  mastery_source_method:'إتقان منهج المصادر'
+ });
+ Object.assign(arabicU02ConceptNames,{
+  faith_concept_basic:'مفهوم الإيمان',
+  six_articles_basic:'أركان الإيمان الستة',
+  belief_in_allah_article:'الإيمان بالله',
+  belief_in_qadar_basic:'الإيمان بالقدر',
+  belief_in_angels_basic:'الإيمان بالملائكة',
+  belief_in_afterlife_basic:'الإيمان باليوم الآخر',
+  belief_in_prophets_basic:'الإيمان بالرسل',
+  belief_in_books_basic:'الإيمان بالكتب',
+  articles_classification:'تصنيف أركان الإيمان',
+  pillars_vs_articles:'أركان الإسلام وأركان الإيمان',
+  articles_application:'تطبيق أركان الإيمان',
+  section_one_review:'مراجعة القسم الأول'
+ });
+ Object.assign(arabicU02ConceptNames,{
+  five_pillars_basic:'أركان الإسلام',
+  five_pillars_recognition:'التعرّف على أركان الإسلام',
+  shahada_as_pillar:'الشهادتان ركن من أركان الإسلام',
+  prayer_as_pillar:'الصلاة ركن من أركان الإسلام',
+  hajj_as_pillar:'الحج ركن من أركان الإسلام',
+  fasting_as_pillar:'الصيام ركن من أركان الإسلام',
+  pillars_vs_articles_of_faith:'أركان الإسلام وأركان الإيمان',
+  five_pillars_relationships:'العلاقات بين أركان الإسلام',
+  zakat_as_pillar:'الزكاة ركن من أركان الإسلام',
+  pillar_definition_match:'مطابقة الركن بتعريفه',
+  five_pillars_application:'تطبيق أركان الإسلام'
+ });
+ Object.assign(arabicU02ConceptNames,{
+  shahada_basic:'أساسيات الشهادتين',
+  shahada_two_parts:'جزآ الشهادتين',
+  shahada_meaning:'معنى الشهادتين',
+  shahada_phrase_recognition:'التعرّف على ألفاظ الشهادتين',
+  shahada_tawhid:'التوحيد في الشهادتين',
+  shahada_prophethood:'الرسالة في الشهادتين',
+  shahada_concept_relationships:'ترابط مفاهيم الشهادتين',
+  shahada_word_recognition:'التعرّف على كلمات الشهادتين',
+  shahada_audio_recognition:'التعرّف السمعي على الشهادتين',
+  shahada_sequence:'ترتيب الشهادتين',
+  shahada_application:'تطبيق معاني الشهادتين'
+ });
+
+ const arabicConceptNamesByUnit={
+  U15:{
+   fasting:'الصيام',sawm:'الصوم',suhoor:'السحور',iftar:'الإفطار',
+   intention_for_fasting:'نية الصيام',fasting_intention:'نية الصيام',
+   taqwa:'التقوى',ramadan:'رمضان',fasting_purpose:'مقاصد الصيام',
+   fasting_obligations:'فرائض الصيام',fasting_conditions:'شروط الصيام',
+   fasting_invalidators:'مفسدات الصوم',deliberate_eating:'الأكل عمدا في نهار الصيام',
+   deliberate_drinking:'الشرب عمدا في نهار الصيام',
+   fasting_exemptions:'الأعذار المبيحة للفطر',illness_and_fasting:'المرض والصيام',
+   travel_and_fasting:'السفر والصيام',making_up_fasts:'قضاء الصيام',
+   fidya:'الفدية',kaffarah:'الكفارة',self_control:'ضبط النفس',
+   baqarah_2_183:'سورة البقرة، الآية ١٨٣',
+   fasting_times:'أوقات الصيام',legal_school_views:'آراء المذاهب الفقهية',
+   source_literacy:'الوعي بالمصادر'
+  },
+  U14:{
+   prayer:'الصلاة',salah:'الصلاة',prayer_obligations:'فرائض الصلاة',prayer_pillars:'أركان الصلاة',
+   opening_takbir:'تكبيرة الإحرام',takbiratul_ihram:'تكبيرة الإحرام',
+   rakah:'ركعة',rakat:'ركعة',bowing:'الركوع',ruku:'الركوع',
+   prostration:'السجود',sujud:'السجود',standing:'القيام',qiyam:'القيام',
+   recitation:'القراءة',sitting:'الجلوس',tashahhud:'التشهد',
+   tranquility:'الطمأنينة',prayer_tranquility:'الطمأنينة في الصلاة',
+   khushu:'الخشوع',prayer_intention:'النية في الصلاة',qibla:'القبلة',
+   prayer_times:'أوقات الصلاة',prayer_conditions:'شروط الصلاة',
+   prayer_invalidators:'مبطلات الصلاة',excuse_in_prayer:'الأعذار في الصلاة',
+   prostration_with_excuse:'السجود مع العذر',forgetfulness_prostration:'سجود السهو',
+   prayer_sequence:'ترتيب أعمال الصلاة',legal_school_views:'آراء المذاهب الفقهية'
+  },
+  U13:{
+   ritual_purity:'الطهارة الشرعية',purification:'الطهارة',physical_cleanliness:'النظافة الحسية',
+   najasa:'النجاسة',removing_impurity:'إزالة النجاسة',purification_from_impurity:'التطهر من النجاسة',
+   ritual_impurity:'الحدث',minor_ritual_impurity:'الحدث الأصغر',major_ritual_impurity:'الحدث الأكبر',
+   removing_ritual_impurity:'رفع الحدث',ablution:'الوضوء',full_body_washing:'الغسل',
+   ghusl:'الغسل',dry_ablution:'التيمم',tayammum:'التيمم',
+   pure_water:'الماء الطهور',water_purification:'الطهارة بالماء',
+   purity_for_prayer:'الطهارة للصلاة',purity_of_clothes:'طهارة الثوب',purity_of_place:'طهارة المكان',
+   body_cleanliness:'طهارة البدن',source_literacy:'الوعي بالمصادر',
+   legal_school_views:'آراء المذاهب الفقهية',fiqh_differences:'الخلاف الفقهي'
+  },
+  U12:{
+   ablution:'الوضوء',wudu:'الوضوء',ablution_intention:'النية في الوضوء',
+   ablution_obligations:'فرائض الوضوء',ablution_sunnahs:'سنن الوضوء',
+   ablution_steps:'خطوات الوضوء',ablution_sequence:'ترتيب الوضوء',
+   washing_face:'غسل الوجه',washing_arms:'غسل اليدين إلى المرفقين',
+   wiping_head:'مسح الرأس',washing_feet:'غسل الرجلين إلى الكعبين',
+   ablution_invalidators:'نواقض الوضوء',ritual_purity:'الطهارة الشرعية',
+   cleanliness:'النظافة',water_for_purification:'ماء الطهارة',
+   worship_preparation:'الاستعداد للعبادة',ablution_and_prayer:'الوضوء والصلاة',
+   fiqh_differences:'الخلاف الفقهي',legal_school_views:'آراء المذاهب الفقهية',
+   source_literacy:'الوعي بالمصادر',ablution_review:'مراجعة أحكام الوضوء'
+  },
+  U11:{
+   worship_article:'العبادة',worship_source:'مصدر العبادة',worship_definition:'معنى العبادة',
+   sincerity:'الإخلاص',intention:'النية',worship_intention:'النية في العبادة',
+   worship_conditions:'شروط العبادة',following_prophet:'اتباع النبي ﷺ',
+   worship_and_obedience:'العبادة والطاعة',servitude:'العبودية',
+   worship_and_life:'العبادة في الحياة',daily_worship:'العبادة اليومية',
+   righteous_deeds:'الأعمال الصالحة',worship_types:'أنواع العبادة',
+   prayer:'الصلاة',fasting:'الصوم',charity:'الزكاة',pilgrimage:'الحج',
+   accepted_worship:'قبول العبادة',worship_misconceptions:'تصحيح المفاهيم الخاطئة عن العبادة',
+   source_literacy:'الوعي بالمصادر',tawhid_in_worship:'توحيد العبادة'
+  },
+  U10:{
+   destiny_article:'الإيمان بالقدر',qadar:'القدر',qada:'القضاء',divine_knowledge:'علم الله',
+   divine_will:'مشيئة الله',divine_decree:'تقدير الله',human_will:'إرادة الإنسان',
+   free_choice:'اختيار الإنسان',human_responsibility:'مسؤولية الإنسان',
+   moral_responsibility:'المسؤولية الأخلاقية',effort:'الأخذ بالأسباب',
+   reliance_on_god:'التوكل على الله',tawakkul:'التوكل',patience:'الصبر',
+   gratitude:'الشكر',trial:'الابتلاء',causality:'الأسباب والمسببات',
+   knowledge_and_will:'العلم والمشيئة',destiny_and_action:'القدر والعمل',
+   destiny_and_responsibility:'القدر والمسؤولية',misconceptions:'تصحيح المفاهيم الخاطئة',
+   source_literacy:'الوعي بالمصادر',belief_definition:'معنى الإيمان بالقدر'
+  },
+  U09:{
+   afterlife_article:'الإيمان باليوم الآخر',
+   belief_afterlife:'الإيمان بالآخرة',
+   resurrection:'البعث',
+   resurrection_after_death:'البعث بعد الموت',
+   day_of_judgment:'يوم القيامة',
+   day_of_resurrection:'يوم البعث',
+   accountability:'الحساب',
+   reckoning:'الحساب',
+   deeds:'الأعمال',
+   record_of_deeds:'صحيفة الأعمال',
+   scales:'الميزان',
+   judgment:'الجزاء',
+   paradise:'الجنة',
+   hellfire:'النار',
+   reward:'الثواب',
+   punishment:'العقاب',
+   justice:'العدل',
+   divine_justice:'العدل الإلهي',
+   worldly_life:'الحياة الدنيا',
+   eternal_life:'الحياة الآخرة',
+   unseen:'الغيب',
+   source_literacy:'الوعي بالمصادر',
+   moral_responsibility:'المسؤولية الأخلاقية',
+   repentance:'التوبة',
+   good_deeds:'الأعمال الصالحة',
+   accountability_and_actions:'الحساب والأعمال',
+   afterlife_and_responsibility:'الآخرة والمسؤولية'
+  },
+  U08:{
+   messengers_article:'الإيمان بالرسل',
+   prophets_article:'الإيمان بالأنبياء',
+   prophethood:'النبوة',
+   messengerhood:'الرسالة',
+   prophet_messenger:'النبي والرسول',
+   revelation_source:'مصدر الوحي',
+   revelation:'الوحي',
+   divine_message:'الرسالة الإلهية',
+   human_nature:'بشرية الأنبياء',
+   messenger_humanity:'بشرية الرسل',
+   prophetic_example:'القدوة النبوية',
+   prophet_example:'الاقتداء بالأنبياء',
+   messenger_obedience:'طاعة الرسل',
+   prophetic_morals:'أخلاق الأنبياء',
+   prophets_duties:'مهام الأنبياء',
+   messengers_duties:'مهام الرسل',
+   teaching_guidance:'التبليغ والهداية',
+   message_delivery:'تبليغ الرسالة',
+   common_message:'وحدة دعوة الرسل',
+   monotheism_message:'الدعوة إلى التوحيد',
+   last_prophet:'خاتم النبيين',
+   muhammad_final_prophet:'محمد ﷺ خاتم النبيين',
+   belief_all_messengers:'الإيمان بجميع الرسل',
+   no_distinction_in_belief:'عدم التفريق بين الرسل في أصل الإيمان',
+   source_literacy:'الوعي بالمصادر',
+   prophetic_sources:'مصادر معرفة الأنبياء',
+   quran_guidance:'هداية القرآن'
+  },
+  U07:{
+   books_article:"الإيمان بالكتب",
+   prior_revelations:"الوحي السابق",
+   revelation_source:"مصدر الوحي",
+   basic_distinctions:"الفروق الأساسية",
+   belief_definition:"تعريف الإيمان بالكتب",
+   source_method:"منهج التعامل مع المصادر",
+   torah_gospel_named:"ذكر التوراة والإنجيل بالاسم",
+   torah_guidance:"هداية التوراة",
+   gospel_jesus:"الإنجيل وعيسى عليه السلام",
+   torah_revelation:"إنزال التوراة",
+   zabur_david:"الزبور وداود عليه السلام",
+   books_prophets:"الكتب والرسل",
+   suhuf_ibrahim_musa:"صحف إبراهيم وموسى",
+   suhuf_source_literacy:"الوعي بمصادر معلومات الصحف",
+   named_books:"الكتب المذكورة بالاسم",
+   quran_confirms_oversees:"القرآن مصدِّق ومهيمن",
+   quran_confirms:"تصديق القرآن لما سبقه",
+   quran_oversees:"هيمنة القرآن على ما سبقه",
+   quran_relation_terms:"مصطلحات علاقة القرآن بالوحي السابق",
+   revelation_vs_interpretation:"الوحي والتفسير",
+   quran_relation_summary:"خلاصة علاقة القرآن بالوحي السابق",
+   quran_relation_method:"منهج فهم علاقة القرآن بالوحي السابق",
+   source_unity:"وحدة مصدر الوحي",
+   gospel_revelation:"إنزال الإنجيل",
+   books_descriptions:"أوصاف الكتب الإلهية",
+   guidance_light:"الهدى والنور",
+   guidance_function:"وظيفة الهداية",
+   revelation_functions:"وظائف الوحي",
+   source_and_guidance:"المصدر والهداية",
+   gospel_guidance:"هداية الإنجيل",
+   balanced_relation:"الفهم المتوازن لعلاقة الوحي",
+   revelation_flow:"مسار الوحي",
+   revelation_continuity:"استمرارية الوحي",
+   quran_guidance:"هداية القرآن",
+   quran_preservation:"حفظ القرآن",
+   quran_qualities:"صفات القرآن",
+   quran_integrity:"سلامة القرآن وحفظه",
+   quran_guidance_application:"تطبيق هداية القرآن",
+   guidance_preservation:"الهداية والحفظ",
+   quran_identity:"هوية القرآن",
+   quran_relationship:"علاقة القرآن بالوحي السابق",
+   misconception_prior_books:"تصحيح التصور الخاطئ عن الكتب السابقة",
+   revelation_vs_human_text:"الوحي وكلام البشر",
+   misattribution_warning:"التحذير من نسبة ما ليس وحيًا إلى الوحي",
+   misconception_quran_prior:"تصحيح التصور عن القرآن والوحي السابق",
+   source_discipline:"الانضباط بالمصدر",
+   common_misconceptions:"المفاهيم الخاطئة الشائعة",
+   misconception_guidance:"تصحيح مفهوم الهداية",
+   mastery_named_books:"إتقان أسماء الكتب",
+   mastery_quran_position:"إتقان مكانة القرآن",
+   mastery_source_unity:"إتقان وحدة مصدر الوحي",
+   mastery_source:"إتقان مصدر الوحي",
+   mastery_quran_qualities:"إتقان صفات القرآن",
+   mastery_summary:"مراجعة الإتقان",
+   mastery_source_literacy:"إتقان الوعي بالمصادر",
+   mastery_sources:"إتقان التعامل مع المصادر",
+   mastery_preservation:"إتقان مفهوم حفظ القرآن",
+   mastery_guidance:"إتقان مفهوم الهداية",
+   mastery_method:"إتقان المنهج",
+   mastery_meaning:"إتقان معنى الإيمان بالكتب"
+  }
+ };
+ function arabicConceptName(base){
+  const identifier=String(base?.stage_id||base?.id||'');
+  const unit=identifier.match(/(?:^|-)U\d{2}(?=-|$)/)?.[0]?.replace(/^-/, '')||'';
+  return arabicConceptNamesByUnit[unit]?.[base?.concept_id]||(unit==='U02'?arabicU02ConceptNames[base?.concept_id]:'')||'';
+ }
+
+ function asDisplayQuestion(base,translated,isRuntimeVariant=false){
+  if(!base||!validArabicEntry(translated))return null;
+  const prompt=base.question_tr===translated.source_question_tr?translated.question_ar:translated.prompt_variants?.[base.question_tr];
+  if(!prompt)return null;
+  if(base.activity_type!==translated.activity_type)return null;
+  if(blankCount(base.question_tr)!==blankCount(prompt))return null;
+
+  if(isRuntimeVariant){
+   if(base.activity_type==='matching'){
+    if(!samePairs(base.pairs,translated.source_pairs_tr))return null;
+   }else{
+    if(!sameArray(base.options_tr,translated.source_options_tr))return null;
+    if(!samePairs(base.pairs,translated.source_pairs_tr))return null;
+   }
+   if(!sameArray(base.items,translated.source_items_tr))return null;
+   if(!sameArray(base.correct_order,translated.source_correct_order_tr))return null;
+  }
+
+  if(!isRuntimeVariant){
+   if(translated.source_options_tr&&!sameArray(base.options_tr,translated.source_options_tr))return null;
+   if(translated.source_pairs_tr&&!samePairs(base.pairs,translated.source_pairs_tr))return null;
+   if(translated.source_items_tr&&!sameArray(base.items,translated.source_items_tr))return null;
+   if(translated.source_correct_order_tr&&!sameArray(base.correct_order,translated.source_correct_order_tr))return null;
+  }
+  if(base.activity_type!=='matching' && base.activity_type!=='build_sequence' &&
+     base.correct_answer!==translated.source_correct_answer_tr)return null;
+
+  if(base.activity_type==='matching'){
+   if(!Array.isArray(base.pairs)||!Array.isArray(translated.pairs_ar)||translated.pairs_ar.length!==base.pairs.length)return null;
+   if(translated.pairs_ar.some(p=>typeof p?.left!=='string'||typeof p?.right!=='string'||!p.left.trim()||!p.right.trim()))return null;
+  }else if(Array.isArray(base.options_tr)){
+   if(!Array.isArray(translated.options_ar)||translated.options_ar.length!==base.options_tr.length)return null;
+   const correctIndex=base.options_tr.indexOf(base.correct_answer);
+   if(correctIndex<0||translated.options_ar[correctIndex]!==translated.correct_answer_ar)return null;
+   if(translated.options_ar.filter(x=>x===translated.correct_answer_ar).length!==1)return null;
+  }else if(base.activity_type==='build_sequence'||Array.isArray(base.correct_order)){
+   if(!Array.isArray(base.items)||!Array.isArray(translated.items_ar)||translated.items_ar.length!==base.items.length)return null;
+   if(!Array.isArray(base.correct_order)||!Array.isArray(translated.correct_order_ar)||translated.correct_order_ar.length!==base.correct_order.length)return null;
+  }else if(!translated.correct_answer_ar){
+   return null;
+  }
+
+  return {
+   ...base,
+   question_tr:prompt,
+   options_tr:base.activity_type==='matching'?null:(Array.isArray(translated.options_ar)?[...translated.options_ar]:null),
+   correct_answer:translated.correct_answer_ar||null,
+   pairs:Array.isArray(translated.pairs_ar)?translated.pairs_ar.map(p=>({...p})):base.pairs,
+   items:Array.isArray(translated.items_ar)?[...translated.items_ar]:base.items,
+   correct_order:Array.isArray(translated.correct_order_ar)?[...translated.correct_order_ar]:base.correct_order,
+   explanation_tr:translated.explanation_ar,
+   source_evidence_note:translated.source_evidence_note_ar||pilot.translations[base.id]?.source_evidence_note_ar||'يرجى مراجعة روابط المصدر الأصلي؛ ترجمة الملاحظة التفصيلية لهذا السجل قيد المراجعة.',
+   stage_title:typeof arabizeDynamicText==='function'?arabizeDynamicText(base.stage_title||''):base.stage_title,
+   topic:arabicConceptName(base)||(typeof arabizeDynamicText==='function'?arabizeDynamicText(base.topic||''):base.topic),
+   teaching_card:translated.teaching_card_ar?{...translated.teaching_card_ar}:base.teaching_card,
+   __deenArabicPilot:true,
+   __deenArabicFullBank:true,
+   __deenSourceQuestion:base,
+   __deenRuntimeVariant:!!isRuntimeVariant
+  };
+ }
+
+ pilot.translateQuestion=function(base){
+  if(!pilot.ready||!base)return null;
+  const live=pilot.live_translations[base.id];
+  const variant=pilot.runtime_variants[base.id];
+  if(base.__deenArabicFullBank)return base;
+  for(const [entry,runtime] of [[live,true],[variant,true],[pilot.translations[base.id],false],[window.DEEN_EXTRA_I18N?.ar?.[base.id],false]]){
+   const result=asDisplayQuestion(base,entry,runtime);if(result){if(entry?.topic_ar&&!runtime)result.topic=entry.topic_ar;return result}
+  }
+  return null;
+ };
+
+ pilot.canStart=id=>pilot.ready&&supportedStages.has(id);
+
+ // Diagnostic only: never substitutes Turkish text for an untranslated question.
+ pilot.diagnostics={stageFailures:Object.create(null)};
+ pilot.inspectBank=function(bank){
+  const rows=Array.isArray(bank)?bank:[];
+  const report={sourceCount:rows.length,translatedCount:0,failedIds:[],missingConceptIds:[],byStage:Object.create(null)};
+  for(const q of rows){
+   if(!q?.id)continue;
+   const stage=q.stage_id||'unknown';
+   const row=report.byStage[stage]??={source:0,translated:0,failedIds:[]};
+   row.source++;
+   if(pilot.translateQuestion(q)){row.translated++;report.translatedCount++}
+   else{row.failedIds.push(q.id);report.failedIds.push(q.id)}
+   if(q.concept_id&&!arabicConceptName(q))report.missingConceptIds.push({id:q.id,concept_id:q.concept_id,stage});
+  }
+  return report;
+ };
+ pilot.inspectVisibleArabic=function(root=document.body){
+  if(locale()!=='ar')return {active:false,offenders:[]};
+  const offenders=[];
+  if(!root||typeof document==='undefined')return {active:true,offenders};
+  const inspect=(value,where)=>{const v=String(value||'').trim();if(!v)return;if(/[ÇĞİÖŞÜçğıöşü]/.test(v)||(/[A-Za-z]/.test(v)&&/[\u0600-\u06FF]/.test(v)&&!/\bDEEN\b/.test(v)))offenders.push({where,text:v.slice(0,200)})};
+  const walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);let node;
+  while((node=walker.nextNode())){if(node.parentElement?.closest?.('script,style'))continue;inspect(node.nodeValue,'text')}
+  root.querySelectorAll?.('[aria-label],[title],[placeholder],[alt],[data-tooltip]').forEach(el=>{for(const attr of ['aria-label','title','placeholder','alt','data-tooltip'])inspect(el.getAttribute(attr),attr)});
+  return {active:true,count:offenders.length,offenders:offenders.slice(0,300),truncated:offenders.length>300};
+ };
+ pilot.questionsFor=function(bank,stageId,count,shuffleFn){
+  if(!pilot.ready||!Array.isArray(bank)||!supportedStages.has(stageId))return [];
+  const sourcePool=bank.filter(q=>q.stage_id===stageId);
+  if(!sourcePool.length)return [];
+  const results=sourcePool.map(q=>({id:q.id,question:pilot.translateQuestion(q)}));
+  const pool=results.map(r=>r.question).filter(Boolean);
+  if(pool.length!==sourcePool.length){
+   pilot.diagnostics.stageFailures[stageId]={source:sourcePool.length,translated:pool.length,failedIds:results.filter(r=>!r.question).map(r=>r.id)};
+   return [];
+  }
+  delete pilot.diagnostics.stageFailures[stageId];
+  const random=typeof shuffleFn==='function'?shuffleFn:(list=>[...list]);
+  const target=stageId.endsWith('S07')?10:(Number.isFinite(Number(count))?Number(count):7);
+  const groups={};
+  pool.forEach(q=>(groups[q.activity_type]??=[]).push(q));
+  let chosen=[];
+  for(const key of Object.keys(groups)){
+   const g=random(groups[key]);
+   if(g[0])chosen.push(g[0]);
+  }
+  chosen=random(chosen).slice(0,target);
+  const seen=new Set(chosen.map(q=>q.id));
+  for(const q of random(pool)){
+   if(chosen.length>=target)break;
+   if(!seen.has(q.id)){chosen.push(q);seen.add(q.id)}
+  }
+  return random(chosen).slice(0,target);
+ };
+
+ pilot.notice=function(id){
+  const msg=pilot.loading
+   ?'جارٍ تحميل بنك الأسئلة العربي الكامل. حاول مرة أخرى بعد لحظة.'
+   :pilot.failure
+    ?'تعذّر تحميل بنك الأسئلة العربي بالكامل. تم منع عرض الأسئلة التركية.'
+    :'تعذّر تجهيز هذا السؤال بالعربية، لذلك لن يُعرض النص التركي.';
+  try{if(typeof sheet==='function'){sheet('الأسئلة العربية','<p dir="rtl">'+msg+'</p><code>'+String(id||'AR_BANK').replace(/[<>&]/g,'')+'</code>');return true}}catch(_){}
+  window.alert?.(msg);
+  return true;
+ };
+
+ pilot.decorate=function(){
+  if(locale()!=='ar')return;
+  const lesson=document.getElementById('lesson');
+  if(!lesson?.classList.contains('active'))return;
+  document.querySelectorAll('#lesson .deen-arabic-pilot-label').forEach(el=>el.remove());
+ };
+
+ async function fetchJson(url){
+  const controller=new AbortController();const timer=setTimeout(()=>controller.abort(),12000);
+  try{const r=await fetch(url,{cache:'no-store',signal:controller.signal});if(!r.ok)throw Error('HTTP '+r.status+' '+url);const result=await r.json();pilot.loadedFiles++;window.DEEN_BOOT?.progress?.(pilot.loadedFiles,18);return result}finally{clearTimeout(timer)}
+ }
+
+ async function preload(){
+  pilot.loading=true;pilot.failure='';pilot.ready=false;pilot.loadedFiles=0;
+  try{
+   const token='9602xarrv';
+   const unitJobs=[];
+   for(let u=1;u<=15;u++){
+    unitJobs.push(fetchJson('./assets/i18n/questions/ar/units/U'+pad(u)+'.json?v='+token));
+   }
+   const [units,draft,liveFile]=await Promise.all([
+    Promise.all(unitJobs),
+    fetchJson('./assets/i18n/questions.ar.draft.json?v='+token),
+    fetchJson('./assets/i18n/questions/ar/runtime/U01.live.json?v='+token)
+   ]);
+   const translations=Object.create(null);
+   for(const file of units){
+    if(file?.locale!=='ar'||file?.release_ready!==false||file?.verified_by_religious_expert!==false)throw Error('Unsafe Arabic unit metadata');
+    Object.assign(translations,file.translations||{});
+   }
+   if(Object.keys(translations).length!==1500)throw Error('Arabic base bank count '+Object.keys(translations).length);
+   if(Object.values(translations).some(x=>!validArabicEntry(x)))throw Error('Invalid Arabic base entry');
+   const variants=draft?.runtime_variants||{};
+   if(Object.keys(variants).length!==20)throw Error('Arabic runtime variant count '+Object.keys(variants).length);
+   if(Object.values(variants).some(x=>!validArabicEntry(x)))throw Error('Invalid Arabic runtime variant');
+   if(liveFile?.locale!=='ar'||liveFile?.release_ready!==false||liveFile?.verified_by_religious_expert!==false)throw Error('Unsafe Arabic live metadata');
+   const live=liveFile?.translations||{};
+   if(Object.keys(live).length!==84)throw Error('Arabic live U01 count '+Object.keys(live).length);
+   if(Object.values(live).some(x=>!validArabicEntry(x)))throw Error('Invalid Arabic live U01 entry');
+   pilot.translations=translations;
+   pilot.runtime_variants=variants;
+   pilot.live_translations=live;
+   pilot.ready=true;window.DEEN_BOOT?.progress?.(18,18);
+   try{await window.DEEN_EXTRA_I18N_LOAD?.('ar')}catch(_){}
+  }catch(e){
+   pilot.failure=String(e?.message||e);
+   pilot.ready=false;
+   console.error('[DEEN Arabic full bank]',e);
+  }finally{
+   pilot.loading=false;
+  }
+  return pilot.ready;
+ }
+
+ window.DEEN_ARABIC_PILOT=pilot;
+ pilot.preload=()=>{if(!pilot.promise||(!pilot.loading&&!pilot.ready))pilot.promise=preload();return pilot.promise};
+ pilot.loading=false;pilot.promise=null;
+
+ if(typeof window.completeQuestion==='function'){
+  const previousComplete=window.completeQuestion;
+  const fullComplete=function(correct,q){
+   const result=previousComplete.apply(this,arguments);
+   if(locale()==='ar'&&q){
+    const title=document.getElementById('feedbackTitle');
+    const body=document.getElementById('feedbackText');
+    if(title)title.textContent=correct?'إجابة صحيحة':'لنصحّحها معًا';
+    if(body){
+     const answer=q.correct_answer||q.correct_order?.join(' ← ')||q.pairs?.map(p=>p.left+' ← '+p.right).join(' · ')||'';
+     body.textContent=(correct?'':(answer?'الإجابة الصحيحة: '+answer+'. ':''))+(q.explanation_tr||'');
+    }
+   }
+   return result;
+  };
+  fullComplete.__deenArabicFullBank=true;
+  fullComplete.__deen9953=previousComplete.__deen9953;
+  window.completeQuestion=fullComplete;
+  try{completeQuestion=fullComplete}catch(_){}
+ }
+
+ const chromeMap={
+"Doğru sıraya koy":"رتّب ترتيبًا صحيحًا",
+"Cümleyi tamamla":"أكمل الجملة",
+"Yanlışı bul":"اعثر على الخطأ",
+"Sırala":"رتّب",
+"Devamı":"التكملة",
+"Eşleştir":"طابق",
+"Sonraki Parça":"الجزء التالي",
+"Önce ayeti dinle, sonra metni gözünle takip et.":"استمع إلى الآية أولًا، ثم تابع النص بعينيك.",
+
+"Sure Yolculuğu":"رحلة السورة",
+"Henüz çalışma yok":"لم تبدأ الدراسة بعد",
+"Son çalışma":"آخر دراسة",
+"Sırayı kontrol et":"تحقّق من الترتيب",
+"SIRAYI KONTROL ET":"تحقّق من الترتيب",
+
+"Dinlediğim cevabı kilitle":"أكّد الإجابة التي سمعتها",
+"Dinle ve yanıtla":"استمع وأجب",
+"Ses kaydını oynat":"شغّل التسجيل الصوتي",
+"Bu dinleme sorusu puanlanmaz. Yapay telaffuz kullanılmaz.":"لا تُحتسب نقاط لهذا السؤال، ولا يُستخدم نطق اصطناعي.",
+"Doğrulanmış ses kaydı henüz bağlı değil.":"لم يُربط تسجيل صوتي موثّق بعد.",
+
+"Fâtiha":"الفاتحة",
+"İhlâs":"الإخلاص",
+"Felak":"الفلق",
+"Nâs":"الناس",
+"Kâfirûn":"الكافرون",
+"Nasr":"النصر",
+"Tebbet":"المسد",
+"Fîl":"الفيل",
+"Kureyş":"قريش",
+"Mâûn":"الماعون",
+"İnşirah":"الشرح",
+"Tîn":"التين",
+"Beyyine":"البينة",
+"Zilzâl":"الزلزلة",
+"Kevser":"الكوثر",
+"Asr":"العصر",
+"SIFIRLA":"إعادة البدء",
+"HATIRLADIM":"تذكّرت",
+"TEK DOKUNUŞTA CEVAPLA":"أجب بلمسة واحدة",
+"TAM İSABET!":"إجابة دقيقة!",
+"DEVAM!":"واصل!",
+"GÜZEL!":"أحسنت!",
+"Zorlandığın ayetler öncelik alır":"تُعطى الأولوية للآيات التي تجد فيها صعوبة",
+"Seçilen dilde doğrulanmış meal henüz hazır değil.":"لا يتوفر معنى موثّق باللغة المختارة بعد.",
+"Soru havuzu hazırlanamadı.":"تعذّر تجهيز مجموعة الأسئلة.",
+"16 sure · 90 ayet · yorum/tefsir sorusu üretmez; yalnız kayıtlı metin, meal, sıra ve ses eşleşmesini kullanır.":"١٦ سورة · ٩٠ آية · لا تُنشأ أسئلة في التفسير؛ تُستخدم النصوص والمعاني والترتيب والتلاوات المسجّلة فقط.",
+"Fâtiha Yolculuğu":"رحلة الفاتحة",
+"İhlâs Yolculuğu":"رحلة الإخلاص",
+"Felak Yolculuğu":"رحلة الفلق",
+"Nâs Yolculuğu":"رحلة الناس",
+"Kâfirûn Yolculuğu":"رحلة الكافرون",
+"Nasr Yolculuğu":"رحلة النصر",
+"Tebbet Yolculuğu":"رحلة المسد",
+"Fîl Yolculuğu":"رحلة الفيل",

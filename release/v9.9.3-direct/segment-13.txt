@@ -1,1009 +1,975 @@
-    if(p.challenge||p.key==='mastery_rehearsal'||p.key==='mixed_apply'){
-      // Accessible opening, harder ending.
-      return copy.sort((a,b)=>difficultyRank(a)-difficultyRank(b));
-    }
-    if(p.key==='active_recall'||p.key==='retrieve'||p.key==='listen_retrieve'){
-      return copy.sort((a,b)=>{
-        const ar=a.cognitive_level==='recall'?0:1,br=b.cognitive_level==='recall'?0:1;
-        return ar-br||difficultyRank(a)-difficultyRank(b);
-      });
-    }
-    return copy.sort((a,b)=>difficultyRank(a)-difficultyRank(b));
-  }
-  function choosePedagogical(d,lessonNo,overrideSeen=null){
-    const p=profile(d,lessonNo),m=mutableMeta(d),all=pool(d);
-    if(!all.length)return[];
-    const target=Math.min(p.target||5,all.length);
-    const seen=new Set(overrideSeen||m.seenIds||[]);
-    const chosen=[],used=new Set(),conceptUsed=new Set();
-
-    // Consume unseen material first. Repetition is a deliberate fallback only.
-    const unseen=all.filter(q=>!seen.has(q.id));
-    const seenPool=all.filter(q=>seen.has(q.id));
-    const rankList=list=>[...list].sort((a,b)=>score(b,p,seen,conceptUsed)-score(a,p,seen,conceptUsed));
-    const unseenRanked=rankList(unseen);
-    const seenRanked=rankList(seenPool);
-    const unseenPreferred=unseenRanked.filter(q=>p.types.includes(q.activity_type)||p.cog.includes(q.cognitive_level));
-    const allPreferred=[...unseenPreferred,...seenRanked.filter(q=>p.types.includes(q.activity_type)||p.cog.includes(q.cognitive_level))];
-
-    function add(q){
-      if(!q||used.has(q.id)||chosen.length>=target)return false;
-      chosen.push(q);used.add(q.id);if(q.concept_id)conceptUsed.add(q.concept_id);return true;
-    }
-
-    const diversityGoal=Math.min(target,p.challenge?4:Math.min(3,new Set(allPreferred.map(q=>q.activity_type)).size));
-    for(const type of p.types){
-      if(chosen.length>=target||new Set(chosen.map(q=>q.activity_type)).size>=diversityGoal)break;
-      add(unseenPreferred.find(x=>x.activity_type===type&&!used.has(x.id)));
-    }
-
-    const conceptGoal=Math.min(target,p.challenge?5:3,new Set(all.map(q=>q.concept_id).filter(Boolean)).size);
-    for(const q of unseenPreferred){
-      if(chosen.length>=target||conceptUsed.size>=conceptGoal)break;
-      if(!used.has(q.id)&&q.concept_id&&!conceptUsed.has(q.concept_id))add(q);
-    }
-
-    for(const q of unseenPreferred){if(chosen.length>=target)break;add(q)}
-    for(const q of unseenRanked){if(chosen.length>=target)break;add(q)}
-
-    if(chosen.length<target){
-      const repeatRanked=[...seenRanked].sort((a,b)=>{
-        if(p.adaptive){const dw=weakness(b)-weakness(a);if(dw)return dw}
-        return score(b,p,seen,conceptUsed)-score(a,p,seen,conceptUsed);
-      });
-      for(const q of repeatRanked){if(chosen.length>=target)break;add(q)}
-    }
-
-    return orderQuestions(chosen,p).slice(0,target);
-  }
-  function nextLessonNo(d){
-    const m=mutableMeta(d);
-    return Math.max(1,Math.min(d.lessons,m.completedLessons+1));
-  }
-  function lessonRoadmap(d){
-    const m=mutableMeta(d),arr=phaseList(d);
-    return arr.slice(0,d.lessons).map((p,i)=>({
-      no:i+1,title:p.title,goal:p.goal,
-      done:i<m.completedLessons,
-      current:i===Math.min(d.lessons-1,m.completedLessons),
-      target:p.target
-    }));
-  }
-  function decorateCards(){
-    document.querySelectorAll('.v630-stage-card[data-stage-card]').forEach(card=>{
-      const d=defById(card.dataset.stageCard);if(!d)return;
-      const m=mutableMeta(d),no=nextLessonNo(d),p=profile(d,no);
-      const small=card.querySelector('small');
-      const prog=card.querySelector('.v630-progress b');
-      if(state.completed.includes(d.legacyIds.at(-1))&&m.completedLessons>=d.lessons){
-        if(small)small.textContent=`${d.lessons}/${d.lessons} mini ders · öğrenme zinciri tamamlandı`;
-        if(prog)prog.textContent='Aşama tamamlandı';
-      }else{
-        if(small){small.classList.add('v631-next-label');small.textContent=`Sıradaki: ${p.title} · ${p.goal}`}
-        if(prog)prog.textContent=d.kind==='challenge'?'Ünite Challenge':`Ders ${no}/${d.lessons} · ${p.title}`;
+        if(!q)break;
+        ctx.out.push(q);ctx.used.add(q.id);
+        ctx.typeCounts[q.activity_type]=(ctx.typeCounts[q.activity_type]||0)+1;
+        ctx.conceptCounts[q.concept_id]=(ctx.conceptCounts[q.concept_id]||0)+1;
+        if(q.variant_group_id)ctx.variantCounts[q.variant_group_id]=(ctx.variantCounts[q.variant_group_id]||0)+1;
       }
-    });
-  }
+      return this.repairSequence(ctx.out,pool,target,profile);
+    },
+    repairSequence(out,pool,target,profile){
+      const arr=[...out];
+      const ids=new Set(arr.map(q=>q.id));
+      const typeCounts=()=>arr.reduce((m,q)=>(m[q.activity_type]=(m[q.activity_type]||0)+1,m),{});
+      const desired=Math.min(target===10?5:3,new Set(pool.map(q=>q.activity_type)).size);
 
+      // Guarantee minimum activity diversity when the stage pool supports it.
+      let guard=0;
+      while(new Set(arr.map(q=>q.activity_type)).size<desired&&guard++<12){
+        const present=new Set(arr.map(q=>q.activity_type));
+        const candidates=pool.filter(q=>!ids.has(q.id)&&!present.has(q.activity_type));
+        if(!candidates.length)break;
+        const q=weightedChoice(candidates,x=>Math.max(.01,weight(x)));
+        const tc=typeCounts();
+        let idx=-1;
+        for(let i=arr.length-1;i>=1;i--)if(tc[arr[i].activity_type]>1){idx=i;break}
+        if(idx<0)break;
+        ids.delete(arr[idx].id);arr[idx]=q;ids.add(q.id);
+      }
 
+      // Challenge lessons must contain a hard item when the source pool has one.
+      if(profile.challenge&&pool.some(q=>q.difficulty==='hard')&&!arr.some(q=>q.difficulty==='hard')){
+        const candidates=pool.filter(q=>q.difficulty==='hard'&&!ids.has(q.id));
+        if(candidates.length){
+          const q=weightedChoice(candidates,x=>Math.max(.01,weight(x)));
+          const tc=typeCounts();
+          let idx=-1;
+          for(let i=arr.length-1;i>=1;i--)if(arr[i].difficulty!=='hard'&&tc[arr[i].activity_type]>1){idx=i;break}
+          if(idx<0)idx=arr.length-1;
+          ids.delete(arr[idx].id);arr[idx]=q;ids.add(q.id);
+        }
+      }
 
-  function objectiveBar(){$('v631Objective')?.remove(); if($('qStage')) $('qStage').textContent=session?.stage?.title||'DEEN'}
-
-  document.addEventListener('deen:question-rendered',()=>{try{objectiveBar()}catch(e){console.warn('V6.3.1 objective',e)}});
-  document.addEventListener('deen:lesson-finishing',()=>{$('v631Objective')?.remove()});
-  document.addEventListener('deen:path-rendered',()=>{try{decorateCards()}catch(e){console.warn('V6.3.1 path cards',e)}});
-  document.addEventListener('deen:ui-updated',()=>{try{decorateCards();if(session?.macroStage)objectiveBar()}catch(e){console.warn('V6.3.1 updateUI',e)}});
-
-  window.DEEN_PEDAGOGY={
-    version:'6.3.1',
-    profile:(id,lessonNo)=>{const d=defById(id);return d?clone(profile(d,lessonNo)):null},
-    roadmap:id=>{const d=defById(id);return d?clone(lessonRoadmap(d)):[]},
-    choose:(id,lessonNo,seen=[])=>{const d=defById(id);return d?choosePedagogical(d,lessonNo,seen):[]},
-    pool:id=>{const d=defById(id);return d?pool(d).map(q=>q.id):[]},
-    decorate:()=>decorateCards()
+      // Reorder the selected set so no interaction type appears 3 times consecutively.
+      // This preserves the chosen questions (and therefore weakness/difficulty priorities)
+      // while distributing dominant activity types more naturally.
+      const grouped={};
+      arr.forEach(q=>(grouped[q.activity_type]??=[]).push(q));
+      const reordered=[];
+      while(reordered.length<arr.length){
+        const last=reordered[reordered.length-1]?.activity_type;
+        const prev=reordered[reordered.length-2]?.activity_type;
+        const blocked=(last&&prev&&last===prev)?last:null;
+        let types=Object.keys(grouped).filter(t=>grouped[t].length&&t!==blocked);
+        if(!types.length)types=Object.keys(grouped).filter(t=>grouped[t].length);
+        types.sort((a,b)=>grouped[b].length-grouped[a].length);
+        const chosen=types[0];
+        reordered.push(grouped[chosen].shift());
+      }
+      return reordered;
+    },
+    reviewCompose(pool,target){
+      const clean=[...pool].filter(q=>!audioBlocked(q)&&!deenRetired(q));
+      if(clean.length<=target)return clean;
+      const ctx={
+        out:[],used:new Set(),recent:new Set(state.lastReviewIds||[]),
+        typeCounts:{},conceptCounts:{},variantCounts:{},
+        profile:{support:false,stretch:false,challenge:false},reviewMode:true
+      };
+      const slots=[
+        {priority:true,role:'due'},
+        {priority:true,cog:['recall','application'],role:'mistake'},
+        {types:['matching','fill_blank','missing_item','progressive_recall','build_sequence'],role:'retrieve'},
+        {cog:['application'],types:['scenario','error_spotting','multiple_choice'],role:'apply'},
+        {priority:true,role:'weak'},
+        {cog:['recall','application'],role:'mixed'},
+        {diff:['medium','hard','easy'],priority:true,role:'finish'}
+      ].slice(0,target);
+      for(const slot of slots){
+        const q=this.pick(clean,slot,ctx);
+        if(!q)continue;
+        ctx.out.push(q);ctx.used.add(q.id);
+        ctx.typeCounts[q.activity_type]=(ctx.typeCounts[q.activity_type]||0)+1;
+        ctx.conceptCounts[q.concept_id]=(ctx.conceptCounts[q.concept_id]||0)+1;
+        if(q.variant_group_id)ctx.variantCounts[q.variant_group_id]=(ctx.variantCounts[q.variant_group_id]||0)+1;
+      }
+      while(ctx.out.length<target){
+        const q=this.pick(clean,{priority:true},ctx);
+        if(!q)break;
+        ctx.out.push(q);ctx.used.add(q.id);
+        ctx.typeCounts[q.activity_type]=(ctx.typeCounts[q.activity_type]||0)+1;
+        ctx.conceptCounts[q.concept_id]=(ctx.conceptCounts[q.concept_id]||0)+1;
+      }
+      return this.repairSequence(ctx.out,clean,target,{challenge:false,support:false,stretch:false});
+    }
   };
 
-  setTimeout(()=>{try{decorateCards()}catch(e){}},80);
+  window.DEEN_LESSON_COMPOSER=V530;
+
+  // Replace only the lesson composition strategy. Finals remain untouched.
+  chooseQuestions=function(stageId){
+    return V530.compose(stageId);
+  };
+
+  // Remember a real lesson only after the authoritative start boundary succeeds.
+  function v530RememberStartedLesson(event){
+    const id=event?.detail?.stageId;
+    const active=event?.detail?.session;
+    if(active&&active.stage?.id===id&&Array.isArray(active.questions)&&active.questions.length){
+      V530.remember(id,active.questions.map(q=>q.id));
+      active.lessonComposer={
+        version:V530.version,
+        profile:V530.profileFor(id),
+        roles:V530.slotProfiles(active.questions.length,V530.profileFor(id)).map(x=>x.role)
+      };
+      try{saveState()}catch(e){}
+    }
+  }
+  document.addEventListener('deen:lesson-started',v530RememberStartedLesson);
+
+  // Upgrade Smart Review sequencing while keeping the existing UI/energy/state logic.
+  startSmartReview=function(mode='smart',unit=null){
+    if(typeof mode!=='string')mode='smart';
+    let p=reviewPool(mode,unit);
+    if(!p.length){
+      sheet('Tekrar listen hazır değil','<p>Bu listede henüz soru yok. Yeni bir ders tamamladığında tekrar planın oluşur.</p>'+primary('Öğrenmeye dön',"closeSheet();navigate('learnScreen')"));
+      return;
+    }
+    refillEnergy();
+    const cost=mode==='quick'?0:3;
+    if(!state.premium&&state.energy<cost){showEnergy();return}
+    if(!state.premium)state.energy-=cost;
+    const target=mode==='quick'?5:7;
+    const qs=V530.reviewCompose(p,target);
+    if(!qs.length)return;
+    state.lastReviewIds=qs.map(q=>q.id);
+    session={
+      stage:{id:'SMART',title:mode==='quick'?'Hızlı Tekrar':'Akıllı Tekrar',xp:45,energy:cost},
+      questions:qs,index:0,correct:0,combo:0,bestCombo:0,review:true,
+      startedAt:Date.now(),v5responses:[],
+      lessonComposer:{version:V530.version,mode:'review'}
+    };
+    openQuiz();
+    saveState();
+    updateUI();
+  };
+
+  window.DEEN_V530_TEST={
+    compose:id=>V530.compose(id).map(q=>({id:q.id,type:q.activity_type,cog:q.cognitive_level,diff:q.difficulty,concept:q.concept_id,variant:q.variant_group_id})),
+    recent:id=>V530.recent(id),
+    profile:id=>V530.profileFor(id)
+  };
 })();
 </script>
 
 
-
-<style id="deen-v632-pedagogy-css">
-/* DEEN v6.3.3 — Mini Lesson Pedagogical Flow + retention integrity hardening.
-   Keeps the v6.2.5 Living Learning Path geometry. */
-.v632-budget-strip{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin:10px 0 12px}
-.v632-budget-strip>div{border:1px solid #2c4e58;background:rgba(7,28,37,.78);border-radius:13px;padding:9px 7px;text-align:center}
-.v632-budget-strip b{display:block;color:#eff7f4;font-size:13px;line-height:1.1}.v632-budget-strip small{display:block;color:#8fa7ad;font-size:7px;letter-spacing:.7px;margin-top:4px}
-.v632-budget-note{margin:8px 0 0;padding:9px 10px;border-radius:12px;border:1px solid rgba(110,221,198,.16);background:rgba(19,70,67,.18);color:#b9d3cf;font-size:9px;line-height:1.45}
-.v631-objective .v632-objective-meta{display:flex;justify-content:space-between;gap:8px;margin-top:7px;color:#8fa9ad;font-size:8px;font-weight:800;letter-spacing:.3px}
-.v631-preview-step .tag.v632-repeat{border-color:#655b35;color:#dec987;background:rgba(75,60,24,.18)}
-@media(max-width:390px){.v632-budget-strip{gap:5px}.v632-budget-strip>div{padding:8px 5px}.v632-budget-strip b{font-size:12px}}
-</style>
-<script id="deen-v632-pedagogy-js">
+<script id="deen-v540-retention-js">
+/* DEEN v5.4.0
+   Deterministic retention/reward loop:
+   - varied daily missions
+   - all-missions bonus
+   - weekly 5-day rhythm
+   - streak milestone rewards
+   - level and achievement rewards
+   - league promotion reward
+   Religious learning content remains untouched. */
 (() => {
-  if(window.__deenV632PedagogyApplied) return;
-  window.__deenV632PedagogyApplied=true;
-  window.DEEN_PEDAGOGY_VERSION='6.3.3';
-  window.DEEN_MINI_LESSON_FLOW_VERSION='6.3.3';
+  window.DEEN_RETENTION_VERSION='5.4.0';
 
-  // Every mini lesson is filled with questions the player has not seen in this unit; repeats are only a fallback when the
-  // unlocked part of the bank has run out (a unit's bank is 84-100 questions for about 80 places).
-  const UNIT_FIRST_PASS_TARGET=100;
-  const GENERIC_UNIQUE_CAPS=[14,20,16,6,4];
-  const U03_UNIQUE_CAPS=[14,14,14,13,5];
-  const PROFILES={
-    learn:[
-      {key:'easy_intro',title:'Çok Kolay Tanışma',goal:'Konuyla güvenli ve düşük eforlu bir ilk temas kur.',types:['multiple_choice','true_false','card_grid'],cog:['recognition'],dif:['easy'],target:5,accent:'#65e0ca'},
-      {key:'core_recognition',title:'Temel Kavram Tanıma',goal:'Ana kavramları örnekler ve karşıtları üzerinden tanı.',types:['multiple_choice','matching','true_false','missing_item'],cog:['recognition','recall'],dif:['easy','medium'],target:5,accent:'#76dfcd'},
-      {key:'controlled_recall',title:'Kontrollü Recall',goal:'İpuçları azalırken temel bilgiyi kontrollü biçimde geri çağır.',types:['fill_blank','progressive_recall','missing_item','multiple_choice'],cog:['recall','recognition'],dif:['easy','medium'],target:5,accent:'#d8c77e'}
-    ],
-    understand:[
-      {key:'distinguish',title:'Ayrım Yap',goal:'Yakın kavramları birbirinden ayır ve sınırlarını fark et.',types:['multiple_choice','matching','true_false','missing_item'],cog:['recognition','recall'],dif:['easy','medium'],target:5,accent:'#8aabff'},
-      {key:'match_verify',title:'Eşleştir & Doğrula',goal:'Kavramı doğru anlam, örnek veya ifadeyle eşleştir.',types:['matching','true_false','multiple_choice','missing_item'],cog:['recognition','recall'],dif:['easy','medium'],target:5,accent:'#9c91f2'},
-      {key:'fill_meaning',title:'Boşluğu Doldur',goal:'Kavramı görmeden eksik bilgiyi zihninden tamamla.',types:['fill_blank','progressive_recall','missing_item','multiple_choice'],cog:['recall'],dif:['easy','medium'],target:5,accent:'#c59ee6'},
-      {key:'mixed_concept',title:'Karma Kavram Kontrolü',goal:'Farklı soru biçimleriyle kavramsal anlayışını doğrula.',types:['multiple_choice','matching','fill_blank','error_spotting','scenario','true_false'],cog:['recall','application','recognition'],dif:['medium','hard'],target:5,accent:'#e1c47c'}
-    ],
-    apply:[
-      {key:'simple_scenario',title:'Basit Senaryo',goal:'Öğrendiğin ilkeyi açık ve basit bir duruma uygula.',types:['scenario','multiple_choice','true_false'],cog:['application','recognition'],dif:['easy','medium'],target:5,accent:'#63d7ba'},
-      {key:'daily_life',title:'Günlük Hayat',goal:'Bilgiyi günlük bir karar veya davranış bağlamında kullan.',types:['scenario','multiple_choice','error_spotting'],cog:['application'],dif:['medium','easy'],target:5,accent:'#55cfae'},
-      {key:'error_spotting',title:'Hatayı Yakala',goal:'Yanlış genellemeyi veya hatalı uygulamayı fark et.',types:['error_spotting','scenario','true_false','multiple_choice'],cog:['application','recall'],dif:['medium','hard'],target:5,accent:'#e0b96f'},
-      {key:'hard_application',title:'Zor Uygulama Karması',goal:'Farklı durumlarda bilgiyi daha bağımsız ve seçici kullan.',types:['scenario','error_spotting','multiple_choice','fill_blank','matching'],cog:['application','recall'],dif:['medium','hard'],target:5,accent:'#e2c47d'}
-    ],
-    recall3:[
-      {key:'blank_recall',title:'Boşluktan Hatırla',goal:'Cevabı görmeden bilgiyi zihninden geri çağır.',types:['fill_blank','progressive_recall','missing_item','true_false'],cog:['recall'],dif:['easy','medium'],target:6,accent:'#6bcfda',adaptive:true},
-      {key:'progressive_recall',title:'Aşamalı Hatırlama',goal:'İpuçlarını azaltarak daha bağımsız hatırlamaya geç.',types:['progressive_recall','fill_blank','matching','error_spotting','multiple_choice'],cog:['recall','application'],dif:['medium','hard'],target:6,accent:'#75cbd2',adaptive:true},
-      {key:'spaced_mix',title:'Aralıklı Karma Tekrar',goal:'Önceki mini derslerden karışık ve vadesi gelen bilgileri pekiştir.',types:['scenario','error_spotting','progressive_recall','multiple_choice','matching','fill_blank'],cog:['recall','application'],dif:['medium','hard'],target:6,accent:'#e5cf87',adaptive:true}
-    ],
-    recall4:[
-      {key:'blank_recall',title:'Boşluktan Hatırla',goal:'Cevabı görmeden temel yapıyı geri çağır.',types:['fill_blank','progressive_recall','missing_item','next_word'],cog:['recall'],dif:['easy','medium'],target:5,accent:'#6bcfda',adaptive:true},
-      {key:'progressive_recall',title:'Aşamalı Hatırlama',goal:'İpuçlarını azaltarak daha bağımsız hatırlamaya geç.',types:['progressive_recall','fill_blank','matching','build_sequence'],cog:['recall','application'],dif:['medium','easy'],target:5,accent:'#75cbd2',adaptive:true},
-      {key:'spaced_mix',title:'Aralıklı Karma Tekrar',goal:'Önceki derslerden karışık ve vadesi gelen bilgileri pekiştir.',types:['scenario','error_spotting','progressive_recall','multiple_choice','matching'],cog:['recall','application'],dif:['medium','hard'],target:5,accent:'#d8ad71',adaptive:true},
-      {key:'mastery_rehearsal',title:'Ustalık Provası',goal:'Challenge öncesi karma ve daha zor bir prova yap.',types:['scenario','error_spotting','build_sequence','progressive_recall','multiple_choice','matching'],cog:['application','recall'],dif:['medium','hard'],target:6,accent:'#e5cf87',adaptive:true}
-    ],
-    listen:[
-      {key:'listen_recognize',title:'Sesi Tanı',goal:'Resmî DiyanetTV kaydını dinleyerek ifadeyi tanı.',types:['listening_select','multiple_choice','true_false'],cog:['recognition'],dif:['easy','medium'],target:5,accent:'#66d5e6',audio:true},
-      {key:'listen_meaning',title:'Anlamı Seç',goal:'Dinlediğin ifadenin anlamını doğru seçenekle bağla.',types:['listening_meaning','listening_select','multiple_choice'],cog:['recognition','recall'],dif:['easy','medium'],target:5,accent:'#70cadf',audio:true},
-      {key:'listen_distinguish',title:'Dinle ve Ayırt Et',goal:'Benzer parçalar arasında duyduğun ifadeyi doğru biçimde ayırt et.',types:['listening_select','listening_meaning','true_false','multiple_choice'],cog:['recognition','recall'],dif:['medium','easy'],target:5,accent:'#7fc7dc',audio:true},
-      {key:'listen_recall',title:'Dinle ve Hatırla',goal:'Dinledikten sonra ifadeyi ve anlamını daha az ipucuyla geri çağır.',types:['listening_meaning','listening_select','fill_blank','multiple_choice'],cog:['recall','application'],dif:['medium','hard'],target:5,accent:'#dfc979',audio:true}
-    ],
-    mastery:[
-      {key:'mastery',title:'Ünite Challenge',goal:'Recognition, recall ve application karışımıyla üniteni ustalık seviyesinde sınırla.',types:['scenario','error_spotting','progressive_recall','multiple_choice','matching','fill_blank','true_false','build_sequence'],cog:['application','recall','recognition'],dif:['medium','hard','easy'],target:10,accent:'#e8cf78',adaptive:true,challenge:true}
-    ]
+  const V540_BASE_MIGRATE=migrate;
+  migrate=function(s,existing=true){
+    s=V540_BASE_MIGRATE(s,existing);
+    const r=s.retention&&typeof s.retention==='object'?s.retention:{};
+    r.version=1;
+    if(!Array.isArray(r.weeklyClaims))r.weeklyClaims=[];
+    if(!Array.isArray(r.streakRewards))r.streakRewards=[];
+    if(!Number.isFinite(r.lifetimeQuestsCompleted))r.lifetimeQuestsCompleted=0;
+    if(!Number.isFinite(r.lifetimeWeeklyGoals))r.lifetimeWeeklyGoals=0;
+    s.retention=r;
+    s.stateVersion=6;
+    return s;
   };
 
-  function clone(x){try{return JSON.parse(JSON.stringify(x))}catch(e){return x}}
-  function esc2(s){return typeof esc==='function'?esc(String(s??'')):String(s??'').replace(/[&<>\"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','\"':'&quot;'}[c]))}
-  function defs(u){return window.DEEN_FIVE_STAGE?.defs?.(u)||[]}
-  function defById(id){return window.DEEN_FIVE_STAGE?.all?.().find(d=>d.id===id)||null}
-  function stageNo(id){const m=String(id||'').match(/-S(\d{2})$/);return m?Number(m[1]):99}
-  function stageMax(d){return Math.max(...d.legacyIds.map(stageNo))}
-  // Extra Turkish-only questions (assets/learn/extra-questions.js) for the units whose bank asks fewer distinct facts than a unit
-  // has places. The other languages keep their translated banks and never see them (a language change reloads the page).
-  function extras(){
-    try{
-      const all=window.DEEN_EXTRA_QUESTIONS||[],lang=window.DEEN_APP_LOCALE?.get?.()||'tr';
-      if(lang==='tr')return all;
-      // Another language offers an extra question only once its (hash-checked) translation is there.
-      const t=window.DEEN_EXTRA_I18N?.[lang];
-      if(!t){try{window.DEEN_EXTRA_I18N_LOAD?.(lang)}catch(_){}return []}
-      return all.filter(q=>t[q.id]);
-    }catch(_){return []}
+  state=migrate(state,true);
+
+  const V540_BASE_DAILY=daily;
+  function hashText(x){
+    let h=2166136261>>>0;
+    for(const c of String(x)){h^=c.charCodeAt(0);h=Math.imul(h,16777619)>>>0}
+    return h>>>0;
   }
-  let extraIdx=null;
-  function extraById(id){if(!extraIdx){extraIdx=new Map();for(const q of window.DEEN_EXTRA_QUESTIONS||[])extraIdx.set(q.id,q)}return extraIdx.get(id)}
-  function qById(id){return QMAP?.get?.(id)||QUESTIONS.find(q=>q.id===id)||extraById(id)}
-  function allUnitQuestions(u){return QUESTIONS.filter(q=>q.stage_id?.startsWith(u+'-')).concat(extras().filter(q=>q.stage_id?.startsWith(u+'-')))}
-  function stageQuestions(d){const ids=new Set(d.legacyIds);return QUESTIONS.filter(q=>ids.has(q.stage_id)).concat(extras().filter(q=>ids.has(q.stage_id)))}
-  function safe(q){return !!q && !(typeof audioBlocked==='function'&&audioBlocked(q))&&!deenRetired(q)}
-  function safeStageQuestions(d){return stageQuestions(d).filter(safe)}
-  function safeUnitQuestions(u){return allUnitQuestions(u).filter(safe)}
-  function profileList(d){
-    if(d.kind==='challenge'||d.role==='USTALAŞ')return PROFILES.mastery;
-    if(d.kind==='audio'||d.role==='DİNLE')return PROFILES.listen;
-    if(d.role==='ÖĞREN')return PROFILES.learn;
-    if(d.role==='ANLA')return PROFILES.understand;
-    if(d.role==='UYGULA')return PROFILES.apply;
-    if(d.role==='HATIRLA')return d.lessons>=4?PROFILES.recall4:PROFILES.recall3;
-    return PROFILES.learn;
-  }
-  function profile(d,no){const a=profileList(d);return a[Math.max(0,Math.min(a.length-1,(Number(no)||1)-1))]||a[0]}
-  function uniqueCap(d){return 999}
-  function lessonNewQuota(d,no){return Math.max(1,Number(profile(d,no).target)||5)}
-  function macroMeta(d){
-    state.macroStageMeta=state.macroStageMeta&&typeof state.macroStageMeta==='object'?state.macroStageMeta:{};
-    const m=state.macroStageMeta[d.id]&&typeof state.macroStageMeta[d.id]==='object'?state.macroStageMeta[d.id]:{};
-    m.completedLessons=Math.max(0,Math.min(d.lessons,Number(m.completedLessons)||0));
-    m.lessonScores=m.lessonScores&&typeof m.lessonScores==='object'?m.lessonScores:{};
-    m.seenIds=Array.isArray(m.seenIds)?m.seenIds:[];
-    m.lessonQuestionIds=m.lessonQuestionIds&&typeof m.lessonQuestionIds==='object'?m.lessonQuestionIds:{};
-    m.lessonConcepts=m.lessonConcepts&&typeof m.lessonConcepts==='object'?m.lessonConcepts:{};
-    m.totalLessons=d.lessons;
-    state.macroStageMeta[d.id]=m;return m;
-  }
-  function ensureState(s=state){
-    if(!s||typeof s!=='object')return s;
-    s.unitPedagogyMeta=s.unitPedagogyMeta&&typeof s.unitPedagogyMeta==='object'?s.unitPedagogyMeta:{};
-    for(let n=1;n<=U.length;n++){
-      const u='U'+String(n).padStart(2,'0');
-      const raw=s.unitPedagogyMeta[u]&&typeof s.unitPedagogyMeta[u]==='object'?s.unitPedagogyMeta[u]:{};
-      raw.firstPassTarget=UNIT_FIRST_PASS_TARGET;
-      raw.firstPassSeenIds=Array.isArray(raw.firstPassSeenIds)?raw.firstPassSeenIds:[];
-      raw.firstPassSeenIds=[...new Set(raw.firstPassSeenIds.filter(id=>QMAP?.has?.(id)||QUESTIONS.some(q=>q.id===id)||!!extraById(id)))];
-      raw.firstPassStartedAt=Number(raw.firstPassStartedAt)||0;
-      raw.firstPassCompletedAt=Number(raw.firstPassCompletedAt)||0;
-      raw.version='6.3.3';
-      s.unitPedagogyMeta[u]=raw;
+  function seededOrder(items,seed){
+    const a=[...items];let x=seed>>>0;
+    for(let i=a.length-1;i>0;i--){
+      x=(Math.imul(x,1664525)+1013904223)>>>0;
+      const j=x%(i+1);[a[i],a[j]]=[a[j],a[i]];
     }
-    s.pedagogyFlowVersion='6.3.3';
-    s.stateVersion=Math.max(10,Number(s.stateVersion)||0);
-    return s;
+    return a;
   }
-  function unitMeta(u){ensureState();return state.unitPedagogyMeta[u]}
-  function rebuildExposureFromAssignments(){
-    ensureState();
-    for(let n=1;n<=U.length;n++){
-      const u='U'+String(n).padStart(2,'0'),um=unitMeta(u);
-      if(um.firstPassSeenIds.length)continue;
-      const ids=[];
-      for(const d of defs(u)){
-        const m=macroMeta(d),maxLesson=Math.max(m.completedLessons,Math.min(d.lessons,Number(m.lastLessonNo)||0));
-        for(let i=1;i<=maxLesson;i++) for(const id of (m.lessonQuestionIds?.[String(i)]||[])) if(!ids.includes(id))ids.push(id);
+  function questLabel(id,target){
+    return {
+      lessons:`${target} ders tamamla`,
+      correct:`${target} doğru cevap ver`,
+      answers:`${target} soru cevapla`,
+      xp:`${target} XP kazan`,
+      combo:`${target} doğru seri yap`,
+      review:`${target} tekrar dersi yap`,
+      perfect:`${target} kusursuz ders tamamla`
+    }[id]||id;
+  }
+  function makeQuest(id,target,reward=5){return{id,target,label:questLabel(id,target),reward}}
+  function generatedQuestSet(date){
+    const g=state.dailyGoal||2;
+    const scale={1:0,2:1,3:2}[g]??1;
+    const mandatory=makeQuest('lessons',g);
+    const pool=[
+      makeQuest('correct',[8,10,12][scale]),
+      makeQuest('answers',[14,18,24][scale]),
+      makeQuest('xp',[60,90,120][scale]),
+      makeQuest('combo',[3,4,5][scale])
+    ];
+    if(Object.keys(state.reviewSchedule||{}).length||state.mistakes?.length)pool.push(makeQuest('review',1));
+    if((state.history?.length||0)>=2)pool.push(makeQuest('perfect',1));
+    const picks=seededOrder(pool,hashText(date+'|DEEN')).slice(0,2);
+    return[mandatory,...picks];
+  }
+  function normalizeDailyRecord(d,date){
+    for(const[k,v]of Object.entries({lessons:0,correct:0,answers:0,reviews:0,xp:0,perfect:0,bestCombo:0})){
+      if(!Number.isFinite(d[k]))d[k]=v;
+    }
+    if(!Array.isArray(d.claimed))d.claimed=[];
+    if(!Array.isArray(d.claimedQuestIds))d.claimedQuestIds=[];
+    if(typeof d.goalClaimed!=='boolean')d.goalClaimed=false;
+
+    if(!Array.isArray(d.questSet)||d.questSet.length!==3){
+      const legacyActive=d.lessons>0||d.answers>0||d.correct>0||d.reviews>0||d.xp>0||d.claimed.length>0;
+      d.questSet=legacyActive?[
+        makeQuest('lessons',2),
+        makeQuest('correct',10),
+        makeQuest('review',1)
+      ]:generatedQuestSet(date);
+
+      if(legacyActive&&d.claimed.length){
+        const ids=['lessons','correct','review'];
+        d.claimedQuestIds=[...new Set([...d.claimedQuestIds,...d.claimed.map(i=>ids[i]).filter(Boolean)])];
+        if(d.claimedQuestIds.length===3&&typeof d.allQuestsClaimed!=='boolean')d.allQuestsClaimed=true;
       }
-      um.firstPassSeenIds=ids;
     }
+    if(typeof d.allQuestsClaimed!=='boolean')d.allQuestsClaimed=false;
+    return d;
   }
-  function exposure(u){
-    const um=unitMeta(u),total=allUnitQuestions(u).length,used=um.firstPassSeenIds.length;
-    return {unit:u,target:um.firstPassTarget,used,reserved:Math.max(0,total-used),total,withinTarget:used<=um.firstPassTarget};
+  daily=function(date=day()){
+    const d=V540_BASE_DAILY(date);
+    return normalizeDailyRecord(d,date);
+  };
+
+  function questValue(q,d=daily()){
+    if(q.id==='lessons')return d.lessons;
+    if(q.id==='correct')return d.correct;
+    if(q.id==='answers')return d.answers;
+    if(q.id==='xp')return d.xp;
+    if(q.id==='combo')return d.bestCombo;
+    if(q.id==='review')return d.reviews;
+    if(q.id==='perfect')return d.perfect;
+    return 0;
   }
-  function weakness(q){
-    let w=0;const r=state.reviewSchedule?.[q.id];
-    if(state.mistakes?.includes(q.id))w+=7;
-    if(r){w+=Math.min(3,Number(r.wrongCount||0)*.8);if(Number(r.nextReview||0)<=Date.now())w+=2.4;const recent=Array.isArray(r.recent)?r.recent:[];if(recent.slice(-3).some(x=>!x))w+=1.4;const stability=Math.max(0,Math.min(60,Number(r.stability)||0));if(stability>0)w+=Math.max(0,1.8-Math.min(1.8,stability/4))}
-    return w;
+  function dailyQuestStatus(d=daily()){
+    const rows=d.questSet.map(q=>({...q,value:questValue(q,d),done:questValue(q,d)>=q.target,claimed:d.claimedQuestIds.includes(q.id)}));
+    return{rows,done:rows.filter(x=>x.claimed).length,complete:rows.every(x=>x.claimed),allBonus:d.allQuestsClaimed};
   }
-  function difficultyRank(q){const d={easy:0,medium:1,hard:2}[q.difficulty]??1,c={recognition:0,recall:1,application:2}[q.cognitive_level]??1;return d*2+c}
-  function score(q,p,concepts,{repeat=false,challenge=false}={}){
-    let s=Math.random()*.15;
-    const ti=p.types.indexOf(q.activity_type);if(ti>=0)s+=5-ti*.25;
-    if(p.cog.includes(q.cognitive_level))s+=2.1;
-    const di=p.dif.indexOf(q.difficulty);if(di>=0)s+=1.5-di*.15;
-    if(q.concept_id&&!concepts.has(q.concept_id))s+=1.25;
-    const w=weakness(q);if(p.adaptive||challenge)s+=w*1.25;else if(w)s+=.35;
-    if(repeat)s+=challenge?1.7:.5;
-    return s;
-  }
-  function order(items,p){
-    const a=[...items];
-    if(p.key==='error_spotting')return a.sort((x,y)=>(x.activity_type==='error_spotting'?0:1)-(y.activity_type==='error_spotting'?0:1)||difficultyRank(x)-difficultyRank(y));
-    if(p.challenge||p.key==='hard_application'||p.key==='mastery_rehearsal')return a.sort((x,y)=>difficultyRank(x)-difficultyRank(y));
-    if(/recall/.test(p.key))return a.sort((x,y)=>(x.cognitive_level==='recall'?0:1)-(y.cognitive_level==='recall'?0:1)||difficultyRank(x)-difficultyRank(y));
-    return a.sort((x,y)=>difficultyRank(x)-difficultyRank(y));
-  }
-  function pickDiverse(pool,count,p,used,concepts,repeat=false){
-    if(count<=0)return[];const out=[];
-    const ranked=()=>pool.filter(q=>!used.has(q.id)).sort((a,b)=>score(b,p,concepts,{repeat,challenge:!!p.challenge})-score(a,p,concepts,{repeat,challenge:!!p.challenge}));
-    const typeGoal=Math.min(count,p.challenge?4:3,new Set(pool.map(q=>q.activity_type)).size);
-    for(const t of p.types){if(out.length>=count||new Set(out.map(q=>q.activity_type)).size>=typeGoal)break;const q=ranked().find(x=>x.activity_type===t);if(q){out.push(q);used.add(q.id);if(q.concept_id)concepts.add(q.concept_id)}}
-    for(const q of ranked()){
-      if(out.length>=count)break;
-      if(q.concept_id&&!concepts.has(q.concept_id)){out.push(q);used.add(q.id);concepts.add(q.concept_id)}
-    }
-    for(const q of ranked()){if(out.length>=count)break;out.push(q);used.add(q.id);if(q.concept_id)concepts.add(q.concept_id)}
+  function weekDates(){
+    const start=week(),out=[];
+    for(let i=0;i<7;i++){const d=new Date(start+'T12:00:00');d.setDate(d.getDate()+i);out.push(day(d))}
     return out;
   }
-  function assignmentQuestions(d,no){
-    const ids=macroMeta(d).lessonQuestionIds?.[String(no)];if(!Array.isArray(ids)||!ids.length)return null;
-    const qs=ids.map(qById).filter(Boolean);
-    if(qs.length!==ids.length||qs.some(q=>!safe(q)))return null;
-    return qs;
+  function weeklyStatus(){
+    const key=week(),dates=weekDates(),days=dates.filter(d=>state.streakMeta.weeklyActivity?.[d]).length;
+    return{key,days,goal:5,claimed:state.retention.weeklyClaims.includes(key),dates};
   }
-  // What a question is about: its own words plus its answer (true/false answers carry no information).
-  const FACT_STOP=new Set('bir ve ile için de da mi mı mu mü ise bu şu o ne hangi hangisi daha en çok gibi olan olarak kişi kimse tarafından doğru yanlış boşluğu tamamla kayıp kelime aşağıdaki aşağıdakilerden değildir midir mıdır mudur müdür'.split(' '));
-  const factWords=t=>String(t||'').toLocaleLowerCase('tr').replace(/[^\p{L}\p{N}\s]+/gu,' ').split(/\s+/).filter(w=>w.length>3&&!FACT_STOP.has(w)).map(w=>w.slice(0,5));
-  function factPrint(q){const a=typeof q.correct_answer==='string'?q.correct_answer.toLocaleLowerCase('tr').trim():'';return new Set([...factWords(q.question_tr),...(a&&!['doğru','yanlış','true','false'].includes(a)&&a.length<80?factWords(a):[])])}
-  function factSame(a,b){if(!a.size||!b.size)return false;let n=0;for(const w of a)if(b.has(w))n++;return n/(a.size+b.size-n)>=.45}
-  function compose(d,no,{persist=false,forceReplay=false,ignoreAssignment=false}={}){
-    ensureState();const p=profile(d,no),m=macroMeta(d),um=unitMeta(d.unit),existing=!ignoreAssignment?assignmentQuestions(d,no):null;
-    const progression=!forceReplay && m.completedLessons<no;
-    if(existing && progression)return existing;
-    const base=safeStageQuestions(d),maxStage=stageMax(d);
-    if((d.kind==='audio'||d.role==='DİNLE') && base.length<(p.target||5))return [];
-    const unlocked=(d.kind==='audio'||d.role==='DİNLE')?base:safeUnitQuestions(d.unit).filter(q=>stageNo(q.stage_id)<=maxStage);
-    const target=Math.min(p.target||5,Math.max(base.length,p.target||5));
-    const used=new Set(),concepts=new Set(),chosen=[];
-    const firstSeen=new Set(um.firstPassSeenIds),macroFirstUsed=new Set(um.firstPassSeenIds.filter(id=>{const q=qById(id);return q&&d.legacyIds.includes(q.stage_id)}));
-    let newSlots=0;
-    if(progression){
-      newSlots=Math.min(lessonNewQuota(d,no),Math.max(0,uniqueCap(d)-macroFirstUsed.size),Math.max(0,UNIT_FIRST_PASS_TARGET-firstSeen.size));
-    }else{
-      // Replay/adaptive work is where reserved material can begin to surface.
-      newSlots=Math.min(target,Math.max(2,Math.ceil(target*.65)));
-    }
-    // New first-pass material may come from any technical pool already unlocked in this unit.
-    // This lets mini lessons honor their pedagogical identity without leaking future-stage content.
-    const unseenBase=unlocked.filter(q=>!firstSeen.has(q.id));
-    // A question that asks the same fact as one already met (same words, same answer) counts as seen too: such questions
-    // are only used when nothing else is left.
-    const metFps=progression?[...firstSeen].map(qById).filter(Boolean).map(factPrint):[];
-    const asked=q=>{if(!metFps.length)return false;const f=factPrint(q);return metFps.some(g=>factSame(f,g))};
-    const fresh=unseenBase.filter(q=>!asked(q)),echoes=unseenBase.filter(asked);
-    chosen.push(...pickDiverse(fresh,newSlots,p,used,concepts,false));
-    // The unlocked part of the bank can be a few questions short of the lesson (a stage has 12-16 questions for 15-20 places).
-    // Rather than repeat a question the player has already met, take unseen ones from the next stage, text questions only.
-    if(progression&&chosen.length<Math.min(newSlots,target)&&d.kind!=='audio'&&d.kind!=='challenge'){
-      const ahead=safeUnitQuestions(d.unit).filter(q=>!firstSeen.has(q.id)&&!used.has(q.id)&&!asked(q)&&stageNo(q.stage_id)===maxStage+1&&!q.asset_requirement&&!/listen|audio/.test(String(q.activity_type||'')));
-      chosen.push(...pickDiverse(ahead,Math.min(newSlots,target)-chosen.length,p,used,concepts,false));
-    }
-    if(chosen.length<Math.min(newSlots,target))chosen.push(...pickDiverse(echoes,Math.min(newSlots,target)-chosen.length,p,used,concepts,false));
-    // Still short and nothing unseen is left to use: a shorter lesson is better than showing questions again
-    // (review and challenge stages are meant to revisit, so they keep their repeats).
-    let need=target-chosen.length;
-    if(progression&&need>0&&chosen.length>=3&&d.kind!=='review'&&d.kind!=='challenge')need=0;
-
-    let repeatPool=safeUnitQuestions(d.unit).filter(q=>firstSeen.has(q.id));
-    if(!p.challenge && progression)repeatPool=repeatPool.filter(q=>stageNo(q.stage_id)<=maxStage);
-    if(p.challenge)repeatPool.sort((a,b)=>weakness(b)-weakness(a));
-    chosen.push(...pickDiverse(repeatPool,need,p,used,concepts,true));
-
-    // If a user replays before enough history exists, use reserved stage material rather than shorten the lesson.
-    if(need>0&&chosen.length<target){
-      const fallback=unlocked.filter(q=>!used.has(q.id));
-      chosen.push(...pickDiverse(fallback,target-chosen.length,p,used,concepts,false));
-    }
-    const out=order(chosen,p).slice(0,target);
-    if(persist){
-      m.lessonQuestionIds[String(no)]=out.map(q=>q.id);
-      m.lessonConcepts[String(no)]=[...new Set(out.map(q=>q.concept_id).filter(Boolean))];
-      if(!m.seenIds)m.seenIds=[];for(const q of out)if(!m.seenIds.includes(q.id))m.seenIds.push(q.id);
-      if(progression){if(!um.firstPassStartedAt)um.firstPassStartedAt=Date.now();for(const q of out)if(!um.firstPassSeenIds.includes(q.id))um.firstPassSeenIds.push(q.id)}
-    }
-    return out;
+  const STREAK_REWARDS={3:5,7:10,14:15,30:25,50:35,100:50,365:100};
+  function nextStreakMilestone(n=state.streak){
+    return[3,7,14,30,50,100,365].find(x=>x>n)||null;
   }
-  function nextLesson(d){const m=macroMeta(d);return Math.max(1,Math.min(d.lessons,m.completedLessons+1))}
-  function roadmap(d){return profileList(d).slice(0,d.lessons).map((p,i)=>({no:i+1,title:p.title,goal:p.goal,target:p.target,newQuota:lessonNewQuota(d,i+1),done:i<macroMeta(d).completedLessons,current:i===Math.min(d.lessons-1,macroMeta(d).completedLessons)}))}
-  function roadmapHtml(d){return `<div class="v631-preview-plan">${roadmap(d).map(x=>`<div class="v631-preview-step ${x.done?'done':x.current?'current':''}"><span class="n">${x.done?'✓':x.no}</span><div><b>${esc2(x.title)}</b><small>${esc2(x.goal)}</small></div><span class="tag ${x.newQuota<x.target?'v632-repeat':''}">${x.target} SORU</span></div>`).join('')}</div>`}
-  function budgetHtml(u){const x=exposure(u);return `<div class="v632-budget-strip"><div><b>${x.used}/${x.target}</b><small>İLK GEÇİŞ HAVUZU</small></div><div><b>${x.reserved}</b><small>REVIEW İÇİN SAKLI</small></div><div><b>${x.total}</b><small>ÜNİTE BANKASI</small></div></div><div class="v632-budget-note">Ana progression yaklaşık ${x.target} benzersiz soru kullanır. Kalan sorular replay, Smart Review ve adaptif tekrar için korunur.</div>`}
 
-  const baseMigrate=typeof migrate==='function'?migrate:null;
-  if(baseMigrate){migrate=function(...args){const s=baseMigrate.apply(this,args);ensureState(s);return s}}
-  ensureState();rebuildExposureFromAssignments();
+  function evaluateDailyRetention(d=daily()){
+    let xpBonus=0;
+    const completedNow=[];
+    for(const q of d.questSet){
+      if(questValue(q,d)>=q.target&&!d.claimedQuestIds.includes(q.id)){
+        d.claimedQuestIds.push(q.id);
+        state.currency+=q.reward;
+        state.retention.lifetimeQuestsCompleted++;
+        completedNow.push(q);
+      }
+    }
+    if(completedNow.length===1){
+      const q=completedNow[0];
+      celebrate({type:'quest_complete',id:day()+':'+q.id,amount:q.reward,title:'Görev tamamlandı',detail:q.label+` · +${q.reward} Pırıltı`});
+    }else if(completedNow.length>1){
+      const amount=completedNow.reduce((a,q)=>a+q.reward,0);
+      celebrate({type:'quest_bundle',id:day()+':'+completedNow.map(q=>q.id).sort().join('-'),amount,title:completedNow.length+' görev tamamlandı',detail:completedNow.map(q=>q.label).join(' · ')+` · +${amount} Pırıltı`});
+    }
+    if(d.questSet.every(q=>d.claimedQuestIds.includes(q.id))&&!d.allQuestsClaimed){
+      d.allQuestsClaimed=true;
+      state.currency+=5;
+      xpBonus+=award(20);
+      celebrate({type:'daily_all',id:day(),amount:5,title:'Günün görevleri tamamlandı',detail:'3 / 3 görev · +20 XP · +5 Pırıltı'});
+    }
+    return xpBonus;
+  }
+  function evaluateWeeklyRetention(){
+    const w=weeklyStatus();
+    if(w.days>=w.goal&&!w.claimed){
+      state.retention.weeklyClaims.push(w.key);
+      state.retention.lifetimeWeeklyGoals++;
+      state.currency+=20;
+      const xp=award(60);
+      celebrate({type:'weekly_complete',id:w.key,amount:20,title:'Haftalık ritim tamamlandı',detail:'5 aktif gün · +60 XP · +20 Pırıltı'});
+      return xp;
+    }
+    return 0;
+  }
 
-  window.previewMacro=function(id){
-    const d=defById(id);if(!d)return;
-    const st=window.DEEN_FIVE_STAGE.state(id),m=macroMeta(d),no=nextLesson(d),p=profile(d,no),qs=compose(d,no,{persist:false});
-    const unitNo=Number(d.unit.slice(1)),palette=DEEN512_UNIT_STYLES[unitNo-1]||{a:'#aa72e8',b:'#7bdcc8'};
-    const prev=d.index>0?defs(d.unit)[d.index-1]:null;
-    const reason=prev?`Önce “${prev.title}” aşamasını tamamla.`:'Önce bir önceki ünitenin son aşamasını tamamla.';
-    const iconPaths={
-      lesson:'<path d="M8 12c6-2 11-1 16 2v25c-5-3-10-4-16-2zM40 12c-6-2-11-1-16 2v25c5-3 10-4 16-2zM24 14v25"/>',
-      special:'<circle cx="14" cy="15" r="5"/><circle cx="34" cy="15" r="5"/><circle cx="24" cy="34" r="5"/><path d="m18 18 4 11m8-11-4 11"/>',
-      scenario:'<path d="M24 5 27 17 39 20 27 23 24 35 21 23 9 20 21 17Z"/><path d="M38 34v9m-4-4h9M9 36v7m-3-4h7"/>',
-      review:'<path d="M39 19A16 16 0 1 0 40 29M39 8v11H28"/><path d="M24 15v10l7 4"/>',
-      challenge:'<path d="m24 5 5.6 11.4 12.6 1.8-9.1 8.8 2.1 12.5L24 33.6 12.8 39.5l2.1-12.5-9.1-8.8 12.6-1.8Z"/>',
-      audio:'<path d="M10 19v10m7-17v24m7-30v36m7-28v20m7-15v10"/>'
+  // League rollover now rewards a real weekly promotion while staying a local simulation.
+  rollWeek=function(){
+    const w=week();if(w===state.league.week)return;
+    const oldWeek=state.league.week,oldTier=state.league.tier;
+    const rank=ranks().findIndex(x=>!x.npc)+1;
+    state.league.history.push({week:oldWeek,xp:state.league.xp,rank,tier:oldTier});
+    state.league.history=state.league.history.slice(-20);
+    if(state.league.xp>0)state.league.tier=Math.max(0,Math.min(5,oldTier+(rank<=5?1:rank>=17?-1:0)));
+    state.league.week=w;state.league.xp=0;
+    if(state.league.tier>oldTier){
+      state.currency+=20;
+      celebrate({type:'league_promotion',id:w,amount:20,title:TIERS[state.league.tier]+' ligine yükseldin',detail:'Haftalık öğrenme yolculuğun · +20 Pırıltı · Yerel simülasyon'});
+    }
+  };
+
+  const V540_BASE_BADGES=badges;
+  badges=function(){
+    const base=V540_BASE_BADGES();
+    const extra=[
+      {id:'perfect10',name:'Keskin Odak',desc:'10 kusursuz ders tamamla',ok:state.history.filter(x=>x.perfect).length>=10},
+      {id:'reviews10',name:'Hatırlama Ritmi',desc:'10 tekrar dersi tamamla',ok:state.history.filter(x=>x.review).length>=10},
+      {id:'lessons50',name:'Uzun Yol',desc:'50 ders tamamla',ok:state.history.length+state.legacyCompletedCount>=50},
+      {id:'xp5000',name:'Bilgi Birikimi',desc:'Öğrenerek 5000 XP kazan',ok:state.xp>=5000}
+    ];
+    const seen=new Set();return[...base,...extra].filter(b=>!seen.has(b.id)&&seen.add(b.id));
+  };
+
+  // Replace only reward accounting. Lesson scoring/progression stays in showResult/showSectionFinalResult.
+  commit=function(base){
+    if(session.committed)return 0;
+    session.committed=true;
+    const s=session,d=daily(),key=day()+':'+s.stage.id,n=state.stageAttempts[key]||0,beforeLevel=level().n;
+    state.stageAttempts[key]=n+1;
+
+    let earned=award(base*(n===0?1:n===1?.5:n===2?.25:0));
+    d.lessons++;
+    if(s.review)d.reviews++;
+    if(s.correct===s.questions.length)d.perfect++;
+    d.bestCombo=Math.max(d.bestCombo||0,s.bestCombo||0);
+
+    study();
+
+    if(d.lessons>=state.dailyGoal&&!d.goalClaimed){
+      d.goalClaimed=true;
+      earned+=award(25);
+      state.currency+=10;
+      celebrate({type:'goal_complete',id:day(),amount:10,title:'Bugünkü hedef tamamlandı',detail:state.dailyGoal+'/'+state.dailyGoal+' ders · +25 XP · +10 Pırıltı'});
+    }
+
+    earned+=evaluateWeeklyRetention();
+    earned+=evaluateDailyRetention(d);
+
+    const mastery=s.stage.unit?masteryFor(s.stage.unit):null;
+    state.history.push({
+      date:day(),at:Date.now(),stage:s.stage.id,unit:s.stage.unit||null,
+      correct:s.correct,total:s.questions.length,xp:earned,
+      seconds:Math.max(1,Math.round((Date.now()-(s.startedAt||Date.now()))/1000)),
+      review:!!s.review,perfect:s.correct===s.questions.length,mastery
+    });
+
+    const newBadges=badges().filter(b=>b.ok&&!state.achievements.includes(b.id));
+    for(const b of newBadges){
+      state.achievements.push(b.id);
+      state.currency+=10;
+      celebrate({type:'achievement',id:b.id,name:b.name,amount:10,title:'Yeni rozet · '+b.name,detail:b.desc+' · +10 Pırıltı'});
+    }
+
+    const afterLevel=level().n;
+    if(afterLevel>beforeLevel){
+      const amount=(afterLevel-beforeLevel)*5;
+      state.currency+=amount;
+      celebrate({type:'level_up',id:'L'+afterLevel,from:beforeLevel,to:afterLevel,amount,title:'Seviye '+beforeLevel+' → '+afterLevel,detail:`Bir adım daha ilerledin. · +${amount} Pırıltı`});
+    }
+
+    const milestone=Number(state.streak);
+    if(STREAK_REWARDS[milestone]&&!state.retention.streakRewards.includes(milestone)){
+      const amount=STREAK_REWARDS[milestone];
+      state.retention.streakRewards.push(milestone);
+      state.currency+=amount;
+      celebrate({type:'streak',id:'S'+milestone,amount,title:milestone+' günlük seri',detail:`Öğrenme ritmin güçleniyor. · +${amount} Pırıltı`});
+    }
+
+    saveState();
+    return earned;
+  };
+
+  // New celebration types slot into the existing controlled queue.
+  Object.assign(CELEBRATION_PRIORITY,{
+    league_promotion:3,
+    streak:4,
+    goal_complete:5,
+    quest_complete:6,
+    quest_bundle:6,
+    daily_all:7,
+    weekly_complete:8
+  });
+
+  quests=function(){
+    const d=daily(),st=dailyQuestStatus(d);
+    const rows=st.rows.map(q=>`<div class="v5-quest ${q.claimed?'v54-complete':''}"><div class="v5-row"><b>${q.claimed?'✓ ':''}${esc(q.label)}</b><span>${Math.min(q.value,q.target)}/${q.target}</span></div>${bar(q.value/q.target*100)}<small>+${q.reward} Pırıltı ${q.claimed?'· Kazanıldı':''}</small></div>`).join('');
+    const bonus=`<div class="v54-quest-bonus ${d.allQuestsClaimed?'done':''}"><b>${d.allQuestsClaimed?'✓ Günün görev bonusu':'3 görevi de tamamla'}</b><br>${d.allQuestsClaimed?'Kazanıldı':'Ek ödül: +20 XP · +5 Pırıltı'}</div>`;
+    return rows+bonus;
+  };
+
+  returnCard=function(){
+    const d=daily(),qs=dailyQuestStatus(d),w=weeklyStatus();
+    const next=STAGES.find(s=>stageState(s.unit,unitStages(s.unit).indexOf(s)).current),due=reviewPool('due').length;
+    let title='Bilgine bugün bir şey kat.';
+    if(d.lessons===0&&state.streak>0)title='Serini bugün de sürdür.';
+    if(d.lessons>=state.dailyGoal&&due>0)title='Hedef tamam. Şimdi hatırla.';
+    if(d.goalClaimed&&qs.complete)title='Bugünün yolculuğu tamam.';
+    const useReview=d.lessons>=state.dailyGoal&&due>0;
+    const action=useReview?"startSmartReview('due')":next?`scrollToCurrent('${next.unit}');preview('${next.id}')`:finalUnlocked()&&!state.sectionFinal.completed?'startSectionFinal()':final2Unlocked()?'startSection2Final()':"startSmartReview('quick')";
+    const label=useReview?'KISA TEKRAR':'DEVAM ET';
+    const detail=next?'Ünite '+Number(next.unit.slice(1))+' · Aşama '+Number(next.id.slice(-2))+' — '+esc(next.title):'Bilgini bir araya getirme zamanı.';
+    $('v5Return').innerHTML=`<section class="lp-return"><div class="v5-row"><span class="v5-kicker">BUGÜNKÜ HEDEF</span><b>${Math.min(d.lessons,state.dailyGoal)} / ${state.dailyGoal}</b></div><h1>${title}</h1><p>${detail}</p>${primary(label,action)}<small>Görevler ${qs.done}/3 · Haftalık ritim ${Math.min(w.days,w.goal)}/${w.goal} gün${due?' · '+due+' tekrar':''}</small></section>`;
+  };
+
+  xpPanel=function(){
+    const l=level();
+    sheet('Seviye '+l.n,`<span class="v5-big">${state.xp} XP</span><p>Sonraki seviyeye ${l.left} XP</p>${bar(l.progress)}<div class="v54-level-reward">Bir sonraki seviyede <b>+5 Pırıltı</b> kazanırsın.</div><p>XP yalnızca öğrenme, quiz ve tekrar etkinliklerini ölçer. İbadetlere puan verilmez.</p><p>Aynı ders aynı gün tekrarlandığında baz XP: %100 → %50 → %25 → %0.</p>`);
+  };
+
+  streakPanel=function(){
+    const m=state.streakMeta,w=weeklyStatus(),next=nextStreakMilestone(m.currentStreak);
+    const nextText=next?`${next} güne ${next-m.currentStreak} gün kaldı · +${STREAK_REWARDS[next]} Pırıltı`:'365 günlük kilometre taşını tamamladın.';
+    sheet('Her gün bir adım',
+      metrics([[m.currentStreak,'mevcut seri'],[m.longestStreak,'en uzun seri'],[m.streakFreeze,'seri koruması']])+
+      '<div class="v5-calendar">'+Array.from({length:7},(_,i)=>{const d=new Date();d.setDate(d.getDate()-6+i);const key=day(d);return `<div class="${m.weeklyActivity[key]?'active':m.freezeDates.includes(key)?'frozen':''}"><small>${d.toLocaleDateString('tr',{weekday:'short'})}</small><span>${m.weeklyActivity[key]?'✓':m.freezeDates.includes(key)?'❄':'·'}</span></div>`}).join('')+'</div>'+
+      `<div class="v54-streak-next"><b>Sıradaki seri kilometre taşı</b><small>${nextText}</small>${next?bar(m.currentStreak/next*100):''}</div>`+
+      `<div class="v54-week-card ${w.claimed?'claimed':''}"><div class="v5-row"><div><strong>Haftalık ritim</strong><small>5 farklı günde öğren</small></div><b>${Math.min(w.days,5)}/5</b></div><div class="v54-week-dots">${Array.from({length:5},(_,i)=>`<i class="${i<w.days?'on':''}"></i>`).join('')}</div><small>${w.claimed?'✓ Bu haftanın ödülü kazanıldı':'+60 XP · +20 Pırıltı'}</small></div>`+
+      '<p>Bir günde tamamladığın ilk ders seriyi artırır. Aynı gün daha fazla ders seriyi tekrar artırmaz.</p><p>Seri koruması tek bir kaçırılan günü korur. Korunan gün aktif öğrenme günü sayılmaz.</p>'+
+      primary('Seri koruması mağazası →','storePanel()')
+    );
+  };
+
+  const V540_BASE_PROFILE=profileView;
+  profileView=function(){
+    V540_BASE_PROFILE();
+    const body=$('profileScreenBody'),w=weeklyStatus();
+    const dailyHeader=[...body.querySelectorAll('h2')].find(x=>x.textContent.includes('Günlük görevler'));
+    if(dailyHeader){
+      dailyHeader.insertAdjacentHTML('beforebegin',`<h2 class="v5-section-label">Haftalık ritim</h2><div class="v54-week-card ${w.claimed?'claimed':''}"><div class="v5-row"><div><strong>5 farklı günde öğren</strong><small>Oturum sayısı değil, düzenli geri dönüş ödüllendirilir.</small></div><b>${Math.min(w.days,5)}/5</b></div><div class="v54-week-dots">${Array.from({length:5},(_,i)=>`<i class="${i<w.days?'on':''}"></i>`).join('')}</div><small>${w.claimed?'✓ Bu haftanın +60 XP · +20 Pırıltı ödülü kazanıldı':'Ödül: +60 XP · +20 Pırıltı'}</small></div>`);
+    }
+    const footer=body.querySelector('.v5-footer-note');if(footer)footer.innerHTML='DEEN 5.4.0 · Yerel, çevrimdışı deneyim<br>XP bir dinî yeterlilik veya ibadet ölçüsü değildir.';
+  };
+
+
+  function v540DecorateLessonResult(){
+    const el=$('v5ResultExtra');if(!el||el.querySelector('.v54-result-loop'))return;
+    const q=dailyQuestStatus(),w=weeklyStatus();
+    el.insertAdjacentHTML('beforeend',`<div class="v54-result-loop">Günlük görevler <b>${q.done}/3</b> · Haftalık ritim <b>${Math.min(w.days,5)}/5 gün</b></div>`);
+  }
+  document.addEventListener('deen:lesson-result',v540DecorateLessonResult);
+
+  window.DEEN_RETENTION={
+    daily:()=>dailyQuestStatus(),
+    weekly:()=>weeklyStatus(),
+    evaluateDaily:()=>evaluateDailyRetention(daily()),
+    evaluateWeekly:()=>evaluateWeeklyRetention(),
+    nextStreak:()=>nextStreakMilestone(),
+    questSet:(date=day())=>daily(date).questSet.map(x=>({...x}))
+  };
+
+  // Normalize current state/day now; imported/reset states use wrapped migrate/daily later.
+  daily();
+  saveState();
+})();
+</script>
+
+
+<script id="deen-v550-return-session-js">
+/* DEEN v5.5.0
+   Smart return experience + post-lesson next action.
+   Theme, question data, adaptive composer and rewards are preserved. */
+(() => {
+  window.DEEN_RETURN_VERSION='5.5.0';
+
+  const DAY_MS=86400000;
+  function daysSince(dateStr){
+    if(!dateStr)return 0;
+    const a=new Date(dateStr+'T12:00:00'),b=new Date(day()+'T12:00:00');
+    return Math.max(0,Math.round((b-a)/DAY_MS));
+  }
+  function currentStage(){
+    return STAGES.find(s=>{
+      const arr=unitStages(s.unit),idx=arr.findIndex(x=>x.id===s.id);
+      return idx>=0&&stageState(s.unit,idx).current;
+    })||null;
+  }
+  function currentState(s){
+    if(!s)return null;
+    const arr=unitStages(s.unit),idx=arr.findIndex(x=>x.id===s.id);
+    return idx>=0?stageState(s.unit,idx):null;
+  }
+  function dueCount(){try{return reviewPool('due').filter(q=>!audioBlocked(q)&&!deenRetired(q)).length}catch(e){return 0}}
+  function weakCount(){
+    try{return Object.keys(state.stageScores||{}).filter(id=>Number(state.stageScores[id])<75).length}catch(e){return 0}
+  }
+  function dailyStatus(){
+    const d=daily(),r=window.DEEN_RETENTION?.daily?.()||{done:0,complete:false,rows:[]};
+    const w=window.DEEN_RETENTION?.weekly?.()||{days:0,goal:5};
+    return {d,r,w};
+  }
+  function newlyOpenedUnit(next){
+    if(!next||!next.id.endsWith('S01'))return null;
+    const n=Number(next.unit.slice(1));
+    if(n<=1)return null;
+    const currentUnitDone=unitStages(next.unit).some(s=>state.completed.includes(s.id));
+    const prev='U'+String(n-1).padStart(2,'0');
+    const prevDone=unitStages(prev).length>0&&unitStages(prev).every(s=>state.completed.includes(s.id));
+    if(currentUnitDone||!prevDone)return null;
+    const name=(typeof U!=='undefined'&&U[n-1])?U[n-1]:(next.title||'Yeni ünite');
+    return{
+      type:'new_unit',title:name+' açıldı.',
+      detail:'Yeni bir öğrenme bölümü hazır. İlk aşamayla başlayabilirsin.',
+      action:`scrollToCurrent('${next.unit}');preview('${next.id}')`,
+      cta:'YENİ ÜNİTEYE BAŞLA'
     };
-    const icon=iconPaths[d.kind]||iconPaths.lesson;
-    const action=st.locked?`<p class="deen-intro-status">${esc2(reason)}</p>`:!qs.length?'<p class="deen-intro-status">Bu aşama için resmî medya kaynağı gerekiyor.</p>':primary(st.done?'TEKRARLA':m.completedLessons?'DEVAM ET':'BÖLÜME BAŞLA',`closeSheet();startMacroStage('${d.id}')`);
-    const body=`<div class="deen-stage-intro" style="--deen-intro-accent:${palette.a};--deen-intro-soft:${palette.b}">
-      <button type="button" class="deen-intro-back" onclick="closeSheet()" aria-label="Bölüm girişinden geri dön"><span aria-hidden="true">←</span> Geri</button>
-      <div class="deen-intro-art" aria-hidden="true"><span class="deen-intro-halo"></span><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">${icon}</svg><i class="deen-intro-spark one">✦</i><i class="deen-intro-spark two">✦</i></div>
-      <div class="deen-intro-kicker">ÜNİTE ${unitNo} · ${esc2(U[unitNo-1])} · AŞAMA ${d.index+1}/5</div>
-      <h2 class="deen-intro-title">${esc2(d.title)}</h2>
-      <p class="deen-intro-desc">${esc2(DESC[unitNo-1])}</p>
-      <div class="deen-intro-goal"><span>BU AŞAMADA</span><b>${esc2(p.goal)}</b></div>
-      ${st.locked||!qs.length?'':`<div class="deen-intro-reward"><span aria-hidden="true">✦</span> XP KAZAN</div>`}
-      ${action}
-    </div>`;
-    sheet(st.locked?'Bu aşama henüz kilitli':d.title,body);
-  };
-
-  window.startMacroStage=function(id,lessonNo=null){
-    const d=defById(id);if(!d)return;const st=window.DEEN_FIVE_STAGE.state(id);if(st.locked)return previewMacro(id);
-    ensureState();const m=macroMeta(d),no=Math.max(1,Math.min(d.lessons,Number(lessonNo)||nextLesson(d))),p=profile(d,no);
-    const selected=compose(d,no,{persist:false});
-    const qs=window.DEEN_APP_LOCALE?.get?.()==='ar'?window.DEEN_ARABIC_PILOT?.translateBatch?.(selected):selected;
-    if(!qs)return;
-    if(!qs.length){
-      sheet('Doğrulanmış medya gerekiyor','<p>Bu mini ders yalnızca doğrulanmış DiyanetTV medya sistemiyle çalışır.</p><p>Medya hazır değilken soru oturumu başlamaz, enerji harcanmaz ve yapay/TTS Arapça telaffuz kullanılmaz.</p>'+list('Öğrenme yoluna dön',"closeSheet();navigate('learnScreen')",'←'));return;
-    }
-    if(!state.premium&&state.energy<d.energy){if(window.DEEN_V624)DEEN_V624.pendingStage=id;showEnergy();return}
-    if(!state.premium)state.energy-=d.energy;
-    // Show exactly the questions that are recorded as seen. A second, separate selection can differ from the first (the ranking
-    // has a random part); the player then met the recorded ones never and the shown ones again in later lessons.
-    const persistedQs=compose(d,no,{persist:true});
-    const committedQs=Array.isArray(persistedQs)&&persistedQs.length?(window.DEEN_APP_LOCALE?.get?.()==='ar'?(window.DEEN_ARABIC_PILOT?.translateBatch?.(persistedQs)||qs):persistedQs):qs;
-    m.lastLessonNo=no;
-    session={stage:{id:d.id,unit:d.unit,title:d.title,kind:d.kind,xp:d.xp,energy:d.energy,meta:d.role},questions:committedQs,index:0,correct:0,combo:0,bestCombo:0,macroStage:true,macroId:d.id,macroRole:d.role,macroDef:d,lessonNo:no,lessonTotal:d.lessons,pedagogyProfile:clone(p),pedagogyVersion:'6.3.3',unitExposureAtStart:exposure(d.unit),startedAt:Date.now(),previousStreak:state.streak,beforeMastery:(()=>{try{const a=defs(d.unit);return Math.round(a.reduce((sum,x)=>{const mm=macroMeta(x),v=Object.values(mm.lessonScores).map(Number).filter(Number.isFinite);return sum+(v.length?v.reduce((a,b)=>a+b,0)/v.length:0)},0)/a.length)}catch(e){return 0}})(),wasCompleted:st.done,v5responses:[]};
-    $('lesson').classList.add('active');$('quizView').style.display='flex';resetResultView(false);setLessonStatus(false);saveState();updateUI();renderQuestion();
-  };
-
-  function objective(){
-    if(!session?.macroStage||session.pedagogyVersion!=='6.3.3')return;const p=session.pedagogyProfile,x=exposure(session.macroDef.unit);let el=$('v631Objective');if(!el)return;
-    const meta=el.querySelector('.v632-objective-meta')||document.createElement('div');meta.className='v632-objective-meta';meta.innerHTML=`<span>İlk geçiş ${x.used}/${x.target}</span><span>${x.reserved} soru saklı</span>`;if(!meta.parentNode)el.append(meta);
   }
-  document.addEventListener('deen:question-rendered',()=>{try{objective()}catch(e){console.warn('V6.3.3 objective',e)}});
-  document.addEventListener('deen:ui-updating',()=>{try{ensureState()}catch(e){}});
-  document.addEventListener('deen:ui-updated',()=>{try{objective()}catch(e){}});
-  document.addEventListener('deen:lesson-result',e=>{
-    const d=e?.detail?.session?.macroDef;
+  function sectionRecentlyUnlocked(){
+    if(finalUnlocked()&&!state.sectionFinal.completed)return {type:'final1',title:'Temeller Ustalığı hazır',detail:'Kısım 1 bilgilerini bir araya getir.',action:"startSectionFinal()",cta:'FİNALE GİR'};
+    if(final2Unlocked()&&!state.section2Final.completed)return {type:'final2',title:'İman Ustalığı hazır',detail:'Kısım 2 bilgilerini bir araya getir.',action:"startSection2Final()",cta:'FİNALE GİR'};
+    return null;
+  }
+  function smartReturnDecision(){
+    const {d,r,w}=dailyStatus(),next=currentStage(),due=dueCount();
+    const inactive=daysSince(state.streakMeta?.lastStudyDate);
+    const firstToday=(d.lessons||0)===0;
+    const goalDone=(d.lessons||0)>=state.dailyGoal;
+    const allDone=goalDone&&r.complete;
+    const final=sectionRecentlyUnlocked();
+
+    if(final&&firstToday)return {...final,reason:'milestone'};
+
+    if(firstToday&&!state.streakMeta?.lastStudyDate&&!(state.history?.length||0)&&!(state.completed?.length||0)&&next){
+      return {
+        type:'first_start',title:'Yolculuğuna başla.',
+        detail:`${next.title} · 7 soru · yaklaşık 3 dakika.`,
+        action:`scrollToCurrent('${next.unit}');preview('${next.id}')`,
+        cta:'İLK DERSE BAŞLA'
+      };
+    }
+
+    const newUnit=newlyOpenedUnit(next);
+    if(newUnit&&firstToday)return newUnit;
+
+    // After a few inactive days, reduce friction instead of talking about a lost streak.
+    if(firstToday&&inactive>=3){
+      if(due>=5)return {
+        type:'return_review',title:'Tekrar başlayalım.',
+        detail:`${due} soru tekrar bekliyor. 5 soruluk kısa bir ısınmayla geri dön.`,
+        action:"startSmartReview('quick')",cta:'5 SORULUK ISINMA',soft:'Kaldığın yol burada. Seri baskısı yok.'
+      };
+      if(next)return {
+        type:'return_lesson',title:'Tekrar başlayalım.',
+        detail:`${next.title} · yaklaşık 5 dakika.`,
+        action:`scrollToCurrent('${next.unit}');preview('${next.id}')`,cta:'KISA DERSE BAŞLA',soft:'Kaldığın yerden devam et.'
+      };
+    }
+
+    // First session: lots of due material gets a quick warm-up before new content.
+    if(firstToday&&due>=8){
+      return {
+        type:'warmup',title:'Önce kısa bir ısınma.',
+        detail:`${due} tekrar bekliyor. 5 soruyla hafızanı tazele, sonra yeni derse geç.`,
+        action:"startSmartReview('quick')",cta:'5 SORULUK ISINMA',soft:'Yaklaşık 2 dakika.'
+      };
+    }
+
+    // Maintain an active streak with one obvious next lesson.
+    if(firstToday&&state.streak>0&&next){
+      const st=currentState(next);
+      const challenge=next.id.endsWith('S07')||next.kind==='challenge';
+      return {
+        type:challenge?'challenge':'streak',
+        title:challenge?'Challenge hazır.':`${state.streak} günlük serini bugün de sürdür.`,
+        detail:`${next.title} · ${challenge?'10 soru':'7 soru'} · yaklaşık ${challenge?'4':'3'} dakika.`,
+        action:`scrollToCurrent('${next.unit}');preview('${next.id}')`,
+        cta:challenge?'CHALLENGE’A GİR':'SERİYİ SÜRDÜR'
+      };
+    }
+
+    // After the daily lesson target, due review becomes the best next action.
+    if(goalDone&&due>0&&!allDone){
+      return {
+        type:'review',title:'Günlük ders hedefin tamam.',
+        detail:`Şimdi ${due} bekleyen sorudan kısa bir tekrar yaparak bilgiyi sabitle.`,
+        action:"startSmartReview('due')",cta:'KISA TEKRAR'
+      };
+    }
+
+    if(allDone){
+      return {
+        type:'done',title:'Bugünün yolculuğu tamamlandı.',
+        detail:'Ders hedefin ve günlük görevlerin bitti. İstersen kısa bir tekrar yapabilirsin.',
+        action:"startSmartReview('quick')",cta:'İSTEĞE BAĞLI TEKRAR',soft:'Bugün daha fazla oynaman gerekmiyor.'
+      };
+    }
+
+    if(final)return {...final,reason:'milestone'};
+    if(next){
+      const challenge=next.id.endsWith('S07')||next.kind==='challenge';
+      return {
+        type:challenge?'challenge':'lesson',
+        title:challenge?'Challenge hazır.':'Kaldığın yerden devam et.',
+        detail:`${next.title} · ${challenge?'10 soru':'7 soru'} · yaklaşık ${challenge?'4':'3'} dakika.`,
+        action:`scrollToCurrent('${next.unit}');preview('${next.id}')`,
+        cta:challenge?'CHALLENGE’A GİR':'DEVAM ET'
+      };
+    }
+    return {
+      type:'review',title:'Bugün bilgini tazele.',
+      detail:'Kısa bir tekrar oturumuyla öğrendiklerini canlı tut.',
+      action:"startSmartReview('quick')",cta:'HIZLI TEKRAR'
+    };
+  }
+
+  function journeyMarkup(){
+    const {d,r,w}=dailyStatus(),due=dueCount();
+    return `<small class="v55-return-summary">Görevler ${r.done}/3 · Haftalık ritim ${Math.min(w.days,w.goal)}/${w.goal} gün${due?' · '+due+' tekrar':''}</small>`;
+  }
+
+  returnCard=function(){
+    const decision=smartReturnDecision(),{d}=dailyStatus();
+    $('v5Return').innerHTML=`<section class="lp-return ${decision.type==='done'?'v55-done':''}">
+      <div class="v5-row"><span class="v5-kicker">${decision.type==='done'?'BUGÜN TAMAM':'SIRADAKİ ADIM'}</span><b>${Math.min(d.lessons,state.dailyGoal)} / ${state.dailyGoal}</b></div>
+      <h1>${esc(decision.title)}</h1>
+      <p>${esc(decision.detail)}</p>
+      ${primary(decision.cta,decision.action)}
+      ${journeyMarkup()}
+    </section>`;
+  };
+
+  function recommendationAfterLesson(){
+    const {d,r}=dailyStatus(),due=dueCount(),next=currentStage();
+    const goalDone=d.lessons>=state.dailyGoal;
+    const allDone=goalDone&&r.complete;
+
+    if(allDone)return {
+      kind:'done',title:'Bugünün yolculuğu tamamlandı.',
+      detail:'Ders hedefin ve 3 günlük görevin bitti.',
+      primary:{label:'ÖĞRENME YOLUNA DÖN',action:"closeLesson();navigate('learnScreen')"},
+      secondary:due?{label:'İSTEĞE BAĞLI TEKRAR',action:"closeLesson();startSmartReview('quick')"}:null
+    };
+    if(goalDone&&due>0)return {
+      kind:'review',title:'Şimdi hatırlamayı güçlendir.',
+      detail:`${due} soru tekrar bekliyor.`,
+      primary:{label:'KISA TEKRAR',action:"closeLesson();startSmartReview('due')"},
+      secondary:next?{label:'SONRAKİ DERS',action:`closeLesson();navigate('learnScreen');setTimeout(()=>{scrollToCurrent('${next.unit}');preview('${next.id}')},80)`}:null
+    };
+    if(next){
+      const challenge=next.id.endsWith('S07')||next.kind==='challenge';
+      const newUnit=newlyOpenedUnit(next);
+      return {
+        kind:newUnit?'new_unit':challenge?'challenge':'next',
+        title:newUnit?newUnit.title:challenge?'Challenge hazır.':'Bir adım daha?',
+        detail:newUnit?newUnit.detail:`${next.title} · ${challenge?'10':'7'} soru.`,
+        primary:{
+          label:newUnit?'YENİ ÜNİTEYE BAŞLA':challenge?'CHALLENGE’A GİR':'SONRAKİ DERS',
+          action:`closeLesson();navigate('learnScreen');setTimeout(()=>{scrollToCurrent('${next.unit}');preview('${next.id}')},80)`
+        },
+        secondary:due?{label:'ÖNCE KISA TEKRAR',action:"closeLesson();startSmartReview('quick')"}:null
+      };
+    }
+    return {
+      kind:'review',title:'Ders tamamlandı.',
+      detail:'Kısa bir tekrar istersen hazır.',
+      primary:{label:'YOLA DÖN',action:"closeLesson();navigate('learnScreen')"},
+      secondary:{label:'HIZLI TEKRAR',action:"closeLesson();startSmartReview('quick')"}
+    };
+  }
+
+  function nextCardMarkup(rec){
+    return `<div class="v55-next-card ${rec.kind==='done'?'v55-done':''}">
+      <span class="v5-kicker">SIRADA NE VAR?</span>
+      <b>${esc(rec.title)}</b>
+      <p>${esc(rec.detail)}</p>
+      <div class="v55-next-actions">
+        ${primary(rec.primary.label,rec.primary.action)}
+        ${rec.secondary?`<button class="v5-secondary" onclick="${rec.secondary.action}">${esc(rec.secondary.label)}</button>`:''}
+      </div>
+    </div>`;
+  }
+
+  function v550DecorateLessonResult(){
+    const extra=$('v5ResultExtra');
+    if(extra&&!extra.querySelector('.v55-next-card'))extra.insertAdjacentHTML('beforeend',nextCardMarkup(recommendationAfterLesson()));
+  }
+  document.addEventListener('deen:lesson-result',v550DecorateLessonResult);
+
+  // Section-final and navigation decoration now consume authoritative lifecycle events.
+  document.addEventListener('deen:section-result',()=>{
     try{
-      if(d&&window.DEEN_FIVE_STAGE.done(d.id)){
-        const um=unitMeta(d.unit);
-        if(defs(d.unit).every(x=>window.DEEN_FIVE_STAGE.done(x.id))&&!um.firstPassCompletedAt)um.firstPassCompletedAt=Date.now();
-        saveState();
-      }
+      const extra=$('v5ResultExtra');
+      if(extra&&!extra.querySelector('.v55-journey'))extra.insertAdjacentHTML('beforeend',journeyMarkup());
     }catch(e){}
   });
 
-  function leakageCheck(d,qs,knownSeen=[]){const max=stageMax(d),known=new Set(knownSeen);return qs.filter(q=>q.stage_id.slice(0,3)!==d.unit||(d.kind!=='challenge'&&stageNo(q.stage_id)>max&&!known.has(q.id))).map(q=>q.id)}
-  window.DEEN_PEDAGOGY={
-    version:'6.3.3',target:UNIT_FIRST_PASS_TARGET,
-    profile:(id,no)=>{const d=defById(id);return d?clone(profile(d,no)):null},
-    roadmap:id=>{const d=defById(id);return d?clone(roadmap(d)):[]},
-    choose:(id,no,seen=[])=>{const d=defById(id);if(!d)return[];const um=unitMeta(d.unit),before=[...um.firstPassSeenIds];if(Array.isArray(seen)&&seen.length)um.firstPassSeenIds=[...new Set(seen)];const out=compose(d,no,{persist:false,ignoreAssignment:true});um.firstPassSeenIds=before;return out},
-    exposure:u=>clone(exposure(u)),
-    uniqueCap:id=>{const d=defById(id);return d?uniqueCap(d):0},
-    lessonNewQuota:(id,no)=>{const d=defById(id);return d?lessonNewQuota(d,no):0},
-    pool:id=>{const d=defById(id);return d?safeStageQuestions(d).map(q=>q.id):[]},
-    unitPool:u=>safeUnitQuestions(u).map(q=>q.id),
-    ensure:()=>ensureState(),
-    rebuild:()=>rebuildExposureFromAssignments(),
-    leakageCheck:(id,ids,seen=[])=>{const d=defById(id);const qs=(ids||[]).map(x=>QMAP?.get?.(x)||QUESTIONS.find(q=>q.id===x)).filter(Boolean);return d?leakageCheck(d,qs,seen):[]}
-  };
-  window.DEEN_V632={version:'6.3.3',firstPassTarget:UNIT_FIRST_PASS_TARGET,genericUniqueCaps:[...GENERIC_UNIQUE_CAPS],u03UniqueCaps:[...U03_UNIQUE_CAPS],exposure:u=>clone(exposure(u))};
-  saveState();setTimeout(()=>{try{window.DEEN_PEDAGOGY.ensure();window.DEEN_PEDAGOGY.rebuild();updateUI()}catch(e){console.warn('V6.3.3 init',e)}},60);
-})();
-</script>
-
-<style id="deen-v633-retention-css">
-/* DEEN v6.3.3 — durable review memory + mini-lesson debrief. */
-.v633-debrief{margin-top:12px;border:1px solid rgba(104,205,188,.24);background:linear-gradient(180deg,rgba(8,39,47,.82),rgba(7,28,36,.9));border-radius:16px;padding:12px;text-align:left}
-.v633-debrief .head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:9px}.v633-debrief .head b{font-size:11px;color:#e9f4f2}.v633-debrief .head span{font-size:7px;letter-spacing:1px;color:#d9c27d;font-weight:900}
-.v633-debrief-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}.v633-debrief-grid>div{border:1px solid rgba(79,119,130,.34);border-radius:12px;padding:8px 6px;background:rgba(5,26,34,.72);text-align:center}.v633-debrief-grid strong{display:block;font-size:13px;color:#f1f6f4}.v633-debrief-grid small{display:block;margin-top:3px;font-size:7px;color:#8fa6ac;letter-spacing:.45px}
-.v633-debrief p{margin:9px 0 0;font-size:9px;line-height:1.45;color:#b8cccf}.v633-debrief .next{color:#e2c97f}
-@media(max-width:390px){.v633-debrief{padding:10px}.v633-debrief-grid{gap:5px}.v633-debrief-grid>div{padding:7px 4px}.v633-debrief-grid strong{font-size:12px}}
-</style>
-<script id="deen-v633-retention-js">
-(() => {
-  if(window.__deenV633RetentionApplied)return;
-  window.__deenV633RetentionApplied=true;
-  window.DEEN_RETENTION_SCHEDULER_VERSION='6.3.3';
-  window.DEEN_V633={version:'6.3.3',stateVersion:10};
-  const clone633=x=>{try{return JSON.parse(JSON.stringify(x))}catch(e){return x}};
-  function ensureTelemetry(){
-    state.pedagogyTelemetry=state.pedagogyTelemetry&&typeof state.pedagogyTelemetry==='object'?state.pedagogyTelemetry:{};
-    state.pedagogyTelemetry.version='6.3.3';
-    state.pedagogyTelemetry.lessons=state.pedagogyTelemetry.lessons&&typeof state.pedagogyTelemetry.lessons==='object'?state.pedagogyTelemetry.lessons:{};
-    return state.pedagogyTelemetry;
-  }
-  function counts(items,key){return (items||[]).reduce((m,q)=>{const k=q?.[key]||'unknown';m[k]=(m[k]||0)+1;return m},{})}
-  function scheduleSummary(s){
-    const ids=(s?.questions||[]).map(q=>q.id),now=Date.now();let durable=0,dueSoon=0;
-    for(const id of ids){const r=state.reviewSchedule?.[id];if(!r)continue;if(Number(r.stability)>0&&Number(r.nextReview)>Number(r.lastSeen))durable++;if(Number(r.nextReview)>now&&Number(r.nextReview)<=now+DAY)dueSoon++}
-    return {durable,dueSoon};
-  }
-  function record(s,pct){
-    if(!s?.macroStage)return null;const t=ensureTelemetry(),key=`${s.macroId}:L${s.lessonNo}`,prev=t.lessons[key]||{},responses=Array.isArray(s.v5responses)?s.v5responses:[];
-    const row={macroId:s.macroId,unit:s.stage?.unit||null,role:s.macroRole,lessonNo:s.lessonNo,profileKey:s.pedagogyProfile?.key||null,profileTitle:s.pedagogyProfile?.title||null,attempts:(Number(prev.attempts)||0)+1,lastScore:pct,lastAt:Date.now(),questionIds:(s.questions||[]).map(q=>q.id),wrongIds:responses.filter(r=>!r.correct).map(r=>r.id),activityCounts:counts(s.questions,'activity_type'),cognitiveCounts:counts(s.questions,'cognitive_level'),difficultyCounts:counts(s.questions,'difficulty'),review:scheduleSummary(s)};
-    t.lessons[key]=row;const keys=Object.keys(t.lessons);if(keys.length>225)keys.sort((a,b)=>(t.lessons[a]?.lastAt||0)-(t.lessons[b]?.lastAt||0)).slice(0,keys.length-225).forEach(k=>delete t.lessons[k]);return row;
-  }
-  function debrief(s,row){
-    const host=document.getElementById('v5ResultExtra');if(!host||!s?.macroStage||!row)return;host.querySelector('.v633-debrief')?.remove();
-    const d=s.macroDef,m=window.DEEN_FIVE_STAGE?.meta?.(d.id),passed=row.lastScore>=70,nextNo=Math.min(d.lessons,(Number(m?.completedLessons)||0)+1),next=window.DEEN_PEDAGOGY?.profile?.(d.id,nextNo),types=Object.keys(row.activityCounts||{}).filter(k=>k!=='unknown').length,wrong=row.wrongIds.length;
-    const box=document.createElement('div');box.className='v633-debrief';box.innerHTML=`<div class="head"><b>${esc(row.profileTitle||'Mini ders')} · öğrenme özeti</b><span>HAFIZA PLANI AKTİF</span></div><div class="v633-debrief-grid"><div><strong>${types}</strong><small>ETKİNLİK TÜRÜ</small></div><div><strong>${wrong}</strong><small>TEKRAR ÖNCELİĞİ</small></div><div><strong>${row.review.durable}/${row.questionIds.length}</strong><small>KALICI PLAN</small></div></div><p>${passed?(m?.completedLessons>=d.lessons?'Bu macro aşama tamamlandı; bir sonraki düğüm artık açılabilir.':`Sıradaki mini ders: <span class="next">${esc(next?.title||'sonraki adım')}</span>.`):'Aynı atanmış soru seti korunur; tekrar denemesi yeni first-pass içeriği tüketmez.'}</p>`;host.append(box);
-  }
-  let v633PendingResult=null;
-  document.addEventListener('deen:lesson-result-before',e=>{
-    const s=e?.detail?.session;
-    if(!s?.macroStage){v633PendingResult=null;return}
-    const total=s.questions?.length||0;
-    const pct=total?Math.round((s.correct||0)/total*100):0;
-    v633PendingResult={s,pct};
-  });
-  document.addEventListener('deen:lesson-result',()=>{
-    const pending=v633PendingResult;v633PendingResult=null;
-    if(!pending)return;
-    try{
-      const row=record(pending.s,pending.pct);
-      debrief(pending.s,row);
-      saveState();
-    }catch(e){console.warn('V6.3.3 debrief',e)}
-  });
-  document.addEventListener('deen:state-saving',()=>{
-    ensureTelemetry();
-    for(const r of Object.values(state.reviewSchedule||{})){
-      if(!r||typeof r!=='object')continue;
-      const st=Number(r.stability);r.stability=Number.isFinite(st)?Math.max(0,Math.min(60,st)):0;
-      if(!Number.isFinite(Number(r.nextReview)))r.nextReview=0;
+  document.addEventListener('deen:navigated',event=>{
+    const detail=event?.detail||{};
+    if(detail.id==='learnScreen'||detail.activeScreen==='learnScreen'){
+      try{returnCard()}catch(e){}
     }
   });
-  window.DEEN_RETENTION_QA={
-    version:'6.3.3',
-    snapshot:id=>clone633(state.reviewSchedule?.[id]||null),
-    telemetry:()=>clone633(ensureTelemetry()),
-    intervalDays:id=>{const r=state.reviewSchedule?.[id];return r&&r.lastSeen&&r.nextReview?Math.max(0,(r.nextReview-r.lastSeen)/DAY):0}
+
+  window.DEEN_RETURN_FLOW={
+    decide:()=>smartReturnDecision(),
+    afterLesson:()=>recommendationAfterLesson(),
+    due:()=>dueCount(),
+    inactiveDays:()=>daysSince(state.streakMeta?.lastStudyDate),
+    current:()=>currentStage()?.id||null
   };
-  ensureTelemetry();saveState();
+
+  try{returnCard()}catch(e){}
 })();
 </script>
 
 
-
-<style id="deen-v640-adaptive-css">
-/* DEEN v6.4.1 — Adaptive Review & Mastery Engine.
-   Learning-path geometry remains v6.2.5-compatible; this layer only upgrades review/mastery UX. */
-.v640-memory-card{border:1px solid rgba(104,205,188,.28);background:radial-gradient(circle at 92% 12%,rgba(223,197,143,.10),transparent 28%),linear-gradient(180deg,rgba(10,48,55,.94),rgba(7,30,38,.96));border-radius:20px;padding:17px;margin:16px 0}
-.v640-memory-card .top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}.v640-memory-card .eyebrow{font-size:8px;letter-spacing:1.25px;color:#d8c486;font-weight:950}.v640-memory-card h2{font-size:23px;margin:5px 0 7px;line-height:1.15}.v640-memory-card p{font-size:12px;line-height:1.5;color:#b9cfd0;margin:0}
-.v640-plan-count{min-width:66px;height:66px;border-radius:20px;border:1px solid rgba(111,226,203,.27);background:rgba(8,43,49,.78);display:grid;place-items:center;text-align:center}.v640-plan-count b{display:block;font-size:24px;line-height:1;color:#83e6d0}.v640-plan-count small{display:block;font-size:7px;color:#9eb4b8;letter-spacing:.7px;margin-top:4px}
-.v640-plan-metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin:13px 0}.v640-plan-metrics>div{border:1px solid rgba(78,115,125,.4);border-radius:12px;background:rgba(5,25,33,.72);padding:9px 6px;text-align:center}.v640-plan-metrics b{display:block;font-size:14px}.v640-plan-metrics small{display:block;font-size:7px;color:#8fa7ad;margin-top:3px;letter-spacing:.4px}
-.v640-concepts{display:flex;gap:6px;overflow:auto;padding:2px 0 4px;scrollbar-width:none}.v640-concepts::-webkit-scrollbar{display:none}.v640-concept-chip{flex:0 0 auto;border:1px solid rgba(82,123,133,.42);background:rgba(7,29,37,.78);border-radius:999px;padding:7px 9px;font-size:8px;color:#bdcdcf;white-space:nowrap}.v640-concept-chip.weak{border-color:rgba(235,174,115,.4);color:#edc88f}.v640-concept-chip.due{border-color:rgba(112,214,206,.38);color:#9ce1d6}
-.v640-unit-card{display:block;width:100%;text-align:left;background:#112a33;border:1px solid #304b56;border-radius:14px;padding:15px 14px;margin-bottom:10px}.v640-unit-card .row{display:flex;align-items:center;justify-content:space-between;gap:10px}.v640-unit-card b{font-size:14px}.v640-unit-card .score{font-size:14px;color:#d9c583;font-weight:900}.v640-unit-card small{display:block;color:#9fb4b8;font-size:10px;margin-top:7px;line-height:1.4}.v640-unit-card .v5-bar{margin-top:9px}
-.v640-weak-list{display:grid;gap:8px;margin:8px 0 18px}.v640-weak-row{border:1px solid rgba(78,115,125,.38);border-radius:13px;background:rgba(7,29,37,.72);padding:10px 11px}.v640-weak-row .row{display:flex;align-items:center;justify-content:space-between;gap:8px}.v640-weak-row b{font-size:11px}.v640-weak-row span{font-size:9px;font-weight:900}.v640-weak-row small{display:block;color:#8da5aa;font-size:8px;margin-top:4px}
-.v640-return-hint{margin-top:10px;padding:9px 10px;border:1px solid rgba(104,205,188,.18);border-radius:12px;background:rgba(6,31,38,.62);font-size:9px;color:#b8cfcc;line-height:1.4}.v640-return-hint b{color:#e2ca87}
-.v640-result{margin-top:10px;border:1px solid rgba(103,202,187,.22);border-radius:14px;background:rgba(7,31,39,.76);padding:11px;text-align:left}.v640-result .row{display:flex;justify-content:space-between;gap:8px}.v640-result b{font-size:10px}.v640-result span{font-size:9px;color:#d8c480;font-weight:900}.v640-result p{font-size:9px;color:#a9c0c1;line-height:1.45;margin:7px 0 0}
-@media(max-width:390px){.v640-memory-card{padding:14px}.v640-memory-card h2{font-size:21px}.v640-plan-count{min-width:60px;height:60px}.v640-plan-metrics{gap:5px}.v640-plan-metrics>div{padding:8px 4px}.v640-unit-card{padding:13px 12px}}
-</style>
-<script id="deen-v641-adaptive-js">
+<script id="deen-v560-verified-media-js">
+/* DEEN v5.6.0
+   Official-publisher media provenance for U03-S03.
+   No TTS, no generated religious pronunciation, no downloaded/repackaged audio. */
 (() => {
-  if(window.__deenV641AdaptiveApplied)return;
-  window.__deenV641AdaptiveApplied=true;
-  window.DEEN_ADAPTIVE_VERSION='6.4.1';
-  window.DEEN_RELEASE_VERSION='6.4.1';
-  const VERSION='6.4.1', STATE_VERSION=12, DAY640=86400000;
-  const clone640=x=>{try{return JSON.parse(JSON.stringify(x))}catch(e){return x}};
-  const finite640=(x,f=0,min=-Infinity,max=Infinity)=>{x=Number(x);return Number.isFinite(x)?Math.max(min,Math.min(max,x)):f};
-  const unitId=n=>'U'+String(n).padStart(2,'0');
-  const qUnit=q=>q?.stage_id?.slice(0,3)||'';
-  let eligibilityCache640=null;
-  const clearEligibility640=()=>{eligibilityCache640=null};
-  function eligibility640(){
-    if(!eligibilityCache640||eligibilityCache640.owner!==state||eligibilityCache640.bankSize!==QUESTIONS.length||eligibilityCache640.completedSize!==(state.completed||[]).length||eligibilityCache640.answered!==state.answered){
-      eligibilityCache640={owner:state,bankSize:QUESTIONS.length,completedSize:(state.completed||[]).length,answered:state.answered,completed:new Set(state.completed||[]),firstPass:new Map(),concepts:new Map()};
+  window.DEEN_MEDIA_VERSION='5.6.0';
+
+  const SHAHADA_MEDIA = {
+    id:'audio_shahada_verified',
+    kind:'youtube_embed',
+    verified:true, // provenance verified to official publisher; NOT a religious expert approval flag.
+    remote:true,
+    publisher:'DiyanetTV',
+    title:'Kelime-i Şehadet - Sessiz - Sureler ve Dualar 2.Bölüm',
+    videoId:'i69jHL5nSUk',
+    sourcePage:'https://www.diyanet.tv/sessiz-sureler-ve-dualar/video/kelime-i-sehadet--sessiz--sureler-ve-dualar-2-bolum',
+    youtubePage:'https://www.youtube.com/watch?v=i69jHL5nSUk',
+    embedBase:'https://www.youtube-nocookie.com/embed/i69jHL5nSUk?rel=0&modestbranding=1&playsinline=1',
+    provenance:'official_publisher',
+    expertReviewed:false,
+    religiousReleaseReady:false
+  };
+
+  function mediaOnline(){
+    return typeof navigator==='undefined'||navigator.onLine!==false;
+  }
+  function syncAsset(){
+    const online=mediaOnline();
+    window.DEEN_AUDIO_ASSETS.audio_shahada_verified={
+      ...SHAHADA_MEDIA,
+      src:online?SHAHADA_MEDIA.embedBase:'',
+      online
+    };
+    return online;
+  }
+  syncAsset();
+  addEventListener?.('online',()=>{syncAsset();try{updateUI()}catch(e){}});
+  addEventListener?.('offline',()=>{syncAsset();try{updateUI()}catch(e){}});
+
+  function verifiedMediaPanel(q){
+    const p=document.createElement('div');
+    p.className='audio-panel deen-verified-media';
+    p.dataset.asset=q.asset_requirement||'audio_shahada_verified';
+    const asset=window.DEEN_AUDIO_ASSETS[q.asset_requirement]||window.DEEN_AUDIO_ASSETS.audio_shahada_verified;
+    const online=asset?.verified===true&&asset?.src;
+    p.innerHTML=`
+      <div class="deen-media-head">
+        <div>
+          <b>Kelime-i Şehadet · Resmî yayın kaynağı</b>
+          <small>DiyanetTV · Dinleyerek soruyu cevapla</small>
+        </div>
+        <span class="deen-media-badge">KAYNAK DOĞRULANDI</span>
+      </div>
+      ${online?`
+        <div class="deen-media-frame">
+          <iframe
+            src="${asset.embedBase}"
+            title="DiyanetTV — Kelime-i Şehadet"
+            loading="lazy"
+            allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture"
+            allowfullscreen
+            referrerpolicy="strict-origin-when-cross-origin"></iframe>
+        </div>
+      `:`
+        <div class="deen-media-offline">
+          <b>İnternet bağlantısı gerekiyor</b>
+          Bu aşamada yapay telaffuz kullanılmaz. Bağlantı geldiğinde resmî DiyanetTV kaydı kullanılabilir.
+        </div>
+      `}
+      <div class="deen-media-meta">
+        <small>Kaynak: DiyanetTV · resmî yayın provenance’ı doğrulandı.</small>
+        <a href="${asset.sourcePage}" target="_blank" rel="noopener noreferrer">DiyanetTV ↗</a>
+      </div>
+      <div class="deen-media-integrity">
+        Bu işaret “kaynağın resmî yayıncıya ait olduğunu” belirtir; dinî uzman incelemesinin tamamlandığı anlamına gelmez.
+      </div>`;
+    return p;
+  }
+
+  // Replace the generic <audio> renderer with the official embedded source.
+  renderAudioPanel=function(q,area){
+    const panel=verifiedMediaPanel(q);
+    area.append(panel);
+  };
+
+  // Ensure EVERY U03-S03 question shows the listening source, not only listening_* activity types.
+  function v560SyncVerifiedMedia(){
+    const q=session?.questions?.[session.index],area=$('answerArea');
+    if(!q||!area||q.asset_requirement!=='audio_shahada_verified')return;
+
+    // Remove stale pre-integration blocker copy, if an older layer inserted it.
+    [...area.querySelectorAll('.v5-muted')].forEach(el=>{
+      if(/Doğrulanmış ses kaydı henüz bağlı değil|Doğrulanmış medya kaynağı şu anda kullanılamıyor/i.test(el.textContent||''))el.remove();
+    });
+
+    let panel=area.querySelector('.deen-verified-media');
+    if(!panel){
+      panel=verifiedMediaPanel(q);
+      area.prepend(panel);
+    }else if(area.firstElementChild!==panel){
+      area.prepend(panel);
     }
-    return eligibilityCache640;
   }
-  const firstPassIds=u=>{const cache=eligibility640();if(!cache.firstPass.has(u))cache.firstPass.set(u,new Set(state.unitPedagogyMeta?.[u]?.firstPassSeenIds||[]));return cache.firstPass.get(u)};
-  const completedStages=()=>eligibility640().completed;
-  for(const event of ['deen:state-saving','deen:lesson-result','deen:question-graded'])document.addEventListener(event,clearEligibility640);
-  const now640=()=>Date.now();
-  function hash640(s){let h=2166136261>>>0;for(const c of String(s)){h^=c.charCodeAt(0);h=Math.imul(h,16777619)>>>0}return h>>>0}
-  function jitter640(id,salt=''){return (hash640(day()+'|'+salt+'|'+id)%1000)/1000}
-  function ensureAdaptive(s=state){
-    if(!s||typeof s!=='object')return s;
-    const a=s.adaptiveReviewMeta&&typeof s.adaptiveReviewMeta==='object'?s.adaptiveReviewMeta:{};
-    a.version=VERSION;
-    a.lastPlan=a.lastPlan&&typeof a.lastPlan==='object'?a.lastPlan:null;
-    a.lastResult=a.lastResult&&typeof a.lastResult==='object'?a.lastResult:null;
-    a.history=Array.isArray(a.history)?a.history.slice(-60):[];
-    a.sessions=finite640(a.sessions,0,0,1000000);
-    s.adaptiveReviewMeta=a;
-    s.adaptiveMasteryVersion=VERSION;
-    s.stateVersion=Math.max(STATE_VERSION,Number(s.stateVersion)||0);
-    return s;
-  }
-  function safe640(q){return !!q && !(typeof audioBlocked==='function'&&audioBlocked(q))&&!deenRetired(q)}
-  function hasPedagogyHistory640(u){const m=state.unitPedagogyMeta?.[u],fp=firstPassIds(u);return fp.size>0||Number(m?.firstPassStartedAt)>0||Number(m?.firstPassCompletedAt)>0}
-  function attempted640(q){return !!state.reviewSchedule?.[q.id]}
-  function completedFirstPass640(q){const u=qUnit(q);return firstPassIds(u).has(q.id)&&completedStages().has(q.stage_id)}
-  function learnedConceptSet640(u){
-    const cache=eligibility640();if(cache.concepts.has(u))return cache.concepts.get(u);
-    const set=new Set();
-    for(const q of QUESTIONS){
-      if(qUnit(q)!==u)continue;
-      if((attempted640(q)||completedFirstPass640(q))&&q.concept_id)set.add(q.concept_id);
+  document.addEventListener('deen:question-rendered',v560SyncVerifiedMedia);
+
+  // Kısım 1 Final remains fully self-contained/offline: remote-media questions stay out.
+  const V560_FINAL_ORIGINAL=chooseSectionFinal;
+  chooseSectionFinal=function(){
+    const selected=[],used=new Set(),unitCounts={U01:0,U02:0,U03:0,U04:0,U05:0},typeCounts={},conceptCounts={},weak=finalWeakConceptCounts();
+    const unitOf=q=>q.stage_id.slice(0,3);
+    const eligible=QUESTIONS.filter(q=>
+      FINAL_ALLOWED_TYPES.has(q.activity_type)&&
+      FINAL_UNIT_QUOTAS[unitOf(q)]&&
+      q.asset_requirement!=='audio_shahada_verified'&&
+      !audioBlocked(q)&&!deenRetired(q)
+    );
+    function add(q){
+      if(!q||used.has(q.id))return false;
+      const u=unitOf(q);if(unitCounts[u]>=FINAL_UNIT_QUOTAS[u])return false;
+      selected.push(q);used.add(q.id);unitCounts[u]++;
+      typeCounts[q.activity_type]=(typeCounts[q.activity_type]||0)+1;
+      conceptCounts[q.concept_id]=(conceptCounts[q.concept_id]||0)+1;
+      return true;
     }
-    cache.concepts.set(u,set);return set;
-  }
-  function allowed640(q){
-    if(!safe640(q))return false;
-    const u=qUnit(q);
-    // A merely assigned-but-abandoned question is not reviewable yet. It becomes learned after an answer
-    // or after its technical stage is actually completed. This prevents Smart Review from bypassing progression.
-    if(attempted640(q)||completedFirstPass640(q))return true;
-    if(!completedStages().has(q.stage_id))return false;
-    // Legacy saves without v6.3 first-pass metadata keep their old completed-stage review behavior.
-    if(!hasPedagogyHistory640(u))return true;
-    // In modern saves, a reserved variation may reinforce only a concept the learner has already met.
-    return !!q.concept_id&&learnedConceptSet640(u).has(q.concept_id);
-  }
-  function learned640(q){
-    if(!safe640(q))return false;
-    const u=qUnit(q);
-    if(attempted640(q)||completedFirstPass640(q))return true;
-    // Completed-stage fallback exists only for legacy saves that predate first-pass metadata.
-    return !hasPedagogyHistory640(u)&&completedStages().has(q.stage_id);
-  }
-  function conceptRows(unit=null){
-    const now=now640(),map=new Map();
-    for(const q of QUESTIONS){
-      const u=qUnit(q);if(unit&&u!==unit)continue;if(!learned640(q))continue;
-      const cid=q.concept_id||'uncategorized',key=u+'|'+cid;
-      let x=map.get(key);if(!x){x={key,unit:u,conceptId:cid,topic:q.topic||cid,questionIds:[],stageIds:new Set(),attemptedIds:new Set(),correct:0,wrong:0,recent:[],stabilities:[],due:0,mistakes:0,lastSeen:0};map.set(key,x)}
-      x.questionIds.push(q.id);x.stageIds.add(q.stage_id);
-      const r=state.reviewSchedule?.[q.id];
-      if(r){
-        const c=finite640(r.correctCount),w=finite640(r.wrongCount);x.correct+=c;x.wrong+=w;if(c+w>0)x.attemptedIds.add(q.id);
-        if(Array.isArray(r.recent))x.recent.push(...r.recent.slice(-5).map(v=>v?1:0));
-        const st=finite640(r.stability,0,0,60);if(c+w>0)x.stabilities.push(st);
-        if(Number(r.nextReview)>0&&Number(r.nextReview)<=now)x.due++;
-        x.lastSeen=Math.max(x.lastSeen,finite640(r.lastSeen));
+    for(const type of FINAL_REQUIRED_TYPES){
+      const cand=eligible.filter(q=>q.activity_type===type&&!used.has(q.id)&&unitCounts[unitOf(q)]<FINAL_UNIT_QUOTAS[unitOf(q)]);
+      add(weightedChoice(cand,x=>finalQuestionWeight(x,unitOf(x),typeCounts,conceptCounts,weak)));
+    }
+    for(const u of Object.keys(FINAL_UNIT_QUOTAS)){
+      while(unitCounts[u]<FINAL_UNIT_QUOTAS[u]){
+        const cand=eligible.filter(q=>unitOf(q)===u&&!used.has(q.id));
+        if(!add(weightedChoice(cand,x=>finalQuestionWeight(x,u,typeCounts,conceptCounts,weak))))break;
       }
-      if(state.mistakes?.includes(q.id))x.mistakes++;
     }
-    const out=[];
-    for(const x of map.values()){
-      const attempts=x.correct+x.wrong;
-      const acc=attempts?x.correct/attempts:0;
-      const recentAcc=x.recent.length?x.recent.reduce((a,b)=>a+b,0)/x.recent.length:acc;
-      const avgStability=x.stabilities.length?x.stabilities.reduce((a,b)=>a+b,0)/x.stabilities.length:0;
-      const stageScores=[...x.stageIds].map(id=>finite640(state.stageScores?.[id],0,0,100)).filter(v=>v>0);
-      const baseline=stageScores.length?stageScores.reduce((a,b)=>a+b,0)/stageScores.length/100:0;
-      const coverage=Math.min(1,x.attemptedIds.size/Math.max(1,Math.min(4,x.questionIds.length)));
-      const stability=Math.min(1,avgStability/7);
-      const duePenalty=x.attemptedIds.size?Math.min(1,x.due/x.attemptedIds.size):0;
-      const mistakePenalty=Math.min(1,x.mistakes/Math.max(1,x.questionIds.length));
-      let score;
-      if(attempts){score=100*(.43*recentAcc+.20*acc+.15*stability+.12*coverage+.10*baseline)-12*duePenalty-8*mistakePenalty}
-      else score=baseline*45;
-      score=Math.round(Math.max(0,Math.min(100,score)));
-      const band=score>=85&&coverage>=.5?'strong':score>=70?'stable':score>=50?'developing':'weak';
-      out.push({...x,stageIds:[...x.stageIds],attemptedIds:[...x.attemptedIds],attempts,accuracy:Math.round(acc*100),recentAccuracy:Math.round(recentAcc*100),avgStability:Number(avgStability.toFixed(2)),coverage:Number(coverage.toFixed(2)),score,band});
-    }
-    return out.sort((a,b)=>a.score-b.score||b.due-a.due||b.mistakes-a.mistakes||a.key.localeCompare(b.key));
-  }
-  function unitMastery(unit){
-    const rows=conceptRows(unit);if(!rows.length)return{unit,score:0,learnedConcepts:0,weak:0,due:0,strong:0};
-    const weights=rows.map(r=>Math.max(1,Math.min(4,r.questionIds.length))),den=weights.reduce((a,b)=>a+b,0);
-    const score=Math.round(rows.reduce((s,r,i)=>s+r.score*weights[i],0)/den);
-    return{unit,score,learnedConcepts:rows.length,weak:rows.filter(r=>r.band==='weak'||r.band==='developing').length,due:rows.reduce((a,r)=>a+r.due,0),strong:rows.filter(r=>r.band==='strong').length};
-  }
-  function globalMastery(){
-    const rows=[];for(let n=1;n<=U.length;n++){const u=unitMastery(unitId(n));if(u.learnedConcepts)rows.push(u)}
-    if(!rows.length)return{score:0,units:0,weak:0,due:0};
-    return{score:Math.round(rows.reduce((a,b)=>a+b.score,0)/rows.length),units:rows.length,weak:rows.reduce((a,b)=>a+b.weak,0),due:rows.reduce((a,b)=>a+b.due,0)};
-  }
-  function questionSignals(q,conceptMap){
-    const r=state.reviewSchedule?.[q.id],c=conceptMap.get(qUnit(q)+'|'+(q.concept_id||'uncategorized'));
-    const u=qUnit(q),fp=firstPassIds(u),now=now640(),due=!!(r&&Number(r.nextReview)>0&&Number(r.nextReview)<=now),mistake=!!state.mistakes?.includes(q.id),recentWrong=!!r?.recent?.slice?.(-3).some(v=>!v),stability=finite640(r?.stability,0,0,60),reserved=hasPedagogyHistory640(u)&&!r&&!fp.has(q.id)&&completedStages().has(q.stage_id),overdueDays=due?Math.min(14,Math.max(0,(now-Number(r.nextReview||now))/DAY640)):0;
-    return{due,mistake,recentWrong,stability,reserved,overdueDays,conceptScore:c?.score??45,conceptBand:c?.band||'weak'};
-  }
-  function reason640(sig){
-    if(sig.mistake)return'Önceki yanlış';
-    if(sig.due)return'Tekrar zamanı';
-    if(sig.conceptScore<50)return'Zayıf kavram';
-    if(sig.recentWrong)return'Son cevaplarda zorlandı';
-    if(sig.stability>0&&sig.stability<2)return'Hafıza gücü düşük';
-    if(sig.reserved)return'Yeni soru varyasyonu';
-    return'Karma pekiştirme';
-  }
-  function candidateScore(q,sig,mode,unit){
-    let s=jitter640(q.id,mode+'|'+(unit||'all'))*.18;
-    if(sig.mistake)s+=8.5;
-    if(sig.due)s+=7.2+Math.min(3,sig.overdueDays*.35);
-    if(sig.recentWrong)s+=3.4;
-    s+=Math.max(0,(75-sig.conceptScore)/10);
-    if(sig.stability>0)s+=Math.max(0,2.6-Math.min(2.6,sig.stability/2.5));
-    if(q.cognitive_level==='recall')s+=1.0;if(q.cognitive_level==='application')s+=.75;
-    if(q.difficulty==='medium')s+=.35;if(q.difficulty==='hard')s+=.2;
-    if(sig.reserved)s+=(mode==='smart'||mode==='quick'||mode==='weak')?1.15:-5;
-    return s;
-  }
-  function repairTypes(selected,candidates,target,maxReserved){
-    const typeCount=arr=>new Set(arr.map(x=>x.q.activity_type)).size;
-    const available=[...new Set(candidates.map(x=>x.q.activity_type))];
-    const goal=Math.min(3,target,available.length);if(typeCount(selected)>=goal)return selected;
-    const selectedIds=new Set(selected.map(x=>x.q.id));
-    for(const t of available){
-      if(typeCount(selected)>=goal)break;if(selected.some(x=>x.q.activity_type===t))continue;
-      const add=candidates.find(x=>x.q.activity_type===t&&!selectedIds.has(x.q.id)&&(!x.sig.reserved||selected.filter(z=>z.sig.reserved).length<maxReserved));if(!add)continue;
-      let idx=-1,best=Infinity;
-      for(let i=selected.length-1;i>=0;i--){const x=selected[i];if(x.sig.mistake||x.sig.due)continue;const count=selected.filter(z=>z.q.activity_type===x.q.activity_type).length;if(count>1&&x.score<best){best=x.score;idx=i}}
-      if(idx>=0){selectedIds.delete(selected[idx].q.id);selected[idx]=add;selectedIds.add(add.q.id)}
-    }
-    return selected;
-  }
-  function plan(mode='smart',unit=null,target=null){
-    if(typeof mode!=='string')mode='smart';
-    const size=Math.max(1,Math.min(10,Number(target)||(mode==='quick'?5:7))),concepts=conceptRows(unit),cmap=new Map(concepts.map(c=>[c.key,c]));
-    let qs=QUESTIONS.filter(q=>allowed640(q)&&(!unit||qUnit(q)===unit));
-    const now=now640();
-    if(mode==='mistakes')qs=qs.filter(q=>state.mistakes?.includes(q.id));
-    if(mode==='due')qs=qs.filter(q=>Number(state.reviewSchedule?.[q.id]?.nextReview)>0&&Number(state.reviewSchedule[q.id].nextReview)<=now);
-    if(mode==='weak')qs=qs.filter(q=>(cmap.get(qUnit(q)+'|'+(q.concept_id||'uncategorized'))?.score??45)<60);
-    const rows=qs.map(q=>{const sig=questionSignals(q,cmap);return{q,sig,score:candidateScore(q,sig,mode,unit),reason:reason640(sig)}}).sort((a,b)=>b.score-a.score||a.q.id.localeCompare(b.q.id));
-    const maxReserved=(mode==='smart'?2:mode==='quick'||mode==='weak'?1:0),selected=[],ids=new Set(),conceptCounts={},typeCounts={},variants=new Set();
-    const take=x=>{if(!x||ids.has(x.q.id))return false;const cid=x.q.concept_id||'uncategorized',t=x.q.activity_type||'unknown',v=x.q.variant_group_id||'';if((conceptCounts[cid]||0)>=2)return false;if((typeCounts[t]||0)>=2&&selected.length>=3)return false;if(v&&variants.has(v))return false;if(x.sig.reserved&&selected.filter(z=>z.sig.reserved).length>=maxReserved)return false;selected.push(x);ids.add(x.q.id);conceptCounts[cid]=(conceptCounts[cid]||0)+1;typeCounts[t]=(typeCounts[t]||0)+1;if(v)variants.add(v);return true};
-    // Anchor the plan in due items, mistakes and the weakest learned concepts before general filling.
-    take(rows.find(x=>x.sig.due));
-    take(rows.find(x=>x.sig.mistake&&!ids.has(x.q.id)));
-    const weakKeys=concepts.filter(c=>c.score<60).slice(0,4).map(c=>c.key);
-    for(const key of weakKeys){if(selected.length>=size)break;take(rows.find(x=>(qUnit(x.q)+'|'+(x.q.concept_id||'uncategorized'))===key&&!ids.has(x.q.id)))}
-    for(const x of rows){if(selected.length>=size)break;take(x)}
-    // Relax only type/variant constraints if the filtered mode has too few candidates; never relax future-stage or reserved caps.
-    for(const x of rows){if(selected.length>=size)break;if(ids.has(x.q.id)||x.sig.reserved&&selected.filter(z=>z.sig.reserved).length>=maxReserved)continue;const cid=x.q.concept_id||'uncategorized';if((conceptCounts[cid]||0)>=3)continue;selected.push(x);ids.add(x.q.id);conceptCounts[cid]=(conceptCounts[cid]||0)+1}
-    repairTypes(selected,rows,size,maxReserved);
-    const final=selected.slice(0,size),summary={mode,unit,target:size,count:final.length,due:final.filter(x=>x.sig.due).length,mistakes:final.filter(x=>x.sig.mistake).length,reserved:final.filter(x=>x.sig.reserved).length,concepts:new Set(final.map(x=>x.q.concept_id)).size,activityTypes:new Set(final.map(x=>x.q.activity_type)).size,weakConcepts:concepts.filter(c=>c.score<60).length};
-    return{version:VERSION,createdAt:now640(),summary,questions:final.map(x=>({...x.q,_adaptive:{score:Number(x.score.toFixed(2)),reason:x.reason,signals:x.sig}}))};
-  }
-  function rememberPlan(p){
-    ensureAdaptive();const a=state.adaptiveReviewMeta,compact={at:p.createdAt,status:'started',mode:p.summary.mode,unit:p.summary.unit,count:p.summary.count,due:p.summary.due,mistakes:p.summary.mistakes,reserved:p.summary.reserved,concepts:p.summary.concepts,activityTypes:p.summary.activityTypes,ids:p.questions.map(q=>q.id)};a.lastPlan=compact;a.history=[...a.history,compact].slice(-60);a.sessions=finite640(a.sessions)+1;
-  }
-  const BASE_START_REVIEW=window.startSmartReview;
-  window.startSmartReview=function(mode='smart',unit=null){
-    if(typeof mode!=='string')mode='smart';ensureAdaptive();
-    const p=plan(mode,unit,mode==='quick'?5:7);
-    if(!p.questions.length){
-      if(typeof BASE_START_REVIEW==='function')return BASE_START_REVIEW(mode,unit);
-      sheet('Tekrar listen hazır değil','<p>Bu listede henüz soru yok. Yeni bir ders tamamladığında tekrar planın oluşur.</p>'+primary('Öğrenmeye dön',"closeSheet();navigate('learnScreen')"));return;
-    }
-    if(window.DEEN_APP_LOCALE?.get?.()==='ar'){const translated=window.DEEN_ARABIC_PILOT?.translateBatch?.(p.questions);if(!translated)return;p.questions=translated}
-    refillEnergy();const cost=mode==='quick'?0:3;if(!state.premium&&state.energy<cost){showEnergy();return}if(!state.premium)state.energy-=cost;
-    state.lastReviewIds=p.questions.map(q=>q.id);rememberPlan(p);
-    const before=unit?unitMastery(unit):globalMastery();
-    session={stage:{id:'SMART',title:mode==='quick'?'Hızlı Tekrar':'Adaptif Akıllı Tekrar',xp:45,energy:cost},questions:p.questions,index:0,correct:0,combo:0,bestCombo:0,review:true,adaptiveReview:true,adaptiveMode:mode,adaptiveUnit:unit,adaptivePlan:clone640(p.summary),adaptiveMasteryBefore:clone640(before),startedAt:Date.now(),v5responses:[],lessonComposer:{version:VERSION,mode:'adaptive-review'}};
-    openQuiz();saveState();updateUI();
+    return shuffle(selected).slice(0,20);
   };
-  function weakLabel(c){return c?.score<50?'Öncelikli':c?.score<70?'Gelişiyor':'Dengeli'}
-  function planCardHtml(p){
-    const concepts=conceptRows().slice(0,5),chips=concepts.map(c=>`<span class="v640-concept-chip ${c.due?'due':c.score<60?'weak':''}">${esc(c.topic)} · %${c.score}</span>`).join('');
-    const action=p.summary.count?primary('ADAPTİF TEKRARI BAŞLAT · '+p.summary.count+' SORU',"startSmartReview('smart')"):'<button class="v5-primary" type="button" disabled>İLK DERSİ TAMAMLA</button>';
-    return `<div class="v640-memory-card"><div class="top"><div><div class="eyebrow">ADAPTIVE MEMORY ENGINE · v6.4</div><h2>Bugünkü hafıza planın</h2><p>${p.summary.count?(p.summary.due?'Vadesi gelen bilgiler önce geliyor.':'Vadesi gelen soru yok; plan zayıf kavramlar ve kontrollü varyasyonlarla dengeleniyor.'):'İlk mini dersini tamamladığında kişisel tekrar planın burada oluşacak.'}</p></div><div class="v640-plan-count"><div><b>${p.summary.count}</b><small>SORU</small></div></div></div><div class="v640-plan-metrics"><div><b>${p.summary.due}</b><small>VADESİ GELEN</small></div><div><b>${p.summary.mistakes}</b><small>YANLIŞ ÖNCELİĞİ</small></div><div><b>${p.summary.activityTypes}</b><small>ETKİNLİK TÜRÜ</small></div></div><div class="v640-concepts">${chips||'<span class="v640-concept-chip">İlk dersinden sonra kişiselleşir</span>'}</div>${action}</div>`;
-  }
-  const BASE_REVIEW_VIEW=window.reviewView;
-  window.reviewView=function(){
-    ensureAdaptive();const p=plan('smart',null,7),due=Object.values(state.reviewSchedule||{}).filter(r=>Number(r.nextReview)>0&&Number(r.nextReview)<=now640()).length,concepts=conceptRows(),weak=concepts.filter(c=>c.score<60),unitCards=[];
-    for(let n=1;n<=U.length;n++){const u=unitId(n),m=unitMastery(u);if(!m.learnedConcepts)continue;unitCards.push(`<button class="v640-unit-card" onclick="startSmartReview('smart','${u}')"><div class="row"><b>${esc(U[n-1]||('Ünite '+n))}</b><span class="score">%${m.score}</span></div>${bar(m.score)}<small>${m.learnedConcepts} öğrenilmiş kavram · ${m.weak} güçlendirilecek · ${m.due} vadesi gelen</small></button>`)}
-    const weakRows=weak.slice(0,5).map(c=>`<div class="v640-weak-row"><div class="row"><b>${esc(c.topic)}</b><span>%${c.score}</span></div><small>${esc(U[Number(c.unit.slice(1))-1]||c.unit)} · ${weakLabel(c)}${c.due?' · '+c.due+' tekrar bekliyor':''}</small></div>`).join('');
-    $('reviewScreenBody').innerHTML=heading('HATIRLA · PEKİŞTİR','Unutmaya göre çalışan tekrar.','Plan, geçmiş cevapların ve tekrar zamanlarınla otomatik değişir.')+planCardHtml(p)+`<div class="v5-tilegrid">`+[['mistakes','Yanlışların',state.mistakes.length+' soru','review'],['weak','Zayıf Kavramlar',weak.length+' kavram · 3 enerji','bulb'],['quick','Hızlı Tekrar','5 soru · Ücretsiz','book'],['due','Vadesi Gelen',due+' soru','review']].map(([mode,title,desc,icon])=>`<button onclick="startSmartReview('${mode}')"><span>${SVG[icon]}</span><b>${title}</b><small>${desc}</small></button>`).join('')+`</div><h2 class="v5-section-label">Öğrenme hafızası</h2>${weakRows?`<div class="v640-weak-list">${weakRows}</div>`:'<p class="v5-muted">Henüz yeterli cevap geçmişi yok. Birkaç ders sonra zayıf kavramlar burada görünür.</p>'}<h2 class="v5-section-label">Ünite bazında</h2>${unitCards.join('')||'<p class="v5-muted">İlk üniteni oynadıkça burada kişisel hafıza skoru oluşur.</p>'}<p class="v5-muted">Bu skor yalnız öğrenme ve hatırlama performansını yönetir; dinî yeterlilik veya ibadet değeri değildir.</p>`;
+
+  window.DEEN_VERIFIED_MEDIA={
+    metadata:()=>({...SHAHADA_MEDIA,src:window.DEEN_AUDIO_ASSETS.audio_shahada_verified?.src||''}),
+    online:()=>mediaOnline(),
+    sync:()=>syncAsset(),
+    isReady:()=>!audioBlocked(QUESTIONS.find(q=>q.asset_requirement==='audio_shahada_verified')),
+    officialSource:SHAHADA_MEDIA.sourcePage,
+    youtubeSource:SHAHADA_MEDIA.youtubePage
   };
-  document.addEventListener('deen:return-card-rendered',()=>{
-    try{const host=$('v5Return'),p=plan('smart',null,7);if(host&&p.summary.count&&conceptRows().length){host.querySelector('.v640-return-hint')?.remove();const x=document.createElement('div');x.className='v640-return-hint';x.innerHTML=`<b>Hafıza planı:</b> ${p.summary.due} vadesi gelen · ${p.summary.mistakes} yanlış önceliği · ${p.summary.concepts} kavram`;host.append(x)}}catch(e){}
-  });
-  let v641PendingResult=null;
-  document.addEventListener('deen:lesson-result-before',e=>{
-    const s=e?.detail?.session;
-    v641PendingResult=s?.adaptiveReview?{
-      session:s,
-      unit:s.adaptiveUnit,
-      before:clone640(s.adaptiveMasteryBefore),
-      plan:clone640(s.adaptivePlan),
-      total:s.questions?.length||0
-    }:null;
-  });
-  document.addEventListener('deen:lesson-result',()=>{
-    const snap=v641PendingResult;v641PendingResult=null;
-    if(!snap)return;
-    try{
-      const s=snap.session;
-      const after=snap.unit?unitMastery(snap.unit):globalMastery();
-      const beforeScore=Number(snap.before?.score)||0;
-      const delta=after.score-beforeScore;
-      const host=$('v5ResultExtra');
-      ensureAdaptive();
-      const result={
-        at:Date.now(),
-        mode:snap.plan?.mode||'smart',
-        unit:snap.unit||null,
-        correct:Number(s?.correct)||0,
-        total:snap.total,
-        pct:snap.total?Math.round((Number(s?.correct)||0)/snap.total*100):0,
-        masteryBefore:beforeScore,
-        masteryAfter:after.score,
-        masteryDelta:delta,
-        ids:[...(state.lastReviewIds||[])]
+
+  try{updateUI()}catch(e){}
+})();
+</script>
+
+
+<script id="deen-v570-release-hardening">
+/* DEEN v5.7.0 RC
+   Release hardening only. No Learning Path redesign and no religious-content edits. */
+(() => {
+  window.DEEN_RELEASE_VERSION='6.0.0-section3';
+
+  const PRIMARY_KEY='deen_v4_1_state';
+  const LAST_GOOD_KEY='deen_v57_last_good_state';
+  const BEFORE_IMPORT_KEY='deen_v57_before_import';
+  const MAX_BACKUP_BYTES=2_000_000;
+  // New units (U16-U30, assets/learn/units-plus.js) register after the boot-time sanitize; their progress is kept too.
+  const baseStageIds=new Set(STAGES.map(s=>s.id)),PLUS_STAGE_ID=/^U(?:1[6-9]|2[0-9]|30)-S0[1-7]$/;
+  const validStageIds={has:id=>baseStageIds.has(id)||PLUS_STAGE_ID.test(id)};
+  // Question packs (e.g. the U01 pilot) register after this layer and after the boot-time sanitize,
+  // so a snapshot Set would silently wipe their mistakes and spaced-review history on every save.
+  const QUESTION_ID_PATTERN=/^DEEN-U(?:0[1-9]|1[0-9]|2[0-9]|30)-S\d{2}-[A-Z0-9-]{1,24}$/;
+  let questionIdCache=null,questionIdCount=-1;
+  const validQuestionIds={has(id){
+    if(QUESTION_ID_PATTERN.test(id))return true;
+    if(questionIdCount!==QUESTIONS.length){questionIdCache=new Set(QUESTIONS.map(q=>q.id));questionIdCount=QUESTIONS.length}
+    return questionIdCache.has(id);
+  }};
+
+  function finite(n,fallback=0,min=-Infinity,max=Infinity){
+    n=Number(n);return Number.isFinite(n)?Math.max(min,Math.min(max,n)):fallback;
+  }
+  function uniqueValid(arr,set,cap=5000){
+    if(!Array.isArray(arr))return[];
+    return [...new Set(arr.filter(x=>typeof x==='string'&&set.has(x)))].slice(0,cap);
+  }
+  function safeObj(x){return x&&typeof x==='object'&&!Array.isArray(x)?x:{}}
+
+  function sanitizeState(s){
+    s=safeObj(s);
+    s.completed=uniqueValid(s.completed,validStageIds,210);
+    s.mistakes=uniqueValid(s.mistakes,validQuestionIds,1000);
+    s.energy=finite(s.energy,30,0,30);
+    s.xp=finite(s.xp,0,0,100_000_000);
+    s.streak=finite(s.streak,0,0,100_000);
+    s.currency=finite(s.currency,0,0,100_000_000);
+    s.dailyGoal=[1,2,3].includes(Number(s.dailyGoal))?Number(s.dailyGoal):2;
+    s.minutes=[5,10,15].includes(Number(s.minutes))?Number(s.minutes):10;
+
+    const scores={};
+    for(const[id,v]of Object.entries(safeObj(s.stageScores))){
+      if(validStageIds.has(id))scores[id]=finite(v,0,0,100);
+    }
+    s.stageScores=scores;
+
+    const attempts={};
+    for(const[k,v]of Object.entries(safeObj(s.stageAttempts))){
+      if(/^\d{4}-\d{2}-\d{2}:U\d{2}-S\d{2}$/.test(k)||/^\d{4}-\d{2}-\d{2}:SMART$/.test(k)){
+        attempts[k]=finite(v,0,0,1000);
+      }
+    }
+    s.stageAttempts=attempts;
+
+    const review={};
+    for(const[id,r0]of Object.entries(safeObj(s.reviewSchedule))){
+      if(!validQuestionIds.has(id))continue;
+      const r=safeObj(r0);
+      const lastSeen=finite(r.lastSeen,0,0,Number.MAX_SAFE_INTEGER);
+      const nextReview=finite(r.nextReview,0,0,Number.MAX_SAFE_INTEGER);
+      const inferredStability=(lastSeen&&nextReview>lastSeen)?Math.max(0,Math.min(60,(nextReview-lastSeen)/DAY)):0;
+      review[id]={
+        lastSeen,
+        nextReview,
+        correctCount:finite(r.correctCount,0,0,100000),
+        wrongCount:finite(r.wrongCount,0,0,100000),
+        stability:finite(r.stability,inferredStability,0,60),
+        recent:Array.isArray(r.recent)?r.recent.slice(-10).map(x=>x?1:0):[]
       };
-      state.adaptiveReviewMeta.lastResult=result;
-      const h=state.adaptiveReviewMeta.history;
-      if(Array.isArray(h)&&h.length){
-        const last=h[h.length-1];
-        if(last&&last.status==='started'&&JSON.stringify(last.ids||[])===JSON.stringify(result.ids)){
-          Object.assign(last,{status:'completed',correct:result.correct,total:result.total,pct:result.pct,masteryBefore:result.masteryBefore,masteryAfter:result.masteryAfter,masteryDelta:result.masteryDelta,completedAt:result.at});
-        }
-      }
-      if(host){
-        host.querySelector('.v640-result')?.remove();
-        const box=document.createElement('div');
-        box.className='v640-result';
-        box.innerHTML=`<div class="row"><b>Adaptif hafıza özeti</b><span>${delta>0?'+':''}${delta} puan</span></div><p>${snap.plan?.due||0} vadesi gelen · ${snap.plan?.mistakes||0} yanlış önceliği · ${snap.plan?.activityTypes||0} etkinlik türü işlendi. Sonraki plan yeni cevaplarına göre yeniden hesaplanacak.</p>`;
-        host.append(box);
-      }
-      saveState();
-    }catch(e){console.warn('V6.4.1 result mastery',e)}
-  });
-  const BASE_MIGRATE_640=typeof migrate==='function'?migrate:null;
-  if(BASE_MIGRATE_640)migrate=function(...args){const s=BASE_MIGRATE_640.apply(this,args);return ensureAdaptive(s)};
-  document.addEventListener('deen:state-saving',()=>{ensureAdaptive()});
-  function futureLeakage(ids){
-    const bad=[];for(const id of ids||[]){const q=QMAP?.get?.(id)||QUESTIONS.find(x=>x.id===id);if(!q||!allowed640(q))bad.push(id)}return bad;
-  }
-  window.DEEN_ADAPTIVE={version:VERSION,stateVersion:STATE_VERSION,concepts:(u=null)=>clone640(conceptRows(u)),unit:u=>clone640(unitMastery(u)),global:()=>clone640(globalMastery()),plan:(mode='smart',u=null,target=null)=>clone640(plan(mode,u,target)),eligible:(u=null)=>QUESTIONS.filter(q=>allowed640(q)&&(!u||qUnit(q)===u)).map(q=>q.id),start:(mode='smart',u=null)=>startSmartReview(mode,u),futureLeakage};
-  window.DEEN_ADAPTIVE_QA={version:VERSION,conceptCount:(u=null)=>conceptRows(u).length,plan:(mode='smart',u=null,target=null)=>{const p=plan(mode,u,target);return{summary:p.summary,ids:p.questions.map(q=>q.id),types:p.questions.map(q=>q.activity_type),concepts:p.questions.map(q=>q.concept_id),reasons:p.questions.map(q=>q._adaptive.reason),reservedConcepts:p.questions.filter(q=>q._adaptive.signals.reserved).map(q=>q.concept_id),leakage:futureLeakage(p.questions.map(q=>q.id))}},unit:u=>clone640(unitMastery(u)),state:()=>clone640(state.adaptiveReviewMeta),canReview:id=>{const q=QMAP?.get?.(id)||QUESTIONS.find(x=>x.id===id);return !!q&&allowed640(q)},learnedConcepts:u=>[...learnedConceptSet640(u)]};
-  ensureAdaptive();saveState();setTimeout(()=>{try{updateUI()}catch(e){console.warn('V6.4.1 init',e)}},80);
-})();
-</script>
-
-
-
-<style id="deen-v650-daily-journey-css">
-/* DEEN v6.5.1 — Daily Journey / retention game loop. Learning is gamified; worship is not. */
-.v650-journey{padding:20px 18px 17px!important;background:
-  radial-gradient(circle at 88% 5%,rgba(225,197,137,.13),transparent 29%),
-  linear-gradient(145deg,rgba(18,58,66,.98),rgba(10,37,47,.99))!important;border-color:#3f6870!important}
-.v650-journey .v650-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
-.v650-journey .v650-head .v5-kicker{color:#b8eadf}
-.v650-plan-badge{flex:0 0 auto;min-width:58px;height:36px;padding:0 10px;border:1px solid rgba(226,201,145,.27);border-radius:999px;background:rgba(48,42,27,.58);color:#f2dca5;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:900;letter-spacing:.75px}
-.v650-journey h1{font-size:29px!important;line-height:1.08!important;margin:10px 0 9px!important}
-.v650-journey>p{font-size:13px!important;line-height:1.48!important;margin:0 0 15px!important;color:#c9dbdd!important}
-.v650-steps{display:grid;gap:7px;margin:5px 0 14px;grid-template-columns:repeat(var(--v650-count,3),minmax(0,1fr))}
-.v650-step{position:relative;min-width:0;border:1px solid #34545d;border-radius:15px;background:rgba(8,31,40,.78);padding:10px 7px 9px;text-align:center;overflow:hidden}
-.v650-step:before{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;background:#29454e}
-.v650-step.done{border-color:#477970;background:rgba(14,56,53,.75)}
-.v650-step.done:before{background:#75d8bd}
-.v650-step.current{border-color:#7edbc4;box-shadow:0 0 0 1px rgba(126,219,196,.12),0 8px 22px rgba(0,0,0,.12)}
-.v650-step.current:before{background:linear-gradient(90deg,#7edbc4,#ddc88d)}
-.v650-step i{width:25px;height:25px;margin:0 auto 6px;border-radius:9px;border:1px solid #47626a;background:#102e38;display:grid;place-items:center;color:#a9bdc1;font-style:normal;font-size:10px;font-weight:900}
-.v650-step.done i{background:#1c554c;border-color:#65a997;color:#bff2e2}
-.v650-step.current i{background:#8cddc6;border-color:#a9ead7;color:#0a302a}
-.v650-step b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:9.5px;line-height:1.2;color:#eef5f2}
-.v650-step small{display:block;margin-top:3px;font-size:7.5px!important;line-height:1.2;color:#829da2}
-.v650-journey .v5-primary{margin-top:0}
-.v650-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:11px;color:#8eaaae;font-size:9px;line-height:1.3}
-.v650-foot b{color:#cfddd9;font-weight:800}
-.v650-soft{margin-top:8px;padding-top:8px;border-top:1px solid rgba(76,107,115,.35);font-size:8.5px;color:#80999e;line-height:1.4}
-.v650-result-loop{margin-top:10px;border:1px solid #35545d;border-radius:16px;background:linear-gradient(180deg,rgba(11,39,48,.92),rgba(8,29,37,.96));padding:11px 12px}
-.v650-result-loop .row{display:flex;align-items:center;justify-content:space-between;gap:10px}.v650-result-loop b{font-size:11px;color:#e8f1ed}.v650-result-loop span{font-size:10px;color:#9ee2ce;font-weight:900}
-.v650-result-loop p{margin:5px 0 0;font-size:9px;line-height:1.4;color:#91a9ad}
-.v650-mini-track{display:flex;gap:4px;margin-top:8px}.v650-mini-track i{height:4px;border-radius:99px;background:#27454d;flex:1}.v650-mini-track i.done{background:#75d8bd}.v650-mini-track i.current{background:#d8c37e}
-.v650-journey.v650-complete{border-color:#756a48!important;background:radial-gradient(circle at 85% 10%,rgba(235,209,141,.17),transparent 30%),linear-gradient(145deg,rgba(38,47,43,.98),rgba(10,37,47,.99))!important}
-.v650-journey.v650-complete .v650-plan-badge{color:#ffe6a9;border-color:#76673d;background:rgba(73,57,26,.52)}
-@media(max-width:390px){.v650-journey{padding:17px 14px 15px!important}.v650-journey h1{font-size:26px!important}.v650-step{padding:9px 5px 8px}.v650-step b{font-size:8.5px}.v650-step small{font-size:7px!important}.v650-step i{width:23px;height:23px}.v650-foot{font-size:8px}}
-@media(prefers-reduced-motion:reduce){.v650-step,.v650-step:before{transition:none!important;animation:none!important}}
-</style>
-<script id="deen-v650-daily-journey-js">
-(() => {
-  if(window.__deenV650DailyJourneyApplied)return;
-  window.__deenV650DailyJourneyApplied=true;
-  const VERSION='6.5.1',STATE_VERSION=13;
-  window.DEEN_DAILY_JOURNEY_VERSION=VERSION;
-  window.DEEN_RELEASE_VERSION=VERSION;
-  document.title='DEEN v6.5.1 — Günlük Yolculuk';
-
-  const safeObj=x=>x&&typeof x==='object'&&!Array.isArray(x)?x:{};
-  const finite=(n,f=0,min=0,max=1e9)=>{n=Number(n);return Number.isFinite(n)?Math.max(min,Math.min(max,n)):f};
-  const clone650=x=>{try{return JSON.parse(JSON.stringify(x))}catch(e){return x}};
-  function ensureJourney(s=state){
-    const j={version:VERSION,days:{},claimedDates:[],history:[],...safeObj(s.dailyJourneyMeta)};
-    j.days=safeObj(j.days);
-    j.claimedDates=Array.isArray(j.claimedDates)?[...new Set(j.claimedDates.filter(x=>/^\d{4}-\d{2}-\d{2}$/.test(x)))].slice(-120):[];
-    j.history=Array.isArray(j.history)?j.history.filter(x=>x&&typeof x==='object').slice(-120):[];
-    const keys=Object.keys(j.days).filter(x=>/^\d{4}-\d{2}-\d{2}$/.test(x)).sort().slice(-120),clean={};
-    for(const k of keys){const r=safeObj(j.days[k]);clean[k]={createdAt:finite(r.createdAt,Date.now()),claimed:!!r.claimed,claimedAt:finite(r.claimedAt,0),xpReward:finite(r.xpReward,10,0,100),sparklesReward:finite(r.sparklesReward,3,0,100),warmupFirst:!!r.warmupFirst};}
-    j.days=clean;j.version=VERSION;s.dailyJourneyMeta=j;s.dailyJourneyVersion=VERSION;s.stateVersion=Math.max(STATE_VERSION,Number(s.stateVersion)||0);return s;
-  }
-  function rec(date=day()){ensureJourney();return state.dailyJourneyMeta.days[date]??=( {createdAt:Date.now(),claimed:false,claimedAt:0,xpReward:10,sparklesReward:3,warmupFirst:false} )}
-  function todayHistory(date=day()){return (state.history||[]).filter(h=>h&&h.date===date)}
-  function progressionKeys(date=day()){
-    const set=new Set();for(const h of todayHistory(date)){if(h.review)continue;const k=h.macroStage?`${h.macroStage}:${h.macroLesson||1}`:(h.stage||'learning');set.add(k)}return [...set]
-  }
-  function reviewSessions(date=day()){return todayHistory(date).filter(h=>!!h.review)}
-  function dueCount(){
-    try{const eligible=new Set(window.DEEN_ADAPTIVE?.eligible?.()||[]),now=Date.now();return Object.entries(state.reviewSchedule||{}).filter(([id,r])=>eligible.has(id)&&Number(r?.nextReview)>0&&Number(r.nextReview)<=now).length}catch(e){return 0}
-  }
-  function reviewPlanCount(){try{return Number(window.DEEN_ADAPTIVE?.plan?.('quick',null,5)?.summary?.count)||0}catch(e){return 0}}
-  function pendingFinal(){
-    try{if(typeof finalUnlocked==='function'&&finalUnlocked()&&!state.sectionFinal?.completed)return{kind:'final',title:'Temeller Ustalığı',detail:'Kısım 1 finali · 20 soru',action:'startSectionFinal()'}}catch(e){}
-    try{if(typeof final2Unlocked==='function'&&final2Unlocked()&&!state.section2Final?.completed)return{kind:'final',title:'İman Ustalığı',detail:'Kısım 2 finali · 25 soru',action:'startSection2Final()'}}catch(e){}
-    try{if(window.DEEN_SECTION3?.finalUnlocked?.()&&!state.section3Final?.completed)return{kind:'final',title:'İbadet Temelleri Ustalığı',detail:'Kısım 3 finali · 25 soru',action:'startSection3Final()'}}catch(e){}
-    return null;
-  }
-  function currentLearning(){
-    const d=window.DEEN_FIVE_STAGE?.current?.();if(d){const m=window.DEEN_FIVE_STAGE.meta(d.id)||{};return{kind:'lesson',title:d.title,detail:`${d.role} · Mini ders ${Math.min(d.lessons,(Number(m.completedLessons)||0)+1)}/${d.lessons}`,action:`startMacroStage('${d.id}')`,macroId:d.id,role:d.role}}
-    return pendingFinal();
-  }
-  function status(date=day()){
-    ensureJourney();const r=rec(date),prog=progressionKeys(date),reviews=reviewSessions(date),next=currentLearning();
-    const requested=Math.max(1,Math.min(3,Number(state.dailyGoal)||2));
-    const courseHasLearning=!!next;
-    const lessonTarget=courseHasLearning?requested:0;
-    const lessons=Math.min(prog.length,lessonTarget),reviewDone=reviews.length>0,due=dueCount();
-    if(!r.warmupFirst&&prog.length===0&&reviews.length===0&&due>=8){r.warmupFirst=true}
-    const complete=lessons>=lessonTarget&&reviewDone;
-    const total=lessonTarget+1,done=lessons+(reviewDone?1:0);
-    return{date,lessonTarget,lessons,progressionUnique:prog.length,reviewDone,reviewSessions:reviews.length,due,reviewAvailable:reviewPlanCount()>0,nextLearning:next,warmupFirst:r.warmupFirst,complete,total,done,claimed:r.claimed,reward:{xp:r.xpReward,sparkles:r.sparklesReward}};
-  }
-  function steps(st=status()){
-    const a=[];for(let i=1;i<=st.lessonTarget;i++)a.push({key:'lesson'+i,type:'lesson',label:'Ders '+i,small:'Yeni ilerleme',done:st.lessons>=i});
-    const review={key:'review',type:'review',label:'Hatırla',small:'5 soru',done:st.reviewDone};
-    const ordered=st.warmupFirst?[review,...a]:[...a,review];let currentSet=false;
-    for(const x of ordered){x.current=!x.done&&!currentSet;if(x.current)currentSet=true}
-    return ordered;
-  }
-  function nextAction(st=status()){
-    const ss=steps(st),cur=ss.find(x=>x.current);
-    if(!cur)return{kind:'done',label:'ÖĞRENME YOLUNA DÖN',action:"navigate('learnScreen')",title:'Bugünün yolculuğu tamamlandı.',detail:'Bugün için zorunlu bir adım kalmadı. Daha fazlası tamamen isteğe bağlı.'};
-    if(cur.type==='review'){
-      if(st.reviewAvailable)return{kind:'review',label:st.warmupFirst&&!st.lessons?'5 SORULUK ISINMA':'5 SORULUK HATIRLAMA',action:"startSmartReview('quick')",title:st.warmupFirst&&!st.lessons?'Önce hafızanı ısıt.':'Şimdi bilgiyi sabitle.',detail:st.due?`${st.due} tekrar vadesi geldi; kısa plan en önemlileri seçer.`:'5 soruluk adaptif tekrar, bugünkü öğrenmeyi hafızada tutmaya yardım eder.'};
-      if(st.nextLearning)return{kind:'lesson',label:'DERSLE DEVAM ET',action:st.nextLearning.action,title:'Tekrar planı dersinden sonra oluşacak.',detail:st.nextLearning.title+' · '+st.nextLearning.detail};
-      return{kind:'empty',label:'ÖĞRENME YOLUNA DÖN',action:"navigate('learnScreen')",title:'Tekrar planı için önce öğrenme geçmişi gerekiyor.',detail:'İlk öğrenme oturumundan sonra kişisel hafıza planın oluşur.'};
     }
-    if(st.nextLearning)return{kind:st.nextLearning.kind,label:st.nextLearning.kind==='final'?'FİNALE GİR':'SIRADAKİ MİNİ DERS',action:st.nextLearning.action,title:st.nextLearning.kind==='final'?st.nextLearning.title:'Bugünkü yeni öğrenmeye devam et.',detail:st.nextLearning.title+' · '+st.nextLearning.detail};
-    if(st.reviewAvailable)return{kind:'review',label:'HIZLI TEKRAR',action:"startSmartReview('quick')",title:'Yeni içerik tamamlandı.',detail:'Bugün kısa bir tekrar yaparak hafızanı canlı tutabilirsin.'};
-    return{kind:'done',label:'YOLA DÖN',action:"navigate('learnScreen')",title:'Bugünkü öğrenme hazır.',detail:'Kaldığın noktadan devam edebilirsin.'};
-  }
-  function evaluate(date=day(),notify=true){
-    ensureJourney();const st=status(date),r=rec(date);if(!st.complete||r.claimed)return{claimed:false,status:st};
-    r.claimed=true;r.claimedAt=Date.now();if(!state.dailyJourneyMeta.claimedDates.includes(date))state.dailyJourneyMeta.claimedDates.push(date);
-    const xp=typeof award==='function'?award(r.xpReward):(state.xp=(state.xp||0)+r.xpReward,r.xpReward);state.currency=(state.currency||0)+r.sparklesReward;
-    const row={date,at:r.claimedAt,progressionSessions:st.progressionUnique,reviewSessions:st.reviewSessions,xp,sparkles:r.sparklesReward};state.dailyJourneyMeta.history=[...state.dailyJourneyMeta.history,row].slice(-120);
-    if(notify&&typeof toast==='function')toast(`Günlük yolculuk tamamlandı · +${xp} XP · +${r.sparklesReward} Pırıltı`);
-    try{saveState()}catch(e){}return{claimed:true,reward:{xp,sparkles:r.sparklesReward},status:status(date)};
-  }
-  function journeyHtml(){
-    const st=status(),ss=steps(st),act=nextAction(st),q=window.DEEN_RETENTION?.daily?.()||{done:0},weekly=window.DEEN_RETENTION?.weekly?.()||{days:0,goal:5};
-    const completed=st.complete,headline=completed?'Bugünün yolculuğu tamamlandı.':act.title;
-    const copy=completed?'Yeni öğrenme ve hatırlama hedefin tamam. Bugün daha fazla oturum yapman gerekmiyor.':act.detail;
-    const stepHtml=ss.map((x,i)=>`<div class="v650-step ${x.done?'done':x.current?'current':''}"><i>${x.done?'✓':i+1}</i><b>${esc(x.label)}</b><small>${esc(x.small)}</small></div>`).join('');
-    const cta=completed?primary('ÖĞRENME YOLUNA DÖN',"navigate('learnScreen')"):primary(act.label,act.action);
-    return `<section class="lp-return v650-journey ${completed?'v650-complete':''}"><div class="v650-head"><div><span class="v5-kicker">BUGÜNKÜ YOLCULUK</span></div><div class="v650-plan-badge">${st.done}/${st.total}</div></div><h1>${esc(headline)}</h1><p>${esc(copy)}</p><div class="v650-steps" style="--v650-count:${Math.max(1,ss.length)}">${stepHtml}</div>${cta}<div class="v650-foot"><span>Görevler <b>${q.done||0}/3</b></span><span>Haftalık ritim <b>${Math.min(weekly.days||0,weekly.goal||5)}/${weekly.goal||5}</b></span>${st.due?`<span><b>${st.due}</b> tekrar</span>`:''}</div><div class="v650-soft">Ödüller yalnız öğrenme oturumları içindir; ibadetin kendisi puanlanmaz. Günlük plan bittikten sonra devam etmek isteğe bağlıdır.</div></section>`;
-  }
-  document.addEventListener('deen:return-card-rendered',()=>{try{evaluate(day(),false);const host=$('v5Return');if(host){host.innerHTML=journeyHtml();const stats=$('v5Stats');if(stats?.parentNode&&stats.nextElementSibling!==host)stats.after(host);const streak=$('v622StreakPanel');if(streak?.parentNode&&host.nextElementSibling!==streak)host.after(streak)}}catch(e){console.warn('V6.5.1 daily journey render',e)}});
+    s.reviewSchedule=review;
 
-  document.addEventListener('deen:committed',()=>{try{evaluate(day(),true)}catch(e){console.warn('V6.5.1 journey commit',e)}});
+    const lessonHistory={};
+    for(const[stage,ids]of Object.entries(safeObj(s.lessonHistory))){
+      if(validStageIds.has(stage))lessonHistory[stage]=uniqueValid(ids,validQuestionIds,20);
+    }
+    s.lessonHistory=lessonHistory;
 
-  function decorateResult(){
-    const host=$('v5ResultExtra');if(!host||host.querySelector('.v650-result-loop'))return;const st=status(),ss=steps(st),next=nextAction(st),box=document.createElement('div');box.className='v650-result-loop';
-    box.innerHTML=`<div class="row"><b>Bugünkü yolculuk</b><span>${st.done}/${st.total}</span></div><div class="v650-mini-track">${ss.map(x=>`<i class="${x.done?'done':x.current?'current':''}"></i>`).join('')}</div><p>${st.complete?'Bugünkü plan tamamlandı; bundan sonrası isteğe bağlı.':esc(next.title)}</p>`;host.append(box);
-  }
-  document.addEventListener('deen:lesson-result',()=>{try{evaluate(day(),true);decorateResult()}catch(e){console.warn('V6.5.1 result loop',e)}});
-  document.addEventListener('deen:section-result',()=>{try{evaluate(day(),true);decorateResult()}catch(e){}});
-
-  const BASE_MIGRATE=typeof migrate==='function'?migrate:null;
-  if(BASE_MIGRATE)migrate=function(...args){return ensureJourney(BASE_MIGRATE.apply(this,args))};
-  document.addEventListener('deen:state-saving',()=>{ensureJourney()});
-
-  window.DEEN_DAILY_JOURNEY={
-    version:VERSION,stateVersion:STATE_VERSION,status:(date=day())=>clone650(status(date)),steps:(date=day())=>clone650(steps(status(date))),next:(date=day())=>clone650(nextAction(status(date))),evaluate:(date=day(),notify=false)=>clone650(evaluate(date,notify)),progressionKeys:(date=day())=>[...progressionKeys(date)],reviewSessions:(date=day())=>reviewSessions(date).length,html:()=>journeyHtml()
-  };
-  window.DEEN_DAILY_JOURNEY_QA={
-    version:VERSION,stateVersion:STATE_VERSION,snapshot:(date=day())=>({status:clone650(status(date)),steps:clone650(steps(status(date))),next:clone650(nextAction(status(date))),record:clone650(rec(date))}),sameLessonFarmSafe:(date=day())=>progressionKeys(date).length<=todayHistory(date).filter(h=>!h.review).length
-  };
-  ensureJourney();try{saveState()}catch(e){}setTimeout(()=>{try{updateUI();returnCard()}catch(e){console.warn('V6.5.1 init',e)}},90);
-})();
-</script>
-
-
-<style id="deen-v660-economy-css">
-/* DEEN v6.6.0 — consolidated Daily Journey / Quest / Streak / Chest economy */
-.v660-economy-strip{margin-top:10px;display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.v660-economy-chip{min-width:0;border:1px solid rgba(92,145,152,.32);border-radius:15px;padding:9px 10px;background:linear-gradient(180deg,rgba(6,35,44,.78),rgba(5,26,35,.9));display:flex;align-items:center;gap:8px}
-.v660-economy-chip.ready{border-color:rgba(238,199,104,.54);background:radial-gradient(circle at 88% 12%,rgba(255,218,119,.12),transparent 30%),linear-gradient(180deg,rgba(49,39,19,.86),rgba(15,29,32,.92));cursor:pointer}
-.v660-economy-icon{width:29px;height:29px;flex:0 0 auto;border-radius:9px;display:grid;place-items:center;background:rgba(7,47,53,.82);border:1px solid rgba(105,212,190,.22);font-size:14px}
-.v660-economy-chip.ready .v660-economy-icon{background:rgba(76,53,17,.82);border-color:rgba(255,216,119,.32)}
-.v660-economy-chip b{display:block;font-size:9.5px;color:#eef5f4;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.v660-economy-chip small{display:block;font-size:7.5px;color:#8faab0;margin-top:3px;line-height:1.2}
-.v660-quest{position:relative;border:1px solid rgba(65,108,121,.42);border-radius:18px;padding:12px 13px;margin-top:9px;background:linear-gradient(180deg,rgba(7,34,43,.93),rgba(5,25,33,.96))}
-.v660-quest.done{border-color:rgba(77,201,169,.4);background:linear-gradient(180deg,rgba(7,50,47,.92),rgba(5,31,35,.96))}
-.v660-quest .head{display:flex;justify-content:space-between;align-items:center;gap:10px}
-.v660-quest b{font-size:11px}.v660-quest span{font-size:9px;color:#b9c8cb;font-weight:900}
-.v660-quest p{font-size:8px;color:#83a0a8;margin:7px 0 0;line-height:1.4}
-.v660-seal{display:inline-flex;align-items:center;gap:5px;color:#dfc17b!important}
-.v660-chest-card{margin-top:12px;border:1px solid rgba(232,193,104,.35);border-radius:19px;padding:13px;background:radial-gradient(circle at 90% 12%,rgba(255,220,125,.13),transparent 30%),linear-gradient(180deg,rgba(43,33,17,.92),rgba(11,28,32,.95))}
-.v660-chest-card.locked{border-color:rgba(84,109,115,.3);filter:saturate(.72)}
-.v660-chest-card .row{display:flex;align-items:center;justify-content:space-between;gap:10px}
-.v660-chest-card strong{font-size:12px;color:#fff2d2}.v660-chest-card small{font-size:8px;color:#bfae8b;line-height:1.35}.v660-chest-card b{font-size:10px;color:#f0ca72}
-.v660-chest-card button{width:100%;min-height:42px;margin-top:10px;border:0;border-radius:14px;background:linear-gradient(180deg,#f0d18e,#c89e4d);color:#182329;font-size:10px;font-weight:1000;letter-spacing:.45px;cursor:pointer}
-.v660-chest-card button:disabled{background:#172b31;color:#6e858d;border:1px solid #314950;cursor:not-allowed}
-.v660-policy{margin-top:10px;padding:9px 10px;border-radius:14px;border:1px solid rgba(70,105,116,.28);background:rgba(5,24,31,.58);font-size:8px;line-height:1.45;color:#78949c}
-.v660-ledger{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-top:10px}.v660-ledger div{border:1px solid #24444d;border-radius:13px;padding:8px;text-align:center;background:#071c24}.v660-ledger strong{display:block;font-size:16px;color:#f0d17f}.v660-ledger span{display:block;font-size:6.5px;color:#8199a0;margin-top:2px;letter-spacing:.55px}
-@media(max-width:390px){.v660-economy-strip{gap:6px}.v660-economy-chip{padding:8px}.v660-economy-chip b{font-size:8.7px}.v660-economy-chip small{font-size:7px}}
-</style>
-
-<script id="deen-v660-economy-js">
-(() => {
-  if(window.__deenV660Applied)return; window.__deenV660Applied=true;
-  const VERSION='6.6.0', STATE_VERSION=14, MAX_LEDGER=300; window.DEEN_RELEASE_VERSION=VERSION; window.DEEN_ECONOMY_VERSION=VERSION;
-  const DAILY_REWARD={sparkles:5}, WEEKLY_REWARD={xp:25,sparkles:12,freeze:1};
-  const STREAK_REWARDS={3:{sparkles:2,freeze:0},7:{sparkles:5,freeze:1},14:{sparkles:8,freeze:0},30:{sparkles:15,freeze:1},50:{sparkles:20,freeze:0},100:{sparkles:30,freeze:1},365:{sparkles:50,freeze:1}};
-  const BASE_DAILY=window.daily, BASE_SAVE=window.saveState, BASE_MIGRATE=typeof window.migrate==='function'?window.migrate:null;
+    s.history=Array.isArray(s.history)?s.history.slice(-2000).filter(h=>h&&typeof h==='object'):[];
+    s.achievements=Array.isArray(s.achievements)?[...new Set(s.achievements.filter(x=>typeof x==='string'))].slice(0,200):[];
+    s.celebratedUnits=Array.isArray(s.celebratedUnits)?[...new Set(s.celebratedUnits.filter(x=>/^U(?:0[1-9]|1[0-9]|2[0-9]|30)$/.test(x)))]:[];
