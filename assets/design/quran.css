@@ -714,7 +714,7 @@ html body #leagueScreenBody .dsr-sources{display:block;margin:18px auto 8px;padd
 /* ---------- Quran tab in the game's palette: indigo ground; blue for learning Arabic, gold for the surahs ---------- */
 html body:has(#leagueScreen.active){--ds-primary:#9db4ff;--ds-primary-strong:#7e9bff;--ds-primary-soft:rgba(157,180,255,.16);--ds-border:rgba(150,175,255,.3);--ds-border-strong:rgba(150,175,255,.5);--ds-surface:#16264d;--ds-surface-2:#1b2c52;--ds-surface-3:#223665;--ds-bg:#0c1a33}
 html body:has(#leagueScreen.active) #leagueScreenBody{--dsq-mint:#6aa5ff;--dsq-sky:#b48cff}
-html body:has(#leagueScreen.active) #phone{background:radial-gradient(70% 38% at 85% 0%,rgba(255,196,92,.10),transparent 70%),radial-gradient(80% 45% at 8% 100%,rgba(122,108,255,.16),transparent 70%),linear-gradient(180deg,#14213f 0%,#0c1a33 55%,#091426 100%)!important}
+html body:has(#leagueScreen.active) #phone{background:var(--ds-sky)!important}
 html body #leagueScreen #leagueScreenBody:not(#a):not(#b){background:none!important}
 html body #leagueScreen #leagueScreenBody .deen-path-home .deen-path-arabic:not(#a):not(#b){background:radial-gradient(120% 90% at 100% 0%,rgba(90,169,255,.24),transparent 60%),linear-gradient(170deg,#1f3262,#13203f)!important;border-color:rgba(90,169,255,.55)!important;box-shadow:0 12px 30px rgba(3,6,20,.4)!important}
 html body #leagueScreen #leagueScreenBody .deen-path-home .deen-path-surah:not(#a):not(#b){background:radial-gradient(120% 90% at 100% 0%,rgba(242,207,132,.22),transparent 60%),linear-gradient(170deg,#2a2d58,#15204a)!important;border-color:rgba(242,207,132,.5)!important;box-shadow:0 12px 30px rgba(3,6,20,.4)!important}

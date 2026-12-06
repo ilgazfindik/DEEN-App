@@ -66,3 +66,18 @@
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',install,{once:true});else install();
  window.DEEN_DS_BRAND=Object.freeze({version:'ds-brand-1',name:NAME,rename});
 })();
+
+/* Sky: tells the design system which time of day it is, so the background follows it (deen-ds.css --ds-sky).
+   By the device clock: fajr 04–07, day 07–17, maghrib 17–20, night 20–04. localStorage deen_sky can pin one
+   (fajr, day, maghrib, night) for screenshots and tests; anything else means automatic. */
+(()=>{
+ if(window.DEEN_SKY)return;
+ const SKIES=['fajr','day','maghrib','night'];
+ const pinned=()=>{try{const v=localStorage.getItem('deen_sky');return SKIES.includes(v)?v:null}catch(_){return null}};
+ const byHour=h=>h>=4&&h<7?'fajr':h>=7&&h<17?'day':h>=17&&h<20?'maghrib':'night';
+ const current=()=>pinned()||byHour(new Date().getHours());
+ function apply(){const s=current();if(document.documentElement.getAttribute('data-deen-sky')!==s)document.documentElement.setAttribute('data-deen-sky',s)}
+ apply();setInterval(apply,60000);
+ document.addEventListener('visibilitychange',()=>{if(!document.hidden)apply()});
+ window.DEEN_SKY=Object.freeze({current,refresh:apply});
+})();

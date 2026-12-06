@@ -10,6 +10,13 @@
 @font-face{font-family:"Inter";src:url("./assets/fonts/Nunito-latin-ext.woff2") format("woff2");font-weight:200 1000;font-style:normal;font-display:swap;unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
 @font-face{font-family:"Inter";src:url("./assets/fonts/Nunito-latin.woff2") format("woff2");font-weight:200 1000;font-style:normal;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 @font-face{font-family:"Amiri Quran";src:url("./assets/fonts/AmiriQuran-Regular.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap}
+/* Sky: the screen background follows the time of day (assets/design/brand.js sets html[data-deen-sky]):
+   fajr (dawn, rose and violet), day (open blue, a warm sun glow), maghrib (sunset, amber into plum), night (the deep blue it
+   always was). Every sky stays dark enough for the light text and cards above it; the change is in tone and glow only. */
+:root,html[data-deen-sky="night"]{--ds-sky:radial-gradient(70% 38% at 85% 0%,rgba(255,196,92,.10),transparent 70%),radial-gradient(80% 45% at 8% 100%,rgba(122,108,255,.16),transparent 70%),linear-gradient(180deg,#14213f 0%,#0c1a33 55%,#091426 100%)}
+html[data-deen-sky="fajr"]{--ds-sky:radial-gradient(90% 40% at 50% 100%,rgba(255,150,170,.20),transparent 70%),radial-gradient(70% 40% at 15% 0%,rgba(150,120,255,.22),transparent 70%),linear-gradient(180deg,#221d48 0%,#1a2148 50%,#2a2048 100%)}
+html[data-deen-sky="day"]{--ds-sky:radial-gradient(60% 34% at 88% 0%,rgba(255,224,150,.22),transparent 70%),radial-gradient(80% 45% at 8% 100%,rgba(90,170,255,.16),transparent 70%),linear-gradient(180deg,#1f4278 0%,#173462 55%,#112850 100%)}
+html[data-deen-sky="maghrib"]{--ds-sky:radial-gradient(100% 42% at 50% 0%,rgba(255,150,80,.26),transparent 72%),radial-gradient(80% 45% at 90% 100%,rgba(200,80,140,.18),transparent 70%),linear-gradient(180deg,#3a2140 0%,#25203f 50%,#121a33 100%)}
 :root{
  /* Color — derived from the existing DEEN palette (--bg, --teal, --gold …). */
  --ds-bg:#081b25;

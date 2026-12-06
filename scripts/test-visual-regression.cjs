@@ -27,6 +27,8 @@ function seed([lang,onboarded,native]){
  localStorage.clear();
  localStorage.setItem('deen_app_language_v1',lang);
  localStorage.setItem('deen_paywall_onboard_v1','1');localStorage.setItem('ilnura_haptic_default_v2','1');
+ // The background follows the time of day (brand.js sky); these shots are all taken at night. test-sky.cjs covers the others.
+ localStorage.setItem('deen_sky','night');
  if(onboarded)localStorage.setItem('deen_v4_1_state',JSON.stringify({onboarded:true,energy:24,xp:640,streak:4,
   streakMeta:{currentStreak:4,longestStreak:6,lastStudyDate:'2026-06-14'},history:[{at:1781168400000,xp:45,unit:'U01'}],
   profile:{name:'Ayşe',companion:'cat'},settings:{language:lang,onboardingLanguageConfirmed:true,reducedMotion:true},completed:[],mistakes:[]}));

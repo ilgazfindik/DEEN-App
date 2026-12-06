@@ -167,7 +167,7 @@ html body #learnScreen #learnScroll #v5Return .ds-nba .v680-step:not(.current){b
 
 /* ---------- Home in the game's palette: indigo ground, gold call to action, a colour per kind of stage ---------- */
 html body:has(#learnScreen.active){--ds-primary:#9db4ff;--ds-primary-strong:#7e9bff;--ds-primary-soft:rgba(157,180,255,.16);--ds-border:rgba(150,175,255,.3);--ds-border-strong:rgba(150,175,255,.5);--ds-surface:#16264d;--ds-surface-2:#1b2c52;--ds-surface-3:#223665;--ds-bg:#0c1a33;
- background:radial-gradient(70% 38% at 85% 0%,rgba(255,196,92,.10),transparent 70%),radial-gradient(80% 45% at 8% 100%,rgba(122,108,255,.16),transparent 70%),linear-gradient(180deg,#14213f 0%,#0c1a33 55%,#091426 100%)!important}
+ background:var(--ds-sky)!important}
 html body #learnScreen #learnScroll{background:none!important}
 html body #learnScreen .app-header{background:linear-gradient(rgba(12,22,48,.98),rgba(12,22,48,0))!important}
 html body #learnScreen .app-header .stat{background:#1a2b52!important;border-color:rgba(150,175,255,.35)!important}
@@ -203,7 +203,7 @@ html body #learnScreen #v5Paths .lp-stop.locked button.lp-node.v630-macro-node{b
 html body nav.bottomnav:not(#a):not(#b):not(#c){background:rgba(12,22,48,.97)!important;border-color:rgba(150,175,255,.22)!important}
 html body nav.bottomnav button.navbtn.active:not(#a):not(#b):not(#c),html body nav.bottomnav button.navbtn.active *:not(#a):not(#b):not(#c){color:#f2cf84!important}
 html body nav.bottomnav button.navbtn.active:not(#a):not(#b):not(#c){background:rgba(242,207,132,.08)!important}
-html body:has(#learnScreen.active) #phone{background:radial-gradient(70% 38% at 85% 0%,rgba(255,196,92,.10),transparent 70%),radial-gradient(80% 45% at 8% 100%,rgba(122,108,255,.16),transparent 70%),linear-gradient(180deg,#14213f 0%,#0c1a33 55%,#091426 100%)!important}
+html body:has(#learnScreen.active) #phone{background:var(--ds-sky)!important}
 /* the little 1-2-3 bubbles of today's plan */
 html body #learnScreen #v5Return section.lp-return .v680-step.current>span:not(#a):not(#b):not(#c){background:linear-gradient(180deg,#f9e7b4,#e2b95f)!important;border-color:#fff3cf!important;color:#16122f!important}
 html body #learnScreen #v5Return section.lp-return .v680-step:not(.current)>span:not(#a):not(#b):not(#c){background:#16264d!important;border-color:rgba(150,175,255,.4)!important;color:#dfe7ff!important}
