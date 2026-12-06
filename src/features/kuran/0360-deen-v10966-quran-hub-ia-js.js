@@ -117,7 +117,7 @@ function schedule(){clearTimeout(timer);timer=setTimeout(organize,35)}
 const old=DEEN_QURAN.dashboardRender||DEEN_QURAN.render;
 if(typeof old==='function'&&!old.__deenHubIAWrapped){const w=function(){const r=old.apply(this,arguments);schedule();return r};w.__deenHubIAWrapped=true;DEEN_QURAN.dashboardRender=w;DEEN_QURAN.render=w;window.leagueView=w;try{leagueView=w}catch(_){}}
 document.addEventListener?.('deen:navigated',schedule);
-if(typeof MutationObserver!=='undefined')new MutationObserver(schedule).observe(document.body,{childList:true,subtree:true});
+if(typeof MutationObserver!=='undefined')DEEN_DOM_WATCH.on(schedule);
 window.DEEN_QURAN_HUB_V2={organize,action,stats,audit:()=>({build:BUILD,sections:document.querySelectorAll?.('[data-qia-section]')?.length||0,nav:!!document.querySelector?.('[data-qia-nav]'),stats:stats()})};
 schedule();
 })();

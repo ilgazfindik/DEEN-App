@@ -1,3 +1,5 @@
+function nextNew(){const q=DEEN_QURAN.ensureState(),p=plan();for(const id of p.targetSurahs){const s=q.progress?.surahs?.[id];for(const [n,a] of Object.entries(s?.ayahs||{}))if(!a.completedAt&&DEEN_QURAN_CONTENT?.getAyah?.(id,Number(n)))return{kind:'new',id,n:Number(n),title:id+' · Ayet '+n}}return null}
+function today(){const p=plan(),due=DEEN_QURAN_SRS?.dueItems?.(true)||[],tasks=[];if(due.length)tasks.push({kind:'review',count:due.length,title:due.length+' tekrar bekliyor'});const n=nextNew();if(n)tasks.push(n);tasks.push({kind:'words',title:'Sık Kur’an kelimelerinden kısa tekrar'});return{minutes:p.dailyMinutes,weeklyDays:p.weeklyDays,newAyahs:p.newAyahs,tasks:tasks.slice(0,3)}}
 function start(){const t=today().tasks[0];if(!t)return false;if(t.kind==='review')return DEEN_QURAN_SRS?.openReview?.();if(t.kind==='new')return DEEN_QURAN.openSurah?.(t.id);if(t.kind==='words')return DEEN_QURAN_WORD_INTEL?.open?.();return false}
 function html(){const p=plan(),t=today();return'<div class="deen-qplan"><div class="deen-qplan-card"><h3>Kişisel Kur’an Planın</h3><p>'+p.dailyMinutes+' dk/gün · '+p.weeklyDays+' gün/hafta · '+p.newAyahs+' yeni ayet</p><div class="deen-qplan-presets"><button class="deen-qplan-btn" onclick="DEEN_QURAN_PLAN.setPreset(\'calm\')">SAKİN</button><button class="deen-qplan-btn" onclick="DEEN_QURAN_PLAN.setPreset(\'balanced\')">DENGELİ</button><button class="deen-qplan-btn" onclick="DEEN_QURAN_PLAN.setPreset(\'intensive\')">YOĞUN</button></div></div>'+t.tasks.map(x=>'<div class="deen-qplan-task"><b>'+x.title+'</b>'+x.kind+'</div>').join('')+'<button class="deen-qplan-btn" onclick="DEEN_QURAN_PLAN.start()">BUGÜNKÜ PLANI BAŞLAT</button></div>'}
 function redraw(){const x=document.querySelector?.('.deen-qplan');if(!x)return false;const h=document.createElement('div');h.innerHTML=html();x.replaceWith(h.firstElementChild);return true}
@@ -24,7 +26,7 @@ function html(){return ''}
 window.DEEN_QURAN_DAILY_CENTER={inject,refresh,html,remove,audit:()=>({visible:false,count:document.querySelectorAll?.('.deen-qdc')?.length||0})};
 remove();
 document.addEventListener?.('deen:navigated',remove);
-if(typeof MutationObserver!=='undefined')new MutationObserver(()=>remove()).observe(document.body,{childList:true,subtree:true});
+// No body observer: nothing creates .deen-qdc any more (0332 hides it too); remove() still runs on navigation.
 document.documentElement.dataset.deenQuranDailyCenter='retired';
 })();
 </script>
@@ -48,7 +50,7 @@ function wrap(obj,name,event,props){const b=obj?.[name];if(typeof b!=='function'
 wrap(DEEN_QURAN,'openSurah','learn_open',a=>({surahId:String(a[0]||'')}));wrap(DEEN_QURAN,'memorize','mem_open',a=>({surahId:String(a[0]||'')}));wrap(DEEN_QURAN,'practice','practice_open',a=>({surahId:String(a[0]||''),type:String(a[1]||'')}));wrap(DEEN_QURAN_SRS,'openReview','review_open');wrap(DEEN_QURAN_DAILY,'open','daily_open');wrap(DEEN_QURAN_WORD_INTEL,'open','word_open');wrap(DEEN_QURAN_PLAN,'start','plan_start');wrap(DEEN_QURAN_AUDIO,'play','audio_play',a=>({surahId:String(a[0]||'')}));
 function audit(){const s=JSON.stringify(root());const banned=['arabic','translation','reviewer','name','email','text'];return{ok:!banned.some(x=>s.includes('"'+x+'"')),days:Object.keys(root().days).length,endpointConfigured:/^https:\/\//.test(root().endpoint)}}
 function injectAdmin(){const b=document.getElementById('deenAdminBody');if(!b||document.getElementById('deenQuranAnalyticsAdmin'))return false;const s=summary(30);b.insertAdjacentHTML('beforeend','<section class="deen-admin-section" id="deenQuranAnalyticsAdmin"><h3>KUR’AN · PRODUCT ANALYTICS</h3><div class="deen-qan">Local-only varsayılan · PII ve ayet/metin içeriği tutulmaz.<br>30 gün event: '+Object.values(s.events).reduce((a,b)=>a+b,0)+' · aktif gün: '+s.days+'<br>Harici endpoint: '+(root().endpoint?'yapılandırıldı':'kapalı')+'</div></section>');return true}
-if(typeof MutationObserver!=='undefined')new MutationObserver(injectAdmin).observe(document.body,{childList:true,subtree:true});
+if(typeof MutationObserver!=='undefined')DEEN_DOM_WATCH.on(injectAdmin);
 window.DEEN_QURAN_ANALYTICS={track,summary,configure,flush,audit,allowedEvents:[...ALLOWED_EVENTS]};setTimeout(injectAdmin,0);document.documentElement.dataset.deenQuranAnalytics='v10940';
 })();
 </script>
@@ -86,7 +88,7 @@ function injectAdmin(){
 }
 document.addEventListener('click',e=>{if(!e.target.closest?.('[data-qaudio-save]'))return;const v=String(document.getElementById('deenQuranAudioEndpoint')?.value||'').trim();try{DEEN_QURAN_AUDIO_PROVIDER.configure(v);document.getElementById('deenQuranAudioAdmin')?.remove();injectAdmin()}catch(_){}},true);
 document.addEventListener?.('deen:navigated',()=>setTimeout(injectDashboard,0));
-if(typeof MutationObserver!=='undefined')new MutationObserver(()=>{injectDashboard();injectAdmin()}).observe(document.body,{childList:true,subtree:true});
+if(typeof MutationObserver!=='undefined')DEEN_DOM_WATCH.on(()=>{injectDashboard();injectAdmin()});
 setTimeout(()=>{injectDashboard();injectAdmin()},0);
 window.DEEN_QURAN_PHASE2={injectDashboard,injectAdmin,audit:()=>({audio:DEEN_QURAN_AUDIO_PROVIDER?.status?.(),juz:DEEN_QURAN_JUZ_AMMA?.audit?.(),words:DEEN_QURAN_WORD_INTEL?.model?.(),analytics:DEEN_QURAN_ANALYTICS?.audit?.()})};
 document.documentElement.dataset.deenQuranPhase2='complete';

@@ -1,3 +1,16 @@
+    if(outcome==='hard'){
+      const base=current==='solid'?2*DAY:6*HOUR;
+      return {
+        ms:Math.max(base,Math.min(3*DAY,(s.stabilityDays||.25)*DAY*.55)),
+        nextState:current==='new'?'learning':(current==='solid'?'strengthening':current),
+        stability:Math.max(.25,(s.stabilityDays||.25)*.7)
+      };
+    }
+    if(outcome==='easy'){
+      if(current==='new')return {ms:3*DAY,nextState:'strengthening',stability:3};
+      if(current==='learning')return {ms:7*DAY,nextState:'strengthening',stability:7};
+      if(current==='strengthening')return {ms:21*DAY,nextState:memory>=4?'solid':'strengthening',stability:21};
+      const days=Math.min(90,Math.max(30,(s.stabilityDays||21)*1.9));
       return {ms:days*DAY,nextState:'solid',stability:days};
     }
 
@@ -966,7 +979,3 @@ const q=()=>DEEN_QURAN?.ensureState?.()||state.quranJourney,n=(v,d=0)=>Number.is
 const dk=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'),today=()=>dk(new Date());
 function activity(){const s=q();s.quranActivity=s.quranActivity&&typeof s.quranActivity==='object'?s.quranActivity:{};s.quranActivity.days=s.quranActivity.days&&typeof s.quranActivity.days==='object'?s.quranActivity.days:{};return s.quranActivity}
 function touch(kind='quran',seconds=0,actions=1){const s=q(),a=activity(),k=today(),r=a.days[k]=a.days[k]||{seconds:0,actions:0};r.seconds=Math.max(0,n(r.seconds))+Math.max(0,Math.min(120,n(seconds)));r.actions=Math.max(0,n(r.actions))+Math.max(0,n(actions));r.lastKind=kind;r.lastAt=new Date().toISOString();a.lastActiveAt=r.lastAt;if(s.daily?.date===k)s.daily.minutes=Math.max(n(s.daily.minutes),Math.floor(r.seconds/60));DEEN_QURAN.persistState?.();return r}
-function active(){return !document.hidden&&document.querySelector?.('.screen.active')?.id==='leagueScreen'}
-function tick(now=Date.now()){if(!active()){lastTick=null;return 0}if(lastTick==null){lastTick=now;return 0}const d=Math.max(0,Math.min(35000,now-lastTick));lastTick=now;if(d>=1000)touch('active_time',d/1000,0);return d}
-function ayahs(){const out=[];for(const [sid,s] of Object.entries(q().progress?.surahs||{}))for(const [i,a] of Object.entries(s.ayahs||{}))out.push({sid,ayah:Number(i),...a});return out}
-function due(){const seen=new Set(),now=Date.now();for(const x of q().review?.queue||[]){const t=Date.parse(x?.dueAt);if(Number.isFinite(t)&&t<=now)seen.add(x.surahId+':'+x.ayah)}return seen.size}

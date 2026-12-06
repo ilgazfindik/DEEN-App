@@ -1,3 +1,21 @@
+      wrongRecalls:Number(a.wrongRecalls)||0,
+      state:target>=MAX_LEVEL?'solid':'strengthening',
+      lastStudiedAt:new Date().toISOString()
+    };
+    DEEN_QURAN.updateAyah('ikhlas',session.ayah,changes);
+    const q=qstate();
+
+    if(allMemorized()){
+      q.progress.surahs.ikhlas.status='memorized';
+      q.progress.surahs.ikhlas.memorizedAt=q.progress.surahs.ikhlas.memorizedAt||new Date().toISOString();
+      q.profile.currentSurah='ikhlas';
+      q.profile.currentAyah=4;
+      q.progress.surahs.ikhlas.currentAyah=4;
+      DEEN_QURAN.persistState?.();
+      const mount=document.querySelector('.deen-mem-session');
+      if(mount){
+        mount.innerHTML=
+          '<div class="deen-mem-done"><strong>İhlâs ezberi tamamlandı</strong>'+
           '<span>Dört ayetin tamamı 5/5 kademesini geçti. Sure artık ezberlendi statüsünde; 9/14 tekrar motoru geldiğinde hafıza gücü zaman içinde yeniden ölçülecek.</span></div>'+
           '<button class="deen-mem-btn full" type="button" onclick="DEEN_QURAN_MEM.open(1)">EZBERİ GÖZDEN GEÇİR</button>';
       }
@@ -1093,16 +1111,3 @@
     const memory=Math.max(0,Math.min(5,num(a.memorizationLevel,0)));
 
     if(outcome==='again')return {ms:10*60*1000,nextState:current==='new'?'learning':(current==='solid'?'strengthening':'learning'),stability:.01};
-    if(outcome==='hard'){
-      const base=current==='solid'?2*DAY:6*HOUR;
-      return {
-        ms:Math.max(base,Math.min(3*DAY,(s.stabilityDays||.25)*DAY*.55)),
-        nextState:current==='new'?'learning':(current==='solid'?'strengthening':current),
-        stability:Math.max(.25,(s.stabilityDays||.25)*.7)
-      };
-    }
-    if(outcome==='easy'){
-      if(current==='new')return {ms:3*DAY,nextState:'strengthening',stability:3};
-      if(current==='learning')return {ms:7*DAY,nextState:'strengthening',stability:7};
-      if(current==='strengthening')return {ms:21*DAY,nextState:memory>=4?'solid':'strengthening',stability:21};
-      const days=Math.min(90,Math.max(30,(s.stabilityDays||21)*1.9));

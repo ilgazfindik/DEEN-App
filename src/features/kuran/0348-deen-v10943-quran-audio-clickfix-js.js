@@ -113,7 +113,7 @@ document.addEventListener?.('click',e=>{
 },true);
 document.addEventListener?.('deen:navigated',schedule);
 if(typeof MutationObserver!=='undefined'){
-  new MutationObserver(schedule).observe(document.body,{childList:true,subtree:true});
+  DEEN_DOM_WATCH.on(schedule);
 }
 schedule();
 

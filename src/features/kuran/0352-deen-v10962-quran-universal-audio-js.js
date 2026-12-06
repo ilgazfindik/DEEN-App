@@ -505,7 +505,7 @@ document.addEventListener?.('click',e=>{if(e.target?.closest?.('#v5Sheet'))sched
 document.addEventListener?.('deen:navigating',stop);
 document.addEventListener?.('deen:navigated',schedule);
 document.addEventListener?.('close',e=>{if(e.target?.id==='v5Sheet')stop()},true);
-if(typeof MutationObserver!=='undefined')new MutationObserver(schedule).observe(document.body,{childList:true,subtree:true});
+if(typeof MutationObserver!=='undefined')DEEN_DOM_WATCH.on(schedule);
 setInterval(()=>{decorate();const c=currentCfg();if(c)syncButton(c)},350);
 
 window.DEEN_QURAN_AYAH_AUDIO={

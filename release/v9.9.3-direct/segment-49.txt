@@ -1,3 +1,31 @@
+        const last=metrics[metrics.length-1];
+        if(last){
+          const strong=last.querySelector('strong');
+          const small=last.querySelector('small');
+          if(strong)strong.textContent=String(q.memorizedSurahs.length);
+          if(small)small.textContent='Ezberlenen sure';
+        }
+      }catch(_){}
+      return out;
+    };
+    wrapped.__deenQuranWrapped=true;
+    window.profileView=wrapped;
+    try{profileView=wrapped}catch(_){}
+  }
+
+  window.DEEN_QURAN={
+    version:VERSION,
+    build:BUILD,
+    surahs:SURAHS.map(x=>({...x})),
+    render,
+    surahList,
+    openSurah,
+    memorize,
+    dailyVerse,
+    review,
+    state:()=>JSON.parse(JSON.stringify(ensure())),
+    check:()=>({
+      nav:document.querySelector('.bottomnav .navbtn[data-screen="leagueScreen"] span')?.textContent||null,
       body:!!document.querySelector('#leagueScreenBody .deen-quran-shell'),
       leagueVisible:/\bLig\b/i.test(document.getElementById('leagueScreen')?.innerText||''),
       current:current().id
@@ -1185,30 +1213,3 @@
       rights_reference:null
     };
   }
-  function normalizeSource(raw){
-    const s=isObj(raw)?raw:{};
-    return {
-      provider:trim(s.provider)||null,
-      edition:trim(s.edition)||null,
-      reference:trim(s.reference)||null,
-      url:trim(s.url)||null,
-      license:trim(s.license)||null,
-      rights_reference:trim(s.rights_reference)||null
-    };
-  }
-  function blankVerification(){
-    return {
-      verification_status:'needs_review',
-      religious_release_ready:false,
-      verified_by:null,
-      verified_at:null,
-      review_notes:[]
-    };
-  }
-  function normalizeVerification(raw){
-    const v=isObj(raw)?raw:{};
-    return {
-      verification_status:cleanStatus(v.verification_status),
-      religious_release_ready:v.religious_release_ready===true,
-      verified_by:trim(v.verified_by)||null,
-      verified_at:iso(v.verified_at),

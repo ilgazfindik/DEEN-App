@@ -539,4 +539,3 @@ function mascotMessage(id,good,newBadges=[]){
  const image='<div class="deen-qj2-buddy-avatar">'+(c?'<img alt="" aria-hidden="true" src="'+esc(c.url)+'">':'<span aria-hidden="true">✦</span>')+'</div>';
  const unlocks=newBadges.map(k=>MILESTONES.find(m=>m.id===k)).filter(Boolean);
  const sentence=unlocks.length?(english?'New milestone unlocked!':'Yeni madalya açıldı!'):good?
-  (english?'Great work! Keep reviewing to grow your mastery.':'Harika ilerliyorsun! Tekrarlarla ustalığını büyüt.'):

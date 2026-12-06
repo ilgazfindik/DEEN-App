@@ -104,7 +104,7 @@ function install(){
  a.__challengeWrapped=true;return true
 }
 function audit(){const root=store();return{build:BUILD,installed:!!arena()?.__challengeWrapped,levels:Object.keys(LEVELS),limit:10,surahs:IDS.length,masteryRows:Object.keys(root.surahs).length,plays:Number(root.challenge.plays)||0}}
-const mo=typeof MutationObserver!=='undefined'?new MutationObserver(()=>{install();injectHub()}):null;mo?.observe?.(document.body,{childList:true,subtree:true});
+window.DEEN_DOM_WATCH?.on?.(()=>{install();injectHub()});
 document.addEventListener?.('deen:navigated',()=>setTimeout(()=>{install();injectHub()},0));
 window.DEEN_QURAN_CHALLENGE={openSetup,start,startWeak:(level='hard')=>start(level,'weak'),finish,openMastery,masteryScore,surahLevel,state:()=>JSON.parse(JSON.stringify(C)),audit};
 setTimeout(()=>{install();injectHub()},0);document.documentElement.dataset.deenQuranChallenge='v10964';

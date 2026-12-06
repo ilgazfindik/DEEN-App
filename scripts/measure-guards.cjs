@@ -50,7 +50,9 @@ function instrument() {
     watchAll(); G.takeRecords();
     const prev = cur; cur = s;
     if (!deferred) s.calls++;
+    const t0 = performance.now();
     try { return fn.apply(self, args); } finally {
+      s.ms += performance.now() - t0;
       cur = prev;
       const recs = G.takeRecords().filter((r) => r.type === 'childList' ||
         (r.type === 'attributes' ? r.oldValue !== r.target.getAttribute(r.attributeName) : r.oldValue !== r.target.data));
@@ -65,7 +67,7 @@ function instrument() {
   }
   function wrap(kind, fn) {
     const text = src(fn), k = kind + '|' + text.slice(0, 400);
-    const s = stats[k] || (stats[k] = { kind, src: text.slice(0, 4000), created: 0, calls: 0, writing: 0, records: 0, deferredWrites: 0, samples: [] });
+    const s = stats[k] || (stats[k] = { kind, src: text.slice(0, 4000), created: 0, calls: 0, writing: 0, records: 0, deferredWrites: 0, ms: 0, samples: [] });
     s.created++;
     return function (...a) { return measured(s, fn, this, a, false); };
   }
@@ -135,8 +137,8 @@ async function flows(page, lang, log) {
     const stats = await page.evaluate(() => window.__mg || null);
     if (!stats) throw new Error('instrumentation did not survive the loader (window.__mg missing)');
     for (const [k, s] of Object.entries(stats)) {
-      const t = total[k] || (total[k] = { ...s, created: 0, calls: 0, writing: 0, records: 0, samples: [], langs: {} });
-      t.created += s.created; t.calls += s.calls; t.writing += s.writing; t.records += s.records; t.deferredWrites = (t.deferredWrites || 0) + s.deferredWrites; t.samples.push(...s.samples.slice(0, 2).map((x) => lang + ' ' + x)); t.langs[lang] = s.writing;
+      const t = total[k] || (total[k] = { ...s, created: 0, calls: 0, writing: 0, records: 0, ms: 0, samples: [], langs: {} });
+      t.created += s.created; t.calls += s.calls; t.ms = (t.ms || 0) + s.ms; t.writing += s.writing; t.records += s.records; t.deferredWrites = (t.deferredWrites || 0) + s.deferredWrites; t.samples.push(...s.samples.slice(0, 2).map((x) => lang + ' ' + x)); t.langs[lang] = s.writing;
     }
     logs[lang] = { log, pageErrors: errors.length };
     await ctx.close();
@@ -148,9 +150,9 @@ async function flows(page, lang, log) {
     const inBlocks = blocks.filter((b) => b.text.includes(probe)).map((b) => '#' + b.n + ' ' + (b.id || b.file));
     let where = inBlocks.join(', ');
     if (!where) { const i = assets.indexOf(probe); if (i >= 0) where = assets.slice(assets.lastIndexOf('/*FILE ', i) + 7, assets.indexOf('*/', assets.lastIndexOf('/*FILE ', i))); }
-    return { where: where || '(not found)', kind: s.kind, created: s.created, calls: s.calls, writing: s.writing, deferredWrites: s.deferredWrites, records: s.records, langs: s.langs, samples: s.samples.slice(0, 4), src: s.src.slice(0, 160).replace(/\s+/g, ' ') };
+    return { where: where || '(not found)', kind: s.kind, created: s.created, calls: s.calls, ms: Math.round(s.ms * 10) / 10, writing: s.writing, deferredWrites: s.deferredWrites, records: s.records, langs: s.langs, samples: s.samples.slice(0, 4), src: s.src.slice(0, 160).replace(/\s+/g, ' ') };
   }).sort((a, b) => a.where.localeCompare(b.where, 'en', { numeric: true }));
   if (OUT) fs.writeFileSync(OUT, JSON.stringify({ logs, rows }, null, 1));
   console.log(JSON.stringify(logs));
-  for (const r of rows) console.log(`${r.writing ? 'WRITES' : (r.calls ? 'idle  ' : 'never ')} ${r.kind.padEnd(8)} calls=${String(r.calls).padStart(5)} writing=${String(r.writing).padStart(4)} records=${String(r.records).padStart(5)}  ${r.where}`);
+  for (const r of rows) console.log(`${r.writing ? 'WRITES' : (r.calls ? 'idle  ' : 'never ')} ${r.kind.padEnd(8)} calls=${String(r.calls).padStart(5)} writing=${String(r.writing).padStart(4)} records=${String(r.records).padStart(5)} ms=${String(Math.round(r.ms)).padStart(5)}  ${r.where}`);
 })().catch((e) => { console.error(e); process.exit(1); });

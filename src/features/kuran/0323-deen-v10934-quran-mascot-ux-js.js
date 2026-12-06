@@ -7,6 +7,6 @@ function decorate(){const roots=document.querySelectorAll?.('#v5Sheet .deen-ikhl
 function react(){decorate();const x=document.querySelector?.('#v5Sheet .deen-qmascot');if(!x)return false;x.classList.remove('deen-qmascot-react');void x.offsetWidth;x.classList.add('deen-qmascot-react');return true}
 let t=null;const schedule=()=>{clearTimeout(t);t=setTimeout(decorate,60)};
 document.addEventListener?.('click',e=>{if(e.target?.closest?.('#v5Sheet'))schedule()},true);document.addEventListener?.('deen:navigated',schedule);
-if(typeof MutationObserver!=='undefined'){const o=new MutationObserver(schedule);o.observe(document.body,{childList:true,subtree:true})}
+if(typeof MutationObserver!=='undefined')DEEN_DOM_WATCH.on(schedule)
 window.DEEN_QURAN_MASCOT={decorate,react,selected};schedule();document.documentElement.dataset.deenQuranMascot='v10934';
 })();

@@ -192,7 +192,7 @@ function install(){
  a.__challengeWrapped=true;return true
 }
 function audit(){const root=store();return{build:BUILD,installed:!!arena()?.__challengeWrapped,levels:Object.keys(LEVELS),limit:10,surahs:IDS.length,masteryRows:Object.keys(root.surahs).length,plays:Number(root.challenge.plays)||0}}
-const mo=typeof MutationObserver!=='undefined'?new MutationObserver(()=>{install();injectHub()}):null;mo?.observe?.(document.body,{childList:true,subtree:true});
+window.DEEN_DOM_WATCH?.on?.(()=>{install();injectHub()});
 document.addEventListener?.('deen:navigated',()=>setTimeout(()=>{install();injectHub()},0));
 window.DEEN_QURAN_CHALLENGE={openSetup,start,startWeak:(level='hard')=>start(level,'weak'),finish,openMastery,masteryScore,surahLevel,state:()=>JSON.parse(JSON.stringify(C)),audit};
 setTimeout(()=>{install();injectHub()},0);document.documentElement.dataset.deenQuranChallenge='v10964';
@@ -307,7 +307,7 @@ function installArena(){
 }
 function audit(){const d=rec(),m=missions(d);return{build:BUILD,date:today(),missions:m,weakCount:(DEEN_QURAN_QUESTION_ARENA?.weakRows?.()||[]).length,rewardAttempt:d.challengeRewardAttempts,arenaWrapped:!!DEEN_QURAN_QUESTION_ARENA?.__quranRewardsWrapped}}
 window.DEEN_QURAN_REWARDS={challengeCompleted,recordQuestion,markChallenge,missions,evaluate,openWeak,injectDaily,injectWeak,audit};
-const mo=typeof MutationObserver!=='undefined'?new MutationObserver(()=>{installArena();injectWeak();injectDaily()}):null;mo?.observe?.(document.body,{childList:true,subtree:true});
+window.DEEN_DOM_WATCH?.on?.(()=>{installArena();injectWeak();injectDaily()});
 document.addEventListener?.('deen:navigated',()=>setTimeout(()=>{installArena();injectWeak();injectDaily()},0));
 setTimeout(()=>{installArena();injectWeak();injectDaily()},0);document.documentElement.dataset.deenQuranRewards='v10965';
 })();
@@ -452,3 +452,5 @@ function organize(){
  move(shell.querySelector('.deen-quran-hero'),today);
  move(shell.querySelector('.deen-quran-today-grid'),today);
  move(shell.querySelector('[data-quran-reward-daily]'),today);
+ move(shell.querySelector('[data-qarena-hub]'),play);
+ move(shell.querySelector('.deen-quran-overview'),progress);

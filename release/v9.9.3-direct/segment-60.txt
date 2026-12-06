@@ -1,3 +1,4 @@
+   name:'Kevser',file:'Chapter 108, Al-Kawthar (Mujawwad) - Recitation of the Holy Qur\'an.mp3',
    license:'CC BY-SA 4.0',author:'Atcovi',source:'https://commons.wikimedia.org/wiki/File:Chapter_108,_Al-Kawthar_(Mujawwad)_-_Recitation_of_the_Holy_Qur%27an.mp3'
  },
  asr:{
@@ -75,7 +76,7 @@ let timer=null;function schedule(){clearTimeout(timer);timer=setTimeout(inject,3
 document.addEventListener?.('deen:navigating',stop);
 document.addEventListener?.('deen:navigated',schedule);
 document.addEventListener?.('close',e=>{if(e.target?.id==='v5Sheet')stop()},true);
-if(typeof MutationObserver!=='undefined')new MutationObserver(schedule).observe(document.body,{childList:true,subtree:true});
+if(typeof MutationObserver!=='undefined')DEEN_DOM_WATCH.on(schedule);
 schedule();
 
 window.DEEN_QURAN_CHAPTER_AUDIO={play,pause,stop,toggle,source,sources:()=>JSON.parse(JSON.stringify(SOURCES)),status:()=>({status,currentId,available:Object.keys(SOURCES).length})};
@@ -627,7 +628,7 @@ document.addEventListener?.('click',e=>{if(e.target?.closest?.('#v5Sheet'))sched
 document.addEventListener?.('deen:navigating',stop);
 document.addEventListener?.('deen:navigated',schedule);
 document.addEventListener?.('close',e=>{if(e.target?.id==='v5Sheet')stop()},true);
-if(typeof MutationObserver!=='undefined')new MutationObserver(schedule).observe(document.body,{childList:true,subtree:true});
+if(typeof MutationObserver!=='undefined')DEEN_DOM_WATCH.on(schedule);
 setInterval(()=>{decorate();const c=currentCfg();if(c)syncButton(c)},350);
 
 window.DEEN_QURAN_AYAH_AUDIO={

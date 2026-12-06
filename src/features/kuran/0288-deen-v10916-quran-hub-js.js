@@ -1,3 +1,14 @@
+/* DEEN_DOM_WATCH: one shared MutationObserver on document.body (childList, subtree) for the Quran blocks, instead of
+   one observer per block. on(fn) adds a listener; listeners run in the order they were added, each with the mutation
+   records, exactly when their own observers used to run. A listener that throws does not stop the others (the error
+   is still reported). */
+(()=>{
+if(window.DEEN_DOM_WATCH||typeof MutationObserver==='undefined')return;
+const fns=[];let mo=null;
+function run(records){for(const fn of fns.slice()){try{fn(records)}catch(e){queueMicrotask(()=>{throw e})}}}
+function on(fn){if(typeof fn!=='function')return()=>{};fns.push(fn);if(!mo&&document.body){mo=new MutationObserver(run);mo.observe(document.body,{childList:true,subtree:true})}return()=>{const i=fns.indexOf(fn);if(i>=0)fns.splice(i,1)}}
+window.DEEN_DOM_WATCH={on,count:()=>fns.length};
+})();
 
 (()=>{
   if(window.__deenV10916QuranHub)return;

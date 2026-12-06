@@ -92,7 +92,7 @@ function installArena(){
 }
 function audit(){const d=rec(),m=missions(d);return{build:BUILD,date:today(),missions:m,weakCount:(DEEN_QURAN_QUESTION_ARENA?.weakRows?.()||[]).length,rewardAttempt:d.challengeRewardAttempts,arenaWrapped:!!DEEN_QURAN_QUESTION_ARENA?.__quranRewardsWrapped}}
 window.DEEN_QURAN_REWARDS={challengeCompleted,recordQuestion,markChallenge,missions,evaluate,openWeak,injectDaily,injectWeak,audit};
-const mo=typeof MutationObserver!=='undefined'?new MutationObserver(()=>{installArena();injectWeak();injectDaily()}):null;mo?.observe?.(document.body,{childList:true,subtree:true});
+window.DEEN_DOM_WATCH?.on?.(()=>{installArena();injectWeak();injectDaily()});
 document.addEventListener?.('deen:navigated',()=>setTimeout(()=>{installArena();injectWeak();injectDaily()},0));
 setTimeout(()=>{installArena();injectWeak();injectDaily()},0);document.documentElement.dataset.deenQuranRewards='v10965';
 })();

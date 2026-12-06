@@ -1,3 +1,30 @@
+  function normalizeSource(raw){
+    const s=isObj(raw)?raw:{};
+    return {
+      provider:trim(s.provider)||null,
+      edition:trim(s.edition)||null,
+      reference:trim(s.reference)||null,
+      url:trim(s.url)||null,
+      license:trim(s.license)||null,
+      rights_reference:trim(s.rights_reference)||null
+    };
+  }
+  function blankVerification(){
+    return {
+      verification_status:'needs_review',
+      religious_release_ready:false,
+      verified_by:null,
+      verified_at:null,
+      review_notes:[]
+    };
+  }
+  function normalizeVerification(raw){
+    const v=isObj(raw)?raw:{};
+    return {
+      verification_status:cleanStatus(v.verification_status),
+      religious_release_ready:v.religious_release_ready===true,
+      verified_by:trim(v.verified_by)||null,
+      verified_at:iso(v.verified_at),
       review_notes:Array.isArray(v.review_notes)?v.review_notes.map(x=>trim(x)).filter(Boolean):[]
     };
   }
@@ -1030,21 +1057,3 @@
       memorizationLevel:Math.max(Number(a.memorizationLevel)||0,target),
       correctRecalls:(Number(a.correctRecalls)||0)+1,
       repetitions:(Number(a.repetitions)||0)+1,
-      wrongRecalls:Number(a.wrongRecalls)||0,
-      state:target>=MAX_LEVEL?'solid':'strengthening',
-      lastStudiedAt:new Date().toISOString()
-    };
-    DEEN_QURAN.updateAyah('ikhlas',session.ayah,changes);
-    const q=qstate();
-
-    if(allMemorized()){
-      q.progress.surahs.ikhlas.status='memorized';
-      q.progress.surahs.ikhlas.memorizedAt=q.progress.surahs.ikhlas.memorizedAt||new Date().toISOString();
-      q.profile.currentSurah='ikhlas';
-      q.profile.currentAyah=4;
-      q.progress.surahs.ikhlas.currentAyah=4;
-      DEEN_QURAN.persistState?.();
-      const mount=document.querySelector('.deen-mem-session');
-      if(mount){
-        mount.innerHTML=
-          '<div class="deen-mem-done"><strong>İhlâs ezberi tamamlandı</strong>'+

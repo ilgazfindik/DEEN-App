@@ -23,7 +23,7 @@ function injectAdmin(){
 }
 document.addEventListener('click',e=>{if(!e.target.closest?.('[data-qaudio-save]'))return;const v=String(document.getElementById('deenQuranAudioEndpoint')?.value||'').trim();try{DEEN_QURAN_AUDIO_PROVIDER.configure(v);document.getElementById('deenQuranAudioAdmin')?.remove();injectAdmin()}catch(_){}},true);
 document.addEventListener?.('deen:navigated',()=>setTimeout(injectDashboard,0));
-if(typeof MutationObserver!=='undefined')new MutationObserver(()=>{injectDashboard();injectAdmin()}).observe(document.body,{childList:true,subtree:true});
+if(typeof MutationObserver!=='undefined')DEEN_DOM_WATCH.on(()=>{injectDashboard();injectAdmin()});
 setTimeout(()=>{injectDashboard();injectAdmin()},0);
 window.DEEN_QURAN_PHASE2={injectDashboard,injectAdmin,audit:()=>({audio:DEEN_QURAN_AUDIO_PROVIDER?.status?.(),juz:DEEN_QURAN_JUZ_AMMA?.audit?.(),words:DEEN_QURAN_WORD_INTEL?.model?.(),analytics:DEEN_QURAN_ANALYTICS?.audit?.()})};
 document.documentElement.dataset.deenQuranPhase2='complete';

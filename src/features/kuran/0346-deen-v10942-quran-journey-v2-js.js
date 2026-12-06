@@ -668,7 +668,7 @@ DEEN_QURAN.openSurah=function(id){if(IDS.includes(id))return open(id);return bas
 DEEN_QURAN.journeyV2=open;
 window.DEEN_QURAN_JOURNEY_V2={open,startStage,stats,masteryLevel,startQuiz,choose,checkAnswer,nextQuestion,backToJourney,audit,buildQuestions,refreshJourney,dragStart,dragMove,dragEnd,dragCancel,playQuizAudio,reviewWrong,retryQuiz,setQuizLanguage,setDailyGoal,reviewDue,dailyJourney,milestoneModel,syncMilestones,locale,mealReady,adaptiveSummary,build:GAME_BUILD,quizSnapshot:()=>quiz?{surah:currentSurah,stage:quiz.stage,index:quiz.index,correct:quiz.correct,selected:quiz.selected,answered:quiz.answered,dragging:!!drag?.moved,practice:quiz.practice,answers:quiz.answers.length,wrong:quiz.answers.filter(a=>!a.correct).length,result:quiz.result}:null};
 document.addEventListener?.('deen:navigated',()=>setTimeout(injectDashboard,0));
-if(typeof MutationObserver!=='undefined')new MutationObserver(injectDashboard).observe(document.body,{childList:true,subtree:true});
+if(typeof MutationObserver!=='undefined')DEEN_DOM_WATCH.on(injectDashboard);
 setTimeout(injectDashboard,0);
 document.documentElement.dataset.deenQuranJourneyV2='v10942';
 })();

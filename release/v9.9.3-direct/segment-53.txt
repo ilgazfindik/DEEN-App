@@ -1,3 +1,7 @@
+function active(){return !document.hidden&&document.querySelector?.('.screen.active')?.id==='leagueScreen'}
+function tick(now=Date.now()){if(!active()){lastTick=null;return 0}if(lastTick==null){lastTick=now;return 0}const d=Math.max(0,Math.min(35000,now-lastTick));lastTick=now;if(d>=1000)touch('active_time',d/1000,0);return d}
+function ayahs(){const out=[];for(const [sid,s] of Object.entries(q().progress?.surahs||{}))for(const [i,a] of Object.entries(s.ayahs||{}))out.push({sid,ayah:Number(i),...a});return out}
+function due(){const seen=new Set(),now=Date.now();for(const x of q().review?.queue||[]){const t=Date.parse(x?.dueAt);if(Number.isFinite(t)&&t<=now)seen.add(x.surahId+':'+x.ayah)}return seen.size}
 function strengthOne(a){if(!a.completedAt)return null;const ss=SCORE[a.state]??15,ms=c(n(a.memorizationLevel)*20,0,100),ok=Math.max(0,n(a.correctRecalls)),bad=Math.max(0,n(a.wrongRecalls)),rs=ok+bad?ok/(ok+bad)*100:ss,st=c(n(a.srs?.stabilityDays)/30*100,0,100);let p=0,dr=Date.parse(a.nextReviewAt||'');if(Number.isFinite(dr)&&dr<Date.now())p=Math.min(40,10+(Date.now()-dr)/DAY*7);return c(ss*.35+ms*.30+rs*.20+st*.15-p,0,100)}
 function memory(){const v=ayahs().map(strengthOne).filter(x=>x!=null);return v.length?Math.round(v.reduce((a,b)=>a+b,0)/v.length):0}
 function monday(){const d=new Date(),x=(d.getDay()+6)%7;d.setHours(0,0,0,0);d.setDate(d.getDate()-x);return d}
@@ -247,18 +251,3 @@ document.documentElement.dataset.deenQuranSixSurah='v10929';
 
   const IDS=['fatiha','ikhlas','falaq','nas','kafirun','nasr','masad','fil','quraysh','maun','sharh','tin','bayyina','zilzal','kawthar','asr'];
   const COUNTS={fatiha:7,ikhlas:4,falaq:5,nas:6,kafirun:6,nasr:3,masad:5,fil:5,quraysh:4,maun:7,sharh:8,tin:8,bayyina:8,zilzal:8,kawthar:3,asr:3};
-  const qstate=()=>DEEN_QURAN?.ensureState?.()||state?.quranJourney||null;
-  const validDate=v=>typeof v==='string'&&Number.isFinite(Date.parse(v));
-
-  function repairReviewQueue(){
-    const q=qstate();
-    if(!q)return {changed:false,before:0,after:0};
-    q.review=q.review&&typeof q.review==='object'?q.review:{queue:[],legacyQueue:[],history:[]};
-    q.review.queue=Array.isArray(q.review.queue)?q.review.queue:[];
-    q.review.legacyQueue=Array.isArray(q.review.legacyQueue)?q.review.legacyQueue:[];
-
-    const before=q.review.queue.length;
-    const best=new Map();
-    const invalid=[];
-    for(const item of q.review.queue){
-      const sid=String(item?.surahId||'');

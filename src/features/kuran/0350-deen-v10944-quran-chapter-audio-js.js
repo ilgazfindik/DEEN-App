@@ -98,7 +98,7 @@ let timer=null;function schedule(){clearTimeout(timer);timer=setTimeout(inject,3
 document.addEventListener?.('deen:navigating',stop);
 document.addEventListener?.('deen:navigated',schedule);
 document.addEventListener?.('close',e=>{if(e.target?.id==='v5Sheet')stop()},true);
-if(typeof MutationObserver!=='undefined')new MutationObserver(schedule).observe(document.body,{childList:true,subtree:true});
+if(typeof MutationObserver!=='undefined')DEEN_DOM_WATCH.on(schedule);
 schedule();
 
 window.DEEN_QURAN_CHAPTER_AUDIO={play,pause,stop,toggle,source,sources:()=>JSON.parse(JSON.stringify(SOURCES)),status:()=>({status,currentId,available:Object.keys(SOURCES).length})};

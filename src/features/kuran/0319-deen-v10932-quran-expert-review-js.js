@@ -68,7 +68,7 @@ function audit(){const issues=[];for(const id of IDS)for(let n=1;n<=COUNTS[id];n
 reapply();
 const br=DEEN_ADMIN?.render?.bind(DEEN_ADMIN),bo=DEEN_ADMIN?.open?.bind(DEEN_ADMIN);if(br)DEEN_ADMIN.render=()=>{const x=br();setTimeout(inject,0);return x};if(bo)DEEN_ADMIN.open=()=>{const x=bo();setTimeout(inject,0);return x};
 document.addEventListener('click',e=>{const b=e.target.closest?.('[data-qra]');if(!b)return;e.preventDefault();try{if(b.dataset.qra==='save')save();if(b.dataset.qra==='approve')approve();if(b.dataset.qra==='return')back();if(b.dataset.qra==='next')next()}catch(err){const m=document.getElementById('deenAdminMessage');if(m){m.textContent=String(err.message||err);m.classList.add('show')}}},true);
-if(typeof MutationObserver!=='undefined'){new MutationObserver(()=>{if(document.getElementById('deenAdminBody')&&!document.getElementById('deenQuranReviewAdmin'))setTimeout(inject,0)}).observe(document.body,{childList:true,subtree:true})}
+if(typeof MutationObserver!=='undefined'){DEEN_DOM_WATCH.on(()=>{if(document.getElementById('deenAdminBody')&&!document.getElementById('deenQuranReviewAdmin'))setTimeout(inject,0)})}
 window.DEEN_QURAN_EXPERT_REVIEW={inject,save,approve,returnToReview:back,nextPending:next,model,counts,certification,audit,reapply,select:(id,n)=>{if(!IDS.includes(id))return false;sel={id,n:Math.max(1,Math.min(COUNTS[id],Number(n)||1))};render();return true}};
 document.documentElement.dataset.deenQuranExpertReview='v10963';certification();
 })();
