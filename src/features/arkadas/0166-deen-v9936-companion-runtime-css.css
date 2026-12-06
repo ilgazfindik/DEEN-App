@@ -1,0 +1,67 @@
+
+/* Runtime companion artwork must work on every supported question type, not only fill-blank. */
+#lesson .question-frame .deen-character-question-avatar.deen-companion-runtime-ready{
+  -webkit-mask-image:none!important;
+  mask-image:none!important;
+}
+#lesson .question-frame .deen-companion-runtime-img{
+  filter:drop-shadow(0 14px 16px rgba(0,0,0,.28))!important;
+  transition:opacity .16s ease,transform .16s ease!important;
+}
+
+/* Reserve real grid space for the artwork so it never sits underneath the bubble. */
+
+/* Per-animal art sizing. */
+
+#lesson .question-frame .deen-character-question-avatar[data-deen-companion-mood="correct"] .deen-companion-runtime-img{
+  animation:deenCompanionCorrect .42s cubic-bezier(.2,.9,.2,1) both;
+}
+#lesson .question-frame .deen-character-question-avatar[data-deen-companion-mood="try_again"] .deen-companion-runtime-img{
+  animation:deenCompanionTryAgain .45s ease both;
+}
+#lesson .question-frame .deen-character-question-avatar[data-deen-companion-mood="celebrate"] .deen-companion-runtime-img{
+  animation:deenCompanionCelebrate .62s cubic-bezier(.2,.9,.2,1) both;
+}
+@keyframes deenCompanionCorrect{
+  0%{transform:translateY(0) scale(1)}
+  45%{transform:translateY(-6px) scale(1.045)}
+  100%{transform:translateY(0) scale(1)}
+}
+@keyframes deenCompanionTryAgain{
+  0%,100%{transform:rotate(0deg)}
+  35%{transform:rotate(-2deg)}
+  70%{transform:rotate(2deg)}
+}
+@keyframes deenCompanionCelebrate{
+  0%{transform:translateY(0) scale(1)}
+  40%{transform:translateY(-9px) scale(1.06)}
+  72%{transform:translateY(-2px) scale(1.02)}
+  100%{transform:translateY(0) scale(1)}
+}
+
+@media(max-width:420px){
+  #lesson .question-frame .deen-character-question-row.deen-companion-runtime-row{
+    grid-template-columns:82px minmax(0,1fr)!important;
+    gap:6px!important;
+  }
+  #lesson .question-frame .deen-character-question-avatar.deen-companion-runtime-ready{
+    width:82px!important;
+    min-width:82px!important;
+    height:110px!important;
+  }
+  #lesson .question-frame .deen-companion-runtime-img{
+    width:98px!important;
+    height:110px!important;
+  }
+}
+
+/* Profile avatar switches to the same chosen companion when an avatar asset exists. */
+#profileScreenBody .deen-companion-profile-img{
+  width:100%!important;
+  height:100%!important;
+  object-fit:contain!important;
+  object-position:center!important;
+  display:block!important;
+  pointer-events:none!important;
+  filter:drop-shadow(0 7px 10px rgba(0,0,0,.18))!important;
+}

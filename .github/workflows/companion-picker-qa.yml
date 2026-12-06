@@ -3,13 +3,15 @@ on:
   push:
     branches: [main, codex/companion-localization-crash-fix-20261012]
     paths:
-      - release/v9.9.3-direct/segment-24.txt
+      - src/features/arkadas/0124-deen-v994-animal-companion-js.js
+      - scripts/lib/release-source.mjs
       - index.html
       - scripts/test-companion-localization-hotfix.mjs
       - .github/workflows/companion-picker-qa.yml
   pull_request:
     paths:
-      - release/v9.9.3-direct/segment-24.txt
+      - src/features/arkadas/0124-deen-v994-animal-companion-js.js
+      - scripts/lib/release-source.mjs
       - index.html
       - scripts/test-companion-localization-hotfix.mjs
       - .github/workflows/companion-picker-qa.yml

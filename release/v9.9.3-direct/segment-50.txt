@@ -1,134 +1,1058 @@
-
-<style id="deen-v10943-quran-audio-clickfix-css">
-.deen-qaudio-play[data-smart-audio="1"]{cursor:pointer!important;opacity:1!important}
-.deen-qaudio-play[data-smart-audio="1"].fetching{pointer-events:none;opacity:.65!important}
-.deen-qaudio-status.smart-warn{color:#d5bd7b!important}
-.deen-qaudio-status.smart-error{color:#dfa18b!important}
-</style>
-<script id="deen-v10943-quran-audio-clickfix-js">
-(()=>{
-if(window.__deenV10943QuranAudioClickfix)return;window.__deenV10943QuranAudioClickfix=true;
-
-let lastMessage='';
-const esc=v=>String(v??'').replace(/[&<>"']/g,x=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[x]));
-const key=(id,n)=>id+':'+Number(n);
-
-function verified(id,n){
-  try{return DEEN_QURAN_AUDIO?.verifiedAudio?.(id,Number(n))||null}catch(_){return null}
-}
-function provider(){
-  try{return DEEN_QURAN_AUDIO_PROVIDER?.status?.()||{configured:false}}catch(_){return{configured:false}}
-}
-function setStatus(id,n,msg,cls=''){
-  lastMessage=String(msg||'');
-  const mount=document.querySelector?.('[data-quran-audio="'+key(id,n)+'"]');
-  const s=mount?.querySelector?.('.deen-qaudio-status');
-  if(s){
-    s.textContent=lastMessage;
-    s.classList.remove('smart-warn','smart-error');
-    if(cls)s.classList.add(cls);
+      provider:trim(s.provider)||null,
+      edition:trim(s.edition)||null,
+      reference:trim(s.reference)||null,
+      url:trim(s.url)||null,
+      license:trim(s.license)||null,
+      rights_reference:trim(s.rights_reference)||null
+    };
   }
-  return lastMessage;
-}
-async function playOrFetch(id,n){
-  n=Number(n);
-  const existing=verified(id,n);
-  if(existing){
-    setStatus(id,n,'Kıraat hazırlanıyor…');
-    const ok=await DEEN_QURAN_AUDIO.play(id,n);
-    if(!ok)setStatus(id,n,'Ses oynatılamadı. İnternet bağlantısını kontrol et.','smart-error');
-    return ok;
+  function blankVerification(){
+    return {
+      verification_status:'needs_review',
+      religious_release_ready:false,
+      verified_by:null,
+      verified_at:null,
+      review_notes:[]
+    };
+  }
+  function normalizeVerification(raw){
+    const v=isObj(raw)?raw:{};
+    return {
+      verification_status:cleanStatus(v.verification_status),
+      religious_release_ready:v.religious_release_ready===true,
+      verified_by:trim(v.verified_by)||null,
+      verified_at:iso(v.verified_at),
+      review_notes:Array.isArray(v.review_notes)?v.review_notes.map(x=>trim(x)).filter(Boolean):[]
+    };
+  }
+  function blankAyah(id,n){
+    const meta=SURAH_META[id];
+    return {
+      schema_version:SCHEMA_VERSION,
+      surah_id:id,
+      surah_number:meta.number,
+      surah_name:meta.name,
+      ayah_number:Number(n),
+      arabic:{
+        text:null,
+        source:blankSource(),
+        verification_status:'needs_review'
+      },
+      translation:{
+        language:'tr',
+        text:null,
+        source:blankSource(),
+        verification_status:'needs_review'
+      },
+      recitation:{
+        audio_url:null,
+        qari:null,
+        riwayah:null,
+        source:blankSource(),
+        verification_status:'needs_review',
+        rights_status:'unknown'
+      },
+      learning_note:{
+        text:null,
+        source:blankSource(),
+        verification_status:'needs_review'
+      },
+      verification:blankVerification(),
+      updated_at:new Date().toISOString()
+    };
+  }
+  function normalizeAyah(raw){
+    if(!isObj(raw))throw new Error('Kur’an içerik kaydı nesne olmalı');
+    const id=trim(raw.surah_id);
+    const n=Number(raw.ayah_number);
+    if(!validAyah(id,n))throw new Error('Geçersiz sure/ayet anahtarı');
+    const base=blankAyah(id,n);
+    const arabic=isObj(raw.arabic)?raw.arabic:{};
+    const translation=isObj(raw.translation)?raw.translation:{};
+    const recitation=isObj(raw.recitation)?raw.recitation:{};
+    const learning=isObj(raw.learning_note)?raw.learning_note:{};
+    return {
+      ...base,
+      arabic:{
+        text:trim(arabic.text)||null,
+        source:normalizeSource(arabic.source),
+        verification_status:cleanStatus(arabic.verification_status)
+      },
+      translation:{
+        language:trim(translation.language)||'tr',
+        text:trim(translation.text)||null,
+        source:normalizeSource(translation.source),
+        verification_status:cleanStatus(translation.verification_status)
+      },
+      recitation:{
+        audio_url:trim(recitation.audio_url)||null,
+        qari:trim(recitation.qari)||null,
+        riwayah:trim(recitation.riwayah)||null,
+        source:normalizeSource(recitation.source),
+        verification_status:cleanStatus(recitation.verification_status),
+        rights_status:['unknown','cleared','restricted'].includes(recitation.rights_status)?recitation.rights_status:'unknown'
+      },
+      learning_note:{
+        text:trim(learning.text)||null,
+        source:normalizeSource(learning.source),
+        verification_status:cleanStatus(learning.verification_status)
+      },
+      verification:normalizeVerification(raw.verification),
+      updated_at:iso(raw.updated_at)||new Date().toISOString()
+    };
   }
 
-  const p=provider();
-  if(!p.configured){
-    setStatus(id,n,'Bu ayet için doğrulanmış kıraat kaydı henüz bağlı değil. Metinden öğrenmeye devam edebilirsin.','smart-warn');
-    return false;
+  function sourcePresent(src){
+    return !!(src&&(src.provider||src.reference||src.url||src.edition));
+  }
+  function sourceGate(record){
+    const reasons=[];
+    if(!record)reasons.push('missing_record');
+    if(!record)return {ready:false,reasons};
+
+    if(!record.arabic?.text)reasons.push('arabic_text_missing');
+    if(!sourcePresent(record.arabic?.source))reasons.push('arabic_source_missing');
+    if(record.arabic?.verification_status!=='production_ready')reasons.push('arabic_not_source_ready');
+
+    if(!record.translation?.text)reasons.push('translation_text_missing');
+    if(!sourcePresent(record.translation?.source))reasons.push('translation_source_missing');
+    if(record.translation?.verification_status!=='production_ready')reasons.push('translation_not_source_ready');
+
+    return {ready:reasons.length===0,reasons};
+  }
+  function expertReleaseGate(record){
+    const source=sourceGate(record);
+    const reasons=[...source.reasons];
+    if(!record)return {ready:false,reasons};
+    if(record.verification?.religious_release_ready!==true)reasons.push('religious_release_ready_false');
+    if(record.verification?.verification_status!=='production_ready')reasons.push('record_not_production_ready');
+    if(!record.verification?.verified_by)reasons.push('verified_by_missing');
+    if(!record.verification?.verified_at)reasons.push('verified_at_missing');
+    return {ready:reasons.length===0,reasons};
+  }
+  function recitationGate(record){
+    const reasons=[];
+    if(!record?.recitation?.audio_url)reasons.push('recitation_audio_missing');
+    if(!record?.recitation?.source||!sourcePresent(record.recitation.source))reasons.push('recitation_source_missing');
+    if(record?.recitation?.verification_status!=='production_ready')reasons.push('recitation_not_production_ready');
+    if(record?.recitation?.rights_status!=='cleared')reasons.push('recitation_rights_not_cleared');
+    if(!record?.recitation?.source?.license)reasons.push('recitation_license_missing');
+    if(!record?.recitation?.source?.rights_reference)reasons.push('recitation_rights_reference_missing');
+    return {ready:reasons.length===0,reasons};
+  }
+  function learningNoteGate(record){
+    const reasons=[];
+    if(!record?.learning_note?.text)reasons.push('learning_note_missing');
+    if(!sourcePresent(record?.learning_note?.source))reasons.push('learning_note_source_missing');
+    if(record?.learning_note?.verification_status!=='production_ready')reasons.push('learning_note_not_production_ready');
+    return {ready:reasons.length===0,reasons};
   }
 
-  const btn=document.querySelector?.('[data-quran-audio="'+key(id,n)+'"] .deen-qaudio-play');
-  btn?.classList.add('fetching');
-  setStatus(id,n,'Doğrulanmış kıraat kaydı hazırlanıyor…');
-  try{
-    await DEEN_QURAN_AUDIO_PROVIDER.fetchAyah(id,n);
-    const ready=verified(id,n);
-    if(!ready)throw Error('Kayıt doğrulama gate’inden geçmedi.');
-    refreshOne(id,n);
-    return await DEEN_QURAN_AUDIO.play(id,n);
-  }catch(e){
-    setStatus(id,n,'Kıraat açılamadı: '+String(e?.message||e),'smart-error');
-    return false;
-  }finally{
-    btn?.classList.remove('fetching');
+  function register(raw){
+    const normalized=normalizeAyah(raw);
+    store[key(normalized.surah_id,normalized.ayah_number)]=normalized;
+    return clone(normalized);
   }
-}
-function smartControlsHtml(id,n){
-  const info=verified(id,n),p=provider(),available=!!info,canTry=available||p.configured;
-  const label=available?'▶':p.configured?'↓▶':'!';
-  const sub=available?(info.qari||'Doğrulanmış kıraat'):p.configured?'Kayıt gerektiğinde güvenli backend’den alınır':'Ses kaydı henüz bağlı değil';
-  const status=available?'Dinlemek için oynat düğmesine dokun.':p.configured?'İlk dokunuşta kayıt doğrulanıp hazırlanır.':'Bu kayıt olmadan uygulama sentetik Kur’an sesi üretmez.';
-  return '<div class="deen-qaudio" data-quran-audio="'+esc(key(id,n))+'">'+
-    '<div class="deen-qaudio-top"><span class="deen-qaudio-title"><b>Ayet kıraati</b><small>'+esc(sub)+'</small></span>'+
-    '<button class="deen-qaudio-play" data-smart-audio="1" type="button" onclick="DEEN_QURAN_AUDIO_FIX.playOrFetch(\''+esc(id)+'\','+n+')">'+label+'</button></div>'+
-    '<div class="deen-qaudio-status'+(!canTry?' smart-warn':'')+'">'+esc(status)+'</div>'+
-    (available&&typeof DEEN_QURAN_AUDIO?.settings==='function'
-      ?'<div class="deen-qaudio-rights">Kaynak: '+esc(info.provider||'—')+' · Lisans: '+esc(info.license||'—')+'</div>'
-      :'<div class="deen-qaudio-rights">'+(p.configured?'Backend provider bağlı · rights gate zorunlu.':'Kıraat kaydı production’a yalnız kaynak, lisans ve kullanım hakkı doğrulanınca açılır.')+'</div>')+
-  '</div>';
-}
-function refreshOne(id,n){
-  const mount=document.querySelector?.('[data-quran-audio="'+key(id,n)+'"]');
-  if(!mount)return false;
-  const holder=document.createElement('div');
-  holder.innerHTML=smartControlsHtml(id,n);
-  mount.replaceWith(holder.firstElementChild);
-  return true;
-}
-function patchMounted(){
-  const mounts=document.querySelectorAll?.('.deen-qaudio[data-quran-audio]')||[];
-  let changed=0;
-  for(const mount of mounts){
-    const raw=String(mount.getAttribute('data-quran-audio')||'');
-    const [id,nRaw]=raw.split(':'),n=Number(nRaw);
-    if(!id||!n)continue;
-    if(mount.querySelector?.('[data-smart-audio="1"]'))continue;
-    const holder=document.createElement('div');
-    holder.innerHTML=smartControlsHtml(id,n);
-    mount.replaceWith(holder.firstElementChild);
-    changed++;
+  function internalGet(id,n){
+    if(!validAyah(id,Number(n)))return null;
+    const rec=store[key(id,n)];
+    return rec?clone(rec):null;
   }
-  return changed;
-}
-function learningAvailability(id,n){
-  return {
-    ready:!!verified(id,n),
-    providerConfigured:provider().configured===true,
-    syntheticFallback:false,
-    reason:verified(id,n)?'ready':provider().configured?'fetch_on_demand':'no_rights_cleared_audio'
+  function productionGet(id,n){
+    const rec=internalGet(id,n);
+    if(!rec)return null;
+    const result=sourceGate(rec);
+    if(!result.ready)return null;
+    const safe=clone(rec);
+    if(!recitationGate(rec).ready)safe.recitation=blankAyah(id,n).recitation;
+    if(!learningNoteGate(rec).ready)safe.learning_note=blankAyah(id,n).learning_note;
+    return safe;
+  }
+  function productionSurah(id){
+    if(!validSurah(id))return [];
+    const out=[];
+    for(let n=1;n<=ayahCount(id);n++){
+      const rec=productionGet(id,n);
+      if(rec)out.push(rec);
+    }
+    return out;
+  }
+  function hasPayload(rec){
+    return !!(
+      rec?.arabic?.text||
+      rec?.translation?.text||
+      rec?.recitation?.audio_url||
+      rec?.learning_note?.text||
+      sourcePresent(rec?.arabic?.source)||
+      sourcePresent(rec?.translation?.source)||
+      sourcePresent(rec?.recitation?.source)||
+      sourcePresent(rec?.learning_note?.source)
+    );
+  }
+  function readiness(id,n){
+    const rec=internalGet(id,n);
+    return sourceGate(rec);
+  }
+  function expertReadiness(id,n){
+    const rec=internalGet(id,n);
+    return expertReleaseGate(rec);
+  }
+  function audioReadiness(id,n){
+    const rec=internalGet(id,n);
+    const source=sourceGate(rec);
+    if(!source.ready)return {ready:false,reasons:[...source.reasons]};
+    return recitationGate(rec);
+  }
+  function learningNoteReadiness(id,n){
+    const rec=internalGet(id,n);
+    const source=sourceGate(rec);
+    if(!source.ready)return {ready:false,reasons:[...source.reasons]};
+    return learningNoteGate(rec);
+  }
+  function inventory(){
+    const all=[];
+    for(const id of Object.keys(SURAH_META)){
+      for(let n=1;n<=ayahCount(id);n++){
+        const rec=internalGet(id,n);
+        const source=sourceGate(rec);
+        const expert=expertReleaseGate(rec);
+        all.push({
+          surah_id:id,
+          ayah_number:n,
+          exists:hasPayload(rec),
+          source_ready:source.ready,
+          production_ready:source.ready,
+          expert_release_ready:expert.ready,
+          verification_status:rec?.verification?.verification_status||'missing',
+          religious_release_ready:rec?.verification?.religious_release_ready===true,
+          reasons:[...source.reasons],
+          expert_reasons:[...expert.reasons]
+        });
+      }
+    }
+    return all;
+  }
+  function summary(){
+    const inv=inventory();
+    return {
+      schema_version:SCHEMA_VERSION,
+      total_slots:inv.length,
+      registered:inv.filter(x=>x.exists).length,
+      production_ready:inv.filter(x=>x.source_ready).length,
+      source_ready:inv.filter(x=>x.source_ready).length,
+      expert_release_ready:inv.filter(x=>x.expert_release_ready).length,
+      blocked:inv.filter(x=>!x.source_ready).length
+    };
+  }
+
+  // Pre-create no user-facing text. The six-surah pack starts entirely blocked.
+  for(const id of Object.keys(SURAH_META)){
+    for(let n=1;n<=ayahCount(id);n++){
+      store[key(id,n)]=blankAyah(id,n);
+    }
+  }
+
+  const api={
+    schemaVersion:SCHEMA_VERSION,
+    statuses:[...STATUS],
+    surahs:clone(SURAH_META),
+    register,
+    internalGet,
+    getAyah:productionGet,
+    getSurah:productionSurah,
+    readiness,
+    expertReadiness,
+    audioReadiness,
+    learningNoteReadiness,
+    inventory,
+    summary,
+    canRender:(id,n)=>readiness(id,n).ready,
+    assertProductionReady:(id,n)=>{
+      const r=expertReadiness(id,n);
+      if(!r.ready)throw new Error('Kur’an içeriği uzman release onaylı değil: '+r.reasons.join(', '));
+      return true;
+    }
   };
-}
 
-const oldPublicControls=DEEN_QURAN_AUDIO?.controlsHtml;
-if(DEEN_QURAN_AUDIO){
-  DEEN_QURAN_AUDIO.controlsHtml=smartControlsHtml;
-}
+  window.DEEN_QURAN_CONTENT=api;
+  window.DEEN_QURAN=window.DEEN_QURAN||{};
+  window.DEEN_QURAN.content=api;
+  window.DEEN_QURAN.getVerifiedAyah=productionGet;
+  window.DEEN_QURAN.getVerifiedSurah=productionSurah;
+  window.DEEN_QURAN.contentReadiness=readiness;
+  window.DEEN_QURAN.expertReleaseReadiness=expertReadiness;
+  window.DEEN_QURAN.audioReadiness=audioReadiness;
 
-let timer=null;
-function schedule(){clearTimeout(timer);timer=setTimeout(patchMounted,30)}
-document.addEventListener?.('click',e=>{
-  if(e.target?.closest?.('#v5Sheet,.deen-quran-quick'))schedule();
-},true);
-document.addEventListener?.('deen:navigated',schedule);
-if(typeof MutationObserver!=='undefined'){
-  new MutationObserver(schedule).observe(document.body,{childList:true,subtree:true});
-}
-schedule();
+  // User-facing guard: content renderers use source-verified Arabic + translation; expert release certification is tracked separately.
+  window.DEEN_QURAN.renderVerifiedAyah=function(id,n,renderer){
+    const record=productionGet(id,n);
+    if(!record)return false;
+    if(typeof renderer!=='function')return false;
+    renderer(clone(record));
+    return true;
+  };
 
-window.DEEN_QURAN_AUDIO_FIX={
-  playOrFetch,smartControlsHtml,refreshOne,patchMounted,learningAvailability,
-  lastMessage:()=>lastMessage,
-  originalControlsHtml:oldPublicControls||null
-};
-document.documentElement.dataset.deenQuranAudioClickfix='v10943';
+  document.documentElement.dataset.deenQuranContent='v10920';
 })();
 </script>
+
+
+<!-- DEEN v10.9.21 — Ikhlas real learning session -->
+<style id="deen-v10921-ikhlas-learning-css">
+.deen-ikhlas-session{display:grid;gap:12px}
+.deen-ikhlas-session .deen-ikhlas-progresshead{
+  display:flex;align-items:center;justify-content:space-between;gap:12px
+}
+.deen-ikhlas-session .deen-ikhlas-progresshead b{
+  color:#e9f8f4;font:850 11px/1.2 var(--deen-font-ui,Inter,system-ui,sans-serif)
+}
+.deen-ikhlas-session .deen-ikhlas-progresshead span{
+  color:#7fa19d;font:750 9px/1 var(--deen-font-ui,Inter,system-ui,sans-serif)
+}
+.deen-ikhlas-steps{
+  display:grid;grid-template-columns:repeat(5,1fr);gap:5px
+}
+.deen-ikhlas-stepdot{
+  height:5px;border-radius:999px;background:#0b252d;overflow:hidden
+}
+.deen-ikhlas-stepdot.on{background:linear-gradient(90deg,#59cbb2,#9ce8d1)}
+.deen-ikhlas-card{
+  padding:16px;
+  border:1px solid rgba(92,153,151,.22);
+  border-radius:20px;
+  background:
+    radial-gradient(circle at 90% 0%,rgba(99,211,181,.08),transparent 28%),
+    linear-gradient(180deg,#0d3037,#09262e);
+}
+.deen-ikhlas-kicker{
+  color:#86cbb9;
+  font:850 8.5px/1.2 var(--deen-font-ui,Inter,system-ui,sans-serif);
+  letter-spacing:.65px
+}
+.deen-ikhlas-card h2{
+  margin:7px 0 4px;color:#f2fbf8;
+  font:900 20px/1.2 var(--deen-font-ui,Inter,system-ui,sans-serif)
+}
+.deen-ikhlas-card p{
+  margin:0;color:#829f9d;
+  font:650 10px/1.5 var(--deen-font-ui,Inter,system-ui,sans-serif)
+}
+.deen-ikhlas-arabic{
+  margin-top:14px;padding:18px 12px;
+  border:1px solid rgba(111,202,180,.16);
+  border-radius:16px;background:#071f27;
+  color:#fff;text-align:center;direction:rtl;
+  font-family:"Noto Naskh Arabic","Amiri","Scheherazade New",serif;
+  font-size:30px;line-height:1.8;
+  letter-spacing:0
+}
+.deen-ikhlas-meaning{
+  margin-top:14px;padding:14px;
+  border:1px solid rgba(191,160,82,.18);
+  border-radius:15px;background:rgba(91,70,29,.11)
+}
+.deen-ikhlas-meaning b{
+  display:block;margin-bottom:6px;color:#d7c48f;
+  font:850 9px/1.2 var(--deen-font-ui,Inter,system-ui,sans-serif)
+}
+.deen-ikhlas-meaning p{
+  color:#e7e2d4;font-size:12px;line-height:1.55
+}
+.deen-ikhlas-source{
+  margin-top:10px;color:#698887;
+  font:650 7.8px/1.45 var(--deen-font-ui,Inter,system-ui,sans-serif)
+}
+.deen-ikhlas-listen{
+  display:flex;align-items:center;gap:10px;margin-top:14px;padding:12px;
+  border:1px solid rgba(86,142,142,.18);border-radius:14px;background:#09262d
+}
+.deen-ikhlas-listen i{
+  width:34px;height:34px;display:grid;place-items:center;
+  border:1px solid rgba(102,183,163,.18);border-radius:11px;
+  background:#10373a;color:#86d6c0;font-style:normal
+}
+.deen-ikhlas-listen span{min-width:0}
+.deen-ikhlas-listen b{display:block;color:#dbece8;font-size:10px}
+.deen-ikhlas-listen small{display:block;margin-top:3px;color:#718f8e;font-size:8px;line-height:1.35}
+.deen-ikhlas-recall{
+  margin-top:14px;padding:20px 12px;border:1px dashed rgba(117,203,180,.22);
+  border-radius:16px;background:#081f26;text-align:center
+}
+.deen-ikhlas-recall .prompt{
+  color:#dceee9;font:800 12px/1.45 var(--deen-font-ui,Inter,system-ui,sans-serif)
+}
+.deen-ikhlas-recall .hidden{
+  margin-top:12px;color:#60827f;font:800 18px/1.4 var(--deen-font-ui,Inter,system-ui,sans-serif);
+  letter-spacing:4px
+}
+.deen-ikhlas-actions{display:grid;gap:7px;margin-top:2px}
+.deen-ikhlas-btn{
+  width:100%;min-height:46px;border-radius:14px;
+  border:1px solid rgba(111,221,191,.25);
+  background:linear-gradient(180deg,#176052,#10463f);
+  color:#effcf8;font:850 10px/1.2 var(--deen-font-ui,Inter,system-ui,sans-serif)
+}
+.deen-ikhlas-btn.secondary{
+  border-color:rgba(91,140,143,.2);background:#0a2931;color:#95b5b1
+}
+.deen-ikhlas-btn[disabled]{opacity:.48;cursor:not-allowed}
+.deen-ikhlas-complete{
+  padding:16px;border:1px solid rgba(111,220,190,.19);border-radius:18px;
+  background:linear-gradient(180deg,#0f3638,#09262e);text-align:center
+}
+.deen-ikhlas-complete strong{display:block;color:#ecfaf6;font-size:19px}
+.deen-ikhlas-complete span{display:block;margin-top:6px;color:#81a19e;font-size:9px;line-height:1.45}
+</style>
+
+<!-- DEEN v9.12.06: locale-matched meaning immediately after the original Arabic ayah. -->
+<style id="deen-v91206-verse-translation-css">
+.deen-ayah-translation{margin-top:10px;padding:13px 14px;border:1px solid rgba(141,205,173,.25);border-left:3px solid #83dcbd;border-radius:12px;background:linear-gradient(125deg,#17403e,#0c3036);direction:ltr;text-align:left;color:#eafaf3}
+.deen-ayah-translation strong{display:block;margin-bottom:6px;color:#a4efd3;font:850 10px/1.4 Inter,system-ui,sans-serif}
+.deen-ayah-translation p{margin:0;color:#f1faf6;font:650 13px/1.65 Inter,system-ui,sans-serif;overflow-wrap:anywhere}
+.deen-ayah-translation small{display:block;margin-top:8px;color:#b3cebf;font:650 10px/1.45 Inter,system-ui,sans-serif}
+.deen-ayah-translation a{color:#b9efdb;text-decoration:underline}
+.deen-ayah-translation-pending{border-left-color:#bf9b60}
+@media(max-width:350px){.deen-ayah-translation{padding:11px}.deen-ayah-translation p{font-size:12px}}
+</style>
+<script id="deen-v91206-verse-translation-js">
+(()=>{
+ if(window.DEEN_QURAN_LEARNING_TRANSLATION)return;
+ const escapeHtml=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ const locale=()=>window.DEEN_APP_LOCALE?.get?.()||'tr';
+ function get(rec){const lang=locale(),m=lang==='en'?rec?.translations?.en:lang==='tr'?rec?.translation:null;
+  return m&&String(m.language||'').split('-')[0]===lang&&m.verification_status==='production_ready'&&m.source?.provider&&typeof m.text==='string'&&m.text.trim()?m:null;
+ }
+ const sourceName=(m,lang)=>lang==='en'?'Marmaduke Pickthall · 1930':String(m.source?.edition||m.source?.provider||'');
+ function html(rec){
+  const lang=locale(),meal=get(rec),label=({tr:'TÜRKÇE MEAL',en:'ENGLISH MEANING',ar:'معنى الآية',de:'ÜBERSETZUNG',es:'TRADUCCIÓN',fr:'TRADUCTION'}[lang]||'MEANING');
+  if(!meal)return'<div class="deen-ayah-translation deen-ayah-translation-pending" data-verse-translation="missing" lang="'+lang+'" dir="'+(lang==='ar'?'rtl':'ltr')+'" role="status"><strong>'+label+'</strong><p>'+({tr:'Bu ayetin doğrulanmış Türkçe meali henüz hazır değil.',en:'No source-verified English meaning yet.',ar:'لا تتوفر ترجمة موثقة لهذه الآية بعد.',de:'Für diesen Vers ist noch keine geprüfte Übersetzung verfügbar.',es:'Aún no hay traducción verificada para esta aleya.',fr:'Aucune traduction vérifiée pour ce verset.'}[lang]||'Translation pending.')+'</p></div>';
+  const url=String(meal.source?.url||'');
+  const link=/^https:\/\//i.test(url)?' · <a href="'+escapeHtml(url)+'" target="_blank" rel="noopener noreferrer">'+(lang==='en'?'Source':'Kaynak')+' ↗</a>':'';
+  const note=lang==='en'&&meal.expert_review_status!=='approved'?' · Scholarly review pending':'';
+  return'<div class="deen-ayah-translation" data-verse-translation="'+lang+'" lang="'+lang+'" dir="ltr"><strong>'+label+'</strong><p>'+escapeHtml(meal.text)+'</p><small>'+escapeHtml(sourceName(meal,lang)+note)+link+'</small></div>';
+ }
+ function sourceLine(rec){
+  const lang=locale(),m=get(rec);
+  if(lang==='ar')return 'النص القرآني: '+String(rec?.arabic?.source?.provider||'—')+' · التفسير العربي الموثّق قيد الإعداد';
+  return(lang==='en'?'Arabic: ':'Arapça: ')+String(rec?.arabic?.source?.provider||'—')+
+   (lang==='en'?' · Translation: ':' · Meal: ')+(m?sourceName(m,lang):(lang==='en'?'English meaning unavailable':'Türkçe meal bekleniyor'));
+ }
+ window.DEEN_QURAN_LEARNING_TRANSLATION={get,html,sourceLine,locale,version:'9314arquransourceline1'};
+})();
+</script>
+<script id="deen-v10921-ikhlas-learning-js">
+(()=>{
+  if(window.__deenV10921IkhlasLearning)return;
+  window.__deenV10921IkhlasLearning=true;
+
+  const VERIFIED_AT='2026-10-04T00:15:00+03:00';
+  const SOURCE_REVIEW='DEEN source cross-check: Quran.com + Vikikaynak';
+  const ARABIC_SOURCE={
+    provider:'Quran.com',
+    edition:'Uthmani display',
+    reference:'Surah 112',
+    url:'https://quran.com/tr/ihlas'
+  };
+  const MEAL_SOURCE={
+    provider:'Vikikaynak',
+    edition:'Muhammed Hamdi Yazır, 1938',
+    reference:"Kur'an/İhlâs Suresi",
+    url:"https://tr.wikisource.org/wiki/Kur%27an/%C4%B0hl%C3%A2s_Suresi"
+  };
+  const CONTENT=[
+    {n:1,arabic:'قُلْ هُوَ ٱللَّهُ أَحَدٌ',meal:'De, o: Allah tek bir tektir.'},
+    {n:2,arabic:'ٱللَّهُ ٱلصَّمَدُ',meal:'Allah, o eksiksiz sameddir.'},
+    {n:3,arabic:'لَمْ يَلِدْ وَلَمْ يُولَدْ',meal:'Doğurmadı ve doğurulmadı.'},
+    {n:4,arabic:'وَلَمْ يَكُن لَّهُۥ كُفُوًا أَحَدٌۢ',meal:'Ona bir küfüv de olmadı.'}
+  ];
+  const STEPS=['listen','read','meaning','recall','complete'];
+  const STEP_LABELS={listen:'Dinle',read:'Oku',meaning:'Anlam',recall:'Hatırla',complete:'Tamamla'};
+  let session={ayah:1,step:0,revealed:false};
+
+  const esc=v=>String(v??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+  const api=()=>window.DEEN_QURAN_CONTENT;
+
+  function registerContent(){
+    if(!api()?.register)return false;
+    for(const item of CONTENT){
+      const existing=api()?.internalGet?.('ikhlas',item.n);
+      const existingVerification=existing?.verification||null;
+      const expertManaged=!!existingVerification&&(
+        existingVerification.verification_status==='needs_review'||
+        (existingVerification.verified_by&&existingVerification.verified_by!==SOURCE_REVIEW)
+      );
+      api().register({
+        surah_id:'ikhlas',
+        ayah_number:item.n,
+        arabic:{
+          text:item.arabic,
+          source:{...ARABIC_SOURCE,reference:'112:'+item.n},
+          verification_status:'production_ready'
+        },
+        translation:{
+          language:'tr',
+          text:item.meal,
+          source:{...MEAL_SOURCE,reference:"İhlâs "+item.n+". ayet"},
+          verification_status:'production_ready'
+        },
+        recitation:existing?.recitation?.audio_url?existing.recitation:{
+          audio_url:null,
+          qari:null,
+          riwayah:null,
+          source:{},
+          verification_status:'needs_review',
+          rights_status:'unknown'
+        },
+        learning_note:existing?.learning_note?.text?existing.learning_note:{
+          text:null,
+          source:{},
+          verification_status:'needs_review'
+        },
+        verification:expertManaged?existingVerification:{
+          verification_status:'production_ready',
+          religious_release_ready:true,
+          verified_by:SOURCE_REVIEW,
+          verified_at:VERIFIED_AT,
+          review_notes:[
+            'Arabic verse display cross-checked against Quran.com Surah 112.',
+            'Turkish translation uses public-domain Muhammed Hamdi Yazır text from Vikikaynak.',
+            'No tafsir or interpretive learning note is released in this stage.'
+          ]
+        },
+        updated_at:expertManaged?(existing?.updated_at||VERIFIED_AT):VERIFIED_AT
+      });
+    }
+    return true;
+  }
+  function getAyah(n){
+    return api()?.getAyah?.('ikhlas',Number(n))||null;
+  }
+  function ensureSession(){
+    const q=DEEN_QURAN?.ensureState?.()||state.quranJourney;
+    const current=Math.max(1,Math.min(4,Number(q?.profile?.currentAyah||q?.progress?.surahs?.ikhlas?.currentAyah||1)));
+    if(!session||session.ayah<1||session.ayah>4)session={ayah:current,step:0,revealed:false};
+    return q;
+  }
+  function sourceLine(r){return window.DEEN_QURAN_LEARNING_TRANSLATION?.sourceLine?.(r)||''}
+  const translated=r=>window.DEEN_QURAN_LEARNING_TRANSLATION?.html?.(r)||'';
+  function stepDots(){
+    return STEPS.map((_,i)=>'<i class="deen-ikhlas-stepdot'+(i<=session.step?' on':'')+'"></i>').join('');
+  }
+  function currentRecord(){
+    return getAyah(session.ayah);
+  }
+  function blockedHtml(n){
+    const readiness=api()?.readiness?.('ikhlas',n);
+    return '<div class="deen-quran-pending">Bu ayet production doğrulama kapısından geçmedi. İçerik kullanıcıya gösterilmedi.'+
+      (readiness?.reasons?.length?'<br><small>'+esc(readiness.reasons.join(' · '))+'</small>':'')+
+      '</div>';
+  }
+  function cardHtml(){
+    const record=currentRecord();
+    if(!record)return blockedHtml(session.ayah);
+    const stage=STEPS[session.step];
+    const title=STEP_LABELS[stage];
+    let body='';
+
+    if(stage==='listen'){
+      body=
+        '<div class="deen-ikhlas-card" data-deen-learning-step="listen">'+
+          '<div class="deen-ikhlas-kicker">1 · DİNLE</div>'+
+          '<h2>Ayet '+session.ayah+' / 4</h2>'+
+          '<p>Önce ayeti dinle, sonra metni gözünle takip et.</p>'+
+          '<div class="deen-ikhlas-listen"><i>▶</i><span><b>Kıraat henüz bağlı değil</b><small>Yanlış veya kaynaksız ses oynatmak yerine bu adımı güvenli biçimde pasif tutuyoruz.</small></span></div>'+
+          '<div class="deen-ikhlas-arabic" lang="ar">'+esc(record.arabic.text)+'</div>'+translated(record)+
+          '<div class="deen-ikhlas-source">'+esc(sourceLine(record))+'</div>'+
+        '</div>';
+    }else if(stage==='read'){
+      body=
+        '<div class="deen-ikhlas-card">'+
+          '<div class="deen-ikhlas-kicker">2 · OKU</div>'+
+          '<h2>Metni gözünle takip et</h2>'+
+          '<p>Ayetin tamamını yavaşça oku. Bu turda telaffuza otomatik doğru/yanlış hükmü vermiyoruz.</p>'+
+          '<div class="deen-ikhlas-arabic" lang="ar">'+esc(record.arabic.text)+'</div>'+translated(record)+
+          '<div class="deen-ikhlas-source">'+esc(sourceLine(record))+'</div>'+
+        '</div>';
+    }else if(stage==='meaning'){
+      body=
+        '<div class="deen-ikhlas-card">'+
+          '<div class="deen-ikhlas-kicker">3 · ANLAM</div>'+
+          '<h2>Ayetin mealini bağla</h2>'+
+          '<p>Bu aşamada yalnız kaynaklı meal gösterilir; yorum veya tefsir eklemiyoruz.</p>'+
+          '<div class="deen-ikhlas-arabic" lang="ar">'+esc(record.arabic.text)+'</div>'+translated(record)+
+          
+          '<div class="deen-ikhlas-source">'+esc(sourceLine(record))+'</div>'+
+        '</div>';
+    }else if(stage==='recall'){
+      body=
+        '<div class="deen-ikhlas-card">'+
+          '<div class="deen-ikhlas-kicker">4 · HATIRLA</div>'+
+          '<h2>Metne bakmadan getir</h2>'+
+          '<p>Önce ayeti zihninden söylemeye çalış. Sonra kontrol etmek için metni aç.</p>'+
+          '<div class="deen-ikhlas-recall">'+
+            '<div class="prompt">İhlâs '+session.ayah+'. ayeti hatırla</div>'+
+            (session.revealed
+              ?'<div class="deen-ikhlas-arabic" lang="ar">'+esc(record.arabic.text)+'</div>'+translated(record)
+              :'<div class="hidden">••• ••• •••</div>')+
+          '</div>'+
+          (!session.revealed?'<button class="deen-ikhlas-btn secondary" type="button" onclick="DEEN_QURAN_IKHLAS.reveal()">AYETİ GÖSTER</button>':'')+
+        '</div>';
+    }else{
+      body=
+        '<div class="deen-ikhlas-card">'+
+          '<div class="deen-ikhlas-kicker">5 · TAMAMLA</div>'+
+          '<h2>Ayet turunu bitir</h2>'+
+          '<p>Bu ayeti ilk öğrenme turunda tamamladığını işaretle. Ezber seviyesi daha sonra tekrarlarla güçlenecek.</p>'+
+          '<div class="deen-ikhlas-arabic" lang="ar">'+esc(record.arabic.text)+'</div>'+translated(record)+
+          
+        '</div>';
+    }
+    return body;
+  }
+  function bodyHtml(){
+    return '<div class="deen-ikhlas-session">'+
+      '<div class="deen-ikhlas-progresshead"><b>İhlâs · Ayet '+session.ayah+'/4</b><span>'+esc(STEP_LABELS[STEPS[session.step]])+'</span></div>'+
+      '<div class="deen-ikhlas-steps">'+stepDots()+'</div>'+
+      cardHtml()+
+      '<div class="deen-ikhlas-actions">'+
+        (session.step<STEPS.length-1
+          ?'<button class="deen-ikhlas-btn" type="button" onclick="DEEN_QURAN_IKHLAS.next()">DEVAM ET</button>'
+          :'<button class="deen-ikhlas-btn" type="button" onclick="DEEN_QURAN_IKHLAS.finishAyah()">AYETİ TAMAMLA</button>')+
+        (session.step>0?'<button class="deen-ikhlas-btn secondary" type="button" onclick="DEEN_QURAN_IKHLAS.back()">GERİ</button>':'')+
+      '</div>'+
+    '</div>';
+  }
+  function redraw(){
+    const mount=document.querySelector('.deen-ikhlas-session');
+    if(mount){
+      const wrapper=document.createElement('div');
+      wrapper.innerHTML=bodyHtml();
+      mount.replaceWith(wrapper.firstElementChild);
+      return true;
+    }
+    return false;
+  }
+  function open(ayah){
+    registerContent();
+    const q=DEEN_QURAN?.ensureState?.()||state.quranJourney;
+    const selected=Math.max(1,Math.min(4,Number(ayah||q?.profile?.currentAyah||q?.progress?.surahs?.ikhlas?.currentAyah||1)));
+    session={ayah:selected,step:0,revealed:false};
+    try{DEEN_QURAN?.startSurah?.('ikhlas',selected,'learn')}catch(_){}
+    sheet('İhlâs Suresi',bodyHtml());
+    document.documentElement.dataset.deenIkhlasLearning='v10921';
+    return true;
+  }
+  function next(){
+    if(session.step<STEPS.length-1){
+      session.step++;
+      session.revealed=false;
+      redraw();
+    }
+    return session.step;
+  }
+  function back(){
+    if(session.step>0){
+      session.step--;
+      session.revealed=false;
+      redraw();
+    }
+    return session.step;
+  }
+  function reveal(){
+    session.revealed=true;
+    redraw();
+    return true;
+  }
+  function finishAyah(){
+    const q=DEEN_QURAN?.ensureState?.()||state.quranJourney;
+    const s=q.progress.surahs.ikhlas;
+    const prior=s.ayahs[session.ayah]||{};
+    const firstCompletion=!prior.completedAt;
+    const nextState={
+      state:prior.state==='solid'?'solid':'strengthening',
+      completedAt:prior.completedAt||new Date().toISOString(),
+      memorizationLevel:Math.max(1,Number(prior.memorizationLevel)||0),
+      repetitions:(Number(prior.repetitions)||0)+1,
+      lastStudiedAt:new Date().toISOString()
+    };
+    DEEN_QURAN.updateAyah('ikhlas',session.ayah,nextState);
+    const updated=DEEN_QURAN.ensureState();
+    if(firstCompletion)updated.daily.ayahs=(Number(updated.daily.ayahs)||0)+1;
+
+    if(session.ayah<4){
+      const nextAyah=session.ayah+1;
+      updated.profile.currentSurah='ikhlas';
+      updated.profile.currentAyah=nextAyah;
+      updated.progress.surahs.ikhlas.currentAyah=nextAyah;
+      updated.profile.lastSession={surahId:'ikhlas',ayah:nextAyah,mode:'learn',at:new Date().toISOString()};
+      updated.profile.lastSessionAt=updated.profile.lastSession.at;
+      DEEN_QURAN.persistState();
+      session={ayah:nextAyah,step:0,revealed:false};
+      redraw();
+      return {done:false,nextAyah};
+    }
+
+    updated.profile.currentSurah='ikhlas';
+    updated.profile.currentAyah=4;
+    updated.progress.surahs.ikhlas.currentAyah=4;
+    updated.progress.surahs.ikhlas.status='learning';
+    DEEN_QURAN.persistState();
+
+    const mount=document.querySelector('.deen-ikhlas-session');
+    if(mount){
+      mount.innerHTML=
+        '<div class="deen-ikhlas-complete">'+
+          '<strong>İlk öğrenme turu tamamlandı</strong>'+
+          '<span>İhlâs’ın 4 ayetini Dinle → Oku → Anlam → Hatırla → Tamamla akışıyla bitirdin. Bu henüz “ezberlendi” sayılmaz; sonraki ezber ve tekrar motorları hafızayı güçlendirecek.</span>'+
+        '</div>'+
+        '<button class="deen-ikhlas-btn" type="button" onclick="DEEN_QURAN_IKHLAS.restart()">BAŞTAN GÖZDEN GEÇİR</button>';
+    }
+    return {done:true,nextAyah:null};
+  }
+  function restart(){
+    session={ayah:1,step:0,revealed:false};
+    const q=DEEN_QURAN.ensureState();
+    q.profile.currentSurah='ikhlas';
+    q.profile.currentAyah=1;
+    q.progress.surahs.ikhlas.currentAyah=1;
+    DEEN_QURAN.persistState();
+    redraw();
+    return true;
+  }
+  function model(){
+    const record=currentRecord();
+    return {
+      surah:'ikhlas',
+      ayah:session.ayah,
+      step:STEPS[session.step],
+      stepIndex:session.step,
+      revealed:session.revealed,
+      contentReady:!!record,
+      arabic:record?.arabic?.text||null,
+      meal:record?.translation?.text||null
+    };
+  }
+
+  registerContent();
+  ensureSession();
+
+  const previousOpen=typeof DEEN_QURAN?.openSurah==='function'?DEEN_QURAN.openSurah.bind(DEEN_QURAN):null;
+  window.DEEN_QURAN=window.DEEN_QURAN||{};
+  window.DEEN_QURAN.openSurah=function(id){
+    if(id==='ikhlas')return open();
+    return previousOpen?previousOpen(id):false;
+  };
+  window.DEEN_QURAN.openIkhlas=open;
+
+  window.DEEN_QURAN_IKHLAS={
+    open,next,back,reveal,finishAyah,restart,model,
+    content:()=>CONTENT.map(x=>({...x})),
+    check:()=>({
+      productionReady:CONTENT.every(x=>!!getAyah(x.n)),
+      ayahs:CONTENT.map(x=>({n:x.n,ready:!!getAyah(x.n)})),
+      model:model()
+    })
+  };
+})();
+</script>
+
+
+<!-- DEEN v10.9.22 — Ikhlas progressive memorization engine -->
+<style id="deen-v10922-ikhlas-memorization-css">
+.deen-mem-session{display:grid;gap:12px}
+.deen-mem-head{
+  display:flex;align-items:flex-start;justify-content:space-between;gap:12px
+}
+.deen-mem-head b{
+  display:block;color:#edf9f6;
+  font:900 13px/1.2 var(--deen-font-ui,Inter,system-ui,sans-serif)
+}
+.deen-mem-head small{
+  display:block;margin-top:4px;color:#759492;
+  font:650 8.5px/1.4 var(--deen-font-ui,Inter,system-ui,sans-serif)
+}
+.deen-mem-badge{
+  flex:0 0 auto;min-height:24px;display:inline-flex;align-items:center;
+  padding:0 8px;border:1px solid rgba(109,216,187,.2);border-radius:999px;
+  background:#103239;color:#8ddcc6;
+  font:850 8px/1 var(--deen-font-ui,Inter,system-ui,sans-serif)
+}
+.deen-mem-levels{
+  display:grid;grid-template-columns:repeat(5,1fr);gap:5px
+}
+.deen-mem-level{
+  height:6px;border-radius:999px;background:#0a252c
+}
+.deen-mem-level.on{background:linear-gradient(90deg,#55c7ad,#9ae8d0)}
+.deen-mem-card{
+  padding:16px;border:1px solid rgba(88,148,148,.21);border-radius:20px;
+  background:
+    radial-gradient(circle at 94% 4%,rgba(104,218,187,.07),transparent 30%),
+    linear-gradient(180deg,#0d3037,#09262e)
+}
+.deen-mem-kicker{
+  color:#86c9b8;
+  font:850 8px/1.2 var(--deen-font-ui,Inter,system-ui,sans-serif);
+  letter-spacing:.6px
+}
+.deen-mem-card h2{
+  margin:7px 0 5px;color:#f0fbf8;
+  font:900 20px/1.15 var(--deen-font-ui,Inter,system-ui,sans-serif)
+}
+.deen-mem-card p{
+  margin:0;color:#829f9d;
+  font:650 9.5px/1.5 var(--deen-font-ui,Inter,system-ui,sans-serif)
+}
+.deen-mem-arabic{
+  margin-top:15px;padding:19px 12px;
+  border:1px solid rgba(111,203,181,.16);border-radius:16px;
+  background:#071f27;color:#fff;text-align:center;direction:rtl;
+  font-family:"Noto Naskh Arabic","Amiri","Scheherazade New",serif;
+  font-size:29px;line-height:1.85
+}
+.deen-mem-token.hidden{
+  display:inline-block;
+  min-width:34px;margin:0 2px;
+  color:#5b7777;border-bottom:2px solid rgba(109,154,151,.35);
+  font-family:var(--deen-font-ui,Inter,system-ui,sans-serif);
+  font-size:14px;line-height:1.6;direction:ltr
+}
+.deen-mem-empty{
+  margin-top:15px;padding:24px 12px;border:1px dashed rgba(111,198,176,.19);
+  border-radius:16px;background:#071f27;text-align:center
+}
+.deen-mem-empty strong{
+  display:block;color:#dceeea;font-size:12px
+}
+.deen-mem-empty span{
+  display:block;margin-top:7px;color:#698785;font-size:8.5px;line-height:1.45
+}
+.deen-mem-selfcheck{
+  margin-top:12px;padding:11px;border:1px solid rgba(181,153,82,.17);
+  border-radius:13px;background:rgba(94,71,26,.09);
+  color:#a89464;font:650 8.5px/1.45 var(--deen-font-ui,Inter,system-ui,sans-serif)
+}
+.deen-mem-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.deen-mem-btn{
+  min-height:46px;border-radius:14px;border:1px solid rgba(103,211,182,.24);
+  background:linear-gradient(180deg,#176052,#10463f);
+  color:#effcf8;font:850 10px/1.2 var(--deen-font-ui,Inter,system-ui,sans-serif)
+}
+.deen-mem-btn.secondary{
+  border-color:rgba(88,139,142,.2);background:#0a2931;color:#91b1ad
+}
+.deen-mem-btn.full{grid-column:1/-1}
+.deen-mem-overview{
+  display:grid;grid-template-columns:repeat(4,1fr);gap:6px
+}
+.deen-mem-overview div{
+  padding:10px 5px;border:1px solid rgba(82,137,140,.17);
+  border-radius:12px;background:#09242c;text-align:center
+}
+.deen-mem-overview strong{display:block;color:#e7f7f3;font-size:14px}
+.deen-mem-overview small{
+  display:block;margin-top:4px;color:#6e8c8b;
+  font-size:7px;line-height:1.15
+}
+.deen-mem-done{
+  padding:17px;border:1px solid rgba(190,159,80,.2);border-radius:18px;
+  background:linear-gradient(180deg,#133536,#0a272e);text-align:center
+}
+.deen-mem-done strong{display:block;color:#e9dec0;font-size:19px}
+.deen-mem-done span{
+  display:block;margin-top:7px;color:#8fa5a0;font-size:9px;line-height:1.5
+}
+@media(max-width:370px){
+  .deen-mem-overview{grid-template-columns:repeat(2,1fr)}
+}
+</style>
+<script id="deen-v10922-ikhlas-memorization-js">
+(()=>{
+  if(window.__deenV10922IkhlasMemorization)return;
+  window.__deenV10922IkhlasMemorization=true;
+
+  const MAX_LEVEL=5;
+  const LEVELS={
+    1:{title:'Tam metin',desc:'Metnin tamamını görerek oku ve zihninde sesini kur.'},
+    2:{title:'Bazı kelimeler gizli',desc:'Yaklaşık üç kelimeden biri gizli. Eksik parçaları zihninden tamamla.'},
+    3:{title:'Çoğu kelime gizli',desc:'Yalnız birkaç güçlü ipucu görünür; geri kalanını hatırla.'},
+    4:{title:'Başlangıç ipucu',desc:'Sadece ilk kelime görünür. Ayetin devamını tamamen sen getir.'},
+    5:{title:'Tamamen ezberden',desc:'Hiçbir metin ipucu yok. Ayeti baştan sona ezberden söyle.'}
+  };
+  let session={ayah:1,targetLevel:1,revealed:false};
+
+  const esc=v=>String(v??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+  const qstate=()=>DEEN_QURAN?.ensureState?.()||state.quranJourney;
+  const content=n=>DEEN_QURAN_CONTENT?.getAyah?.('ikhlas',Number(n))||null;
+
+  function ayahState(n){
+    const q=qstate();
+    return q?.progress?.surahs?.ikhlas?.ayahs?.[n]||{};
+  }
+  function learned(n){
+    return !!ayahState(n)?.completedAt;
+  }
+  function currentLevel(n){
+    return Math.max(0,Math.min(MAX_LEVEL,Number(ayahState(n)?.memorizationLevel)||0));
+  }
+  function firstEligible(){
+    for(let n=1;n<=4;n++){
+      if(learned(n)&&currentLevel(n)<MAX_LEVEL)return n;
+    }
+    for(let n=1;n<=4;n++){
+      if(learned(n))return n;
+    }
+    return 1;
+  }
+  function targetFor(n){
+    return Math.max(1,Math.min(MAX_LEVEL,currentLevel(n)+1));
+  }
+  function words(text){
+    return String(text||'').trim().split(/\s+/).filter(Boolean);
+  }
+  function maskedTokens(record,level){
+    const ws=words(record?.arabic?.text);
+    if(level===1)return ws.map(w=>'<span>'+esc(w)+'</span>').join(' ');
+    if(level===5)return '';
+    return ws.map((w,i)=>{
+      let visible=false;
+      if(level===2)visible=(i%3)!==1;
+      else if(level===3)visible=(i===0||i===ws.length-1);
+      else if(level===4)visible=i===0;
+      return visible
+        ?'<span>'+esc(w)+'</span>'
+        :'<span class="deen-mem-token hidden">•••</span>';
+    }).join(' ');
+  }
+  function overview(){
+    const q=qstate();
+    const rows=[];
+    for(let n=1;n<=4;n++){
+      const a=q.progress.surahs.ikhlas.ayahs[n];
+      rows.push({
+        ayah:n,
+        learned:!!a.completedAt,
+        level:Math.max(0,Math.min(MAX_LEVEL,Number(a.memorizationLevel)||0)),
+        correct:Number(a.correctRecalls)||0,
+        wrong:Number(a.wrongRecalls)||0,
+        solid:a.state==='solid'
+      });
+    }
+    return rows;
+  }
+  function allMemorized(){
+    return overview().every(x=>x.level>=MAX_LEVEL&&x.solid);
+  }
+  function levelBars(level){
+    return Array.from({length:MAX_LEVEL},(_,i)=>
+      '<i class="deen-mem-level'+(i<level?' on':'')+'"></i>'
+    ).join('');
+  }
+  function blockedHtml(){
+    const anyLearned=overview().some(x=>x.learned);
+    if(!anyLearned){
+      return '<div class="deen-quran-pending">Ezber motorunu açmadan önce İhlâs’ın öğrenme turunda en az bir ayeti tamamla.</div>'+
+        '<button class="deen-mem-btn full" type="button" onclick="DEEN_QURAN.openIkhlas(1)">ÖĞRENME TURUNU AÇ</button>';
+    }
+    return '<div class="deen-quran-pending">Bu ayet öğrenme turunda henüz tamamlanmadı. Önce ayeti öğren, sonra ezber kademesine geç.</div>';
+  }
+  function exerciseHtml(){
+    const record=content(session.ayah);
+    if(!record)return '<div class="deen-quran-pending">Doğrulanmamış içerik ezber ekranında gösterilmedi.</div>';
+    if(!learned(session.ayah))return blockedHtml();
+
+    const level=session.targetLevel;
+    const info=LEVELS[level];
+    const visible=session.revealed?record.arabic.text:null;
+    let main='';
+    if(session.revealed){
+      main='<div class="deen-mem-arabic" lang="ar">'+esc(visible)+'</div>'+(window.DEEN_QURAN_LEARNING_TRANSLATION?.html?.(record)||'');
+    }else if(level===5){
+      main='<div class="deen-mem-empty"><strong>Metin gizli</strong><span>Ayetin tamamını ezberden söyle. Kontrol etmek istersen “Metni göster”e dokun.</span></div>';
+    }else{
+      main='<div class="deen-mem-arabic" lang="ar">'+maskedTokens(record,level)+'</div>';
+    }
+
+    return '<div class="deen-mem-card">'+
+      '<div class="deen-mem-kicker">EZBER KADEMESİ '+level+' / '+MAX_LEVEL+'</div>'+
+      '<h2>'+esc(info.title)+'</h2>'+
+      '<p>'+esc(info.desc)+'</p>'+
+      main+
+      '<div class="deen-mem-selfcheck">Bu sürüm self-check kullanır: uygulama kıraatini otomatik olarak “doğru” ilan etmez. Metni zihninden söyledikten sonra kendin kontrol et.</div>'+
+      (!session.revealed
+        ?'<button class="deen-mem-btn secondary full" style="margin-top:10px" type="button" onclick="DEEN_QURAN_MEM.reveal()">METNİ GÖSTER</button>'
+        :'')+
+    '</div>';
+  }
+  function sessionHtml(){
+    const rows=overview();
+    const mastered=rows.filter(x=>x.level>=MAX_LEVEL&&x.solid).length;
+    const totalCorrect=rows.reduce((s,x)=>s+x.correct,0);
+    const totalWrong=rows.reduce((s,x)=>s+x.wrong,0);
+    return '<div class="deen-mem-session">'+
+      '<div class="deen-mem-head">'+
+        '<span><b>İhlâs Ezber Motoru</b><small>Ayet '+session.ayah+' / 4 · '+esc(LEVELS[session.targetLevel].title)+'</small></span>'+
+        '<span class="deen-mem-badge">'+mastered+'/4 SAĞLAM</span>'+
+      '</div>'+
+      '<div class="deen-mem-levels">'+levelBars(session.targetLevel)+'</div>'+
+      '<div class="deen-mem-overview">'+
+        rows.map(x=>'<div><strong>'+x.level+'/5</strong><small>AYET '+x.ayah+'</small></div>').join('')+
+      '</div>'+
+      exerciseHtml()+
+      (learned(session.ayah)
+        ?'<div class="deen-mem-actions">'+
+          '<button class="deen-mem-btn secondary" type="button" onclick="DEEN_QURAN_MEM.retry()">TEKRAR ET</button>'+
+          '<button class="deen-mem-btn" type="button" onclick="DEEN_QURAN_MEM.remembered()">HATIRLADIM</button>'+
+        '</div>'
+        :'')+
+      '<div class="deen-quran-note">Self-check toplamı: '+totalCorrect+' başarılı hatırlama · '+totalWrong+' tekrar isteği</div>'+
+    '</div>';
+  }
+  function redraw(){
+    const mount=document.querySelector('.deen-mem-session');
+    if(!mount)return false;
+    const holder=document.createElement('div');
+    holder.innerHTML=sessionHtml();
+    mount.replaceWith(holder.firstElementChild);
+    return true;
+  }
+  function open(ayah){
+    const q=qstate();
+    const requested=Number(ayah);
+    const selected=(requested>=1&&requested<=4)?requested:firstEligible();
+    session={
+      ayah:selected,
+      targetLevel:targetFor(selected),
+      revealed:false
+    };
+    q.profile.currentSurah='ikhlas';
+    q.profile.currentAyah=selected;
+    q.profile.lastMode='memorize';
+    q.progress.surahs.ikhlas.currentAyah=selected;
+    DEEN_QURAN.persistState?.();
+    sheet('İhlâs Ezberi',sessionHtml());
+    document.documentElement.dataset.deenIkhlasMemorization='v10922';
+    return true;
+  }
+  function reveal(){
+    session.revealed=true;
+    redraw();
+    return true;
+  }
+  function nextPending(after){
+    for(let offset=1;offset<=4;offset++){
+      const n=((after-1+offset)%4)+1;
+      if(learned(n)&&currentLevel(n)<MAX_LEVEL)return n;
+    }
+    return null;
+  }
+  function remembered(){
+    if(!learned(session.ayah))return false;
+    const a=ayahState(session.ayah);
+    const target=session.targetLevel;
+    const changes={
+      memorizationLevel:Math.max(Number(a.memorizationLevel)||0,target),
+      correctRecalls:(Number(a.correctRecalls)||0)+1,
+      repetitions:(Number(a.repetitions)||0)+1,
+      wrongRecalls:Number(a.wrongRecalls)||0,
+      state:target>=MAX_LEVEL?'solid':'strengthening',

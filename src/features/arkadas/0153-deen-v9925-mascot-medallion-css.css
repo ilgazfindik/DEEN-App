@@ -1,0 +1,25 @@
+
+/* Turn the raw emoji into a deliberate premium companion badge. */
+#lesson .question-frame.deen-premium-fill .deen-character-question-avatar.v998-companion-hero{
+  text-shadow:none!important;
+}
+#lesson .question-frame.deen-premium-fill .deen-character-question-avatar.v998-companion-hero:before{
+  content:none!important;
+}
+#lesson .question-frame.deen-premium-fill .v9925-mascot-glyph{
+  display:block!important;
+  font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif!important;
+}
+
+/* The bubble no longer needs to visually collide with an oversized mascot. */
+#lesson .question-frame.deen-premium-fill .deen-character-question-bubble{
+  box-shadow:
+    inset 0 0 0 1px rgba(255,255,255,.02),
+    0 12px 28px rgba(0,0,0,.19)!important;
+}
+#lesson .question-frame.deen-premium-fill .deen-character-question-bubble:before{
+  width:13px!important;
+  height:13px!important;
+}
+
+/* Preserve breathing room while keeping the answering flow compact. */

@@ -1,5 +1,858 @@
-<!-- DEEN_RETIRED_SEGMENT_OK
-DEEN v10.9.60 universal Quran ayah audio migration.
-This legacy per-surah audio segment is intentionally retired.
-Runtime is handled by release/v9.9.3-direct/segment-52.txt.
--->
+  "✓ TEMELLER USTASI":"✓ متقن الأساسيات",
+  "↻ SMART REVIEW ÖNERİLİYOR":"↻ يُنصح بالمراجعة الذكية",
+  "KISIM 1’İ TAMAMLA":"أكمل القسم الأول",
+  "AKILLI TEKRARA GİT":"انتقل إلى المراجعة الذكية",
+  "BİLGİ":"المعرفة",
+  "HATIRLAMA":"الاحتفاظ",
+  "GÜÇLÜ ALANLAR":"نقاط القوة",
+  "TEKRAR ET":"راجع",
+  "TEMELLER USTALIĞI":"إتقان الأساسيات",
+  "Kısım 2 · İman":"القسم الثاني · الإيمان"
+ };
+ Object.assign(chromeMap,u05ChromeMap);
+
+ const u06ChromeMap={
+  "Melekler Kimdir?":"من هم الملائكة؟",
+  "Meleklerin Özellikleri":"صفات الملائكة",
+  "Cebrâil ve Vahiy":"جبريل والوحي",
+  "Kur'an'da Meleklerin Görevleri":"وظائف الملائكة في القرآن",
+  "Meleklere İmanın Anlamı":"معنى الإيمان بالملائكة",
+  "Yanlış Anlamaları Düzelt":"صحّح المفاهيم الخاطئة",
+  "Melekler Ustalığı":"إتقان الإيمان بالملائكة",
+  "İman Esası":"ركن من أركان الإيمان",
+  "Kaynak Bilinci":"الوعي بالمصدر",
+  "Tevhid Sınırı":"حدود التوحيد",
+  "Temel Ayrımlar":"الفروق الأساسية",
+  "Elçilik":"الرسالة",
+  "Kaynak Sınırı":"حدود المصدر",
+  "Tevhid":"التوحيد",
+  "İmanın Anlamı":"معنى الإيمان",
+  "Kaynak Okuryazarlığı":"الوعي بالمصادر",
+  "Kulluk":"العبودية",
+  "İtaat":"الطاعة",
+  "İbadet":"العبادة",
+  "Ayetlerle Özellikler":"صفات الملائكة في الآيات",
+  "Kanatlar":"الأجنحة",
+  "Tesbih":"التسبيح",
+  "Kulluk Özeti":"ملخّص العبودية",
+  "Cebrâil":"جبريل",
+  "Vahiy":"الوحي",
+  "Mîkâil":"ميكال",
+  "Vahiy Rolleri":"أدوار الوحي",
+  "Meleklere Saygı":"توقير الملائكة",
+  "Vahiy Akışı":"مسار الوحي",
+  "Amellerin Kaydı":"تسجيل الأعمال",
+  "Sorumluluk":"المسؤولية",
+  "Kayıt ve İlahi Bilgi":"التسجيل وعلم الله",
+  "Görevler":"وظائف الملائكة",
+  "Ölüm Meleği":"مَلَك الموت",
+  "Görev Çeşitliliği":"تنوع وظائف الملائكة",
+  "Bilginin Sınırı":"حدود المعرفة",
+  "Müminler İçin Dua":"دعاء الملائكة للمؤمنين",
+  "Tevhid ve Dua":"التوحيد والدعاء",
+  "İman ve Hayat":"الإيمان والحياة",
+  "Gayba İman":"الإيمان بالغيب",
+  "Öğrenme Yöntemi":"منهج التعلّم",
+  "İblîs ve Melekler":"إبليس والملائكة",
+  "Yanlış Bilgiyi Düzeltme":"تصحيح المعلومة الخاطئة",
+  "Ustalık":"الإتقان",
+  "Meleklere iman konusunu adım adım pekiştir.":"عزّز فهمك للإيمان بالملائكة خطوةً خطوةً.",
+  "KISIM 2 · İMAN":"القسم الثاني · الإيمان"
+ };
+ Object.assign(chromeMap,u06ChromeMap);
+
+ const u07ChromeMap={
+  "Kitaplara İman Nedir?":"ما معنى الإيمان بالكتب؟",
+  "Tevrat, İncil, Zebur ve Sahifeler":"التوراة والإنجيل والزبور والصحف",
+  "Kur'an'ın Konumu":"مكانة القرآن",
+  "İlahi Kitapların Ortak Kaynağı":"المصدر المشترك للكتب الإلهية",
+  "Kur'an'ın Rehberliği ve Korunması":"هداية القرآن وحفظه",
+  "Yanlış Anlamaları Düzelt":"صحّح المفاهيم الخاطئة",
+  "Kitaplara İman Ustalığı":"إتقان الإيمان بالكتب",
+  "İman Esası":"ركن من أركان الإيمان",
+  "Önceki Vahiyler":"الوحي السابق",
+  "Vahyin Kaynağı":"مصدر الوحي",
+  "Temel Kavramlar":"المفاهيم الأساسية",
+  "İmanın Anlamı":"معنى الإيمان",
+  "Kaynak Okuryazarlığı":"الوعي بالمصادر",
+  "Tevrat ve İncil":"التوراة والإنجيل",
+  "Tevrat":"التوراة",
+  "İncil":"الإنجيل",
+  "Zebur":"الزبور",
+  "Kitap ve Peygamber":"الكتاب والرسول",
+  "Sahifeler":"الصحف",
+  "Kitapların İsimleri":"أسماء الكتب",
+  "Vahiy ve Yorum":"الوحي والتفسير",
+  "Kur'an'ın Ölçüsü":"معيار القرآن",
+  "Kaynak Birliği":"وحدة المصدر",
+  "Kitapların Nitelikleri":"صفات الكتب الإلهية",
+  "Hidayet ve Nur":"الهدى والنور",
+  "Hidayet":"الهداية",
+  "Vahyin İşlevi":"وظيفة الوحي",
+  "Kaynak ve Rehberlik":"المصدر والهداية",
+  "Kur'an ve Önceki Vahiy":"القرآن والوحي السابق",
+  "Vahyin Akışı":"مسار الوحي",
+  "Vahiy Sürekliliği":"استمرارية الوحي",
+  "Kur'an'ın Rehberliği":"هداية القرآن",
+  "Kur'an'ın Korunması":"حفظ القرآن",
+  "Kur'an'ın Nitelikleri":"صفات القرآن",
+  "Kur'an'la İlişki":"العلاقة بالقرآن",
+  "Kur'an'ın Kimliği":"هوية القرآن",
+  "Yanlış Bilgiyi Düzeltme":"تصحيح المعلومة الخاطئة",
+  "Vahiy ve İnsan Sözü":"الوحي وكلام البشر",
+  "Kaynak Ahlakı":"أمانة التعامل مع المصادر",
+  "Kaynak Bilinci":"الوعي بالمصدر",
+  "Ustalık":"الإتقان",
+  "Kitaplara imanla ilgili temel kavramları keşfet.":"اكتشف المفاهيم الأساسية المتعلقة بالإيمان بالكتب."
+ };
+ Object.assign(chromeMap,u07ChromeMap);
+ const u08ChromeMap={
+  "Peygamberlere İman":"الإيمان بالرسل",
+  "Peygamberlere İman Nedir?":"ما معنى الإيمان بالرسل؟",
+  "Peygamber ve Resul":"النبي والرسول",
+  "Peygamber ve Elçi":"النبي والرسول",
+  "Peygamberlerin Görevleri":"مهام الأنبياء",
+  "Peygamberlerin Özellikleri":"صفات الأنبياء",
+  "Peygamberlerin Ortak Mesajı":"الرسالة المشتركة للأنبياء",
+  "Peygamberlerin Örnekliği":"الاقتداء بالأنبياء",
+  "Peygamberlerin İnsan Oluşu":"بشرية الأنبياء",
+  "Peygamberlerin İnsanlığı":"بشرية الأنبياء",
+  "Peygamberlik ve Vahiy":"النبوة والوحي",
+  "Peygamberlere İmanın Anlamı":"معنى الإيمان بالرسل",
+  "Peygamberlere İman Ustalığı":"إتقان الإيمان بالرسل",
+  "Hz. Muhammed Son Peygamberdir":"محمد ﷺ خاتم النبيين",
+  "Bütün Peygamberlere İman":"الإيمان بجميع الأنبياء",
+  "Tebliğ ve Rehberlik":"التبليغ والهداية",
+  "Risalet":"الرسالة",
+  "Nübüvvet":"النبوة",
+  "Örnek Olma":"القدوة الحسنة",
+  "Ortak Mesaj":"الرسالة المشتركة",
+  "İnsan Olma":"البشرية",
+  "Peygamberlere iman konusunu adım adım pekiştir.":"عزّز فهمك للإيمان بالرسل خطوةً خطوةً."
+ };
+ Object.assign(chromeMap,u08ChromeMap);
+ const u09ChromeMap={
+  "Ahirete İman Nedir?":"ما معنى الإيمان باليوم الآخر؟",
+  "Ahirete İman":"الإيمان باليوم الآخر",
+  "Ahiret Günü":"اليوم الآخر",
+  "Yeniden Diriliş":"البعث بعد الموت",
+  "Ölümden Sonra Diriliş":"البعث بعد الموت",
+  "Kıyamet Günü":"يوم القيامة",
+  "Hesap ve Mizan":"الحساب والميزان",
+  "Hesap ve Karşılık":"الحساب والجزاء",
+  "Amellerin Hesabı":"الحساب على الأعمال",
+  "Amel Defteri":"صحيفة الأعمال",
+  "Cennet ve Cehennem":"الجنة والنار",
+  "Dünya ve Ahiret":"الدنيا والآخرة",
+  "Ahiret ve Sorumluluk":"الآخرة والمسؤولية",
+  "İlahi Adalet":"العدل الإلهي",
+  "Ahiret İnancının Hayata Etkisi":"أثر الإيمان بالآخرة في الحياة",
+  "Ahirete İman Ustalığı":"إتقان الإيمان باليوم الآخر",
+  "Ahiretle İlgili Yanlış Anlamalar":"المفاهيم الخاطئة عن الآخرة",
+  "Ahirete iman konusunu adım adım pekiştir.":"عزّز فهمك للإيمان باليوم الآخر خطوةً خطوةً."
+ };
+ Object.assign(chromeMap,u09ChromeMap);
+ const u10ChromeMap={
+  "Kadere İman Nedir?":"ما معنى الإيمان بالقدر؟",
+  "Kadere İman":"الإيمان بالقدر",
+  "Kader ve Kaza":"القدر والقضاء",
+  "Kaza ve Kader":"القضاء والقدر",
+  "Allah'ın İlmi":"علم الله",
+  "İlahi İlim":"العلم الإلهي",
+  "Allah'ın İradesi":"مشيئة الله",
+  "İlahi İrade":"المشيئة الإلهية",
+  "İnsanın İradesi":"إرادة الإنسان",
+  "İnsan İradesi":"إرادة الإنسان",
+  "İrade ve Sorumluluk":"الإرادة والمسؤولية",
+  "Kader ve Sorumluluk":"القدر والمسؤولية",
+  "Kader ve İnsan":"القدر والإنسان",
+  "Kader ve Çaba":"القدر والسعي",
+  "Çaba ve Tevekkül":"السعي والتوكل",
+  "Tevekkül ve Tedbir":"التوكل والأخذ بالأسباب",
+  "Sabır ve Şükür":"الصبر والشكر",
+  "Kaderle İlgili Yanlış Anlamalar":"المفاهيم الخاطئة عن القدر",
+  "Kadere İman Ustalığı":"إتقان الإيمان بالقدر",
+  "Kadere iman konusunu adım adım pekiştir.":"عزّز فهمك للإيمان بالقدر خطوةً خطوةً."
+ };
+ Object.assign(chromeMap,u10ChromeMap);
+ const u11ChromeMap={
+  "İbadet Nedir?":"ما معنى العبادة؟",
+  "İbadet Bilinci":"الوعي بالعبادة",
+  "İbadetin Kaynağı":"مصدر العبادة",
+  "İbadetin Anlamı":"معنى العبادة",
+  "İbadette Niyet":"النية في العبادة",
+  "Niyet ve İhlas":"النية والإخلاص",
+  "İbadette İhlas":"الإخلاص في العبادة",
+  "İbadetin Şartları":"شروط العبادة",
+  "İbadet ve Kulluk":"العبادة والعبودية",
+  "İbadet ve İtaat":"العبادة والطاعة",
+  "İbadet Çeşitleri":"أنواع العبادة",
+  "Günlük Hayatta İbadet":"العبادة في الحياة اليومية",
+  "Salih Amel":"العمل الصالح",
+  "İbadette Yanlış Anlamalar":"المفاهيم الخاطئة عن العبادة",
+  "İbadet Ustalığı":"إتقان العبادة",
+  "İbadetle ilgili temel kavramları keşfet.":"اكتشف المفاهيم الأساسية المتعلقة بالعبادة."
+ };
+ Object.assign(chromeMap,u11ChromeMap);
+ const u12ChromeMap={
+  "Abdest Nedir?":"ما الوضوء؟",
+  "Abdest":"الوضوء",
+  "Abdestin Farzları":"فرائض الوضوء",
+  "Abdestin Sünnetleri":"سنن الوضوء",
+  "Abdest Nasıl Alınır?":"كيف نتوضأ؟",
+  "Abdestin Alınışı":"كيفية الوضوء",
+  "Abdestin Aşamaları":"مراحل الوضوء",
+  "Abdestte Niyet":"النية في الوضوء",
+  "Abdestte Sıralama":"ترتيب الوضوء",
+  "Abdesti Bozan Durumlar":"نواقض الوضوء",
+  "Abdesti Bozan Şeyler":"نواقض الوضوء",
+  "Abdest ve Temizlik":"الوضوء والنظافة",
+  "Abdest ve Namaz":"الوضوء والصلاة",
+  "Abdestte Mezhep Farklılıkları":"اختلاف المذاهب في أحكام الوضوء",
+  "Abdest Ustalığı":"إتقان أحكام الوضوء",
+  "Abdestle ilgili temel kavramları keşfet.":"اكتشف المفاهيم الأساسية المتعلقة بالوضوء."
+ };
+ Object.assign(chromeMap,u12ChromeMap);
+ const u13ChromeMap={
+  "Temizlik ve Taharet":"النظافة والطهارة",
+  "Temizlik ve Taharet Nedir?":"ما النظافة والطهارة؟",
+  "Taharet Nedir?":"ما الطهارة؟",
+  "Necasetten Temizlik":"التطهر من النجاسة",
+  "Hadesten Temizlik":"الطهارة من الحدث",
+  "Maddi ve Manevi Temizlik":"النظافة الحسية والمعنوية",
+  "Gusül Nedir?":"ما الغسل؟",
+  "Gusül":"الغسل",
+  "Guslün Farzları":"فرائض الغسل",
+  "Teyemmüm Nedir?":"ما التيمم؟",
+  "Teyemmüm":"التيمم",
+  "Teyemmümün Şartları":"شروط التيمم",
+  "Suyun Temizlikte Kullanımı":"استخدام الماء في الطهارة",
+  "Namaz İçin Temizlik":"الطهارة للصلاة",
+  "Beden, Elbise ve Mekân Temizliği":"طهارة البدن والثوب والمكان",
+  "Temizlik ve Taharet Ustalığı":"إتقان أحكام الطهارة",
+  "Temizlikle ilgili temel kavramları keşfet.":"اكتشف المفاهيم الأساسية المتعلقة بالطهارة."
+ };
+ Object.assign(chromeMap,u13ChromeMap);
+ const u14ChromeMap={
+  "Namaz Nedir?":"ما الصلاة؟",
+  "Namazın Şartları":"شروط الصلاة",
+  "Namazın Farzları":"فرائض الصلاة",
+  "Namazın Rükünleri":"أركان الصلاة",
+  "Namazın Kılınışı":"كيفية أداء الصلاة",
+  "Namaz Nasıl Kılınır?":"كيف نصلّي؟",
+  "İftitah Tekbiri":"تكبيرة الإحرام",
+  "Rekât Kavramı":"مفهوم الركعة",
+  "Rükû ve Secde":"الركوع والسجود",
+  "Namazda Sükûnet":"الطمأنينة في الصلاة",
+  "Namazda Huşû":"الخشوع في الصلاة",
+  "Namaz Vakitleri":"أوقات الصلاة",
+  "Namazı Bozan Durumlar":"مبطلات الصلاة",
+  "Namazda Mazeret":"العذر في الصلاة",
+  "Mazerette Secde":"السجود حال العذر",
+  "Sehiv Secdesi":"سجود السهو",
+  "Namaz Ustalığı":"إتقان أحكام الصلاة",
+  "Namazla ilgili temel kavramları keşfet.":"اكتشف المفاهيم الأساسية المتعلقة بالصلاة."
+ };
+ Object.assign(chromeMap,u14ChromeMap);
+ const u15ChromeMap={
+  "Oruç Nedir?":"ما الصيام؟",
+  "Orucun Amacı":"مقاصد الصيام",
+  "Orucun Farzları":"فرائض الصيام",
+  "Orucun Şartları":"شروط الصيام",
+  "Oruçta Niyet":"النية في الصيام",
+  "Sahur ve İftar":"السحور والإفطار",
+  "Sahur":"السحور",
+  "İftar":"الإفطار",
+  "Oruç ve Takva":"الصيام والتقوى",
+  "Bakara 2:183":"سورة البقرة، الآية ١٨٣",
+  "Orucu Bozan Durumlar":"مفسدات الصوم",
+  "Orucu Bozan Şeyler":"مفسدات الصوم",
+  "Bilerek Yemek":"الأكل عمدًا",
+  "Oruçta Mazeretler":"الأعذار في الصيام",
+  "Oruç Kazası":"قضاء الصيام",
+  "Ramazan Orucu":"صيام رمضان",
+  "Oruç Ustalığı":"إتقان أحكام الصيام",
+  "Oruçla ilgili temel kavramları keşfet.":"اكتشف المفاهيم الأساسية المتعلقة بالصيام."
+ };
+ Object.assign(chromeMap,u15ChromeMap);
+ const arabicPhrasePairs=[
+  ...Object.entries(u01ChromeMap),
+  ...Object.entries(u02ChromeMap),
+  ...Object.entries(u03ChromeMap),
+  ...Object.entries(u04ChromeMap),
+  ...Object.entries(u05ChromeMap),
+  ...Object.entries(u06ChromeMap),
+  ...Object.entries(u07ChromeMap),
+  ...Object.entries(u08ChromeMap),
+  ...Object.entries(u09ChromeMap),
+  ...Object.entries(u10ChromeMap),
+  ...Object.entries(u11ChromeMap),
+  ...Object.entries(u12ChromeMap),
+  ...Object.entries(u13ChromeMap),
+  ...Object.entries(u14ChromeMap),
+  ...Object.entries(u15ChromeMap)
+ ].sort((a,b)=>b[0].length-a[0].length);
+ // Short chrome keys such as "Ders" must not rewrite the inside of a longer word ("Dersi tamamladın").
+ const turkishLetter=/[A-Za-zÇĞİÖŞÜçğıöşüÂâÎîÛû]/;
+ function replaceWholePhrase(text,tr,ar){
+  let out='',from=0,at;
+  while((at=text.indexOf(tr,from))>=0){
+   const inside=turkishLetter.test(text[at-1]||'')||turkishLetter.test(text[at+tr.length]||'');
+   out+=text.slice(from,at)+(inside?tr:ar);from=at+tr.length;
+  }
+  return out+text.slice(from);
+ }
+
+ function arabizeDynamicText(input){
+  let out=String(input??'');
+  if(out.length>1600||!/[A-Za-zÇĞİÖŞÜçğıöşü]/.test(out))return out;
+  // Exact UI strings must win before substring replacements; otherwise e.g. "Bu aşamadaki..."
+  // can be corrupted by the shorter "Bu aşama" phrase.
+  const initialExact=chromeMap[out.trim()];
+  if(initialExact)return out.replace(out.trim(),initialExact);
+
+  out=out.split(/(\s*[·:]\s*)/).map(part=>chromeMap[part.trim()]?part.replace(part.trim(),chromeMap[part.trim()]):part).join('');
+  out=out.replace(/Sonraki ödül\s*/g,'المكافأة التالية ');
+  out=out.replace(/Mevcut günlük görevler:\s*(\d+)\/(\d+)\s*tamamlandı/g,'المهام اليومية الحالية: أُكمل $1/$2');
+  out=out.replace(/(\d+)\s*\/\s*(\d+)\s*ayet\b/gi,'$1/$2 آيات');
+  out=out.replace(/(\d+)\s*zayıf ayet/gi,'$1 آيات تحتاج إلى مراجعة');
+  out=out.replace(/(\d+)\s*görev\b/gi,'$1 مهام');
+  out=out.replace(/(\d+)\s*ders\b/gi,'$1 دروس');
+  out=out.replace(/(\d+)\s*dk\b/gi,'$1 دقائق');
+  out=out.replace(/\b(Çocuk|Genç|Yetişkin)(?=\s*·)/g,m=>({Çocuk:'طفل',Genç:'يافع',Yetişkin:'بالغ'}[m]));
+  out=out.replace(/(\d+)\s+(Oca|Şub|Mar|Nis|May|Haz|Tem|Ağu|Eyl|Eki|Kas|Ara)\b/g,(m,n,month)=>n+' '+({Oca:'يناير',Şub:'فبراير',Mar:'مارس',Nis:'أبريل',May:'مايو',Haz:'يونيو',Tem:'يوليو',Ağu:'أغسطس',Eyl:'سبتمبر',Eki:'أكتوبر',Kas:'نوفمبر',Ara:'ديسمبر'}[month]));
+  out=out.replace(/öğrenildi/g,'تم تعلّمها').replace(/Solid/g,'متقن');
+  out=out.replace(/Hoparlöre dokun: Ayet\s*(\d+)\s*kaydını dinle\./g,'المس رمز الصوت للاستماع إلى الآية $1.');
+  out=out.replace(/EZBER KADEMESİ\s*(\d+)\s*\/\s*(\d+)/g,'مستوى الحفظ $1/$2');
+  out=out.replace(/Ayet\s*(\d+)\s*\/\s*(\d+)/gi,'الآية $1/$2').replace(/Ayet\s*(\d+)/g,'الآية $1');
+  out=out.replace(/(\d+)\s*doğru\b/gi,'$1 إجابات صحيحة');
+  out=out.replace(/(\d+)\s*\/\s*(\d+)\s*eşleşme/gi,'$1/$2 أزواج متطابقة');
+  out=out.replace(/Kaynaklı ayet metni/g,'نص الآية الموثّق');
+  out=out.replace(/Seçilen kelime:\s*/g,'الكلمة المختارة: ');
+  out=out.replace(/DEEN user-provided ElevenLabs generation/g,'تسجيل مولّد بواسطة ElevenLabs قدّمه صاحب DEEN').replace(/User-provided generated asset/g,'ملف صوتي مولّد قدّمه صاحب التطبيق');
+  out=out.replace(/Son çalışma:\s*Henüz çalışma yok/g,'آخر دراسة: لم تبدأ الدراسة بعد').replace(/Son çalışma:\s*/g,'آخر دراسة: ').replace(/Henüz çalışma yok/g,'لم تبدأ الدراسة بعد');
+  // Last-mile Arabic UI patterns that are generated dynamically by review/lesson flows.
+  out=out.replace(/PEK[İI]ŞT[İI]RME\s+TURU/gi,'جولة التعزيز');
+  out=out.replace(/Yanlış yaptığın soruları tamamlıyoruz\.?/gi,'نُكمل الأسئلة التي أخطأت فيها.');
+  out=out.replace(/(\d+)\s*KALDI/gi,'متبقي $1');
+  out=out.replace(/YET[İI]ŞK[İI]N\s+ANLATIM/gi,'شرح للبالغين');
+  out=out.replace(/ÜNİTE\s*(\d+)\s*·\s*([^·]+?)\s*·\s*AŞAMA\s*(\d+)\s*\/\s*(\d+)/gi,
+   (m,u,name,s,t)=>'الوحدة '+u+' · '+(arabicUnitNames[Number(u)]||name.trim())+' · المرحلة '+s+'/'+t);
+  out=out.replace(/ÜNİTE\s*(\d+)\s*·\s*AŞAMA\s*(\d+)\s*\/\s*(\d+)/gi,
+   (m,u,s,t)=>'الوحدة '+u+' · المرحلة '+s+'/'+t);
+  out=out.replace(/(\d+)\.\s*KISIM\s*·\s*(\d+)\.\s*ÜNİTE/gi,'القسم $1 · الوحدة $2');
+  out=out.replace(/(\d+)\s*\/\s*5\s*aşama\s*·\s*Ustalık\s*%\s*(\d+)/gi,'$1/5 مراحل · الإتقان $2٪');
+  out=out.replace(/(\d+)\s*\/\s*(\d+)\s*aşama\b/gi,'$1/$2 مراحل');
+  out=out.replace(/(\d+)\s*\/\s*(\d+)\s*mini ders tamamlandı/gi,'أُكمل $1/$2 من الدروس المصغّرة');
+  out=out.replace(/(\d+)\s*mini ders tamamlandı/gi,'أُكمل $1 من الدروس المصغّرة');
+  out=out.replace(/(\d+)\s*mini ders/gi,'$1 دروس مصغّرة');
+  out=out.replace(/(\d+)\s*soru/gi,'$1 أسئلة');
+  out=out.replace(/Mini ders\s*(\d+)\s*\/\s*(\d+)/gi,'الدرس المصغّر $1/$2');
+  out=out.replace(/Ders\s*(\d+)\s*\/\s*(\d+)/gi,'الدرس $1/$2');
+  out=out.replace(/(\d+)\s*\/\s*(\d+)\s*ders\b/gi,'$1/$2 دروس');
+  out=out.replace(/الدرس\s*(\d+)\s*\/\s*(\d+)\s*GEÇİLDİ/gi,'تم اجتياز الدرس $1/$2');
+  out=out.replace(/الدرس\s*(\d+)\s*\/\s*(\d+)\s*TEKRAR/gi,'مراجعة الدرس $1/$2');
+  out=out.replace(/^aşama\s*·\s*Ustalık\s*%\s*(\d+)$/gi,'مراحل · الإتقان $1٪');
+  out=out.replace(/Ustalık\s*%\s*(\d+)/gi,'الإتقان $1٪');
+  out=out.replace(/Ustalık challenge\s*·\s*(\d+)\s*أسئلة/gi,'تحدّي الإتقان · $1 أسئلة');
+  out=out.replace(/Ustalık challenge\s*·\s*(\d+)\s*soru/gi,'تحدّي الإتقان · $1 أسئلة');
+  out=out.replace(/(\d+)\.\s*Aşama\s*·\s*(\d+)\s*dk/gi,'المرحلة $1 · $2 دقائق');
+  out=out.replace(/Etkinlik\s*·\s*(\d+)\s*dk/gi,'نشاط · $1 دقائق');
+  out=out.replace(/Dinleme\s*·\s*(\d+)\s*dk/gi,'استماع · $1 دقائق');
+  out=out.replace(/Uygulama\s*·\s*(\d+)\s*dk/gi,'تطبيق · $1 دقائق');
+  out=out.replace(/Sınıflandırma\s*·\s*(\d+)\s*dk/gi,'تصنيف · $1 دقائق');
+  out=out.replace(/En iyi skor\s*·\s*(\d+)%/gi,'أفضل نتيجة · $1٪');
+  out=out.replace(/Karma Tekrar\s*·\s*(\d+)\s*dk/gi,'مراجعة متنوعة · $1 دقائق');
+  out=out.replace(/Tekrar\s*·\s*(\d+)\s*dk/gi,'مراجعة · $1 دقائق');
+  out=out.replace(/Meydan Okuma\s*·\s*(\d+)\s*dk/gi,'تحدٍّ · $1 دقائق');
+  out=out.replace(/Sıradaki:\s*/gi,'التالي: ');
+  out=out.replace(/✓\s*TAMAMLANDI/gi,'✓ مكتمل');
+  out=out.replace(/Aşama\s*(\d+)\s*\/\s*(\d+)/gi,'المرحلة $1/$2');
+  out=out.replace(/Mini ders\s*(\d+)\s*\/\s*(\d+)/gi,'الدرس المصغّر $1/$2');
+  out=out.replace(/(\d+)\s*\/\s*(\d+)\s*mini ders\s*·\s*öğrenme zinciri tamamlandı/gi,'أُكمل $1/$2 من الدروس المصغّرة · اكتملت سلسلة التعلّم');
+  out=out.replace(/Önce\s*[“"]([^”"]+)[”"]\s*aşamasını tamamla\.?/gi,(m,t)=>'أكمل أولًا مرحلة «'+arabizeDynamicText(t)+'».');
+  out=out.replace(/Aşama içindeki mini dersler:\s*/gi,'الدروس المصغّرة في هذه المرحلة: ');
+  out=out.replace(/Yaklaşık\s*(\d+)\s*dakika/gi,'حوالي $1 دقائق');
+  out=out.replace(/(\d+)\s*soru\s*·\s*(\d+)\s*enerji\s*·\s*\+(\d+)\s*baz XP\s*·\s*Ustalık\s*%\s*(\d+)/gi,'$1 أسئلة · $2 طاقة · +$3 XP أساسي · الإتقان $4٪');
+  out=out.replace(/([^·]+)\s*·\s*Aşama\s*(\d+)\s*\/\s*(\d+)\s*·\s*Mini ders\s*(\d+)\s*\/\s*(\d+)\s*·\s*(\d+)\s*soru\.?/gi,
+   (m,title,a,b,l1,l2,q)=>arabizeDynamicText(title.trim())+' · المرحلة '+a+'/'+b+' · الدرس المصغّر '+l1+'/'+l2+' · '+q+' أسئلة.');
+  out=out.replace(/([^.!؟]+)\s+artık bitti\.\s*Sıradaki düğüm açıldı\./gi,(m,t)=>'اكتملت '+arabizeDynamicText(t.trim())+'. فُتحت المحطة التالية.');
+  out=out.replace(/([^.!؟]+)\s+artık oynanabilir\./gi,(m,t)=>'أصبح '+arabizeDynamicText(t.trim())+' متاحًا الآن.');
+  out=out.replace(/DERS\s*(\d+)\s*\/\s*(\d+)\s*GEÇİLDİ/gi,'تم اجتياز الدرس $1/$2');
+  out=out.replace(/DERS\s*(\d+)\s*\/\s*(\d+)\s*TEKRAR/gi,'مراجعة الدرس $1/$2');
+  out=out.replace(/(\d+)\s*öğrenilmiş kavram\s*·\s*(\d+)\s*güçlendirilecek\s*·\s*(\d+)\s*vadesi gelen/gi,'$1 مفاهيم متعلّمة · $2 تحتاج إلى تعزيز · $3 مستحقة للمراجعة');
+  out=out.replace(/(\d+)\s*kavram\s*·\s*(\d+)\s*enerji/gi,'$1 مفاهيم · $2 طاقة');
+  out=out.replace(/(\d+)\s*tekrar bekliyor/gi,'$1 مراجعات منتظرة');
+  out=out.replace(/(\d+)\s*puan\b/gi,'$1 نقاط');
+  out=out.replace(/(\d+)\s*vadesi gelen\s*·\s*(\d+)\s*yanlış önceliği\s*·\s*(\d+)\s*etkinlik türü işlendi\.\s*Sonraki plan yeni cevaplarına göre yeniden hesaplanacak\./gi,
+    '$1 مستحقة للمراجعة · $2 أولوية أخطاء · تمت معالجة $3 أنواع من الأنشطة. ستُعاد حساب الخطة التالية وفق إجاباتك الجديدة.');
+  out=out.replace(/(\d+)\s*vadesi gelen\s*·\s*(\d+)\s*yanlış önceliği\s*·\s*(\d+)\s*kavram/gi,
+    '$1 مستحقة للمراجعة · $2 أولوية أخطاء · $3 مفاهيم');
+  for(const [tr,ar] of arabicPhrasePairs)if(out.includes(tr))out=replaceWholePhrase(out,tr,ar);
+  const exact=chromeMap[out.trim()];
+  if(exact)return out.replace(out.trim(),exact);
+
+  // Replace fixed phrases even when badges/icons/numbers surround them.
+  const phrasePairs=[
+   ['YETİŞKİN ANLATIM','شرح للبالغين'],
+   ['Harika!','رائع!'],
+   ['Birlikte düzeltelim','لنصحّحها معًا'],
+   ['Neden?','لماذا؟'],
+   ['Ders süresi','مدة الدرس'],
+   ['Tekrar sorusu','سؤال مراجعة'],
+   ['Ustalık puanı','نقاط الإتقان'],
+   ['Günlük hedef','الهدف اليومي'],
+   ['Öğrendiklerin aralıklı tekrar planına eklendi.','تمت إضافة ما تعلمته إلى خطة المراجعة المتباعدة.'],
+   ['AKILLI TEKRARLA PEKİŞTİR','عزّز بالمراجعة الذكية'],
+   ['DERS RİTMİ','إيقاع الدرس'],
+   ['AŞAMA ÖDÜLÜ','مكافأة المرحلة'],
+   ['DERS ÖDÜLÜ','مكافأة الدرس'],
+   ['Ritmini koruyorsun','أنت تحافظ على إيقاعك'],
+   ['SIRADAKİ EN İYİ ADIM','أفضل خطوة تالية'],
+   ['Yolculuğa devam et','واصل الرحلة'],
+   ['Haftalık ritim','الإيقاع الأسبوعي'],
+   ['Sonraki seri ödülü','مكافأة السلسلة التالية'],
+   ['SERİ DETAYLARINI AÇ','افتح تفاصيل السلسلة'],
+   ['ÖĞRENME YOLUNA DÖN','عُد إلى مسار التعلّم'],
+   ['YOLCULUĞA DEVAM','واصل الرحلة']
+  ];
+  for(const [tr,ar] of phrasePairs)if(out.includes(tr))out=out.split(tr).join(ar);
+
+  // Dynamic combo/streak/time/progress strings.
+  out=out.replace(/(\d+)\s*×\s*SERİ\s*·\s*MUHTEŞEM/gi,'سلسلة $1× · رائعة');
+  out=out.replace(/(\d+)\s*SERİ\s*✦/gi,'سلسلة $1 ✦');
+  out=out.replace(/(\d+)\s*SERİ/gi,'سلسلة $1');
+  out=out.replace(/(\d+)×\s*SERİ/gi,'سلسلة $1×');
+  out=out.replace(/(\d+)\s*günlük seri/gi,'سلسلة لمدة $1 يوم');
+  out=out.replace(/Sonraki seri ödülü:\s*(\d+)\s*gün/gi,'مكافأة السلسلة التالية: $1 أيام');
+  out=out.replace(/(\d+)\s*sn\b/gi,'$1 ث');
+  out=out.replace(/(\d+)\s*gün\b/gi,'$1 أيام');
+  out=out.replace(/(\d+)\s*tekrar\b/gi,'$1 مراجعات');
+
+  // Companion/mascot result copy.
+  const animals={Baykuş:'البومة',Aslan:'الأسد',Kurt:'الذئب',Kaplumbağa:'السلحفاة',Kartal:'النسر',Kedi:'القطة'};
+  const traits={Bilgelik:'حكمة',Cesaret:'شجاعة',Kararlılık:'عزيمة',Sabır:'صبر',Odak:'تركيز',Sakinlik:'هدوء',Öğrenme:'تعلّم'};
+  for(const [tr,ar] of Object.entries(animals))out=out.split(tr).join(ar);
+  for(const [tr,ar] of Object.entries(traits))out=out.split(tr).join(ar);
+  out=out.replace(/Bir adım daha\s*—\s*/g,'خطوة أخرى — ');
+  out=out.replace(/\s+gururla yanında\./g,' معك بفخر.');
+  out=out.replace(/\s+yanında\./g,' معك.');
+  out=out.replace(/\s+seninle kutluyor!/g,' يحتفل معك!').replace(/(البومة|السلحفاة|القطة) يحتفل معك!/g,'$1 تحتفل معك!');
+  out=out.replace(/\s+seninle\./g,' معك.');
+  out=out.replace(/Harika gidiyorsun!/g,'رائع، استمر!');
+  out=out.replace(/Mükemmel seri!/g,'سلسلة ممتازة!');
+  out=out.replace(/İnanılmaz odak!/g,'تركيز مذهل!');
+  out=out.replace(/Seri devam ediyor!/g,'السلسلة مستمرة!');
+  out=out.replace(/Tekrar ettikçe güçlenir/g,'يقوى مع التكرار');
+  out=out.replace(/Kusursuz ders/g,'درس مثالي');
+  out=out.replace(/Dersi tamamladın/g,'أكملت الدرس');
+
+  // Result next-step dynamic titles where the Turkish suffix is generated from stage metadata.
+  if(/^Sıradaki aşama\s*·/i.test(out.trim()))out='المرحلة التالية جاهزة';
+  if(/^Sonraki mini ders\s*·/i.test(out.trim()))out='الدرس المصغّر التالي';
+  out=out.replace(/^(\d+) derslik bu aşamada (\d+)\/(\d+) ilerlemedesin\.$/i,'تقدّمك في هذه المرحلة: $2 / $3 من أصل $1 دروس.');
+
+  return out;
+ }
+
+ function localizeLearningLoop(root=document.getElementById('lesson')||document.body){
+  if(locale()!=='ar'||!root)return;
+  const overlay=root.querySelector?.('.v910-overlay');
+  if(overlay){
+   overlay.setAttribute('dir','rtl');
+   overlay.style.direction='rtl';
+   const eyebrow=overlay.querySelector('.v910-card-eyebrow');
+   const title=overlay.querySelector('h2');
+   const body=overlay.querySelector('p');
+   const memory=overlay.querySelector('.v910-memory');
+   const button=overlay.querySelector('button');
+   for(const el of [eyebrow,title,body,memory,button]){
+    if(el){
+     const key=(el.textContent||'').trim();
+     if(chromeMap[key])el.textContent=chromeMap[key];
+     el.style.textAlign='center';
+    }
+   }
+  }
+  root.querySelectorAll?.('.v910-phasebar b,.v910-phasebar span,.v910-phasebar i').forEach(el=>{
+   const key=(el.textContent||'').trim();
+   if(chromeMap[key])el.textContent=chromeMap[key];
+  });
+  const rv=document.getElementById('resultView');
+  if(rv){
+   rv.querySelectorAll('*').forEach(el=>{
+    if(el.children.length)return;
+    const key=(el.textContent||'').trim();
+    if(chromeMap[key])el.textContent=chromeMap[key];
+   });
+  }
+ }
+
+ function localizeChrome(root=document.getElementById('lesson')||document.body){
+  if(locale()!=='ar'||!root)return;
+
+  // Unit titles are keyed by unit number so Turkish source names can never leak into Arabic UI.
+  for(const [n,name] of Object.entries(arabicUnitNames)){
+   document.querySelectorAll('#heroU'+n+' .hero-copy h1,#v5Unit'+n+' .hero-copy h1,[data-unit="U'+String(n).padStart(2,'0')+'"] .hero-copy h1').forEach(el=>{
+    if(el.textContent!==name)el.textContent=name;
+   });
+  }
+  root.querySelectorAll?.('.v1017-title').forEach(el=>{
+   if(!/[\u0600-\u06FF]/.test(el.textContent||''))el.innerHTML='اعثر على <span>الأزواج المتطابقة</span>';
+  });
+  root.querySelectorAll?.('.v1017-subtitle').forEach(el=>{const ar='صِل المفاهيم بمعانيها الصحيحة.';if(el.textContent!==ar)el.textContent=ar;});
+  window.DEEN_ARABIC_UI?.localize?.(root);
+  localizeLearningLoop(root);
+ }
+ window.DEEN_ARABIC_UI?.register?.(arabizeDynamicText,chromeMap);
+ pilot.localizeChrome=localizeChrome;
+ let chromeQueued=false;
+ const queueChrome=()=>{
+  if(locale()!=='ar'||chromeQueued)return;
+  chromeQueued=true;
+  const run=()=>{try{if(locale()==='ar')localizeChrome(document.body)}catch(e){console.warn('Arabic UI localization:',e)}finally{chromeQueued=false}};
+  if(typeof requestAnimationFrame==='function')requestAnimationFrame(run);else setTimeout(run,0);
+ };
+ // Avoid observing characterData on the entire document: the localizer itself writes text.
+ // Run only on explicit navigation, question and language lifecycle events.
+ for(const ev of ['deen:language-changed','deen:navigated','deen:ui-updated','deen:question-rendered','deen:lesson-opened'])
+  document.addEventListener(ev,queueChrome);
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',queueChrome,{once:true});
+ else queueChrome();
+
+ window.DEEN_U01_ARABIC_AUDIT={
+  version:'9390cssarabic1',
+  scan(root=document.body){
+   const offenders=[];
+   if(!root)return {ok:false,count:0,offenders:['no-root']};
+   const turkish=/[ÇĞİÖŞÜçğıöşü]|\b(?:aşama|ünite|kısım|ders|soru|tekrar|öğren|hedef|ilerleme|kilitli|yanlış|doğru|ustalık|günlük|sonraki|sıradaki|önceki|başla|tamamlandı|pekiştir|hatırla|anla|uygula)\b/i;
+   const walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);let node;
+   while((node=walker.nextNode())){
+    const t=(node.nodeValue||'').trim();
+    if(t&&turkish.test(t))offenders.push({kind:'text',text:t.slice(0,220)});
+   }
+   root.querySelectorAll?.('[aria-label],[title],[placeholder]').forEach(el=>{
+    for(const attr of ['aria-label','title','placeholder']){
+     const t=(el.getAttribute(attr)||'').trim();
+     if(t&&turkish.test(t))offenders.push({kind:attr,text:t.slice(0,220)});
+    }
+   });
+   return {ok:offenders.length===0,count:offenders.length,offenders:offenders.slice(0,100)};
+  }
+ };
+ window.DEEN_U02_ARABIC_AUDIT={
+  version:'9390cssarabic1',
+  scan:window.DEEN_U01_ARABIC_AUDIT?.scan||(()=>({ok:false,count:0,offenders:['audit-unavailable']}))
+ };
+ window.DEEN_U03_ARABIC_AUDIT={
+  version:'9390cssarabic1',
+  scan(root=document.body){
+   const base=window.DEEN_U01_ARABIC_AUDIT?.scan?.(root)||{ok:false,count:0,offenders:[{kind:'audit',text:'base-audit-unavailable'}]};
+   const offenders=Array.isArray(base.offenders)?[...base.offenders]:[];
+   const forbidden=Object.keys(u03ChromeMap);
+   if(root){
+    const walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);let node;
+    while((node=walker.nextNode())){
+     const t=(node.nodeValue||'').trim();
+     if(!t)continue;
+     const hit=forbidden.find(x=>t.includes(x));
+     if(hit)offenders.push({kind:'u03-text',text:t.slice(0,220),matched:hit});
+    }
+    root.querySelectorAll?.('[aria-label],[title],[placeholder]').forEach(el=>{
+     for(const attr of ['aria-label','title','placeholder']){
+      const t=(el.getAttribute(attr)||'').trim();
+      if(!t)continue;
+      const hit=forbidden.find(x=>t.includes(x));
+      if(hit)offenders.push({kind:'u03-'+attr,text:t.slice(0,220),matched:hit});
+     }
+    });
+   }
+   return {ok:offenders.length===0,count:offenders.length,offenders:offenders.slice(0,150)};
+  }
+ };
+ window.DEEN_U04_ARABIC_AUDIT={
+  version:'9390cssarabic1',
+  coverage:{questions:100,stages:7,topics:92,concepts:11,optionQuestions:88,fillBlank:6,matching:12,structuralErrors:0},
+  scan(root=document.body){
+   const base=window.DEEN_U03_ARABIC_AUDIT?.scan?.(root)||{ok:false,count:0,offenders:[{kind:'audit',text:'u03-audit-unavailable'}]};
+   const offenders=Array.isArray(base.offenders)?[...base.offenders]:[];
+   const forbidden=Object.keys(u04ChromeMap);
+   if(root){
+    const walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);let node;
+    while((node=walker.nextNode())){
+     const t=(node.nodeValue||'').trim();
+     if(!t)continue;
+     const hit=forbidden.find(x=>t.includes(x));
+     if(hit)offenders.push({kind:'u04-text',text:t.slice(0,220),matched:hit});
+    }
+    root.querySelectorAll?.('[aria-label],[title],[placeholder]').forEach(el=>{
+     for(const attr of ['aria-label','title','placeholder']){
+      const t=(el.getAttribute(attr)||'').trim();
+      if(!t)continue;
+      const hit=forbidden.find(x=>t.includes(x));
+      if(hit)offenders.push({kind:'u04-'+attr,text:t.slice(0,220),matched:hit});
+     }
+    });
+   }
+   return {ok:offenders.length===0,count:offenders.length,offenders:offenders.slice(0,180)};
+  }
+ };
+ window.DEEN_U05_ARABIC_AUDIT={
+  version:'9390cssarabic1',
+  coverage:{questions:100,stages:7,topics:84,concepts:12,optionQuestions:88,fillBlank:7,matching:12,structuralErrors:0,finalFlowLabels:6},
+  scan(root=document.body){
+   const base=window.DEEN_U04_ARABIC_AUDIT?.scan?.(root)||{ok:false,count:0,offenders:[{kind:'audit',text:'u04-audit-unavailable'}]};
+   const offenders=Array.isArray(base.offenders)?[...base.offenders]:[];
+   const forbidden=Object.keys(u05ChromeMap);
+   if(root){
+    const walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);let node;
+    while((node=walker.nextNode())){
+     const t=(node.nodeValue||'').trim();
+     if(!t)continue;
+     const hit=forbidden.find(x=>t.includes(x));
+     if(hit)offenders.push({kind:'u05-text',text:t.slice(0,240),matched:hit});
+    }
+    root.querySelectorAll?.('[aria-label],[title],[placeholder]').forEach(el=>{
+     for(const attr of ['aria-label','title','placeholder']){
+      const t=(el.getAttribute(attr)||'').trim();
+      if(!t)continue;
+      const hit=forbidden.find(x=>t.includes(x));
+      if(hit)offenders.push({kind:'u05-'+attr,text:t.slice(0,240),matched:hit});
+     }
+    });
+   }
+   return {ok:offenders.length===0,count:offenders.length,offenders:offenders.slice(0,220)};
+  }
+ };
+ window.DEEN_U06_ARABIC_AUDIT={
+  version:'9390cssarabic1',
+  coverage:{questions:100,legacyStages:7,macroStages:5,topics:37,concepts:54,optionQuestions:78,fillBlank:8,matching:8,buildSequence:6,structuralErrors:0,macroRuntimeFixes:3},
+  scan(root=document.body){
+   const base=window.DEEN_U05_ARABIC_AUDIT?.scan?.(root)||{ok:false,count:0,offenders:[{kind:'audit',text:'u05-audit-unavailable'}]};
+   const offenders=Array.isArray(base.offenders)?[...base.offenders]:[];
+   const forbidden=Object.keys(u06ChromeMap);
+   if(root){
+    const walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);let node;
+    while((node=walker.nextNode())){
+     const t=(node.nodeValue||'').trim();
+     if(!t)continue;
+     const hit=forbidden.find(x=>t.includes(x));
+     if(hit)offenders.push({kind:'u06-text',text:t.slice(0,240),matched:hit});
+    }
+    root.querySelectorAll?.('[aria-label],[title],[placeholder]').forEach(el=>{
+     for(const attr of ['aria-label','title','placeholder']){
+      const t=(el.getAttribute(attr)||'').trim();
+      if(!t)continue;
+      const hit=forbidden.find(x=>t.includes(x));
+      if(hit)offenders.push({kind:'u06-'+attr,text:t.slice(0,240),matched:hit});
+     }
+    });
+   }
+   return {ok:offenders.length===0,count:offenders.length,offenders:offenders.slice(0,240)};
+  }
+ };
+ window.DEEN_U07_ARABIC_AUDIT={
+  version:'9390cssarabic1',
+  coverage:{questions:100,legacyStages:7,macroStages:5,topics:35,concepts:60,optionQuestions:78,fillBlank:8,matching:8,buildSequence:6,structuralErrors:0,unitScopedConcepts:60},
+  scan(root=document.body){
+   const base=window.DEEN_U06_ARABIC_AUDIT?.scan?.(root)||{ok:false,count:0,offenders:[{kind:'audit',text:'u06-audit-unavailable'}]};
+   const offenders=Array.isArray(base.offenders)?[...base.offenders]:[];
+   const forbidden=Object.keys(u07ChromeMap);
+   const macroChecks=['Kitaplara İman Nedir?','Tevrat, İncil, Zebur ve Sahifeler',"Kur'an'ın Konumu",'İlahi Kitapların Ortak Kaynağı',"Kur'an'ın Rehberliği ve Korunması"];
+   for(const key of macroChecks){
+    const translated=arabizeDynamicText(key);
+    if(!/[\u0600-\u06FF]/.test(translated)||translated===key)offenders.push({kind:'u07-macro-mapping',text:key});
+   }
+   if(root){
+    const walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);let node;
+    while((node=walker.nextNode())){
+     const t=(node.nodeValue||'').trim();
+     if(!t)continue;
+     const hit=forbidden.find(x=>t.includes(x));
+     if(hit)offenders.push({kind:'u07-text',text:t.slice(0,240),matched:hit});
+    }
+    root.querySelectorAll?.('[aria-label],[title],[placeholder],[alt],[data-tooltip]').forEach(el=>{
+     for(const attr of ['aria-label','title','placeholder','alt','data-tooltip']){
+      const t=(el.getAttribute(attr)||'').trim();
+      if(!t)continue;
+      const hit=forbidden.find(x=>t.includes(x));
+      if(hit)offenders.push({kind:'u07-'+attr,text:t.slice(0,240),matched:hit});
+     }
+    });
+   }
+   return {ok:offenders.length===0,count:offenders.length,offenders:offenders.slice(0,260)};
+  }
+ };
+ window.DEEN_U08_ARABIC_AUDIT={
+  version:'9390cssarabic1',
+  coverage:{questions:100,legacyStages:7,optionQuestions:78,fillBlank:8,matching:8,buildSequence:6,expertVerified:false},
+  scan(root=document.body){
+   const base=window.DEEN_U07_ARABIC_AUDIT?.scan?.(root)||{ok:false,offenders:[{kind:'audit',text:'u07-audit-unavailable'}]};
+   const offenders=Array.isArray(base.offenders)?[...base.offenders]:[];
+   const forbidden=Object.keys(u08ChromeMap).sort((a,b)=>b.length-a.length);
+   const macroChecks=['Peygamberlere İman Nedir?','Peygamberlerin Görevleri','Peygamberlerin Özellikleri','Peygamberlerin Ortak Mesajı','Peygamberlere İman Ustalığı'];
+   for(const key of macroChecks){
+    const translated=arabizeDynamicText(key);
+    if(translated===key||!/[\u0600-\u06FF]/.test(translated))offenders.push({kind:'u08-macro-mapping',text:key});
+   }
+   if(root){
+    const walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);let node;
+    while((node=walker.nextNode())){
+     const t=(node.nodeValue||'').trim();if(!t)continue;
+     const hit=forbidden.find(x=>t.includes(x));
+     if(hit)offenders.push({kind:'u08-text',text:t.slice(0,240),matched:hit});
+    }
+    root.querySelectorAll?.('[aria-label],[title],[placeholder],[alt],[data-tooltip]').forEach(el=>{
+     for(const attr of ['aria-label','title','placeholder','alt','data-tooltip']){
+      const t=(el.getAttribute(attr)||'').trim();if(!t)continue;
+      const hit=forbidden.find(x=>t.includes(x));
+      if(hit)offenders.push({kind:'u08-'+attr,text:t.slice(0,240),matched:hit});
+     }
+    });
+   }
+   return {ok:offenders.length===0,count:offenders.length,offenders:offenders.slice(0,300)};
+  }
+ };
+ window.DEEN_U09_ARABIC_AUDIT={
+  version:'9390cssarabic1',
+  coverage:{questions:100,legacyStages:7,optionQuestions:79,fillBlank:8,matching:7,buildSequence:6,expertVerified:false},
+  scan(root=document.body){
+   const base=window.DEEN_U08_ARABIC_AUDIT?.scan?.(root)||{ok:false,offenders:[{kind:'audit',text:'u08-audit-unavailable'}]};
+   const offenders=Array.isArray(base.offenders)?[...base.offenders]:[];
+   const forbidden=Object.keys(u09ChromeMap).sort((a,b)=>b.length-a.length);
+   const macroChecks=['Ahirete İman Nedir?','Yeniden Diriliş','Hesap ve Mizan','Cennet ve Cehennem','Ahirete İman Ustalığı'];
+   for(const key of macroChecks){
+    const translated=arabizeDynamicText(key);
+    if(translated===key||!/[\u0600-\u06FF]/.test(translated))offenders.push({kind:'u09-macro-mapping',text:key});
+   }
+   if(root){
+    const walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);let node;
+    while((node=walker.nextNode())){
+     const t=(node.nodeValue||'').trim();if(!t)continue;
+     const hit=forbidden.find(x=>t.includes(x));
+     if(hit)offenders.push({kind:'u09-text',text:t.slice(0,240),matched:hit});
+    }
+    root.querySelectorAll?.('[aria-label],[title],[placeholder],[alt],[data-tooltip]').forEach(el=>{
+     for(const attr of ['aria-label','title','placeholder','alt','data-tooltip']){
+      const t=(el.getAttribute(attr)||'').trim();if(!t)continue;
+      const hit=forbidden.find(x=>t.includes(x));
+      if(hit)offenders.push({kind:'u09-'+attr,text:t.slice(0,240),matched:hit});
+     }
+    });
+   }
+   return {ok:offenders.length===0,count:offenders.length,offenders:offenders.slice(0,320)};
+  }
+ };
+ window.DEEN_U10_ARABIC_AUDIT={
+  version:'9390cssarabic1',
+  coverage:{questions:100,legacyStages:7,optionQuestions:80,fillBlank:8,matching:7,buildSequence:6,expertVerified:false},
+  scan(root=document.body){
+   const base=window.DEEN_U09_ARABIC_AUDIT?.scan?.(root)||{ok:false,offenders:[{kind:'audit',text:'u09-audit-unavailable'}]};
+   const offenders=Array.isArray(base.offenders)?[...base.offenders]:[];
+   const forbidden=Object.keys(u10ChromeMap).sort((a,b)=>b.length-a.length);
+   const checks=['Kadere İman Nedir?','Kader ve Kaza',"Allah'ın İlmi",'İnsanın İradesi','Kader ve Sorumluluk','Kadere İman Ustalığı'];
+   for(const key of checks){
+    const value=arabizeDynamicText(key);
+    if(value===key||!/[\u0600-\u06FF]/.test(value))offenders.push({kind:'u10-macro-mapping',text:key});
+   }
+   if(root){
+    const walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);let node;
+    while((node=walker.nextNode())){
+     const t=(node.nodeValue||'').trim();if(!t)continue;
+     const hit=forbidden.find(x=>t.includes(x));
+     if(hit)offenders.push({kind:'u10-text',text:t.slice(0,240),matched:hit});
+    }
+    root.querySelectorAll?.('[aria-label],[title],[placeholder],[alt],[data-tooltip]').forEach(el=>{
+     for(const attr of ['aria-label','title','placeholder','alt','data-tooltip']){
+      const t=(el.getAttribute(attr)||'').trim();if(!t)continue;
+      const hit=forbidden.find(x=>t.includes(x));
+      if(hit)offenders.push({kind:'u10-'+attr,text:t.slice(0,240),matched:hit});
+     }
+    });
+   }
+   return {ok:offenders.length===0,count:offenders.length,offenders:offenders.slice(0,340)};
+  }
+ };
+ window.DEEN_U11_ARABIC_AUDIT={
+  version:'9390cssarabic1',
+  coverage:{questions:100,legacyStages:7,optionQuestions:84,fillBlank:14,matching:9,expertVerified:false},
+  scan(root=document.body){
+   const base=window.DEEN_U10_ARABIC_AUDIT?.scan?.(root)||{ok:false,offenders:[{kind:'audit',text:'u10-audit-unavailable'}]};
+   const offenders=Array.isArray(base.offenders)?[...base.offenders]:[];
+   const forbidden=Object.keys(u11ChromeMap).sort((a,b)=>b.length-a.length);
+   const checks=['İbadet Nedir?','İbadetin Kaynağı','Niyet ve İhlas','İbadetin Şartları','İbadet ve Kulluk','İbadet Ustalığı'];
+   for(const key of checks){
+    const translated=arabizeDynamicText(key);
+    if(translated===key||!/[\u0600-\u06FF]/.test(translated))offenders.push({kind:'u11-macro-mapping',text:key});
+   }
+   if(root){
+    const walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);let node;
+    while((node=walker.nextNode())){
+     const t=(node.nodeValue||'').trim();if(!t)continue;
+     const hit=forbidden.find(x=>t.includes(x));
+     if(hit)offenders.push({kind:'u11-text',text:t.slice(0,240),matched:hit});
+    }
+    root.querySelectorAll?.('[aria-label],[title],[placeholder],[alt],[data-tooltip]').forEach(el=>{
+     for(const attr of ['aria-label','title','placeholder','alt','data-tooltip']){
+      const t=(el.getAttribute(attr)||'').trim();if(!t)continue;
+      const hit=forbidden.find(x=>t.includes(x));
+      if(hit)offenders.push({kind:'u11-'+attr,text:t.slice(0,240),matched:hit});
+     }
+    });
+   }
+   return {ok:offenders.length===0,count:offenders.length,offenders:offenders.slice(0,360)};
+  }
+ };
+ window.DEEN_U12_ARABIC_AUDIT={
+  version:'9390cssarabic1',
+  coverage:{questions:100,legacyStages:7,optionQuestions:84,fillBlank:14,matching:9,expertVerified:false},
+  scan(root=document.body){
+   const base=window.DEEN_U11_ARABIC_AUDIT?.scan?.(root)||{ok:false,offenders:[{kind:'audit',text:'u11-audit-unavailable'}]};
+   const offenders=Array.isArray(base.offenders)?[...base.offenders]:[];
+   const forbidden=Object.keys(u12ChromeMap).sort((a,b)=>b.length-a.length);
+   const checks=['Abdest Nedir?','Abdestin Farzları','Abdestin Sünnetleri','Abdest Nasıl Alınır?','Abdesti Bozan Durumlar','Abdest Ustalığı'];
+   for(const key of checks){
+    const translated=arabizeDynamicText(key);
+    if(translated===key||!/[\u0600-\u06FF]/.test(translated))offenders.push({kind:'u12-macro-mapping',text:key});
+   }
+   if(root){
+    const walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);let node;
+    while((node=walker.nextNode())){
+     const t=(node.nodeValue||'').trim();if(!t)continue;
+     const hit=forbidden.find(x=>t.includes(x));
+     if(hit)offenders.push({kind:'u12-text',text:t.slice(0,240),matched:hit});
+    }
+    root.querySelectorAll?.('[aria-label],[title],[placeholder],[alt],[data-tooltip]').forEach(el=>{
+     for(const attr of ['aria-label','title','placeholder','alt','data-tooltip']){
+      const t=(el.getAttribute(attr)||'').trim();if(!t)continue;
+      const hit=forbidden.find(x=>t.includes(x));
+      if(hit)offenders.push({kind:'u12-'+attr,text:t.slice(0,240),matched:hit});
+     }
+    });
+   }
+   return {ok:offenders.length===0,count:offenders.length,offenders:offenders.slice(0,380)};
+  }
+ };
+ window.DEEN_U13_ARABIC_AUDIT={
+  version:'9390cssarabic1',
+  coverage:{questions:100,legacyStages:7,optionQuestions:84,fillBlank:14,matching:9,expertVerified:false},
+  scan(root=document.body){
+   const base=window.DEEN_U12_ARABIC_AUDIT?.scan?.(root)||{ok:false,offenders:[{kind:'audit',text:'u12-audit-unavailable'}]};
+   const offenders=Array.isArray(base.offenders)?[...base.offenders]:[];
+   const forbidden=Object.keys(u13ChromeMap).sort((a,b)=>b.length-a.length);
+   const checks=['Temizlik ve Taharet','Necasetten Temizlik','Hadesten Temizlik','Gusül Nedir?','Teyemmüm Nedir?','Temizlik ve Taharet Ustalığı'];
+   for(const key of checks){
+    const translated=arabizeDynamicText(key);
+    if(translated===key||!/[\u0600-\u06FF]/.test(translated))offenders.push({kind:'u13-macro-mapping',text:key});
+   }
+   if(root){
+    const walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);let node;
+    while((node=walker.nextNode())){
+     const t=(node.nodeValue||'').trim();if(!t)continue;
+     const hit=forbidden.find(x=>t.includes(x));
+     if(hit)offenders.push({kind:'u13-text',text:t.slice(0,240),matched:hit});
+    }
+    root.querySelectorAll?.('[aria-label],[title],[placeholder],[alt],[data-tooltip]').forEach(el=>{
+     for(const attr of ['aria-label','title','placeholder','alt','data-tooltip']){
+      const t=(el.getAttribute(attr)||'').trim();if(!t)continue;
+      const hit=forbidden.find(x=>t.includes(x));

@@ -7,7 +7,9 @@ on:
       - 'assets/icons/**'
       - 'index.html'
       - 'release/**'
+      - 'sw.js'
       - 'scripts/test-pwa.mjs'
+      - 'scripts/test-offline-boot.cjs'
       - '.github/workflows/pwa-check.yml'
   push:
     branches: [main]
@@ -28,3 +30,8 @@ jobs:
           node-version: '20'
       - name: Manifest, icons and head tags
         run: node scripts/test-pwa.mjs
+      - name: Offline boot (service worker registers, caches the release, app starts offline)
+        run: |
+          npm i --no-save playwright@1.49.1
+          npx playwright install --with-deps chromium
+          node scripts/test-offline-boot.cjs

@@ -1,79 +1,1187 @@
+  padding:0 11px!important;border-radius:15px!important;
+  border:1px solid rgba(91,151,158,.28)!important;
+  background:rgba(7,42,52,.78)!important;color:#f7fbfa!important;
+  font-size:14px!important;gap:5px!important
+}
+#lesson .question-frame.v1013-match-ref #v9916MiniEnergy i{
+  color:#ff8079!important;font-size:18px!important
+}
 
-<style id="deen-v10932-quran-expert-review-css">
-#deenQuranReviewAdmin{margin-top:10px}.qra-sum{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}.qra-sum div{padding:8px 4px;border:1px solid #27444a;border-radius:11px;background:#09242c;text-align:center}.qra-sum b{display:block;color:#e5f7f2;font-size:13px}.qra-sum span{display:block;margin-top:4px;color:#799996;font-size:6.5px}.qra-selects,.qra-actions,.qra-checks{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:8px}.qra-card{margin-top:8px;padding:10px;border:1px solid #27444a;border-radius:13px;background:#09252d}.qra-ar{padding:9px;border-radius:10px;background:#061b22;color:#fff;text-align:center;direction:rtl;font-family:"Noto Naskh Arabic","Amiri",serif;font-size:22px;line-height:1.6}.qra-label{margin-top:8px;color:#79a69f;font-size:7px;font-weight:850;letter-spacing:.5px}.qra-value{margin-top:4px;color:#d7e9e5;font-size:8.5px;line-height:1.45;overflow-wrap:anywhere}.qra-check{display:flex;gap:6px;align-items:center;padding:7px;border:1px solid #28454b;border-radius:9px;background:#0b2b32;color:#aac3bf;font-size:7.5px}.qra-input,.qra-notes{width:100%;box-sizing:border-box;margin-top:7px;border:1px solid #35555d;border-radius:10px;background:#081e27;color:#e5f3f0;font:750 9px/1.4 Inter,system-ui,sans-serif}.qra-input{height:38px;padding:0 9px}.qra-notes{min-height:58px;padding:8px;resize:vertical}.qra-status{margin-top:8px;padding:8px;border-radius:9px;font:800 7.5px/1.35 Inter,system-ui,sans-serif}.qra-status.pending{background:#352d19;color:#d8c17f}.qra-status.approved{background:#173f37;color:#9ce3cf}.qra-status.review{background:#40251d;color:#e0a18a}.qra-cert{margin-top:8px;padding:9px;border-radius:10px;border:1px solid #3c4b3a;background:#252b1c;color:#d9ca8b;font:850 7.5px/1.4 Inter,system-ui,sans-serif}.qra-cert.ok{border-color:#2d6457;background:#14372f;color:#9ce3cf}.qra-history{margin-top:8px;max-height:100px;overflow:auto;color:#789894;font-size:7px;line-height:1.4}.qra-history div{padding:5px;border-bottom:1px solid #1c363c}@media(max-width:520px){.qra-sum{grid-template-columns:repeat(2,1fr)}.qra-actions,.qra-checks{grid-template-columns:1fr 1fr}.qra-selects{grid-template-columns:1fr}}
+#lesson .question-frame.v1013-match-ref .v9916-task-title{
+  color:#fffaf2!important;
+  font-size:clamp(26px,7vw,34px)!important;
+  font-weight:950!important
+}
+#lesson .question-frame.v1013-match-ref .v9916-task-title .v1013-mint{color:#91ebc8}
+#lesson .question-frame.v1013-match-ref .v1013-match-subtitle{font-size:clamp(12px,3.55vw,15px);font-weight:560
+}
+#lesson .question-frame.v1013-match-ref .qtype,
+#lesson .question-frame.v1013-match-ref #qType,
+#lesson .question-frame.v1013-match-ref #questionText{
+  display:none!important
+}
+
+/* Narration becomes the compact reference pill. */
+#lesson .question-frame.v1013-match-ref .v960-narration-bar{
+  width:max-content!important;
+  display:flex!important;align-items:center!important;padding:0!important;
+  border:0!important;background:transparent!important
+}
+#lesson .question-frame.v1013-match-ref .v960-narration-note{display:none!important}
+#lesson .question-frame.v1013-match-ref .v960-speak{
+  display:flex!important;align-items:center!important;gap:9px!important;
+  border-radius:999px!important;border:1px solid rgba(104,207,180,.58)!important;
+  background:linear-gradient(180deg,rgba(13,61,65,.82),rgba(8,44,53,.86))!important;
+  color:#f2f8f5!important;font-weight:850!important;
+  box-shadow:inset 0 1px rgba(255,255,255,.04),0 8px 20px rgba(0,0,0,.12)!important
+}
+#lesson .question-frame.v1013-match-ref .v960-speak>span:first-child{
+  color:#75e2bd!important;font-size:17px!important
+}
+
+/* Matching board: two clean columns, large touch targets, radio/check affordances. */
+#lesson .question-frame.v1013-match-ref #answerArea{
+  gap:0!important
+}
+#lesson .question-frame.v1013-match-ref .match-column-title{display:none!important}
+#lesson .question-frame.v1013-match-ref .match-grid{
+  width:100%!important;display:grid!important;
+  grid-template-columns:minmax(0,1fr) minmax(0,1.04fr)!important;align-content:start!important
+}
+#lesson .question-frame.v1013-match-ref .match-card{
+  position:relative!important;min-width:0!important;
+  border:1px solid rgba(95,140,153,.48)!important;
+  background:linear-gradient(180deg,rgba(14,52,63,.92),rgba(8,37,47,.95))!important;
+  color:#f4f8f7!important;
+  box-shadow:inset 0 1px rgba(255,255,255,.025),0 8px 18px rgba(0,0,0,.12)!important;
+  text-align:left!important;font-size:clamp(11px,3.25vw,14px)!important;overflow-wrap:anywhere!important;
+  transition:transform .14s ease,border-color .17s ease,background .17s ease,box-shadow .17s ease,opacity .17s ease!important
+}
+#lesson .question-frame.v1013-match-ref .match-card.match-left{
+  font-weight:900!important;font-size:clamp(13px,3.65vw,16px)!important
+}
+#lesson .question-frame.v1013-match-ref .match-card.match-right{font-weight:650!important}
+#lesson .question-frame.v1013-match-ref .match-card:after{
+  content:"";position:absolute;top:50%;transform:translateY(-50%);border-radius:50%;
+  border:1.5px solid rgba(121,159,169,.48);
+  background:rgba(5,29,38,.18);
+  box-sizing:border-box
+}
+#lesson .question-frame.v1013-match-ref .match-card:not(.matched):not(.sel):active{
+  transform:scale(.98)!important
+}
+#lesson .question-frame.v1013-match-ref .match-card.sel{
+  border-color:#79e5bd!important;
+  background:linear-gradient(180deg,rgba(24,90,74,.92),rgba(11,58,57,.96))!important;
+  transform:translateY(-1px)!important;
+  box-shadow:0 0 0 2px rgba(121,229,189,.08),0 0 22px rgba(76,221,174,.12)!important
+}
+#lesson .question-frame.v1013-match-ref .match-card.sel:after{
+  border-color:#7ce6bf;background:#7ce6bf;
+  box-shadow:inset 0 0 0 5px #123e3f
+}
+#lesson .question-frame.v1013-match-ref .match-card.matched{
+  opacity:1!important;pointer-events:none!important;transform:none!important;
+  border-color:#76e8b9!important;
+  background:
+    radial-gradient(circle at 15% 15%,rgba(102,232,182,.18),transparent 42%),
+    linear-gradient(180deg,rgba(21,92,69,.95),rgba(10,59,55,.98))!important;
+  color:#f1fff8!important;
+  box-shadow:0 0 0 1px rgba(118,232,185,.12),0 0 24px rgba(82,224,169,.12)!important
+}
+#lesson .question-frame.v1013-match-ref .match-card.matched:after{
+  content:"✓";display:grid;place-items:center;
+  border-color:#82eac2;background:#82eac2;color:#073a37;
+  font-size:14px;font-weight:1000
+}
+#lesson .question-frame.v1013-match-ref .match-card.match-error,
+#lesson .question-frame.v1013-match-ref .match-card.error{
+  border-color:#ff8b87!important;
+  background:linear-gradient(180deg,rgba(79,39,45,.95),rgba(49,28,35,.98))!important;
+  animation:v1013MatchShake .23s ease!important
+}
+@keyframes v1013MatchShake{
+  0%,100%{transform:translateX(0)}
+  30%{transform:translateX(-4px)}
+  68%{transform:translateX(4px)}
+}
+
+/* Reference-style bottom match counter and meter. */
+#lesson .question-frame.v1013-match-ref .matching-progress{
+  display:flex!important;flex-direction:column!important;align-items:center!important;
+  justify-content:center!important;
+  color:#c6d7d9!important;font-weight:650!important
+}
+#lesson .question-frame.v1013-match-ref .matching-progress>span{
+  color:#c9d9da!important;letter-spacing:.1px!important
+}
+#lesson .question-frame.v1013-match-ref .matching-progress-dot{display:none!important}
+#lesson .question-frame.v1013-match-ref .v1013-match-meter{
+  position:relative;width:100%;border-radius:999px;
+  border:1px solid rgba(103,153,163,.36);background:rgba(20,58,68,.72);overflow:hidden
+}
+#lesson .question-frame.v1013-match-ref .v1013-match-meter>i{
+  display:block;width:0;height:100%;border-radius:inherit;
+  background:linear-gradient(90deg,#72dfb8,#91edcd);
+  box-shadow:0 0 10px rgba(114,223,184,.25);
+  transition:width .22s ease
+}
+
+@media(max-width:390px){
+  #lesson .question-frame.v1013-match-ref .v960-speak{padding:0 13px!important}
+  #lesson .question-frame.v1013-match-ref .match-card{
+    min-height:54px!important;
+    font-size:10.5px!important
+  }
+  #lesson .question-frame.v1013-match-ref .match-card.match-left{font-size:12.5px!important}
+  #lesson .question-frame.v1013-match-ref .match-card:after{right:9px;width:19px;height:19px}
+  #lesson .question-frame.v1013-match-ref .v1013-match-scenery:after{top:148px;height:145px}
+}
+@media(max-height:720px){
+  #lesson .question-frame.v1013-match-ref .v9916-task-title{margin-bottom:2px!important}
+  #lesson .question-frame.v1013-match-ref .v960-speak{min-height:36px!important}
+  #lesson .question-frame.v1013-match-ref .match-card{min-height:48px!important}
+  #lesson .question-frame.v1013-match-ref .matching-progress{padding-top:7px!important;gap:5px!important}
+}
+@media(prefers-reduced-motion:reduce){
+  #lesson .question-frame.v1013-match-ref .match-card,
+  #lesson .question-frame.v1013-match-ref .v1013-match-meter>i{transition:none!important}
+}
 </style>
-<script id="deen-v10932-quran-expert-review-js">
+
+<script id="deen-v1013-reference-matching-js">
 (()=>{
-if(window.__deenV10932QuranExpertReview)return;window.__deenV10932QuranExpertReview=true;
-const IDS=['fatiha','ikhlas','falaq','nas','kafirun','nasr','masad','fil','quraysh','maun','sharh','tin','bayyina','zilzal','kawthar','asr'],NAMES={fatiha:'Fâtiha',ikhlas:'İhlâs',falaq:'Felak',nas:'Nâs',kafirun:'Kâfirûn',nasr:'Nasr',masad:'Tebbet',fil:'Fîl',quraysh:'Kureyş',maun:'Mâûn',sharh:'İnşirah',tin:'Tîn',bayyina:'Beyyine',zilzal:'Zilzâl',kawthar:'Kevser',asr:'Asr'},COUNTS={fatiha:7,ikhlas:4,falaq:5,nas:6,kafirun:6,nasr:3,masad:5,fil:5,quraysh:4,maun:7,sharh:8,tin:8,bayyina:8,zilzal:8,kawthar:3,asr:3};let sel={id:'fatiha',n:1};
-const qs=()=>DEEN_QURAN.ensureState(),esc=v=>String(v??'').replace(/[&<>"']/g,x=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[x])),clone=v=>JSON.parse(JSON.stringify(v)),K=(id,n)=>id+':'+n;
-function store(){const q=qs();q.expertReview=q.expertReview&&typeof q.expertReview==='object'?q.expertReview:{};q.expertReview.records=q.expertReview.records&&typeof q.expertReview.records==='object'?q.expertReview.records:{};q.expertReview.history=Array.isArray(q.expertReview.history)?q.expertReview.history:[];q.expertReview.defaultReviewer=String(q.expertReview.defaultReviewer||'');return q.expertReview}
-function row(id,n){const e=store(),k=K(id,n);e.records[k]=e.records[k]||{status:'pending',reviewer:'',reviewedAt:null,notes:'',checks:{arabic:false,translation:false,sources:false,audio:false,recitation:false,note:false,words:false}};const r=e.records[k];r.status=['pending','approved','review'].includes(r.status)?r.status:'pending';r.checks=r.checks||{};for(const x of ['arabic','translation','sources','audio','recitation','note','words'])r.checks[x]=r.checks[x]===true;return r}
-const rec=(id,n)=>DEEN_QURAN_CONTENT?.internalGet?.(id,n)||null;
-function audioReady(id,n){
-  try{return !!DEEN_QURAN_AUDIO?.verifiedAudio?.(id,Number(n))}catch(_){return false}
-}
-function req(id,n){
-  let words=false;
-  try{words=!!DEEN_QURAN_AYAH_AUDIO?.timing?.().exactAyahs}catch(_){}
-  return{arabic:true,translation:true,sources:true,audio:true,recitation:true,note:!!rec(id,n)?.learning_note?.text,words:false}
-}
-function sourcesOk(r){return !!(r?.arabic?.source&&(r.arabic.source.provider||r.arabic.source.reference||r.arabic.source.url)&&r?.translation?.source&&(r.translation.source.provider||r.translation.source.reference||r.translation.source.url))}
-function checksOk(id,n,c){const x=req(id,n);return Object.keys(x).every(k=>!x[k]||c[k]===true)}
-function apply(id,n){const r=row(id,n),b=rec(id,n);if(!b)return false;if(r.status==='review')DEEN_QURAN_CONTENT.register({...b,verification:{...b.verification,verification_status:'needs_review',religious_release_ready:false,verified_by:null,verified_at:null}});if(r.status==='approved')DEEN_QURAN_CONTENT.register({...b,verification:{...b.verification,verification_status:'production_ready',religious_release_ready:true,verified_by:r.reviewer,verified_at:r.reviewedAt,review_notes:[...(b.verification?.review_notes||[]),'Expert panel approved: '+r.reviewer+(r.notes?' · '+r.notes:'')]}});return true}
-function reapply(){
- let x=0;
- for(const [k,r] of Object.entries(store().records)){
-   if(!['approved','review'].includes(r.status))continue;
-   const [id,rawN]=k.split(':'),n=Number(rawN);
-   if(!IDS.includes(id))continue;
-   row(id,n);
-   if(r.status==='approved'&&(!r.reviewer||!checksOk(id,n,r.checks)||!audioReady(id,n))){
-     r.status='pending';r.reviewedAt=null;
+ if(window.__deenV1013ReferenceMatching)return;window.__deenV1013ReferenceMatching=true;
+ const VERSION='10.1.3-REFERENCE-MATCHING';
+ let observer=null;
+
+ function currentQuestion(){
+   try{return session?.questions?.[session?.index]||null}catch(_){return null}
+ }
+ function isMatching(q=currentQuestion()){return q?.activity_type==='matching'}
+ function frame(){return document.querySelector('#lesson .question-frame')}
+ function syncProgress(f){
+   if(!f)return;
+   const left=[...f.querySelectorAll('.match-card.match-left')];
+   const total=left.length;
+   const done=left.filter(x=>x.classList.contains('matched')).length;
+   const progress=f.querySelector('.matching-progress');
+   if(!progress||!total)return;
+   let meter=progress.querySelector('.v1013-match-meter');
+   if(!meter){
+     meter=document.createElement('div');
+     meter.className='v1013-match-meter';
+     meter.innerHTML='<i></i>';
+     progress.appendChild(meter);
    }
-   if(apply(id,n))x++;
+   meter.querySelector('i')?.style.setProperty('width',Math.round(done/total*100)+'%');
  }
- return x
-}
-function counts(){
- let live=0,approved=0,pending=0,blocked=0,audio=0;
- for(const id of IDS)for(let n=1;n<=COUNTS[id];n++){
-   const r=row(id,n);
-   if(r.status==='approved')approved++;else if(r.status==='review')blocked++;else pending++;
-   if(DEEN_QURAN_CONTENT?.getAyah?.(id,n))live++;
-   if(audioReady(id,n))audio++;
+ function scenery(f){
+   let s=f.querySelector(':scope > .v1013-match-scenery');
+   if(s)return s;
+   s=document.createElement('div');
+   s.className='v1013-match-scenery';
+   s.setAttribute('aria-hidden','true');
+   s.innerHTML='<span class="v1013-moon-cut"></span>';
+   f.prepend(s);
+   return s;
  }
- return{live,approved,pending,blocked,audio,total:90}
-}
-function certification(){
- const c=counts(),issues=[];
- if(c.approved!==c.total)issues.push('expert_approval_incomplete');
- if(c.audio!==c.total)issues.push('audio_verification_incomplete');
- const productionCertified=!issues.length;
- document.documentElement.dataset.deenQuranExpertRelease=productionCertified?'certified':'blocked';
- return{productionCertified,...c,issues}
-}
-function statusText(s){return s==='approved'?'UZMAN ONAYLI':s==='review'?'İNCELEMEDE':'UZMAN ONAYI BEKLİYOR'}
-function check(name,label,required,r){return'<label class="qra-check"><input type="checkbox" data-qra-check="'+name+'" '+(r.checks[name]?'checked':'')+'><span>'+label+(required?' · zorunlu':' · opsiyonel')+'</span></label>'}
-function history(){const e=store(),k=K(sel.id,sel.n),a=e.history.filter(x=>x.key===k).slice(-6).reverse();return a.length?a.map(x=>'<div>'+esc(x.at)+' · '+esc(x.action)+' · '+esc(x.reviewer||'—')+'</div>').join(''):'<div>Henüz uzman işlemi yok.</div>'}
-function editor(){const b=rec(sel.id,sel.n),r=row(sel.id,sel.n),rq=req(sel.id,sel.n),shownTranslation=window.DEEN_APP_LOCALE?.get?.()==='en'?window.DEEN_QURAN_LEARNING_TRANSLATION?.get?.(b):b?.translation;if(!b)return'<div class="qra-status review">Kayıt bulunamadı.</div>';return'<div class="qra-card"><div class="qra-ar">'+esc(b.arabic?.text||'—')+'</div><div class="qra-label">TÜRKÇE MEAL</div><div class="qra-value">'+esc(shownTranslation?.text||'—')+'</div><div class="qra-label">ÖĞRENME NOTU</div><div class="qra-value">'+esc(b.learning_note?.text||'Tanımlı değil')+'</div><div class="qra-label">KAYNAKLAR</div><div class="qra-value">AR: '+esc(b.arabic?.source?.provider||'—')+' · '+esc(b.arabic?.source?.reference||'—')+'<br>'+ (window.DEEN_APP_LOCALE?.get?.()==='en'?'EN':'TR')+': '+esc(shownTranslation?.source?.provider||'—')+' · '+esc(shownTranslation?.source?.reference||'—')+'</div><div class="qra-checks">'+check('arabic','Arapça metin',rq.arabic,r)+check('translation','Meal',rq.translation,r)+check('sources','Kaynaklar',rq.sources,r)+check('audio','Ses dosyası / ayet eşleşmesi',rq.audio,r)+check('recitation','Telaffuz / kıraat dinleme kontrolü',rq.recitation,r)+check('note','Öğrenme notu',rq.note,r)+check('words','Kelime zamanları',rq.words,r)+'</div><input id="qraReviewer" class="qra-input" placeholder="Uzman adı / kurul (gerçek kişi/kurum)" value="'+esc(r.reviewer||store().defaultReviewer)+'"><textarea id="qraNotes" class="qra-notes" placeholder="İnceleme notu">'+esc(r.notes)+'</textarea><div class="qra-status '+r.status+'">'+statusText(r.status)+' · Kaynak katmanı: '+(DEEN_QURAN_CONTENT?.getAyah?.(sel.id,sel.n)?'GÖRÜNÜR':'BLOKLU')+' · Uzman release: '+(r.status==='approved'?'ONAYLI':'BEKLİYOR')+'</div><div class="qra-actions"><button class="deen-admin-btn" data-qra="save">TASLAĞI KAYDET</button><button class="deen-admin-btn primary" data-qra="approve">YAYINA ONAYLA</button><button class="deen-admin-btn warn" data-qra="return">İNCELEMEYE GERİ AL</button><button class="deen-admin-btn dark" data-qra="next">SONRAKİ BEKLEYEN</button></div><div class="qra-history">'+history()+'</div></div>'}
-function html(){const c=counts(),cert=certification();return'<section class="deen-admin-section" id="deenQuranReviewAdmin"><h3>KUR’AN · UZMAN DOĞRULAMA</h3><div class="qra-sum"><div><b>'+c.live+'/90</b><span>KAYNAK GÖRÜNÜR</span></div><div><b>'+c.audio+'/90</b><span>SES KAYDI HAZIR</span></div><div><b>'+c.approved+'</b><span>UZMAN ONAYLI</span></div><div><b>'+c.pending+'</b><span>BEKLEYEN</span></div><div><b>'+c.blocked+'</b><span>İNCELEMEDE</span></div></div><div class="qra-cert '+(cert.productionCertified?'ok':'')+'">'+(cert.productionCertified?'PRODUCTION CERTIFIED · 90/90 uzman onayı tamamlandı':'PRODUCTION RELEASE BLOKLU · Kaynak çapraz kontrolü uzman onayı değildir. '+c.approved+'/90 ayet uzman tarafından onaylandı.')+'</div><p class="deen-admin-note">Kaynak çapraz kontrolü uygulama içinde provisional içerik gösterebilir; production sertifikası yalnız gerçek uzman incelemesi, ses/ayet eşleşmesi ve kıraat kontrolü tamamlandığında açılır.</p><div class="qra-selects"><select class="deen-admin-select" id="qraSurah">'+IDS.map(id=>'<option value="'+id+'" '+(sel.id===id?'selected':'')+'>'+NAMES[id]+'</option>').join('')+'</select><select class="deen-admin-select" id="qraAyah">'+Array.from({length:COUNTS[sel.id]},(_,i)=>'<option value="'+(i+1)+'" '+(sel.n===i+1?'selected':'')+'>Ayet '+(i+1)+'</option>').join('')+'</select></div>'+editor()+'</section>'}
-function bind(){const s=document.getElementById('qraSurah'),a=document.getElementById('qraAyah');if(s)s.onchange=()=>{sel={id:s.value,n:1};render()};if(a)a.onchange=()=>{sel.n=Number(a.value)||1;render()}}
-function inject(){const b=document.getElementById('deenAdminBody');if(!b||document.getElementById('deenQuranReviewAdmin'))return false;b.insertAdjacentHTML('beforeend',html());bind();return true}
-function render(){document.getElementById('deenQuranReviewAdmin')?.remove();inject()}
-function form(){const checks={};for(const x of ['arabic','translation','sources','audio','recitation','note','words'])checks[x]=!!document.querySelector('[data-qra-check="'+x+'"]')?.checked;return{checks,reviewer:String(document.getElementById('qraReviewer')?.value||'').trim(),notes:String(document.getElementById('qraNotes')?.value||'').trim()}}
-function log(action,r){const e=store();e.history.push({key:K(sel.id,sel.n),action,reviewer:r.reviewer||null,at:new Date().toISOString()});if(e.history.length>500)e.history=e.history.slice(-500)}
-function save(){const f=form(),r=row(sel.id,sel.n);Object.assign(r,{checks:f.checks,reviewer:f.reviewer,notes:f.notes});if(f.reviewer)store().defaultReviewer=f.reviewer;log('Taslak',r);DEEN_QURAN.persistState();render();return clone(r)}
-function approve(){const f=form(),r=row(sel.id,sel.n),b=rec(sel.id,sel.n);Object.assign(r,{checks:f.checks,reviewer:f.reviewer,notes:f.notes});if(!r.reviewer)throw Error('Uzman adı gerekli.');if(!b?.arabic?.text||!b?.translation?.text||!sourcesOk(b))throw Error('Metin veya kaynak eksik.');if(!audioReady(sel.id,sel.n))throw Error('Doğrulanmış ayet ses kaydı registry içinde hazır değil.');if(!checksOk(sel.id,sel.n,r.checks))throw Error('Zorunlu kontroller tamamlanmadı.');r.status='approved';r.reviewedAt=new Date().toISOString();store().defaultReviewer=r.reviewer;log('Yayına onaylandı',r);apply(sel.id,sel.n);DEEN_QURAN.persistState();render();return clone(r)}
-function back(){const f=form(),r=row(sel.id,sel.n);Object.assign(r,{checks:f.checks,reviewer:f.reviewer||r.reviewer,notes:f.notes,status:'review',reviewedAt:new Date().toISOString()});log('İncelemeye geri alındı',r);apply(sel.id,sel.n);DEEN_QURAN.persistState();render();return clone(r)}
-function next(){const a=[];for(const id of IDS)for(let n=1;n<=COUNTS[id];n++)a.push({id,n});const i=Math.max(0,a.findIndex(x=>x.id===sel.id&&x.n===sel.n));for(let d=1;d<=a.length;d++){const x=a[(i+d)%a.length];if(row(x.id,x.n).status!=='approved'){sel=x;render();return clone(x)}}return null}
-function model(id=sel.id,n=sel.n){const r=row(id,n),b=rec(id,n);return{id,n,status:r.status,reviewer:r.reviewer,checks:clone(r.checks),requirements:req(id,n),live:!!DEEN_QURAN_CONTENT?.getAyah?.(id,n),sourcesOk:sourcesOk(b),audioReady:audioReady(id,n),expertReleaseReady:r.status==='approved'}}
-function audit(){const issues=[];for(const id of IDS)for(let n=1;n<=COUNTS[id];n++){const m=model(id,n);if(m.status==='approved'&&(!m.reviewer||!checksOk(id,n,m.checks)||!m.audioReady))issues.push(K(id,n)+':bad approval')}const cert=certification();return{ok:!issues.length,counts:counts(),certification:cert,issues}}
-reapply();
-const br=DEEN_ADMIN?.render?.bind(DEEN_ADMIN),bo=DEEN_ADMIN?.open?.bind(DEEN_ADMIN);if(br)DEEN_ADMIN.render=()=>{const x=br();setTimeout(inject,0);return x};if(bo)DEEN_ADMIN.open=()=>{const x=bo();setTimeout(inject,0);return x};
-document.addEventListener('click',e=>{const b=e.target.closest?.('[data-qra]');if(!b)return;e.preventDefault();try{if(b.dataset.qra==='save')save();if(b.dataset.qra==='approve')approve();if(b.dataset.qra==='return')back();if(b.dataset.qra==='next')next()}catch(err){const m=document.getElementById('deenAdminMessage');if(m){m.textContent=String(err.message||err);m.classList.add('show')}}},true);
-if(typeof MutationObserver!=='undefined'){new MutationObserver(()=>{if(document.getElementById('deenAdminBody')&&!document.getElementById('deenQuranReviewAdmin'))setTimeout(inject,0)}).observe(document.body,{childList:true,subtree:true})}
-window.DEEN_QURAN_EXPERT_REVIEW={inject,save,approve,returnToReview:back,nextPending:next,model,counts,certification,audit,reapply,select:(id,n)=>{if(!IDS.includes(id))return false;sel={id,n:Math.max(1,Math.min(COUNTS[id],Number(n)||1))};render();return true}};
-document.documentElement.dataset.deenQuranExpertReview='v10963';certification();
+ function title(f){
+   const h=f.querySelector('.v9916-task-title');
+   if(h)h.innerHTML='Eşleşen <span class="v1013-mint">çiftleri</span> bul';
+   let sub=f.querySelector('.v1013-match-subtitle');
+   if(!sub){
+     sub=document.createElement('div');
+     sub.className='v1013-match-subtitle';
+     sub.textContent='Doğru kavramları anlamlarıyla eşleştir.';
+     h?.insertAdjacentElement('afterend',sub);
+   }
+ }
+ function watch(f){
+   try{observer?.disconnect?.()}catch(_){}
+   const grid=f.querySelector('.match-grid');
+   if(!grid||!('MutationObserver' in window))return;
+   observer=new MutationObserver(()=>syncProgress(f));
+   observer.observe(grid,{subtree:true,attributes:true,attributeFilter:['class']});
+ }
+ function clear(){
+   try{observer?.disconnect?.()}catch(_){}
+   observer=null;
+   const f=frame();if(!f)return;
+   f.classList.remove('v1013-match-ref');
+   f.querySelector(':scope > .v1013-match-scenery')?.remove();
+   f.querySelector('.v1013-match-subtitle')?.remove();
+ }
+ function apply(){
+   const q=currentQuestion(),f=frame();
+   if(!f)return false;
+   if(f.classList.contains('v1017-match-screen')){
+     clear();
+     return false;
+   }
+   if(!isMatching(q)){clear();return false}
+   f.classList.add('v1013-match-ref');
+   scenery(f);title(f);syncProgress(f);watch(f);
+   return true;
+ }
+ function schedule(){
+   [0,90,180,320].forEach(ms=>setTimeout(()=>{try{apply()}catch(_){}},ms));
+ }
+ document.addEventListener('deen:question-rendering',()=>{try{clear()}catch(_){}});
+ document.addEventListener('deen:question-rendered',schedule);
+ document.addEventListener('deen:question-graded',schedule);
+ window.DEEN_REFERENCE_MATCHING={
+   version:VERSION,
+   apply,
+   check:()=>({
+     version:VERSION,
+     active:!!document.querySelector('#lesson .question-frame.v1013-match-ref'),
+     title:document.querySelector('#lesson .v9916-task-title')?.textContent||'',
+     cards:document.querySelectorAll('#lesson .v1013-match-ref .match-card').length,
+     matched:document.querySelectorAll('#lesson .v1013-match-ref .match-left.matched').length,
+     meter:!!document.querySelector('#lesson .v1013-match-ref .v1013-match-meter')
+   })
+ };
 })();
 </script>
+
+
+<!-- DEEN v10.1.4 — Matching reference geometry correction -->
+<style id="deen-v1014-matching-geometry-css">
+#lesson .qarea:has(.question-frame.v1013-match-ref){
+  overflow:hidden!important;
+  padding:6px!important;
+}
+#lesson .question-frame.v1013-match-ref{
+  height:calc(100dvh - 12px)!important;
+  min-height:calc(100dvh - 12px)!important;
+  padding:76px 18px 16px!important;
+  border-radius:25px!important;
+  background:
+    radial-gradient(circle at 78% 14%,rgba(24,103,118,.26),transparent 26%),
+    radial-gradient(circle at 50% 100%,rgba(17,67,63,.19),transparent 40%),
+    linear-gradient(180deg,#062d39 0%,#052531 53%,#031923 100%)!important;
+}
+#lesson .question-frame.v1013-match-ref .v1013-match-scenery{
+  opacity:1!important
+}
+#lesson .question-frame.v1013-match-ref .v1013-match-scenery .v1013-moon-cut{
+  right:38px!important;top:132px!important;width:44px!important;height:44px!important;
+  background:#07323d!important
+}
+#lesson .question-frame.v1013-match-ref .v1013-match-scenery:after{
+  right:-2%!important;width:68%!important;height:190px!important;
+  background:
+    linear-gradient(180deg,rgba(19,63,73,.85),rgba(6,34,43,.92))!important;
+}
+#lesson .question-frame.v1013-match-ref:after{
+  content:"";position:absolute;z-index:0;left:-8%;right:-8%;bottom:-2px;
+  pointer-events:none;
+  filter:blur(.2px)
+}
+
+#lesson .question-frame.v1013-match-ref .v9916-task-title{
+  font-size:clamp(28px,7.6vw,38px)!important;
+}
+#lesson .question-frame.v1013-match-ref .v1013-match-subtitle{
+  margin-bottom:18px!important;
+  max-width:90%!important;
+  font-size:clamp(13px,3.7vw,16px)!important;
+  line-height:1.35!important;
+}
+#lesson .question-frame.v1013-match-ref .v960-narration-bar{
+  max-width:none!important;
+}
+#lesson .question-frame.v1013-match-ref .v960-speak{
+  border-width:1.5px!important;
+}
+
+/* Use the free vertical space instead of leaving half the screen empty. */
+#lesson .question-frame.v1013-match-ref #answerArea{
+  justify-content:flex-start!important;
+}
+#lesson .question-frame.v1013-match-ref .match-grid{
+  grid-auto-rows:minmax(76px,auto)!important;
+  gap:12px 12px!important;
+  margin:0!important;
+}
+#lesson .question-frame.v1013-match-ref .match-card{
+  min-height:76px!important;
+  padding:14px 14px 14px 16px!important;
+  border-radius:19px!important;
+  font-size:clamp(12px,3.45vw,15px)!important;
+  line-height:1.32!important;
+}
+#lesson .question-frame.v1013-match-ref .match-card.match-left{
+  font-size:clamp(15px,4vw,18px)!important;
+}
+#lesson .question-frame.v1013-match-ref .match-card:after{
+  width:24px!important;height:24px!important;right:14px!important;
+}
+#lesson .question-frame.v1013-match-ref .matching-progress{
+  width:74%!important;
+  margin:auto auto 4px!important;
+  padding:20px 0 0!important;
+  gap:9px!important;
+  font-size:13px!important;
+}
+#lesson .question-frame.v1013-match-ref .matching-progress>span{
+  font-size:13px!important;
+}
+#lesson .question-frame.v1013-match-ref .v1013-match-meter{
+  height:6px!important;
+}
+
+/* 3-pair questions should still feel like a designed game board, not tiny rows. */
+#lesson .question-frame.v1013-match-ref.v1014-three-pairs .match-grid{
+  grid-auto-rows:minmax(86px,auto)!important;
+  gap:14px 12px!important;
+}
+#lesson .question-frame.v1013-match-ref.v1014-three-pairs .match-card{
+  min-height:86px!important;
+}
+
+/* 4-pair questions fit the reference proportion without global scale-down. */
+#lesson .question-frame.v1013-match-ref.v1014-four-pairs .match-grid{
+  grid-auto-rows:minmax(72px,auto)!important;
+  gap:10px 12px!important;
+}
+#lesson .question-frame.v1013-match-ref.v1014-four-pairs .match-card{
+  min-height:72px!important;
+}
+
+@media(max-width:390px){
+  #lesson .question-frame.v1013-match-ref{
+    padding:70px 14px 13px!important;
+  }
+  #lesson .question-frame.v1013-match-ref .v9916-task-title{max-width:84%!important
+  }
+  #lesson .question-frame.v1013-match-ref .v960-speak{
+    min-height:44px!important;font-size:13px!important
+  }
+  #lesson .question-frame.v1013-match-ref .match-grid{
+    gap:9px!important
+  }
+  #lesson .question-frame.v1013-match-ref.v1014-three-pairs .match-card{
+    min-height:78px!important
+  }
+  #lesson .question-frame.v1013-match-ref.v1014-four-pairs .match-card{
+    min-height:66px!important
+  }
+  #lesson .question-frame.v1013-match-ref .match-card{
+    padding:11px 37px 11px 12px!important;border-radius:17px!important
+  }
+  #lesson .question-frame.v1013-match-ref .matching-progress{
+    padding-top:14px!important;margin-bottom:2px!important
+  }
+}
+
+@media(max-height:720px){
+  #lesson .question-frame.v1013-match-ref{
+    padding-top:62px!important
+  }
+  #lesson .question-frame.v1013-match-ref.v1014-three-pairs .match-card{
+    min-height:66px!important
+  }
+  #lesson .question-frame.v1013-match-ref.v1014-four-pairs .match-card{
+    min-height:58px!important
+  }
+}
+</style>
+
+<script id="deen-v1014-matching-geometry-js">
+(()=>{
+ if(window.__deenV1014MatchingGeometry)return;window.__deenV1014MatchingGeometry=true;
+ const apply=()=>{
+   const f=document.querySelector('#lesson .question-frame.v1013-match-ref');
+   if(!f)return false;
+   const count=f.querySelectorAll('.match-left').length;
+   f.classList.toggle('v1014-three-pairs',count===3);
+   f.classList.toggle('v1014-four-pairs',count===4);
+   /* Explicitly undo legacy fit residue if it ran before the matching decorator. */
+   f.style.transform='';
+   f.style.width='100%';
+   f.style.maxWidth='none';
+   document.getElementById('lesson')?.classList.remove('v9913-fitted');
+   return true;
+ };
+ const schedule=()=>[0,80,180,320].forEach(ms=>setTimeout(()=>{try{apply()}catch(_){}},ms));
+ document.addEventListener('deen:question-rendered',schedule);
+ document.addEventListener('deen:question-graded',schedule);
+ window.DEEN_MATCHING_GEOMETRY={version:'10.1.4',apply};
+})();
+</script>
+
+
+<!-- DEEN v10.1.5 — Apply reference design to authoritative v853 matching runtime -->
+<style id="deen-v1015-v853-reference-css">
+/* Title: keep the full instruction on one strong line like the reference. */
+#lesson .question-frame.v1013-match-ref .v9916-task-title{
+  width:100%!important;
+  max-width:none!important;
+  margin:14px 0 7px!important;
+  white-space:nowrap!important;
+  font-size:clamp(23px,6.45vw,29px)!important;
+  letter-spacing:-.7px!important;
+  line-height:1.04!important;
+}
+#lesson .question-frame.v1013-match-ref .v1013-match-subtitle{
+  margin:0 0 17px!important;
+  font-size:clamp(12px,3.3vw,14px)!important;
+  color:#aec5c9!important;
+}
+#lesson .question-frame.v1013-match-ref .v960-narration-bar{
+  margin:0 0 27px!important;
+}
+#lesson .question-frame.v1013-match-ref .v960-speak{
+  min-height:46px!important;
+  padding:0 17px!important;
+  font-size:13px!important;
+}
+
+/* This is the matching renderer actually visible in production. */
+#lesson .question-frame.v1013-match-ref .v853-match-wrap{
+  width:100%!important;
+  gap:0 11px!important;
+  margin:0!important;
+}
+#lesson .question-frame.v1013-match-ref .v853-match-rail{
+  display:none!important;
+}
+#lesson .question-frame.v1013-match-ref .v853-match-col{
+  display:flex!important;
+  flex-direction:column!important;
+  min-width:0!important;
+}
+#lesson .question-frame.v1013-match-ref .v853-match-card{
+  position:relative!important;
+  width:100%!important;
+  min-width:0!important;
+  border:1px solid rgba(95,142,153,.54)!important;
+  background:linear-gradient(180deg,rgba(18,57,68,.95),rgba(9,40,50,.98))!important;
+  color:#f6faf8!important;
+  box-shadow:
+    inset 0 1px rgba(255,255,255,.025),
+    0 8px 19px rgba(0,0,0,.13)!important;
+  font-family:Inter,system-ui,sans-serif!important;
+  font-size:clamp(11.5px,3.15vw,14px)!important;
+  font-weight:720!important;
+  text-align:left!important;
+  display:flex!important;
+  align-items:center!important;
+  justify-content:flex-start!important;
+  gap:12px!important;
+  overflow-wrap:anywhere!important;
+  overflow:hidden!important;
+  transition:
+    transform .13s ease,
+    border-color .16s ease,
+    background .16s ease,
+    box-shadow .16s ease!important;
+}
+#lesson .question-frame.v1013-match-ref .v853-match-card[data-side="left"]{
+  font-size:clamp(14px,3.85vw,17px)!important;
+  font-weight:900!important;
+}
+#lesson .question-frame.v1013-match-ref .v853-match-card:before{
+  content:""!important;
+  position:absolute!important;
+  inset:0!important;
+  background:
+    radial-gradient(circle at 12% 10%,rgba(111,226,190,.055),transparent 46%)!important;
+  pointer-events:none!important;
+}
+#lesson .question-frame.v1013-match-ref .v853-match-card:after{
+  content:""!important;
+  position:absolute!important;
+  top:50%!important;
+  transform:translateY(-50%)!important;
+  border-radius:50%!important;
+  border:1.5px solid rgba(116,158,168,.48)!important;
+  background:rgba(4,29,37,.18)!important;
+  display:grid!important;
+  place-items:center!important;
+  box-sizing:border-box!important;
+  color:#073a37!important;
+  font-size:14px!important;
+  font-weight:1000!important;
+  letter-spacing:0!important;
+}
+#lesson .question-frame.v1013-match-ref .v853-match-card:not(:disabled):active{
+  transform:scale(.985)!important;
+}
+
+/* Selected state: mint rim + clean radio. */
+#lesson .question-frame.v1013-match-ref .v853-match-card.selected{
+  border-color:#79e4bd!important;
+  background:
+    radial-gradient(circle at 12% 10%,rgba(117,232,190,.13),transparent 48%),
+    linear-gradient(180deg,rgba(25,91,76,.96),rgba(11,57,57,.98))!important;
+  box-shadow:
+    0 0 0 2px rgba(121,228,189,.08),
+    0 0 22px rgba(80,221,173,.11)!important;
+  transform:translateY(-1px)!important;
+}
+#lesson .question-frame.v1013-match-ref .v853-match-card.selected:after{
+  content:""!important;
+  border-color:#7ce6bf!important;
+  background:#7ce6bf!important;
+  box-shadow:inset 0 0 0 5px #123f40!important;
+}
+
+/* Correct pairs stay visible; do not fade out after the v853 settle timer. */
+#lesson .question-frame.v1013-match-ref .v853-match-card.matched,
+#lesson .question-frame.v1013-match-ref .v853-match-card.matched.settled{
+  opacity:1!important;
+  filter:none!important;
+  transform:none!important;
+  border-color:#77e9ba!important;
+  background:
+    radial-gradient(circle at 14% 15%,rgba(111,238,186,.19),transparent 45%),
+    linear-gradient(180deg,rgba(21,94,70,.97),rgba(9,59,54,.99))!important;
+  color:#effff7!important;
+  box-shadow:
+    0 0 0 1px rgba(119,233,186,.11),
+    0 0 24px rgba(75,222,166,.11)!important;
+}
+#lesson .question-frame.v1013-match-ref .v853-match-card.matched:after,
+#lesson .question-frame.v1013-match-ref .v853-match-card.matched.settled:after{
+  content:"✓"!important;
+  border-color:#83ebc2!important;
+  background:#83ebc2!important;
+  color:#073a37!important;
+  box-shadow:none!important;
+}
+#lesson .question-frame.v1013-match-ref .v853-match-card.wrong{
+  border-color:#ff8a87!important;
+  background:linear-gradient(180deg,rgba(78,39,46,.97),rgba(48,27,34,.99))!important;
+}
+
+/* Remove the old boxed status bar. Turn it into reference-style bottom progress. */
+#lesson .question-frame.v1013-match-ref .v853-match-status{
+  position:relative!important;
+  display:flex!important;
+  flex-direction:column!important;
+  align-items:center!important;
+  justify-content:flex-end!important;
+  gap:8px!important;
+  border:0!important;
+  border-radius:0!important;
+  background:transparent!important;
+  color:#c5d6d8!important;
+  box-shadow:none!important;
+  font:650 12px/1.2 Inter,system-ui,sans-serif!important;
+  letter-spacing:0!important;
+}
+#lesson .question-frame.v1013-match-ref .v853-match-status>span{
+  display:none!important;
+}
+#lesson .question-frame.v1013-match-ref .v853-match-status>b{
+  color:#cbdadc!important;
+  font-size:11.5px!important;
+  font-weight:780!important;
+  letter-spacing:0!important;
+  text-transform:none!important;
+}
+#lesson .question-frame.v1013-match-ref .v853-match-status:after{
+  content:""!important;
+  width:100%!important;
+  height:6px!important;
+  border-radius:999px!important;
+  border:1px solid rgba(99,150,160,.35)!important;
+  background:rgba(20,59,69,.74)!important;
+  box-sizing:border-box!important;
+}
+#lesson .question-frame.v1013-match-ref .v1015-match-fill{
+  position:absolute!important;
+  left:0!important;
+  height:6px!important;
+  width:0;
+  border-radius:999px!important;
+  background:linear-gradient(90deg,#72dfb8,#92edce)!important;
+  box-shadow:0 0 10px rgba(114,223,184,.24)!important;
+  transition:width .22s ease!important;
+  pointer-events:none!important;
+}
+
+/* Hide the v853 center pop; card states already communicate the result cleanly. */
+#lesson .question-frame.v1013-match-ref .v853-match-pop{
+  display:none!important;
+}
+
+/* Let the scene breathe lower on the screen, like the supplied reference. */
+#lesson .question-frame.v1013-match-ref .v1013-match-scenery:after{
+  top:180px!important;
+  opacity:.42!important;
+}
+
+@media(max-width:390px){
+  #lesson .question-frame.v1013-match-ref{
+    padding-left:13px!important;
+    padding-right:13px!important;
+  }
+  #lesson .question-frame.v1013-match-ref .v9916-task-title{
+    font-size:24px!important;
+    letter-spacing:-.62px!important;
+    margin-top:12px!important;
+  }
+  #lesson .question-frame.v1013-match-ref .v1013-match-subtitle{
+    font-size:11.5px!important;
+    margin-bottom:14px!important;
+  }
+  #lesson .question-frame.v1013-match-ref .v960-narration-bar{
+    margin-bottom:21px!important;
+  }
+  #lesson .question-frame.v1013-match-ref .v853-match-wrap{
+    gap:0 8px!important;
+  }
+  #lesson .question-frame.v1013-match-ref .v853-match-card:after{
+    right:9px!important;width:20px!important;height:20px!important;
+  }
+  #lesson .question-frame.v1013-match-ref .v853-match-status{
+    width:78%!important;
+    padding-top:15px!important;
+  }
+}
+
+/* Short screens need density, but no global transform scaling. */
+@media(max-height:720px){
+  #lesson .question-frame.v1013-match-ref .v9916-task-title{
+    font-size:22px!important;
+    margin-top:4px!important;
+  }
+  #lesson .question-frame.v1013-match-ref .v1013-match-subtitle{
+    font-size:10.5px!important;
+    margin-bottom:8px!important;
+  }
+  #lesson .question-frame.v1013-match-ref .v960-narration-bar{
+    margin-bottom:11px!important;
+  }
+  #lesson .question-frame.v1013-match-ref .v853-match-col{
+    gap:7px!important;
+  }
+  #lesson .question-frame.v1013-match-ref .v853-match-card{
+    min-height:58px!important;
+  }
+  #lesson .question-frame.v1013-match-ref .v853-match-status{
+    padding-top:8px!important;
+  }
+}
+</style>
+
+<script id="deen-v1015-v853-reference-js">
+(()=>{
+ if(window.__deenV1015V853Reference)return;window.__deenV1015V853Reference=true;
+ let observer=null;
+
+ function frame(){return document.querySelector('#lesson .question-frame.v1013-match-ref')}
+ function sync(){
+   const f=frame();if(!f)return false;
+   const cards=[...f.querySelectorAll('.v853-match-card[data-side="left"]')];
+   if(!cards.length)return false;
+   const total=cards.length;
+   const done=cards.filter(x=>x.classList.contains('matched')).length;
+   const status=f.querySelector('.v853-match-status');
+   if(status){
+     const b=status.querySelector('b');
+     if(b)b.textContent=done+' / '+total+' eşleşme';
+     let fill=status.querySelector('.v1015-match-fill');
+     if(!fill){
+       fill=document.createElement('i');
+       fill.className='v1015-match-fill';
+       status.appendChild(fill);
+     }
+     fill.style.width=Math.round(done/total*100)+'%';
+   }
+   f.classList.toggle('v1014-three-pairs',total===3);
+   f.classList.toggle('v1014-four-pairs',total===4);
+   f.style.transform='';
+   f.style.width='100%';
+   f.style.maxWidth='none';
+   document.getElementById('lesson')?.classList.remove('v9913-fitted');
+   return true;
+ }
+ function watch(){
+   try{observer?.disconnect?.()}catch(_){}
+   const f=frame();if(!f)return;
+   const wrap=f.querySelector('.v853-match-wrap');
+   if(!wrap)return;
+   observer=new MutationObserver(()=>queueMicrotask(sync));
+   observer.observe(wrap,{subtree:true,attributes:true,childList:true,attributeFilter:['class']});
+ }
+ function apply(){const ok=sync();if(ok)watch();return ok}
+ function schedule(){[0,60,150,280].forEach(ms=>setTimeout(()=>{try{apply()}catch(_){}},ms))}
+ document.addEventListener('deen:question-rendered',schedule);
+ document.addEventListener('deen:question-graded',schedule);
+ window.DEEN_V853_REFERENCE_MATCHING={
+   version:'10.1.5',
+   apply,
+   check:()=>({
+     active:!!frame(),
+     cards:document.querySelectorAll('#lesson .v1013-match-ref .v853-match-card').length,
+     matched:document.querySelectorAll('#lesson .v1013-match-ref .v853-match-card[data-side="left"].matched').length,
+     legacyScale:document.querySelector('#lesson .question-frame')?.style.transform||''
+   })
+ };
+})();
+</script>
+
+
+<!-- DEEN v10.1.6 — Finish matching reference proportions -->
+<style id="deen-v1016-reference-finish-css">
+/* Replace the eclipse-looking moon with a clean crescent. */
+#lesson .question-frame.v1013-match-ref .v1013-match-scenery:before{
+  content:""!important;
+  right:48px!important;
+  top:132px!important;
+  width:42px!important;
+  height:42px!important;
+  border-radius:50%!important;
+  background:transparent!important;
+  box-shadow:-12px 9px 0 0 #ffdda0, -12px 9px 24px rgba(255,204,116,.28)!important;
+}
+#lesson .question-frame.v1013-match-ref .v1013-moon-cut{display:none!important}
+
+/* SVG scenery is intentionally subtle: atmosphere, not illustration noise. */
+#lesson .question-frame.v1013-match-ref .v1016-mosque{
+  position:absolute!important;
+  z-index:0!important;
+  right:-18px!important;
+  top:154px!important;
+  width:260px!important;
+  height:220px!important;
+  opacity:.32!important;
+  pointer-events:none!important;
+  filter:drop-shadow(0 10px 26px rgba(0,0,0,.22))!important;
+}
+#lesson .question-frame.v1013-match-ref .v1013-match-scenery:after{
+  display:none!important;
+}
+
+/* The board owns the screen now. */
+#lesson .question-frame.v1013-match-ref #answerArea{
+  flex:1 1 auto!important;
+  min-height:0!important;
+  display:flex!important;
+  flex-direction:column!important;
+}
+#lesson .question-frame.v1013-match-ref .v853-match-wrap{
+  flex:1 1 auto!important;
+  min-height:0!important;
+  height:100%!important;
+  display:grid!important;
+  grid-template-columns:minmax(0,.98fr) minmax(0,1.02fr)!important;
+  grid-template-rows:auto minmax(18px,1fr) auto!important;
+  column-gap:12px!important;
+  row-gap:0!important;
+  align-items:start!important;
+}
+#lesson .question-frame.v1013-match-ref .v853-match-col{
+  grid-row:1!important;
+  gap:12px!important;
+  align-self:start!important;
+}
+#lesson .question-frame.v1013-match-ref .v853-match-col:first-child{grid-column:1!important}
+#lesson .question-frame.v1013-match-ref .v853-match-col:nth-of-type(2){grid-column:2!important}
+#lesson .question-frame.v1013-match-ref .v853-match-status{
+  grid-column:1/-1!important;
+  grid-row:3!important;
+  align-self:end!important;
+  width:76%!important;
+  margin:0 auto 4px!important;
+  padding:0 0 11px!important;
+  min-height:44px!important;
+}
+#lesson .question-frame.v1013-match-ref .v1015-match-fill{
+  bottom:11px!important;
+}
+
+/* Reference-sized touch targets. */
+#lesson .question-frame.v1013-match-ref .v853-match-card{
+  min-height:84px!important;
+  padding:15px 44px 15px 17px!important;
+  border-radius:20px!important;
+  font-size:clamp(12.5px,3.4vw,15.5px)!important;
+  line-height:1.3!important;
+}
+#lesson .question-frame.v1013-match-ref .v853-match-card[data-side="left"]{
+  font-size:clamp(15px,4.05vw,18px)!important;
+}
+#lesson .question-frame.v1013-match-ref .v853-match-card:after{
+  width:25px!important;
+  height:25px!important;
+  right:14px!important;
+}
+
+/* Three-pair rounds can breathe even more. */
+#lesson .question-frame.v1013-match-ref.v1014-three-pairs .v853-match-card{
+  min-height:96px!important;
+}
+#lesson .question-frame.v1013-match-ref.v1014-three-pairs .v853-match-col{
+  gap:14px!important;
+}
+
+/* Four-pair rounds stay large without forcing global scale. */
+#lesson .question-frame.v1013-match-ref.v1014-four-pairs .v853-match-card{
+  min-height:82px!important;
+}
+
+/* Slightly stronger atmospheric floor, matching the reference's depth. */
+#lesson .question-frame.v1013-match-ref:after{
+  height:31%!important;
+  opacity:.62!important;
+  background:
+    radial-gradient(ellipse at 4% 100%,rgba(13,53,46,.96) 0 13%,transparent 14%),
+    radial-gradient(ellipse at 18% 105%,rgba(10,45,42,.95) 0 16%,transparent 17%),
+    radial-gradient(ellipse at 82% 104%,rgba(11,48,43,.94) 0 15%,transparent 16%),
+    radial-gradient(ellipse at 96% 100%,rgba(15,57,49,.95) 0 13%,transparent 14%),
+    linear-gradient(180deg,transparent 0 18%,rgba(4,25,31,.18) 52%,rgba(2,16,22,.58) 100%)!important;
+}
+
+@media(max-width:390px){
+  #lesson .question-frame.v1013-match-ref .v853-match-wrap{
+    column-gap:9px!important;
+  }
+  #lesson .question-frame.v1013-match-ref .v853-match-col{
+    gap:10px!important;
+  }
+  #lesson .question-frame.v1013-match-ref .v853-match-card{
+    min-height:74px!important;
+    padding:12px 37px 12px 12px!important;
+    border-radius:18px!important;
+    font-size:11px!important;
+  }
+  #lesson .question-frame.v1013-match-ref .v853-match-card[data-side="left"]{
+    font-size:13.5px!important;
+  }
+  #lesson .question-frame.v1013-match-ref.v1014-three-pairs .v853-match-card{
+    min-height:84px!important;
+  }
+  #lesson .question-frame.v1013-match-ref.v1014-four-pairs .v853-match-card{
+    min-height:72px!important;
+  }
+  #lesson .question-frame.v1013-match-ref .v1016-mosque{
+    right:-26px!important;top:151px!important;width:235px!important;height:205px!important;opacity:.29!important
+  }
+}
+@media(max-height:760px){
+  #lesson .question-frame.v1013-match-ref .v853-match-card{
+    min-height:68px!important;
+  }
+  #lesson .question-frame.v1013-match-ref.v1014-three-pairs .v853-match-card{
+    min-height:76px!important;
+  }
+  #lesson .question-frame.v1013-match-ref .v853-match-col{
+    gap:8px!important;
+  }
+}
+</style>
+
+<script id="deen-v1016-reference-finish-js">
+(()=>{
+ if(window.__deenV1016ReferenceFinish)return;window.__deenV1016ReferenceFinish=true;
+
+ function mosqueSvg(){
+   const ns='http://www.w3.org/2000/svg';
+   const svg=document.createElementNS(ns,'svg');
+   svg.setAttribute('class','v1016-mosque');
+   svg.setAttribute('viewBox','0 0 300 240');
+   svg.setAttribute('aria-hidden','true');
+   svg.innerHTML=
+    '<g fill="#0a2a34">'+
+      '<rect x="112" y="126" width="116" height="82" rx="3"/>'+
+      '<path d="M124 126 Q170 73 216 126 Z"/>'+
+      '<rect x="92" y="91" width="16" height="117" rx="2"/>'+
+      '<path d="M92 91 L100 68 L108 91 Z"/>'+
+      '<rect x="235" y="65" width="15" height="143" rx="2"/>'+
+      '<path d="M235 65 L242.5 42 L250 65 Z"/>'+
+      '<rect x="68" y="125" width="12" height="83" rx="2"/>'+
+      '<path d="M68 125 L74 108 L80 125 Z"/>'+
+      '<rect x="258" y="118" width="11" height="90" rx="2"/>'+
+      '<path d="M258 118 L263.5 101 L269 118 Z"/>'+
+    '</g>'+
+    '<g fill="#e8ad61" opacity=".82">'+
+      '<rect x="143" y="151" width="8" height="16" rx="4"/>'+
+      '<rect x="173" y="151" width="8" height="16" rx="4"/>'+
+      '<rect x="157" y="179" width="10" height="29" rx="5"/>'+
+      '<rect x="96" y="108" width="7" height="10" rx="3"/>'+
+      '<rect x="239" y="88" width="7" height="10" rx="3"/>'+
+    '</g>'+
+    '<g fill="#0b3038" opacity=".92">'+
+      '<path d="M0 208 Q38 182 83 207 T166 207 T250 204 T320 210 V240 H0Z"/>'+
+    '</g>';
+   return svg;
+ }
+
+ function apply(){
+   const f=document.querySelector('#lesson .question-frame.v1013-match-ref');
+   if(!f)return false;
+   const scene=f.querySelector('.v1013-match-scenery');
+   if(scene&&!scene.querySelector('.v1016-mosque'))scene.appendChild(mosqueSvg());
+   /* Legacy fit residue is never allowed on the reference matching screen. */
+   f.style.transform='';
+   f.style.width='100%';
+   f.style.maxWidth='none';
+   document.getElementById('lesson')?.classList.remove('v9913-fitted');
+   return true;
+ }
+ const schedule=()=>[0,80,180,320].forEach(ms=>setTimeout(()=>{try{apply()}catch(_){}},ms));
+ document.addEventListener('deen:question-rendered',schedule);
+ document.addEventListener('deen:question-graded',schedule);
+ window.DEEN_MATCHING_REFERENCE_FINISH={version:'10.1.6',apply};
+})();
+</script>
+
+
+<!-- DEEN v10.1.7 — Single authoritative matching screen -->
+<style id="deen-v1017-authoritative-matching-css">
+/*
+  Matching is now one component:
+  HUD -> hero -> listen -> board -> footer.
+  No legacy scaling, no v853 rail/status, no layered matching decorators.
+*/
+#lesson .qarea:has(.question-frame.v1017-match-screen){
+  height:100dvh!important;
+  min-height:100dvh!important;
+  padding:6px!important;
+  overflow:hidden!important;
+  display:block!important;
+}
+#lesson .question-frame.v1017-match-screen{
+  position:relative!important;
+  isolation:isolate!important;
+  box-sizing:border-box!important;
+  width:100%!important;
+  max-width:none!important;
+  height:calc(100dvh - 12px)!important;
+  min-height:calc(100dvh - 12px)!important;
+  margin:0!important;
+  padding:72px 18px 15px!important;
+  overflow:hidden!important;
+  display:flex!important;
+  flex-direction:column!important;
+  transform:none!important;
+  border-radius:25px!important;
+  border:1px solid rgba(85,151,157,.34)!important;
+  background:
+    radial-gradient(circle at 82% 18%,rgba(24,104,120,.26),transparent 28%),
+    radial-gradient(circle at 15% 88%,rgba(28,92,74,.12),transparent 33%),
+    linear-gradient(180deg,#062d39 0%,#052631 53%,#031923 100%)!important;
+  box-shadow:
+    inset 0 0 0 1px rgba(255,255,255,.018),
+    0 18px 44px rgba(0,0,0,.26)!important;
+}
+
+/* Old matching classes must not drive layout on this screen. */
+#lesson .question-frame.v1017-match-screen.v853-match-mode{padding-top:72px!important}
+#lesson .question-frame.v1017-match-screen.v1013-match-ref{padding:72px 18px 15px!important}
+#lesson .question-frame.v1017-match-screen .v1013-match-scenery,
+#lesson .question-frame.v1017-match-screen .v1013-match-subtitle,
+#lesson .question-frame.v1017-match-screen .v1016-mosque,
+#lesson .question-frame.v1017-match-screen .matching-progress,
+#lesson .question-frame.v1017-match-screen .match-grid,
+#lesson .question-frame.v1017-match-screen .match-column-title,
+#lesson .question-frame.v1017-match-screen .v853-match-wrap{
+  display:none!important;
+}
+
+/* Persistent HUD */
+#lesson .question-frame.v1017-match-screen #v9914ExitLesson{
+  position:absolute!important;
+  z-index:20!important;
+  left:12px!important;
+  top:12px!important;
+  width:44px!important;
+  height:44px!important;
+  min-width:44px!important;
+  padding:0!important;
+  display:grid!important;
+  place-items:center!important;
+  border-radius:15px!important;
+  border:1px solid rgba(97,157,163,.34)!important;
+  background:rgba(7,42,52,.82)!important;
+  color:#fff0d5!important;
+  font-size:27px!important;
+  line-height:1!important;
+  box-shadow:inset 0 1px rgba(255,255,255,.035)!important;
+}
+#lesson .question-frame.v1017-match-screen #v9914MiniProgress{
+  position:absolute!important;
+  z-index:20!important;
+  left:74px!important;
+  right:72px!important;
+  top:29px!important;
+  height:6px!important;
+  border:1px solid rgba(106,159,166,.28)!important;
+  border-radius:999px!important;
+  overflow:hidden!important;
+  background:rgba(27,68,78,.82)!important;
+}
+#lesson .question-frame.v1017-match-screen #v9914MiniProgress i{
+  display:block!important;
+  height:100%!important;
+  border-radius:inherit!important;
+  background:linear-gradient(90deg,#71e2bc,#91eacb)!important;
+  box-shadow:0 0 12px rgba(113,226,188,.24)!important;
+}
+#lesson .question-frame.v1017-match-screen #v9916MiniEnergy{
+  position:absolute!important;
+  z-index:20!important;
+  right:12px!important;
+  top:12px!important;
+  width:auto!important;
+  min-width:52px!important;
+  height:44px!important;
+  padding:0 11px!important;
+  border-radius:15px!important;
+  border:1px solid rgba(97,157,163,.3)!important;
+  background:rgba(7,42,52,.82)!important;
+  color:#f6faf8!important;
+  display:flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  gap:5px!important;
+  font-size:14px!important;
+  font-weight:900!important;
+}
+#lesson .question-frame.v1017-match-screen #v9916MiniEnergy i{
+  color:#ff817b!important;
+  font-size:18px!important;
+}
+
+/* Hide legacy question chrome; the component supplies its own hero. */
+#lesson .question-frame.v1017-match-screen .v9916-task-title,
+#lesson .question-frame.v1017-match-screen #qStage,
+#lesson .question-frame.v1017-match-screen #qMeta,
+#lesson .question-frame.v1017-match-screen #qType,
+#lesson .question-frame.v1017-match-screen #questionText,
+#lesson .question-frame.v1017-match-screen .question-stage,
+#lesson .question-frame.v1017-match-screen .question,
+#lesson .question-frame.v1017-match-screen .qtype{
+  display:none!important;
+}
+
+/* Use existing narration control inside our hero flow. */
+#lesson .question-frame.v1017-match-screen .v960-narration-bar{
+  position:absolute!important;
+  z-index:7!important;
+  left:18px!important;
+  top:198px!important;
+  width:max-content!important;
+  max-width:68%!important;
+  margin:0!important;
+  padding:0!important;
+  border:0!important;
+  background:transparent!important;
+}
+#lesson .question-frame.v1017-match-screen .v960-narration-note{display:none!important}
+#lesson .question-frame.v1017-match-screen .v960-speak{
+  min-height:48px!important;
+  padding:0 17px!important;
+  display:flex!important;
+  align-items:center!important;
+  gap:9px!important;
+  border-radius:999px!important;
+  border:1.5px solid rgba(104,207,180,.58)!important;
+  background:linear-gradient(180deg,rgba(13,61,65,.86),rgba(8,44,53,.9))!important;
+  color:#f4f9f7!important;
+  font-size:13px!important;
+  font-weight:850!important;
+  box-shadow:inset 0 1px rgba(255,255,255,.04),0 8px 20px rgba(0,0,0,.12)!important;
+}
+
+/* Matching owns its own header; legacy learning-profile badges must never appear here. */
+#lesson .question-frame.v1017-match-screen .v950-age-badge,
+#lesson .question-frame.v1017-match-screen .v710-type-pill,
+#lesson .question-frame.v1017-match-screen .question-type-pill,
+#lesson .question-frame.v1017-match-screen .lesson-age-pill{
+  display:none!important;
+}
+
+/* Authoritative component layers */
+#lesson .question-frame.v1017-match-screen .v1017-bg{
+  position:absolute!important;
+  inset:0!important;
+  z-index:0!important;
+  pointer-events:none!important;
+  overflow:hidden!important;
+}
+#lesson .question-frame.v1017-match-screen .v1017-bg:after{
+  content:""!important;
+  position:absolute!important;
+  left:-8%!important;
+  right:-8%!important;
+  bottom:-1px!important;
+  height:32%!important;
+  background:
+    radial-gradient(ellipse at 6% 102%,rgba(13,52,46,.96) 0 13%,transparent 14%),
+    radial-gradient(ellipse at 18% 106%,rgba(9,44,41,.96) 0 16%,transparent 17%),
+    radial-gradient(ellipse at 82% 105%,rgba(10,47,43,.94) 0 15%,transparent 16%),
+    radial-gradient(ellipse at 96% 102%,rgba(14,56,49,.95) 0 13%,transparent 14%),
+    linear-gradient(180deg,transparent 0 18%,rgba(4,25,31,.14) 52%,rgba(2,16,22,.62) 100%)!important;
+  opacity:.62!important;
+}
+#lesson .question-frame.v1017-match-screen .v1017-moon{
+  position:absolute!important;
+  right:50px!important;
+  top:132px!important;
+  width:44px!important;
+  height:44px!important;
+  border-radius:50%!important;
+  box-shadow:-13px 9px 0 0 #ffdda0,-13px 9px 26px rgba(255,204,116,.3)!important;
+}
+#lesson .question-frame.v1017-match-screen .v1017-mosque{
+  position:absolute!important;
+  right:-14px!important;
+  top:155px!important;
+  width:255px!important;
+  height:214px!important;
+  opacity:.31!important;
+  filter:drop-shadow(0 10px 25px rgba(0,0,0,.2))!important;
+}
+#lesson .question-frame.v1017-match-screen .v1017-hero{
+  position:relative!important;
+  z-index:5!important;
+  flex:0 0 auto!important;
+  width:100%!important;
+  padding:14px 0 0!important;
+}
+#lesson .question-frame.v1017-match-screen .v1017-title{
+  width:100%!important;
+  margin:0!important;
+  color:#fffaf2!important;
+  white-space:nowrap!important;
+  font-family:Inter,system-ui,sans-serif!important;
+  font-size:clamp(27px,7.2vw,36px)!important;
+  font-weight:950!important;
+  line-height:1.03!important;
+  letter-spacing:-.9px!important;
+}
+#lesson .question-frame.v1017-match-screen .v1017-title span{color:#91ebc8!important}
+#lesson .question-frame.v1017-match-screen .v1017-subtitle{
+  margin:7px 0 0!important;
+  max-width:88%!important;
+  color:#aec6ca!important;
+  font-size:clamp(12.5px,3.5vw,15px)!important;
+  font-weight:560!important;
+  line-height:1.35!important;
+}
+
+/* Answer area now gets real remaining viewport height. */
+#lesson .question-frame.v1017-match-screen #answerArea{
+  position:relative!important;
+  z-index:6!important;
+  flex:1 1 auto!important;
+  min-height:0!important;
+  width:100%!important;
+  margin:0!important;
+  padding:118px 0 0!important;
+  display:flex!important;
+  flex-direction:column!important;
+  overflow:hidden!important;
+}
+#lesson .question-frame.v1017-match-screen .v1017-shell{
+  width:100%!important;
+  height:100%!important;
+  min-height:0!important;
+  display:flex!important;

@@ -1,139 +1,630 @@
-<!-- DEEN v10.4.3 — Authoritative fill feedback handoff -->
-<style id="deen-v1043-fill-feedback-handoff-css">
-/*
-  Once a fill answer is graded, the answer controls are no longer part of the
-  active surface. Feedback + Continue become the only interaction.
-*/
-#lesson .question-frame.deen-premium-fill.v1040-fill-interactive.v1043-fill-graded #answerArea{
-  display:none!important;
-  visibility:hidden!important;
-  pointer-events:none!important;
-}
-
-#lesson .question-frame.deen-premium-fill.v1040-fill-interactive.v1043-fill-graded .v1039-fill-bank,
-#lesson .question-frame.deen-premium-fill.v1040-fill-interactive.v1043-fill-graded .v1040-fill-bank,
-#lesson .question-frame.deen-premium-fill.v1040-fill-interactive.v1043-fill-graded .v1039-fill-check,
-#lesson .question-frame.deen-premium-fill.v1040-fill-interactive.v1043-fill-graded .v1040-fill-check{
-  display:none!important;
-}
-
-/* Feedback now owns the remaining lesson space without stretching into a huge card. */
-#lesson .question-frame.deen-premium-fill.v1040-fill-interactive.v1043-fill-graded .feedback{
-  width:100%!important;
-  max-width:380px!important;
-  margin:8px auto 0!important;
-  flex:0 0 auto!important;
-}
-
-#lesson .question-frame.deen-premium-fill.v1040-fill-interactive.v1043-fill-graded .feedback-box{
-  width:100%!important;
-  box-sizing:border-box!important;
-}
-
-#lesson .question-frame.deen-premium-fill.v1040-fill-interactive.v1043-fill-graded #continueBtn{
-  width:100%!important;
-  max-width:380px!important;
-  margin:10px auto 0!important;
-}
-
-@media(max-width:420px){
-  #lesson .question-frame.deen-premium-fill.v1040-fill-interactive.v1043-fill-graded .feedback,
-  #lesson .question-frame.deen-premium-fill.v1040-fill-interactive.v1043-fill-graded #continueBtn{
-    max-width:360px!important;
+   source_reference:'DEEN U01 mevcut kavram çerçevesi',source_evidence_note:'U01-S06-007, U01-S06-009, U01-S06-011 ve önceki U01 aşamalarındaki mevcut kavram açıklamalarını eşleştirme biçiminde toplar.',source_urls:[],
+   terminology_note:'Yalnızca mevcut kavram rollerini tekrar eder; yeni dinî ayrıntı eklemez.'
+  },
+  {
+   id:'DEEN-U01-S06-016',stage_id:TARGET,unit_id:'U01',type:'odd_one_out',question_type:'odd_one_out',activity_type:'odd_one_out',difficulty:2,
+   topic:'Müslüman kimliği ve rehberlik',concept_id:'u01-s06-guidance-basics',
+   question_tr:'Üç ifade bu ünitedeki bilgilerle uyumlu. Hangisi uyumlu değildir?',
+   options_tr:[
+    'Kur’an Müslümanlar için rehberdir.',
+    'Peygamberin hayatı davranışlar için örnek olabilir.',
+    'Müslüman olmak belirli bir soydan gelmeyi gerektirir.',
+    'İslam günlük hayatla da ilişki kurar.'
+   ],
+   correct_answer:'Müslüman olmak belirli bir soydan gelmeyi gerektirir.',
+   explanation_tr:'Bu ünitede Müslüman kimliğinin belirli bir soy veya millete bağlı olmadığı özellikle vurgulanıyor.',
+   source_reference:'DEEN U01-S06 mevcut içerik',source_evidence_note:'U01-S06-002, U01-S06-005, U01-S06-007 ve U01-S06-009 içindeki mevcut bilgileri hata avı formatında karşılaştırır.',source_urls:[],
+   terminology_note:'Yeni hüküm eklemez; mevcut bölüm ifadelerinden doğru-yanlış ayrımı yaptırır.'
+  },
+  {
+   id:'DEEN-U01-S06-017',stage_id:TARGET,unit_id:'U01',type:'multiple_choice',question_type:'multiple_choice',activity_type:'multiple_choice',difficulty:2,
+   topic:'Kur’an ve günlük rehberlik',concept_id:'u01-s06-guidance-basics',
+   question_tr:'“Kur’an yalnızca geçmiş olayları anlatan bir tarih kitabıdır.” ifadesindeki eksikliği en iyi hangi seçenek açıklar?',
+   options_tr:[
+    'Kur’an aynı zamanda inanç ve yaşam konusunda rehberlik eder.',
+    'Kur’an sadece belirli bir millete hitap eder.',
+    'Kur’an yalnızca ezberlenmek için vardır.',
+    'Kur’an günlük davranışlarla hiçbir bağ kurmaz.'
+   ],
+   correct_answer:'Kur’an aynı zamanda inanç ve yaşam konusunda rehberlik eder.',
+   explanation_tr:'Bölümde Kur’an yalnızca geçmişe ait bilgi olarak değil, Müslümanlar için rehber olarak ele alınıyor.',
+   source_reference:'DEEN U01-S06 mevcut içerik',source_evidence_note:'U01-S06-007 içindeki mevcut kazanımı hızlı seçim formatında yeniden ölçer.',source_urls:[],
+   terminology_note:'Mevcut bölüm içeriğini yeniden ölçer; yeni dinî hüküm eklemez.'
   }
-}
-</style>
-
-<script id="deen-v1043-fill-feedback-handoff-js">
-(()=>{
-  if(window.__deenV1043FillFeedbackHandoff)return;
-  window.__deenV1043FillFeedbackHandoff=true;
-
-  const VERSION='10.4.3-FILL-FEEDBACK-HANDOFF';
-  const BUILD='9143fillfeedback1';
-  let handoffs=0;
-  let resets=0;
-  let last=null;
-
-  const frame=()=>document.querySelector('#lesson .question-frame');
-
-  function isFill(detail){
-    const q=detail?.question;
-    const type=String(q?.activity_type||q?.question_type||q?.type||'').toLowerCase();
-    const f=frame();
-    return type==='fill_blank' || !!f?.classList.contains('v1040-fill-interactive');
-  }
-
-  function reset(){
-    const f=frame();
-    f?.classList.remove('v1043-fill-graded');
-    document.querySelectorAll('.v1040-drag-ghost').forEach(el=>el.remove());
-    const btn=document.getElementById('continueBtn');
-    if(btn)delete btn.dataset.v1043Ready;
-    resets++;
-    return true;
-  }
-
-  function handoff(detail){
-    if(!isFill(detail))return false;
-    const f=frame();
-    const fb=document.getElementById('feedback');
-    const btn=document.getElementById('continueBtn');
-    if(!f||!fb||!btn)return false;
-
-    f.classList.add('v1043-fill-graded');
-
-    /*
-      completeQuestion has already opened #feedback before the authoritative
-      question-graded event is dispatched. Apply the existing compact feedback
-      layout immediately instead of waiting for its legacy 330 ms delay.
-    */
-    try{window.DEEN_FEEDBACK_LAYOUT?.apply?.(detail?.correct===true,detail?.question)}catch(_){}
-
-    btn.textContent='Devam et';
-    btn.disabled=false;
-    btn.dataset.v1043Ready='1';
-
-    document.querySelectorAll('.v1040-drag-ghost').forEach(el=>el.remove());
-
-    handoffs++;
-    last={
-      at:Date.now(),
-      epoch:Number(detail?.epoch)||0,
-      key:String(detail?.key||''),
-      correct:detail?.correct===true,
-      feedbackVisible:fb.classList.contains('show'),
-      answerHidden:getComputedStyle(document.getElementById('answerArea')).display==='none'
-    };
-
-    try{document.dispatchEvent(new CustomEvent('deen:fill-feedback-ready',{detail:{...last,version:VERSION,build:BUILD}}))}catch(_){}
-    return true;
-  }
-
-  document.addEventListener('deen:question-rendering',reset);
-  document.addEventListener('deen:question-graded',event=>handoff(event?.detail||{}));
-  document.addEventListener('deen:lesson-result',reset);
-
-  window.DEEN_FILL_FEEDBACK_HANDOFF={
-    version:VERSION,
-    build:BUILD,
-    apply:handoff,
-    reset,
-    snapshot:()=>({
-      version:VERSION,
-      build:BUILD,
-      active:!!frame()?.classList.contains('v1043-fill-graded'),
-      renderer:frame()?.dataset?.deenFillRenderer||null,
-      feedbackVisible:!!document.getElementById('feedback')?.classList.contains('show'),
-      answerVisible:(()=>{
-        const el=document.getElementById('answerArea');
-        return !!el&&getComputedStyle(el).display!=='none';
-      })(),
-      continueReady:document.getElementById('continueBtn')?.dataset?.v1043Ready==='1',
-      handoffs,
-      resets,
-      last:last?{...last}:null
-    })
-  };
+ ];
+ let installed=false,added=0,beforeCount=0,afterCount=0,attempts=0;
+ function bank(){let q=[];try{if(Array.isArray(QUESTIONS))q=QUESTIONS}catch(_){};if(!q.length&&Array.isArray(window.QUESTIONS))q=window.QUESTIONS;return Array.isArray(q)?q:null}
+ function install(){
+  attempts++;const q=bank();if(!q)return false;
+  beforeCount=q.filter(x=>String(x?.stage_id||x?.stageId||'')===TARGET).length;
+  const ids=new Set(q.map(x=>String(x?.id||'')));
+  ITEMS.forEach(item=>{if(!ids.has(item.id)){q.push({...item,options_tr:Array.isArray(item.options_tr)?[...item.options_tr]:item.options_tr,fill_choices:Array.isArray(item.fill_choices)?[...item.fill_choices]:item.fill_choices,pairs:Array.isArray(item.pairs)?item.pairs.map(p=>({...p})):item.pairs,source_urls:Array.isArray(item.source_urls)?[...item.source_urls]:[]});ids.add(item.id);added++}});
+  afterCount=q.filter(x=>String(x?.stage_id||x?.stageId||'')===TARGET).length;installed=true;
+  document.documentElement.dataset.deenU01S06Enrichment='ready';
+  try{document.dispatchEvent(new CustomEvent('deen:content:enriched',{detail:{version:VERSION,build:BUILD,target:TARGET,added,ids:ITEMS.map(x=>x.id)}}))}catch(_){}
+  setTimeout(()=>{try{window.DEEN_QUESTION_COVERAGE?.scan?.()}catch(_){}},0);
+  return true;
+ }
+ [0,120,420,1000,2200].forEach(ms=>setTimeout(()=>{if(!installed)install()},ms));
+ window.DEEN_CONTENT_ENRICHMENT_V866={
+  version:VERSION,build:BUILD,target:TARGET,ids:ITEMS.map(x=>x.id),install,
+  check:()=>({version:VERSION,build:BUILD,ready:installed,target:TARGET,attempts,added,beforeCount,afterCount,formats:['fill_blank','card','match','odd_one_out','mcq'],conceptPairs:['u01-s06-faith-worship-ethics','u01-s06-guidance-basics']})
+ };
 })();
 </script>
+
+<!-- DEEN v8.6.7 — U01 S07 Final Mastery Enrichment -->
+<script id="deen-v867-u01-s07-runtime">
+(()=>{
+ if(window.__deenV867U01S07)return;window.__deenV867U01S07=true;
+ const VERSION='8.6.7-U01-S07-FINAL-MASTERY',BUILD='867u01s07',TARGET='U01-S07';
+ const ITEMS=[
+  {
+   id:'DEEN-U01-S07-015',stage_id:TARGET,unit_id:'U01',type:'fill_blank',question_type:'fill_blank',activity_type:'fill_blank',difficulty:2,
+   topic:'Dürüstlük ve ahlak',concept_id:'u01-final-ethics',
+   question_tr:'Kimse görmese bile doğruyu söylemek ve emanete sahip çıkmak ___ değerini gösterir.',
+   options_tr:['dürüstlük','kabalık','gösteriş','umursamazlık'],fill_choices:['dürüstlük','kabalık','gösteriş','umursamazlık'],correct_answer:'dürüstlük',
+   explanation_tr:'Final bölümündeki “kimse görmese bile dürüst davranmak” vurgusu, ahlakın yalnızca başkaları görürken değil her durumda önemli olduğunu hatırlatır.',
+   source_reference:'DEEN U01-S07 mevcut içerik',source_evidence_note:'U01-S07-002 içindeki görünmeyen durumda dürüstlük kazanımını boşluk doldurma formatında yeniden ölçer.',source_urls:[],
+   terminology_note:'Yeni dinî hüküm eklemez; mevcut ahlak örneğini farklı formatta ölçer.'
+  },
+  {
+   id:'DEEN-U01-S07-016',stage_id:TARGET,unit_id:'U01',type:'match',question_type:'match',activity_type:'matching',difficulty:2,
+   topic:'Ünite temel kavramları',concept_id:'u01-final-core-map',
+   question_tr:'Final kavram haritasını tamamla: kavramları doğru açıklamalarla eşleştir.',
+   pairs:[
+    {left:'İslam',right:'Allah’a teslimiyet ve kulluk merkezli yaşam anlayışı'},
+    {left:'Müslüman',right:'İslam’ı benimseyen kişi'},
+    {left:'Kur’an',right:'Temel rehber'},
+    {left:'Hz. Muhammed',right:'Peygamber ve örnek rehber'}
+   ],
+   explanation_tr:'Bu eşleştirme, ünitenin başından finale kadar tekrar edilen dört temel kavram arasındaki bağı birlikte hatırlatır.',
+   source_reference:'DEEN U01 mevcut kavram çerçevesi',source_evidence_note:'U01-S01, U01-S06 ve U01-S07 içindeki İslam, Müslüman, Kur’an ve peygamber kavramlarını final eşleştirmesinde toplar.',source_urls:[],
+   terminology_note:'Mevcut ünite tanımlarını yeniden düzenler; yeni dinî ayrıntı eklemez.'
+  },
+  {
+   id:'DEEN-U01-S07-017',stage_id:TARGET,unit_id:'U01',type:'scenario',question_type:'scenario',activity_type:'scenario',difficulty:3,
+   topic:'Günlük hayatta dürüstlük',concept_id:'u01-final-ethics',
+   question_tr:'Bir arkadaşın “Kimse görmüyorsa küçük bir yalanın önemi yok.” diyor. Bu ünitedeki anlayışa göre en uygun tepki hangisi?',
+   options_tr:[
+    'Kimse görmese de dürüst davranmaya çalışırım.',
+    'Yakalanmayacaksam yalan söyleyebilirim.',
+    'Sadece büyük yalanlardan kaçınırım.',
+    'Doğruyu söylemek yalnızca kalabalıkta önemlidir.'
+   ],
+   correct_answer:'Kimse görmese de dürüst davranmaya çalışırım.',
+   explanation_tr:'Ünitede dürüstlük, başkalarının görüp görmemesine bağlı bir davranış olarak değil ahlaki bir tutum olarak ele alınıyor.',
+   source_reference:'DEEN U01-S07 mevcut içerik',source_evidence_note:'U01-S07-002 içindeki dürüstlük kazanımını günlük hayat senaryosuna dönüştürür.',source_urls:[],
+   terminology_note:'Yeni dinî hüküm eklemez; mevcut ahlak kazanımını uygulama düzeyinde ölçer.'
+  },
+  {
+   id:'DEEN-U01-S07-018',stage_id:TARGET,unit_id:'U01',type:'odd_one_out',question_type:'odd_one_out',activity_type:'odd_one_out',difficulty:3,
+   topic:'İman, ibadet ve ahlak ilişkisi',concept_id:'u01-final-faith-worship-ethics',
+   question_tr:'Üç ifade bu ünitenin ana fikriyle uyumlu. Hangisi uyumlu değildir?',
+   options_tr:[
+    'İman kalple inanmayı da içerir.',
+    'İbadet kulluk davranışlarıyla ilgilidir.',
+    'Ahlak günlük davranış ve tutumlarla ilgilidir.',
+    'İman, ibadet ve ahlak tamamen kopuk üç ayrı alandır.'
+   ],
+   correct_answer:'İman, ibadet ve ahlak tamamen kopuk üç ayrı alandır.',
+   explanation_tr:'Ünitede bu alanlar aynı şey sayılmıyor; ancak birbirinden tamamen kopuk da ele alınmıyor.',
+   source_reference:'DEEN U01-S07 mevcut içerik',source_evidence_note:'U01-S07-003, U01-S07-005 ve U01-S07-013 içindeki temel ilişkiyi hata avı formatında ölçer.',source_urls:[],
+   terminology_note:'Mevcut ünite ilişkisini karşılaştırır; yeni hüküm eklemez.'
+  },
+  {
+   id:'DEEN-U01-S07-019',stage_id:TARGET,unit_id:'U01',type:'card',question_type:'card',activity_type:'card_choice',difficulty:2,
+   topic:'Kur’an ve ahlak',concept_id:'u01-final-guidance',
+   question_tr:'Kur’an’ın ahlaki rehberliğinin günlük hayata yansımasını en iyi hangi kart anlatır?',
+   options_tr:[
+    'Rehberlik, davranış ve tutumlara da yön verebilir.',
+    'Kur’an ahlakla ilgili hiçbir rehberlik sunmaz.',
+    'Rehberlik yalnızca geçmiş olayları öğrenmek içindir.',
+    'Ahlakın günlük davranışlarla hiçbir ilişkisi yoktur.'
+   ],
+   correct_answer:'Rehberlik, davranış ve tutumlara da yön verebilir.',
+   explanation_tr:'Kur’an’ın rehberliği yalnızca bilgi düzeyinde değil, ahlaki davranış ve tutumları anlamada da yol gösterici bir çerçevede ele alınır.',
+   source_reference:'DEEN U01-S07 mevcut içerik',source_evidence_note:'U01-S07-011 ile near-duplicate oluşturan eski doğru/yanlış ifadesi, aynı kazanımı farklı ve uygulamalı bir kart formatında ölçmek için ayrıştırıldı.',source_urls:[],
+   terminology_note:'Yeni dinî hüküm eklemez; mevcut U01 rehberlik kazanımını farklı formatta ölçer.'
+  },
+  {
+   id:'DEEN-U01-S07-020',stage_id:TARGET,unit_id:'U01',type:'card',question_type:'card',activity_type:'card_choice',difficulty:3,
+   topic:'Ünite genel özeti',concept_id:'u01-final-summary',
+   question_tr:'Üniteyi tek kartla kapat: İslam’ı bu bölümün anlattığı çerçevede en iyi hangi ifade özetler?',
+   options_tr:[
+    'İman, ibadet ve ahlakı birlikte ele alan; Kur’an ve peygamber rehberliğiyle şekillenen bir yaşam anlayışı.',
+    'Sadece belirli ibadetlerden oluşan ve günlük hayatla ilgisi olmayan bir yapı.',
+    'Yalnızca belirli bir millet veya kültüre ait bir gelenek.',
+    'Sadece geçmiş olayları öğrenmeye dayanan bir bilgi alanı.'
+   ],
+   correct_answer:'İman, ibadet ve ahlakı birlikte ele alan; Kur’an ve peygamber rehberliğiyle şekillenen bir yaşam anlayışı.',
+   explanation_tr:'Ünite boyunca İslam; iman, kulluk, ahlak, Kur’an rehberliği ve peygamber örnekliği arasında bağ kuran bütüncül bir çerçevede anlatılıyor.',
+   source_reference:'DEEN U01-S07 mevcut içerik',source_evidence_note:'U01-S07-001, U01-S07-004, U01-S07-007, U01-S07-012, U01-S07-013 ve U01-S07-014 içindeki final özetini tek kart seçiminde birleştirir.',source_urls:[],
+   terminology_note:'Yalnızca mevcut U01 kazanımlarını özetler; yeni dinî hüküm eklemez.'
+  }
+ ];
+ let installed=false,added=0,beforeCount=0,afterCount=0,attempts=0;
+ function bank(){let q=[];try{if(Array.isArray(QUESTIONS))q=QUESTIONS}catch(_){};if(!q.length&&Array.isArray(window.QUESTIONS))q=window.QUESTIONS;return Array.isArray(q)?q:null}
+ function install(){
+  attempts++;const q=bank();if(!q)return false;
+  beforeCount=q.filter(x=>String(x?.stage_id||x?.stageId||'')===TARGET).length;
+  const ids=new Set(q.map(x=>String(x?.id||'')));
+  ITEMS.forEach(item=>{if(!ids.has(item.id)){q.push({...item,options_tr:Array.isArray(item.options_tr)?[...item.options_tr]:item.options_tr,fill_choices:Array.isArray(item.fill_choices)?[...item.fill_choices]:item.fill_choices,pairs:Array.isArray(item.pairs)?item.pairs.map(p=>({...p})):item.pairs,source_urls:Array.isArray(item.source_urls)?[...item.source_urls]:[]});ids.add(item.id);added++}});
+  afterCount=q.filter(x=>String(x?.stage_id||x?.stageId||'')===TARGET).length;installed=true;
+  document.documentElement.dataset.deenU01S07Enrichment='ready';
+  try{document.dispatchEvent(new CustomEvent('deen:content:enriched',{detail:{version:VERSION,build:BUILD,target:TARGET,added,ids:ITEMS.map(x=>x.id)}}))}catch(_){}
+  setTimeout(()=>{try{window.DEEN_QUESTION_COVERAGE?.scan?.()}catch(_){}},0);
+  return true;
+ }
+ [0,120,420,1000,2200].forEach(ms=>setTimeout(()=>{if(!installed)install()},ms));
+ window.DEEN_CONTENT_ENRICHMENT_V867={
+  version:VERSION,build:BUILD,target:TARGET,ids:ITEMS.map(x=>x.id),install,
+  check:()=>({version:VERSION,build:BUILD,ready:installed,target:TARGET,attempts,added,beforeCount,afterCount,formats:['fill_blank','match','scenario','odd_one_out','card'],concepts:['u01-final-ethics','u01-final-core-map','u01-final-faith-worship-ethics','u01-final-guidance','u01-final-summary']})
+ };
+})();
+</script>
+
+<!-- DEEN v8.6.8 — U01 S02 Content Enrichment -->
+<script id="deen-v868-u01-s02-runtime">
+(()=>{
+ if(window.__deenV868U01S02)return;window.__deenV868U01S02=true;
+ const VERSION='8.6.8-U01-S02-CONTENT-ENRICHMENT',BUILD='868u01s02',TARGET='U01-S02';
+ const BASE_FIX={
+  id:'DEEN-U01-S02-006',
+  question_tr:'Boşluğu tamamla: İbadetin amacı Allah’a ___ ve O’nun rızasını kazanmaktır.',
+  options_tr:['yakınlaşmak','uzaklaşmak','gösteriş yapmak','başkalarını etkilemek'],
+  correct_answer:'yakınlaşmak'
+ };
+ const ITEMS=[
+  {
+   id:'DEEN-U01-S02-015',stage_id:TARGET,unit_id:'U01',type:'card',question_type:'card',activity_type:'card_choice',difficulty:2,
+   topic:'Müslüman kimliği',concept_id:'u01-s02-muslim-identity',
+   question_tr:'“Müslüman” kelimesini en doğru anlatan kart hangisi?',
+   options_tr:[
+    'İslam’ı benimseyen kişi',
+    'Belirli bir ülkede doğan kişi',
+    'Sadece Arapça konuşan kişi',
+    'Yalnızca belirli bir kültüre ait kişi'
+   ],
+   correct_answer:'İslam’ı benimseyen kişi',
+   explanation_tr:'Bu ünitede Müslüman kimliği bir ülke, dil veya millete değil İslam’ı benimsemeye bağlanıyor.',
+   source_reference:'DEEN U01-S02 mevcut içerik',source_evidence_note:'U01-S02-001 ve U01-S02-005 içindeki Müslüman kavramını kart seçim formatında yeniden ölçer.',source_urls:[],
+   terminology_note:'Yeni bir dinî hüküm eklemez; mevcut kavram tanımını farklı formatta ölçer.'
+  },
+  {
+   id:'DEEN-U01-S02-016',stage_id:TARGET,unit_id:'U01',type:'scenario',question_type:'scenario',activity_type:'scenario',difficulty:2,
+   topic:'Müslüman kimliği',concept_id:'u01-s02-muslim-identity',
+   question_tr:'Bir arkadaşın “Müslüman olmak için belli bir milletten gelmek gerekir.” diyor. Bu ünitedeki bilgiye göre en uygun cevap hangisi?',
+   options_tr:[
+    'Hayır; İslam’ı benimsemek belirli bir millete bağlı değildir.',
+    'Evet; Müslümanlık yalnızca tek bir millete aittir.',
+    'Sadece aynı dili konuşanlar Müslüman olabilir.',
+    'Müslümanlık yalnızca doğum yerine göre belirlenir.'
+   ],
+   correct_answer:'Hayır; İslam’ı benimsemek belirli bir millete bağlı değildir.',
+   explanation_tr:'Ünitenin temel çerçevesinde Müslüman kimliği belirli bir soy, ülke veya millet şartına bağlanmıyor.',
+   source_reference:'DEEN U01 mevcut içerik',source_evidence_note:'U01-S02-001 ve U01-S02-005 kavramını U01 içindeki evrensellik vurgusuyla günlük konuşma senaryosunda tekrar ölçer.',source_urls:[],
+   terminology_note:'Mevcut U01 kazanımını uygular; yeni dinî ayrıntı eklemez.'
+  },
+  {
+   id:'DEEN-U01-S02-017',stage_id:TARGET,unit_id:'U01',type:'odd_one_out',question_type:'odd_one_out',activity_type:'odd_one_out',difficulty:2,
+   topic:'İman, ibadet ve ahlak kavramları',concept_id:'u01-s02-core-concepts',
+   question_tr:'Üç açıklama bu ünitedeki kavramlarla uyumlu. Hangisi uyumlu değildir?',
+   options_tr:[
+    'İman: kalben inanma ve kabul etme ile ilgilidir.',
+    'İbadet: Allah’a kulluk yönü taşıyan davranışlarla ilgilidir.',
+    'Ahlak: davranış ve tutumlarla ilgilidir.',
+    'Müslümanlık: yalnızca belirli bir millete ait olmaktır.'
+   ],
+   correct_answer:'Müslümanlık: yalnızca belirli bir millete ait olmaktır.',
+   explanation_tr:'İlk üç ifade bölümdeki iman, ibadet ve ahlak ayrımına uygundur; Müslüman kimliği ise belirli bir millete bağlanmaz.',
+   source_reference:'DEEN U01-S02 mevcut içerik',source_evidence_note:'U01-S02-002, U01-S02-004, U01-S02-014 ve Müslüman kavramını tek hata avı etkinliğinde karşılaştırır.',source_urls:[],
+   terminology_note:'Mevcut kavram açıklamalarını karşılaştırır; yeni hüküm eklemez.'
+  },
+  {
+   id:'DEEN-U01-S02-018',stage_id:TARGET,unit_id:'U01',type:'card',question_type:'card',activity_type:'card_choice',difficulty:2,
+   topic:'İman, ibadet ve ahlak ilişkisi',concept_id:'u01-s02-core-concepts',
+   question_tr:'İman, ibadet ve ahlak arasındaki ilişkiyi en iyi hangi kart anlatır?',
+   options_tr:[
+    'Farklı kavramlardır ama birbirinden tamamen kopuk değildir.',
+    'Üçü tam olarak aynı kavramdır.',
+    'Birbirleriyle hiçbir ilişkileri yoktur.',
+    'Sadece ahlak önemlidir; diğer ikisi gereksizdir.'
+   ],
+   correct_answer:'Farklı kavramlardır ama birbirinden tamamen kopuk değildir.',
+   explanation_tr:'Bölümde iman, ibadet ve ahlak birbirine eşitlenmeden aralarındaki bağın fark edilmesi hedefleniyor.',
+   source_reference:'DEEN U01-S02 mevcut içerik',source_evidence_note:'U01-S02-011 ve U01-S02-012 içindeki ilişki kazanımını büyük kart formatında yeniden ölçer.',source_urls:[],
+   terminology_note:'Mevcut ünite ilişkisini yeniden ifade eder; yeni dinî hüküm eklemez.'
+  },
+  {
+   id:'DEEN-U01-S02-019',stage_id:TARGET,unit_id:'U01',type:'scenario',question_type:'scenario',activity_type:'scenario',difficulty:2,
+   topic:'Kur’an ve peygamber rehberliği',concept_id:'u01-s02-guidance',
+   question_tr:'Bir arkadaşın “Kur’an ve peygamber bu ünitede neden birlikte anlatılıyor?” diye soruyor. En uygun cevap hangisi?',
+   options_tr:[
+    'Kur’an temel rehberdir; Hz. Muhammed de peygamber ve örnek rehberdir.',
+    'İkisi de yalnızca tarih öğrenmek içindir.',
+    'Kur’an günlük hayatla ilgili değildir.',
+    'Peygamberin rehberliği sadece yaşadığı dönemle sınırlıdır.'
+   ],
+   correct_answer:'Kur’an temel rehberdir; Hz. Muhammed de peygamber ve örnek rehberdir.',
+   explanation_tr:'Ünitede Kur’an temel rehber, Hz. Muhammed ise peygamber ve örnek rehber olarak ele alınıyor.',
+   source_reference:'DEEN U01-S02 mevcut içerik',source_evidence_note:'U01-S02-009 ve U01-S02-010 içindeki Kur’an ve peygamber rollerini senaryo formatında birlikte ölçer.',source_urls:[],
+   terminology_note:'Mevcut bölümdeki rehberlik rollerini birleştirir; yeni dinî ayrıntı eklemez.'
+  },
+  {
+   id:'DEEN-U01-S02-020',stage_id:TARGET,unit_id:'U01',type:'odd_one_out',question_type:'odd_one_out',activity_type:'odd_one_out',difficulty:3,
+   topic:'Kur’an ve peygamber rehberliği',concept_id:'u01-s02-guidance',
+   question_tr:'Üç ifade bölümdeki rehberlik anlayışıyla uyumlu. Hangisi uyumlu değildir?',
+   options_tr:[
+    'Kur’an Müslümanlar için temel rehberdir.',
+    'Hz. Muhammed peygamber ve örnek rehberdir.',
+    'Kur’an ve peygamber bilgisi davranışları anlamaya da yardım eder.',
+    'Kur’an yalnızca geçmiş olayları anlatan bir tarih kitabıdır.'
+   ],
+   correct_answer:'Kur’an yalnızca geçmiş olayları anlatan bir tarih kitabıdır.',
+   explanation_tr:'Ünitede Kur’an yalnızca geçmiş bilgisi veren bir metin olarak değil, Müslümanlar için rehber olarak ele alınıyor.',
+   source_reference:'DEEN U01 mevcut içerik',source_evidence_note:'U01-S02-009 ve U01-S02-010 içindeki rehberlik kazanımını U01’deki Kur’an vurgusuyla hata avı formatında tekrar ölçer.',source_urls:[],
+   terminology_note:'Mevcut U01 içeriğini karşılaştırır; yeni dinî hüküm eklemez.'
+  }
+ ];
+ let installed=false,added=0,beforeCount=0,afterCount=0,attempts=0,baseFixed=0;
+ function bank(){let q=[];try{if(Array.isArray(QUESTIONS))q=QUESTIONS}catch(_){};if(!q.length&&Array.isArray(window.QUESTIONS))q=window.QUESTIONS;return Array.isArray(q)?q:null}
+ function repairBase(q){
+  const item=q.find(x=>String(x?.id||'')===BASE_FIX.id);if(!item)return false;
+  const changed=String(item.question_tr||'')!==BASE_FIX.question_tr||String(item.correct_answer||'')!==BASE_FIX.correct_answer||!Array.isArray(item.options_tr)||item.options_tr.length!==BASE_FIX.options_tr.length||item.options_tr.some((v,i)=>String(v)!==BASE_FIX.options_tr[i]);
+  item.question_tr=BASE_FIX.question_tr;item.options_tr=[...BASE_FIX.options_tr];item.correct_answer=BASE_FIX.correct_answer;
+  if(changed)baseFixed++;
+  return true;
+ }
+ function install(){
+  attempts++;const q=bank();if(!q)return false;
+  repairBase(q);
+  beforeCount=q.filter(x=>String(x?.stage_id||x?.stageId||'')===TARGET).length;
+  const ids=new Set(q.map(x=>String(x?.id||'')));
+  ITEMS.forEach(item=>{if(!ids.has(item.id)){q.push({...item,options_tr:Array.isArray(item.options_tr)?[...item.options_tr]:item.options_tr,source_urls:Array.isArray(item.source_urls)?[...item.source_urls]:[]});ids.add(item.id);added++}});
+  afterCount=q.filter(x=>String(x?.stage_id||x?.stageId||'')===TARGET).length;installed=true;
+  document.documentElement.dataset.deenU01S02Enrichment='ready';
+  try{document.dispatchEvent(new CustomEvent('deen:content:enriched',{detail:{version:VERSION,build:BUILD,target:TARGET,added,baseFixed,ids:ITEMS.map(x=>x.id)}}))}catch(_){}
+  setTimeout(()=>{try{window.DEEN_QUESTION_COVERAGE?.scan?.()}catch(_){}},0);
+  return true;
+ }
+ [0,120,420,1000,2200].forEach(ms=>setTimeout(()=>{if(!installed)install()},ms));
+ window.DEEN_CONTENT_ENRICHMENT_V868={
+  version:VERSION,build:BUILD,target:TARGET,ids:ITEMS.map(x=>x.id),install,
+  check:()=>({version:VERSION,build:BUILD,ready:installed,target:TARGET,attempts,added,baseFixed,beforeCount,afterCount,formats:['card','scenario','odd_one_out'],conceptPairs:['u01-s02-muslim-identity','u01-s02-core-concepts','u01-s02-guidance']})
+ };
+})();
+</script>
+
+<!-- DEEN v8.6.9 — U01 S01 Content Enrichment -->
+<script id="deen-v869-u01-s01-runtime">
+(()=>{
+ if(window.__deenV869U01S01)return;window.__deenV869U01S01=true;
+ const VERSION='8.6.9-U01-S01-CONTENT-ENRICHMENT',BUILD='869u01s01',TARGET='U01-S01';
+ const ITEMS=[
+  {
+   id:'DEEN-U01-S01-015',stage_id:TARGET,unit_id:'U01',type:'match',question_type:'match',activity_type:'matching',difficulty:1,
+   topic:'Temel İslam kavramları',concept_id:'u01-s01-core-concepts',
+   question_tr:'İlk kavram haritasını tamamla: kavramları doğru açıklamalarla eşleştir.',
+   pairs:[
+    {left:'İslam',right:'Allah’a teslimiyet ve kulluk merkezli yaşam anlayışı'},
+    {left:'Müslüman',right:'İslam’ı benimseyen kişi'},
+    {left:'İman',right:'Kalben inanma ve kabul etme'},
+    {left:'Ahlak',right:'Davranış ve tutumlarla ilgili alan'}
+   ],
+   explanation_tr:'Bu dört kavram ünitenin girişinde birbirinden ayrılarak tanıtılıyor; amaç kavramları karıştırmadan temel anlamlarını eşleştirmek.',
+   source_reference:'DEEN U01-S01 mevcut içerik',source_evidence_note:'U01-S01-001, U01-S01-004, U01-S01-008 ve U01-S01-007/014 içindeki temel kavramları eşleştirme formatında toplar.',source_urls:[],
+   terminology_note:'Yeni dinî hüküm eklemez; mevcut giriş kavramlarını farklı formatta ölçer.'
+  },
+  {
+   id:'DEEN-U01-S01-016',stage_id:TARGET,unit_id:'U01',type:'card',question_type:'card',activity_type:'card_choice',difficulty:1,
+   topic:'İslam’ın merkezindeki fikir',concept_id:'u01-s01-islam-meaning',
+   question_tr:'İslam’ın temelindeki fikri en iyi hangi kart anlatır?',
+   options_tr:[
+    'Allah’a teslimiyet ve kulluk',
+    'Belirli bir millete ait olmak',
+    'Sadece tarih bilgisi öğrenmek',
+    'Yalnızca tek bir ibadeti yapmak'
+   ],
+   correct_answer:'Allah’a teslimiyet ve kulluk',
+   explanation_tr:'Ünite girişinde İslam’ın temelinde Allah’a teslimiyet ve kulluk düşüncesi vurgulanıyor.',
+   source_reference:'DEEN U01-S01 mevcut içerik',source_evidence_note:'U01-S01-001 ve U01-S01-006 içindeki teslimiyet/kulluk kazanımını kart seçimiyle yeniden ölçer.',source_urls:[],
+   terminology_note:'Mevcut ünite ifadesini kullanır; yeni dinî ayrıntı eklemez.'
+  },
+  {
+   id:'DEEN-U01-S01-017',stage_id:TARGET,unit_id:'U01',type:'scenario',question_type:'scenario',activity_type:'scenario',difficulty:2,
+   topic:'Müslüman kimliği',concept_id:'u01-s01-muslim-identity',
+   question_tr:'Yeni tanıştığın biri “Müslüman olmak belirli bir ülke veya millete bağlı mı?” diye soruyor. En uygun cevap hangisi?',
+   options_tr:[
+    'Hayır; İslam’ı benimsemek belirli bir ülke veya millete bağlı değildir.',
+    'Evet; yalnızca belirli bir ülkede doğanlar Müslüman olabilir.',
+    'Sadece aynı dili konuşanlar Müslüman olabilir.',
+    'Müslümanlık yalnızca kültürel kökene göre belirlenir.'
+   ],
+   correct_answer:'Hayır; İslam’ı benimsemek belirli bir ülke veya millete bağlı değildir.',
+   explanation_tr:'Bu bölüm Müslüman kimliğini belirli bir ülke, millet veya kültüre değil İslam’ı benimsemeye bağlar.',
+   source_reference:'DEEN U01-S01 mevcut içerik',source_evidence_note:'U01-S01-004, U01-S01-005 ve U01-S01-014 içindeki Müslüman kimliği/evrensellik vurgusunu senaryoya dönüştürür.',source_urls:[],
+   terminology_note:'Mevcut U01-S01 kazanımını uygular; yeni hüküm eklemez.'
+  },
+  {
+   id:'DEEN-U01-S01-018',stage_id:TARGET,unit_id:'U01',type:'odd_one_out',question_type:'odd_one_out',activity_type:'odd_one_out',difficulty:2,
+   topic:'İbadet kavramı',concept_id:'u01-s01-worship',
+   question_tr:'Üç ifade bu bölümdeki ibadet anlayışıyla uyumlu. Hangisi uyumlu değildir?',
+   options_tr:[
+    'İbadet Allah’a kullukla ilgilidir.',
+    'İbadet yalnızca namazdan ibaret değildir.',
+    'Farklı kulluk davranışları ibadet kapsamında ele alınabilir.',
+    'İbadet sadece başkalarına iyi görünmek için yapılır.'
+   ],
+   correct_answer:'İbadet sadece başkalarına iyi görünmek için yapılır.',
+   explanation_tr:'Bölümde ibadet yalnızca namazla sınırlandırılmıyor ve kulluk yönüyle anlatılıyor; gösteriş amacı bu çerçeveyle uyumlu değildir.',
+   source_reference:'DEEN U01-S01 mevcut içerik',source_evidence_note:'U01-S01-009 ve U01-S01-010 içindeki ibadet kapsamını hata avı formatında yeniden ölçer.',source_urls:[],
+   terminology_note:'Yeni bir hüküm eklemez; mevcut ibadet çerçevesini karşılaştırır.'
+  },
+  {
+   id:'DEEN-U01-S01-019',stage_id:TARGET,unit_id:'U01',type:'true_false',question_type:'true_false',activity_type:'true_false',difficulty:1,
+   topic:'Kur’an ve rehberlik',concept_id:'u01-s01-guidance',
+   question_tr:'Kur’an Müslümanlar için temel bir rehberdir.',
+   options_tr:['Doğru','Yanlış'],correct_answer:'Doğru',
+   explanation_tr:'Ünite girişinde Kur’an’ın Müslümanlar için temel rehber olduğu özellikle vurgulanıyor.',
+   source_reference:'DEEN U01-S01 mevcut içerik',source_evidence_note:'U01-S01-012 içindeki Kur’an’ın önemi kazanımını tek bir düşük frekanslı doğru/yanlış etkileşimiyle ölçer.',source_urls:[],
+   terminology_note:'Mevcut bölüm bilgisini tekrar eder; yeni dinî hüküm eklemez.'
+  },
+  {
+   id:'DEEN-U01-S01-020',stage_id:TARGET,unit_id:'U01',type:'card',question_type:'card',activity_type:'card_choice',difficulty:2,
+   topic:'Kur’an ve peygamber rehberliği',concept_id:'u01-s01-guidance',
+   question_tr:'Kur’an ve Hz. Muhammed’in bu ünitedeki rehberlik rolünü en iyi hangi kart özetler?',
+   options_tr:[
+    'Kur’an temel rehberdir; Hz. Muhammed peygamber ve örnek rehberdir.',
+    'İkisi de yalnızca geçmiş olayları öğrenmek içindir.',
+    'Kur’an günlük hayatla ilgisizdir; peygamberin örnekliği de yalnızca geçmiştedir.',
+    'Rehberlik yalnızca kültürel geleneklerden gelir.'
+   ],
+   correct_answer:'Kur’an temel rehberdir; Hz. Muhammed peygamber ve örnek rehberdir.',
+   explanation_tr:'Bölüm Kur’an’ı temel rehber, Hz. Muhammed’i ise peygamber ve örnek rehber olarak tanıtıyor.',
+   source_reference:'DEEN U01-S01 mevcut içerik',source_evidence_note:'U01-S01-012 ve U01-S01-013 içindeki Kur’an ve peygamber rehberliğini tek kart sorusunda birleştirir.',source_urls:[],
+   terminology_note:'Mevcut giriş içeriğini özetler; yeni dinî ayrıntı eklemez.'
+  }
+ ];
+ let installed=false,added=0,beforeCount=0,afterCount=0,attempts=0;
+ function bank(){let q=[];try{if(Array.isArray(QUESTIONS))q=QUESTIONS}catch(_){};if(!q.length&&Array.isArray(window.QUESTIONS))q=window.QUESTIONS;return Array.isArray(q)?q:null}
+ function install(){
+  attempts++;const q=bank();if(!q)return false;
+  beforeCount=q.filter(x=>String(x?.stage_id||x?.stageId||'')===TARGET).length;
+  const ids=new Set(q.map(x=>String(x?.id||'')));
+  ITEMS.forEach(item=>{if(!ids.has(item.id)){q.push({...item,options_tr:Array.isArray(item.options_tr)?[...item.options_tr]:item.options_tr,pairs:Array.isArray(item.pairs)?item.pairs.map(p=>({...p})):item.pairs,source_urls:Array.isArray(item.source_urls)?[...item.source_urls]:[]});ids.add(item.id);added++}});
+  afterCount=q.filter(x=>String(x?.stage_id||x?.stageId||'')===TARGET).length;installed=true;
+  document.documentElement.dataset.deenU01S01Enrichment='ready';
+  try{document.dispatchEvent(new CustomEvent('deen:content:enriched',{detail:{version:VERSION,build:BUILD,target:TARGET,added,ids:ITEMS.map(x=>x.id)}}))}catch(_){}
+  setTimeout(()=>{try{window.DEEN_QUESTION_COVERAGE?.scan?.()}catch(_){}},0);
+  return true;
+ }
+ [0,120,420,1000,2200].forEach(ms=>setTimeout(()=>{if(!installed)install()},ms));
+ window.DEEN_CONTENT_ENRICHMENT_V869={
+  version:VERSION,build:BUILD,target:TARGET,ids:ITEMS.map(x=>x.id),install,
+  check:()=>({version:VERSION,build:BUILD,ready:installed,target:TARGET,attempts,added,beforeCount,afterCount,formats:['match','card','scenario','odd_one_out','true_false'],conceptPairs:['u01-s01-core-concepts','u01-s01-islam-meaning','u01-s01-muslim-identity','u01-s01-worship','u01-s01-guidance']})
+ };
+})();
+</script>
+
+<!-- DEEN v8.7.0 — U01 S05 Content Enrichment -->
+<script id="deen-v870-u01-s05-runtime">
+(()=>{
+ if(window.__deenV870U01S05)return;window.__deenV870U01S05=true;
+ const VERSION='8.7.0-U01-S05-CONTENT-ENRICHMENT',BUILD='870u01s05',TARGET='U01-S05';
+ const ITEMS=[
+  {
+   id:'DEEN-U01-S05-017',stage_id:TARGET,unit_id:'U01',type:'card',question_type:'card',activity_type:'card_choice',difficulty:2,
+   topic:'İslam ve yaşam anlayışı',concept_id:'u01-s05-life-framework',
+   question_tr:'İslam’ın bu ünitede anlatılan yaşam anlayışını en iyi hangi kart özetler?',
+   options_tr:[
+    'İman, ibadet ve ahlakı birlikte ele alan bir yaşam anlayışı',
+    'Sadece belirli ibadetlerden oluşan dar bir alan',
+    'Yalnızca belirli bir kültüre ait gelenek',
+    'Günlük hayatla ilgisi olmayan tarih bilgisi'
+   ],
+   correct_answer:'İman, ibadet ve ahlakı birlikte ele alan bir yaşam anlayışı',
+   explanation_tr:'Bu aşamada İslam; iman, ibadet ve ahlak arasında bağ kuran ve günlük hayata da yansıyan bir çerçevede ele alınıyor.',
+   source_reference:'DEEN U01-S05 mevcut içerik',source_evidence_note:'U01-S05-001, U01-S05-005, U01-S05-011 ve U01-S05-013 içindeki mevcut kazanımları kart seçimiyle birlikte ölçer.',source_urls:[],
+   terminology_note:'Yeni dinî hüküm eklemez; mevcut S05 kazanımlarını özetler.'
+  },
+  {
+   id:'DEEN-U01-S05-018',stage_id:TARGET,unit_id:'U01',type:'odd_one_out',question_type:'odd_one_out',activity_type:'odd_one_out',difficulty:2,
+   topic:'İman ve davranış ilişkisi',concept_id:'u01-s05-faith-action',
+   question_tr:'Üç ifade bu bölümdeki iman ve davranış anlayışıyla uyumlu. Hangisi uyumlu değildir?',
+   options_tr:[
+    'İman yalnızca dışarıdan görülen davranışlarla ölçülemez.',
+    'İman kalben inanmayla da ilgilidir.',
+    'Davranışlar inancın hayata yansımasına yardım edebilir.',
+    'İman sadece insanların dışarıdan gördüğü davranışlardan ibarettir.'
+   ],
+   correct_answer:'İman sadece insanların dışarıdan gördüğü davranışlardan ibarettir.',
+   explanation_tr:'Bölümde iman yalnızca dışarıdan görülen davranışlara indirgenmiyor; kalpte inanma ve bunun hayata yansıması birlikte ele alınıyor.',
+   source_reference:'DEEN U01-S05 mevcut içerik',source_evidence_note:'U01-S05-003 ve U01-S05-013 içindeki iman-davranış ilişkisinin hata avı formatında yeniden ölçümüdür.',source_urls:[],
+   terminology_note:'Mevcut bölüm anlatımını karşılaştırır; yeni hüküm eklemez.'
+  },
+  {
+   id:'DEEN-U01-S05-019',stage_id:TARGET,unit_id:'U01',type:'scenario',question_type:'scenario',activity_type:'scenario',difficulty:3,
+   topic:'İbadet ve günlük sorumluluk',concept_id:'u01-s05-worship-ethics',
+   question_tr:'Bir arkadaşın “İbadetlerimi yapıyorum; insanlara karşı nasıl davrandığımın pek önemi yok.” diyor. Bu ünitedeki anlayışa göre en uygun cevap hangisi?',
+   options_tr:[
+    'İbadet önemlidir; güzel ahlak ve insanlara karşı sorumluluk da önemlidir.',
+    'İbadet varsa davranışların hiçbir önemi yoktur.',
+    'Ahlak yalnızca ibadet etmeyenler için gereklidir.',
+    'İnsanlara karşı davranışlar dinî hayatla tamamen ilgisizdir.'
+   ],
+   correct_answer:'İbadet önemlidir; güzel ahlak ve insanlara karşı sorumluluk da önemlidir.',
+   explanation_tr:'Bu bölüm ibadet ile ahlakı aynı şey saymıyor; ancak insanlara karşı sorumlulukları dinî yaşamdan tamamen kopuk da görmüyor.',
+   source_reference:'DEEN U01-S05 mevcut içerik',source_evidence_note:'U01-S05-014 ve U01-S05-016 içindeki ibadet-ahlak bağlantısını günlük konuşma senaryosunda yeniden ölçer.',source_urls:[],
+   terminology_note:'Mevcut S05 çerçevesini uygular; yeni dinî hüküm eklemez.'
+  },
+  {
+   id:'DEEN-U01-S05-020',stage_id:TARGET,unit_id:'U01',type:'true_false',question_type:'true_false',activity_type:'true_false',difficulty:2,
+   topic:'Kur’an ve günlük yaşam',concept_id:'u01-s05-guidance',
+   question_tr:'Kur’an’ın rehberliği günlük yaşam ve davranışlarla da ilişkilidir.',
+   options_tr:['Doğru','Yanlış'],correct_answer:'Doğru',
+   explanation_tr:'Bu aşamada Kur’an yalnızca geçmişe ait bilgi olarak değil, günlük yaşamda da rehberlik eden temel kaynak olarak ele alınıyor.',
+   source_reference:'DEEN U01-S05 mevcut içerik',source_evidence_note:'U01-S05-011 içindeki mevcut kazanımı düşük frekanslı doğru/yanlış formatında yeniden ölçer.',source_urls:[],
+   terminology_note:'Mevcut bölüm bilgisini tekrar eder; yeni hüküm eklemez.'
+  },
+  {
+   id:'DEEN-U01-S05-021',stage_id:TARGET,unit_id:'U01',type:'card',question_type:'card',activity_type:'card_choice',difficulty:3,
+   topic:'Kur’an ve peygamber rehberliği',concept_id:'u01-s05-guidance',
+   question_tr:'Kur’an ve Hz. Muhammed’in bu ünitedeki rolünü en dengeli hangi kart anlatır?',
+   options_tr:[
+    'Kur’an temel rehberdir; Hz. Muhammed peygamber ve örnek rehberdir.',
+    'İkisi de yalnızca tarih öğrenmek için önemlidir.',
+    'Kur’an günlük yaşama yön vermez; peygamberin örnekliği de geçmişte kalmıştır.',
+    'Rehberlik yalnızca kişisel tercihlerden oluşur.'
+   ],
+   correct_answer:'Kur’an temel rehberdir; Hz. Muhammed peygamber ve örnek rehberdir.',
+   explanation_tr:'Bölüm Kur’an’ın rehberliğini ve Hz. Muhammed’in örnekliğini birlikte hatırlatıyor.',
+   source_reference:'DEEN U01-S05 mevcut içerik',source_evidence_note:'U01-S05-010, U01-S05-011 ve U01-S05-015 içindeki mevcut rehberlik kazanımlarını kart formatında birleştirir.',source_urls:[],
+   terminology_note:'Yalnızca mevcut U01 kavramlarını yeniden ölçer; yeni dinî ayrıntı eklemez.'
+  }
+ ];
+ let installed=false,added=0,beforeCount=0,afterCount=0,attempts=0;
+ function bank(){let q=[];try{if(Array.isArray(QUESTIONS))q=QUESTIONS}catch(_){};if(!q.length&&Array.isArray(window.QUESTIONS))q=window.QUESTIONS;return Array.isArray(q)?q:null}
+ function install(){
+  attempts++;const q=bank();if(!q)return false;
+  beforeCount=q.filter(x=>String(x?.stage_id||x?.stageId||'')===TARGET).length;
+  const ids=new Set(q.map(x=>String(x?.id||'')));
+  ITEMS.forEach(item=>{if(!ids.has(item.id)){q.push({...item,options_tr:Array.isArray(item.options_tr)?[...item.options_tr]:item.options_tr,source_urls:Array.isArray(item.source_urls)?[...item.source_urls]:[]});ids.add(item.id);added++}});
+  afterCount=q.filter(x=>String(x?.stage_id||x?.stageId||'')===TARGET).length;installed=true;
+  document.documentElement.dataset.deenU01S05Enrichment='ready';
+  try{document.dispatchEvent(new CustomEvent('deen:content:enriched',{detail:{version:VERSION,build:BUILD,target:TARGET,added,ids:ITEMS.map(x=>x.id)}}))}catch(_){}
+  setTimeout(()=>{try{window.DEEN_QUESTION_COVERAGE?.scan?.()}catch(_){}},0);
+  return true;
+ }
+ [0,120,420,1000,2200].forEach(ms=>setTimeout(()=>{if(!installed)install()},ms));
+ window.DEEN_CONTENT_ENRICHMENT_V870={
+  version:VERSION,build:BUILD,target:TARGET,ids:ITEMS.map(x=>x.id),install,
+  check:()=>({version:VERSION,build:BUILD,ready:installed,target:TARGET,attempts,added,beforeCount,afterCount,formats:['card','odd_one_out','scenario','true_false'],conceptPairs:['u01-s05-life-framework','u01-s05-faith-action','u01-s05-worship-ethics','u01-s05-guidance']})
+ };
+})();
+</script>
+
+<!-- DEEN v8.7.1 — U01 Final QA -->
+<script id="deen-v871-u01-final-qa-runtime">/* deen-v871-u01-final-qa-runtime: retired in Faz 4. This U01 quality audit (DEEN_U01_FINAL_QA) ran five times at
+   start-up, comparing every question's text with every other. Nothing read its result (no block, style or test); it
+   only set a data attribute and fired an event nobody listened to. Measured on main with this and the coverage audit
+   (#87) off: the start-up veil lifts ~2.4 s sooner and the first 6 s use ~2.5 s less CPU. Callers use optional
+   chaining (window.DEEN_U01_FINAL_QA?.run?.()), so they now do nothing. */
+</script>
+
+<!-- DEEN v8.7.2 — U01 Mobile Readability QA -->
+<script id="deen-v872-u01-mobile-readability-runtime">
+(()=>{
+ if(window.__deenV872U01MobileReadability)return;window.__deenV872U01MobileReadability=true;
+ const VERSION='8.7.2-U01-MOBILE-READABILITY-QA',BUILD='872mobile1';
+ const REPAIRS={
+  'DEEN-U01-S04-007':{
+   options_tr:[
+    'Tek bir davranıştan kişinin bütün ahlakı hakkında kesin hüküm veriyor.',
+    'İbadetin ahlakla hiçbir ilişkisi olmadığını söylüyor.',
+    'Ahlakın yalnızca ibadet sırasında önemli olduğunu savunuyor.',
+    'İbadetin kişisel bir tercih olduğunu düşündüğü için yanılıyor.'
+   ],
+   correct_answer:'Tek bir davranıştan kişinin bütün ahlakı hakkında kesin hüküm veriyor.'
+  },
+  'DEEN-U01-S06-001':{
+   options_tr:[
+    'İslam; iman, ibadet ve ahlakı birlikte ele alan bir yaşam anlayışıdır.',
+    'İslam yalnızca belirli ibadetlerden oluşan bir uygulama alanıdır.',
+    'İslam daha çok tarih ve kültür bilgisini öğrenmekle ilgilidir.',
+    'İslam sadece ibadet mekânlarında yaşanan kişisel bir gelenektir.'
+   ],
+   correct_answer:'İslam; iman, ibadet ve ahlakı birlikte ele alan bir yaşam anlayışıdır.'
+  },
+  'DEEN-U01-S06-005':{
+   options_tr:[
+    'Din; ibadet kadar dürüstlük ve saygı gibi günlük davranışlara da yansır.',
+    'Din yalnızca cami ve diğer ibadet mekânlarında yaşanır.',
+    'Günlük davranışların dinî hayatla doğrudan bir ilişkisi yoktur.',
+    'Dinin günlük hayattaki tek karşılığı belirli ibadetleri yapmaktır.'
+   ],
+   correct_answer:'Din; ibadet kadar dürüstlük ve saygı gibi günlük davranışlara da yansır.'
+  },
+  'DEEN-U01-S06-008':{
+   options_tr:[
+    'İman kalpteki inanç ve kabulle ilgilidir; söz bunun dışa vurumlarından biridir.',
+    'İman yalnızca doğru cümleleri söylemekle tamamlanan sözlü bir ifadedir.',
+    'İmanın kalple ilgisi yoktur; önemli olan yalnızca insanların duyduğu sözlerdir.',
+    'İman sadece belirli zamanlarda tekrar edilen sözlerden oluşan bir alışkanlıktır.'
+   ],
+   correct_answer:'İman kalpteki inanç ve kabulle ilgilidir; söz bunun dışa vurumlarından biridir.'
+  },
+  'DEEN-U01-S06-011':{
+   options_tr:[
+    'Allah’a bilinçli kulluk amacı taşıyan davranışlar.',
+    'Toplumda kabul görmek için yapılan geleneksel davranışlar.',
+    'Kişinin yalnızca alışkanlık olarak tekrarladığı hareketler.',
+    'Sadece belirli zamanlarda uygulanan toplumsal kurallar.'
+   ],
+   correct_answer:'Allah’a bilinçli kulluk amacı taşıyan davranışlar.'
+  },
+  'DEEN-U01-S07-007':{
+   options_tr:[
+    'Allah’ın mesajını ileten ve yaşamıyla insanlara örnek olan peygamber.',
+    'Sadece geçmiş olayları anlatan tarihî bir kişi.',
+    'Yalnızca toplumsal kurallar koyan siyasi bir lider.',
+    'Sadece kendi dönemindeki insanlara bilgi veren bir öğretici.'
+   ],
+   correct_answer:'Allah’ın mesajını ileten ve yaşamıyla insanlara örnek olan peygamber.'
+  }
+ };
+ let ready=false,attempts=0,changed=0,found=0;
+ function bank(){let q=[];try{if(Array.isArray(QUESTIONS))q=QUESTIONS}catch(_){};if(!q.length&&Array.isArray(window.QUESTIONS))q=window.QUESTIONS;return Array.isArray(q)?q:null}
+ function apply(){
+  attempts++;const q=bank();if(!q)return false;
+  found=0;changed=0;
+  Object.entries(REPAIRS).forEach(([id,fix])=>{
+   const item=q.find(x=>String(x?.id||'')===id);if(!item)return;found++;
+   const sameAnswer=String(item.correct_answer||'')===fix.correct_answer;
+   const sameOptions=Array.isArray(item.options_tr)&&item.options_tr.length===fix.options_tr.length&&item.options_tr.every((v,i)=>String(v)===fix.options_tr[i]);
+   if(!sameAnswer||!sameOptions)changed++;
+   item.options_tr=[...fix.options_tr];item.correct_answer=fix.correct_answer;
+  });
+  ready=found===Object.keys(REPAIRS).length;
+  document.documentElement.dataset.deenU01MobileReadability=ready?'ready':'partial';
+  try{document.dispatchEvent(new CustomEvent('deen:u01:mobile-readability',{detail:{version:VERSION,build:BUILD,ready,found,changed}}))}catch(_){}
+  setTimeout(()=>{try{window.DEEN_QUESTION_COVERAGE?.scan?.()}catch(_){};try{window.DEEN_U01_FINAL_QA?.run?.()}catch(_){}},0);
+  return ready;
+ }
+ [0,120,420,1000,2200].forEach(ms=>setTimeout(()=>{if(!ready)apply()},ms));
+ window.DEEN_U01_MOBILE_READABILITY_QA={version:VERSION,build:BUILD,ids:Object.keys(REPAIRS),apply,check:()=>({version:VERSION,build:BUILD,ready,attempts,found,changed,repairCount:Object.keys(REPAIRS).length})};
+})();
+</script>
+
+<!-- DEEN v8.7.3 — U01 Flow Balance -->
+<script id="deen-v873-u01-flow-balance-runtime">
+(()=>{
+ if(window.__deenV873FlowBalance)return;window.__deenV873FlowBalance=true;
+ const VERSION='8.7.3-U01-FLOW-BALANCE',BUILD='873flow1';
+ const FAMILY={mcq:'choice',card:'choice',true_false:'binary',fill_blank:'construct',match:'connect',sequence:'order',scenario:'application',odd_one_out:'discriminate',listen_select:'audio',pronunciation:'voice'};
+ let plans=0,lastPlan=null;
+ const orch=()=>window.DEEN_LESSON_ORCHESTRATOR;
+ const classify=q=>{try{return orch()?.classify?.(q)||'mcq'}catch(_){return'mcq'}};
+ const concept=q=>String(q?.concept_id||q?.knowledgeKey||q?.skill||q?.objective||q?.topic||'').trim();
+ function difficulty(q){const d={easy:0,medium:1,hard:2}[String(q?.difficulty||'').toLowerCase()]??1;const c={recognition:0,recall:1,application:2}[String(q?.cognitive_level||'').toLowerCase()]??1;return d*2+c}
+ function desiredDifficulty(pos,total){const x=total<=1?0:pos/(total-1);return x<.24?1:x<.7?2.5:4}
+ function balancedPlan(items){
+  const src=Array.isArray(items)?items.filter(Boolean):[];if(src.length<2)return[...src];
+  const pool=src.map((q,i)=>({q,i,type:classify(q),family:FAMILY[classify(q)]||'other',concept:concept(q),difficulty:difficulty(q)}));
+  const out=[],lastConceptPos=new Map(),conceptTypes=new Map(),typeUse={};
+  while(pool.length){
+   const pos=out.length,total=src.length,last=out.at(-1),prev=out.at(-2),counts={};
+   pool.forEach(x=>counts[x.type]=(counts[x.type]||0)+1);
+   let typeChoices=Object.keys(counts).filter(t=>!last||t!==last.type);if(!typeChoices.length)typeChoices=Object.keys(counts);
+   typeChoices.sort((a,b)=>{
+    const countDiff=counts[b]-counts[a];if(countDiff)return countDiff;
+    const aTwo=prev&&a===prev.type?1:0,bTwo=prev&&b===prev.type?1:0;if(aTwo!==bTwo)return aTwo-bTwo;
+    const useDiff=Number(typeUse[a]||0)-Number(typeUse[b]||0);if(useDiff)return useDiff;
+    return a.localeCompare(b,'tr');
+   });
+   const chosenType=typeChoices[0];let candidates=pool.filter(x=>x.type===chosenType);
+   const spaced=candidates.filter(x=>!x.concept||!lastConceptPos.has(x.concept)||pos-lastConceptPos.get(x.concept)>=3);if(spaced.length)candidates=spaced;
+   const target=desiredDifficulty(pos,total);
+   candidates.sort((a,b)=>{
+    const score=x=>{
+     let s=0;s-=Math.abs(x.difficulty-target)*.58;

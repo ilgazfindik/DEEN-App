@@ -1,0 +1,62 @@
+
+#quizView{position:relative!important}
+#deenComboCanvasOverlay{
+  position:absolute!important;
+  left:0!important;
+  right:0!important;
+  bottom:0!important;
+  z-index:2147483065!important;
+  place-items:center!important;
+  pointer-events:none!important;
+  overflow:hidden!important;
+  background:transparent!important;
+  opacity:1!important;
+}
+#deenComboCanvasOverlay.closing{animation:deen9997OverlayOut .18s ease forwards!important}
+#deenComboCanvasOverlay .deen9997-stage{
+  position:relative!important;
+  width:min(76%,315px)!important;
+  max-height:78%!important;
+  display:grid!important;
+  place-items:center!important;
+  opacity:0;
+  transform:translate3d(0,clamp(220px,36vh,360px),0) scale(.90);
+  visibility:hidden!important;
+  will-change:transform,opacity!important;
+}
+#deenComboCanvasOverlay .deen9997-stage.deen9998-ready{
+  visibility:visible!important;
+  animation:deen9998RiseFromBottom .78s cubic-bezier(.16,.92,.22,1.04) both!important;
+}
+#deenComboCanvasOverlay .deen9997-canvas{
+  display:block!important;
+  width:100%!important;
+  height:auto!important;
+  max-height:100%!important;
+  object-fit:contain!important;
+  background:transparent!important;
+  filter:drop-shadow(0 18px 28px rgba(0,0,0,.20))!important;
+}
+#deenComboCanvasOverlay .deen9997-video-source{
+  position:absolute!important;
+  width:1px!important;
+  height:1px!important;
+  opacity:0!important;
+  pointer-events:none!important;
+  left:-9999px!important;
+  top:-9999px!important;
+}
+@keyframes deen9998RiseFromBottom{
+  0%{opacity:0;transform:translate3d(0,clamp(220px,36vh,360px),0) scale(.90)}
+  58%{opacity:1;transform:translate3d(0,-16px,0) scale(1.035)}
+  78%{opacity:1;transform:translate3d(0,5px,0) scale(.995)}
+  100%{opacity:1;transform:translate3d(0,0,0) scale(1)}
+}
+@keyframes deen9997OverlayOut{to{opacity:0}}
+@media(max-width:420px){
+  #deenComboCanvasOverlay .deen9997-stage{width:min(78%,292px)!important}
+}
+@media(prefers-reduced-motion:reduce){
+  #deenComboCanvasOverlay .deen9997-stage,
+  #deenComboCanvasOverlay.closing{animation-duration:.01ms!important}
+}

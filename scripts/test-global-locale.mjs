@@ -6,17 +6,17 @@ import {TextEncoder} from 'node:util';
 import {readFileSync,writeFileSync,mkdirSync} from 'node:fs';
 import {fileURLToPath} from 'node:url';
 import {createRequire} from 'node:module';
+import {questionBank,blockText} from './lib/release-source.mjs';
 const require=createRequire(import.meta.url);
 const {JSDOM}=require(process.env.DEEN_JSDOM_MODULE||'jsdom');
 const root=fileURLToPath(new URL('../',import.meta.url)),read=p=>readFileSync(root+p,'utf8');
-const seg=n=>read('release/v9.9.3-direct/segment-'+String(n).padStart(2,'0')+'.txt');
-const base=JSON.parse(Array.from({length:7},(_,i)=>seg(i+2)).join('').replace(/^const QUESTIONS=/,'').trim().replace(/;$/,''));
+const base=questionBank();
 // Use exact first-party Chrome-captured live source entries, including explanations and real stage IDs.
 const liveSources=JSON.parse(read('assets/i18n/questions/en/runtime/source-fixture.json')).live;
 // Runtime-source fixtures from the source guards; actual game rendering still needs Chrome QA.
 const active=base.filter(q=>!q.id.startsWith('DEEN-U01-')).concat(liveSources);
 assert.equal(active.length,1484);
-const premium=seg(24).match(/<script id="deen-v998-premium-onboarding-js">([\s\S]*?)<\/script>/)[1];
+const premium=blockText('deen-v998-premium-onboarding-js');
 function fixture(stored={}){
  const dom=new JSDOM('<!doctype html><html><head></head><body><div class="phone"></div><div id="lesson"></div><div id="v5SheetTitle">Ayarlar</div><div id="v5SheetBody"></div></body></html>',{url:'https://deen.test/',runScripts:'dangerously',pretendToBeVisual:true});
  const w=dom.window;Object.defineProperty(w.crypto,'subtle',{configurable:true,value:webcrypto.subtle});w.TextEncoder=TextEncoder;for(const [k,v]of Object.entries(stored))w.localStorage.setItem(k,typeof v==='string'?v:JSON.stringify(v));
@@ -25,7 +25,7 @@ function fixture(stored={}){
  w.QUESTIONS=active;w.DEEN_BASE_QUESTIONS=base;w.__DEEN_CONTENT_MANIFEST__=JSON.parse(read('assets/i18n/content-support.json'));
  w.fetch=async url=>{const body=read(String(url).split('?')[0].replace(/^\.\//,''));return {ok:true,text:async()=>body,json:async()=>JSON.parse(body)}};;
  w.eval(read('assets/i18n/locale.js'));w.eval(read('assets/i18n/content.js'));
- w.eval(seg(66).match(/<script id="deen-v91223-arabic-fullbank-js">([\s\S]*?)<\/script>/)[1]);
+ w.eval(blockText('deen-v91223-arabic-fullbank-js'));
  w.eval(read('assets/i18n/boot.js'));w.eval(premium);return dom;
 }
 const report={kind:'DOM and logic; not Chrome',languages:{},migration:[],guards:[]};

@@ -1,10 +1,11 @@
 // Writes the retired-question list into the engine and makes every place that CHOOSES questions skip them.
 // Rendering and answering are deliberately untouched: a retired question that is still stored in a learner's saved lesson
 // plays like any other question (audioBlocked() would turn it into a "media unavailable" panel, so it is not used for this).
-// Idempotent. Run `node scripts/build-release-manifest.mjs` afterwards.
+// Edits src/features/ (the engine block and the lesson-composer blocks after it). Idempotent.
+// Run `node scripts/build-release.mjs` and `node scripts/build-release-manifest.mjs` afterwards.
 import { readFileSync, writeFileSync } from 'node:fs';
+import { blocks, engineBlockFile } from './lib/release-source.mjs';
 const root = new URL('../', import.meta.url).pathname;
-const dir = root + 'release/v9.9.3-direct/';
 const { ids } = JSON.parse(readFileSync(root + 'scripts/learn-extra/retired.json', 'utf8'));
 if (new Set(ids).size !== ids.length) throw new Error('duplicate ids in retired.json');
 
@@ -13,8 +14,7 @@ const block = `${START}window.DEEN_RETIRED_IDS=new Set(${JSON.stringify([...ids]
 const esc = (s) => s.replace(/[*/]/g, '\\$&');
 const re = new RegExp(esc(START) + '[\\s\\S]*?' + esc(END));
 
-function patch(file, fn) {
-  const p = dir + file;
+function patch(p, fn) {
   const before = readFileSync(p, 'utf8');
   const after = fn(before);
   if (after !== before) writeFileSync(p, after);
@@ -37,7 +37,8 @@ const selection = (s) => {
   total += (s.match(/deenRetired\(/g) || []).length - n0;
   return s;
 };
-patch('segment-09.txt', (s) => {
+const engine = engineBlockFile();
+patch(engine, (s) => {
   // 1) undo the earlier approach: audioBlocked() back to its original form
   s = s.replace('const audioBlocked=q=>window.DEEN_RETIRED_IDS?.has?.(q?.id)===true||(', 'const audioBlocked=q=>(');
   // 2) the list + helper, right before audioBlocked
@@ -49,5 +50,6 @@ patch('segment-09.txt', (s) => {
   }
   return selection(s);
 });
-for (const f of ['segment-10.txt', 'segment-11.txt', 'segment-12.txt', 'segment-13.txt']) patch(f, selection);
+// Every other script block that picks questions.
+for (const b of blocks()) if (b.tag === 'script' && b.path !== engine) patch(b.path, selection);
 console.log('retired ids:', ids.length, '· selection sites patched this run:', total);

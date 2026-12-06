@@ -1,984 +1,427 @@
-     if(noSameFamily.length)candidates=noSameFamily;
-    }
-
-    // KURAL 4: Son 5 soruda kullanılan tiplerden kaçın
-    if(recentTypes.length>=3){
-     const noRecent=candidates.filter(x=>!recentTypes.includes(x.type));
-     if(noRecent.length)candidates=noRecent;
-    }
-
-    // KURAL 5: Kavram spacing (aynı kavram en az 3 soru sonra)
-    const spacedConcept=candidates.filter(x=>{
-     if(!x.concept)return true;
-     if(!lastConceptPos.has(x.concept))return true;
-     return pos-lastConceptPos.get(x.concept)>=3;
-    });
-    if(spacedConcept.length)candidates=spacedConcept;
-
-    // Hedef zorluk hesapla
-    const target=desiredDifficulty(pos,total);
-
-    // Puanlama sistemi
-    candidates.sort((a,b)=>{
-     const score=x=>{
-      let s=0;
-
-      // Zorluk eşleştirme
-      s-=Math.abs(x.difficulty-target)*0.58;
-
-      // Tip çeşitliliği bonusu
-      s-=Number(typeUse[x.type]||0)*0.34;
-      if(!typeUse[x.type])s+=1.35; // İlk kullanım bonusu
-
-      // Aile çeşitliliği
-      if(last&&x.family!==last.family)s+=0.38;
-
-      // Toddler tiplerine öncelik (ilk ve son sorularda)
-      if(x.isToddlerType){
-       if(pos===0||pos===total-1)s+=0.65;
-       if(pos%3===0)s+=0.45; // Her 3. soruda toddler tipi bonusu
-      }
-
-      // Başlangıç için uygun tipler
-      if(pos===0&&['card','match','fill_blank','mcq','image_word_match','emote_choice'].includes(x.type))s+=0.45;
-
-      // Bitiş için uygun tipler (ödüllendirici)
-      if(pos>=Math.max(1,total-2)&&['scenario','puzzle_complete','sticker_reward','happy_path'].includes(x.type))s+=0.72;
-
-      // True/false'ı sonda az kullan
-      if(x.type==='true_false'&&pos>=Math.max(1,total-2))s-=0.9;
-
-      // Kavram spacing bonusu
-      if(x.concept&&lastConceptPos.has(x.concept)){
-       const gap=pos-lastConceptPos.get(x.concept);
-       const seenTypes=conceptTypes.get(x.concept)||new Set();
-       if(gap>=3&&gap<=5&&!seenTypes.has(x.type))s+=0.95;
-       if(gap<3)s-=2.2;
-      }
-
-      // Pozisyon yakınlığı (çok sapma olmasın)
-      s-=Math.abs(x.i-pos)*0.018;
-
-      return s;
-     };
-     return score(b)-score(a)||a.i-b.i;
-    });
-
-    const pick=candidates[0]||pool[0];
-    out.push(pick);
-
-    // Kullanım sayısını güncelle
-    typeUse[pick.type]=(typeUse[pick.type]||0)+1;
-
-    // Recent types güncelle (max 5)
-    recentTypes.push(pick.type);
-    if(recentTypes.length>5)recentTypes.shift();
-
-    recentFamilies.push(pick.family);
-    if(recentFamilies.length>5)recentFamilies.shift();
-
-    // Kavram tracking
-    if(pick.concept){
-     lastConceptPos.set(pick.concept,pos);
-     const set=conceptTypes.get(pick.concept)||new Set();
-     set.add(pick.type);
-     conceptTypes.set(pick.concept,set);
-    }
-
-    pool.splice(pool.indexOf(pick),1);
-   }
-
-   // Final doğrulama - hiç tekrar var mı?
-   const finalTypes=out.map(x=>x.type);
-   let hasRepeat=false;
-   for(let i=1;i<finalTypes.length;i++){
-    if(finalTypes[i]===finalTypes[i-1]){
-     hasRepeat=true;
-     console.warn('⚠️ DEEN v890: Tekrar tespit edildi, pozisyon '+i,finalTypes[i]);
-    }
-   }
-
-   return out.map(x=>x.q);
-  }
-
-  // Session hazırlama
-  function getSession(){
-   let s=null;
-   try{s=session}catch(_){try{s=window.session}catch(__){}}
-   return s;
-  }
-
-  function prepareSession(){
-   const s=getSession();
-   if(!s||!Array.isArray(s.questions)||s.questions.length<2||s.index!==0||s.__v890Planned)return false;
-
-   const before=analyze(s.questions);
-   const ordered=plan(s.questions,{final:!!s.final,review:!!s.review,macro:!!s.macroStage});
-
-   s.questions.splice(0,s.questions.length,...ordered);
-   s.__v890Planned=true;
-   s.__v862Planned=true;
-   s.__v873Planned=true;
-
-   const after=analyze(s.questions);
-   s.questionFlow={
-    version:VERSION,
-    build:BUILD,
-    before,
-    after,
-    types:s.questions.map(classify),
-    noRepeatGuarantee:!after.immediateRepeats
-   };
-
-   lastPlan={
-    stage:s.stage?.id||'',
-    lessonNo:s.lessonNo||null,
-    final:!!s.final,
-    review:!!s.review,
-    before,
-    after,
-    types:[...s.questionFlow.types],
-    noRepeatStreak:after.immediateRepeats===0?'✅PASS':'❌FAIL',
-    at:Date.now()
-   };
-
-   plans++;
-
-   try{
-    document.documentElement.dataset.deenQuestionFlow='toddler-safe';
-    document.dispatchEvent(new CustomEvent('deen:flow:toddler-planned',{
-     detail:{version:VERSION,...lastPlan}
-    }));
-   }catch(_){}
-
-   return true;
-  }
-
-  // Session planning is a pre-render lifecycle consumer; renderQuestion ownership stays with Runtime Arbiter.
-  let lifecycleInstalled=false;
-  function onQuestionRendering(){prepareSession()}
-  function install(){
-   if(!lifecycleInstalled){
-    document.addEventListener('deen:question-rendering',onQuestionRendering);
-    lifecycleInstalled=true;
-   }
-   document.documentElement.dataset.deenToddlerEngine='ready';
-   return true;
-  }
-
-  // Otomatik yükleme
-  [0,120,420,1000,2200].forEach(ms=>setTimeout(install,ms));
-
-  // Public API
-  window.DEEN_TODDLER_DOPAMINE_ENGINE={
-   version:VERSION,
-   build:BUILD,
-   types:Object.keys(TODDLER_TYPES),
-   typeNames:TODDLER_TYPES,
-   classify,
-   plan,
-   analyze,
-   prepareSession,
-   install,
-   check:()=>({
-    version:VERSION,
-    build:BUILD,
-    ready:document.documentElement.dataset.deenToddlerEngine==='ready',
-    plans,
-    lastPlan,
-    guarantee:'NO_IMMEDIATE_REPEATS',
-    newTypes:window.DEEN_TODDLER_DOPAMINE_ENGINE?.types||[]
-   })
-  };
- })();
-</script>
-
-<!-- DEEN v8.9.1 — Toddler Interactive UI -->
-<script id="deen-v891-toddler-ui-runtime">
-(function runtime(){
-  if(window.__deenV891ToddlerUI)return;window.__deenV891ToddlerUI=true;
-  const VERSION='8.9.1-TODDLER-UI',BUILD='891toddler1';
-
-  // Confetti efekti - başarı ödülü
-  function spawnConfetti(x,y){
-   const container=document.createElement('div');
-   container.style.cssText='position:fixed;left:0;top:0;width:100%;height:100%;pointer-events:none;z-index:9999;overflow:hidden;';
-   document.body.appendChild(container);
-
-   const colors=['#FF6B6B','#4ECDC4','#FFE66D','#95E1D3','#F38181'];
-   const emojis=['⭐','🌟','✨','🎉','🎊','💫','🔥','❤️'];
-
-   for(let i=0;i<30;i++){
-    const conf=document.createElement('div');
-    conf.textContent=emojis[Math.floor(Math.random()*emojis.length)];
-    conf.style.cssText=`
-     position:absolute;
-     left:${x}%;
-     top:${y}%;
-     font-size:${Math.random()*20+15}px;
-     color:${colors[Math.floor(Math.random()*colors.length)]};
-     pointer-events:none;
-     animation:confetti-fly ${1+Math.random()}s ease-out forwards;
-    `;
-    container.appendChild(conf);
-   }
-
-   setTimeout(()=>container.remove(),2000);
-  }
-
-  // Ses efekti çalma
-  function playSound(type){
-   const audioContext=new (window.AudioContext||window.webkitAudioContext)();
-   const oscillator=audioContext.createOscillator();
-   const gainNode=audioContext.createGain();
-
-   oscillator.connect(gainNode);
-   gainNode.connect(audioContext.destination);
-
-   switch(type){
-    case 'success':
-     oscillator.frequency.setValueAtTime(523.25,audioContext.currentTime);
-     oscillator.frequency.setValueAtTime(659.25,audioContext.currentTime+0.1);
-     oscillator.frequency.setValueAtTime(783.99,audioContext.currentTime+0.2);
-     gainNode.gain.setValueAtTime(0.3,audioContext.currentTime);
-     gainNode.gain.exponentialRampToValueAtTime(0.01,audioContext.currentTime+0.4);
-     oscillator.start(audioContext.currentTime);
-     oscillator.stop(audioContext.currentTime+0.4);
-     break;
-    case 'correct':
-     oscillator.frequency.setValueAtTime(523.25,audioContext.currentTime);
-     oscillator.frequency.setValueAtTime(783.99,audioContext.currentTime+0.15);
-     gainNode.gain.setValueAtTime(0.3,audioContext.currentTime);
-     gainNode.gain.exponentialRampToValueAtTime(0.01,audioContext.currentTime+0.3);
-     oscillator.start(audioContext.currentTime);
-     oscillator.stop(audioContext.currentTime+0.3);
-     break;
-    case 'wrong':
-     oscillator.frequency.setValueAtTime(196,audioContext.currentTime);
-     oscillator.frequency.setValueAtTime(164.81,audioContext.currentTime+0.2);
-     gainNode.gain.setValueAtTime(0.2,audioContext.currentTime);
-     gainNode.gain.exponentialRampToValueAtTime(0.01,audioContext.currentTime+0.3);
-     oscillator.start(audioContext.currentTime);
-     oscillator.stop(audioContext.currentTime+0.3);
-     break;
-    case 'pop':
-     oscillator.frequency.setValueAtTime(880,audioContext.currentTime);
-     gainNode.gain.setValueAtTime(0.15,audioContext.currentTime);
-     gainNode.gain.exponentialRampToValueAtTime(0.01,audioContext.currentTime+0.1);
-     oscillator.start(audioContext.currentTime);
-     oscillator.stop(audioContext.currentTime+0.1);
-     break;
-   }
-  }
-
-  // Resim-Kelime Eşleştirme UI
-  function renderImageWordMatch(q,renderCb){
-   const container=document.createElement('div');
-   container.className='toddler-image-word-match';
-   container.style.cssText='display:flex;flex-direction:column;gap:20px;padding:20px;max-width:500px;margin:0 auto;';
-
-   const imagesDiv=document.createElement('div');
-   imagesDiv.style.cssText='display:grid;grid-template-columns:repeat(2,1fr);gap:15px;';
-
-   const wordsDiv=document.createElement('div');
-   wordsDiv.style.cssText='display:flex;flex-direction:column;gap:10px;';
-
-   let selectedImage=null;
-   let matchedCount=0;
-   const totalPairs=q.pairs?.length||4;
-
-   q.pairs.forEach((pair,idx)=>{
-    const imgBtn=document.createElement('button');
-    imgBtn.innerHTML=`<img src="${pair.image}" style="width:100%;height:120px;object-fit:cover;border-radius:15px;border:4px solid #ddd;" alt="">`;
-    imgBtn.style.cssText='cursor:pointer;transition:transform 0.2s,border-color 0.2s;min-height:120px;';
-    imgBtn.onclick=()=>{
-     if(selectedImage){
-      if(selectedImage===idx){
-       imgBtn.style.borderColor='#ddd';
-       selectedImage=null;
-      }else{
-       // Eşleşme kontrolü
-       if(q.pairs[selectedImage].word===q.pairs[idx].word){
-        imgBtn.style.borderColor='#4ECDC4';
-        document.querySelector(`[data-img-idx="${selectedImage}"]`).style.borderColor='#4ECDC4';
-        playSound('correct');
-        spawnConfetti(50,50);
-        matchedCount++;
-        if(matchedCount===totalPairs){
-         setTimeout(()=>renderCb(true),500);
-        }
-       }else{
-        playSound('wrong');
-        imgBtn.style.borderColor='#FF6B6B';
-        setTimeout(()=>{
-         imgBtn.style.borderColor='#ddd';
-         document.querySelector(`[data-img-idx="${selectedImage}"]`).style.borderColor='#ddd';
-        },500);
-       }
-       selectedImage=null;
-      }
-     }else{
-      selectedImage=idx;
-      imgBtn.style.borderColor='#FFE66D';
-      playSound('pop');
-     }
-    };
-    imgBtn.dataset.imgIdx=idx;
-    imagesDiv.appendChild(imgBtn);
-   });
-
-   // Kelime butonları karıştır
-   const shuffledWords=shuffle(q.pairs);
-   shuffledWords.forEach((pair,idx)=>{
-    const wordBtn=document.createElement('button');
-    wordBtn.textContent=pair.word;
-    wordBtn.style.cssText='padding:15px 20px;font-size:18px;border-radius:12px;border:3px solid #ddd;background:#fff;cursor:pointer;transition:all 0.2s;min-height:60px;';
-    wordBtn.onmouseover=()=>wordBtn.style.transform='scale(1.02)';
-    wordBtn.onmouseout=()=>wordBtn.style.transform='scale(1)';
-    wordsDiv.appendChild(wordBtn);
-   });
-
-   container.appendChild(imagesDiv);
-   container.appendChild(wordsDiv);
-
-   return container;
-  }
-
-  // Renk-Şekil Sıralama UI
-  function renderColorShapeSort(q,renderCb){
-   const container=document.createElement('div');
-   container.style.cssText='display:flex;flex-direction:column;align-items:center;gap:20px;padding:20px;';
-
-   const instruction=document.createElement('div');
-   instruction.textContent=q.instruction||'Renkleri sırala!';
-   instruction.style.cssText='font-size:24px;font-weight:bold;color:#07151c;text-align:center;';
-   container.appendChild(instruction);
-
-   const dropZone=document.createElement('div');
-   dropZone.style.cssText='display:flex;gap:10px;padding:20px;background:#f0f4f8;border-radius:20px;min-height:100px;align-items:center;';
-
-   const shapes=[...q.shapes||[]];
-   const correctOrder=q.correct_order||shapes.map((_,i)=>i);
-   let placedShapes=[];
-
-   shapes.forEach((shape,idx)=>{
-    const shapeEl=document.createElement('div');
-    shapeEl.draggable=true;
-    shapeEl.style.cssText=`
-     width:80px;height:80px;
-     background:${shape.color};
-     border-radius:${shape.type==='circle'?'50%':shape.type==='square'?'15px':'50% 0 50% 0'};
-     cursor:grab;
-     transition:transform 0.2s;
-     box-shadow:0 4px 8px rgba(0,0,0,0.2);
-    `;
-    shapeEl.onDragStart=(e)=>{
-     e.dataTransfer.setData('text/plain',idx.toString());
-     playSound('pop');
-    };
-    shapeEl.onclick=()=>{
-     dropZone.appendChild(shapeEl);
-     placedShapes.push(idx);
-     checkCompletion();
-    };
-    container.appendChild(shapeEl);
-   });
-
-   function checkCompletion(){
-    if(placedShapes.length===shapes.length){
-     const isCorrect=JSON.stringify(placedShapes)===JSON.stringify(correctOrder);
-     if(isCorrect){
-      playSound('success');
-      spawnConfetti(50,50);
-      setTimeout(()=>renderCb(true),500);
-     }else{
-      playSound('wrong');
-      setTimeout(()=>{
-       placedShapes=[];
-       // Reset shapes
-      },500);
-     }
-    }
-   }
-
-   container.appendChild(dropZone);
-   return container;
-  }
-
-  // Puzzle Tamamlama UI
-  function renderPuzzleComplete(q,renderCb){
-   const container=document.createElement('div');
-   container.style.cssText='display:flex;flex-direction:column;align-items:center;gap:20px;padding:20px;';
-
-   const puzzleImage=document.createElement('div');
-   puzzleImage.style.cssText=`
-    width:300px;height:300px;
-    background-image:url('${q.image}');
-    background-size:300px 300px;
-    border-radius:20px;
-    border:4px solid #4ECDC4;
-    display:grid;
-    grid-template-columns:repeat(${q.gridSize||3},1fr);
-    grid-template-rows:repeat(${q.gridSize||3},1fr);
-    gap:2px;
-   `;
-
-   const pieces=[];
-   for(let i=0;i<(q.gridSize||3)*(q.gridSize||3);i++){
-    pieces.push(i);
-   }
-   pieces.splice(0,pieces.length,...shuffle(pieces));
-
-   pieces.forEach((pieceIdx,posIdx)=>{
-    const piece=document.createElement('div');
-    piece.style.cssText=`
-     width:calc(300px / ${q.gridSize||3});
-     height:calc(300px / ${q.gridSize||3});
-     background-image:url('${q.image}');
-     background-size:300px 300px;
-     background-position:${-(pieceIdx%(q.gridSize||3))*(300/(q.gridSize||3))}px ${-Math.floor(pieceIdx/(q.gridSize||3))*(300/(q.gridSize||3))}px;
-     cursor:pointer;
-     transition:transform 0.2s;
-    `;
-    piece.onclick=()=>{
-     playSound('pop');
-     // Puzzle mantığı buraya
-    };
-    puzzleImage.appendChild(piece);
-   });
-
-   container.appendChild(puzzleImage);
-   return container;
-  }
-
-  // Dinle ve İşaretle UI
-  function renderListenPoint(q,renderCb){
-   const container=document.createElement('div');
-   container.style.cssText='display:flex;flex-direction:column;align-items:center;gap:20px;padding:20px;';
-
-   const audioBtn=document.createElement('button');
-   audioBtn.innerHTML='🔊 Dinle';
-   audioBtn.style.cssText='padding:20px 40px;font-size:24px;border-radius:50px;background:#4ECDC4;color:#fff;border:none;cursor:pointer;box-shadow:0 4px 12px rgba(78,205,196,0.4);transition:transform 0.2s;';
-   audioBtn.onclick=()=>{
-    if(q.audioSrc){
-     const audio=new Audio(q.audioSrc);
-     audio.play();
-     playSound('pop');
-    }
-   };
-   container.appendChild(audioBtn);
-
-   const optionsDiv=document.createElement('div');
-   optionsDiv.style.cssText='display:grid;grid-template-columns:repeat(2,1fr);gap:15px;';
-
-   q.options.forEach((opt,idx)=>{
-    const btn=document.createElement('button');
-    btn.innerHTML=`<img src="${opt.image}" style="width:100%;height:120px;object-fit:cover;border-radius:15px;" alt="">`;
-    btn.style.cssText='cursor:pointer;transition:transform 0.2s;min-height:120px;border:4px solid #ddd;border-radius:15px;';
-    btn.onclick=()=>{
-     if(idx===q.correctIndex){
-      btn.style.borderColor='#4ECDC4';
-      playSound('success');
-      spawnConfetti(50,50);
-      setTimeout(()=>renderCb(true),500);
-     }else{
-      btn.style.borderColor='#FF6B6B';
-      playSound('wrong');
-      setTimeout(()=>btn.style.borderColor='#ddd',500);
-     }
-    };
-    optionsDiv.appendChild(btn);
-   });
-
-   container.appendChild(optionsDiv);
-   return container;
-  }
-
-  // Doğru Yol Seç UI (Happy Path)
-  function renderHappyPath(q,renderCb){
-   const container=document.createElement('div');
-   container.style.cssText='display:flex;flex-direction:column;align-items:center;gap:20px;padding:20px;';
-
-   const pathContainer=document.createElement('div');
-   pathContainer.style.cssText='position:relative;width:300px;height:400px;background:#f0f4f8;border-radius:20px;overflow:hidden;';
-
-   // Yol çizgisi
-   const pathLine=document.createElement('div');
-   pathLine.style.cssText='position:absolute;left:50%;top:0;width:4px;height:100%;background:#ddd;transform:translateX(-50%);';
-   pathContainer.appendChild(pathLine);
-
-   // Seçenekler
-   q.pathOptions.forEach((opt,idx)=>{
-    const optionBtn=document.createElement('button');
-    optionBtn.textContent=opt.text;
-    optionBtn.style.cssText=`
-     position:absolute;
-     left:${opt.isCorrect?'50%':(idx%2===0?'20%':'80%')}%;
-     top:${20+idx*20}%;
-     transform:translateX(-50%);
-     padding:15px 25px;
-     font-size:18px;
-     border-radius:15px;
-     border:3px solid ${opt.isCorrect?'#4ECDC4':'#ddd'};
-     background:#fff;
-     cursor:pointer;
-     transition:all 0.2s;
-    `;
-    optionBtn.onclick=()=>{
-     if(opt.isCorrect){
-      optionBtn.style.background='#4ECDC4';
-      optionBtn.style.color='#fff';
-      playSound('success');
-      spawnConfetti(50,50);
-      setTimeout(()=>renderCb(true),500);
-     }else{
-      optionBtn.style.background='#FF6B6B';
-      optionBtn.style.color='#fff';
-      playSound('wrong');
-      setTimeout(()=>{
-       optionBtn.style.background='#fff';
-       optionBtn.style.color='#07151c';
-      },500);
-     }
-    };
-    pathContainer.appendChild(optionBtn);
-   });
-
-   container.appendChild(pathContainer);
-   return container;
-  }
-
-  // Çıkart Toplama UI (Sticker Reward)
-  function renderStickerReward(q,renderCb){
-   const container=document.createElement('div');
-   container.style.cssText='display:flex;flex-direction:column;align-items:center;gap:20px;padding:20px;';
-
-   const stickerBook=document.createElement('div');
-   stickerBook.style.cssText='display:grid;grid-template-columns:repeat(3,1fr);gap:10px;padding:20px;background:#fff;border-radius:20px;box-shadow:0 4px 12px rgba(0,0,0,0.1);';
-
-   const stickers=q.stickers||['⭐','🌟','🎉','🎊','💫','🔥','❤️','🎈','🍭'];
-   const collected=new Set();
-
-   stickers.forEach((sticker,idx)=>{
-    const stickerEl=document.createElement('div');
-    stickerEl.textContent=sticker;
-    stickerEl.style.cssText=`
-     font-size:40px;
-     text-align:center;
-     padding:15px;
-     border-radius:15px;
-     background:${collected.has(idx)?'#FFE66D':'#f0f4f8'};
-     cursor:pointer;
-     transition:transform 0.2s;
-    `;
-    stickerEl.onclick=()=>{
-     if(!collected.has(idx)){
-      collected.add(idx);
-      stickerEl.style.background='#FFE66D';
-      stickerEl.style.transform='scale(1.2)';
-      playSound('pop');
-      if(collected.size===stickers.length){
-       playSound('success');
-       spawnConfetti(50,50);
-       setTimeout(()=>renderCb(true),500);
-      }
-     }
-    };
-    stickerBook.appendChild(stickerEl);
-   });
-
-   container.appendChild(stickerBook);
-   return container;
-  }
-
-  // Emoji ile Cevap UI
-  function renderEmoteChoice(q,renderCb){
-   const container=document.createElement('div');
-   container.style.cssText='display:flex;flex-direction:column;align-items:center;gap:20px;padding:20px;';
-
-   const questionText=document.createElement('div');
-   questionText.textContent=q.question;
-   questionText.style.cssText='font-size:24px;text-align:center;color:#07151c;';
-   container.appendChild(questionText);
-
-   const emotesDiv=document.createElement('div');
-   emotesDiv.style.cssText='display:flex;gap:15px;flex-wrap:wrap;justify-content:center;';
-
-   q.emotes.forEach((emote,idx)=>{
-    const emoteBtn=document.createElement('button');
-    emoteBtn.textContent=emote.emoji;
-    emoteBtn.style.cssText='font-size:50px;padding:20px;border-radius:50%;border:4px solid #ddd;background:#fff;cursor:pointer;transition:transform 0.2s;';
-    emoteBtn.onclick=()=>{
-     if(emote.isCorrect){
-      emoteBtn.style.borderColor='#4ECDC4';
-      emoteBtn.style.background='#E8F8F5';
-      playSound('success');
-      spawnConfetti(50,50);
-      setTimeout(()=>renderCb(true),500);
-     }else{
-      emoteBtn.style.borderColor='#FF6B6B';
-      emoteBtn.style.background='#FDEDEC';
-      playSound('wrong');
-      setTimeout(()=>{
-       emoteBtn.style.borderColor='#ddd';
-       emoteBtn.style.background='#fff';
-      },500);
-     }
-    };
-    emotesDiv.appendChild(emoteBtn);
-   });
-
-   container.appendChild(emotesDiv);
-   return container;
-  }
-
-  // Sürükle-Yerleştir UI
-  function renderDragDropPlace(q,renderCb){
-   const container=document.createElement('div');
-   container.style.cssText='display:flex;flex-direction:column;gap:20px;padding:20px;';
-
-   const sourceDiv=document.createElement('div');
-   sourceDiv.style.cssText='display:flex;gap:15px;padding:20px;background:#f0f4f8;border-radius:15px;justify-content:center;flex-wrap:wrap;';
-
-   const targetDiv=document.createElement('div');
-   targetDiv.style.cssText='display:flex;gap:15px;padding:20px;background:#E8F8F5;border-radius:15px;justify-content:center;flex-wrap:wrap;min-height:80px;';
-
-   const items=[...q.items||[]];
-   const placedItems=[];
-
-   items.forEach((item,idx)=>{
-    const itemEl=document.createElement('div');
-    itemEl.draggable=true;
-    itemEl.textContent=item.text||item.emoji;
-    itemEl.style.cssText='padding:15px 20px;font-size:20px;border-radius:12px;background:#fff;border:3px solid #4ECDC4;cursor:grab;user-select:none;';
-    itemEl.onDragStart=(e)=>{
-     e.dataTransfer.setData('text/plain',idx.toString());
-     playSound('pop');
-    };
-    sourceDiv.appendChild(itemEl);
-   });
-
-   targetDiv.ondragover=(e)=>e.preventDefault();
-   targetDiv.ondrop=(e)=>{
-    e.preventDefault();
-    const idx=parseInt(e.dataTransfer.getData('text/plain'));
-    const item=items[idx];
-
-    if(q.correctPlacement.includes(item)){
-     const placedEl=document.createElement('div');
-     placedEl.textContent=item.text||item.emoji;
-     placedEl.style.cssText='padding:15px 20px;font-size:20px;border-radius:12px;background:#fff;border:3px solid #4ECDC4;';
-     targetDiv.appendChild(placedEl);
-     placedItems.push(item);
-     playSound('correct');
-
-     if(placedItems.length===q.correctPlacement.length){
-      playSound('success');
-      spawnConfetti(50,50);
-      setTimeout(()=>renderCb(true),500);
-     }
-    }else{
-     playSound('wrong');
-    }
-   };
-
-   container.appendChild(sourceDiv);
-   container.appendChild(targetDiv);
-   return container;
-  }
-
-  // Render fonksiyonlarını kaydet
-  window.DEEN_TODDLER_UI_RENDERERS={
-   image_word_match:renderImageWordMatch,
-   color_shape_sort:renderColorShapeSort,
-   puzzle_complete:renderPuzzleComplete,
-   listen_point:renderListenPoint,
-   happy_path:renderHappyPath,
-   sticker_reward:renderStickerReward,
-   emote_choice:renderEmoteChoice,
-   drag_drop_place:renderDragDropPlace
-  };
-
-  // renderQuestion is always called without a question argument in the active app.
-  // Keep these renderers as an explicit API without post-wrapping the authoritative render owner.
-  function install(){
-   document.documentElement.dataset.deenToddlerUI='ready';
-   return true;
-  }
-
-  // Otomatik yükleme
-  [0,150,500,1200,2500].forEach(ms=>setTimeout(install,ms));
-
-  // Public API
-  window.DEEN_TODDLER_INTERACTIVE_UI={
-   version:VERSION,
-   build:BUILD,
-   install,
-   playSound,
-   spawnConfetti,
-   renderers:Object.keys(window.DEEN_TODDLER_UI_RENDERERS||{}),
-   check:()=>({
-    version:VERSION,
-    build:BUILD,
-    ready:document.documentElement.dataset.deenToddlerUI==='ready',
-    renderers:Object.keys(window.DEEN_TODDLER_UI_RENDERERS||{})
-   })
-  };
- })();
-</script>
-<!-- DEEN v9.0.0 — U01-S01 Turkish Pilot -->
-<script id="deen-v900-u01-s01-pilot">(function runtime(items){
-  if(window.__deenV900U01S01Pilot)return;window.__deenV900U01S01Pilot=true;
-  const VERSION='9.0.0-U01-S01-PILOT',BUILD='900pilot1',TARGET='U01-S01';
-  const clone=v=>JSON.parse(JSON.stringify(v));
-  let installs=0,lastAudit=null;
-
-  function bank(){
-   try{if(Array.isArray(QUESTIONS))return QUESTIONS}catch(_){}
-   return Array.isArray(window.QUESTIONS)?window.QUESTIONS:null;
-  }
-  function install(){
-   const questions=bank();if(!questions)return false;
-   for(let i=questions.length-1;i>=0;i--)if(String(questions[i]?.stage_id||'')===TARGET)questions.splice(i,1);
-   questions.push(...items.map(clone));
-   try{
-    const stage=STAGES.find(x=>x.id===TARGET);
-    if(stage)stage.meta='Başlangıç · 12 soru · yaklaşık 5 dk';
-   }catch(_){}
-   installs++;lastAudit=audit();
-   document.documentElement.dataset.deenU01S01Pilot=lastAudit.pass?'ready':'check';
-   return lastAudit.pass;
-  }
-  function pilotQuestions(){
-   return (bank()||[]).filter(q=>q.stage_id===TARGET).sort((a,b)=>Number(a.pilot_order)-Number(b.pilot_order));
-  }
-  function audit(){
-   const qs=pilotQuestions(),ids=new Set(qs.map(q=>q.id)),counts={};
-   qs.forEach(q=>counts[q.activity_type]=(counts[q.activity_type]||0)+1);
-   const issues=[];
-   if(qs.length!==12)issues.push('question_count');
-   if(ids.size!==qs.length)issues.push('duplicate_id');
-   if(Object.keys(counts).length!==6)issues.push('format_count');
-   if(counts.multiple_choice)issues.push('abcd_present');
-   qs.forEach(q=>{
-    if(!q.question_tr||!q.explanation_tr)issues.push(q.id+':missing_copy');
-    if(q.religious_release_ready!==false)issues.push(q.id+':release_flag');
-    if(!Array.isArray(q.source_urls)||!q.source_urls.length)issues.push(q.id+':source');
-    if(['card_choice','scenario','odd_one_out','true_false','fill_blank'].includes(q.activity_type)){
-     if(!Array.isArray(q.options_tr)||!q.options_tr.includes(q.correct_answer))issues.push(q.id+':answer');
-    }
-    if(q.activity_type==='matching'&&(!Array.isArray(q.pairs)||q.pairs.length<2))issues.push(q.id+':pairs');
-   });
-   return {target:TARGET,total:qs.length,counts,uniqueFormats:Object.keys(counts).length,abcdCount:counts.multiple_choice||0,issues,pass:issues.length===0};
-  }
-
-  const previousChoose=typeof chooseQuestions==='function'?chooseQuestions:null;
-  const choose=function(id){return id===TARGET?pilotQuestions():previousChoose?.(id)||[]};
-  try{window.chooseQuestions=choose;chooseQuestions=choose}catch(_){window.chooseQuestions=choose}
-
-  const previousStart=typeof startStage==='function'?startStage:null;
-  const start=function(id){
-   if(id!==TARGET)return previousStart?.(id);
-   install();
-   const st=STAGES.find(x=>x.id===id);if(!st)return;
-   if(!state.premium&&state.energy<st.energy){showEnergy();return}
-   const originalQs=pilotQuestions();const qs=window.DEEN_APP_LOCALE?.get?.()==='ar'?window.DEEN_ARABIC_PILOT?.translateBatch?.(originalQs):originalQs;if(!qs)return;if(qs.length!==12){console.error('DEEN pilot question pool invalid',audit());return}
-   if(!state.premium)state.energy-=st.energy;
-   session={stage:st,questions:qs,index:0,correct:0,combo:0,bestCombo:0,__v900Pilot:true,__v862Planned:true,__v873Planned:true,__v890Planned:true};
-   const lesson=document.getElementById('lesson');if(!lesson)return;
-   lesson.classList.add('active');document.getElementById('quizView').style.display='flex';
-   resetResultView(false);setLessonStatus(false);
-   try{saveState()}catch(_){}try{updateUI()}catch(err){console.error('DEEN pilot updateUI',err)}
-   renderQuestion();
-  };
-  try{window.startStage=start;startStage=start}catch(_){window.startStage=start}
-
-  install();[120,420,1000,2300].forEach(ms=>setTimeout(install,ms));
-  window.DEEN_U01_S01_PILOT={version:VERSION,build:BUILD,target:TARGET,install,questions:()=>clone(pilotQuestions()),audit,check:()=>({version:VERSION,build:BUILD,installs,...audit()})};
-  try{document.dispatchEvent(new CustomEvent('deen:pilot:installed',{detail:{version:VERSION,build:BUILD,target:TARGET,...lastAudit}}))}catch(_){}
- })([{"world":"foundations","unit":"islam_nedir","stage_id":"U01-S01","stage_title":"İslam'la Tanış","difficulty":"easy","madhhab_scope":"universal","verification_status":"needs_review","source_audit_status":"pilot_rewrite_needs_expert_review","source_release_ready":false,"religious_release_ready":false,"audit_version":"u01_s01_pilot_v1","terminology_note":"Başlangıç düzeyindeki ortak çerçeveyi kullanır; mezhep ayrıntısı öğretmez.","id":"DEEN-U01-S01-P01","pilot_order":1,"type":"card","question_type":"card","activity_type":"card_choice","concept_id":"islam_meaning","topic":"İslam'a giriş","cognitive_level":"recognition","question_tr":"İslam denince merkezde hangi fikir vardır?","options_tr":["Allah'a yönelmek ve O'nun rehberliğini benimsemek","Yalnızca belli bir kültüre ait olmak","Sadece geçmiş olayları öğrenmek","Yalnızca bazı kelimeleri ezberlemek"],"correct_answer":"Allah'a yönelmek ve O'nun rehberliğini benimsemek","explanation_tr":"İslam, Allah'a yönelmeyi ve O'nun rehberliğini hayatın içinde benimsemeyi öğretir.","source_reference":"Kur'an 2:112; Diyanet Hadislerle İslam, Cilt 1, s.363; REQUIRES_EXPERT_VERIFICATION","source_urls":["https://kuran.diyanet.gov.tr/tefsir/Bakara-suresi/119/112-ayet-tefsiri"],"source_evidence_note":"İslam ve teslimiyet kavramının temel çerçevesini destekler.","tags":["v9-pilot","u01","s01","card_choice","islam_meaning"]},{"world":"foundations","unit":"islam_nedir","stage_id":"U01-S01","stage_title":"İslam'la Tanış","difficulty":"easy","madhhab_scope":"universal","verification_status":"needs_review","source_audit_status":"pilot_rewrite_needs_expert_review","source_release_ready":false,"religious_release_ready":false,"audit_version":"u01_s01_pilot_v1","terminology_note":"Başlangıç düzeyindeki ortak çerçeveyi kullanır; mezhep ayrıntısı öğretmez.","id":"DEEN-U01-S01-P02","pilot_order":2,"type":"match","question_type":"match","activity_type":"matching","concept_id":"core_concepts","topic":"Temel kavramlar","cognitive_level":"recognition","question_tr":"Üç temel kavramı doğru açıklamayla eşleştir.","pairs":[{"left":"İman","right":"Kalben inanmak ve kabul etmek"},{"left":"İbadet","right":"Allah'a kulluk etmek"},{"left":"Ahlak","right":"Davranış ve tutumlar"}],"explanation_tr":"İman, ibadet ve ahlak farklı kavramlardır; birlikte anlamlı bir yaşam çerçevesi oluştururlar.","source_reference":"Diyanet Hadislerle İslam, Cilt 1, s.363; Kur'an 2:177; REQUIRES_EXPERT_VERIFICATION","source_urls":["https://kuran.diyanet.gov.tr/tefsir/Bakara-suresi/184/177-ayet-tefsiri"],"source_evidence_note":"İman, kulluk ve davranış boyutlarının birlikte ele alınmasını destekler.","tags":["v9-pilot","u01","s01","matching","core_concepts"]},{"world":"foundations","unit":"islam_nedir","stage_id":"U01-S01","stage_title":"İslam'la Tanış","difficulty":"easy","madhhab_scope":"universal","verification_status":"needs_review","source_audit_status":"pilot_rewrite_needs_expert_review","source_release_ready":false,"religious_release_ready":false,"audit_version":"u01_s01_pilot_v1","terminology_note":"Başlangıç düzeyindeki ortak çerçeveyi kullanır; mezhep ayrıntısı öğretmez.","id":"DEEN-U01-S01-P03","pilot_order":3,"type":"true_false","question_type":"true_false","activity_type":"true_false","concept_id":"muslim_identity","topic":"Müslüman kimliği","cognitive_level":"recognition","question_tr":"Müslüman olmak için belirli bir ülkede doğmak gerekir.","options_tr":["Doğru","Yanlış"],"correct_answer":"Yanlış","explanation_tr":"Müslüman kimliği ülkeye, dile veya millete değil; İslam’ı benimsemeye dayanır.","source_reference":"Kur'an 22:78; 49:13; 34:28; REQUIRES_EXPERT_VERIFICATION","source_urls":["https://kuran.diyanet.gov.tr/mushaf/meal-2/hucurat-suresi-49/ayet-13/diyanet-isleri-baskanligi-meali-1"],"source_evidence_note":"İnsanların farklı topluluklardan oluştuğunu ve dinî kimliğin milliyete indirgenemeyeceğini destekler.","tags":["v9-pilot","u01","s01","true_false","muslim_identity"]},{"world":"foundations","unit":"islam_nedir","stage_id":"U01-S01","stage_title":"İslam'la Tanış","difficulty":"easy","madhhab_scope":"universal","verification_status":"needs_review","source_audit_status":"pilot_rewrite_needs_expert_review","source_release_ready":false,"religious_release_ready":false,"audit_version":"u01_s01_pilot_v1","terminology_note":"Başlangıç düzeyindeki ortak çerçeveyi kullanır; mezhep ayrıntısı öğretmez.","id":"DEEN-U01-S01-P04","pilot_order":4,"type":"fill_blank","question_type":"fill_blank","activity_type":"fill_blank","concept_id":"islam_meaning","topic":"İslam'a giriş","cognitive_level":"recall","question_tr":"Boşluğu tamamla: İslam’ın temelinde Allah’a ___ olmak vardır.","options_tr":["teslim","uzak","kayıtsız","yabancı"],"correct_answer":"teslim","explanation_tr":"Buradaki 'teslim olmak', Allah'a yönelmek ve O'nun rehberliğini benimsemek anlamında kullanılır.","source_reference":"Kur'an 2:112; Diyanet Hadislerle İslam, Cilt 1, s.363; REQUIRES_EXPERT_VERIFICATION","source_urls":["https://kuran.diyanet.gov.tr/tefsir/Bakara-suresi/119/112-ayet-tefsiri"],"source_evidence_note":"İslam ve teslimiyet kavramının temel bağlantısını destekler.","tags":["v9-pilot","u01","s01","fill_blank","islam_meaning"]},{"world":"foundations","unit":"islam_nedir","stage_id":"U01-S01","stage_title":"İslam'la Tanış","difficulty":"medium","madhhab_scope":"universal","verification_status":"needs_review","source_audit_status":"pilot_rewrite_needs_expert_review","source_release_ready":false,"religious_release_ready":false,"audit_version":"u01_s01_pilot_v1","terminology_note":"Başlangıç düzeyindeki ortak çerçeveyi kullanır; mezhep ayrıntısı öğretmez.","id":"DEEN-U01-S01-P05","pilot_order":5,"type":"scenario","question_type":"scenario","activity_type":"scenario","concept_id":"muslim_identity","topic":"Müslüman kimliği","cognitive_level":"application","question_tr":"Bir arkadaşın “İslam yalnızca tek bir ülkenin dinidir.” diyor. En iyi cevap hangisi?","options_tr":["Hayır; farklı ülkelerden ve kültürlerden insanlar Müslüman olabilir.","Evet; yalnızca aynı dili konuşanlar Müslüman olabilir.","Evet; doğduğun ülke inancını kesin olarak belirler.","Bunu öğrenmeye gerek yok; hiçbir önemi yoktur."],"correct_answer":"Hayır; farklı ülkelerden ve kültürlerden insanlar Müslüman olabilir.","explanation_tr":"İslam belirli bir millet veya coğrafyayla sınırlı değildir.","source_reference":"Kur'an 49:13; 34:28; REQUIRES_EXPERT_VERIFICATION","source_urls":["https://kuran.diyanet.gov.tr/mushaf/meal-2/hucurat-suresi-49/ayet-13/diyanet-isleri-baskanligi-meali-1"],"source_evidence_note":"Evrensellik ve farklı toplulukların varlığına ilişkin temel çerçeveyi destekler.","tags":["v9-pilot","u01","s01","scenario","muslim_identity"]},{"world":"foundations","unit":"islam_nedir","stage_id":"U01-S01","stage_title":"İslam'la Tanış","difficulty":"easy","madhhab_scope":"universal","verification_status":"needs_review","source_audit_status":"pilot_rewrite_needs_expert_review","source_release_ready":false,"religious_release_ready":false,"audit_version":"u01_s01_pilot_v1","terminology_note":"Başlangıç düzeyindeki ortak çerçeveyi kullanır; mezhep ayrıntısı öğretmez.","id":"DEEN-U01-S01-P06","pilot_order":6,"type":"odd_one_out","question_type":"odd_one_out","activity_type":"odd_one_out","concept_id":"core_concepts","topic":"Temel kavramlar","cognitive_level":"recognition","question_tr":"Üçü bu dersin temel kavramlarından. Hangisi bu gruba ait değil?","options_tr":["İman","İbadet","Ahlak","Milliyet"],"correct_answer":"Milliyet","explanation_tr":"Bu derste iman, ibadet ve ahlakın ilişkisini öğreniyoruz. Milliyet bu üçlü kavram grubunun parçası değildir.","source_reference":"Diyanet Hadislerle İslam, Cilt 1, s.363; Kur'an 2:177; REQUIRES_EXPERT_VERIFICATION","source_urls":["https://kuran.diyanet.gov.tr/tefsir/Bakara-suresi/184/177-ayet-tefsiri"],"source_evidence_note":"Dersin iman, ibadet ve ahlak kavram haritasını destekler.","tags":["v9-pilot","u01","s01","odd_one_out","core_concepts"]},{"world":"foundations","unit":"islam_nedir","stage_id":"U01-S01","stage_title":"İslam'la Tanış","difficulty":"easy","madhhab_scope":"universal","verification_status":"needs_review","source_audit_status":"pilot_rewrite_needs_expert_review","source_release_ready":false,"religious_release_ready":false,"audit_version":"u01_s01_pilot_v1","terminology_note":"Başlangıç düzeyindeki ortak çerçeveyi kullanır; mezhep ayrıntısı öğretmez.","id":"DEEN-U01-S01-P07","pilot_order":7,"type":"card","question_type":"card","activity_type":"card_choice","concept_id":"quran_basic","topic":"Kur'an ve rehberlik","cognitive_level":"recognition","question_tr":"Kur’an’ın Müslümanlar için yerini anlatan kartı seç.","options_tr":["Temel kutsal kitap ve rehber","Yalnızca bir tarih kitabı","Sadece ibadet listesi","Belli bir ülkenin kültür kitabı"],"correct_answer":"Temel kutsal kitap ve rehber","explanation_tr":"Kur’an, Müslümanların temel kutsal kitabı ve hayatlarına rehber kabul ettikleri kaynaktır.","source_reference":"Kur'an 2:2; REQUIRES_EXPERT_VERIFICATION","source_urls":["https://kuran.diyanet.gov.tr/tefsir/Bakara-suresi/9/2-ayet-tefsiri"],"source_evidence_note":"Kur'an'ın rehberlik niteliğini destekler.","tags":["v9-pilot","u01","s01","card_choice","quran_basic"]},{"world":"foundations","unit":"islam_nedir","stage_id":"U01-S01","stage_title":"İslam'la Tanış","difficulty":"medium","madhhab_scope":"universal","verification_status":"needs_review","source_audit_status":"pilot_rewrite_needs_expert_review","source_release_ready":false,"religious_release_ready":false,"audit_version":"u01_s01_pilot_v1","terminology_note":"Başlangıç düzeyindeki ortak çerçeveyi kullanır; mezhep ayrıntısı öğretmez.","id":"DEEN-U01-S01-P08","pilot_order":8,"type":"match","question_type":"match","activity_type":"matching","concept_id":"guidance_map","topic":"Kavram haritası","cognitive_level":"recall","question_tr":"Kavramları doğru açıklamalarıyla buluştur.","pairs":[{"left":"Kur’an","right":"Temel kutsal kitap"},{"left":"Hz. Muhammed","right":"Son peygamber ve örnek rehber"},{"left":"Müslüman","right":"İslam’ı benimseyen kişi"}],"explanation_tr":"Kur’an temel kutsal kitaptır; Hz. Muhammed son peygamber ve örnek rehberdir; Müslüman İslam’ı benimseyen kişidir.","source_reference":"Kur'an 33:21, 33:40; 2:2; REQUIRES_EXPERT_VERIFICATION","source_urls":["https://kuran.diyanet.gov.tr/tefsir/Ahzab-suresi/3554/21-ayet-tefsiri","https://kuran.diyanet.gov.tr/tefsir/Ahzab-suresi/3573/40-ayet-tefsiri"],"source_evidence_note":"Kur'an'ın rehberliği ve Hz. Muhammed'in örnekliği ile son peygamber oluşunu destekler.","tags":["v9-pilot","u01","s01","matching","guidance_map"]},{"world":"foundations","unit":"islam_nedir","stage_id":"U01-S01","stage_title":"İslam'la Tanış","difficulty":"easy","madhhab_scope":"universal","verification_status":"needs_review","source_audit_status":"pilot_rewrite_needs_expert_review","source_release_ready":false,"religious_release_ready":false,"audit_version":"u01_s01_pilot_v1","terminology_note":"Başlangıç düzeyindeki ortak çerçeveyi kullanır; mezhep ayrıntısı öğretmez.","id":"DEEN-U01-S01-P09","pilot_order":9,"type":"true_false","question_type":"true_false","activity_type":"true_false","concept_id":"worship_basic","topic":"İbadet","cognitive_level":"recognition","question_tr":"İbadet yalnızca namazdan ibarettir.","options_tr":["Doğru","Yanlış"],"correct_answer":"Yanlış","explanation_tr":"Namaz önemli bir ibadettir; fakat ibadet kavramı yalnızca namazla sınırlı değildir.","source_reference":"Kur'an 51:56; Diyanet İlmihal, İman ve İbadetler; REQUIRES_EXPERT_VERIFICATION","source_urls":["https://kuran.diyanet.gov.tr/tefsir/Zariyat-suresi/4726/51-56-ayet-tefsiri"],"source_evidence_note":"Kulluk ve ibadet kavramının genel çerçevesini destekler.","tags":["v9-pilot","u01","s01","true_false","worship_basic"]},{"world":"foundations","unit":"islam_nedir","stage_id":"U01-S01","stage_title":"İslam'la Tanış","difficulty":"easy","madhhab_scope":"universal","verification_status":"needs_review","source_audit_status":"pilot_rewrite_needs_expert_review","source_release_ready":false,"religious_release_ready":false,"audit_version":"u01_s01_pilot_v1","terminology_note":"Başlangıç düzeyindeki ortak çerçeveyi kullanır; mezhep ayrıntısı öğretmez.","id":"DEEN-U01-S01-P10","pilot_order":10,"type":"fill_blank","question_type":"fill_blank","activity_type":"fill_blank","concept_id":"muslim_identity","topic":"Müslüman kimliği","cognitive_level":"recall","question_tr":"Boşluğu tamamla: İslam’ı benimseyen kişiye ___ denir.","options_tr":["Müslüman","melek","peygamber","misafir"],"correct_answer":"Müslüman","explanation_tr":"Müslüman, İslam’ı benimseyen kişidir.","source_reference":"Kur'an 22:78; REQUIRES_EXPERT_VERIFICATION","source_urls":["https://kuran.diyanet.gov.tr/tefsir/Hac-suresi/2672/77-78-ayet-tefsiri"],"source_evidence_note":"Müslüman adlandırmasına ilişkin temel çerçeveyi destekler.","tags":["v9-pilot","u01","s01","fill_blank","muslim_identity"]},{"world":"foundations","unit":"islam_nedir","stage_id":"U01-S01","stage_title":"İslam'la Tanış","difficulty":"medium","madhhab_scope":"universal","verification_status":"needs_review","source_audit_status":"pilot_rewrite_needs_expert_review","source_release_ready":false,"religious_release_ready":false,"audit_version":"u01_s01_pilot_v1","terminology_note":"Başlangıç düzeyindeki ortak çerçeveyi kullanır; mezhep ayrıntısı öğretmez.","id":"DEEN-U01-S01-P11","pilot_order":11,"type":"scenario","question_type":"scenario","activity_type":"scenario","concept_id":"faith_worship_ethics","topic":"Günlük hayat","cognitive_level":"application","question_tr":"Ece kimse görmezken bulduğu kalemi sahibine veriyor. Bu davranış en çok hangi kavramla ilişkilidir?","options_tr":["Ahlak","Milliyet","Şöhret","Rekabet"],"correct_answer":"Ahlak","explanation_tr":"Dürüstlük ve başkasının hakkını korumak güzel ahlakla ilişkilidir.","source_reference":"Kur'an 4:58; REQUIRES_EXPERT_VERIFICATION","source_urls":["https://kuran.diyanet.gov.tr/tefsir/Nisa-suresi/551/58-ayet-tefsiri"],"source_evidence_note":"Emanetin sahibine verilmesi ve adalet ilkesini destekler.","tags":["v9-pilot","u01","s01","scenario","faith_worship_ethics"]},{"world":"foundations","unit":"islam_nedir","stage_id":"U01-S01","stage_title":"İslam'la Tanış","difficulty":"medium","madhhab_scope":"universal","verification_status":"needs_review","source_audit_status":"pilot_rewrite_needs_expert_review","source_release_ready":false,"religious_release_ready":false,"audit_version":"u01_s01_pilot_v1","terminology_note":"Başlangıç düzeyindeki ortak çerçeveyi kullanır; mezhep ayrıntısı öğretmez.","id":"DEEN-U01-S01-P12","pilot_order":12,"type":"odd_one_out","question_type":"odd_one_out","activity_type":"odd_one_out","concept_id":"faith_worship_ethics","topic":"Ders özeti","cognitive_level":"application","question_tr":"Hangisi bu dersin anlattığı bütünlüğe uymaz?","options_tr":["İnanç davranışlara iyilik olarak yansıyabilir.","İbadet ve ahlak birbirinden tamamen kopuktur.","Kur’an Müslümanlar için rehberdir.","Müslümanlık belirli bir millete bağlı değildir."],"correct_answer":"İbadet ve ahlak birbirinden tamamen kopuktur.","explanation_tr":"Dersin ana fikri; iman, ibadet ve ahlakın farklı ama birbiriyle ilişkili alanlar olduğudur.","source_reference":"Kur'an 2:177; Diyanet Hadislerle İslam, Cilt 1, s.363; REQUIRES_EXPERT_VERIFICATION","source_urls":["https://kuran.diyanet.gov.tr/tefsir/Bakara-suresi/184/177-ayet-tefsiri"],"source_evidence_note":"İman, ibadet ve ahlaki davranışların birlikte ele alınmasını destekler.","tags":["v9-pilot","u01","s01","odd_one_out","faith_worship_ethics"]}]);</script>
-
-<!-- DEEN v9.1.0 — U01-S01 Learning Loop -->
-<style id="deen-v910-learning-loop-css">
-.v910-phasebar{position:relative;z-index:2;margin:0 0 16px;padding:12px;border:1px solid rgba(135,211,188,.26);border-radius:16px;background:rgba(7,28,35,.58)}
-.v910-phase-copy{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:10px}.v910-phase-copy b{color:#a7ead5;font:900 11px/1 system-ui,sans-serif;letter-spacing:1.5px}.v910-phase-copy span{color:#b9ccce;font:650 11px/1.25 system-ui,sans-serif;text-align:right}
-.v910-phase-steps{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}.v910-phase-steps i{display:flex;align-items:center;justify-content:center;gap:5px;min-height:27px;border:1px solid #405c64;border-radius:999px;color:#879da3;font:800 8px/1 system-ui,sans-serif;letter-spacing:.55px;font-style:normal}.v910-phase-steps i span{display:grid;place-items:center;width:15px;height:15px;border-radius:50%;background:#29434b;color:#a9bcc0;font-size:8px}.v910-phase-steps i.done{border-color:#537d70;color:#92bfae}.v910-phase-steps i.done span{background:#376354;color:#cbe9dd}.v910-phase-steps i.active{border-color:#b8d9ca;background:#315e53;color:#e5f5ee}.v910-phase-steps i.active span{background:#d8eee4;color:#245045}
-.v910-overlay{position:absolute;z-index:160;inset:0;display:grid;place-items:center;padding:24px;background:rgba(3,14,20,.88);backdrop-filter:blur(9px);overflow:auto}.v910-card{width:min(100%,360px);padding:30px 24px 24px;border:1px solid #73998e;border-radius:34px 34px 20px 20px;background:radial-gradient(ellipse at 50% 0,rgba(79,139,119,.28),transparent 60%),linear-gradient(165deg,#17343d,#0c242e);box-shadow:0 22px 60px rgba(0,0,0,.42);text-align:center;color:#edf5f1}.v910-card.transition{border-color:#a89565;background:radial-gradient(ellipse at 50% 0,rgba(176,149,79,.22),transparent 60%),linear-gradient(165deg,#263936,#10242c)}.v910-card-mark{display:grid;place-items:center;width:58px;height:58px;margin:0 auto 18px;border:1px solid #79b49f;border-radius:50%;background:#214c42;color:#c8efdf;font-size:24px}.v910-card.transition .v910-card-mark{border-color:#bba86d;background:#4a452d;color:#f0d996}.v910-card-eyebrow{color:#9ed8c5;font:900 10px/1.2 system-ui,sans-serif;letter-spacing:1.6px}.v910-card.transition .v910-card-eyebrow{color:#d8c27f}.v910-card h2{margin:14px 0 12px;color:#f1efe5;font:500 27px/1.25 Georgia,serif}.v910-card p{margin:0;color:#c7d7d5;font:550 15px/1.65 system-ui,sans-serif}.v910-memory{margin:18px 0 0;padding:11px 13px;border:1px solid rgba(139,207,184,.2);border-radius:13px;background:rgba(43,94,78,.24);color:#bce7d7;font:750 12px/1.45 system-ui,sans-serif}.v910-card-button{width:100%;min-height:52px;margin-top:22px;padding:13px;border:1px solid #d8d2a8;border-radius:13px;background:linear-gradient(145deg,#eadcab,#c8af75);box-shadow:0 3px 0 #75674c;color:#393220;font:900 12px/1.3 system-ui,sans-serif;letter-spacing:.55px;cursor:pointer}
-.v910-result-summary{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:22px 0 8px;text-align:center}.v910-result-summary div{padding:14px 6px;border:1px solid #405d64;border-radius:14px;background:#16343d}.v910-result-summary div.mastered{border-color:#6e9d8e;background:#24483f}.v910-result-summary span,.v910-result-summary small{display:block}.v910-result-summary span{color:#a9bdc1;font:850 8px/1.25 system-ui,sans-serif;letter-spacing:.7px}.v910-result-summary strong{display:block;margin:7px 0 5px;color:#dcebe6;font:900 19px/1 system-ui,sans-serif}.v910-result-summary small{color:#96acb1;font:600 9px/1.35 system-ui,sans-serif}.v910-result-summary .mastered strong{color:#bfead9}
-@media(max-width:380px){.v910-overlay{padding:16px}.v910-card{padding:24px 18px 20px}.v910-card h2{font-size:24px}.v910-result-summary{gap:5px}.v910-result-summary div{padding:12px 4px}.v910-result-summary strong{font-size:17px}}
-@media(prefers-reduced-motion:reduce){.v910-overlay{backdrop-filter:none}}
+.options.grid.premium-grid.v852-card-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px;margin-top:4px}
+.options.grid.premium-grid.v852-card-grid .option{position:relative;min-height:128px;padding:15px 11px 13px;border-radius:23px;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;overflow:hidden;border:1px solid rgba(97,157,159,.38);background:linear-gradient(180deg,rgba(10,43,52,.97),rgba(6,28,36,.99));box-shadow:inset 0 1px rgba(255,255,255,.035),0 12px 22px rgba(0,0,0,.18);transform:translateZ(0);transition:transform 130ms ease,border-color 180ms ease,box-shadow 180ms ease,background 180ms ease}
+.options.grid.premium-grid.v852-card-grid .option:before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 50% 22%,rgba(83,216,187,.085),transparent 50%);pointer-events:none}
+.options.grid.premium-grid.v852-card-grid .option:not(:disabled):active,.options.grid.premium-grid.v852-card-grid .option.v852-tap{transform:scale(.965)}
+.options.grid.premium-grid.v852-card-grid .option-badge{display:none}
+.options.grid.premium-grid.v852-card-grid .option-icon{position:relative;width:46px;height:46px;border-radius:16px;display:grid;place-items:center;font-size:24px;line-height:1;background:linear-gradient(180deg,rgba(31,93,91,.88),rgba(15,59,66,.9));border:1px solid rgba(108,222,195,.24);color:#b7f2de;box-shadow:inset 0 1px rgba(255,255,255,.04),0 7px 15px rgba(0,0,0,.16);font-family:Inter,system-ui,sans-serif}
+.options.grid.premium-grid.v852-card-grid .option-label{position:relative;font-family:Inter,system-ui,sans-serif;font-size:14px;font-weight:850;line-height:1.2;color:#eff8f5;text-align:center;letter-spacing:-.1px}
+.options.grid.premium-grid.v852-card-grid .option:after{content:"DOKUN";position:relative;font-family:Inter,system-ui,sans-serif;font-size:6px;font-weight:950;letter-spacing:1.45px;color:#67888d;margin-top:1px}
+.options.grid.premium-grid.v852-card-grid .option.correct{border-color:#78dfbf!important;background:linear-gradient(180deg,rgba(19,77,66,.98),rgba(8,48,44,.99))!important;box-shadow:0 0 0 2px rgba(117,225,191,.11),0 12px 28px rgba(42,199,159,.17)!important;animation:v852Correct 420ms cubic-bezier(.2,.75,.25,1)}
+.options.grid.premium-grid.v852-card-grid .option.correct .option-icon{border-color:rgba(149,239,211,.62);background:linear-gradient(180deg,#287e6b,#155b52);color:#eafff8}
+.options.grid.premium-grid.v852-card-grid .option.correct:after{content:"DOĞRU ✓";color:#96e8cc}
+.options.grid.premium-grid.v852-card-grid .option.wrong{border-color:#d98795!important;background:linear-gradient(180deg,rgba(74,40,48,.98),rgba(47,27,34,.99))!important;box-shadow:0 0 0 2px rgba(224,122,141,.08),0 12px 24px rgba(111,28,42,.12)!important;animation:v852Wrong 300ms ease}
+.options.grid.premium-grid.v852-card-grid .option.wrong .option-icon{border-color:rgba(227,139,153,.4);background:linear-gradient(180deg,#6d3d49,#492b35);color:#ffe9ed}
+.options.grid.premium-grid.v852-card-grid .option.wrong:after{content:"TEKRAR BAK";color:#e9a3af}
+.options.grid.premium-grid.v852-card-grid.v852-resolved .option:not(.correct):not(.wrong){opacity:.56;transform:scale(.985)}
+.v852-burst{position:absolute;inset:0;pointer-events:none;overflow:hidden;border-radius:inherit;z-index:6}
+.v852-burst i{position:absolute;left:50%;top:49%;width:5px;height:5px;border-radius:50%;background:#a6efd6;box-shadow:0 0 8px rgba(166,239,214,.72);animation:v852Spark var(--d,520ms) ease-out both;transform:translate(-50%,-50%) rotate(var(--r,0deg)) translateY(-8px)}
+.v852-burst i:nth-child(2){--r:45deg;--d:460ms}.v852-burst i:nth-child(3){--r:90deg;--d:560ms}.v852-burst i:nth-child(4){--r:135deg;--d:490ms}.v852-burst i:nth-child(5){--r:180deg;--d:540ms}.v852-burst i:nth-child(6){--r:225deg;--d:470ms}.v852-burst i:nth-child(7){--r:270deg;--d:570ms}.v852-burst i:nth-child(8){--r:315deg;--d:500ms}
+.v852-combo-chip{position:absolute;z-index:18;left:50%;top:92px;transform:translate(-50%,-7px) scale(.92);opacity:0;pointer-events:none;min-width:92px;padding:7px 12px;border-radius:999px;border:1px solid rgba(235,207,124,.3);background:linear-gradient(180deg,rgba(47,42,25,.96),rgba(25,32,31,.96));box-shadow:0 9px 24px rgba(0,0,0,.24);color:#f0d88b;font:950 9px/1 Inter,system-ui,sans-serif;letter-spacing:.7px;text-align:center;animation:v852Combo 760ms ease both}
+.question-frame.v852-card-mode .feedback.show .feedback-box:not(.bad){border-color:rgba(104,214,180,.36)}
+@keyframes v852Correct{0%{transform:scale(.96)}48%{transform:scale(1.045)}100%{transform:scale(1)}}
+@keyframes v852Wrong{0%,100%{transform:translateX(0)}30%{transform:translateX(-4px)}65%{transform:translateX(4px)}}
+@keyframes v852Spark{0%{opacity:0;transform:translate(-50%,-50%) rotate(var(--r)) translateY(-7px) scale(.5)}22%{opacity:1}100%{opacity:0;transform:translate(-50%,-50%) rotate(var(--r)) translateY(-54px) scale(1.15)}}
+@keyframes v852Combo{0%{opacity:0;transform:translate(-50%,-8px) scale(.9)}25%,70%{opacity:1;transform:translate(-50%,0) scale(1)}100%{opacity:0;transform:translate(-50%,-4px) scale(.98)}}
+@media(max-width:390px){.options.grid.premium-grid.v852-card-grid{gap:9px}.options.grid.premium-grid.v852-card-grid .option{min-height:116px;padding:13px 9px 12px;border-radius:20px}.options.grid.premium-grid.v852-card-grid .option-icon{width:42px;height:42px;border-radius:14px;font-size:21px}.options.grid.premium-grid.v852-card-grid .option-label{font-size:13px}}
+@media(prefers-reduced-motion:reduce){.options.grid.premium-grid.v852-card-grid .option,.options.grid.premium-grid.v852-card-grid .option.correct,.options.grid.premium-grid.v852-card-grid .option.wrong,.v852-combo-chip,.v852-burst i{animation:none!important;transition:none!important}}
 </style>
-<script id="deen-v910-learning-loop">(function runtime(config){
-  if(window.__deenV910LearningLoop)return;window.__deenV910LearningLoop=true;
-  const VERSION=config.version,BUILD=config.build,TARGET=config.target,PHASES=config.phases,TEACHING=config.teaching;
-  const META='__v910LearningLoop',RETRY='__deenReviewRetry';
-  let sessions=0,cardsShown=0,resultsShown=0,last=null,pendingResult=null;
+<script id="deen-v852-card-choice-runtime">
+(()=>{
+ if(window.__deenV852CardChoice)return;window.__deenV852CardChoice=true;
+ const VERSION='9.9.63-CARD-CHOICE-EVENT-UI',BUILD='9963renderlifecycle1';
+ let autoTimer=0,answered=0,autoAdvanced=0;
+ const norm=v=>String(v??'').trim().toLocaleLowerCase('tr-TR').replace(/\s+/g,' ');
+ const oldShould=typeof shouldUseCardGrid==='function'?shouldUseCardGrid:null;
+ function explicitCard(q){return !!q&&(q.type==='card'||q.question_type==='card'||q.activity_type==='card_select'||q.activity_type==='card_choice')}
+ function eligible(q){
+  if(!q||!Array.isArray(q.options_tr)||q.options_tr.length!==4)return false;
+  if(explicitCard(q))return true;
+  try{return !!oldShould?.(q)}catch(_){return false}
+ }
+ const patchedShould=function(q){return eligible(q)};
+ try{window.shouldUseCardGrid=patchedShould;shouldUseCardGrid=patchedShould}catch(_){window.shouldUseCardGrid=patchedShould}
+ function currentQuestion(){try{return session?.questions?.[session.index]||null}catch(_){return null}}
+ function burst(card){
+  const b=document.createElement('span');b.className='v852-burst';b.innerHTML='<i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>';card.append(b);setTimeout(()=>b.remove(),650)
+ }
+ function comboChip(streak){
+  if(streak<2)return;const frame=document.querySelector('.question-frame');if(!frame)return;frame.querySelector('.v852-combo-chip')?.remove();const c=document.createElement('div');c.className='v852-combo-chip';c.textContent=streak>=5?'🔥 '+streak+' SERİ · MUHTEŞEM':streak+' SERİ ✦';frame.append(c);setTimeout(()=>c.remove(),820)
+ }
+ function haptic(correct){try{if(navigator.vibrate)navigator.vibrate(correct?18:[12,28,12])}catch(_){}}
+ function decorate(){
+  clearTimeout(autoTimer);
+  const q=currentQuestion(),frame=document.querySelector('.question-frame'),area=document.getElementById('answerArea');
+  frame?.classList.remove('v852-card-mode');
+  if(!q||!eligible(q)||!area)return false;
+  const grid=area.querySelector('.options.grid.premium-grid');if(!grid)return false;
+  frame?.classList.add('v852-card-mode');grid.classList.add('v852-card-grid');grid.dataset.v852='1';
+  const hint=document.getElementById('qType');if(hint)hint.textContent='Bir kart seç · cevabın anında değerlendirilsin.';
+  const cta=area.querySelector('.template-action');if(cta){cta.classList.add('v852-hidden-confirm');cta.tabIndex=-1;cta.setAttribute('aria-hidden','true')}
+  let locked=false;
+  [...grid.querySelectorAll('.option')].forEach(card=>{
+   card.dataset.v852Bound='1';
+   card.setAttribute('aria-describedby','qType');
+   card.onclick=e=>{
+    e.preventDefault();e.stopPropagation();
+    if(locked||document.getElementById('feedback')?.classList.contains('show'))return;
+    locked=true;answered++;
+    const value=String(card.dataset.value||(card.querySelector('.option-label')||card).textContent).trim();
+    const correct=norm(value)===norm(q.correct_answer);
+    grid.querySelectorAll('.option').forEach(x=>x.classList.remove('selected','v852-tap'));
+    card.classList.add('selected','v852-tap');
+    haptic(correct);
+    setTimeout(()=>{
+      try{submitAnswer(value,card)}catch(err){locked=false;console.error('DEEN card submit',err);return}
+      grid.classList.add('v852-resolved');
+      if(correct){burst(card);let streak=0;try{streak=Number(session?.combo)||0}catch(_){}comboChip(streak);const t=document.getElementById('feedbackTitle');if(t)t.textContent=streak>=3?'🔥 '+streak+' SERİ':'✓ HARİKA!';
+        autoTimer=setTimeout(()=>{const btn=document.getElementById('continueBtn');if(btn&&!btn.disabled&&document.getElementById('feedback')?.classList.contains('show')){autoAdvanced++;btn.click()}},1050);
+      }else{
+        const t=document.getElementById('feedbackTitle');if(t)t.textContent='Birlikte düzeltelim';
+      }
+      try{document.dispatchEvent(new CustomEvent('deen:card-choice:answered',{detail:{version:VERSION,id:q.id||'',correct,streak:(typeof session!=='undefined'&&session?session.combo:0)}}))}catch(_){}
+    },70);
+   };
+  });
+  return true;
+ }
+ function onBeforeRender(){clearTimeout(autoTimer)}
+ function onRendered(){queueMicrotask(decorate)}
+ document.addEventListener('deen:question-rendering',onBeforeRender);
+ document.addEventListener('deen:question-rendered',onRendered);
+ window.DEEN_CARD_CHOICE_UI={version:VERSION,build:BUILD,decorate,eligible,check:()=>({version:VERSION,build:BUILD,ready:true,answered,autoAdvanced,active:!!document.querySelector('.v852-card-grid'),eventDriven:true})};
+ document.documentElement.dataset.deenCardChoice='ready';
+})();
+</script>
 
-  function getSession(){let s=null;try{s=session}catch(_){try{s=window.session}catch(__){}}return s}
-  function current(s=getSession()){return s?.questions?.[Number(s?.index)||0]||null}
-  function stageId(s=getSession()){return String(s?.stage?.id||'')}
-  function isPilot(s=getSession()){
-   const id=stageId(s),qs=s?.questions;
-   return /^U01-S0[1-7]$/.test(id)&&Array.isArray(qs)&&qs.some(q=>Number(q?.pilot_order)>0);
-  }
-  function originId(q){return String(q?.__deenReviewOriginId||q?.id||q?.question_id||q?.concept_id||'question')}
-  function phaseFor(q){
-   if(q?.[RETRY])return{id:'review',label:'PEKİŞTİR',title:'Kaçırdığını tamamla',index:3};
-   const order=Number(q?.pilot_order)||1;
-   const found=PHASES.find(p=>order>=p.range[0]&&order<=p.range[1])||PHASES[0];
-   return{...found,index:PHASES.indexOf(found)};
-  }
-  function ensure(s=getSession()){
-   if(!isPilot(s))return null;
-   if(!s[META]){
-    let priorScore=0;
-    try{priorScore=Number(state?.stageScores?.[stageId(s)])||0}catch(_){}
-    const baseCount=s.questions.filter(q=>!q?.[RETRY]).length||12;
-    s[META]={version:VERSION,baseCount,firstAttempts:{},firstCorrect:0,mastered:{},seenCards:{},seenTransitions:{},priorScore,startedAt:Date.now()};
-    sessions++;
-   }
-   return s[META];
-  }
-  function metrics(s=getSession()){
-   const m=ensure(s);if(!m)return null;
-   const total=Number(m.baseCount)||12;
-   const firstCorrect=Math.max(0,Number(m.firstCorrect)||0);
-   const mastered=Math.min(total,Object.keys(m.mastered||{}).filter(k=>m.mastered[k]).length);
-   return{firstCorrect,total,firstPct:Math.round(firstCorrect/Math.max(1,total)*100),mastered,recovered:Math.max(0,mastered-firstCorrect)};
-  }
-  function emit(type,detail={}){
-   last={type,at:Date.now(),...detail};
-   try{document.dispatchEvent(new CustomEvent('deen:learning-loop:'+type,{detail:{version:VERSION,build:BUILD,...last}}))}catch(_){}
-  }
-  function removeOverlay(){document.querySelectorAll('.v910-overlay').forEach(el=>el.remove())}
-  function showOverlay(kind,data,onContinue){
-   const lesson=document.getElementById('lesson');if(!lesson||lesson.querySelector('.v910-overlay'))return false;
-   const overlay=document.createElement('div');overlay.className='v910-overlay';overlay.setAttribute('role','dialog');overlay.setAttribute('aria-modal','true');
-   overlay.innerHTML='<div class="v910-card '+kind+'"><div class="v910-card-mark" aria-hidden="true">'+(kind==='transition'?'◆':'✦')+'</div><div class="v910-card-eyebrow"></div><h2></h2><p></p><div class="v910-memory"></div><button class="v910-card-button" type="button"></button></div>';
-   overlay.querySelector('.v910-card-eyebrow').textContent=data.eyebrow||'';
-   overlay.querySelector('h2').textContent=data.title||'';
-   overlay.querySelector('p').textContent=data.body||'';
-   const memory=overlay.querySelector('.v910-memory');memory.textContent=data.memory||'';memory.hidden=!data.memory;
-   const button=overlay.querySelector('button');button.textContent=data.button||'ÖĞRENDİM · SORUYA GEÇ';
-   button.onclick=()=>{overlay.remove();onContinue?.();emit(kind==='transition'?'transition-continued':'teaching-continued',{id:data.id||''})};
-   lesson.append(overlay);setTimeout(()=>button.focus(),30);return true;
-  }
-  function transitionFor(q,m){
-   if(q?.[RETRY])return null;
-   const order=Number(q?.pilot_order)||0;
-   if(order===5&&!m.seenTransitions.apply)return{id:'apply',eyebrow:'2. AŞAMA · UYGULA',title:'Şimdi bilgiyi kullan.',body:'İlk dört kartta ana fikirleri gördün. Sıradaki sorularda bu bilgileri yeni durumlara uygulayacaksın.',button:'UYGULAMAYA BAŞLA'};
-   if(order===9&&!m.seenTransitions.recall)return{id:'recall',eyebrow:'3. AŞAMA · HATIRLA',title:'Şimdi kendi başına hatırla.',body:'İpuçları geride kaldı. Son dört soruda öğrendiklerini hafızandan çağır.',button:'HATIRLAMA TURUNA BAŞLA'};
-   return null;
-  }
-  function decorate(){
-   const s=getSession(),m=ensure(s),q=current(s);if(!m||!q)return false;
-   document.getElementById('lesson')?.classList.add('v910-learning-loop');
-   const frame=document.querySelector('.question-frame');if(!frame)return false;
-   frame.querySelectorAll('.v910-phasebar').forEach(el=>el.remove());
-   const phase=phaseFor(q),bar=document.createElement('div');bar.className='v910-phasebar';
-   const activeIndex=phase.id==='review'?3:phase.index;
-   bar.innerHTML='<div class="v910-phase-copy"><b>'+phase.label+'</b><span>'+phase.title+'</span></div><div class="v910-phase-steps">'+PHASES.map((p,i)=>'<i class="'+(i<activeIndex?'done':i===activeIndex?'active':'')+'"><span>'+(i+1)+'</span>'+p.label+'</i>').join('')+'</div>';
-   const anchor=document.getElementById('qStage')||frame.firstElementChild;if(anchor?.parentNode===frame)frame.insertBefore(bar,anchor);else frame.prepend(bar);
-   if(!q[RETRY]){
-    const order=Number(q.pilot_order)||1;
-    const count=document.getElementById('quizCount');if(count)count.textContent=order+' / '+m.baseCount;
-    const stage=document.getElementById('qStage');if(stage)stage.textContent='Öğrenme döngüsü · '+phase.label;
-   }
-   const transition=transitionFor(q,m);
-   if(transition){m.seenTransitions[transition.id]=true;showOverlay('transition',transition);return true}
-   const lesson=q.teaching_card||TEACHING[originId(q)];
-   if(!q[RETRY]&&lesson&&!m.seenCards[originId(q)]){
-    m.seenCards[originId(q)]=true;cardsShown++;showOverlay('teaching',{...lesson,id:originId(q)});emit('teaching-shown',{id:originId(q),order:Number(q.pilot_order)||0});
-   }
-   return true;
-  }
-  function decorateResult(s,m){
-   const data=metrics(s);if(!data)return;
-   removeOverlay();document.getElementById('lesson')?.classList.remove('v910-learning-loop');
-   const rv=document.getElementById('resultView');if(!rv)return;
-   document.getElementById('resultTitle').textContent=data.mastered===data.total?'Ders öğrenildi':'Ders tamamlandı';
-   document.getElementById('resultPct').textContent=data.firstPct+'%';
-   document.getElementById('resultSubtitle').textContent='İlk deneme doğruluğu';
-   document.getElementById('resultCorrect').textContent=data.firstCorrect+'/'+data.total;
-   rv.querySelector('.v910-result-summary')?.remove();
-   const summary=document.createElement('div');summary.className='v910-result-summary';
-   summary.innerHTML='<div><span>İLK DENEME</span><strong>'+data.firstCorrect+' / '+data.total+'</strong><small>Yardım almadan doğru</small></div><div class="mastered"><span>ÖĞRENİLEN</span><strong>'+data.mastered+' / '+data.total+'</strong><small>Tekrarlarla tamamlanan</small></div><div><span>GERİ KAZANILAN</span><strong>'+data.recovered+'</strong><small>Yanlıştan doğruya</small></div>';
-   const grid=rv.querySelector('.result-grid');if(grid)rv.insertBefore(summary,grid);else rv.append(summary);
-   resultsShown++;emit('result',{...data});
-  }
-  function onLessonStarting(){removeOverlay()}
+<!-- DEEN v8.5.3 — Premium Matching Mini-game -->
+<style id="deen-v853-matching-css">
+.question-frame.v853-match-mode{padding-top:44px}
+.question-frame.v853-match-mode .qtype{margin-bottom:10px;color:#9fb9bd}
+.v853-match-wrap{position:relative;display:grid;grid-template-columns:minmax(0,1fr) 24px minmax(0,1fr);gap:7px;align-items:stretch;margin-top:3px}
+.v853-match-col{display:flex;flex-direction:column;gap:8px;min-width:0}
+.v853-match-rail{position:relative;display:flex;align-items:center;justify-content:center}
+.v853-match-rail:before{content:"";position:absolute;top:12px;bottom:12px;width:1px;background:linear-gradient(180deg,transparent,rgba(91,196,177,.28) 18%,rgba(91,196,177,.28) 82%,transparent)}
+.v853-match-rail i{position:relative;width:8px;height:8px;border-radius:50%;background:#28565b;border:1px solid rgba(125,226,202,.32);box-shadow:0 0 0 4px rgba(87,197,174,.035)}
+.v853-match-card{position:relative;width:100%;min-height:72px;padding:11px 9px;border-radius:18px;border:1px solid rgba(87,137,150,.48);background:linear-gradient(180deg,rgba(9,38,48,.98),rgba(6,28,36,.99));color:#edf7f4;box-shadow:inset 0 1px rgba(255,255,255,.025),0 8px 17px rgba(0,0,0,.14);font:750 12px/1.25 Inter,system-ui,sans-serif;text-align:center;display:grid;place-items:center;cursor:pointer;transition:transform 130ms ease,border-color 170ms ease,background 170ms ease,opacity 220ms ease,box-shadow 170ms ease;overflow:hidden}
+.v853-match-card:before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 50% 10%,rgba(94,218,190,.06),transparent 58%);pointer-events:none}
+.v853-match-card:not(:disabled):active{transform:scale(.97)}
+.v853-match-card.selected{border-color:#70d9bf;background:linear-gradient(180deg,rgba(17,67,67,.99),rgba(8,42,47,.99));box-shadow:0 0 0 2px rgba(112,217,191,.10),0 9px 19px rgba(0,0,0,.17);transform:translateY(-1px)}
+.v853-match-card.selected:after{content:"SEÇİLDİ";position:absolute;right:7px;top:6px;font:950 5px/1 Inter,system-ui,sans-serif;letter-spacing:.8px;color:#9ae8d2}
+.v853-match-card.matched{border-color:rgba(111,224,190,.78);background:linear-gradient(180deg,rgba(18,78,64,.98),rgba(8,48,42,.99));color:#dffff4;animation:v853Pair 430ms cubic-bezier(.2,.75,.25,1)}
+.v853-match-card.matched:after{content:"✓";position:absolute;right:8px;top:7px;color:#a8efd9;font:950 11px/1 Inter,system-ui,sans-serif}
+.v853-match-card.settled{opacity:.34;transform:scale(.965);filter:saturate(.65)}
+.v853-match-card.wrong{border-color:#d68091;background:linear-gradient(180deg,rgba(77,39,49,.98),rgba(45,27,34,.99));animation:v853Wrong 300ms ease}
+.v853-match-status{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:2px;padding:8px 10px;border:1px solid rgba(75,132,141,.32);border-radius:14px;background:rgba(6,29,37,.62);color:#91adb1;font:800 8px/1.2 Inter,system-ui,sans-serif;letter-spacing:.25px}
+.v853-match-status b{color:#dff4ef;font-size:9px}
+.v853-match-pop{position:absolute;z-index:8;left:50%;top:50%;transform:translate(-50%,-50%);pointer-events:none;padding:7px 11px;border-radius:999px;border:1px solid rgba(122,225,195,.3);background:rgba(11,55,51,.96);box-shadow:0 9px 25px rgba(0,0,0,.25);color:#a8efd8;font:950 8px/1 Inter,system-ui,sans-serif;letter-spacing:.7px;animation:v853Pop 650ms ease both}
+.v853-match-pop.bad{border-color:rgba(220,132,148,.3);background:rgba(68,34,42,.96);color:#efb0bb}
+.v853-match-finish{animation:v853Finish 520ms ease both}
+@keyframes v853Pair{0%{transform:scale(.94)}48%{transform:scale(1.035)}100%{transform:scale(1)}}
+@keyframes v853Wrong{0%,100%{transform:translateX(0)}28%{transform:translateX(-4px)}62%{transform:translateX(4px)}}
+@keyframes v853Pop{0%{opacity:0;transform:translate(-50%,-38%) scale(.88)}24%,68%{opacity:1;transform:translate(-50%,-50%) scale(1)}100%{opacity:0;transform:translate(-50%,-62%) scale(.96)}}
+@keyframes v853Finish{0%{filter:brightness(1)}45%{filter:brightness(1.16)}100%{filter:brightness(1)}}
+@media(max-width:390px){.v853-match-wrap{grid-template-columns:minmax(0,1fr) 18px minmax(0,1fr);gap:6px}.v853-match-card{min-height:66px;padding:9px 7px;border-radius:16px;font-size:11px}.v853-match-col{gap:7px}}
+@media(prefers-reduced-motion:reduce){.v853-match-card,.v853-match-card.matched,.v853-match-card.wrong,.v853-match-pop,.v853-match-finish{animation:none!important;transition:none!important}}
+</style>
+<script id="deen-v853-matching-runtime">
+(()=>{
+ if(window.__deenV853Matching)return;
+ window.__deenV853Matching=true;
 
-  function onRendered(){
-   requestAnimationFrame(()=>decorate());
-  }
-  function onGrading(e){
-   const s=getSession(),m=ensure(s);
-   const actual=e?.detail?.question||current(s);
-   if(m&&actual){
-    const id=originId(actual),ok=e?.detail?.correct===true,isRetry=!!actual[RETRY];
-    if(!isRetry&&!Object.prototype.hasOwnProperty.call(m.firstAttempts,id)){
-      m.firstAttempts[id]=ok;
-      if(ok)m.firstCorrect++;
-    }
-    if(ok)m.mastered[id]=true;
-    emit('answer',{id,correct:ok,retry:isRetry,...metrics(s)});
-   }
-  }
-  function onResultBefore(){
-   const s=getSession(),m=ensure(s);
-   if(!m){pendingResult=null;return}
-   const data=metrics(s);
-   if(!data){pendingResult=null;return}
-   s.correct=data.firstCorrect;
-   pendingResult={s,m,data};
-  }
-  function onResult(){
-   const p=pendingResult;
-   pendingResult=null;
-   if(!p)return;
-   const {s,m,data}=p;
-   try{
-    const id=stageId(s);
-    state.stageScores[id]=Math.max(Number(m.priorScore)||0,data.firstPct);
-    if(!Array.isArray(state.completed))state.completed=[];
-    if(data.mastered===data.total&&!state.completed.includes(id))state.completed.push(id);
-    saveState();
-    updateUI();
-   }catch(_){}
-   decorateResult(s,m);
-  }
-  function install(){
-   document.addEventListener('deen:lesson-starting',onLessonStarting);
-   document.addEventListener('deen:question-rendered',onRendered);
-   document.addEventListener('deen:question-grading',onGrading);
-   document.addEventListener('deen:lesson-result-before',onResultBefore);
-   document.addEventListener('deen:lesson-result',onResult);
-   document.documentElement.dataset.deenLearningLoop='ready';
-   emit('ready',{installed:true,eventDriven:true,startLifecycle:true});
-  }
-  window.DEEN_U01_S01_LEARNING_LOOP={version:VERSION,build:BUILD,phases:PHASES,teaching:TEACHING,metrics,decorate,check:()=>({version:VERSION,build:BUILD,ready:true,sessions,cardsShown,resultsShown,last,active:isPilot(),eventDriven:true,startWrapped:false,startLifecycle:true})};
-  install();
- })({"version":"9.1.0-U01-S01-LEARNING-LOOP","build":"910loop1","target":"U01-S01","phases":[{"id":"learn","label":"ÖĞREN","range":[1,4],"title":"Önce fikri keşfet"},{"id":"apply","label":"UYGULA","range":[5,8],"title":"Şimdi bilgiyi kullan"},{"id":"recall","label":"HATIRLA","range":[9,12],"title":"Bakmadan hatırla"}],"teaching":{"DEEN-U01-S01-P01":{"eyebrow":"1 · ANA FİKİR","title":"İslam, Allah'a yönelmektir.","body":"İslam; Allah'a güvenmeyi, O'nun rehberliğini kabul etmeyi ve bunu hayata taşımayı öğretir.","memory":"Kısa ipucu: Yönel · Güven · Yaşa"},"DEEN-U01-S01-P02":{"eyebrow":"2 · ÜÇLÜ HARİTA","title":"İman, ibadet ve ahlak birlikte anlam kazanır.","body":"İman kalpteki kabul, ibadet Allah'a kulluk, ahlak ise bunun davranışlara yansımasıdır.","memory":"Kısa ipucu: İnan · Kulluk et · Güzel davran"},"DEEN-U01-S01-P03":{"eyebrow":"3 · EVRENSEL KİMLİK","title":"Müslümanlık bir ülkeye bağlı değildir.","body":"Farklı dilleri konuşan ve farklı kültürlerde yaşayan insanlar İslam'ı benimseyebilir.","memory":"Kısa ipucu: İnanç var, coğrafya şartı yok"},"DEEN-U01-S01-P04":{"eyebrow":"4 · TESLİMİYET","title":"Teslim olmak, Allah'ın rehberliğini benimsemektir.","body":"Bu ifade düşünmeden hareket etmek değil; Allah’a güvenerek O’nun gösterdiği iyi yolu seçmek anlamına gelir.","memory":"Kısa ipucu: Yönünü Allah’ın rehberliğine çevir"}}});</script>
+ // v10.2.1: segment-09 is the only matching renderer owner.
+ // This legacy package remains as a compatibility/diagnostic bridge only.
+ const VERSION='10.2.1-CORE-BRIDGE',BUILD='9121corematch1';
+ let bridgeCalls=0;
 
-<!-- DEEN v9.2.0 — U01 Full Unit -->
-<script id="deen-v920-u01-full-unit">(function runtime(config){
-  if(window.__deenV920FullUnit)return;window.__deenV920FullUnit=true;
-  const VERSION=config.version,BUILD=config.build,TARGETS=config.targets,FORMATS=config.formats,COURSES=config.courses;
-  const clone=v=>JSON.parse(JSON.stringify(v));let templates=null,installs=0,lastAudit=null;
-  function bank(){try{if(Array.isArray(QUESTIONS))return QUESTIONS}catch(_){}return Array.isArray(window.QUESTIONS)?window.QUESTIONS:null}
-  function kindFields(kind){
-   if(kind==='card_choice')return{type:'card',question_type:'card',activity_type:'card_choice'};
-   if(kind==='matching')return{type:'match',question_type:'match',activity_type:'matching'};
-   return{type:kind,question_type:kind,activity_type:kind};
+ function coreRender(q,area){
+   bridgeCalls++;
+   const fn=window.renderMatching;
+   if(typeof fn!=='function')return false;
+   return fn(q,area);
+ }
+
+ window.DEEN_MATCHING_MINIGAME={
+   version:VERSION,
+   build:BUILD,
+   render:coreRender,
+   check:()=>({
+     version:VERSION,
+     build:BUILD,
+     ready:typeof window.renderMatching==='function',
+     active:!!document.querySelector('.v1017-shell'),
+     renderer:document.documentElement.dataset.deenMatchingRenderer||'core09-v1020',
+     owner:'segment-09',
+     bridgeCalls,
+     eventDriven:true
+   })
+ };
+
+ document.documentElement.dataset.deenMatching='ready';
+ document.documentElement.dataset.deenMatchingOwner='segment-09';
+})();
+</script>
+
+<!-- DEEN v8.5.4 — Sequence Drag Mini-game -->
+<style id="deen-v854-sequence-css">
+.question-frame.v854-sequence-mode{padding-top:44px}
+.question-frame.v854-sequence-mode .qtype{margin-bottom:10px;color:#9fb9bd}
+.v854-seq-wrap{display:flex;flex-direction:column;gap:9px;margin-top:3px}
+.v854-seq-head{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 10px;border:1px solid rgba(80,137,145,.3);border-radius:14px;background:rgba(6,29,37,.58);font:800 8px/1.2 Inter,system-ui,sans-serif;color:#8fa9ae;letter-spacing:.25px}
+.v854-seq-head b{color:#dff3ef;font-size:9px}
+.v854-seq-list{display:flex;flex-direction:column;gap:8px;min-height:160px;padding:3px 0;touch-action:none}
+.v854-seq-card{position:relative;width:100%;min-height:62px;padding:11px 42px 11px 50px;border-radius:18px;border:1px solid rgba(88,139,151,.48);background:linear-gradient(180deg,rgba(9,38,48,.98),rgba(6,28,36,.99));color:#edf6f4;box-shadow:inset 0 1px rgba(255,255,255,.025),0 8px 17px rgba(0,0,0,.14);font:780 12px/1.26 Inter,system-ui,sans-serif;text-align:left;display:flex;align-items:center;cursor:grab;user-select:none;-webkit-user-select:none;transition:transform 140ms ease,border-color 170ms ease,background 170ms ease,box-shadow 170ms ease,opacity 170ms ease}
+.v854-seq-card:active{cursor:grabbing}
+.v854-seq-num{position:absolute;left:10px;top:50%;transform:translateY(-50%);width:28px;height:28px;border-radius:10px;display:grid;place-items:center;border:1px solid rgba(101,218,190,.25);background:linear-gradient(180deg,rgba(24,84,78,.75),rgba(10,52,58,.8));color:#a8ead6;font:950 10px/1 Inter,system-ui,sans-serif}
+.v854-seq-grip{position:absolute;right:12px;top:50%;transform:translateY(-50%);color:#63868b;font:900 18px/1 Inter,system-ui,sans-serif;letter-spacing:-3px}
+.v854-seq-card.dragging{opacity:.72;transform:scale(1.02);border-color:#77ddc2;box-shadow:0 13px 27px rgba(0,0,0,.26),0 0 0 2px rgba(119,221,194,.09);z-index:8}
+.v854-seq-card.drop-target{border-color:#65cbb4;background:linear-gradient(180deg,rgba(14,63,62,.98),rgba(7,39,45,.99))}
+.v854-seq-card.correct-pos{border-color:rgba(111,224,190,.7);background:linear-gradient(180deg,rgba(18,76,64,.98),rgba(8,47,42,.99));box-shadow:0 0 0 2px rgba(111,224,190,.08),0 8px 20px rgba(0,0,0,.15)}
+.v854-seq-card.correct-pos .v854-seq-num{background:linear-gradient(180deg,#2d806d,#155b52);color:#eafff8}
+.v854-seq-list.wrong{animation:v854Wrong 310ms ease}
+.v854-seq-list.correct{animation:v854Correct 520ms cubic-bezier(.2,.75,.25,1)}
+.v854-seq-pop{align-self:center;min-width:116px;padding:7px 12px;border-radius:999px;border:1px solid rgba(121,225,194,.3);background:rgba(10,54,50,.96);color:#a7efd8;text-align:center;font:950 8px/1 Inter,system-ui,sans-serif;letter-spacing:.6px;animation:v854Pop 620ms ease both}
+.v854-seq-pop.bad{border-color:rgba(219,132,148,.3);background:rgba(67,34,42,.96);color:#efb0bc}
+.v854-seq-check{min-height:48px;border:1px solid rgba(101,201,180,.34);border-radius:15px;background:linear-gradient(180deg,#185b57,#104746);color:#eafff8;font:900 11px/1 Inter,system-ui,sans-serif;letter-spacing:.4px;box-shadow:0 9px 18px rgba(0,0,0,.16)}
+.v854-seq-check:disabled{opacity:.48}
+@keyframes v854Wrong{0%,100%{transform:translateX(0)}28%{transform:translateX(-4px)}62%{transform:translateX(4px)}}
+@keyframes v854Correct{0%{transform:scale(.99)}45%{transform:scale(1.012);filter:brightness(1.12)}100%{transform:scale(1);filter:brightness(1)}}
+@keyframes v854Pop{0%{opacity:0;transform:translateY(5px) scale(.9)}25%,72%{opacity:1;transform:translateY(0) scale(1)}100%{opacity:0;transform:translateY(-4px) scale(.97)}}
+@media(max-width:390px){.v854-seq-card{min-height:58px;padding:10px 38px 10px 45px;border-radius:16px;font-size:11px}.v854-seq-num{width:26px;height:26px}.v854-seq-list{gap:7px}}
+@media(prefers-reduced-motion:reduce){.v854-seq-card,.v854-seq-list,.v854-seq-pop{animation:none!important;transition:none!important}}
+</style>
+<script id="deen-v854-sequence-runtime">
+(()=>{
+ if(window.__deenV854Sequence)return;window.__deenV854Sequence=true;
+ const VERSION='9.9.63-SEQUENCE-EVENT-MINIGAME',BUILD='9963renderlifecycle1';
+ const oldSequence=typeof renderSequence==='function'?renderSequence:null;
+ let rounds=0,checks=0,misses=0,autoAdvanced=0,advanceTimer=0;
+ const norm=v=>String(v??'').trim().toLocaleLowerCase('tr-TR').replace(/\s+/g,' ');
+ const shuffle=a=>{const out=[...a];for(let i=out.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[out[i],out[j]]=[out[j],out[i]]}return out};
+ function haptic(ok){try{if(navigator.vibrate)navigator.vibrate(ok?16:[10,24,10])}catch(_){}}
+ function eligible(q){return !!q&&Array.isArray(q.items)&&Array.isArray(q.correct_order)&&q.correct_order.length>1&&(q.activity_type==='build_sequence'||q.type==='sequence'||q.question_type==='sequence')}
+ function premiumSequence(q,area){
+  if(!eligible(q))return oldSequence?.(q,area);
+  clearTimeout(advanceTimer);rounds++;
+  const frame=document.querySelector('.question-frame');frame?.classList.add('v854-sequence-mode');
+  const hint=document.getElementById('qType');if(hint)hint.textContent='Kartları tutup sürükle · doğru sıraya yerleştir.';
+  const expected=q.correct_order.map(String);
+  let values=shuffle((q.items||expected).map(String));
+  if(values.length===expected.length&&values.every((v,i)=>norm(v)===norm(expected[i]))&&values.length>1)[values[0],values[1]]=[values[1],values[0]];
+  const wrap=document.createElement('div');wrap.className='v854-seq-wrap';
+  const head=document.createElement('div');head.className='v854-seq-head';
+  const list=document.createElement('div');list.className='v854-seq-list';
+  const check=document.createElement('button');check.type='button';check.className='v854-seq-check';check.textContent='SIRAYI KONTROL ET';
+  head.innerHTML='<span>Sürükleyerek sırala</span><b>'+values.length+' ADIM</b>';
+  wrap.append(head,list,check);area.append(wrap);
+  let finished=false,errors=0,dragEl=null,pointerId=null,startY=0,lastY=0;
+  function current(){return [...list.querySelectorAll('.v854-seq-card')].map(x=>x.dataset.value||'')}
+  function updateNums(){[...list.children].forEach((el,i)=>{el.querySelector('.v854-seq-num').textContent=String(i+1);el.classList.toggle('correct-pos',norm(el.dataset.value)===norm(expected[i]))})}
+  function make(text){
+   const b=document.createElement('button');b.type='button';b.className='v854-seq-card';b.dataset.value=text;b.draggable=true;
+   const n=document.createElement('span');n.className='v854-seq-num';
+   const t=document.createElement('span');t.textContent=text;
+   const g=document.createElement('span');g.className='v854-seq-grip';g.textContent='≡';
+   b.append(n,t,g);
+   b.addEventListener('dragstart',e=>{if(finished)return e.preventDefault();dragEl=b;b.classList.add('dragging');try{e.dataTransfer.effectAllowed='move';e.dataTransfer.setData('text/plain',text)}catch(_){}});
+   b.addEventListener('dragend',()=>{b.classList.remove('dragging');dragEl=null;list.querySelectorAll('.drop-target').forEach(x=>x.classList.remove('drop-target'));updateNums()});
+   b.addEventListener('dragover',e=>{if(!dragEl||dragEl===b)return;e.preventDefault();b.classList.add('drop-target');const r=b.getBoundingClientRect(),after=e.clientY>r.top+r.height/2;list.insertBefore(dragEl,after?b.nextSibling:b);updateNums()});
+   b.addEventListener('dragleave',()=>b.classList.remove('drop-target'));
+   b.addEventListener('pointerdown',e=>{if(finished||e.pointerType==='mouse')return;pointerId=e.pointerId;dragEl=b;startY=lastY=e.clientY;b.classList.add('dragging');try{b.setPointerCapture(pointerId)}catch(_){};e.preventDefault()});
+   b.addEventListener('pointermove',e=>{if(pointerId!==e.pointerId||dragEl!==b)return;lastY=e.clientY;const over=document.elementFromPoint(e.clientX,e.clientY)?.closest?.('.v854-seq-card');if(over&&over!==b&&over.parentElement===list){const r=over.getBoundingClientRect(),after=e.clientY>r.top+r.height/2;list.insertBefore(b,after?over.nextSibling:over);updateNums()}e.preventDefault()});
+   const end=e=>{if(pointerId!==e.pointerId||dragEl!==b)return;try{b.releasePointerCapture(pointerId)}catch(_){};pointerId=null;dragEl=null;b.classList.remove('dragging');updateNums();if(Math.abs(lastY-startY)>6)try{navigator.vibrate?.(7)}catch(_){};e.preventDefault()};
+   b.addEventListener('pointerup',end);b.addEventListener('pointercancel',end);
+   return b;
   }
-  function createTemplates(all){
-   const byId=new Map(all.map(q=>[String(q?.id||''),q]));templates={};
-   for(const stage of TARGETS){
-    const course=COURSES[stage];templates[stage]=course.questions.map((spec,index)=>{
-     const base=byId.get(spec.source);if(!base)throw new Error('Eksik kaynak soru: '+spec.source);
-     const item={...clone(base),...clone(spec.override||{}),...kindFields(spec.kind)};
-     item.id='DEEN-'+stage+'-P'+String(index+1).padStart(2,'0');item.stage_id=stage;item.pilot_order=index+1;item.unit_loop_order=index+1;
-     item.original_question_id=spec.source;item.format_system_version=VERSION;item.religious_release_ready=false;item.source_release_ready=false;
-     item.verification_status='needs_review';item.source_audit_status='full_unit_rewrite_needs_expert_review';
-     item.tags=[...(Array.isArray(item.tags)?item.tags:[]),'v9.2-full-unit',spec.kind,'phase-'+(index<4?'learn':index<8?'apply':'recall')];
-     if(index<4)item.teaching_card=clone(course.teaching[index]);
+  values.forEach(v=>list.append(make(v)));updateNums();
+  function pop(text,bad=false){wrap.querySelector('.v854-seq-pop')?.remove();const p=document.createElement('div');p.className='v854-seq-pop'+(bad?' bad':'');p.textContent=text;wrap.insertBefore(p,check);setTimeout(()=>p.remove(),650)}
+  function finish(ok){
+   if(finished)return;finished=true;list.querySelectorAll('button').forEach(b=>b.disabled=true);check.disabled=true;list.classList.add('correct');haptic(true);pop('✓ SIRA TAMAM');
+   setTimeout(()=>{
+    try{completeQuestion(ok,q)}catch(err){console.error('DEEN sequence complete',err);return}
+    const title=document.getElementById('feedbackTitle');if(title)title.textContent=ok?'✓ SIRALAMA KUSURSUZ':'Sıralama tamamlandı';
+    try{document.dispatchEvent(new CustomEvent('deen:sequence:complete',{detail:{version:VERSION,id:q.id||'',correct:ok,errors,steps:expected.length}}))}catch(_){}
+    if(ok)advanceTimer=setTimeout(()=>{const btn=document.getElementById('continueBtn');if(btn&&!btn.disabled&&document.getElementById('feedback')?.classList.contains('show')){autoAdvanced++;btn.click()}},1050);
+   },430)
+  }
+  check.onclick=()=>{
+   if(finished)return;checks++;
+   const got=current(),ok=got.length===expected.length&&expected.every((x,i)=>norm(x)===norm(got[i]));
+   if(ok)return finish(errors===0);
+   errors++;misses++;haptic(false);list.classList.remove('wrong');void list.offsetWidth;list.classList.add('wrong');pop('SIRA HENÜZ DOĞRU DEĞİL',true);setTimeout(()=>list.classList.remove('wrong'),340);
+   try{document.dispatchEvent(new CustomEvent('deen:sequence:miss',{detail:{version:VERSION,id:q.id||'',errors}}))}catch(_){}
+  };
+  return true;
+ }
+ try{window.renderSequence=premiumSequence;renderSequence=premiumSequence}catch(_){window.renderSequence=premiumSequence}
+ function onBeforeRender(){
+  clearTimeout(advanceTimer);
+  document.querySelector('.question-frame')?.classList.remove('v854-sequence-mode');
+ }
+ document.addEventListener('deen:question-rendering',onBeforeRender);
+ window.DEEN_SEQUENCE_MINIGAME={version:VERSION,build:BUILD,render:premiumSequence,eligible,check:()=>({version:VERSION,build:BUILD,ready:true,rounds,checks,misses,autoAdvanced,active:!!document.querySelector('.v854-seq-wrap'),eventDriven:true})};
+ document.documentElement.dataset.deenSequence='ready';
+})();
+</script>
+
+<!-- DEEN v8.5.5 — Fill Blank Chip Mini-game -->
+<style id="deen-v855-fill-css">
+.question-frame.v855-fill-mode{padding-top:44px}
+.question-frame.v855-fill-mode .qtype{margin-bottom:10px;color:#9fb9bd}
+.v855-fill-wrap{display:flex;flex-direction:column;gap:11px;margin-top:3px}
+.v855-fill-slot{position:relative;min-height:78px;border:1.5px dashed rgba(105,197,180,.45);border-radius:20px;background:linear-gradient(180deg,rgba(8,38,47,.86),rgba(5,27,35,.94));display:flex;align-items:center;justify-content:center;padding:13px 16px;color:#76969b;font:850 11px/1.25 Inter,system-ui,sans-serif;letter-spacing:.25px;transition:border-color 170ms ease,background 170ms ease,box-shadow 170ms ease,transform 170ms ease}
+.v855-fill-slot:before{content:"BOŞLUĞA YERLEŞTİR";position:absolute;top:8px;left:50%;transform:translateX(-50%);font:950 5px/1 Inter,system-ui,sans-serif;letter-spacing:1.2px;color:#597b80}
+.v855-fill-slot.drag-over{border-style:solid;border-color:#73ddc1;background:linear-gradient(180deg,rgba(13,64,62,.92),rgba(6,38,44,.96));box-shadow:0 0 0 3px rgba(115,221,193,.08);transform:scale(1.01)}
+.v855-fill-slot.correct{border-style:solid;border-color:#76dfc0;background:linear-gradient(180deg,rgba(18,78,65,.98),rgba(8,48,42,.99));box-shadow:0 0 0 2px rgba(118,223,192,.09),0 12px 26px rgba(28,145,118,.13);animation:v855Correct 460ms cubic-bezier(.2,.75,.25,1)}
+.v855-fill-answer{margin-top:8px;display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:9px 14px;border-radius:14px;background:rgba(18,84,69,.66);border:1px solid rgba(143,233,205,.27);color:#eafff7;font:900 14px/1.1 Inter,system-ui,sans-serif}
+.v855-fill-answer:before{content:"✓";color:#9ce8cf}
+.v855-fill-bank{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;padding:3px 0}
+.v855-fill-chip{min-height:45px;padding:10px 14px;border-radius:15px;border:1px solid rgba(88,142,151,.5);background:linear-gradient(180deg,rgba(10,42,51,.98),rgba(6,29,37,.99));color:#edf7f4;box-shadow:inset 0 1px rgba(255,255,255,.025),0 7px 15px rgba(0,0,0,.13);font:820 12px/1.1 Inter,system-ui,sans-serif;cursor:grab;user-select:none;-webkit-user-select:none;touch-action:none;transition:transform 130ms ease,border-color 170ms ease,background 170ms ease,opacity 170ms ease,box-shadow 170ms ease}
+.v855-fill-chip:not(:disabled):active{transform:scale(.96);cursor:grabbing}
+.v855-fill-chip.dragging{opacity:.68;transform:scale(1.035);border-color:#75dec2;box-shadow:0 11px 22px rgba(0,0,0,.22),0 0 0 2px rgba(117,222,194,.08)}
+.v855-fill-chip.wrong{border-color:#d98292;background:linear-gradient(180deg,rgba(76,39,48,.98),rgba(46,27,34,.99));animation:v855Wrong 300ms ease;color:#ffeef1}
+.v855-fill-chip.correct-chip{border-color:#78dfbf;background:linear-gradient(180deg,rgba(20,79,66,.98),rgba(9,48,42,.99));color:#eafff7}
+.v855-fill-help{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 10px;border:1px solid rgba(78,133,142,.3);border-radius:14px;background:rgba(6,29,37,.58);font:800 8px/1.2 Inter,system-ui,sans-serif;color:#8fa9ae}
+.v855-fill-help b{color:#dcefeb;font-size:8px}
+.v855-fill-pop{align-self:center;min-width:112px;padding:7px 12px;border-radius:999px;border:1px solid rgba(121,225,194,.3);background:rgba(10,54,50,.96);color:#a7efd8;text-align:center;font:950 8px/1 Inter,system-ui,sans-serif;letter-spacing:.6px;animation:v855Pop 620ms ease both}
+.v855-fill-pop.bad{border-color:rgba(219,132,148,.3);background:rgba(67,34,42,.96);color:#efb0bc}
+@keyframes v855Correct{0%{transform:scale(.985)}45%{transform:scale(1.02);filter:brightness(1.13)}100%{transform:scale(1);filter:brightness(1)}}
+@keyframes v855Wrong{0%,100%{transform:translateX(0)}28%{transform:translateX(-4px)}62%{transform:translateX(4px)}}
+@keyframes v855Pop{0%{opacity:0;transform:translateY(5px) scale(.9)}25%,72%{opacity:1;transform:translateY(0) scale(1)}100%{opacity:0;transform:translateY(-4px) scale(.97)}}
+@media(max-width:390px){.v855-fill-slot{min-height:72px;border-radius:18px}.v855-fill-chip{min-height:42px;padding:9px 12px;border-radius:14px;font-size:11px}.v855-fill-bank{gap:7px}}
+@media(prefers-reduced-motion:reduce){.v855-fill-slot,.v855-fill-chip,.v855-fill-pop{animation:none!important;transition:none!important}}
+</style>
+<script id="deen-v855-fill-runtime">
+(()=>{
+ if(window.__deenV855Fill)return;window.__deenV855Fill=true;
+ const VERSION='9.9.63-FILL-EVENT-MINIGAME',BUILD='9963renderlifecycle1';
+ const oldFill=typeof renderFillBlank==='function'?renderFillBlank:null;
+ let rounds=0,attempts=0,misses=0,autoAdvanced=0,advanceTimer=0;
+ const norm=v=>String(v??'').trim().toLocaleLowerCase('tr-TR').replace(/\s+/g,' ');
+ function eligible(q){
+  if(!q||!Array.isArray(q.options_tr)||q.options_tr.length<2)return false;
+  try{if(typeof isFillBlankQuestion==='function'&&isFillBlankQuestion(q))return true}catch(_){}
+  return q.type==='fill_blank'||q.question_type==='fill_blank'||['fill_blank','missing_word','cloze','gap_fill'].includes(q.activity_type);
+ }
+ function answers(q){const raw=q.correct_answer??q.answer??q.correct;return (Array.isArray(raw)?raw:[raw]).filter(x=>x!==undefined&&x!==null).map(String)}
+ function isCorrect(q,value){const a=answers(q);return a.some(x=>norm(x)===norm(value))}
+ function haptic(ok){try{if(navigator.vibrate)navigator.vibrate(ok?16:[10,22,10])}catch(_){}}
+ function premiumFill(q,area){
+  if(!eligible(q))return oldFill?.(q,area);
+  clearTimeout(advanceTimer);rounds++;
+  const frame=document.querySelector('.question-frame');frame?.classList.add('v855-fill-mode');
+  const hint=document.getElementById('qType');if(hint)hint.textContent='Kelimeyi boşluğa sürükle ya da dokun.';
+  const wrap=document.createElement('div');wrap.className='v855-fill-wrap';
+  const slot=document.createElement('div');slot.className='v855-fill-slot';slot.setAttribute('role','button');slot.setAttribute('aria-label','Cevap boşluğu');slot.textContent='Doğru kelimeyi buraya getir';
+  const bank=document.createElement('div');bank.className='v855-fill-bank';
+  const help=document.createElement('div');help.className='v855-fill-help';help.innerHTML='<span>Dokun veya sürükle</span><b>'+q.options_tr.length+' SEÇENEK</b>';
+  wrap.append(slot,bank,help);area.append(wrap);
+  let finished=false,errors=0,dragChip=null,pointerChip=null;
+  function pop(text,bad=false){wrap.querySelector('.v855-fill-pop')?.remove();const p=document.createElement('div');p.className='v855-fill-pop'+(bad?' bad':'');p.textContent=text;wrap.insertBefore(p,help);setTimeout(()=>p.remove(),650)}
+  function finish(chip,value){
+   if(finished)return;finished=true;chip.classList.add('correct-chip');slot.classList.add('correct');slot.textContent='';const a=document.createElement('span');a.className='v855-fill-answer';a.textContent=value;slot.append(a);bank.querySelectorAll('button').forEach(b=>b.disabled=true);haptic(true);pop('✓ BOŞLUK TAMAMLANDI');
+   const perfect=errors===0;
+   setTimeout(()=>{
+    try{completeQuestion(perfect,q)}catch(err){console.error('DEEN fill complete',err);return}
+    const title=document.getElementById('feedbackTitle');if(title)title.textContent=perfect?'✓ TEK SEFERDE DOĞRU':'Doğru kelimeyi buldun';
+    try{document.dispatchEvent(new CustomEvent('deen:fill-blank:complete',{detail:{version:VERSION,id:q.id||'',correct:perfect,errors,answer:value}}))}catch(_){}
+    if(perfect)advanceTimer=setTimeout(()=>{const btn=document.getElementById('continueBtn');if(btn&&!btn.disabled&&document.getElementById('feedback')?.classList.contains('show')){autoAdvanced++;btn.click()}},1050);
+   },430);
+  }
+  function tryValue(chip){
+   if(finished||!chip||chip.disabled)return;attempts++;const value=chip.dataset.value||chip.textContent.trim();
+   if(isCorrect(q,value))return finish(chip,value);
+   errors++;misses++;haptic(false);chip.classList.remove('wrong');void chip.offsetWidth;chip.classList.add('wrong');slot.classList.remove('drag-over');pop('BİR DAHA DENE',true);setTimeout(()=>chip.classList.remove('wrong'),330);
+   try{document.dispatchEvent(new CustomEvent('deen:fill-blank:miss',{detail:{version:VERSION,id:q.id||'',errors,value}}))}catch(_){}
+  }
+  q.options_tr.forEach((value,idx)=>{
+   const chip=document.createElement('button');chip.type='button';chip.className='v855-fill-chip';chip.textContent=String(value);chip.dataset.value=String(value);chip.draggable=true;chip.setAttribute('aria-label','Seçenek: '+String(value));
+   chip.onclick=()=>tryValue(chip);
+   chip.addEventListener('dragstart',e=>{if(finished)return e.preventDefault();dragChip=chip;chip.classList.add('dragging');try{e.dataTransfer.effectAllowed='move';e.dataTransfer.setData('text/plain',String(idx))}catch(_){}});
+   chip.addEventListener('dragend',()=>{chip.classList.remove('dragging');slot.classList.remove('drag-over');dragChip=null});
+   chip.addEventListener('pointerdown',e=>{if(finished||e.pointerType==='mouse')return;pointerChip=chip;chip.classList.add('dragging');try{chip.setPointerCapture(e.pointerId)}catch(_){};e.preventDefault()});
+   chip.addEventListener('pointermove',e=>{if(pointerChip!==chip)return;const r=slot.getBoundingClientRect(),inside=e.clientX>=r.left&&e.clientX<=r.right&&e.clientY>=r.top&&e.clientY<=r.bottom;slot.classList.toggle('drag-over',inside);e.preventDefault()});
+   const end=e=>{if(pointerChip!==chip)return;const r=slot.getBoundingClientRect(),inside=e.clientX>=r.left&&e.clientX<=r.right&&e.clientY>=r.top&&e.clientY<=r.bottom;try{chip.releasePointerCapture(e.pointerId)}catch(_){};pointerChip=null;chip.classList.remove('dragging');slot.classList.remove('drag-over');if(inside)tryValue(chip);e.preventDefault()};
+   chip.addEventListener('pointerup',end);chip.addEventListener('pointercancel',e=>{if(pointerChip===chip){pointerChip=null;chip.classList.remove('dragging');slot.classList.remove('drag-over')}});
+   bank.append(chip);
+  });
+  slot.addEventListener('dragover',e=>{if(!dragChip||finished)return;e.preventDefault();slot.classList.add('drag-over')});
+  slot.addEventListener('dragleave',()=>slot.classList.remove('drag-over'));
+  slot.addEventListener('drop',e=>{e.preventDefault();slot.classList.remove('drag-over');if(dragChip)tryValue(dragChip)});
+  return true;
+ }
+ // v10.3.2: fill-blank rendering is owned by segment-09.
+ // Keep the old v855 implementation only as a diagnostic compatibility bridge.
+ function nativeFill(q,area){
+  if(typeof oldFill==='function')return oldFill(q,area);
+  return false;
+ }
+ function onBeforeRender(){
+  clearTimeout(advanceTimer);
+  document.querySelector('.question-frame')?.classList.remove('v855-fill-mode');
+ }
+ document.addEventListener('deen:question-rendering',onBeforeRender);
+ window.DEEN_FILL_BLANK_MINIGAME={
+  version:'10.3.2-CORE-BRIDGE',
+  build:'9132v855retired1',
+  render:nativeFill,
+  eligible,
+  check:()=>({
+   version:'10.3.2-CORE-BRIDGE',
+   build:'9132v855retired1',
+   ready:typeof oldFill==='function',
+   retired:true,
+   owner:'segment-09',
+   legacyActive:!!document.querySelector('.v855-fill-wrap'),
+   coreActive:!!document.querySelector('#lesson .fill-choice-grid'),
+   eventDriven:true
+  })
+ };
+ document.documentElement.dataset.deenFillBlank='retired-core09';
+})();
+</script>
+
+<!-- DEEN v8.5.6 — True / False Swipe Mini-game -->
+<style id="deen-v856-true-false-css">
+.question-frame.v856-tf-mode{padding-top:44px}
+.question-frame.v856-tf-mode #questionText{display:none}
+.question-frame.v856-tf-mode .qtype{margin:0 auto 11px;color:#96b2b7}
+.question-frame.v856-tf-mode .tf-options,.question-frame.v856-tf-mode .template-action{display:none!important}
+.v856-tf-wrap{display:flex;flex-direction:column;gap:12px;margin-top:2px}
+.v856-swipe-stage{position:relative;min-height:240px;display:grid;place-items:center;perspective:900px;touch-action:pan-y}
+.v856-swipe-card{position:relative;width:min(100%,330px);min-height:205px;padding:28px 24px;border-radius:28px;border:1px solid rgba(96,155,164,.46);background:radial-gradient(circle at 50% 12%,rgba(67,198,176,.10),transparent 44%),linear-gradient(180deg,rgba(10,43,53,.99),rgba(5,27,36,.99));box-shadow:inset 0 1px rgba(255,255,255,.04),0 18px 38px rgba(0,0,0,.28);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;cursor:grab;user-select:none;-webkit-user-select:none;will-change:transform,opacity;transition:transform 210ms cubic-bezier(.2,.75,.25,1),border-color 180ms ease,box-shadow 180ms ease,background 180ms ease,opacity 180ms ease}
+.v856-swipe-card:active{cursor:grabbing}
+.v856-swipe-mark{width:44px;height:44px;border-radius:16px;border:1px solid rgba(108,220,196,.26);background:linear-gradient(180deg,rgba(25,84,80,.82),rgba(9,51,59,.86));display:grid;place-items:center;color:#a6ead7;font:950 18px/1 Inter,system-ui,sans-serif;margin-bottom:16px;box-shadow:inset 0 1px rgba(255,255,255,.035)}
+.v856-swipe-text{font:800 clamp(18px,4.8vw,24px)/1.24 Georgia,serif;color:#f3efe6;letter-spacing:-.25px;max-width:96%}
+.v856-swipe-sub{margin-top:16px;color:#66898f;font:850 7px/1 Inter,system-ui,sans-serif;letter-spacing:1.3px;text-transform:uppercase}
+.v856-swipe-label{position:absolute;top:18px;z-index:4;padding:8px 11px;border-radius:11px;border:1px solid;font:950 9px/1 Inter,system-ui,sans-serif;letter-spacing:.8px;opacity:0;transition:opacity 90ms ease,transform 90ms ease;pointer-events:none}
+.v856-swipe-label.yes{left:18px;color:#a3efd7;border-color:rgba(111,226,191,.45);background:rgba(12,71,59,.88);transform:rotate(-7deg) scale(.9)}
+.v856-swipe-label.no{right:18px;color:#efb0bc;border-color:rgba(224,128,146,.45);background:rgba(74,35,44,.9);transform:rotate(7deg) scale(.9)}
+.v856-swipe-card.toward-yes .v856-swipe-label.yes,.v856-swipe-card.toward-no .v856-swipe-label.no{opacity:1;transform:rotate(0) scale(1)}
+.v856-swipe-card.toward-yes{border-color:rgba(106,222,188,.66);box-shadow:0 18px 38px rgba(0,0,0,.26),0 0 0 2px rgba(106,222,188,.08)}
+.v856-swipe-card.toward-no{border-color:rgba(220,127,145,.65);box-shadow:0 18px 38px rgba(0,0,0,.26),0 0 0 2px rgba(220,127,145,.07)}
+.v856-swipe-card.resolved-correct{border-color:#79dfbf;background:radial-gradient(circle at 50% 12%,rgba(103,229,194,.16),transparent 48%),linear-gradient(180deg,rgba(17,74,64,.99),rgba(7,44,41,.99));box-shadow:0 0 0 2px rgba(121,223,191,.10),0 18px 40px rgba(26,147,118,.15)}
+.v856-swipe-card.resolved-wrong{border-color:#d98798;background:radial-gradient(circle at 50% 12%,rgba(222,128,147,.11),transparent 48%),linear-gradient(180deg,rgba(73,38,47,.99),rgba(43,26,33,.99));animation:v856Wrong 300ms ease}
+.v856-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.v856-action{min-height:58px;border-radius:18px;border:1px solid rgba(91,140,151,.42);background:linear-gradient(180deg,rgba(9,38,48,.98),rgba(6,28,36,.99));color:#edf6f4;font:900 12px/1 Inter,system-ui,sans-serif;letter-spacing:.25px;display:flex;align-items:center;justify-content:center;gap:8px;box-shadow:inset 0 1px rgba(255,255,255,.025),0 8px 18px rgba(0,0,0,.15);transition:transform 120ms ease,border-color 160ms ease,background 160ms ease}
+.v856-action:not(:disabled):active{transform:scale(.97)}
+.v856-action.true{border-color:rgba(93,197,170,.42);color:#baf1df}.v856-action.false{border-color:rgba(190,109,127,.36);color:#efbdc6}
+.v856-action span{width:26px;height:26px;border-radius:9px;display:grid;place-items:center;background:rgba(255,255,255,.035);font-size:13px}
+.v856-action:disabled{opacity:.45}
+.v856-tf-tip{text-align:center;color:#698a90;font:800 7px/1.2 Inter,system-ui,sans-serif;letter-spacing:.7px}
+.v856-combo{align-self:center;margin-top:-2px;padding:7px 12px;border-radius:999px;border:1px solid rgba(232,203,118,.30);background:linear-gradient(180deg,rgba(48,42,24,.95),rgba(27,31,29,.96));color:#ead58d;font:950 8px/1 Inter,system-ui,sans-serif;letter-spacing:.65px;animation:v856Pop 760ms ease both}
+@keyframes v856Wrong{0%,100%{transform:translateX(0)}28%{transform:translateX(-4px)}62%{transform:translateX(4px)}}
+@keyframes v856Pop{0%{opacity:0;transform:translateY(5px) scale(.9)}25%,72%{opacity:1;transform:translateY(0) scale(1)}100%{opacity:0;transform:translateY(-4px) scale(.98)}}
+@media(max-width:390px){.v856-swipe-stage{min-height:220px}.v856-swipe-card{min-height:188px;padding:24px 18px;border-radius:24px}.v856-action{min-height:54px;border-radius:16px}}
+@media(prefers-reduced-motion:reduce){.v856-swipe-card,.v856-action,.v856-combo{animation:none!important;transition:none!important}}
+</style>
+<script id="deen-v856-true-false-runtime">
+(()=>{
+ if(window.__deenV856TrueFalse)return;window.__deenV856TrueFalse=true;
+ const VERSION='9.9.63-TRUE-FALSE-EVENT-SWIPE',BUILD='9963renderlifecycle1';
+ let rounds=0,swipes=0,taps=0,correctAnswers=0,wrongAnswers=0,autoAdvanced=0,advanceTimer=0;
+ const norm=v=>String(v??'').trim().toLocaleLowerCase('tr-TR').replace(/\s+/g,' ');
+ const truthy=v=>/^(doğru|dogru|true|evet|yes)$/.test(norm(v));
+ const falsy=v=>/^(yanlış|yanlis|false|hayır|hayir|no)$/.test(norm(v));
+ function currentQuestion(){try{return session?.questions?.[session.index]||null}catch(_){return null}}
+ function isTF(q){
+  if(!q||!Array.isArray(q.options_tr)||q.options_tr.length!==2)return false;

@@ -33,7 +33,11 @@ const DAY=86400000,T0=new Date('2026-06-15T09:00:00+03:00').getTime();
   await p.evaluate(()=>{state.energy=Math.max(state.energy||0,24);startStage(STAGES[0].id)});
   for(let k=0;k<30;k++){await p.waitForTimeout(400);const s=await p.evaluate(()=>{const b=document.querySelector('.v910-overlay .v910-card-button');if(b){b.click();return 'intro'}return document.querySelector('#answerArea .option,#answerArea button')?'ready':'wait'});if(s==='ready')break}
   await p.evaluate(async()=>{const w=ms=>new Promise(r=>setTimeout(r,ms));for(let i=0;i<40&&document.getElementById('quizView')?.style.display!=='none';i++){const q=session.questions[session.index];if(!q)break;try{completeQuestion(true,q)}catch(e){}await w(120);try{nextQuestion()}catch(e){}await w(150)}});
-  await p.waitForSelector('#resultView.show',{timeout:20000});await p.waitForTimeout(1500);
+  try{await p.waitForSelector('#resultView.show',{timeout:20000})}catch(e){
+   // Say where the lesson stood, so a failure on another machine can be read from the log.
+   console.error('LESSON STATE',JSON.stringify(await p.evaluate(()=>({index:session?.index,total:session?.questions?.length,answered:session?.answeredIndex,transitioning:session?.transitioning,committed:session?.committed,type:session?.questions?.[session?.index]?.activity_type,quizView:document.getElementById('quizView')?.style.display,lesson:document.getElementById('lesson')?.className,result:document.getElementById('resultView')?.className,feedback:document.getElementById('feedback')?.className,continueDisabled:document.getElementById('continueBtn')?.disabled,energy:state.energy,dialogs:[...document.querySelectorAll('dialog[open]')].map(d=>d.id||d.className)})).catch(x=>String(x))),'pageErrors:',JSON.stringify(p.__errs||[]));
+   throw e}
+  await p.waitForTimeout(1500);
   await p.evaluate(()=>{document.querySelector('#resultContinueBtn')?.click()});await p.waitForTimeout(1200);
  };
  const fresh={onboarded:true,energy:24,xp:0,profile:{name:'E2E',companion:'cat'},settings:{language:'tr',onboardingLanguageConfirmed:true},completed:[],mistakes:[]};

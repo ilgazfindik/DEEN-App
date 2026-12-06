@@ -1,15 +1,11 @@
 import assert from 'node:assert/strict';
-import {readFileSync} from 'node:fs';
-import {createHash} from 'node:crypto';
 import vm from 'node:vm';
-const segment=readFileSync('release/v9.9.3-direct/segment-24.txt','utf8');
-const index=readFileSync('index.html','utf8');
-const digest=createHash('sha256').update(segment).digest('hex');
-const marker=index.match(/const SEGMENT_HASHES=\/\* DEEN_HASHES_START \*\/(\[[^\n]+?\])\/\* DEEN_HASHES_END \*\//);
-assert(marker,'Missing segment hash manifest');
-assert.equal(JSON.parse(marker[1])[24],digest,'Companion release segment hash drift');
-const source=segment.match(/<script id="deen-v994-animal-companion-js">([\s\S]*?)<\/script>/)?.[1];
+import {blockText,releaseHtml} from './lib/release-source.mjs';
+// The picker source; that the release segments match src/ and their hashes are current is checked by
+// build-release.mjs --check and build-release-manifest.mjs --check.
+const source=blockText('deen-v994-animal-companion-js');
 assert(source,'Companion picker script missing');
+assert(releaseHtml().includes('<script id="deen-v994-animal-companion-js">'+source+'</script>'),'Companion picker missing from the release');
 function checkPicker(translator,expected){
  let html='';
  const ctx={
@@ -27,4 +23,4 @@ function checkPicker(translator,expected){
 }
 checkPicker(key=>({owl:'Eule',owlTrait:'Weisheit'})[key]||key,'Eule');
 checkPicker(null,'Baykuş');
-console.log(JSON.stringify({passed:true,segment:24,sha256:digest,translated_picker:true,early_boot_fallback:true}));
+console.log(JSON.stringify({passed:true,translated_picker:true,early_boot_fallback:true}));

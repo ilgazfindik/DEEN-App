@@ -1,0 +1,36 @@
+
+/* Center the complete companion + question unit as one visual block. */
+#lesson .question-frame.deen-premium-fill .deen-character-question-row{
+  margin:0 auto 16px!important;
+  justify-items:stretch!important;
+}
+#lesson .question-frame.deen-premium-fill .deen-character-question-avatar.v998-companion-hero{
+  justify-self:center!important;
+}
+#lesson .question-frame.deen-premium-fill .v9926-mascot{
+  justify-self:center!important;
+}
+#lesson .question-frame.deen-premium-fill .v9929-companion-svg{
+  width:58px!important;
+  height:58px!important;
+  margin:0 auto!important;
+}
+#lesson .question-frame.deen-premium-fill .deen-character-question-text{
+  width:100%!important;
+}
+
+/* Align answers and CTA to the same centered content column. */
+
+@media(max-width:420px){
+  #lesson .question-frame.deen-premium-fill .deen-character-question-row{
+    width:min(100%,340px)!important;
+  }
+  #lesson .question-frame.deen-premium-fill .v9929-companion-svg{
+    width:55px!important;
+    height:55px!important;
+  }
+  #lesson .question-frame.deen-premium-fill .v710-word-bank,
+  #lesson .question-frame.deen-premium-fill .v710-word-bank + .template-action{
+    width:min(100%,340px)!important;
+  }
+}

@@ -1,0 +1,71 @@
+
+/* Keep narration available, but move it into the question bubble instead of a separate row. */
+#lesson .question-frame.deen-premium-fill .v960-narration-bar,
+#lesson .question-frame.deen-premium-fill .v960-narration-note{
+  display:none!important;
+}
+
+/* Make the hero compact enough that the question remains the visual priority. */
+#lesson .question-frame.deen-premium-fill{
+  padding-top:66px!important;
+}
+#lesson .question-frame.deen-premium-fill .deen-character-question-bubble{
+  border:1.35px solid rgba(233,195,115,.76)!important;
+  background:linear-gradient(145deg,rgba(9,40,47,.96),rgba(6,30,39,.94))!important;
+}
+#lesson .question-frame.deen-premium-fill .deen-character-question-text{
+  overflow-wrap:normal!important;
+  word-break:normal!important;
+  hyphens:none!important;
+}
+#lesson .question-frame.deen-premium-fill .deen-character-question-audio{
+  transform:none!important;
+  border-radius:50%!important;
+  border:1px solid rgba(229,199,133,.28)!important;
+  background:rgba(13,45,52,.82)!important;
+  color:#f2dca9!important;
+  font-size:13px!important;
+  box-shadow:0 4px 12px rgba(0,0,0,.16)!important;
+}
+#lesson .question-frame.deen-premium-fill .deen-character-question-audio:active{
+  transform:scale(.94)!important;
+}
+
+/* Tighten the answer stack without losing tap-target size. */
+#lesson .question-frame.deen-premium-fill .v710-word-bank{
+  margin:0 0 10px!important;
+}
+#lesson .question-frame.deen-premium-fill .v710-word-chip{
+  padding:10px 16px!important;
+}
+#lesson .question-frame.deen-premium-fill .v710-word-bank + .template-action{
+  margin:2px 0 0!important;
+}
+
+/* The source control is secondary information, not a competing UI element. */
+#lesson .question-frame.deen-premium-fill .v5-source{
+  margin-top:9px!important;
+}
+#lesson .question-frame.deen-premium-fill .v5-source summary{
+  width:29px!important;
+  height:29px!important;
+  min-width:29px!important;
+  min-height:29px!important;
+  opacity:.78!important;
+}
+
+@media(max-width:420px){
+  #lesson .question-frame.deen-premium-fill .deen-character-question-row{
+    margin:0 0 15px!important;
+  }
+  #lesson .question-frame.deen-premium-fill .deen-character-question-avatar.v998-companion-hero{
+    margin-right:-7px!important;
+  }
+  #lesson .question-frame.deen-premium-fill .v710-word-chip{
+    font-size:16px!important;
+  }
+  #lesson .question-frame.deen-premium-fill .v710-word-bank + .template-action{
+    min-height:54px!important;
+    font-size:17px!important;
+  }
+}

@@ -5,14 +5,11 @@ import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { dirname } from 'node:path';
+import { questionBank } from './lib/release-source.mjs';
 
 const root=resolve(dirname(fileURLToPath(import.meta.url)),'..');
-const segment=n=>readFileSync(resolve(root,'release/v9.9.3-direct/segment-'+String(n).padStart(2,'0')+'.txt'),'utf8');
-const assembled=Array.from({length:7},(_,i)=>segment(i+2)).join('');
-const header='const QUESTIONS=';
-if(!assembled.startsWith(header))throw Error('Question-bank prefix changed');
-if(!assembled.trimEnd().endsWith('];'))throw Error('Question-bank suffix changed');
-const sourceQuestions=JSON.parse(assembled.slice(header.length).trim().replace(/;$/,''));
+// The base bank (src/data/questions.json, see scripts/lib/release-source.mjs).
+const sourceQuestions=questionBank();
 const locale=JSON.parse(readFileSync(resolve(root,'assets/i18n/questions.ar.draft.json'),'utf8'));
 const drafts={};
 for(let n=1;n<=15;n++){const file=JSON.parse(readFileSync(resolve(root,'assets/i18n/questions/ar/units/U'+String(n).padStart(2,'0')+'.json'),'utf8'));Object.assign(drafts,file.translations||{})}
@@ -60,7 +57,7 @@ for(const q of sourceQuestions){
 const extras=Object.keys(drafts).filter(id=>!ids.has(id));
 extras.forEach(id=>issues.push(id+':unknown_translation_id'));
 const report={
- source:'release/v9.9.3-direct/segment-02..08',
+ source:'src engine block (const QUESTIONS)',
  base_questions:sourceQuestions.length,
  unique_base_question_ids:ids.size,
  translated_drafts:matched,

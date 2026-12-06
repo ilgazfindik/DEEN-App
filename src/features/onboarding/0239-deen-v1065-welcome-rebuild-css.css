@@ -1,0 +1,31 @@
+
+#v998Onboarding[data-step="0"] .v998-screen{
+  padding:18px 24px max(18px,env(safe-area-inset-bottom))!important;
+}
+#v998Onboarding[data-step="0"] .v998-hero.v9912-login-hero{
+  height:clamp(220px,29vh,300px)!important;
+}
+#v998Onboarding[data-step="0"] .v998-copy h1{
+  font-size:clamp(39px,8.6vw,52px)!important;
+}
+#v998Onboarding[data-step="0"] .v9912-auth-title{
+  margin-bottom:3px!important;
+}
+#v998Onboarding[data-step="0"] .v9912-authbtn b{
+  justify-self:start!important;
+  text-align:left!important;
+}
+#v998Onboarding[data-step="0"] .v9912-authico.applemark{
+  border-color:#fff!important;
+  display:grid!important;
+  place-items:center!important;
+}
+#v998Onboarding[data-step="0"] .v9912-authico.applemark svg{display:block!important;
+}
+#v998Onboarding[data-step="0"] .v998-primary{
+  border-radius:999px!important;
+}
+
+@media(max-height:820px){
+ #v998Onboarding[data-step="0"] .v998-screen{padding-top:10px!important}
+}

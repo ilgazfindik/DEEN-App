@@ -1,0 +1,63 @@
+
+/* The screenshot showed the companion still reading as a rectangular photo tile.
+   Crop much tighter, remove the visible photo-card silhouette and give the row more air. */
+#lesson .question-frame.deen-premium-fill .deen-character-question-avatar.v998-companion-hero{
+  border:0!important;
+  border-radius:0!important;
+  background-color:transparent!important;
+  background-size:236% 354%!important;
+  background-repeat:no-repeat!important;
+  box-shadow:none!important;
+  -webkit-clip-path:ellipse(40% 48% at 50% 51%)!important;
+  clip-path:ellipse(40% 48% at 50% 51%)!important;
+  -webkit-mask-image:none!important;
+  mask-image:none!important;
+}
+/* Re-anchor the six cells after the tighter zoom. */
+#lesson .question-frame.deen-premium-fill .deen-character-question-avatar.v998-companion-hero[data-animal="lion"]{background-position:2% 1%!important}
+#lesson .question-frame.deen-premium-fill .deen-character-question-avatar.v998-companion-hero[data-animal="wolf"]{background-position:98% 1%!important}
+#lesson .question-frame.deen-premium-fill .deen-character-question-avatar.v998-companion-hero[data-animal="owl"]{background-position:2% 50%!important}
+#lesson .question-frame.deen-premium-fill .deen-character-question-avatar.v998-companion-hero[data-animal="turtle"]{background-position:98% 50%!important}
+#lesson .question-frame.deen-premium-fill .deen-character-question-avatar.v998-companion-hero[data-animal="eagle"]{background-position:2% 99%!important}
+#lesson .question-frame.deen-premium-fill .deen-character-question-avatar.v998-companion-hero[data-animal="cat"]{background-position:98% 99%!important}
+#lesson .question-frame.deen-premium-fill .deen-character-question-audio{
+  top:11px!important;
+  right:10px!important;
+  width:30px!important;
+  height:30px!important;
+}
+
+/* Make the answer block feel deliberately grouped rather than stretched. */
+#lesson .question-frame.deen-premium-fill .v710-word-chip{
+  font-weight:600!important;
+}
+#lesson .question-frame.deen-premium-fill .v710-word-bank + .template-action{
+  font-size:17px!important;
+}
+#lesson .question-frame.deen-premium-fill .v710-word-bank + .template-action:disabled{
+  opacity:1!important;
+  background:linear-gradient(180deg,rgba(95,128,126,.72),rgba(72,103,104,.74))!important;
+  border-color:rgba(135,170,166,.24)!important;
+  color:rgba(7,32,38,.86)!important;
+  box-shadow:none!important;
+}
+
+/* This icon was visually stranded under the CTA. Keep source details out of the active answering state. */
+#lesson .question-frame.deen-premium-fill .v5-source{
+  display:none!important;
+}
+
+@media(max-width:420px){
+  #lesson .question-frame.deen-premium-fill .deen-character-question-row{
+    margin-bottom:14px!important;
+  }
+  #lesson .question-frame.deen-premium-fill .deen-character-question-avatar.v998-companion-hero{
+    background-size:240% 360%!important;
+  }
+  #lesson .question-frame.deen-premium-fill .deen-character-question-text{
+    line-height:1.26!important;
+  }
+  #lesson .question-frame.deen-premium-fill .v710-word-chip{
+    min-height:48px!important;
+  }
+}

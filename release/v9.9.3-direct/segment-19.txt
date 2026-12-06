@@ -1,177 +1,253 @@
-<!-- DEEN v8.5.1 — Multi-format Question Engine Core -->
-<script id="deen-v851-question-engine-core">
-(()=>{
- if(window.__deenV851QuestionEngine)return;window.__deenV851QuestionEngine=true;
- const VERSION='8.5.1-QUESTION-ENGINE-CORE',BUILD='851qcore1';
- const TYPES=Object.freeze({
-  MCQ:'mcq',
-  CARD:'card',
-  TRUE_FALSE:'true_false',
-  FILL_BLANK:'fill_blank',
-  MATCH:'match',
-  SEQUENCE:'sequence',
-  SCENARIO:'scenario',
-  ODD_ONE_OUT:'odd_one_out',
-  LISTEN_SELECT:'listen_select',
-  PRONUNCIATION:'pronunciation'
- });
- const TYPE_LIST=Object.freeze(Object.values(TYPES));
- const TYPE_META=Object.freeze({
-  mcq:{label:'4 Şıklı',interaction:'tap',family:'choice'},
-  card:{label:'Kart Seçimi',interaction:'tap',family:'choice'},
-  true_false:{label:'Doğru / Yanlış',interaction:'swipe_or_tap',family:'binary'},
-  fill_blank:{label:'Boşluk Doldurma',interaction:'drag_or_tap',family:'construct'},
-  match:{label:'Eşleştirme',interaction:'match',family:'connect'},
-  sequence:{label:'Sıralama',interaction:'drag',family:'order'},
-  scenario:{label:'Senaryo',interaction:'decision',family:'application'},
-  odd_one_out:{label:'Yanlışı Bul',interaction:'tap',family:'discriminate'},
-  listen_select:{label:'Dinle ve Seç',interaction:'listen_and_tap',family:'audio'},
-  pronunciation:{label:'Telaffuz',interaction:'speak',family:'voice'}
- });
- const clone=v=>{try{return structuredClone(v)}catch(_){return JSON.parse(JSON.stringify(v))}};
- const normText=v=>String(v??'').trim().toLocaleLowerCase('tr-TR').replace(/\s+/g,' ');
- const optionValue=o=>o&&typeof o==='object'?(o.id??o.value??o.text??''):o;
- function normalizeQuestion(input,index=0){
-  const q=input&&typeof input==='object'?clone(input):{};
-  q.id=String(q.id||q.questionId||('q_'+(index+1)));
-  q.type=String(q.type||TYPES.MCQ).toLowerCase();
-  q.prompt=String(q.prompt??q.question??q.text??'').trim();
-  q.instruction=String(q.instruction??'').trim();
-  q.difficulty=String(q.difficulty||'normal').toLowerCase();
-  q.topic=String(q.topic||q.topicId||'').trim();
-  q.knowledgeKey=String(q.knowledgeKey||q.skill||q.objective||q.id).trim();
-  q.options=Array.isArray(q.options)?q.options:[];
-  if(q.answer===undefined&&q.correct!==undefined)q.answer=q.correct;
-  if(q.answer===undefined&&q.correctAnswer!==undefined)q.answer=q.correctAnswer;
-  q.explanation=String(q.explanation??q.feedback??'').trim();
-  q.meta=q.meta&&typeof q.meta==='object'?q.meta:{};
-  return q;
- }
- function validateQuestion(input){
-  const q=normalizeQuestion(input);
-  const errors=[];
-  if(!TYPE_LIST.includes(q.type))errors.push('unsupported_type');
-  if(!q.prompt&&q.type!==TYPES.PRONUNCIATION)errors.push('missing_prompt');
-  if([TYPES.MCQ,TYPES.CARD,TYPES.SCENARIO,TYPES.ODD_ONE_OUT,TYPES.LISTEN_SELECT].includes(q.type)){
-   if(q.options.length<2)errors.push('not_enough_options');
-   if(q.answer===undefined||q.answer===null||q.answer==='')errors.push('missing_answer');
+.v660-chest-card .row{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.v660-chest-card strong{font-size:12px;color:#fff2d2}.v660-chest-card small{font-size:8px;color:#bfae8b;line-height:1.35}.v660-chest-card b{font-size:10px;color:#f0ca72}
+.v660-chest-card button{width:100%;min-height:42px;margin-top:10px;border:0;border-radius:14px;background:linear-gradient(180deg,#f0d18e,#c89e4d);color:#182329;font-size:10px;font-weight:1000;letter-spacing:.45px;cursor:pointer}
+.v660-chest-card button:disabled{background:#172b31;color:#6e858d;border:1px solid #314950;cursor:not-allowed}
+.v660-policy{margin-top:10px;padding:9px 10px;border-radius:14px;border:1px solid rgba(70,105,116,.28);background:rgba(5,24,31,.58);font-size:8px;line-height:1.45;color:#78949c}
+.v660-ledger{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-top:10px}.v660-ledger div{border:1px solid #24444d;border-radius:13px;padding:8px;text-align:center;background:#071c24}.v660-ledger strong{display:block;font-size:16px;color:#f0d17f}.v660-ledger span{display:block;font-size:6.5px;color:#8199a0;margin-top:2px;letter-spacing:.55px}
+@media(max-width:390px){.v660-economy-strip{gap:6px}.v660-economy-chip{padding:8px}.v660-economy-chip b{font-size:8.7px}.v660-economy-chip small{font-size:7px}}
+</style>
+
+<script id="deen-v660-economy-js">
+(() => {
+  if(window.__deenV660Applied)return; window.__deenV660Applied=true;
+  const VERSION='6.6.0', STATE_VERSION=14, MAX_LEDGER=300; window.DEEN_RELEASE_VERSION=VERSION; window.DEEN_ECONOMY_VERSION=VERSION;
+  const DAILY_REWARD={sparkles:5}, WEEKLY_REWARD={xp:25,sparkles:12,freeze:1};
+  const STREAK_REWARDS={3:{sparkles:2,freeze:0},7:{sparkles:5,freeze:1},14:{sparkles:8,freeze:0},30:{sparkles:15,freeze:1},50:{sparkles:20,freeze:0},100:{sparkles:30,freeze:1},365:{sparkles:50,freeze:1}};
+  const BASE_DAILY=window.daily, BASE_SAVE=window.saveState, BASE_MIGRATE=typeof window.migrate==='function'?window.migrate:null;
+  // leagueView decoration is lifecycle-driven; no wrapper capture is required.
+  const safe=x=>x&&typeof x==='object'&&!Array.isArray(x)?x:{};
+  const clone=x=>{try{return JSON.parse(JSON.stringify(x))}catch(e){return x}};
+  const num=(x,d=0,min=0,max=1e9)=>{x=Number(x);return Number.isFinite(x)?Math.max(min,Math.min(max,x)):d};
+  const unique=a=>[...new Set(Array.isArray(a)?a:[])];
+  function hash(s){let h=2166136261>>>0;for(const c of String(s)){h^=c.charCodeAt(0);h=Math.imul(h,16777619)>>>0}return h>>>0}
+  function ordered(a,seed){a=[...a];let x=seed>>>0;for(let i=a.length-1;i>0;i--){x=(Math.imul(x,1664525)+1013904223)>>>0;const j=x%(i+1);[a[i],a[j]]=[a[j],a[i]]}return a}
+  function econ(s=state){
+    const e={version:VERSION,daily:{},weekly:{},streakClaims:[],attempts:{},ledger:[],totals:{dailyChests:0,weeklyChests:0,questSeals:0},...safe(s.retentionEconomy)};
+    e.daily=safe(e.daily);e.weekly=safe(e.weekly);e.attempts=safe(e.attempts);e.totals={dailyChests:0,weeklyChests:0,questSeals:0,...safe(e.totals)};
+    e.streakClaims=unique(e.streakClaims.map(Number).filter(Number.isFinite));e.ledger=Array.isArray(e.ledger)?e.ledger.filter(x=>x&&typeof x==='object').slice(-MAX_LEDGER):[];
+    // Migration: rewards already paid by the legacy economy never pay a second time.
+    for(const [date,d0] of Object.entries(safe(s.dailyQuests))){
+      const d=safe(d0), r=e.daily[date]=Object.assign({questDoneIds:[],chestClaimed:false,chestReadyNotified:false,migratedLegacy:false},safe(e.daily[date]));
+      r.questDoneIds=unique(r.questDoneIds.filter(x=>typeof x==='string'));
+      if(d.allQuestsClaimed===true && !r.migratedLegacy){r.chestClaimed=true;r.migratedLegacy=true;r.questDoneIds=unique([...r.questDoneIds,...(d.claimedQuestIds||[])]);}
+    }
+    for(const wk of (s.retention?.weeklyClaims||[])){const w=e.weekly[wk]=Object.assign({claimed:false,readyNotified:false,migratedLegacy:false},safe(e.weekly[wk]));if(!w.migratedLegacy){w.claimed=true;w.migratedLegacy=true}}
+    e.streakClaims=unique([...e.streakClaims,...(s.retention?.streakRewards||[]).map(Number).filter(Number.isFinite)]);
+    s.retentionEconomy=e;s.retentionEconomyVersion=VERSION;s.stateVersion=Math.max(STATE_VERSION,Number(s.stateVersion)||0);return s;
   }
-  if(q.type===TYPES.TRUE_FALSE&&typeof q.answer!=='boolean')errors.push('answer_must_be_boolean');
-  if(q.type===TYPES.FILL_BLANK&&(q.answer===undefined||q.answer===null||(Array.isArray(q.answer)&&!q.answer.length)))errors.push('missing_answer');
-  if(q.type===TYPES.MATCH){const pairs=q.pairs||q.answer;if(!Array.isArray(pairs)||pairs.length<2)errors.push('missing_pairs')}
-  if(q.type===TYPES.SEQUENCE&&!Array.isArray(q.answer||q.sequence))errors.push('missing_sequence');
-  if(q.type===TYPES.PRONUNCIATION&&!String(q.targetText??q.answer??'').trim())errors.push('missing_target_text');
-  return {valid:errors.length===0,errors,question:q};
- }
- function sameValue(a,b){return normText(optionValue(a))===normText(optionValue(b))}
- function canonicalPairs(v){
-  if(!v)return[];
-  if(Array.isArray(v))return v.map(x=>Array.isArray(x)?[normText(x[0]),normText(x[1])]:[normText(x?.left??x?.key),normText(x?.right??x?.value)]).sort((a,b)=>a[0].localeCompare(b[0],'tr'));
-  if(typeof v==='object')return Object.entries(v).map(([k,val])=>[normText(k),normText(val)]).sort((a,b)=>a[0].localeCompare(b[0],'tr'));
-  return[];
- }
- function grade(input,response){
-  const q=normalizeQuestion(input);
-  if(q.type===TYPES.PRONUNCIATION)return {gradable:false,correct:null,reason:'speech_engine_required'};
-  let correct=false;
-  if([TYPES.MCQ,TYPES.CARD,TYPES.SCENARIO,TYPES.ODD_ONE_OUT,TYPES.LISTEN_SELECT].includes(q.type)) correct=sameValue(response,q.answer);
-  else if(q.type===TYPES.TRUE_FALSE) correct=Boolean(response)===q.answer;
-  else if(q.type===TYPES.FILL_BLANK){const accepted=Array.isArray(q.answer)?q.answer:[q.answer];correct=accepted.some(a=>normText(a)===normText(response))}
-  else if(q.type===TYPES.SEQUENCE){const expected=q.answer||q.sequence||[],got=Array.isArray(response)?response:[];correct=expected.length===got.length&&expected.every((x,i)=>sameValue(x,got[i]))}
-  else if(q.type===TYPES.MATCH){const expected=canonicalPairs(q.pairs||q.answer),got=canonicalPairs(response);correct=expected.length===got.length&&expected.every((p,i)=>p[0]===got[i]?.[0]&&p[1]===got[i]?.[1])}
-  return {gradable:true,correct,answer:clone(q.answer??q.pairs??q.sequence??null)};
- }
- function shuffle(a,rng=Math.random){const out=[...a];for(let i=out.length-1;i>0;i--){const j=Math.floor(rng()*(i+1));[out[i],out[j]]=[out[j],out[i]]}return out}
- function buildSection(pool,opts={}){
-  const count=Math.max(1,Number(opts.count)||10),rng=typeof opts.rng==='function'?opts.rng:Math.random;
-  let items=(Array.isArray(pool)?pool:[]).map(normalizeQuestion);
-  if(Array.isArray(opts.allowedTypes)&&opts.allowedTypes.length){const allowed=new Set(opts.allowedTypes);items=items.filter(q=>allowed.has(q.type))}
-  items=shuffle(items,rng);
-  const out=[],usedTypeCount={};
-  while(items.length&&out.length<count){
-   const last=out.at(-1)?.type,prev=out.at(-2)?.type;
-   let candidates=items.filter(q=>q.type!==last&&q.type!==prev);
-   if(!candidates.length)candidates=items.filter(q=>q.type!==last);
-   if(!candidates.length)candidates=items;
-   candidates.sort((a,b)=>(usedTypeCount[a.type]||0)-(usedTypeCount[b.type]||0));
-   const min=usedTypeCount[candidates[0]?.type]||0;
-   const best=candidates.filter(q=>(usedTypeCount[q.type]||0)===min);
-   const pick=best[Math.floor(rng()*best.length)]||candidates[0];
-   out.push(pick);usedTypeCount[pick.type]=(usedTypeCount[pick.type]||0)+1;
-   items.splice(items.indexOf(pick),1);
+  function er(date=day()){econ();return state.retentionEconomy.daily[date]??=( {questDoneIds:[],chestClaimed:false,chestReadyNotified:false,migratedLegacy:false} )}
+  function wr(key=week()){econ();return state.retentionEconomy.weekly[key]??=( {claimed:false,readyNotified:false,migratedLegacy:false} )}
+  function addLedger(type,id,reward){econ();state.retentionEconomy.ledger.push({at:Date.now(),date:day(),type,id,...reward});state.retentionEconomy.ledger=state.retentionEconomy.ledger.slice(-MAX_LEDGER)}
+  function hasReview(){try{return (window.DEEN_ADAPTIVE?.plan?.('quick',null,5)?.summary?.count||0)>0}catch(e){return Object.keys(state.reviewSchedule||{}).length>0||!!state.mistakes?.length}}
+  function questLabel(id,target){return({correct:`${target} doğru cevap`,answers:`${target} soru cevapla`,combo:`${target} doğru seri`,review:'1 adaptif tekrar',perfect:'1 kusursuz ders'}[id]||id)}
+  function makeQuest(id,target){return{id,target,label:questLabel(id,target),reward:0}}
+  function freshQuestSet(date){
+    const g=Math.max(1,Math.min(3,Number(state.dailyGoal)||2)),i=g-1,p=[makeQuest('correct',[8,10,12][i]),makeQuest('answers',[12,16,20][i]),makeQuest('combo',[3,4,5][i])];
+    if(hasReview())p.push(makeQuest('review',1));if((state.history||[]).filter(h=>!h.review).length>=2)p.push(makeQuest('perfect',1));return ordered(p,hash(date+'|DEEN|660')).slice(0,3);
   }
-  return out;
- }
- function analyzeSection(items){
-  const q=(items||[]).map(normalizeQuestion),types=q.map(x=>x.type),counts={};types.forEach(t=>counts[t]=(counts[t]||0)+1);
-  let consecutiveRepeats=0;for(let i=1;i<types.length;i++)if(types[i]===types[i-1])consecutiveRepeats++;
-  return {count:q.length,uniqueTypes:Object.keys(counts).length,counts,consecutiveRepeats,diverse:consecutiveRepeats===0&&Object.keys(counts).length>=Math.min(6,q.length)};
- }
- function emit(name,detail){
-  const payload={version:VERSION,at:Date.now(),...detail};
-  try{document.dispatchEvent(new CustomEvent('deen:question:'+name,{detail:payload}))}catch(_){}
-  return payload;
- }
- function feedbackProfile(correct,streak){
-  if(!correct)return {tone:'coach',intensity:'soft',label:'Tekrar deneyelim'};
-  if(streak>=5)return {tone:'celebrate',intensity:'high',label:'Seri ×'+streak};
-  if(streak>=3)return {tone:'reward',intensity:'medium',label:'Harika seri!'};
-  return {tone:'reward',intensity:'light',label:'Doğru!'};
- }
- function createSession(pool,opts={}){
-  const questions=opts.keepOrder?(pool||[]).map(normalizeQuestion):buildSection(pool,{...opts,count:opts.count||Math.min(10,(pool||[]).length||10)});
-  const state={id:String(opts.id||('session_'+Date.now())),index:0,streak:0,bestStreak:0,correct:0,wrong:0,answers:[],startedAt:Date.now(),finishedAt:null};
-  const api={
-   questions,
-   state,
-   current:()=>questions[state.index]||null,
-   submit(response,extra={}){
-    const q=questions[state.index];if(!q)return {ok:false,reason:'finished'};
-    const result=grade(q,response),isCorrect=result.correct===true;
-    if(result.gradable){if(isCorrect){state.correct++;state.streak++;state.bestStreak=Math.max(state.bestStreak,state.streak)}else{state.wrong++;state.streak=0}}
-    const record={questionId:q.id,type:q.type,knowledgeKey:q.knowledgeKey,response:clone(response),correct:result.correct,gradable:result.gradable,elapsedMs:Number(extra.elapsedMs)||0,at:Date.now()};
-    state.answers.push(record);
-    const feedback=feedbackProfile(isCorrect,state.streak);
-    emit('answered',{sessionId:state.id,record,feedback,streak:state.streak});
-    if(result.gradable)emit(isCorrect?'correct':'incorrect',{sessionId:state.id,record,feedback,streak:state.streak});
-    if(isCorrect&&state.streak>=3)emit('combo',{sessionId:state.id,streak:state.streak,feedback});
-    state.index++;
-    if(state.index>=questions.length){state.finishedAt=Date.now();emit('complete',{sessionId:state.id,summary:api.summary()})}
-    return {ok:true,...result,feedback,streak:state.streak,next:api.current()};
-   },
-   summary:()=>({id:state.id,total:questions.length,answered:state.answers.length,correct:state.correct,wrong:state.wrong,bestStreak:state.bestStreak,accuracy:state.answers.filter(x=>x.gradable).length?Math.round(state.correct/state.answers.filter(x=>x.gradable).length*100):0,finished:!!state.finishedAt,durationMs:(state.finishedAt||Date.now())-state.startedAt}),
-   reset(){state.index=0;state.streak=0;state.bestStreak=0;state.correct=0;state.wrong=0;state.answers.length=0;state.startedAt=Date.now();state.finishedAt=null;emit('reset',{sessionId:state.id});return api}
+  function activeDaily(d){return ['correct','answers','reviews','xp','perfect','bestCombo'].some(k=>num(d[k])>0)||num(d.lessons)>0||(d.claimedQuestIds||[]).length>0||d.allQuestsClaimed===true}
+  window.daily=function(date=day()){
+    const d=BASE_DAILY(date);
+    if(!activeDaily(d) && (!d.v660QuestSet || !Array.isArray(d.questSet) || d.questSet.some(q=>q?.id==='lessons'))){d.questSet=freshQuestSet(date);d.v660QuestSet=true;d.claimedQuestIds=[];d.allQuestsClaimed=false;}
+    return d;
   };
-  emit('session',{sessionId:state.id,count:questions.length,analysis:analyzeSection(questions)});
-  return api;
- }
- window.DEEN_QUESTION_TYPES=TYPES;
- window.DEEN_QUESTION_ENGINE={
-  version:VERSION,build:BUILD,types:TYPES,typeList:TYPE_LIST,typeMeta:TYPE_META,
-  normalize:normalizeQuestion,validate:validateQuestion,grade,buildSection,analyzeSection,createSession,feedbackProfile,
-  check:()=>({version:VERSION,build:BUILD,types:TYPE_LIST.length,labels:TYPE_LIST.map(t=>TYPE_META[t].label),ready:true})
- };
- document.documentElement.dataset.deenQuestionEngine='ready';
+  function progressionCount(date=day()){try{return window.DEEN_DAILY_JOURNEY?.progressionKeys?.(date)?.length||0}catch(e){return 0}}
+  function qvalue(q,d,date){if(q.id==='correct')return num(d.correct);if(q.id==='answers')return num(d.answers);if(q.id==='combo')return num(d.bestCombo);if(q.id==='review')return num(d.reviews);if(q.id==='perfect')return num(d.perfect);if(q.id==='lessons')return progressionCount(date);return 0}
+  function questStatus(date=day()){
+    const d=daily(date),r=er(date),rows=(d.questSet||[]).map(q=>{const value=qvalue(q,d,date);return{...q,value,done:value>=q.target,sealed:r.questDoneIds.includes(q.id)}});
+    const done=r.questDoneIds.length,complete=rows.length===3&&rows.every(x=>x.done);return{date,rows,seals:done,done,complete,all:complete,allBonus:r.chestClaimed,chestClaimed:r.chestClaimed};
+  }
+  function journeyComplete(date=day()){try{return !!window.DEEN_DAILY_JOURNEY?.status?.(date)?.complete}catch(e){return false}}
+  function syncQuests(date=day(),notify=false){
+    const st=questStatus(date),r=er(date),newIds=st.rows.filter(q=>q.done&&!r.questDoneIds.includes(q.id)).map(q=>q.id);
+    if(newIds.length){r.questDoneIds=unique([...r.questDoneIds,...newIds]);state.retentionEconomy.totals.questSeals+=newIds.length;if(notify&&typeof toast==='function')toast(`Günlük sandık · ${Math.min(3,r.questDoneIds.length)}/3 mühür`)}
+    return questStatus(date);
+  }
+  function dailyChest(date=day()){const q=syncQuests(date,false),r=er(date),ready=q.seals>=3&&journeyComplete(date)&&!r.chestClaimed;return{date,seals:Math.min(3,q.seals),ready,claimed:r.chestClaimed,reward:{...DAILY_REWARD}}}
+  function weekDates(key=week()){const out=[];for(let i=0;i<7;i++){const d=new Date(key+'T12:00:00');d.setDate(d.getDate()+i);out.push(day(d))}return out}
+  function weeklyChest(key=week()){econ();const dates=weekDates(key),completeDates=dates.filter(d=>state.dailyJourneyMeta?.claimedDates?.includes(d)),r=wr(key);return{key,days:completeDates.length,goal:5,ready:completeDates.length>=5&&!r.claimed,claimed:r.claimed,reward:{...WEEKLY_REWARD},dates}}
+  function grantSparkles(n){n=Math.max(0,Math.round(n));state.currency=(state.currency||0)+n;return n}
+  function grantFreeze(n){n=Math.max(0,Math.round(n));if(!n)return 0;const before=num(state.streakMeta?.streakFreeze,0,0,2);state.streakMeta.streakFreeze=Math.min(2,before+n);return state.streakMeta.streakFreeze-before}
+  function claimDailyChest(date=day()){
+    const c=dailyChest(date),r=er(date);if(!c.ready)return{claimed:false,status:c};r.chestClaimed=true;r.claimedAt=Date.now();const p=grantSparkles(c.reward.sparkles);state.retentionEconomy.totals.dailyChests++;addLedger('daily_chest',date,{xp:0,sparkles:p,freeze:0});saveState();try{updateUI();returnCard()}catch(e){};if(typeof toast==='function')toast(`Günlük sandık açıldı · +${p} Pırıltı`);return{claimed:true,reward:{xp:0,sparkles:p,freeze:0},status:dailyChest(date)};
+  }
+  function claimWeeklyChest(key=week()){
+    const c=weeklyChest(key),r=wr(key);if(!c.ready)return{claimed:false,status:c};r.claimed=true;r.claimedAt=Date.now();const xp=typeof award==='function'?award(c.reward.xp):0,p=grantSparkles(c.reward.sparkles),f=grantFreeze(c.reward.freeze);state.retentionEconomy.totals.weeklyChests++;addLedger('weekly_chest',key,{xp,sparkles:p,freeze:f});saveState();try{updateUI();returnCard()}catch(e){};if(typeof toast==='function')toast(`Haftalık sandık açıldı · +${xp} XP · +${p} Pırıltı${f?' · +'+f+' seri koruma':''}`);return{claimed:true,reward:{xp,sparkles:p,freeze:f},status:weeklyChest(key)};
+  }
+  function nextStreakMilestone(n=Number(state.streak)||0){return Object.keys(STREAK_REWARDS).map(Number).sort((a,b)=>a-b).find(x=>x>n)||null}
+  function syncStreakMilestone(notify=false){
+    econ();if(!journeyComplete(day()))return null;const n=Number(state.streak)||0,rw=STREAK_REWARDS[n];if(!rw||state.retentionEconomy.streakClaims.includes(n))return null;
+    state.retentionEconomy.streakClaims.push(n);const p=grantSparkles(rw.sparkles),f=grantFreeze(rw.freeze);addLedger('streak_milestone','S'+n,{xp:0,sparkles:p,freeze:f});if(notify&&typeof toast==='function')toast(`${n} günlük seri kilometre taşı · +${p} Pırıltı${f?' · +'+f+' seri koruma':''}`);return{milestone:n,sparkles:p,freeze:f};
+  }
+  function evaluate(date=day(),notify=false){
+    econ();const q=syncQuests(date,notify),c=dailyChest(date),w=weeklyChest();if(c.ready&&!er(date).chestReadyNotified){er(date).chestReadyNotified=true;if(notify&&typeof toast==='function')toast('Günlük sandığın hazır · 3/3 mühür')}if(w.ready&&!wr(w.key).readyNotified){wr(w.key).readyNotified=true;if(notify&&typeof toast==='function')toast('Haftalık sandığın hazır · 5 günlük ritim')}const streak=syncStreakMilestone(notify);if(journeyComplete(date))daily(date).goalClaimed=true;saveState();return{quests:q,dailyChest:c,weeklyChest:w,streak};
+  }
+  function attemptKey(s){if(s?.macroStage)return `${day()}:${s.macroId||s.stage?.id}:L${s.lessonNo||1}`;if(s?.review)return `${day()}:SMART:${s.adaptiveMode||'smart'}`;return `${day()}:${s?.stage?.id||'UNKNOWN'}`}
+  function attemptMultiplier(n,s){if(s?.final)return 1;if(s?.review)return n===0?1:n===1?.25:0;return n===0?1:n===1?.35:0}
+  // One authoritative reward commit. Legacy daily-goal, per-quest, all-quest and league currency payouts are intentionally retired.
+  window.commit=function(base){
+    if(session?.committed)return 0;session.committed=true;econ();const s=session,d=daily(),k=attemptKey(s),n=num(state.retentionEconomy.attempts[k]);state.retentionEconomy.attempts[k]=n+1;const beforeLevel=level().n;
+    let earned=award(base*attemptMultiplier(n,s));d.lessons++;if(s.review)d.reviews++;if(s.correct===s.questions.length)d.perfect++;d.bestCombo=Math.max(d.bestCombo||0,s.bestCombo||0);study();
+    const mastery=s.stage?.unit?masteryFor(s.stage.unit):null;state.history.push({date:day(),at:Date.now(),stage:s.stage?.id||null,unit:s.stage?.unit||null,correct:s.correct,total:s.questions.length,xp:earned,seconds:Math.max(1,Math.round((Date.now()-(s.startedAt||Date.now()))/1000)),review:!!s.review,perfect:s.correct===s.questions.length,mastery});
+    const newBadges=badges().filter(b=>b.ok&&!state.achievements.includes(b.id));for(const b of newBadges){state.achievements.push(b.id);grantSparkles(10);addLedger('achievement',b.id,{xp:0,sparkles:10,freeze:0});celebrate({type:'achievement',id:b.id,name:b.name,amount:10,title:'Yeni rozet · '+b.name,detail:b.desc+' · +10 Pırıltı'})}
+    const afterLevel=level().n;if(afterLevel>beforeLevel){const amount=(afterLevel-beforeLevel)*5;grantSparkles(amount);addLedger('level_up','L'+afterLevel,{xp:0,sparkles:amount,freeze:0});celebrate({type:'level_up',id:'L'+afterLevel,from:beforeLevel,to:afterLevel,amount,title:'Seviye '+beforeLevel+' → '+afterLevel,detail:`Bir adım daha ilerledin. · +${amount} Pırıltı`})}
+    evaluate(day(),false);saveState();return earned;
+  };
+  // League is motivational simulation only; no Pırıltı is minted by promotion.
+  window.rollWeek=function(){
+    const w=week();if(w===state.league.week)return;const oldWeek=state.league.week,oldTier=state.league.tier,rank=ranks().findIndex(x=>!x.npc)+1;state.league.history.push({week:oldWeek,xp:state.league.xp,rank,tier:oldTier});state.league.history=state.league.history.slice(-20);if(state.league.xp>0)state.league.tier=Math.max(0,Math.min(5,oldTier+(rank<=5?1:rank>=17?-1:0)));state.league.week=w;state.league.xp=0;if(state.league.tier>oldTier)celebrate({type:'league_promotion',id:w,amount:0,title:TIERS[state.league.tier]+' ligine yükseldin',detail:'Haftalık öğrenme performansın · Yerel simülasyon'});
+  };
+  window.quests=function(){
+    const st=syncQuests(day(),false),c=dailyChest();const rows=st.rows.map(q=>`<div class="v660-quest ${q.sealed?'done':''}"><div class="head"><b>${q.sealed?'✓ ':''}${esc(q.label)}</b><span>${Math.min(q.value,q.target)}/${q.target}</span></div>${bar(q.value/q.target*100)}<p>${q.sealed?'<span class="v660-seal">✦ Sandık mührü kazanıldı</span>':'Tamamlandığında günlük sandığa 1 mühür ekler. Doğrudan para/XP basmaz.'}</p></div>`).join('');const locked=!c.ready&&!c.claimed;
+    return rows+`<div class="v660-chest-card ${locked?'locked':''}"><div class="row"><div><strong>${c.claimed?'✓ Günlük sandık açıldı':c.ready?'Günlük sandık hazır':'Günlük sandık'}</strong><small>${c.claimed?'Bugünün yan hedef ödülü toplandı.':'3 görev mührü + Bugünkü Yolculuk tamamlaması gerekir.'}</small></div><b>${c.seals}/3 ✦</b></div>${c.claimed?'<div class="v660-policy">Bugünkü sandık yeniden açılamaz.</div>':`<button ${c.ready?'':'disabled'} onclick="DEEN_ECONOMY.openDailyChest()">${c.ready?'SANDIĞI AÇ':'SANDIK KİLİTLİ'}</button>`}</div>`;
+  };
+  function chestSheet(kind){
+    const c=kind==='weekly'?weeklyChest():dailyChest(),title=kind==='weekly'?'Haftalık ritim sandığı':'Günlük sandık',copy=kind==='weekly'?`${c.days}/5 tamamlanmış günlük yolculuk · +${c.reward.xp} XP · +${c.reward.sparkles} Pırıltı · +${c.reward.freeze} seri koruma`:`${c.seals}/3 görev mührü · +${c.reward.sparkles} Pırıltı`;
+    if(c.claimed)return sheet(title,`<p>${copy}</p><div class="v660-policy">Bu sandık daha önce açıldı. Aynı dönem içinde ikinci kez ödül vermez.</div>`);
+    if(!c.ready)return sheet(title,`<p>${copy}</p><div class="v660-policy">Sandık henüz hazır değil. Dini içerik veya Premium erişim bu mekanizma tarafından kilitlenmez.</div>`);
+    const fn=kind==='weekly'?'DEEN_ECONOMY.claimWeeklyChest()':'DEEN_ECONOMY.claimDailyChest()';sheet(title,`<div class="v622-chest"><div class="v622-chest-head"><div class="v622-chest-icon">🎁</div><div><small>${kind==='weekly'?'ORTA SANDIK':'KÜÇÜK SANDIK'}</small><b>${copy}</b></div></div><p>Ödül yalnız öğrenme/hatırlama davranışına aittir; ibadetin kendisi puanlanmaz.</p></div>${primary('SANDIĞI AÇ',fn)}`);
+  }
+  function totals(){const l=state.retentionEconomy?.ledger||[];return l.reduce((a,x)=>{a.xp+=num(x.xp);a.sparkles+=num(x.sparkles);a.freeze+=num(x.freeze);return a},{xp:0,sparkles:0,freeze:0})}
+  function economyStrip(){const c=dailyChest(),w=weeklyChest();return `<div class="v660-economy-strip"><div class="v660-economy-chip ${c.ready?'ready':''}" ${c.ready?'onclick="DEEN_ECONOMY.openDailyChest()"':''}><div class="v660-economy-icon">🎁</div><div><b>${c.claimed?'Günlük sandık alındı':c.ready?'Günlük sandık hazır':'Günlük sandık '+c.seals+'/3'}</b><small>${c.claimed?'Yarın yeniden dolar':c.ready?'+5 Pırıltı':'Quest → mühür'}</small></div></div><div class="v660-economy-chip ${w.ready?'ready':''}" ${w.ready?'onclick="DEEN_ECONOMY.openWeeklyChest()"':''}><div class="v660-economy-icon">✦</div><div><b>${w.claimed?'Haftalık sandık alındı':w.ready?'Haftalık sandık hazır':'Haftalık ritim '+Math.min(w.days,5)+'/5'}</b><small>${w.claimed?'Yeni hafta bekleniyor':w.ready?'Orta sandık':'Tam günlük yolculuklar'}</small></div></div></div>`}
+  // Final home renderer owns returnCard from this point onward.
+  // This removes the legacy generic CTA from every later updateUI cycle.
+  // The later Next Action module installs its own renderHome within its scope.
+  document.addEventListener('deen:return-card-rendered',()=>{try{evaluate(day(),false);const host=$('v5Return')?.querySelector('.v650-journey');if(host&&!host.querySelector('.v660-economy-strip')){const soft=host.querySelector('.v650-soft');soft?.insertAdjacentHTML('beforebegin',economyStrip())}}catch(e){console.warn('V6.6.0 economy return',e)}});
+  window.streakPanel=function(){
+    const m=state.streakMeta,w=weeklyChest(),next=nextStreakMilestone(Number(state.streak)||0),rw=next?STREAK_REWARDS[next]:null;sheet('Her gün bir adım',metrics([[m.currentStreak,'mevcut seri'],[m.longestStreak,'en uzun seri'],[m.streakFreeze,'seri koruması']])+'<div class="v5-calendar">'+Array.from({length:7},(_,i)=>{const d=new Date();d.setDate(d.getDate()-6+i);const key=day(d);return `<div class="${m.weeklyActivity[key]?'active':m.freezeDates.includes(key)?'frozen':''}"><small>${d.toLocaleDateString('tr',{weekday:'short'})}</small><span>${m.weeklyActivity[key]?'✓':m.freezeDates.includes(key)?'❄':'·'}</span></div>`}).join('')+'</div>'+`<div class="v54-streak-next"><b>Sıradaki seri kilometre taşı</b><small>${next?`${next} güne ${next-m.currentStreak} gün · +${rw.sparkles} Pırıltı${rw.freeze?' · +'+rw.freeze+' seri koruma':''}`:'365 günlük kilometre taşını tamamladın.'}</small>${next?bar(m.currentStreak/next*100):''}</div>`+`<div class="v660-chest-card ${w.ready?'':'locked'}"><div class="row"><div><strong>${w.claimed?'✓ Haftalık sandık açıldı':w.ready?'Haftalık sandık hazır':'Haftalık ritim sandığı'}</strong><small>5 farklı günde Bugünkü Yolculuk'u tamamla.</small></div><b>${Math.min(w.days,5)}/5</b></div>${w.claimed?'<div class="v660-policy">Bu haftanın ödülü toplandı.</div>':`<button ${w.ready?'':'disabled'} onclick="DEEN_ECONOMY.openWeeklyChest()">${w.ready?'SANDIĞI AÇ':`+${w.reward.xp} XP · +${w.reward.sparkles} PIRILTI`}</button>`}</div>`+'<div class="v660-policy">Seri ilk öğrenme oturumuyla korunur; ödül kilometre taşları yalnız Bugünkü Yolculuk tamamlandığında verilir. Seri koruması ibadet puanı değildir.</div>');
+  };
+  document.addEventListener('deen:profile-rendered',()=>{try{evaluate(day(),false);const body=$('profileScreenBody');if(body){const weeklyCards=[...body.querySelectorAll('.v54-week-card')];for(const card of weeklyCards){const w=weeklyChest();card.classList.toggle('claimed',w.claimed);card.innerHTML=`<div class="v5-row"><div><strong>Haftalık ritim sandığı</strong><small>5 farklı günde Bugünkü Yolculuk'u tamamla</small></div><b>${Math.min(w.days,5)}/5</b></div><div class="v54-week-dots">${Array.from({length:5},(_,i)=>`<i class="${i<w.days?'on':''}"></i>`).join('')}</div><small>${w.claimed?'✓ Bu haftanın sandığı açıldı':w.ready?'🎁 Sandık hazır · Seri panelinden aç':`Ödül: +${w.reward.xp} XP · +${w.reward.sparkles} Pırıltı · +${w.reward.freeze} seri koruma`}</small>`}const footer=body.querySelector('.v5-footer-note');if(footer)footer.innerHTML='DEEN 6.6.0 · Retention Economy<br>XP ve Pırıltı yalnız öğrenme sistemini oyunlaştırır; ibadet puanlanmaz.'}}catch(e){console.warn('V6.6.0 profile',e)}});
+  // Unit ceremony must reflect the user-facing 5-stage macro architecture, not the old 7 technical stages.
+  document.addEventListener('deen:ceremony-opened',event=>{const e=event?.detail?.event;if(e?.type==='unit_complete')setTimeout(()=>{const d=document.querySelector('dialog.v623-ceremony');const first=d?.querySelector('.v623-metric strong');if(first)first.textContent='5 / 5'},0)});
+  document.addEventListener('deen:lesson-result',()=>{try{evaluate(day(),true)}catch(e){}});
+  if(BASE_MIGRATE)window.migrate=function(...args){return econ(BASE_MIGRATE.apply(this,args))};
+  window.saveState=function(...args){econ();return BASE_SAVE.apply(this,args)};
+  window.DEEN_ECONOMY={version:VERSION,stateVersion:STATE_VERSION,status:(date=day())=>clone({quests:questStatus(date),dailyChest:dailyChest(date),weeklyChest:weeklyChest(),nextStreak:nextStreakMilestone()}),evaluate:(date=day(),notify=false)=>clone(evaluate(date,notify)),claimDailyChest:()=>claimDailyChest(day()),claimWeeklyChest:()=>claimWeeklyChest(week()),openDailyChest:()=>chestSheet('daily'),openWeeklyChest:()=>chestSheet('weekly'),ledger:()=>clone(state.retentionEconomy.ledger),totals:()=>clone(totals()),rewards:{daily:{...DAILY_REWARD},weekly:{...WEEKLY_REWARD},streak:clone(STREAK_REWARDS)}};
+  window.DEEN_RETENTION={...(window.DEEN_RETENTION||{}),daily:()=>questStatus(),weekly:()=>weeklyChest(),evaluateDaily:()=>evaluate(day(),false),evaluateWeekly:()=>weeklyChest(),nextStreak:()=>nextStreakMilestone(),questSet:(date=day())=>clone(daily(date).questSet||[])};
+  window.DEEN_ECONOMY_QA={version:VERSION,stateVersion:STATE_VERSION,snapshot:()=>clone({economy:state.retentionEconomy,status:DEEN_ECONOMY.status(),currency:state.currency,xp:state.xp,streak:state.streak}),questIds:()=>daily().questSet.map(q=>q.id),questHasJourneyDuplicate:()=>daily().questSet.some(q=>q.id==='lessons'),attemptMultiplier:(n,kind='lesson')=>attemptMultiplier(n,{review:kind==='review',final:kind==='final'}),weeklyDays:()=>weeklyChest().days};
+  econ();daily();try{saveState()}catch(e){}setTimeout(()=>{try{evaluate(day(),false);updateUI();returnCard()}catch(e){console.warn('V6.6.0 init',e)}},110);
 })();
 </script>
 
-<!-- DEEN v8.5.2 — Premium Card Choice -->
-<style id="deen-v852-card-choice-css">
-.question-frame.v852-card-mode{padding-top:46px}
-.question-frame.v852-card-mode .qtype{margin-bottom:10px;color:#9fb9bd}
-.question-frame.v852-card-mode .template-action{display:none!important}
-.options.grid.premium-grid.v852-card-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px;margin-top:4px}
-.options.grid.premium-grid.v852-card-grid .option{position:relative;min-height:128px;padding:15px 11px 13px;border-radius:23px;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;overflow:hidden;border:1px solid rgba(97,157,159,.38);background:linear-gradient(180deg,rgba(10,43,52,.97),rgba(6,28,36,.99));box-shadow:inset 0 1px rgba(255,255,255,.035),0 12px 22px rgba(0,0,0,.18);transform:translateZ(0);transition:transform 130ms ease,border-color 180ms ease,box-shadow 180ms ease,background 180ms ease}
-.options.grid.premium-grid.v852-card-grid .option:before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 50% 22%,rgba(83,216,187,.085),transparent 50%);pointer-events:none}
-.options.grid.premium-grid.v852-card-grid .option:not(:disabled):active,.options.grid.premium-grid.v852-card-grid .option.v852-tap{transform:scale(.965)}
-.options.grid.premium-grid.v852-card-grid .option-badge{display:none}
-.options.grid.premium-grid.v852-card-grid .option-icon{position:relative;width:46px;height:46px;border-radius:16px;display:grid;place-items:center;font-size:24px;line-height:1;background:linear-gradient(180deg,rgba(31,93,91,.88),rgba(15,59,66,.9));border:1px solid rgba(108,222,195,.24);color:#b7f2de;box-shadow:inset 0 1px rgba(255,255,255,.04),0 7px 15px rgba(0,0,0,.16);font-family:Inter,system-ui,sans-serif}
-.options.grid.premium-grid.v852-card-grid .option-label{position:relative;font-family:Inter,system-ui,sans-serif;font-size:14px;font-weight:850;line-height:1.2;color:#eff8f5;text-align:center;letter-spacing:-.1px}
-.options.grid.premium-grid.v852-card-grid .option:after{content:"DOKUN";position:relative;font-family:Inter,system-ui,sans-serif;font-size:6px;font-weight:950;letter-spacing:1.45px;color:#67888d;margin-top:1px}
-.options.grid.premium-grid.v852-card-grid .option.correct{border-color:#78dfbf!important;background:linear-gradient(180deg,rgba(19,77,66,.98),rgba(8,48,44,.99))!important;box-shadow:0 0 0 2px rgba(117,225,191,.11),0 12px 28px rgba(42,199,159,.17)!important;animation:v852Correct 420ms cubic-bezier(.2,.75,.25,1)}
-.options.grid.premium-grid.v852-card-grid .option.correct .option-icon{border-color:rgba(149,239,211,.62);background:linear-gradient(180deg,#287e6b,#155b52);color:#eafff8}
-.options.grid.premium-grid.v852-card-grid .option.correct:after{content:"DOĞRU ✓";color:#96e8cc}
-.options.grid.premium-grid.v852-card-grid .option.wrong{border-color:#d98795!important;background:linear-gradient(180deg,rgba(74,40,48,.98),rgba(47,27,34,.99))!important;box-shadow:0 0 0 2px rgba(224,122,141,.08),0 12px 24px rgba(111,28,42,.12)!important;animation:v852Wrong 300ms ease}
-.options.grid.premium-grid.v852-card-grid .option.wrong .option-icon{border-color:rgba(227,139,153,.4);background:linear-gradient(180deg,#6d3d49,#492b35);color:#ffe9ed}
-.options.grid.premium-grid.v852-card-grid .option.wrong:after{content:"TEKRAR BAK";color:#e9a3af}
-.options.grid.premium-grid.v852-card-grid.v852-resolved .option:not(.correct):not(.wrong){opacity:.56;transform:scale(.985)}
+
+<style id="deen-v670-reward-presentation-css">
+/* DEEN v6.7.0 — Reward Presentation & Chest UX. Economy values are unchanged from v6.6.0. */
+.v670-reward{width:min(92vw,390px);max-height:min(92vh,760px);border:0;padding:0;background:transparent;color:#f7fbfa;overflow:visible}
+.v670-reward::backdrop{background:rgba(1,9,13,.78);backdrop-filter:blur(9px)}
+.v670-card{--tier:#e8c46b;--tier2:#8b6825;position:relative;overflow:hidden;border:1px solid rgba(234,199,112,.34);border-radius:30px;padding:20px 18px 18px;background:radial-gradient(circle at 50% 24%,rgba(255,223,135,.12),transparent 26%),linear-gradient(180deg,#0a2730 0%,#061920 62%,#04131a 100%);box-shadow:0 30px 85px rgba(0,0,0,.54),inset 0 0 0 1px rgba(255,255,255,.02)}
+.v670-card.medium{--tier:#8fe5d4;--tier2:#227f78;border-color:rgba(109,226,204,.34);background:radial-gradient(circle at 50% 22%,rgba(95,233,207,.12),transparent 27%),linear-gradient(180deg,#092d34 0%,#061d25 60%,#04131a 100%)}
+.v670-card.claimed{filter:saturate(.8)}
+.v670-glow{position:absolute;left:50%;top:112px;width:300px;height:300px;border-radius:50%;transform:translate(-50%,-50%);background:radial-gradient(circle,rgba(255,221,127,.18),transparent 64%);pointer-events:none;transition:.55s ease}
+.v670-card.medium .v670-glow{background:radial-gradient(circle,rgba(93,234,208,.17),transparent 64%)}
+.v670-rings{position:absolute;left:50%;top:132px;width:255px;height:255px;transform:translate(-50%,-50%);border-radius:50%;border:1px solid color-mix(in srgb,var(--tier) 28%,transparent);box-shadow:0 0 0 28px color-mix(in srgb,var(--tier) 3%,transparent),0 0 0 58px color-mix(in srgb,var(--tier) 2%,transparent);opacity:.7;pointer-events:none;transition:.6s ease}
+.v670-close{position:absolute;right:14px;top:14px;z-index:8;width:36px;height:36px;border-radius:50%;border:1px solid rgba(132,170,176,.22);background:rgba(5,26,33,.74);color:#b8c8cb;font-size:20px;display:grid;place-items:center;cursor:pointer}
+.v670-tier{position:relative;z-index:3;width:max-content;margin:0 auto;padding:6px 10px;border-radius:999px;border:1px solid color-mix(in srgb,var(--tier) 34%,transparent);background:color-mix(in srgb,var(--tier) 8%,#071c23);color:var(--tier);font-size:8px;font-weight:1000;letter-spacing:1.5px}
+.v670-card h2{position:relative;z-index:3;margin:9px 0 3px;text-align:center;font-size:25px;line-height:1.05;letter-spacing:-.55px}
+.v670-sub{position:relative;z-index:3;margin:0 auto;text-align:center;max-width:290px;color:#92a9ad;font-size:10px;line-height:1.5}
+.v670-chest-stage{position:relative;height:184px;margin:4px 0 0;display:grid;place-items:center;perspective:500px}
+.v670-rays{position:absolute;width:165px;height:165px;border-radius:50%;opacity:0;transform:scale(.82) rotate(0deg);background:repeating-conic-gradient(from 0deg,color-mix(in srgb,var(--tier) 19%,transparent) 0 7deg,transparent 7deg 18deg);transition:.55s ease;mask-image:radial-gradient(circle,transparent 0 31%,#000 32% 100%)}
+.v670-chest{position:relative;width:112px;height:92px;filter:drop-shadow(0 18px 22px rgba(0,0,0,.34));transform-origin:center bottom;transition:.52s cubic-bezier(.16,1,.3,1)}
+.v670-chest-lid{position:absolute;left:7px;top:8px;width:98px;height:37px;border:2px solid color-mix(in srgb,var(--tier) 72%,#312510);border-radius:15px 15px 7px 7px;background:linear-gradient(180deg,color-mix(in srgb,var(--tier) 64%,#493616),color-mix(in srgb,var(--tier2) 76%,#251b10));box-shadow:inset 0 3px rgba(255,255,255,.13);transform-origin:50% 100%;transition:.58s cubic-bezier(.2,.9,.2,1)}
+.v670-chest-lid::after{content:"";position:absolute;left:12px;right:12px;bottom:6px;height:5px;border-radius:99px;background:rgba(255,244,202,.18)}
+.v670-chest-base{position:absolute;left:4px;bottom:0;width:104px;height:59px;border:2px solid color-mix(in srgb,var(--tier) 70%,#2b2213);border-radius:8px 8px 17px 17px;background:linear-gradient(180deg,color-mix(in srgb,var(--tier) 52%,#4e3a18),color-mix(in srgb,var(--tier2) 80%,#211a11));box-shadow:inset 0 4px rgba(255,255,255,.08)}
+.v670-chest-band{position:absolute;left:48px;top:10px;width:17px;height:77px;border-radius:6px;background:linear-gradient(180deg,#f5dda1,#ad7f2c);box-shadow:inset 0 0 0 2px rgba(76,53,18,.22)}
+.v670-lock{position:absolute;left:43px;top:43px;width:27px;height:25px;border-radius:8px;background:linear-gradient(180deg,#ffe9a8,#d09d38);border:2px solid #75551d;box-shadow:0 3px 8px rgba(0,0,0,.25)}
+.v670-lock::before{content:"";position:absolute;left:5px;top:-13px;width:13px;height:13px;border:3px solid #e4c675;border-bottom:0;border-radius:9px 9px 0 0}
+.v670-sparks{position:absolute;inset:0;pointer-events:none;opacity:0}.v670-sparks i{position:absolute;left:50%;top:54%;font-style:normal;color:var(--tier);font-size:14px}
+.v670-card.opened .v670-rays{opacity:.82;transform:scale(1.12) rotate(35deg);animation:v670Spin 9s linear infinite}.v670-card.opened .v670-rings{opacity:.95;transform:translate(-50%,-50%) scale(1.05)}.v670-card.opened .v670-glow{transform:translate(-50%,-50%) scale(1.1)}
+.v670-card.opened .v670-chest{animation:v670ChestPop .52s cubic-bezier(.16,1,.3,1)}.v670-card.opened .v670-chest-lid{transform:translateY(-9px) rotateX(58deg) rotate(-6deg)}.v670-card.opened .v670-sparks{opacity:1}
+.v670-card.opened .v670-sparks i:nth-child(1){animation:v670Burst .7s ease-out both;--x:-68px;--y:-53px}.v670-card.opened .v670-sparks i:nth-child(2){animation:v670Burst .78s ease-out both;--x:66px;--y:-54px}.v670-card.opened .v670-sparks i:nth-child(3){animation:v670Burst .72s ease-out both;--x:-70px;--y:28px}.v670-card.opened .v670-sparks i:nth-child(4){animation:v670Burst .76s ease-out both;--x:72px;--y:30px}.v670-card.opened .v670-sparks i:nth-child(5){animation:v670Burst .84s ease-out both;--x:0px;--y:-80px}.v670-card.opened .v670-sparks i:nth-child(6){animation:v670Burst .8s ease-out both;--x:0px;--y:56px}
+@keyframes v670Spin{to{transform:scale(1.12) rotate(395deg)}}@keyframes v670ChestPop{0%{transform:translateY(0) scale(1)}38%{transform:translateY(-8px) scale(1.045)}100%{transform:translateY(0) scale(1)}}@keyframes v670Burst{0%{opacity:0;transform:translate(-50%,-50%) scale(.3)}35%{opacity:1}100%{opacity:0;transform:translate(calc(-50% + var(--x)),calc(-50% + var(--y))) scale(1.1)}}
+.v670-progress{margin:-4px 0 12px}.v670-progress-row{display:flex;justify-content:space-between;gap:12px;font-size:8px;color:#8fa7ab}.v670-progress-row b{color:#dce8e8;font-size:9px}.v670-track{height:7px;border-radius:99px;background:#102f38;overflow:hidden;margin-top:7px}.v670-track i{display:block;height:100%;width:var(--pct,0%);border-radius:inherit;background:linear-gradient(90deg,var(--tier2),var(--tier));box-shadow:0 0 12px color-mix(in srgb,var(--tier) 28%,transparent)}
+.v670-open,.v670-continue{width:100%;height:50px;border:0;border-radius:16px;font-size:11px;font-weight:1000;letter-spacing:.65px;cursor:pointer}.v670-open{background:linear-gradient(180deg,color-mix(in srgb,var(--tier) 94%,white 6%),color-mix(in srgb,var(--tier2) 88%,#5a431a));color:#172229;box-shadow:0 5px 0 color-mix(in srgb,var(--tier2) 80%,#342610)}.v670-continue{background:linear-gradient(180deg,#42efd1,#18bea9);color:#032126;box-shadow:0 5px 0 #0d7d73;margin-top:12px}.v670-open:disabled{background:#172b31;color:#6e858d;box-shadow:none;border:1px solid #314950;cursor:not-allowed}
+.v670-reveal{display:none;opacity:0;transform:translateY(9px);transition:.38s ease}.v670-card.opened .v670-reveal{display:block;opacity:1;transform:none}
+.v670-loot{display:grid;grid-template-columns:repeat(var(--cols,1),minmax(0,1fr));gap:8px;margin-top:2px}.v670-loot-item{opacity:0;transform:translateY(8px) scale(.97);border:1px solid color-mix(in srgb,var(--tier) 28%,#27424a);border-radius:16px;background:linear-gradient(180deg,color-mix(in srgb,var(--tier) 7%,#09212a),#071b23);padding:12px 7px;text-align:center}.v670-card.opened .v670-loot-item{animation:v670Loot .42s ease forwards;animation-delay:var(--delay,0ms)}.v670-loot-icon{font-size:17px;min-height:22px;display:grid;place-items:center;color:var(--tier)}.v670-loot-item strong{display:block;font-size:18px;color:#fff4d4;margin-top:4px}.v670-card.medium .v670-loot-item strong{color:#dcfff8}.v670-loot-item small{display:block;font-size:7px;color:#8fa6aa;letter-spacing:.85px;margin-top:3px}@keyframes v670Loot{to{opacity:1;transform:none}}
+.v670-next{margin-top:11px;padding:11px 12px;border-radius:16px;border:1px solid rgba(98,145,151,.25);background:linear-gradient(180deg,rgba(6,34,42,.9),rgba(5,24,31,.96));display:flex;align-items:center;gap:10px}.v670-next-icon{width:34px;height:34px;flex:0 0 auto;border-radius:11px;display:grid;place-items:center;border:1px solid rgba(100,218,193,.24);background:#0a3339;color:#78e7d2}.v670-next b{display:block;font-size:10px;color:#edf5f3}.v670-next small{display:block;font-size:8px;color:#8fa6aa;line-height:1.35;margin-top:3px}.v670-safety{margin:10px 3px 0;text-align:center;color:#6f8a90;font-size:7px;line-height:1.4}
+/* Unify existing unit/section grand ceremonies with the new tier hierarchy without changing their economy. */
+.v623-ceremony.v670-grand .v623-card{border-color:rgba(255,216,123,.42);box-shadow:0 34px 95px rgba(0,0,0,.58)}.v623-ceremony.v670-grand .v623-kicker::before{content:attr(data-v670-tier);display:block;width:max-content;margin:0 auto 7px;padding:5px 9px;border-radius:999px;border:1px solid rgba(255,216,123,.26);background:rgba(64,47,17,.42);color:#f3d484;font:900 7px/1 Inter,system-ui;letter-spacing:1.25px}.v623-ceremony.v670-grand .v623-loot-item{transition:.28s ease}.v623-ceremony.v670-grand .v623-opened .v623-loot-item{animation:v670Loot .42s ease both}.v623-ceremony.v670-grand .v623-opened .v623-loot-item:nth-child(2){animation-delay:90ms}.v623-ceremony.v670-grand .v623-opened .v623-loot-item:nth-child(3){animation-delay:180ms}
+@media(max-width:390px){.v670-card{padding:18px 15px 16px;border-radius:26px}.v670-card h2{font-size:23px}.v670-chest-stage{height:168px}.v670-chest{transform:scale(.92)}.v670-loot-item strong{font-size:16px}.v670-next{padding:10px}}
+.v5-reduce .v670-card *,.v5-reduce .v623-ceremony.v670-grand *{animation:none!important;transition:none!important;scroll-behavior:auto!important}.v5-reduce .v670-card.opened .v670-rays{transform:scale(1.05) rotate(10deg)}
+@media(prefers-reduced-motion:reduce){.v670-card *,.v623-ceremony.v670-grand *{animation:none!important;transition:none!important;scroll-behavior:auto!important}.v670-card.opened .v670-rays{transform:scale(1.05) rotate(10deg)}}
+</style>
+
+<script id="deen-v670-reward-presentation-js">
+(() => {
+  if(window.__deenV670Applied)return;window.__deenV670Applied=true;
+  const VERSION='6.7.0'; window.DEEN_RELEASE_VERSION=VERSION; window.DEEN_REWARD_PRESENTATION_VERSION=VERSION;
+  const BASE_OPEN_DAILY=window.DEEN_ECONOMY?.openDailyChest;
+  const BASE_OPEN_WEEKLY=window.DEEN_ECONOMY?.openWeeklyChest;
+  const BASE_CLAIM_DAILY=window.DEEN_ECONOMY?.claimDailyChest;
+  const BASE_CLAIM_WEEKLY=window.DEEN_ECONOMY?.claimWeeklyChest;
+  const safe=x=>x&&typeof x==='object'?x:{};
+  const status=()=>window.DEEN_ECONOMY?.status?.()||{};
+  const off=()=>{try{return !!(state.settings?.reducedMotion||!state.settings?.animation||matchMedia('(prefers-reduced-motion: reduce)').matches)}catch(e){return false}};
+  const esc670=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  function closeExisting(){document.querySelectorAll('dialog.v670-reward').forEach(d=>{try{d.close()}catch(e){}d.remove()})}
+  function nextTarget(kind){
+    const st=status(),w=safe(st.weeklyChest),j=window.DEEN_DAILY_JOURNEY?.status?.();
+    if(kind==='daily'){
+      if(w.ready&&!w.claimed)return{icon:'✦',title:'Haftalık sandığın hazır',copy:'5 günlük ritim tamamlandı. Orta sandığı şimdi açabilirsin.',action:'weekly'};
+      if(!w.claimed)return{icon:'↗',title:`Haftalık ritim · ${Math.min(Number(w.days)||0,5)}/5`,copy:`Orta sandığa ${Math.max(0,5-(Number(w.days)||0))} tamamlanmış günlük yolculuk kaldı.`,action:null};
+      return{icon:'✓',title:'Bugünün ödül döngüsü tamam',copy:'Yarın yeni Daily Journey ve yeni görev mühürleri açılacak.',action:null};
+    }
+    const next=window.DEEN_ECONOMY?.status?.().nextStreak;
+    if(next)return{icon:'◇',title:`Sıradaki seri kilometre taşı · ${next} gün`,copy:`Mevcut seri ${Number(state.streak)||0} gün. Öğrenme ritmini kendi temponda sürdür.`,action:null};
+    return{icon:'✓',title:'Haftalık ritim tamamlandı',copy:'Yeni haftada sayaç yeniden başlar; dini içerik erişimi bu ödül sistemine bağlı değildir.',action:null};
+  }
+  function meta(kind,c){
+    if(kind==='daily')return{tier:'KÜÇÜK SANDIK',title:c.claimed?'Günlük sandık açıldı':c.ready?'Günlük sandığın hazır':'Günlük sandık',sub:c.claimed?'Bugünün görev ödülü daha önce toplandı.':c.ready?'3 görev mührü ve Bugünkü Yolculuk tamamlandı.':'3 görev mührü + tamamlanmış Bugünkü Yolculuk gerekir.',medium:false,progress:`${Math.min(Number(c.seals)||0,3)}/3 mühür`,pct:Math.min(100,(Number(c.seals)||0)/3*100)};
+    return{tier:'ORTA SANDIK',title:c.claimed?'Haftalık sandık açıldı':c.ready?'Haftalık ritim ödülü hazır':'Haftalık ritim sandığı',sub:c.claimed?'Bu haftanın ödülü daha önce toplandı.':c.ready?'5 farklı günde Daily Journey tamamlandı.':'5 farklı günde Bugünkü Yolculuk tamamla.',medium:true,progress:`${Math.min(Number(c.days)||0,5)}/5 gün`,pct:Math.min(100,(Number(c.days)||0)/5*100)};
+  }
+  function rewardsFor(kind,c,claimedResult){
+    const r=safe(claimedResult?.reward||c.reward);
+    if(kind==='daily')return[{icon:'◇',value:Number(r.sparkles)||0,label:'PIRILTI',key:'sparkles'}];
+    return[{icon:'XP',value:Number(r.xp)||0,label:'BONUS XP',key:'xp'},{icon:'◇',value:Number(r.sparkles)||0,label:'PIRILTI',key:'sparkles'},{icon:'❄',value:Number(r.freeze)||0,label:'SERİ KORUMA',key:'freeze'}];
+  }
+  function animateNumber(el,target){target=Math.max(0,Math.round(Number(target)||0));if(off()||target<2){el.textContent='+'+target;return}const start=performance.now(),dur=520;const tick=t=>{const p=Math.min(1,(t-start)/dur),e=1-Math.pow(1-p,3);el.textContent='+'+Math.round(target*e);if(p<1)requestAnimationFrame(tick)};requestAnimationFrame(tick)}
+  function renderLoot(host,items){host.style.setProperty('--cols',String(Math.max(1,items.length)));host.innerHTML=items.map((x,i)=>`<div class="v670-loot-item" style="--delay:${i*100}ms"><div class="v670-loot-icon">${esc670(x.icon)}</div><strong data-reward="${esc670(x.key)}">+0</strong><small>${esc670(x.label)}</small></div>`).join('');setTimeout(()=>items.forEach(x=>{const el=host.querySelector(`[data-reward="${x.key}"]`);if(el)animateNumber(el,x.value)}),off()?0:260)}
+  function openReward(kind){
+    closeExisting(); const st=status(),c=safe(kind==='weekly'?st.weeklyChest:st.dailyChest),m=meta(kind,c),claimed=!!c.claimed,ready=!!c.ready,next=nextTarget(kind);
+    const d=document.createElement('dialog');d.className='v670-reward';d.setAttribute('aria-labelledby','v670Title');
+    d.innerHTML=`<div class="v670-card ${m.medium?'medium':''} ${claimed?'claimed opened':''}"><div class="v670-glow"></div><div class="v670-rings"></div><button class="v670-close" aria-label="Kapat">×</button><div class="v670-tier">${m.tier}</div><h2 id="v670Title">${esc670(m.title)}</h2><p class="v670-sub">${esc670(m.sub)}</p><div class="v670-chest-stage"><div class="v670-rays"></div><div class="v670-chest"><div class="v670-chest-lid"></div><div class="v670-chest-base"></div><div class="v670-chest-band"></div><div class="v670-lock"></div></div><div class="v670-sparks"><i>✦</i><i>✦</i><i>✦</i><i>✦</i><i>✦</i><i>✦</i></div></div><div class="v670-progress"><div class="v670-progress-row"><span>${kind==='daily'?'Görev mühürleri':'Tamamlanmış günler'}</span><b>${esc670(m.progress)}</b></div><div class="v670-track"><i style="--pct:${m.pct}%"></i></div></div><button class="v670-open" ${(!ready||claimed)?'disabled':''}>${claimed?'DAHA ÖNCE AÇILDI':ready?'SANDIĞI AÇ':'SANDIK HENÜZ KİLİTLİ'}</button><div class="v670-reveal"><div class="v670-loot"></div><div class="v670-next"><div class="v670-next-icon">${esc670(next.icon)}</div><div><b>${esc670(next.title)}</b><small>${esc670(next.copy)}</small></div></div><button class="v670-continue">${next.action==='weekly'?'HAFTALIK SANDIĞA GEÇ':'YOLCULUĞA DÖN'}</button></div><div class="v670-safety">Ödül öğrenme ve hatırlama davranışına aittir; ibadetin kendisi puanlanmaz. Premium dini içeriği kilitlemez.</div></div>`;
+    document.getElementById('phone')?.append(d); d.showModal();
+    const card=d.querySelector('.v670-card'),open=d.querySelector('.v670-open'),reveal=d.querySelector('.v670-reveal'),loot=d.querySelector('.v670-loot'),cont=d.querySelector('.v670-continue'),x=d.querySelector('.v670-close');let busy=false;
+    const close=()=>{try{d.close()}catch(e){}d.remove()};x.onclick=close;d.oncancel=e=>{e.preventDefault();close()};
+    if(claimed){renderLoot(loot,rewardsFor(kind,c,null));reveal.style.display='block';reveal.style.opacity='1';reveal.style.transform='none'}
+    open.onclick=()=>{
+      if(busy||!ready||claimed)return;busy=true;open.disabled=true;open.textContent='AÇILIYOR…';
+      let res;try{res=kind==='daily'?BASE_CLAIM_DAILY?.():BASE_CLAIM_WEEKLY?.()}catch(e){res={claimed:false,error:String(e)}}
+      if(!res?.claimed){busy=false;open.textContent='TEKRAR DENE';open.disabled=false;return}
+      card.classList.add('opened');try{sound?.('unlock');DEENFeel?.haptic?.('complete')}catch(e){}if(!off())try{DEENFeel?.particles?.(d.querySelector('.v670-chest-stage'),8,'reward','gold',900)}catch(e){}
+      renderLoot(loot,rewardsFor(kind,c,res));
+      setTimeout(()=>{open.hidden=true;reveal.style.display='block';requestAnimationFrame(()=>{reveal.style.opacity='1';reveal.style.transform='none';cont.focus()})},off()?0:420);
+      try{state.rewardPresentationMeta={version:VERSION,lastReveal:{at:Date.now(),kind,reward:res.reward}};saveState()}catch(e){}
+    };
+    cont.onclick=()=>{const goWeekly=next.action==='weekly';close();if(goWeekly)setTimeout(()=>openReward('weekly'),50)};
+    return d;
+  }
+  if(window.DEEN_ECONOMY){
+    window.DEEN_ECONOMY.openDailyChest=()=>openReward('daily');
+    window.DEEN_ECONOMY.openWeeklyChest=()=>openReward('weekly');
+  }
+  document.addEventListener('deen:ceremony-opened',event=>{
+    const e=event?.detail?.event;
+    if(e?.type==='unit_complete'||e?.type==='section_complete')setTimeout(()=>{const d=document.querySelector('dialog.v623-ceremony[open]');if(!d)return;d.classList.add('v670-grand');const k=d.querySelector('.v623-kicker');if(k)k.dataset.v670Tier=e.type==='section_complete'?'USTALIK SANDIĞI':'BÜYÜK SANDIK';const note=d.querySelector('.v623-stage-note');if(note&&!/SIRADAKİ HEDEF/i.test(note.textContent||'')){const html=note.innerHTML.replace(/<b>Sıradaki adım:<\/b>/i,'<b>SIRADAKİ HEDEF:</b>');note.innerHTML=html}},0);
+  });
+  document.addEventListener('deen:profile-rendered',()=>{try{const f=document.querySelector('#profileScreenBody .v5-footer-note');if(f)f.innerHTML='DEEN 6.7.0 · Reward Presentation<br>XP ve Pırıltı yalnız öğrenme sistemini oyunlaştırır; ibadet puanlanmaz.'}catch(e){}});
+  window.DEEN_REWARD_PRESENTATION={version:VERSION,openDaily:()=>openReward('daily'),openWeekly:()=>openReward('weekly'),nextTarget:(kind='daily')=>nextTarget(kind),status:()=>({daily:safe(status().dailyChest),weekly:safe(status().weeklyChest),lastReveal:state.rewardPresentationMeta?.lastReveal||null})};
+  window.DEEN_REWARD_PRESENTATION_QA={version:VERSION,dialogState:()=>{const d=document.querySelector('dialog.v670-reward[open]');return d?{open:true,opened:d.querySelector('.v670-card')?.classList.contains('opened'),tier:d.querySelector('.v670-tier')?.textContent,title:d.querySelector('h2')?.textContent,loot:[...d.querySelectorAll('.v670-loot-item')].map(x=>x.textContent.trim()),next:d.querySelector('.v670-next b')?.textContent}: {open:false}},grandState:()=>{const d=document.querySelector('dialog.v623-ceremony[open]');return d?{open:true,unified:d.classList.contains('v670-grand'),tier:d.querySelector('.v623-kicker')?.dataset?.v670Tier||null,metric:d.querySelector('.v623-metric strong')?.textContent}: {open:false}}};
+  try{saveState()}catch(e){}
+})();
+</script>
+
+
+<style id="deen-v680-next-best-action-css">
+/* DEEN v6.8.0 — Session Start / End + Next-Best-Action Loop */
+.v680-nba{padding:19px 18px 17px!important;border-color:#4f7678!important;background:
+ radial-gradient(circle at 88% 7%,rgba(238,210,143,.13),transparent 27%),
+ linear-gradient(145deg,rgba(12,55,61,.99),rgba(7,31,40,.99))!important}
+.v680-nba .v680-top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.v680-nba .v680-kicker{font-size:8px;letter-spacing:1.3px;font-weight:950;color:#a8e8da}
+.v680-nba .v680-badge{flex:0 0 auto;min-width:62px;min-height:32px;padding:0 10px;border-radius:999px;border:1px solid rgba(238,210,143,.27);background:rgba(67,52,26,.48);display:grid;place-items:center;color:#f1dda8;font-size:9px;font-weight:950;letter-spacing:.65px}
+.v680-nba h1{font-size:27px!important;line-height:1.08!important;margin:9px 0 7px!important;letter-spacing:-.45px!important}
+.v680-nba>p{font-size:12px!important;line-height:1.48!important;color:#c5d8d8!important;margin:0 0 11px!important}

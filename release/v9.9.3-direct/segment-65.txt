@@ -1,5 +1,111 @@
-<!-- DEEN_RETIRED_SEGMENT_OK
-DEEN v10.9.60 universal Quran ayah audio migration.
-This legacy per-surah audio segment is intentionally retired.
-Runtime is handled by release/v9.9.3-direct/segment-52.txt.
--->
+      if(hit)offenders.push({kind:'u13-'+attr,text:t.slice(0,240),matched:hit});
+     }
+    });
+   }
+   return {ok:offenders.length===0,count:offenders.length,offenders:offenders.slice(0,400)};
+  }
+ };
+ window.DEEN_U14_ARABIC_AUDIT={
+  version:'9390cssarabic1',
+  coverage:{questions:100,legacyStages:7,optionQuestions:84,fillBlank:14,matching:9,expertVerified:false},
+  scan(root=document.body){
+   const base=window.DEEN_U13_ARABIC_AUDIT?.scan?.(root)||{ok:false,offenders:[{kind:'audit',text:'u13-audit-unavailable'}]};
+   const offenders=Array.isArray(base.offenders)?[...base.offenders]:[];
+   const forbidden=Object.keys(u14ChromeMap).sort((a,b)=>b.length-a.length);
+   const checks=['Namaz Nedir?','Namazın Şartları','İftitah Tekbiri','Rekât Kavramı','Namazda Sükûnet','Namaz Ustalığı'];
+   for(const key of checks){
+    const translated=arabizeDynamicText(key);
+    if(translated===key||!/[\u0600-\u06FF]/.test(translated))offenders.push({kind:'u14-macro-mapping',text:key});
+   }
+   if(root){
+    const walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);let node;
+    while((node=walker.nextNode())){
+     const t=(node.nodeValue||'').trim();if(!t)continue;
+     const hit=forbidden.find(x=>t.includes(x));
+     if(hit)offenders.push({kind:'u14-text',text:t.slice(0,240),matched:hit});
+    }
+    root.querySelectorAll?.('[aria-label],[title],[placeholder],[alt],[data-tooltip]').forEach(el=>{
+     for(const attr of ['aria-label','title','placeholder','alt','data-tooltip']){
+      const t=(el.getAttribute(attr)||'').trim();if(!t)continue;
+      const hit=forbidden.find(x=>t.includes(x));
+      if(hit)offenders.push({kind:'u14-'+attr,text:t.slice(0,240),matched:hit});
+     }
+    });
+   }
+   return {ok:offenders.length===0,count:offenders.length,offenders:offenders.slice(0,420)};
+  }
+ };
+ window.DEEN_U15_ARABIC_AUDIT={
+  version:'9390cssarabic1',
+  coverage:{questions:100,legacyStages:7,optionQuestions:84,fillBlank:14,matching:9,expertVerified:false},
+  scan(root=document.body){
+   const base=window.DEEN_U14_ARABIC_AUDIT?.scan?.(root)||{ok:false,offenders:[{kind:'audit',text:'u14-audit-unavailable'}]};
+   const offenders=Array.isArray(base.offenders)?[...base.offenders]:[];
+   const forbidden=Object.keys(u15ChromeMap).sort((a,b)=>b.length-a.length);
+   const checks=['Oruç Nedir?','Orucun Amacı','Sahur ve İftar','Oruç ve Takva','Orucu Bozan Durumlar','Oruç Ustalığı'];
+   for(const key of checks){
+    const translated=arabizeDynamicText(key);
+    if(translated===key||!/[\u0600-\u06FF]/.test(translated))offenders.push({kind:'u15-macro-mapping',text:key});
+   }
+   if(root){
+    const walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);let node;
+    while((node=walker.nextNode())){
+     const t=(node.nodeValue||'').trim();if(!t)continue;
+     const hit=forbidden.find(x=>t.includes(x));
+     if(hit)offenders.push({kind:'u15-text',text:t.slice(0,240),matched:hit});
+    }
+    root.querySelectorAll?.('[aria-label],[title],[placeholder],[alt],[data-tooltip]').forEach(el=>{
+     for(const attr of ['aria-label','title','placeholder','alt','data-tooltip']){
+      const t=(el.getAttribute(attr)||'').trim();if(!t)continue;
+      const hit=forbidden.find(x=>t.includes(x));
+      if(hit)offenders.push({kind:'u15-'+attr,text:t.slice(0,240),matched:hit});
+     }
+    });
+   }
+   return {ok:offenders.length===0,count:offenders.length,offenders:offenders.slice(0,440)};
+  }
+ };
+ pilot.translateBatch=function(rows){const results=rows.map(q=>pilot.translateQuestion(q));const failedIds=rows.filter((q,i)=>!results[i]).map(q=>q.id);if(failedIds.length){pilot.failure='AR_SOURCE_MISMATCH: '+failedIds.join(', ');pilot.notice(failedIds[0]);return null}return results};
+ window.DEEN_ARABIC_FULL_BANK={
+  version:pilot.version,
+  ready:()=>pilot.ready,
+  failure:()=>pilot.failure,
+  baseCount:()=>Object.keys(pilot.translations||{}).length,
+  runtimeVariantCount:()=>Object.keys(pilot.runtime_variants||{}).length,
+  liveRuntimeCount:()=>Object.keys(pilot.live_translations||{}).length,
+  supportedStageCount:()=>pilot.supportedStages.size,
+  inspectBank:bank=>pilot.inspectBank(bank),
+  inspectQuestions:bank=>pilot.inspectBank(bank),
+  inspectVisibleArabic:root=>pilot.inspectVisibleArabic(root),
+  stageFailures:()=>pilot.diagnostics.stageFailures,
+  audit:()=>({
+   ready:pilot.ready,
+   base:Object.keys(pilot.translations||{}).length,
+   runtimeVariants:Object.keys(pilot.runtime_variants||{}).length,
+   liveRuntime:Object.keys(pilot.live_translations||{}).length,
+   stages:pilot.supportedStages.size,
+   failure:pilot.failure
+  })
+ };
+})();
+</script>
+<style id="deen-arabic-generated-content">
+html[lang="ar"] .sequence-zone.empty::before{content:"اختر الأجزاء بالترتيب من الأسفل"!important}
+html[lang="ar"] .v710-builder-zone.empty::before{content:"انقل الكلمات إلى هنا أو اضغط عليها"!important}
+html[lang="ar"] .lp-unlocking::after{content:"فُتح درس جديد"!important}
+html[lang="ar"] .options.grid.premium-grid.v852-card-grid .option::after,
+html[lang="ar"] .v858-odd-card::after{content:"اضغط"!important}
+html[lang="ar"] .options.grid.premium-grid.v852-card-grid .option.correct::after{content:"صحيح ✓"!important}
+html[lang="ar"] .options.grid.premium-grid.v852-card-grid .option.wrong::after{content:"راجع مجددًا"!important}
+html[lang="ar"] .v853-match-card.selected::after{content:"تم الاختيار"!important}
+html[lang="ar"] .v855-fill-slot::before{content:"ضع الكلمة في الفراغ"!important}
+html[lang="ar"] .v858-odd-card.wrong-pick::after{content:"ليست هذه"!important}
+html[lang="ar"] .v858-odd-card.target::after{content:"وجدتها ✓"!important}
+html[lang="ar"] #profileScreenBody .v5-profilehead .v5-avatar.large.v994-companion-avatar::after,
+html[lang="ar"] #profileScreenBody .v997-companion-avatar::after{content:"تغيير"!important}
+html[lang="ar"] .gf-reward-modal .gf-reward-medal.deen-reward-badge-missing::after{content:"شارة"!important}
+</style>
+<!-- DEEN_LEAK_AUDIT_AR_START -->
+<script id="deen-leak-audit-2026-10-ar">
+/* 2026-10 Turkish-leak audit (generated by scripts/build-leak-audit-i18n.mjs). Reviewed Arabic copy wins. */
+(()=>{
