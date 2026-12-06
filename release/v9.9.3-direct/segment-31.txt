@@ -1,3 +1,4 @@
+  lastAudit={version:VERSION,build:BUILD,pass:issues.length===0,totalU01:qs.length,narratable:narratable.length,mediaProtected:media.length,issues,speechApi:supported(),profile:profile(),settings:{...ensure().settings,narrationRate:ensure().settings.narrationRate},buttons:{question:questionButtons,feedback:feedbackButtons},events:{speaks,stops},lastVoice,lastError,at:Date.now()};return JSON.parse(JSON.stringify(lastAudit))
  }
  ensure();try{saveState()}catch(_){}setTimeout(()=>{try{refresh();lastAudit=audit()}catch(e){lastError=String(e?.message||e)}},160);
  window.DEEN_NARRATION={version:VERSION,build:BUILD,supported,questionText,feedbackText,speakQuestion:()=>speak(questionText(),{kind:'question'}),speakFeedback:()=>speak(feedbackText(),{kind:'feedback'}),stop,setSetting,setRate,refresh,audit,check:()=>lastAudit||audit()};
@@ -241,73 +242,17 @@
 
 
 <!-- DEEN v9.9.5 — Retire Dünyam -->
-<style id="deen-v995-world-retirement-css">
-.bottomnav{grid-template-columns:repeat(4,minmax(0,1fr))!important}
-.bottomnav [data-screen="worldScreen"],.v7691-world-nav{display:none!important}
-#worldScreen{display:none!important;visibility:hidden!important;pointer-events:none!important}
+<style id="deen-v995-world-retirement-css">/* deen-v995-world-retirement-css: retired with deen-v995-world-retirement-js (Mimari 3. adım). It hid
+   .bottomnav [data-screen="worldScreen"], .v7691-world-nav and #worldScreen, none of which exists in the page or is
+   created by any code. */
 </style>
-<script id="deen-v995-world-retirement-js">
-(()=>{
- window.__DEEN_WORLD_RETIRED_RUNTIME__=true;
- window.__DEEN_LEGACY_AVATAR_RETIRED__=true;
- if(window.__deenV995WorldRetired)return;window.__deenV995WorldRetired=true;
- const VERSION='9.9.65-LEGACY-WORLD-AVATAR-QUIESCED';
- let busy=false,observer=null;
- function fallback(){
-  const learn=document.getElementById('learnScreen');
-  if(learn&&!document.querySelector('.screen.active:not(#worldScreen)'))learn.classList.add('active');
-  const nav=document.querySelector('.bottomnav [data-screen="learnScreen"]');
-  if(nav&&!document.querySelector('.bottomnav .navbtn.active:not([data-screen="worldScreen"])'))nav.classList.add('active');
- }
- function retire(){
-  if(busy)return;busy=true;
-  try{
-   window.__DEEN_WORLD_RETIRED_RUNTIME__=true;
-   window.__DEEN_LEGACY_AVATAR_RETIRED__=true;
-   try{window.DEEN_WORLD_PROGRESS_STABLE?.stop?.()}catch(e){}
-   document.querySelectorAll(
-    '#v760Overlay,#v812Wardrobe,#v820RoomOverlay,#v820ShopOverlay,#v821AreasOverlay,#v821MemoriesOverlay,'+
-    '.v760-profile-cta,.v760-launch,.v760-launch-tab,.v741-avatar-tab'
-   ).forEach(x=>x.remove());
-   document.querySelectorAll('.bottomnav [data-screen="worldScreen"]').forEach(x=>x.remove());
-   const world=document.getElementById('worldScreen');
-   if(world?.classList.contains('active')){
-    world.classList.remove('active');
-    try{BASE_NAVIGATE?.('learnScreen')}catch(e){fallback()}
-   }
-   if(world){world.setAttribute('aria-hidden','true');world.setAttribute('inert','');}
-   fallback();
-  }finally{busy=false}
- }
- const BASE_NAVIGATE=typeof window.navigate==='function'?window.navigate.bind(window):null;
- if(BASE_NAVIGATE){
-  window.navigate=function(id,...args){
-   if(id==='worldScreen'){retire();return BASE_NAVIGATE('learnScreen',...args)}
-   const r=BASE_NAVIGATE(id,...args);setTimeout(retire,0);return r;
-  };
- }
- document.addEventListener('deen:ui-updated',()=>setTimeout(retire,120));
- document.addEventListener('click',e=>{
-  const t=e.target?.closest?.('[data-screen="worldScreen"]');
-  if(!t)return;e.preventDefault();e.stopImmediatePropagation();retire();
- },true);
- function watch(){
-  const nav=document.querySelector('.bottomnav');if(!nav||observer)return;
-  observer=new MutationObserver(()=>setTimeout(retire,0));
-  observer.observe(nav,{childList:true,subtree:true});
- }
- window.DEEN_WORLD_RETIREMENT={version:VERSION,retire,snapshot:()=>({
-  worldNavCount:document.querySelectorAll('.bottomnav [data-screen="worldScreen"]').length,
-  bottomNavCount:document.querySelectorAll('.bottomnav .navbtn').length,
-  worldVisible:!!document.getElementById('worldScreen')&&getComputedStyle(document.getElementById('worldScreen')).display!=='none',
-  legacyRuntimeQuiesced:!!window.__DEEN_WORLD_RETIRED_RUNTIME__,
-  legacyAvatarQuiesced:!!window.__DEEN_LEGACY_AVATAR_RETIRED__,
-  legacyAvatarUiCount:document.querySelectorAll('#v760Overlay,#v812Wardrobe,.v760-profile-cta,.v741-avatar-tab').length
- })};
- retire();watch();
- if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',()=>{retire();watch()},{once:true});
- [100,350,800,1500,3000].forEach(ms=>setTimeout(()=>{retire();watch()},ms));
-})();
+<script id="deen-v995-world-retirement-js">/* deen-v995-world-retirement-js: retired in Mimari 3. adım (guard ölçümü). It kept the old "Dünyam" world screen out of
+   the app: removed its overlays (#v760Overlay, #v812Wardrobe, #v820 and #v821 panels ...) and its bottom-nav tab, redirected
+   navigate('worldScreen') to learnScreen, and watched the bottom nav (MutationObserver) to do it again. None of that
+   exists any more: no #worldScreen element in the page, no worldScreen tab, no code that creates those overlays or
+   calls navigate('worldScreen') (searched src/, assets/, index.html). scripts/measure-guards.cjs: over the tr/en/ar
+   flows its observer and its after-navigation pass never changed the DOM. The loader still sets
+   __DEEN_WORLD_RETIRED_RUNTIME__ and __DEEN_LEGACY_AVATAR_RETIRED__ before the page runs. */
 </script>
 
 
@@ -465,3 +410,17 @@
 .v998-hero:before{content:"";position:absolute;width:46px;height:46px;border-radius:50%;background:#ffe3a3;left:50%;top:20%;transform:translateX(-50%);box-shadow:0 0 20px rgba(255,209,122,.55)}
 .v998-hero:after{content:"";position:absolute;width:49px;height:49px;border-radius:50%;background:#0d3d48;left:calc(50% + 12px);top:calc(20% - 7px)}
 .v998-skyline{position:absolute;left:8%;right:8%;bottom:0;height:42%;background:linear-gradient(180deg,transparent 0 14%,#082631 15%);clip-path:polygon(0 100%,0 64%,8% 64%,8% 42%,12% 42%,12% 66%,21% 66%,21% 52%,25% 52%,25% 70%,35% 70%,35% 50%,38% 50%,38% 32%,41% 50%,41% 68%,46% 68%,46% 42%,50% 28%,54% 42%,54% 68%,62% 68%,62% 40%,66% 40%,66% 18%,68% 18%,68% 40%,74% 40%,74% 58%,82% 58%,82% 34%,84% 34%,84% 58%,92% 58%,92% 46%,96% 46%,96% 70%,100% 70%,100% 100%)}
+.v998-lantern{position:absolute;bottom:13px;width:24px;height:44px;border:2px solid rgba(214,168,94,.7);border-radius:5px;background:radial-gradient(circle,#ffd879 0 18%,#d07c35 19% 30%,rgba(61,35,20,.7) 60%);box-shadow:0 0 28px rgba(255,173,75,.42)}
+.v998-lantern.left{left:8%}.v998-lantern.right{right:8%}
+.v998-copy{text-align:center;position:relative;z-index:2}
+.v998-copy h1{margin:0;font:600 clamp(34px,7.7vw,50px)/.98 Georgia,"Times New Roman",serif;letter-spacing:-1.2px;color:#fff7eb;text-wrap:balance}
+.v998-copy h1 .mint{color:#8bf0d1}
+.v998-copy p{margin:13px auto 0;max-width:430px;color:#afc2c4;font-size:15px;line-height:1.5;text-wrap:balance}
+.v998-dots{display:flex;justify-content:center;gap:9px;margin:20px 0 14px}
+.v998-dots i{width:8px;height:8px;border-radius:999px;background:#23434d}.v998-dots i.on{background:#8af0d1;box-shadow:0 0 12px rgba(138,240,209,.55)}
+.v998-bottom{margin-top:auto;padding-top:18px}
+.v998-primary{width:100%;min-height:62px;border:0;border-radius:999px;color:#06202a;font-size:18px;font-weight:950;letter-spacing:-.2px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:12px}
+.v998-primary:after{content:"→";font-size:26px;line-height:1;font-weight:500;margin-left:auto;margin-right:22px}.v998-primary span{margin-left:46px}
+.v998-secondary{width:100%;border:0;background:transparent;color:#b8c7c9;text-decoration:underline;text-underline-offset:4px;font-size:14px;padding:18px 0 2px;cursor:pointer}
+.v998-field{display:flex;align-items:center;gap:12px;margin-top:24px;border:1.5px solid #81d7c4;border-radius:18px;background:rgba(7,34,43,.75);min-height:66px;padding:0 18px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.025)}
+.v998-field .ico{font-size:25px;color:#98e5d3}.v998-field input{min-width:0;flex:1;border:0;outline:0;background:transparent;color:#f0f6f4;font-size:17px}.v998-field input::placeholder{color:#859da2}

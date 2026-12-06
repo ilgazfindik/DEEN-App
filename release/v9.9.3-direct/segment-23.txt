@@ -1,3 +1,16 @@
+  return[];
+ }
+ function grade(input,response){
+  const q=normalizeQuestion(input);
+  if(q.type===TYPES.PRONUNCIATION)return {gradable:false,correct:null,reason:'speech_engine_required'};
+  let correct=false;
+  if([TYPES.MCQ,TYPES.CARD,TYPES.SCENARIO,TYPES.ODD_ONE_OUT,TYPES.LISTEN_SELECT].includes(q.type)) correct=sameValue(response,q.answer);
+  else if(q.type===TYPES.TRUE_FALSE) correct=Boolean(response)===q.answer;
+  else if(q.type===TYPES.FILL_BLANK){const accepted=Array.isArray(q.answer)?q.answer:[q.answer];correct=accepted.some(a=>normText(a)===normText(response))}
+  else if(q.type===TYPES.SEQUENCE){const expected=q.answer||q.sequence||[],got=Array.isArray(response)?response:[];correct=expected.length===got.length&&expected.every((x,i)=>sameValue(x,got[i]))}
+  else if(q.type===TYPES.MATCH){const expected=canonicalPairs(q.pairs||q.answer),got=canonicalPairs(response);correct=expected.length===got.length&&expected.every((p,i)=>p[0]===got[i]?.[0]&&p[1]===got[i]?.[1])}
+  return {gradable:true,correct,answer:clone(q.answer??q.pairs??q.sequence??null)};
+ }
  function shuffle(a,rng=Math.random){const out=[...a];for(let i=out.length-1;i>0;i--){const j=Math.floor(rng()*(i+1));[out[i],out[j]]=[out[j],out[i]]}return out}
  function buildSection(pool,opts={}){
   const count=Math.max(1,Number(opts.count)||10),rng=typeof opts.rng==='function'?opts.rng:Math.random;
@@ -449,21 +462,3 @@
    build:'9132v855retired1',
    ready:typeof oldFill==='function',
    retired:true,
-   owner:'segment-09',
-   legacyActive:!!document.querySelector('.v855-fill-wrap'),
-   coreActive:!!document.querySelector('#lesson .fill-choice-grid'),
-   eventDriven:true
-  })
- };
- document.documentElement.dataset.deenFillBlank='retired-core09';
-})();
-</script>
-
-<!-- DEEN v8.5.6 — True / False Swipe Mini-game -->
-<style id="deen-v856-true-false-css">
-.question-frame.v856-tf-mode{padding-top:44px}
-.question-frame.v856-tf-mode #questionText{display:none}
-.question-frame.v856-tf-mode .qtype{margin:0 auto 11px;color:#96b2b7}
-.question-frame.v856-tf-mode .tf-options,.question-frame.v856-tf-mode .template-action{display:none!important}
-.v856-tf-wrap{display:flex;flex-direction:column;gap:12px;margin-top:2px}
-.v856-swipe-stage{position:relative;min-height:240px;display:grid;place-items:center;perspective:900px;touch-action:pan-y}

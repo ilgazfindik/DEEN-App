@@ -1,3 +1,28 @@
+      return {ms:days*DAY,nextState:'solid',stability:days};
+    }
+
+    if(current==='new')return {ms:DAY,nextState:'learning',stability:1};
+    if(current==='learning'){
+      const mature=streak>=1;
+      return {ms:(mature?3:1)*DAY,nextState:mature?'strengthening':'learning',stability:mature?3:1};
+    }
+    if(current==='strengthening'){
+      const canSolid=memory>=5&&streak>=2;
+      const days=canSolid?14:5;
+      return {ms:days*DAY,nextState:canSolid?'solid':'strengthening',stability:days};
+    }
+    const days=Math.min(60,Math.max(14,(s.stabilityDays||14)*1.6));
+    return {ms:days*DAY,nextState:'solid',stability:days};
+  }
+  function updateSurahStatus(id){
+    const q=qstate();
+    const surah=q.progress.surahs[id];
+    if(!surah)return;
+    const ayahs=Object.values(surah.ayahs||{});
+    const learned=ayahs.filter(a=>!!a.completedAt);
+    if(!learned.length)return;
+    if(learned.some(a=>a.nextReviewAt&&Date.parse(a.nextReviewAt)<=nowMs())){
+      surah.status='review_due';
       q.memorizedSurahs=Array.isArray(q.memorizedSurahs)?q.memorizedSurahs.filter(x=>x!==id):[];
     }else if(learned.length===ayahs.length&&learned.every(a=>a.state==='solid'&&num(a.memorizationLevel,0)>=5)){
       surah.status='memorized';
@@ -945,7 +970,3 @@ function active(){return !document.hidden&&document.querySelector?.('.screen.act
 function tick(now=Date.now()){if(!active()){lastTick=null;return 0}if(lastTick==null){lastTick=now;return 0}const d=Math.max(0,Math.min(35000,now-lastTick));lastTick=now;if(d>=1000)touch('active_time',d/1000,0);return d}
 function ayahs(){const out=[];for(const [sid,s] of Object.entries(q().progress?.surahs||{}))for(const [i,a] of Object.entries(s.ayahs||{}))out.push({sid,ayah:Number(i),...a});return out}
 function due(){const seen=new Set(),now=Date.now();for(const x of q().review?.queue||[]){const t=Date.parse(x?.dueAt);if(Number.isFinite(t)&&t<=now)seen.add(x.surahId+':'+x.ayah)}return seen.size}
-function strengthOne(a){if(!a.completedAt)return null;const ss=SCORE[a.state]??15,ms=c(n(a.memorizationLevel)*20,0,100),ok=Math.max(0,n(a.correctRecalls)),bad=Math.max(0,n(a.wrongRecalls)),rs=ok+bad?ok/(ok+bad)*100:ss,st=c(n(a.srs?.stabilityDays)/30*100,0,100);let p=0,dr=Date.parse(a.nextReviewAt||'');if(Number.isFinite(dr)&&dr<Date.now())p=Math.min(40,10+(Date.now()-dr)/DAY*7);return c(ss*.35+ms*.30+rs*.20+st*.15-p,0,100)}
-function memory(){const v=ayahs().map(strengthOne).filter(x=>x!=null);return v.length?Math.round(v.reduce((a,b)=>a+b,0)/v.length):0}
-function monday(){const d=new Date(),x=(d.getDay()+6)%7;d.setHours(0,0,0,0);d.setDate(d.getDate()-x);return d}
-function week(){const a=activity(),m=monday(),labs=['Pzt','Sal','Çar','Per','Cum','Cmt','Paz'],out=[];for(let i=0;i<7;i++){const d=new Date(m);d.setDate(m.getDate()+i);const k=dk(d),r=a.days[k]||{};out.push({key:k,label:labs[i],active:n(r.actions)>0||n(r.seconds)>=30})}return out}

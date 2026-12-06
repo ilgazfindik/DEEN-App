@@ -1,3 +1,11 @@
+      {key:'recognize',title:'Tanı',goal:'Temel kavramı güvenli biçimde tanı.',types:['multiple_choice','true_false','card_grid'],cog:['recognition'],dif:['easy'],target:5,accent:'#65e0ca'},
+      {key:'distinguish',title:'Ayırt Et',goal:'Benzer kavramlar arasındaki farkı seç.',types:['matching','missing_item','fill_blank','multiple_choice','true_false'],cog:['recognition','recall'],dif:['easy','medium'],target:5,accent:'#76dfcd'},
+      {key:'retrieve',title:'İlk Hatırlama',goal:'İpucu azaldığında temel bilgiyi geri çağır.',types:['fill_blank','progressive_recall','missing_item','multiple_choice'],cog:['recall','recognition'],dif:['easy','medium'],target:5,accent:'#d8c77e'}
+    ],
+    understand:[
+      {key:'connect',title:'Bağ Kur',goal:'Kavramları doğru anlam ve örneklerle bağla.',types:['matching','multiple_choice','missing_item','true_false'],cog:['recognition','recall'],dif:['easy','medium'],target:5,accent:'#8aabff'},
+      {key:'compare',title:'Karşılaştır',goal:'Yakın kavramları birbirinden ayır.',types:['matching','fill_blank','missing_item','true_false','multiple_choice'],cog:['recognition','recall'],dif:['easy','medium'],target:5,accent:'#9c91f2'},
+      {key:'explain',title:'Nedenini Anla',goal:'Sadece cevabı değil, arkasındaki ilkeyi de kavra.',types:['fill_blank','error_spotting','scenario','multiple_choice'],cog:['recall','application'],dif:['medium','easy'],target:5,accent:'#c59ee6'},
       {key:'concept_check',title:'Kavram Kontrolü',goal:'Farklı soru biçimleriyle anlayışını doğrula.',types:['multiple_choice','matching','fill_blank','error_spotting','scenario','true_false'],cog:['recall','application','recognition'],dif:['medium','hard'],target:5,accent:'#e1c47c'}
     ],
     apply:[
@@ -547,21 +555,3 @@
     version:'6.3.3',target:UNIT_FIRST_PASS_TARGET,
     profile:(id,no)=>{const d=defById(id);return d?clone(profile(d,no)):null},
     roadmap:id=>{const d=defById(id);return d?clone(roadmap(d)):[]},
-    choose:(id,no,seen=[])=>{const d=defById(id);if(!d)return[];const um=unitMeta(d.unit),before=[...um.firstPassSeenIds];if(Array.isArray(seen)&&seen.length)um.firstPassSeenIds=[...new Set(seen)];const out=compose(d,no,{persist:false,ignoreAssignment:true});um.firstPassSeenIds=before;return out},
-    exposure:u=>clone(exposure(u)),
-    uniqueCap:id=>{const d=defById(id);return d?uniqueCap(d):0},
-    lessonNewQuota:(id,no)=>{const d=defById(id);return d?lessonNewQuota(d,no):0},
-    pool:id=>{const d=defById(id);return d?safeStageQuestions(d).map(q=>q.id):[]},
-    unitPool:u=>safeUnitQuestions(u).map(q=>q.id),
-    ensure:()=>ensureState(),
-    rebuild:()=>rebuildExposureFromAssignments(),
-    leakageCheck:(id,ids,seen=[])=>{const d=defById(id);const qs=(ids||[]).map(x=>QMAP?.get?.(x)||QUESTIONS.find(q=>q.id===x)).filter(Boolean);return d?leakageCheck(d,qs,seen):[]}
-  };
-  window.DEEN_V632={version:'6.3.3',firstPassTarget:UNIT_FIRST_PASS_TARGET,genericUniqueCaps:[...GENERIC_UNIQUE_CAPS],u03UniqueCaps:[...U03_UNIQUE_CAPS],exposure:u=>clone(exposure(u))};
-  saveState();setTimeout(()=>{try{window.DEEN_PEDAGOGY.ensure();window.DEEN_PEDAGOGY.rebuild();updateUI()}catch(e){console.warn('V6.3.3 init',e)}},60);
-})();
-</script>
-
-<style id="deen-v633-retention-css">
-/* DEEN v6.3.3 — durable review memory + mini-lesson debrief. */
-.v633-debrief{margin-top:12px;border:1px solid rgba(104,205,188,.24);background:linear-gradient(180deg,rgba(8,39,47,.82),rgba(7,28,36,.9));border-radius:16px;padding:12px;text-align:left}

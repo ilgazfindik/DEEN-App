@@ -1,3 +1,10 @@
+  position:sticky;top:0;z-index:3;
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  padding:16px 17px 14px;
+  border-bottom:1px solid rgba(118,170,164,.16);
+  background:linear-gradient(180deg,#102f35,#0b242d);
+}
+.deen-admin-head b{font:900 16px/1.1 Inter,system-ui,sans-serif;letter-spacing:.2px}
 .deen-admin-head small{display:block;margin-top:4px;color:#8fb2ad;font:700 9px/1.2 Inter,system-ui,sans-serif;letter-spacing:.65px}
 .deen-admin-close{
   width:38px;height:38px;border:1px solid #34565d;border-radius:12px;background:#102f38;
@@ -1006,20 +1013,3 @@
     state:()=>JSON.parse(JSON.stringify(ensure())),
     check:()=>({
       nav:document.querySelector('.bottomnav .navbtn[data-screen="leagueScreen"] span')?.textContent||null,
-      body:!!document.querySelector('#leagueScreenBody .deen-quran-shell'),
-      leagueVisible:/\bLig\b/i.test(document.getElementById('leagueScreen')?.innerText||''),
-      current:current().id
-    })
-  };
-
-  nav();
-  if(document.querySelector('.screen.active')?.id==='leagueScreen')render();
-  document.addEventListener('deen:navigated',e=>{
-    nav();
-    if(document.querySelector('.screen.active')?.id==='leagueScreen')render();
-  });
-  setTimeout(nav,80);
-  setTimeout(nav,500);
-})();
-</script>
-

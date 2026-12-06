@@ -1,3 +1,21 @@
+      body:!!document.querySelector('#leagueScreenBody .deen-quran-shell'),
+      leagueVisible:/\bLig\b/i.test(document.getElementById('leagueScreen')?.innerText||''),
+      current:current().id
+    })
+  };
+
+  nav();
+  if(document.querySelector('.screen.active')?.id==='leagueScreen')render();
+  document.addEventListener('deen:navigated',e=>{
+    nav();
+    if(document.querySelector('.screen.active')?.id==='leagueScreen')render();
+  });
+  setTimeout(nav,80);
+  setTimeout(nav,500);
+})();
+</script>
+
+
 <!-- DEEN v10.9.17 — Quran persistent data architecture v2 -->
 <script id="deen-v10917-quran-data-js">
 (()=>{
@@ -1194,29 +1212,3 @@
       religious_release_ready:v.religious_release_ready===true,
       verified_by:trim(v.verified_by)||null,
       verified_at:iso(v.verified_at),
-      review_notes:Array.isArray(v.review_notes)?v.review_notes.map(x=>trim(x)).filter(Boolean):[]
-    };
-  }
-  function blankAyah(id,n){
-    const meta=SURAH_META[id];
-    return {
-      schema_version:SCHEMA_VERSION,
-      surah_id:id,
-      surah_number:meta.number,
-      surah_name:meta.name,
-      ayah_number:Number(n),
-      arabic:{
-        text:null,
-        source:blankSource(),
-        verification_status:'needs_review'
-      },
-      translation:{
-        language:'tr',
-        text:null,
-        source:blankSource(),
-        verification_status:'needs_review'
-      },
-      recitation:{
-        audio_url:null,
-        qari:null,
-        riwayah:null,

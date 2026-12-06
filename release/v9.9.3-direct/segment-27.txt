@@ -1,3 +1,25 @@
+  },
+  'DEEN-U01-S06-005':{
+   options_tr:[
+    'Din; ibadet kadar dürüstlük ve saygı gibi günlük davranışlara da yansır.',
+    'Din yalnızca cami ve diğer ibadet mekânlarında yaşanır.',
+    'Günlük davranışların dinî hayatla doğrudan bir ilişkisi yoktur.',
+    'Dinin günlük hayattaki tek karşılığı belirli ibadetleri yapmaktır.'
+   ],
+   correct_answer:'Din; ibadet kadar dürüstlük ve saygı gibi günlük davranışlara da yansır.'
+  },
+  'DEEN-U01-S06-008':{
+   options_tr:[
+    'İman kalpteki inanç ve kabulle ilgilidir; söz bunun dışa vurumlarından biridir.',
+    'İman yalnızca doğru cümleleri söylemekle tamamlanan sözlü bir ifadedir.',
+    'İmanın kalple ilgisi yoktur; önemli olan yalnızca insanların duyduğu sözlerdir.',
+    'İman sadece belirli zamanlarda tekrar edilen sözlerden oluşan bir alışkanlıktır.'
+   ],
+   correct_answer:'İman kalpteki inanç ve kabulle ilgilidir; söz bunun dışa vurumlarından biridir.'
+  },
+  'DEEN-U01-S06-011':{
+   options_tr:[
+    'Allah’a bilinçli kulluk amacı taşıyan davranışlar.',
     'Toplumda kabul görmek için yapılan geleneksel davranışlar.',
     'Kişinin yalnızca alışkanlık olarak tekrarladığı hareketler.',
     'Sadece belirli zamanlarda uygulanan toplumsal kurallar.'
@@ -621,32 +643,3 @@
 <script id="deen-v890-toddler-runtime">
 (function runtime(){
   if(window.__deenV890Toddler)return;window.__deenV890Toddler=true;
-
-  const VERSION='8.9.0-TODDLER-DOPAMINE-ENGINE',BUILD='890toddler1';
-
-  // Yeni interaktif tipler
-  const TODDLER_TYPES={
-   image_word_match:'Resim-Kelime Eşleştirme',
-   color_shape_sort:'Renk-Şekil Sıralama',
-   puzzle_complete:'Puzzle Tamamlama',
-   listen_point:'Dinle ve İşaretle',
-   happy_path:'Doğru Yol Seç',
-   sticker_reward:'Çıkart Toplama',
-   emote_choice:'Emoji ile Cevap',
-   drag_drop_place:'Sürükle-Yerleştir'
-  };
-
-  // Format aileleri - asla aynı aile art arda gelmez
-  const FAMILY_MAP={
-   mcq:'choice',card:'choice',choice:'choice',
-   true_false:'binary',boolean:'binary',
-   fill_blank:'construct',missing_item:'construct',
-   matching:'connect',match:'connect',pair:'connect',
-   sequence:'order',ordering:'order',build_sequence:'order',
-   scenario:'application',case:'application',story:'application',
-   odd_one_out:'discriminate',find_wrong:'discriminate',error_spotting:'discriminate',
-   listen_select:'audio',listening:'audio',audio_select:'audio',
-   pronunciation:'voice',speak:'voice',repeat:'voice',
-   // Yeni toddler tipleri
-   image_word_match:'connect',
-   color_shape_sort:'order',

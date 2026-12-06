@@ -1,3 +1,8 @@
+.v730-bubble{position:relative;min-height:68px;border:1px solid rgba(131,199,190,.3);border-radius:18px 18px 18px 7px;background:linear-gradient(180deg,rgba(25,65,72,.96),rgba(15,48,57,.98));padding:11px 12px 10px;box-shadow:0 8px 22px rgba(0,0,0,.12)}
+.v730-bubble:before{content:'';position:absolute;left:-8px;bottom:12px;width:15px;height:15px;background:#10343d;border-left:1px solid rgba(131,199,190,.3);border-bottom:1px solid rgba(131,199,190,.3);transform:rotate(45deg);border-radius:0 0 0 4px}
+.v730-speaker{display:block;font-size:7px;letter-spacing:1px;font-weight:950;color:#efcc7c;margin-bottom:4px;text-transform:uppercase}
+.v730-line{display:block;font-size:12px;line-height:1.38;font-weight:740;color:#edf8f6}
+.question-frame.v730-playful #questionText{font-family:inherit!important;font-size:clamp(18px,5.1vw,23px)!important;line-height:1.17!important;text-align:left!important;letter-spacing:-.25px!important;margin:6px 0 7px!important;max-width:none!important;color:#fff!important}
 .question-frame.v730-playful #qType{font-size:9px!important;line-height:1.4!important;color:#91adb3!important;text-align:left!important;margin:0 0 12px!important}
 .question-frame.v730-playful #answerArea{gap:9px!important}
 .question-frame.v730-playful .options,.question-frame.v730-playful .v710-decisions,.question-frame.v730-playful .v710-clues{gap:8px!important}
@@ -366,16 +371,3 @@ This placeholder preserves segment 18 in the fixed release manifest without rest
   if(!v)return[];
   if(Array.isArray(v))return v.map(x=>Array.isArray(x)?[normText(x[0]),normText(x[1])]:[normText(x?.left??x?.key),normText(x?.right??x?.value)]).sort((a,b)=>a[0].localeCompare(b[0],'tr'));
   if(typeof v==='object')return Object.entries(v).map(([k,val])=>[normText(k),normText(val)]).sort((a,b)=>a[0].localeCompare(b[0],'tr'));
-  return[];
- }
- function grade(input,response){
-  const q=normalizeQuestion(input);
-  if(q.type===TYPES.PRONUNCIATION)return {gradable:false,correct:null,reason:'speech_engine_required'};
-  let correct=false;
-  if([TYPES.MCQ,TYPES.CARD,TYPES.SCENARIO,TYPES.ODD_ONE_OUT,TYPES.LISTEN_SELECT].includes(q.type)) correct=sameValue(response,q.answer);
-  else if(q.type===TYPES.TRUE_FALSE) correct=Boolean(response)===q.answer;
-  else if(q.type===TYPES.FILL_BLANK){const accepted=Array.isArray(q.answer)?q.answer:[q.answer];correct=accepted.some(a=>normText(a)===normText(response))}
-  else if(q.type===TYPES.SEQUENCE){const expected=q.answer||q.sequence||[],got=Array.isArray(response)?response:[];correct=expected.length===got.length&&expected.every((x,i)=>sameValue(x,got[i]))}
-  else if(q.type===TYPES.MATCH){const expected=canonicalPairs(q.pairs||q.answer),got=canonicalPairs(response);correct=expected.length===got.length&&expected.every((p,i)=>p[0]===got[i]?.[0]&&p[1]===got[i]?.[1])}
-  return {gradable:true,correct,answer:clone(q.answer??q.pairs??q.sequence??null)};
- }

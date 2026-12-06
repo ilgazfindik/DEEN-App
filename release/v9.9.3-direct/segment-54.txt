@@ -1,3 +1,28 @@
+      const ayah=Number(item?.ayah);
+      if(!IDS.includes(sid)||!Number.isInteger(ayah)||ayah<1||ayah>COUNTS[sid]||!validDate(item?.dueAt)){
+        invalid.push(item);
+        continue;
+      }
+      const k=sid+':'+ayah;
+      const prev=best.get(k);
+      if(!prev||Date.parse(item.dueAt)<Date.parse(prev.dueAt))best.set(k,item);
+    }
+    q.review.queue=[...best.values()].sort((a,b)=>Date.parse(a.dueAt)-Date.parse(b.dueAt));
+    if(invalid.length)q.review.legacyQueue.push(...invalid);
+    const changed=before!==q.review.queue.length||invalid.length>0;
+    if(changed)DEEN_QURAN?.persistState?.();
+    return {changed,before,after:q.review.queue.length,invalid:invalid.length};
+  }
+
+  function audit(){
+    const q=qstate();
+    const checks={};
+    checks.schema=!!q&&Number(q.schemaVersion)===2&&Number(q.version)===2;
+    checks.currentSurah=!!q&&IDS.includes(q.profile?.currentSurah||q.currentSurah||'fatiha');
+    const sid=q?.profile?.currentSurah||q?.currentSurah||'fatiha';
+    const ayah=Number(q?.profile?.currentAyah||1);
+    checks.currentAyah=IDS.includes(sid)&&Number.isInteger(ayah)&&ayah>=1&&ayah<=COUNTS[sid];
+
     const content={};
     for(const id of IDS){
       let ready=0;
@@ -197,109 +222,12 @@
   }
 }
 </style>
-<script id="deen-v10931-quran-device-audit-js">
-(()=>{
-  if(window.__deenV10931QuranDeviceAudit)return;
-  window.__deenV10931QuranDeviceAudit=true;
-
-  const ROOT_SELECTORS=[
-    '.deen-quran-library-wrap','.deen-ikhlas-session','.deen-mem-session',
-    '.deen-practice-session','.deen-srs-session','.deen-dailyverse',
-    '.deen-wbw','.deen-qprog'
-  ];
-  const ARABIC_SELECTORS=[
-    '.deen-ikhlas-arabic','.deen-mem-arabic','.deen-practice-arabic',
-    '.deen-srs-arabic','.deen-dailyverse-arabic','.deen-wbw-verse','.deen-wbw-ar'
-  ];
-  const BUTTON_SELECTORS=[
-    '.deen-ikhlas-btn','.deen-mem-btn','.deen-practice-btn','.deen-srs-btn',
-    '.deen-dailyverse-option','.deen-wbw-btn','.deen-practice-chip','.deen-wbw-word'
-  ];
-
-  function visible(el){
-    if(!el||typeof el.getBoundingClientRect!=='function')return false;
-    const r=el.getBoundingClientRect();
-    return r.width>0&&r.height>0;
-  }
-  function audit(){
-    const sheet=document.getElementById?.('v5Sheet');
-    const viewport={
-      width:window.innerWidth||document.documentElement?.clientWidth||0,
-      height:window.innerHeight||document.documentElement?.clientHeight||0,
-      dpr:window.devicePixelRatio||1
-    };
-    const issues=[];
-    const details={roots:0,arabic:0,buttons:0};
-
-    if(sheet&&visible(sheet)){
-      const sr=sheet.getBoundingClientRect();
-      if(sr.left<-1||sr.right>viewport.width+1)issues.push({type:'sheet-horizontal-overflow',left:sr.left,right:sr.right,viewport:viewport.width});
-      if(sr.height>viewport.height+1)issues.push({type:'sheet-vertical-overflow',height:sr.height,viewport:viewport.height});
-      if(sheet.scrollWidth>sheet.clientWidth+2)issues.push({type:'sheet-scrollwidth',scrollWidth:sheet.scrollWidth,clientWidth:sheet.clientWidth});
-    }
-
-    for(const sel of ROOT_SELECTORS){
-      for(const el of document.querySelectorAll?.(sel)||[]){
-        if(!visible(el))continue;
-        details.roots++;
-        if(el.scrollWidth>el.clientWidth+2)issues.push({type:'content-horizontal-overflow',selector:sel,scrollWidth:el.scrollWidth,clientWidth:el.clientWidth});
-      }
-    }
-
-    for(const sel of ARABIC_SELECTORS){
-      for(const el of document.querySelectorAll?.(sel)||[]){
-        if(!visible(el))continue;
-        details.arabic++;
-        const cs=window.getComputedStyle?.(el);
-        if(cs&&cs.direction!=='rtl')issues.push({type:'arabic-not-rtl',selector:sel,direction:cs.direction});
-        if(el.scrollWidth>el.clientWidth+2)issues.push({type:'arabic-overflow',selector:sel});
-      }
-    }
-
-    for(const sel of BUTTON_SELECTORS){
-      for(const el of document.querySelectorAll?.(sel)||[]){
-        if(!visible(el))continue;
-        details.buttons++;
-        const r=el.getBoundingClientRect();
-        if(r.height<40)issues.push({type:'small-tap-target',selector:sel,height:Math.round(r.height)});
-        if(r.right>viewport.width+1||r.left<-1)issues.push({type:'button-horizontal-overflow',selector:sel});
-      }
-    }
-
-    const result={
-      ok:issues.length===0,
-      viewport,
-      issues,
-      details,
-      at:new Date().toISOString()
-    };
-    document.documentElement.dataset.deenQuranDeviceQa=result.ok?'pass':'warn';
-    window.__deenLastQuranDeviceAudit=result;
-    return result;
-  }
-
-  let timer=null;
-  function schedule(){
-    if(timer)clearTimeout(timer);
-    timer=setTimeout(()=>{timer=null;audit()},120);
-  }
-
-  document.addEventListener?.('deen:navigated',schedule);
-  document.addEventListener?.('click',e=>{
-    if(e.target?.closest?.('#v5Sheet,.deen-quran-quick,#leagueScreen'))schedule();
-  },true);
-  window.addEventListener?.('resize',schedule);
-  window.addEventListener?.('orientationchange',schedule);
-
-  if(typeof MutationObserver!=='undefined'){
-    const obs=new MutationObserver(m=>{if(m.some(x=>x.addedNodes?.length||x.removedNodes?.length))schedule()});
-    const root=document.getElementById?.('v5Sheet')||document.body;
-    if(root)obs.observe(root,{childList:true,subtree:true});
-  }
-
-  window.DEEN_QURAN_DEVICE_QA={audit,schedule,last:()=>window.__deenLastQuranDeviceAudit||null};
-  schedule();
-})();
+<script id="deen-v10931-quran-device-audit-js">/* deen-v10931-quran-device-audit-js: retired in Mimari 3. adım (guard ölçümü). A layout audit of the Quran screens:
+   on every added or removed node under #v5Sheet/body (plus clicks, navigation and resize) it measured sheets, Arabic
+   text and buttons with getBoundingClientRect/getComputedStyle and stored the result in
+   window.__deenLastQuranDeviceAudit and html[data-deen-quran-device-qa]. Nothing read either (no block, style, asset,
+   test or workflow; DEEN_QURAN_DEVICE_QA had no callers). scripts/measure-guards.cjs: its observer ran ~1500 times in
+   the tr/en/ar flows, each time scheduling forced layouts, and never changed what the user sees. */
 </script>
 
 
@@ -482,3 +410,11 @@ window.DEEN_QURAN_MEM_V2={weak,openWeak,openContinuous,openSequence,reveal,grade
 
 <style id="deen-v10938-quran-personal-plan-css">
 .deen-qplan{display:grid;gap:9px}.deen-qplan-card{padding:12px;border:1px solid rgba(84,139,141,.18);border-radius:15px;background:#0a2931}.deen-qplan-card h3{margin:0;color:#e7f6f2;font-size:11px}.deen-qplan-card p{margin:5px 0 0;color:#769491;font-size:8px;line-height:1.45}.deen-qplan-presets{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:10px}.deen-qplan-btn{min-height:40px;border:1px solid #31535a;border-radius:11px;background:#12343c;color:#9fe4d0;font-size:7.5px;font-weight:850}.deen-qplan-task{padding:9px;border-radius:11px;background:#08242c;color:#bfd4d0;font-size:8px}.deen-qplan-task b{display:block;color:#e3f4ef;margin-bottom:3px}
+</style>
+<script id="deen-v10938-quran-personal-plan-js">
+(()=>{if(window.__deenV10938QuranPersonalPlan)return;window.__deenV10938QuranPersonalPlan=true;
+const IDS=['fatiha','ikhlas','falaq','nas','kafirun','nasr','masad','fil','quraysh','maun','sharh','tin','bayyina','zilzal','kawthar','asr'];
+function plan(){const q=DEEN_QURAN.ensureState();q.personalPlan=q.personalPlan&&typeof q.personalPlan==='object'?q.personalPlan:{active:true,dailyMinutes:5,weeklyDays:3,newAyahs:1,targetSurahs:['ikhlas','falaq','nas']};q.personalPlan.targetSurahs=Array.isArray(q.personalPlan.targetSurahs)?q.personalPlan.targetSurahs.filter(x=>IDS.includes(x)):['ikhlas'];return q.personalPlan}
+function setPreset(k){const p=plan();if(k==='calm')Object.assign(p,{active:true,dailyMinutes:5,weeklyDays:3,newAyahs:1});if(k==='balanced')Object.assign(p,{active:true,dailyMinutes:10,weeklyDays:5,newAyahs:1});if(k==='intensive')Object.assign(p,{active:true,dailyMinutes:15,weeklyDays:7,newAyahs:2});DEEN_QURAN.setGoal?.('dailyMinutes',p.dailyMinutes);DEEN_QURAN.setGoal?.('weeklyDays',p.weeklyDays);DEEN_QURAN.setGoal?.('dailyAyahs',p.newAyahs);DEEN_QURAN.persistState?.();redraw();return p}
+function nextNew(){const q=DEEN_QURAN.ensureState(),p=plan();for(const id of p.targetSurahs){const s=q.progress?.surahs?.[id];for(const [n,a] of Object.entries(s?.ayahs||{}))if(!a.completedAt&&DEEN_QURAN_CONTENT?.getAyah?.(id,Number(n)))return{kind:'new',id,n:Number(n),title:id+' · Ayet '+n}}return null}
+function today(){const p=plan(),due=DEEN_QURAN_SRS?.dueItems?.(true)||[],tasks=[];if(due.length)tasks.push({kind:'review',count:due.length,title:due.length+' tekrar bekliyor'});const n=nextNew();if(n)tasks.push(n);tasks.push({kind:'words',title:'Sık Kur’an kelimelerinden kısa tekrar'});return{minutes:p.dailyMinutes,weeklyDays:p.weeklyDays,newAyahs:p.newAyahs,tasks:tasks.slice(0,3)}}

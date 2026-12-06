@@ -1,3 +1,29 @@
+      review_notes:Array.isArray(v.review_notes)?v.review_notes.map(x=>trim(x)).filter(Boolean):[]
+    };
+  }
+  function blankAyah(id,n){
+    const meta=SURAH_META[id];
+    return {
+      schema_version:SCHEMA_VERSION,
+      surah_id:id,
+      surah_number:meta.number,
+      surah_name:meta.name,
+      ayah_number:Number(n),
+      arabic:{
+        text:null,
+        source:blankSource(),
+        verification_status:'needs_review'
+      },
+      translation:{
+        language:'tr',
+        text:null,
+        source:blankSource(),
+        verification_status:'needs_review'
+      },
+      recitation:{
+        audio_url:null,
+        qari:null,
+        riwayah:null,
         source:blankSource(),
         verification_status:'needs_review',
         rights_status:'unknown'
@@ -1022,24 +1048,3 @@
       if(mount){
         mount.innerHTML=
           '<div class="deen-mem-done"><strong>İhlâs ezberi tamamlandı</strong>'+
-          '<span>Dört ayetin tamamı 5/5 kademesini geçti. Sure artık ezberlendi statüsünde; 9/14 tekrar motoru geldiğinde hafıza gücü zaman içinde yeniden ölçülecek.</span></div>'+
-          '<button class="deen-mem-btn full" type="button" onclick="DEEN_QURAN_MEM.open(1)">EZBERİ GÖZDEN GEÇİR</button>';
-      }
-      return {memorized:true,nextAyah:null};
-    }
-
-    const current=currentLevel(session.ayah);
-    if(current<MAX_LEVEL){
-      session.targetLevel=current+1;
-      session.revealed=false;
-      redraw();
-      return {memorized:false,nextAyah:session.ayah,nextLevel:session.targetLevel};
-    }
-
-    const next=nextPending(session.ayah);
-    if(next){
-      session={ayah:next,targetLevel:targetFor(next),revealed:false};
-      q.profile.currentAyah=next;
-      q.progress.surahs.ikhlas.currentAyah=next;
-      DEEN_QURAN.persistState?.();
-      redraw();

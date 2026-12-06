@@ -1,3 +1,8 @@
+.v860-choice.option:not(:disabled):active{transform:scale(.985)}
+.v860-choice-num{position:absolute;left:11px;top:50%;transform:translateY(-50%);width:28px;height:28px;border-radius:10px;display:grid;place-items:center;border:1px solid rgba(98,207,183,.24);background:rgba(18,67,68,.76);color:#a8ead6;font:950 9px/1 Inter,system-ui,sans-serif}
+.v860-choice-arrow{position:absolute;right:14px;top:50%;transform:translateY(-50%);color:#587d83;font:900 15px/1 Inter,system-ui,sans-serif}
+.v860-choice.option.correct{border-color:#79dfc0!important;background:linear-gradient(180deg,rgba(18,77,65,.98),rgba(8,48,43,.99))!important;animation:v860Good 420ms cubic-bezier(.2,.75,.25,1)}
+.v860-choice.option.wrong{border-color:#d88695!important;background:linear-gradient(180deg,rgba(76,40,49,.98),rgba(46,27,34,.99))!important;animation:v860Wrong 300ms ease}
 .v860-list.resolved .v860-choice.option:not(.correct):not(.wrong){opacity:.5}
 .v860-hear-first{margin:8px 0 2px;text-align:center;color:#6e8c91;font:850 7px/1 Inter,system-ui,sans-serif;letter-spacing:.6px}
 @keyframes v860Wave{0%{height:8px}50%{height:28px}100%{height:14px}}
@@ -449,13 +454,3 @@
    question_tr:'Bir kişi haksız yere suçlandığında bağırmak yerine sakin ve adil konuşuyor. Burada hangi iki özellik birlikte öne çıkıyor?',
    options_tr:['Sakinlik ve adalet','Öfke ve acelecilik','Gösteriş ve rekabet','Umursamazlık ve kabalık'],
    correct_answer:'Sakinlik ve adalet',
-   explanation_tr:'Bölümde aynı durum, tepkiyi kontrol etme ve adil davranma örneği olarak kullanılıyor.',
-   source_reference:'DEEN U01-S04 mevcut içerik',source_evidence_note:'U01-S04-016 içindeki örneği hızlı seçim formatında yeniden ölçer.',source_urls:[],
-   terminology_note:'Mevcut davranış örneğini farklı biçimde ölçer; yeni hüküm eklemez.'
-  },
-  {
-   id:'DEEN-U01-S04-022',stage_id:TARGET,unit_id:'U01',type:'fill_blank',question_type:'fill_blank',activity_type:'fill_blank',difficulty:2,
-   topic:'Saygılı iletişim',concept_id:'u01-values-in-action',
-   question_tr:'Yanlış bir bilgiyi karşıdaki kişiyi küçümsemeden düzeltmek, iletişimde ___ değerini öne çıkarır.',
-   options_tr:['saygı','kabalık','alay','umursamazlık'],fill_choices:['saygı','kabalık','alay','umursamazlık'],correct_answer:'saygı',
-   explanation_tr:'Ünitedeki Selin örneğinde yanlış bilgiyi düzeltirken küçümsememek saygılı bir tutum olarak ele alınıyor.',

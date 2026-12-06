@@ -1,3 +1,33 @@
+    const done=()=>{
+      if(consumed) return; consumed=true;
+      try{DEENFeel.end('ceremony')}catch(_){ }
+      dialog.close(); dialog.remove(); after(); finish();
+    };
+    celebrationFinish=done;
+    const card=dialog.querySelector('.v623-card');
+    const openBtn=dialog.querySelector('#v623Open');
+    const continueBtn=dialog.querySelector('#v623Continue');
+    const openChest=()=>{
+      if(opened) return; opened=true;
+      card.classList.remove('v623-closed'); card.classList.add('v623-opened');
+      try{sound?.('unlock')}catch(_){ }
+      if(!motionOff()){
+        try{DEENFeel.particles(dialog.querySelector('.v623-chest-wrap'),6,'ceremony','gold',820)}catch(_){ }
+      }
+      setTimeout(()=>{ try{sound?.(gold?'gold':(isUnit?'unit':'section'))}catch(_){ } }, motionOff()?10:360);
+      setTimeout(()=>{
+        openBtn.hidden=true; continueBtn.hidden=false; continueBtn.focus();
+      }, motionOff()?0:420);
+      state.v623ChestHistory.push({at:Date.now(),type:e.type,id:isUnit?e.unit:('S'+e.section)}); saveState();
+    };
+    openBtn.onclick=openChest;
+    continueBtn.onclick=done;
+    dialog.oncancel=(ev)=>{ev.preventDefault(); if(!opened) openChest(); else done();};
+    if(motionOff()) openChest();
+  };
+
+  let v623ResultCtx=null;
+  document.addEventListener('deen:lesson-result-before',event=>{
     const active=event?.detail?.session;
     const stageId=active?.stage?.id||null;
     v623ResultCtx={stageId,wasDone:!!(stageId&&state.completed.includes(stageId)),session:active};
@@ -410,11 +440,3 @@
 
   const PHASES={
     learn:[
-      {key:'recognize',title:'Tanı',goal:'Temel kavramı güvenli biçimde tanı.',types:['multiple_choice','true_false','card_grid'],cog:['recognition'],dif:['easy'],target:5,accent:'#65e0ca'},
-      {key:'distinguish',title:'Ayırt Et',goal:'Benzer kavramlar arasındaki farkı seç.',types:['matching','missing_item','fill_blank','multiple_choice','true_false'],cog:['recognition','recall'],dif:['easy','medium'],target:5,accent:'#76dfcd'},
-      {key:'retrieve',title:'İlk Hatırlama',goal:'İpucu azaldığında temel bilgiyi geri çağır.',types:['fill_blank','progressive_recall','missing_item','multiple_choice'],cog:['recall','recognition'],dif:['easy','medium'],target:5,accent:'#d8c77e'}
-    ],
-    understand:[
-      {key:'connect',title:'Bağ Kur',goal:'Kavramları doğru anlam ve örneklerle bağla.',types:['matching','multiple_choice','missing_item','true_false'],cog:['recognition','recall'],dif:['easy','medium'],target:5,accent:'#8aabff'},
-      {key:'compare',title:'Karşılaştır',goal:'Yakın kavramları birbirinden ayır.',types:['matching','fill_blank','missing_item','true_false','multiple_choice'],cog:['recognition','recall'],dif:['easy','medium'],target:5,accent:'#9c91f2'},
-      {key:'explain',title:'Nedenini Anla',goal:'Sadece cevabı değil, arkasındaki ilkeyi de kavra.',types:['fill_blank','error_spotting','scenario','multiple_choice'],cog:['recall','application'],dif:['medium','easy'],target:5,accent:'#c59ee6'},

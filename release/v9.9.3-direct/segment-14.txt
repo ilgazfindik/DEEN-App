@@ -1,3 +1,29 @@
+    officialSource:SHAHADA_MEDIA.sourcePage,
+    youtubeSource:SHAHADA_MEDIA.youtubePage
+  };
+
+  try{updateUI()}catch(e){}
+})();
+</script>
+
+
+<script id="deen-v570-release-hardening">
+/* DEEN v5.7.0 RC
+   Release hardening only. No Learning Path redesign and no religious-content edits. */
+(() => {
+  window.DEEN_RELEASE_VERSION='6.0.0-section3';
+
+  const PRIMARY_KEY='deen_v4_1_state';
+  const LAST_GOOD_KEY='deen_v57_last_good_state';
+  const BEFORE_IMPORT_KEY='deen_v57_before_import';
+  const MAX_BACKUP_BYTES=2_000_000;
+  // New units (U16-U30, assets/learn/units-plus.js) register after the boot-time sanitize; their progress is kept too.
+  const baseStageIds=new Set(STAGES.map(s=>s.id)),PLUS_STAGE_ID=/^U(?:1[6-9]|2[0-9]|30)-S0[1-7]$/;
+  const validStageIds={has:id=>baseStageIds.has(id)||PLUS_STAGE_ID.test(id)};
+  // Question packs (e.g. the U01 pilot) register after this layer and after the boot-time sanitize,
+  // so a snapshot Set would silently wipe their mistakes and spaced-review history on every save.
+  const QUESTION_ID_PATTERN=/^DEEN-U(?:0[1-9]|1[0-9]|2[0-9]|30)-S\d{2}-[A-Z0-9-]{1,24}$/;
+  let questionIdCache=null,questionIdCount=-1;
   const validQuestionIds={has(id){
     if(QUESTION_ID_PATTERN.test(id))return true;
     if(questionIdCount!==QUESTIONS.length){questionIdCache=new Set(QUESTIONS.map(q=>q.id));questionIdCount=QUESTIONS.length}
@@ -595,21 +621,3 @@
       kicker.id = 'mlResultKicker';
       const anchor = document.getElementById('resultTitle');
       if(anchor && anchor.parentNode) anchor.parentNode.insertBefore(kicker, anchor);
-    }
-    kicker.className = 'ml-result-kicker' + (stageCompletedNow ? ' gold' : (passed ? '' : ' bad'));
-    kicker.textContent = stageCompletedNow ? 'AŞAMA USTALIĞI' : (passed ? `DERS ${session.lessonNo}/${session.lessonTotal} GEÇİLDİ` : `DERS ${session.lessonNo}/${session.lessonTotal} TEKRAR`);
-
-    const resultText = document.getElementById('resultText') || document.getElementById('resultSubtitle');
-    if(resultText){
-      if(stageCompletedNow) resultText.textContent = 'Harika! Bu aşamadaki tüm dersler tamamlandı. Sıradaki aşama şimdi açıldı.';
-      else if(passed) resultText.textContent = `Çok iyi. Şimdi bu aşamadaki ${session.lessonNo < session.lessonTotal ? 'sonraki derse' : 'son adıma'} geçebilirsin.`;
-      else resultText.textContent = 'Bu aşamayı açmak için bu dersi %70 veya üzeriyle tamamlaman gerekiyor.';
-    }
-
-    const btn = document.getElementById('resultContinueBtn');
-    if(stageCompletedNow){
-      btn.textContent = 'YOLCULUĞA DEVAM';
-      btn.onclick = function(){ window.finishLesson(); };
-    }else if(passed){
-      const nextNo = Math.min(session.lessonNo + 1, session.lessonTotal);
-      btn.textContent = session.lessonNo >= session.lessonTotal ? 'AŞAMAYI TAMAMLA' : 'SONRAKİ DERS';

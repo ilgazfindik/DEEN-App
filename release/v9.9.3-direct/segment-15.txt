@@ -1,3 +1,21 @@
+    }
+    kicker.className = 'ml-result-kicker' + (stageCompletedNow ? ' gold' : (passed ? '' : ' bad'));
+    kicker.textContent = stageCompletedNow ? 'AŞAMA USTALIĞI' : (passed ? `DERS ${session.lessonNo}/${session.lessonTotal} GEÇİLDİ` : `DERS ${session.lessonNo}/${session.lessonTotal} TEKRAR`);
+
+    const resultText = document.getElementById('resultText') || document.getElementById('resultSubtitle');
+    if(resultText){
+      if(stageCompletedNow) resultText.textContent = 'Harika! Bu aşamadaki tüm dersler tamamlandı. Sıradaki aşama şimdi açıldı.';
+      else if(passed) resultText.textContent = `Çok iyi. Şimdi bu aşamadaki ${session.lessonNo < session.lessonTotal ? 'sonraki derse' : 'son adıma'} geçebilirsin.`;
+      else resultText.textContent = 'Bu aşamayı açmak için bu dersi %70 veya üzeriyle tamamlaman gerekiyor.';
+    }
+
+    const btn = document.getElementById('resultContinueBtn');
+    if(stageCompletedNow){
+      btn.textContent = 'YOLCULUĞA DEVAM';
+      btn.onclick = function(){ window.finishLesson(); };
+    }else if(passed){
+      const nextNo = Math.min(session.lessonNo + 1, session.lessonTotal);
+      btn.textContent = session.lessonNo >= session.lessonTotal ? 'AŞAMAYI TAMAMLA' : 'SONRAKİ DERS';
       const stageIdCopy = stageId;
       btn.onclick = function(){ beginMultiLessonStage(stageIdCopy, nextNo, false); };
     }else{
@@ -569,33 +587,3 @@
         celebrate({type:'section_intro',section:2});
       }
     };
-    const done=()=>{
-      if(consumed) return; consumed=true;
-      try{DEENFeel.end('ceremony')}catch(_){ }
-      dialog.close(); dialog.remove(); after(); finish();
-    };
-    celebrationFinish=done;
-    const card=dialog.querySelector('.v623-card');
-    const openBtn=dialog.querySelector('#v623Open');
-    const continueBtn=dialog.querySelector('#v623Continue');
-    const openChest=()=>{
-      if(opened) return; opened=true;
-      card.classList.remove('v623-closed'); card.classList.add('v623-opened');
-      try{sound?.('unlock')}catch(_){ }
-      if(!motionOff()){
-        try{DEENFeel.particles(dialog.querySelector('.v623-chest-wrap'),6,'ceremony','gold',820)}catch(_){ }
-      }
-      setTimeout(()=>{ try{sound?.(gold?'gold':(isUnit?'unit':'section'))}catch(_){ } }, motionOff()?10:360);
-      setTimeout(()=>{
-        openBtn.hidden=true; continueBtn.hidden=false; continueBtn.focus();
-      }, motionOff()?0:420);
-      state.v623ChestHistory.push({at:Date.now(),type:e.type,id:isUnit?e.unit:('S'+e.section)}); saveState();
-    };
-    openBtn.onclick=openChest;
-    continueBtn.onclick=done;
-    dialog.oncancel=(ev)=>{ev.preventDefault(); if(!opened) openChest(); else done();};
-    if(motionOff()) openChest();
-  };
-
-  let v623ResultCtx=null;
-  document.addEventListener('deen:lesson-result-before',event=>{

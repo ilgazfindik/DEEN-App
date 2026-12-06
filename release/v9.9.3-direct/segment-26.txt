@@ -1,3 +1,13 @@
+   explanation_tr:'Bölümde aynı durum, tepkiyi kontrol etme ve adil davranma örneği olarak kullanılıyor.',
+   source_reference:'DEEN U01-S04 mevcut içerik',source_evidence_note:'U01-S04-016 içindeki örneği hızlı seçim formatında yeniden ölçer.',source_urls:[],
+   terminology_note:'Mevcut davranış örneğini farklı biçimde ölçer; yeni hüküm eklemez.'
+  },
+  {
+   id:'DEEN-U01-S04-022',stage_id:TARGET,unit_id:'U01',type:'fill_blank',question_type:'fill_blank',activity_type:'fill_blank',difficulty:2,
+   topic:'Saygılı iletişim',concept_id:'u01-values-in-action',
+   question_tr:'Yanlış bir bilgiyi karşıdaki kişiyi küçümsemeden düzeltmek, iletişimde ___ değerini öne çıkarır.',
+   options_tr:['saygı','kabalık','alay','umursamazlık'],fill_choices:['saygı','kabalık','alay','umursamazlık'],correct_answer:'saygı',
+   explanation_tr:'Ünitedeki Selin örneğinde yanlış bilgiyi düzeltirken küçümsememek saygılı bir tutum olarak ele alınıyor.',
    source_reference:'DEEN U01-S04 mevcut içerik',source_evidence_note:'U01-S04-014 içindeki örneği boşluk doldurma formatında yeniden ölçer.',source_urls:[],
    terminology_note:'Yeni bir dinî hüküm eklemez; mevcut davranış örneğini farklı formatta ölçer.'
   }
@@ -601,25 +611,3 @@
     'İslam sadece ibadet mekânlarında yaşanan kişisel bir gelenektir.'
    ],
    correct_answer:'İslam; iman, ibadet ve ahlakı birlikte ele alan bir yaşam anlayışıdır.'
-  },
-  'DEEN-U01-S06-005':{
-   options_tr:[
-    'Din; ibadet kadar dürüstlük ve saygı gibi günlük davranışlara da yansır.',
-    'Din yalnızca cami ve diğer ibadet mekânlarında yaşanır.',
-    'Günlük davranışların dinî hayatla doğrudan bir ilişkisi yoktur.',
-    'Dinin günlük hayattaki tek karşılığı belirli ibadetleri yapmaktır.'
-   ],
-   correct_answer:'Din; ibadet kadar dürüstlük ve saygı gibi günlük davranışlara da yansır.'
-  },
-  'DEEN-U01-S06-008':{
-   options_tr:[
-    'İman kalpteki inanç ve kabulle ilgilidir; söz bunun dışa vurumlarından biridir.',
-    'İman yalnızca doğru cümleleri söylemekle tamamlanan sözlü bir ifadedir.',
-    'İmanın kalple ilgisi yoktur; önemli olan yalnızca insanların duyduğu sözlerdir.',
-    'İman sadece belirli zamanlarda tekrar edilen sözlerden oluşan bir alışkanlıktır.'
-   ],
-   correct_answer:'İman kalpteki inanç ve kabulle ilgilidir; söz bunun dışa vurumlarından biridir.'
-  },
-  'DEEN-U01-S06-011':{
-   options_tr:[
-    'Allah’a bilinçli kulluk amacı taşıyan davranışlar.',

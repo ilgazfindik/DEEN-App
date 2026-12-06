@@ -1,3 +1,31 @@
+      const last=ctx.out[ctx.out.length-1];
+      const prev=ctx.out[ctx.out.length-2];
+      if(last?.activity_type===q.activity_type)f*=.40;
+      if(last?.activity_type===q.activity_type&&prev?.activity_type===q.activity_type)f*=.08;
+      if(last?.concept_id===q.concept_id)f*=.58;
+
+      // Replays should feel fresh, but weak/mistake questions can still return.
+      if(ctx.recent.has(q.id)){
+        f*=state.mistakes?.includes(q.id)?.72:.18;
+      }
+
+      return Math.max(.005, f);
+    },
+    pick(pool,slot,ctx){
+      let candidates=pool.filter(q=>!ctx.used.has(q.id));
+      if(!candidates.length)return null;
+
+      // Hard constraints are applied only when the pool can satisfy them.
+      if(slot.forceHard){
+        const hard=candidates.filter(q=>q.difficulty==='hard');
+        if(hard.length)candidates=hard;
+      }
+      if(slot.newType){
+        const freshType=candidates.filter(q=>!(ctx.typeCounts[q.activity_type]||0));
+        if(freshType.length)candidates=freshType;
+      }
+
+      // Never allow three identical interaction types consecutively when an alternative exists.
       const last=ctx.out[ctx.out.length-1],prev=ctx.out[ctx.out.length-2];
       if(last&&prev&&last.activity_type===prev.activity_type){
         const alternate=candidates.filter(q=>q.activity_type!==last.activity_type);
@@ -925,29 +953,3 @@
     online:()=>mediaOnline(),
     sync:()=>syncAsset(),
     isReady:()=>!audioBlocked(QUESTIONS.find(q=>q.asset_requirement==='audio_shahada_verified')),
-    officialSource:SHAHADA_MEDIA.sourcePage,
-    youtubeSource:SHAHADA_MEDIA.youtubePage
-  };
-
-  try{updateUI()}catch(e){}
-})();
-</script>
-
-
-<script id="deen-v570-release-hardening">
-/* DEEN v5.7.0 RC
-   Release hardening only. No Learning Path redesign and no religious-content edits. */
-(() => {
-  window.DEEN_RELEASE_VERSION='6.0.0-section3';
-
-  const PRIMARY_KEY='deen_v4_1_state';
-  const LAST_GOOD_KEY='deen_v57_last_good_state';
-  const BEFORE_IMPORT_KEY='deen_v57_before_import';
-  const MAX_BACKUP_BYTES=2_000_000;
-  // New units (U16-U30, assets/learn/units-plus.js) register after the boot-time sanitize; their progress is kept too.
-  const baseStageIds=new Set(STAGES.map(s=>s.id)),PLUS_STAGE_ID=/^U(?:1[6-9]|2[0-9]|30)-S0[1-7]$/;
-  const validStageIds={has:id=>baseStageIds.has(id)||PLUS_STAGE_ID.test(id)};
-  // Question packs (e.g. the U01 pilot) register after this layer and after the boot-time sanitize,
-  // so a snapshot Set would silently wipe their mistakes and spaced-review history on every save.
-  const QUESTION_ID_PATTERN=/^DEEN-U(?:0[1-9]|1[0-9]|2[0-9]|30)-S\d{2}-[A-Z0-9-]{1,24}$/;
-  let questionIdCache=null,questionIdCount=-1;

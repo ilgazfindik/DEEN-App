@@ -1,3 +1,24 @@
+          '<span>Dört ayetin tamamı 5/5 kademesini geçti. Sure artık ezberlendi statüsünde; 9/14 tekrar motoru geldiğinde hafıza gücü zaman içinde yeniden ölçülecek.</span></div>'+
+          '<button class="deen-mem-btn full" type="button" onclick="DEEN_QURAN_MEM.open(1)">EZBERİ GÖZDEN GEÇİR</button>';
+      }
+      return {memorized:true,nextAyah:null};
+    }
+
+    const current=currentLevel(session.ayah);
+    if(current<MAX_LEVEL){
+      session.targetLevel=current+1;
+      session.revealed=false;
+      redraw();
+      return {memorized:false,nextAyah:session.ayah,nextLevel:session.targetLevel};
+    }
+
+    const next=nextPending(session.ayah);
+    if(next){
+      session={ayah:next,targetLevel:targetFor(next),revealed:false};
+      q.profile.currentAyah=next;
+      q.progress.surahs.ikhlas.currentAyah=next;
+      DEEN_QURAN.persistState?.();
+      redraw();
       return {memorized:false,nextAyah:next,nextLevel:session.targetLevel};
     }
     redraw();
@@ -1085,28 +1106,3 @@
       if(current==='learning')return {ms:7*DAY,nextState:'strengthening',stability:7};
       if(current==='strengthening')return {ms:21*DAY,nextState:memory>=4?'solid':'strengthening',stability:21};
       const days=Math.min(90,Math.max(30,(s.stabilityDays||21)*1.9));
-      return {ms:days*DAY,nextState:'solid',stability:days};
-    }
-
-    if(current==='new')return {ms:DAY,nextState:'learning',stability:1};
-    if(current==='learning'){
-      const mature=streak>=1;
-      return {ms:(mature?3:1)*DAY,nextState:mature?'strengthening':'learning',stability:mature?3:1};
-    }
-    if(current==='strengthening'){
-      const canSolid=memory>=5&&streak>=2;
-      const days=canSolid?14:5;
-      return {ms:days*DAY,nextState:canSolid?'solid':'strengthening',stability:days};
-    }
-    const days=Math.min(60,Math.max(14,(s.stabilityDays||14)*1.6));
-    return {ms:days*DAY,nextState:'solid',stability:days};
-  }
-  function updateSurahStatus(id){
-    const q=qstate();
-    const surah=q.progress.surahs[id];
-    if(!surah)return;
-    const ayahs=Object.values(surah.ayahs||{});
-    const learned=ayahs.filter(a=>!!a.completedAt);
-    if(!learned.length)return;
-    if(learned.some(a=>a.nextReviewAt&&Date.parse(a.nextReviewAt)<=nowMs())){
-      surah.status='review_due';

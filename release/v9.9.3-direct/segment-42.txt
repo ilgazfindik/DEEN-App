@@ -1,3 +1,6 @@
+    if(m&&m.dataset.logoFixed!=='1'){m.innerHTML=EMAIL;m.dataset.logoFixed='1';}
+  }
+  // Avoid expensive whole-document observers during app startup.
   document.addEventListener('deen:navigated',()=>setTimeout(apply,0));
   document.addEventListener('click',()=>setTimeout(apply,0),true);
   setTimeout(apply,0);setTimeout(apply,100);setTimeout(apply,500);
@@ -67,12 +70,3 @@ window.DEEN_ONBOARDING_ANIMAL_HQ={
   width:100%!important;
   height:112px!important;
   background-repeat:no-repeat!important;
-  background-size:cover!important;
-  background-position:center!important;
-  image-rendering:auto!important;
-  z-index:0!important;
-  opacity:1!important;
-}
-#v998Onboarding[data-step="3"] .v998-animal:after{
-  content:""!important;
-  position:absolute!important;

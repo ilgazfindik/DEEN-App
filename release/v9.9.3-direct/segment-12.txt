@@ -1,3 +1,9 @@
+ }else{const n=Number(e.unit.slice(1));kicker='ÜNİTE '+n;title=U[n-1];body='<p>'+DESC[n-1]+'</p>'+metrics([['7','AŞAMA'],['100','SORULUK HAVUZ']]);button='YOLCULUĞA BAŞLA';after=()=>scrollToCurrent(e.unit)}
+ dialog.innerHTML=`<div class="lp-ceremony-inner"><div class="v5-wordmark">DEEN</div><div class="lp-ceremony-medal">${e.gold?'✦':'❖'}</div><div class="v5-kicker">${kicker}</div><h2 id="lpCeremonyTitle">${esc(title)}</h2>${body}<button class="v5-primary" id="lpCeremonyContinue">${button}</button><small>Öğren · Anla · Hatırla · Uygula</small></div>`;
+ $('phone').append(dialog);dialog.showModal();DEENFeel.polishCeremony(dialog,e);let consumed=false;const done=()=>{if(consumed)return;consumed=true;DEENFeel.end('ceremony');dialog.close();dialog.remove();after();finish()};celebrationFinish=done;dialog.querySelector('button').onclick=done;dialog.oncancel=ev=>{ev.preventDefault();done()};
+}
+
+/* Original UI-only synthesis. Religious pronunciation never passes through this engine. */
 const DEENSound=(()=>{
  let context=null,master=null,serial=0,variation=0,lastAt=-Infinity,lastKind='',unlocked=false;
  const groups=new Set(),voices=new Set(),stats={contexts:0,played:0,oscillators:0,maxVoices:0};
@@ -509,32 +515,3 @@ window.DEEN_GAMEPLAY_FEEL_VERSION='5.2.0';
       f/=1+tc*.48;
       f/=1+Math.max(0,cc-1)*.70;
       if(vc)f*=.20;
-
-      const last=ctx.out[ctx.out.length-1];
-      const prev=ctx.out[ctx.out.length-2];
-      if(last?.activity_type===q.activity_type)f*=.40;
-      if(last?.activity_type===q.activity_type&&prev?.activity_type===q.activity_type)f*=.08;
-      if(last?.concept_id===q.concept_id)f*=.58;
-
-      // Replays should feel fresh, but weak/mistake questions can still return.
-      if(ctx.recent.has(q.id)){
-        f*=state.mistakes?.includes(q.id)?.72:.18;
-      }
-
-      return Math.max(.005, f);
-    },
-    pick(pool,slot,ctx){
-      let candidates=pool.filter(q=>!ctx.used.has(q.id));
-      if(!candidates.length)return null;
-
-      // Hard constraints are applied only when the pool can satisfy them.
-      if(slot.forceHard){
-        const hard=candidates.filter(q=>q.difficulty==='hard');
-        if(hard.length)candidates=hard;
-      }
-      if(slot.newType){
-        const freshType=candidates.filter(q=>!(ctx.typeCounts[q.activity_type]||0));
-        if(freshType.length)candidates=freshType;
-      }
-
-      // Never allow three identical interaction types consecutively when an alternative exists.

@@ -313,6 +313,3 @@
     const m=root.querySelector('.v9912-authbtn.email .v9912-authico');
     if(g&&g.dataset.logoFixed!=='1'){g.innerHTML=GOOGLE;g.dataset.logoFixed='1';}
     if(a&&a.dataset.logoFixed!=='1'){a.innerHTML=APPLE;a.dataset.logoFixed='1';}
-    if(m&&m.dataset.logoFixed!=='1'){m.innerHTML=EMAIL;m.dataset.logoFixed='1';}
-  }
-  // Avoid expensive whole-document observers during app startup.

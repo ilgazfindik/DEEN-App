@@ -1,3 +1,7 @@
+function strengthOne(a){if(!a.completedAt)return null;const ss=SCORE[a.state]??15,ms=c(n(a.memorizationLevel)*20,0,100),ok=Math.max(0,n(a.correctRecalls)),bad=Math.max(0,n(a.wrongRecalls)),rs=ok+bad?ok/(ok+bad)*100:ss,st=c(n(a.srs?.stabilityDays)/30*100,0,100);let p=0,dr=Date.parse(a.nextReviewAt||'');if(Number.isFinite(dr)&&dr<Date.now())p=Math.min(40,10+(Date.now()-dr)/DAY*7);return c(ss*.35+ms*.30+rs*.20+st*.15-p,0,100)}
+function memory(){const v=ayahs().map(strengthOne).filter(x=>x!=null);return v.length?Math.round(v.reduce((a,b)=>a+b,0)/v.length):0}
+function monday(){const d=new Date(),x=(d.getDay()+6)%7;d.setHours(0,0,0,0);d.setDate(d.getDate()-x);return d}
+function week(){const a=activity(),m=monday(),labs=['Pzt','Sal','Çar','Per','Cum','Cmt','Paz'],out=[];for(let i=0;i<7;i++){const d=new Date(m);d.setDate(m.getDate()+i);const k=dk(d),r=a.days[k]||{};out.push({key:k,label:labs[i],active:n(r.actions)>0||n(r.seconds)>=30})}return out}
 function model(){const s=q(),a=activity(),k=today(),rows=ayahs(),w=week(),day=a.days[k]||{},g=s.goals||{},av=s.daily?.date===k?n(s.daily.ayahs):0,mv=Math.max(s.daily?.date===k?n(s.daily.minutes):0,Math.floor(n(day.seconds)/60)),wv=w.filter(x=>x.active).length,at=Math.max(1,n(g.dailyAyahs,1)),mt=Math.max(1,n(g.dailyMinutes,5)),wt=Math.max(1,n(g.weeklyDays,3)),mem=memory();return{learned:rows.filter(x=>x.completedAt).length,memorized:rows.filter(x=>x.completedAt&&x.state==='solid'&&n(x.memorizationLevel)>=5).length,due:due(),total:rows.length,strength:mem,strengthLabel:mem>=85?'Çok güçlü':mem>=65?'Güçlü':mem>=45?'Gelişiyor':mem>=25?'Yeni':'Başlangıç',week:w,goals:{ayahs:{value:av,target:at,pct:Math.round(c(av/at*100,0,100))},minutes:{value:mv,target:mt,pct:Math.round(c(mv/mt*100,0,100))},days:{value:wv,target:wt,pct:Math.round(c(wv/wt*100,0,100))}}}}
 const bar=(t,o,u)=>'<div class="deen-qprog-goal"><div class="deen-qprog-goal-top"><b>'+t+'</b><span>'+o.value+' / '+o.target+' '+u+'</span></div><div class="deen-qprog-bar"><i style="width:'+o.pct+'%"></i></div></div>';
 const chips=(g,vals,cur,s='')=>'<div class="deen-qprog-options">'+vals.map(v=>'<button class="deen-qprog-chip'+(v===cur?' on':'')+'" onclick="DEEN_QURAN_PROGRESS.setGoal(\''+g+'\','+v+')">'+v+s+'</button>').join('')+'</div>';
@@ -258,27 +262,3 @@ document.documentElement.dataset.deenQuranSixSurah='v10929';
     const invalid=[];
     for(const item of q.review.queue){
       const sid=String(item?.surahId||'');
-      const ayah=Number(item?.ayah);
-      if(!IDS.includes(sid)||!Number.isInteger(ayah)||ayah<1||ayah>COUNTS[sid]||!validDate(item?.dueAt)){
-        invalid.push(item);
-        continue;
-      }
-      const k=sid+':'+ayah;
-      const prev=best.get(k);
-      if(!prev||Date.parse(item.dueAt)<Date.parse(prev.dueAt))best.set(k,item);
-    }
-    q.review.queue=[...best.values()].sort((a,b)=>Date.parse(a.dueAt)-Date.parse(b.dueAt));
-    if(invalid.length)q.review.legacyQueue.push(...invalid);
-    const changed=before!==q.review.queue.length||invalid.length>0;
-    if(changed)DEEN_QURAN?.persistState?.();
-    return {changed,before,after:q.review.queue.length,invalid:invalid.length};
-  }
-
-  function audit(){
-    const q=qstate();
-    const checks={};
-    checks.schema=!!q&&Number(q.schemaVersion)===2&&Number(q.version)===2;
-    checks.currentSurah=!!q&&IDS.includes(q.profile?.currentSurah||q.currentSurah||'fatiha');
-    const sid=q?.profile?.currentSurah||q?.currentSurah||'fatiha';
-    const ayah=Number(q?.profile?.currentAyah||1);
-    checks.currentAyah=IDS.includes(sid)&&Number.isInteger(ayah)&&ayah>=1&&ayah<=COUNTS[sid];

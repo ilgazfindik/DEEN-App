@@ -320,5 +320,3 @@ function renderQuestion(){
    renderedOptions(q).forEach((opt,idx)=>{
      const b=document.createElement('button');b.className='option';b.type='button';
      const badge=document.createElement('span');badge.className='option-badge';badge.textContent=letters[idx]||String(idx+1);
-     const label=document.createElement('span');label.className='option-label';label.textContent=opt;
-     b.appendChild(badge);
