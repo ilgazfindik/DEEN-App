@@ -47,8 +47,20 @@
  function watch(){
   const host=document.getElementById('v5Return');
   if(host&&!obs){obs=new MutationObserver(schedule);obs.observe(host,{childList:true,subtree:true})}
+  // The 1.5 s check only matters while the Home card is on screen: off Home (lesson, Quran, profile ...) or in a
+  // background tab it would compute the Daily Journey status for nothing. Re-renders of the card still go through
+  // the observer, and refresh() still works everywhere.
+  // DEEN_DAILY_JOURNEY.status() is costly (it rebuilds the adaptive review plan), so between full checks every
+  // 15 s it runs only when something it depends on has changed: day, language, history, goal, progress, streak, XP.
+  if(document.hidden)return;
+  const card=host?.querySelector('.v680-nba');
+  if(!card||!card.getClientRects().length)return;
+  const s=app(),h=s?.history,sig=[new Date().toDateString(),lang(),h?.length,h?.[h.length-1]?.date,s?.dailyGoal,s?.completed?.length,s?.streakMeta?.currentStreak,s?.xp].join('|');
+  if(sig===lastSig&&++idle<10)return;
+  lastSig=sig;idle=0;
   try{inject()}catch(_){}
  }
+ let lastSig='',idle=0;
  const start=()=>setInterval(watch,1500);
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start,{once:true});else start();
  const st=document.createElement('style');
