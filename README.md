@@ -39,7 +39,7 @@ Emekliye ayrılan bloklar silinmedi; içerikleri neden kaldırıldıklarını an
 ```bash
 # 1. src/blocks/ altında bloğu düzenle (her derlemede tek bir yer!)
 node scripts/build-release.mjs            # segmentleri üretir
-node scripts/build-release-manifest.mjs   # index.html'deki hash'leri günceller
+node scripts/build-release-manifest.mjs   # index.html'deki hash'leri ve BUILD'i günceller
 # 2. Doğrula
 node scripts/build-release.mjs --check
 node scripts/build-release-manifest.mjs --check
@@ -48,8 +48,11 @@ node scripts/build-release-manifest.mjs --check
 Ayrıntılar ve tuzaklar (tek düzenleme kuralı, iki segmente yayılan bloklar, segment numarasına bakan testler):
 **`docs/gelistirme.md`**.
 
-`assets/` altındaki dosyalar doğrudan düzenlenir; açılışta yüklenenler değişirse `build-release-manifest.mjs`
-hash'lerini günceller.
+`assets/` altındaki dosyalar doğrudan düzenlenir. `assets/`, `release/` veya `sw.js` içinde **herhangi** bir değişiklikten
+sonra `build-release-manifest.mjs` çalıştırılmalı: hash'leri ve `const BUILD='<etiket>-<özet>'` değerini günceller.
+Çevrimdışı çalışan service worker `?v=<BUILD>` isteklerini kendi önbelleğinden verdiği için, BUILD değişmeden değişen bir
+dosya geri dönen kullanıcıya eski haliyle ulaşır ve uygulama açılmaz; `--check` bunu engeller. Etiket kısmı elle
+değiştirilebilir, 12 haneli özet betikten gelir. İki dalda BUILD satırı çakışırsa birini seçip betiği yeniden çalıştırın.
 
 ## Testler
 
