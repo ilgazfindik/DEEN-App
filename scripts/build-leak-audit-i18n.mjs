@@ -1,5 +1,5 @@
 // Builds the 2026-10 Turkish-leak translations for the Arabic and French UI layers from one source file.
-// AR: the deen-leak-audit-2026-10-ar block in src/blocks/ (registers only keys Arabic cannot translate yet).
+// AR: the deen-leak-audit-2026-10-ar block in src/features/dil/ (registers only keys Arabic cannot translate yet).
 // FR: a staging pack that fr/runtime-ui.js merges after its reviewed packs (existing keys always win).
 // DE: a staging pack that de/runtime-ui.js uses only when the German packs have no translation.
 // Run `node scripts/build-release.mjs` and `node scripts/build-release-manifest.mjs` afterwards.

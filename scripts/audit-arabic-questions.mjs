@@ -8,7 +8,7 @@ import { dirname } from 'node:path';
 import { engineBlockFile } from './lib/release-source.mjs';
 
 const root=resolve(dirname(fileURLToPath(import.meta.url)),'..');
-// The base bank is the first line of the engine block (src/blocks/, see scripts/lib/release-source.mjs).
+// The base bank is the first line of the engine block (src/features/cekirdek/, see scripts/lib/release-source.mjs).
 const engine=readFileSync(engineBlockFile(),'utf8').replace(/^\s+/,'');
 const assembled=engine.slice(0,engine.indexOf('\n'));
 const header='const QUESTIONS=';

@@ -1,7 +1,7 @@
 // Writes the retired-question list into the engine and makes every place that CHOOSES questions skip them.
 // Rendering and answering are deliberately untouched: a retired question that is still stored in a learner's saved lesson
 // plays like any other question (audioBlocked() would turn it into a "media unavailable" panel, so it is not used for this).
-// Edits src/blocks/ (the engine block and the lesson-composer blocks after it). Idempotent.
+// Edits src/features/ (the engine block and the lesson-composer blocks after it). Idempotent.
 // Run `node scripts/build-release.mjs` and `node scripts/build-release-manifest.mjs` afterwards.
 import { readFileSync, writeFileSync } from 'node:fs';
 import { blocks, engineBlockFile } from './lib/release-source.mjs';

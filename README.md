@@ -28,7 +28,7 @@ Segmentler elle düzenlenmez; `src/` içinden üretilir.
 | Yol | Ne |
 |---|---|
 | `src/shell.html` | Sayfa iskeleti; her blok için `@@SRC:NNNN@@` yer tutucusu |
-| `src/blocks/NNNN-<kimlik>.js` / `.css` | 368 blok, sayfadaki sırasıyla. Sonraki blok öncekini ezebilir. |
+| `src/features/<özellik>/NNNN-<kimlik>.js` / `.css` | 368 blok, 16 özellik klasöründe (`src/README.md`). NNNN sayfadaki sıradır; sonraki blok öncekini ezebilir. |
 | `src/build.json` | Blok listesi (sıra, etiket, id, dosya) |
 
 Hangi bloğun ne yaptığı: `docs/src-envanteri.md` (`node scripts/inventory-src.mjs` üretir).
@@ -37,7 +37,7 @@ Emekliye ayrılan bloklar silinmedi; içerikleri neden kaldırıldıklarını an
 ## Değişiklik yapma
 
 ```bash
-# 1. src/blocks/ altında blokları düzenle (birden çok blok tek derlemede olur)
+# 1. src/features/ altında blokları düzenle (birden çok blok tek derlemede olur)
 node scripts/build-release.mjs            # segmentleri üretir
 node scripts/build-release-manifest.mjs   # index.html'deki hash'leri günceller
 # 2. Doğrula

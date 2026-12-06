@@ -2,7 +2,7 @@
 // Segment numbers are an output detail of scripts/build-release.mjs and change whenever the HTML changes size,
 // so nothing outside the build and the loader should name a segment. Use these instead:
 //   releaseHtml()          the page the loader assembles from the committed segments
-//   blockText(id)          the source of the <script>/<style> block with that element id (src/blocks/...)
+//   blockText(id)          the source of the <script>/<style> block with that element id (src/features/<feature>/...)
 //   writeBlock(id, text)   replace a block's source; run build-release.mjs and build-release-manifest.mjs afterwards
 //   questionBank()         the base QUESTIONS array (first line of the engine block)
 import fs from 'node:fs';
@@ -22,7 +22,7 @@ export function blockFile(id) {
   if (hits.length !== 1) throw new Error(`src/build.json: expected one block with id ${JSON.stringify(id)}, found ${hits.length}`);
   return path.join(SRC, hits[0].file);
 }
-/** The block with this number (src/blocks/NNNN-...), for the few blocks that have no element id. */
+/** The block with this number (src/features/<feature>/NNNN-...), for the few blocks that have no element id. */
 export function blockFileByNumber(n) {
   const b = build().blocks[n - 1];
   if (!b || b.n !== n) throw new Error(`src/build.json has no block ${n}`);

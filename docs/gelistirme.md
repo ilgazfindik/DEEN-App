@@ -5,7 +5,7 @@ Faz 0–4 temizliği sırasında öğrenilen kurallar ve tuzaklar. Genel yapı i
 ## Bir bloğu değiştirmek
 
 ```bash
-# src/blocks/NNNN-<kimlik>.js|css dosyasını düzenle
+# src/features/<özellik>/NNNN-<kimlik>.js|css dosyasını düzenle
 node scripts/build-release.mjs
 node scripts/build-release-manifest.mjs
 node scripts/build-release.mjs --check && node scripts/build-release-manifest.mjs --check
@@ -34,8 +34,8 @@ Segment numaraları derlemenin bir çıktısıdır ve sayfa değiştikçe kayar.
 Tek istisna, "ilk" ya da "son" segmenti içeriğine bakmadan kullanan tarayıcı testleri
 (`segment-00`, `segment-66`): segment sayısı 67'de sabittir.
 
-Kaynağı değiştiren script'ler (`apply-retired-questions.mjs`, `build-leak-audit-i18n.mjs`) de `src/blocks/`
-dosyalarını yazar; ardından `build-release.mjs` ve `build-release-manifest.mjs` çalıştırılır.
+Kaynağı değiştiren script'ler (`apply-retired-questions.mjs`, `build-leak-audit-i18n.mjs`) de `src/features/`
+altındaki blok dosyalarını yazar; ardından `build-release.mjs` ve `build-release-manifest.mjs` çalıştırılır.
 
 ### Kural 2: segmentleri değiştiren her sürümde `BUILD`'i değiştir
 
@@ -58,7 +58,7 @@ Bloğu silme; içeriğini neden kaldırıldığını anlatan bir yorumla değiş
 
 Önce kanıtla:
 
-1. **Statik:** global adlarını (`window.X`, fonksiyon adları, `id`'ler, olay adları, `data-*`) `src/blocks`,
+1. **Statik:** global adlarını (`window.X`, fonksiyon adları, `id`'ler, olay adları, `data-*`) `src/features`,
    `assets/`, `index.html`, `sw.js`, `scripts/`, `.github/` içinde ara. Sonraki bir bloğun referansı yakalaması
    (`const BASE=window.X`) da kullanım sayılır.
 2. **Çalışma zamanı:** fonksiyonlara `console.debug` işareti koyup ilgili testleri çalıştır; hiç çalışmayanlar adaydır.

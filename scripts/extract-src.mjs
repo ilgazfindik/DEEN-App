@@ -1,5 +1,6 @@
 #!/usr/bin/env node
-// One-off (Phase 2): turn the release segments into source files.
+// One-off (Phase 2): turn the release segments into source files. Historical: it wrote src/blocks/; the blocks have
+// since moved to src/features/<feature>/ (same file names), so do not run it again without adapting it.
 // Joins release/v9.9.3-direct/segment-*.txt the way the loader does, then writes every <script> and <style> block's
 // content to src/blocks/<order>-<id>.js|css and the markup around them to src/shell.html (with a placeholder per
 // block). src/build.json keeps the block order, the file of each block and the current segment lengths, so

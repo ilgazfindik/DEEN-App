@@ -3,7 +3,7 @@
 //   node scripts/build-release.mjs           write release/v9.9.3-direct/segment-*.txt from src/
 //   node scripts/build-release.mjs --check   fail if the committed segments are not exactly what src/ builds (CI)
 // src/shell.html holds the document with one @@SRC:nnnn@@ placeholder per <script>/<style> block; src/build.json
-// lists, in order, which file under src/ fills each placeholder. The joined HTML is cut into the 67 segments the
+// lists, in order, which file under src/features/ fills each placeholder. The joined HTML is cut into the 67 segments the
 // loader in index.html expects.
 // The cuts depend only on the HTML (splitRelease in scripts/lib/release-format.mjs), so any edit anywhere in src/ builds the same way, in one step.
 // Segment numbers are therefore an output detail: scripts and tests read the source through
@@ -30,6 +30,19 @@ const html = shell.replace(/@@SRC:(\d{4})@@/g, (_, d) => {
   return fs.readFileSync(path.join(SRC, b.file), 'utf8');
 });
 if (seen.size !== build.blocks.length) throw new Error(`src/build.json lists ${build.blocks.length} blocks, the shell uses ${seen.size}`);
+
+// Every block lives in src/features/<feature>/NNNN-<name>.js|css (NNNN = its place on the page), and every file there
+// is a block: a stray or forgotten file is an error, not silently left out of the page.
+const listed = new Set(build.blocks.map((b) => b.file));
+for (const b of build.blocks) {
+  const m = b.file.match(/^features\/[a-z0-9-]+\/(\d{4})-[^/]+\.(js|css)$/);
+  if (!m || Number(m[1]) !== b.n || m[2] !== (b.tag === 'script' ? 'js' : 'css')) throw new Error(`src/build.json: block ${b.n} has an unexpected path ${b.file}`);
+}
+for (const dir of fs.readdirSync(path.join(SRC, 'features'))) {
+  for (const f of fs.readdirSync(path.join(SRC, 'features', dir))) {
+    if (!listed.has(`features/${dir}/${f}`)) throw new Error(`src/features/${dir}/${f} is not a block in src/build.json`);
+  }
+}
 
 const parts = splitRelease(html, SEGMENT_COUNT);
 if (joinSegments(parts) !== html) throw new Error('internal: the segments do not join back to the built HTML');
