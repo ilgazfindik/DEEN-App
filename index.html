@@ -249,7 +249,7 @@ html,body{margin:0;height:100%;background:#0b1430;color:#eef1ff;font-family:-app
 <script>
 (async()=>{
  const status=document.getElementById('status');
- const BUILD='9673xseamrepair';
+ const BUILD='9673xseamrepair-30d523da2a76';
  // Keep both locales available for safe in-app language changes.
  let SEGMENT_COUNT=67;
  const CONCURRENCY=6;
@@ -305,12 +305,11 @@ html,body{margin:0;height:100%;background:#0b1430;color:#eef1ff;font-family:-app
    // Names with a folder (e.g. 'design/home.css') live under ./assets/, the rest under ./assets/i18n/.
    const path=name.includes('/')?name:'i18n/'+name;
    const local='./assets/'+path+'?v='+BUILD;
-   const snapshot='5f2a9e62b572a1484410a9c57ac4d0de3411cd64';
-   // The offline worker answers any request carrying this release's ?v= from its own cache. If a file changed
-   // without a new release number, that copy no longer matches its hash; a second try under a throw-away
-   // version number goes to the network.
+   // The offline worker answers any request carrying this release's ?v= from its own cache. BUILD is derived from
+   // the file hashes (scripts/build-release-manifest.mjs), so that copy should match; if it does not, a second try
+   // under a throw-away version number goes to the network.
    const fresh='./assets/'+path+'?v='+BUILD+'-r'+Date.now();
-   const sources=[local,fresh,'https://raw.githubusercontent.com/ilgazfindik/DEEN-App/'+snapshot+'/assets/'+path];
+   const sources=[local,fresh];
    for(const source of sources){
      try{
        const text=await fetchText(source,12000),digest=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(text));
@@ -352,15 +351,13 @@ html,body{margin:0;height:100%;background:#0b1430;color:#eef1ff;font-family:-app
    const local='./release/v9.9.3-direct/'+name;
    const localKey=local+'?v='+BUILD;
 
-   // Exact-build cache is safe: a new release always has a new BUILD token.
+   // Exact-build cache is safe: BUILD is derived from the segment and asset hashes, so new files mean a new BUILD.
    const cached=await cachedSegment(cache,localKey,i);
    if(cached)return cached;
 
-   // Immutable source fallback: never mix 'main' revisions during a release.
-   // Both sources are checked against the exact same SHA-256 manifest.
-   const snapshot='5f2a9e62b572a1484410a9c57ac4d0de3411cd64';
-   const immutable='https://raw.githubusercontent.com/ilgazfindik/DEEN-App/'+snapshot+'/release/v9.9.3-direct/'+name;
-   const attempts=[{url:localKey,timeout:6500},{url:local+'?v='+BUILD+'&retry=1',timeout:6500},{url:immutable+'?build='+BUILD,timeout:12000}];
+   // The retry uses a throw-away version so it bypasses the offline worker's cache and goes to the network.
+   // Every attempt is checked against the same SHA-256 manifest.
+   const attempts=[{url:localKey,timeout:6500},{url:local+'?v='+BUILD+'-r'+Date.now(),timeout:9000},{url:local+'?v='+BUILD+'-r'+Date.now()+'b',timeout:12000}];
 
    let lastError=null;
    for(let n=0;n<attempts.length;n++){

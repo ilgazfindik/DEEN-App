@@ -4,10 +4,13 @@ on:
   pull_request:
     paths:
       - 'manifest.webmanifest'
-      - 'assets/icons/**'
+      - 'assets/**'
       - 'index.html'
+      - 'sw.js'
       - 'release/**'
       - 'scripts/test-pwa.mjs'
+      - 'scripts/build-release-manifest.mjs'
+      - 'scripts/test-sw-release-update.cjs'
       - '.github/workflows/pwa-check.yml'
   push:
     branches: [main]
@@ -28,3 +31,10 @@ jobs:
           node-version: '20'
       - name: Manifest, icons and head tags
         run: node scripts/test-pwa.mjs
+      - name: BUILD matches the release files
+        run: node scripts/build-release-manifest.mjs --check
+      - name: Offline worker registers and survives a release update
+        run: |
+          npm install --no-save --package-lock=false playwright@1.62.1
+          npx playwright install --with-deps chromium
+          node scripts/test-sw-release-update.cjs

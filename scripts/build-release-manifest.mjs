@@ -1,5 +1,5 @@
 // Exact content hashes are embedded in the loader so an old index cannot execute new segments.
-import {readFileSync,writeFileSync} from 'node:fs';
+import {readFileSync,writeFileSync,readdirSync} from 'node:fs';
 import {createHash} from 'node:crypto';
 import {fileURLToPath} from 'node:url';
 const root=fileURLToPath(new URL('../',import.meta.url));
@@ -10,8 +10,24 @@ const assets=Object.fromEntries(['locale.js','locale.css','content.js','content-
 // Locale game-UI scripts are pinned inline next to their language branch in the loader.
 const pinLocale=(text,lang)=>{const hash=createHash('sha256').update(readFileSync(root+'assets/i18n/'+lang+'/runtime-ui.js')).digest('hex');return text.replace(new RegExp("if\\(actual!=='[0-9a-f]{64}'\\)throw Error\\('"+lang.toUpperCase()+"_UI_INTEGRITY_FAILED'\\)"),"if(actual!=='"+hash+"')throw Error('"+lang.toUpperCase()+"_UI_INTEGRITY_FAILED')")};
 const built=pinLocale(pinLocale(source,'fr'),'de').replace(/\/\* DEEN_HASHES_START \*\/[\s\S]*?\/\* DEEN_HASHES_END \*\//,'/* DEEN_HASHES_START */'+JSON.stringify(hashes)+'/* DEEN_HASHES_END */').replace(/\/\* DEEN_ASSET_HASHES_START \*\/[\s\S]*?\/\* DEEN_ASSET_HASHES_END \*\//,'/* DEEN_ASSET_HASHES_START */'+JSON.stringify(assets)+'/* DEEN_ASSET_HASHES_END */');
+// Release id. The offline worker (sw.js) answers every request that carries ?v=<BUILD> from its cache, so a segment or
+// asset that changes under an unchanged BUILD reaches returning users as the old copy and fails its hash check. BUILD is
+// therefore '<label>-<digest>': the label is free text you may change by hand, the digest (12 hex) is written here from the
+// segments, every file under assets/ and sw.js. Any change to those files gives a new BUILD, so the old worker is retired.
+const sha=b=>createHash('sha256').update(b).digest('hex');
+const walk=dir=>readdirSync(root+dir,{withFileTypes:true}).filter(e=>!e.name.startsWith('.')).sort((a,b)=>a.name<b.name?-1:a.name>b.name?1:0).flatMap(e=>e.isDirectory()?walk(dir+'/'+e.name):[dir+'/'+e.name]);
+const tracked=[...walk('assets'),'sw.js'].map(rel=>[rel,sha(readFileSync(root+rel))]);
+const digest=sha(JSON.stringify({segments:hashes,files:tracked})).slice(0,12);
+const buildRe=/const BUILD='([A-Za-z0-9_-]+)';/;
+const buildMatch=source.match(buildRe);
+if(!buildMatch||source.split(buildMatch[0]).length!==2)throw Error("index.html must hold exactly one const BUILD='…';");
+const label=buildMatch[1].replace(/-[0-9a-f]{12}$/,'');
+const buildId=label+'-'+digest;
+if(!/^[a-zA-Z0-9_-]{8,80}$/.test(buildId))throw Error('BUILD "'+buildId+'" must be 8-80 letters, digits, - or _ (sw.js rejects anything else)');
+const final=built.replace(buildRe,"const BUILD='"+buildId+"';");
 if(process.argv.includes('--check')){
- if(source!==built){
+ if(source!==final){
+  if(source===built)throw Error('Release BUILD is stale: index.html has '+buildMatch[1]+', the files give '+buildId+'. A changed segment or asset needs a new BUILD, or returning users get the old copy from the offline worker. Run node scripts/build-release-manifest.mjs');
   const assetMatch=source.match(/\/\* DEEN_ASSET_HASHES_START \*\/([\s\S]*?)\/\* DEEN_ASSET_HASHES_END \*\//);
   const segMatch=source.match(/\/\* DEEN_HASHES_START \*\/([\s\S]*?)\/\* DEEN_HASHES_END \*\//);
   const priorAssets=assetMatch?JSON.parse(assetMatch[1]):{};
@@ -21,5 +37,5 @@ if(process.argv.includes('--check')){
   const changedLocales=['fr','de'].filter(lang=>pinLocale(source,lang)!==source);
   throw Error('Release hashes are stale: assets='+JSON.stringify(changedAssets)+', segments='+JSON.stringify(changedSegments)+', locales='+JSON.stringify(changedLocales)+'. Run node scripts/build-release-manifest.mjs');
  }
- console.log('PASS: 67 segment, '+Object.keys(assets).length+' startup asset and 2 locale UI hashes');
-}else writeFileSync(file,built);
+ console.log('PASS: 67 segment, '+Object.keys(assets).length+' startup asset and 2 locale UI hashes; BUILD '+buildId+' matches '+tracked.length+' files');
+}else{writeFileSync(file,final);console.log('BUILD '+buildId)}
