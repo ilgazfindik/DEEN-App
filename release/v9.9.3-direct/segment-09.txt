@@ -47,7 +47,7 @@ function loadState(){
 function saveState(){try{storageSet('deen_v4_1_state',JSON.stringify(state))}catch(e){}}
 /* Engine clean-up (Mimari): the first definitions of refillEnergy, updateUI, stageState, scrollToCurrent, finalUnlocked, renderSectionFinal, showSectionFinalResult, shuffle, startSmartReview, renderAudioPanel, showEnergy, rewardAd, togglePremium, resetPreview and mountV5 were removed. Later in this block each is assigned anew (NAME=function...) without keeping the old one, and an instrumented build showed the old bodies never ran (tr/en/ar; new, onboarded and premium learners; load and lesson flows). */
 function unitStages(u){return STAGES.filter(s=>s.unit===u)}
-function masteryFor(u){const arr=unitStages(u);return Math.round(arr.reduce((a,s)=>a+(state.stageScores[s.id]||0),0)/arr.length)}
+function masteryForBase(u){const arr=unitStages(u);return Math.round(arr.reduce((a,s)=>a+(state.stageScores[s.id]||0),0)/arr.length)}
 
 const FINAL_UNIT_QUOTAS={U01:3,U02:4,U03:4,U04:4,U05:5};
 const FINAL_ALLOWED_TYPES=new Set(['multiple_choice','true_false','fill_blank','matching','missing_item','scenario','error_spotting','progressive_recall','speed_review']);
@@ -60,12 +60,12 @@ function chooseSectionFinal(){const selected=[],used=new Set(),unitCounts={U01:0
 function finalPriorityIds(qs){const weak=finalWeakConceptCounts(),ids=new Set();for(const q of qs){if(state.mistakes.includes(q.id)||weak[q.concept_id]||(state.stageScores[q.stage_id]||100)<80)ids.add(q.id)}return ids}
 function setLessonStatus(finalMode){const el=document.getElementById('lessonStatus');if(!el)return;if(finalMode)el.innerHTML='🏆 <span>FINAL</span>';else el.innerHTML='ϟ <span id="lessonEnergy">'+(state.premium?'∞':state.energy)+'</span>'}
 function resetResultView(finalMode){DEENFeel.end('result');DEENFeel.end('return');document.getElementById('resultContinueBtn').disabled=false;const rv=document.getElementById('resultView');rv.classList.remove('show');rv.classList.toggle('final-mode',!!finalMode);document.getElementById('resultTitle').textContent=finalMode?'Temeller Ustalığı':'Ders tamamlandı';document.getElementById('resultSubtitle').textContent=finalMode?'Kısım 1 final sonucu':'Öğrenme doğruluğu';document.getElementById('resultContinueBtn').textContent='YOLCULUĞA DEVAM';document.getElementById('resultContinueBtn').onclick=finishLesson;document.getElementById('resultPct').style.color='';document.getElementById('resultMedal').style.borderColor='';document.getElementById('resultMedal').style.color=''}
-function startSectionFinal(){if(window.DEEN_APP_LOCALE?.get?.()==='ar')return window.DEEN_ARABIC_UI?.pending?.();if(!finalUnlocked())return;const qs=chooseSectionFinal();if(qs.length!==20){alert('Final soru havuzu hazırlanamadı.');return}session={stage:{id:'SECTION1-FINAL',title:'Temeller Ustalığı',xp:260,energy:0},final:true,questions:qs,index:0,correct:0,combo:0,bestCombo:0,responses:[],priorityIds:finalPriorityIds(qs)};document.getElementById('lesson').classList.add('active');document.getElementById('quizView').style.display='flex';resetResultView(true);setLessonStatus(true);renderQuestion()}
+function startSectionFinalBase(){if(window.DEEN_APP_LOCALE?.get?.()==='ar')return window.DEEN_ARABIC_UI?.pending?.();if(!finalUnlocked())return;const qs=chooseSectionFinal();if(qs.length!==20){alert('Final soru havuzu hazırlanamadı.');return}session={stage:{id:'SECTION1-FINAL',title:'Temeller Ustalığı',xp:260,energy:0},final:true,questions:qs,index:0,correct:0,combo:0,bestCombo:0,responses:[],priorityIds:finalPriorityIds(qs)};document.getElementById('lesson').classList.add('active');document.getElementById('quizView').style.display='flex';resetResultView(true);setLessonStatus(true);renderQuestion()}
 function finalUnitBreakdown(){const stats={};for(const u of Object.keys(FINAL_UNIT_QUOTAS))stats[u]={correct:0,total:0};for(const r of session.responses){if(stats[r.unit]){stats[r.unit].total++;if(r.correct)stats[r.unit].correct++}}return stats}
 function topWrongTopics(){const c={};for(const r of session.responses){if(!r.correct)c[r.topic]=(c[r.topic]||0)+1}return Object.entries(c).sort((a,b)=>b[1]-a[1]).slice(0,2).map(x=>x[0])}
 
 function poolFor(id){return QUESTIONS.filter(q=>q.stage_id===id)}
-function startStage(id){
+function startStageBase(id){
  const arabic=window.DEEN_APP_LOCALE?.get?.()==='ar';
  const pilot=window.DEEN_ARABIC_PILOT;
  if(arabic&&!pilot?.canStart?.(id))return pilot?.notice?.(id)||window.DEEN_ARABIC_UI?.pending?.();
@@ -235,7 +235,7 @@ function installLessonScrollSupport(){
  sc.addEventListener('pointercancel',stopDrag);
 }
 
-function renderQuestion(){
+function renderQuestionBase(){
  installLessonScrollSupport();
  resetLessonScroll();
  matchState=null;currentChoiceSelection=null;

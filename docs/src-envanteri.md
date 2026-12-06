@@ -22,7 +22,7 @@ Toplam 368 blok (194 script, 174 stil). Özellik klasörleri (`src/features/`): 
 | 12 | style | `deen-v625-living-path-css` | 4.9 | 625 | yol | V6.2.5 — Living Learning Path. Geometry is intentionally untouched; all motion is paint/overlay only. |  |
 | 13 | style | `deen-v630-five-stage-css` | 3.7 | 630 | yol | V6.3.0 — five visible stages per unit. Existing question bank stays untouched. |  |
 | 14 | style | `deen-v631-pedagogy-css` | 2.8 | 631 | ders | V6.3.1 — pedagogical sequencing. No macro-path geometry changes. |  |
-| 15 | script | `(kimliksiz)` | 151.3 |  | cekirdek | veri: src/data/questions.json · Immutable source snapshot for full-bank validation before legacy runtime rewrites. |  |
+| 15 | script | `(kimliksiz)` | 151.1 |  | cekirdek | veri: src/data/questions.json · Immutable source snapshot for full-bank validation before legacy runtime rewrites. |  |
 | 16 | script | `deen-gameplay-feel-520-js` | 7.3 |  | ders | DEEN v5.2.0 — additive gameplay-feel layer. No question data or Learn layout mutation. |  |
 | 17 | script | `deen-v530-adaptive-lesson-composer` | 14.5 | 530 | ders | DEEN v5.3.0 Adaptive Lesson Composer. Visual theme, question data, sound/game-feel and final selectors are preserved. |  |
 | 18 | script | `deen-v540-retention-js` | 16.4 | 540 | seri-odul | DEEN v5.4.0 Deterministic retention/reward loop: - varied daily missions - all-missions bonus - weekly 5-day rhythm - streak milestone rewar |  |
