@@ -328,6 +328,3 @@ function renderQuestion(){
      b.appendChild(label);
      b.onclick=()=>{if(document.getElementById('feedback').classList.contains('show'))return;wrap.querySelectorAll('.option').forEach(x=>x.classList.remove('selected'));b.classList.add('selected');currentChoiceSelection={value:opt,button:b};cta.disabled=false;cta.textContent='Kontrol Et'};
      wrap.appendChild(b);
-   });
-   area.appendChild(wrap);
-   const cta=document.createElement('button');cta.className='template-action';cta.type='button';cta.disabled=true

@@ -1,3 +1,5 @@
+@keyframes v624HeartBurst{0%{transform:scale(1)}30%{transform:scale(1.35)}100%{transform:scale(1)}}
+.v624-energy-modal{position:relative;overflow:hidden}.v624-energy-modal:before{content:"";position:absolute;inset:-70px -60px auto;height:170px;background:radial-gradient(circle,rgba(255,123,111,.13),transparent 64%);pointer-events:none}.v624-energy-icon{width:72px;height:72px;margin:0 auto 10px;border-radius:23px;display:grid;place-items:center;border:1px solid rgba(255,137,122,.24);background:radial-gradient(circle at 38% 28%,rgba(255,181,154,.22),transparent 42%),linear-gradient(180deg,#3a2020,#15252c);font-size:35px;box-shadow:0 18px 38px rgba(0,0,0,.22)}
 .v624-energy-modal h3{text-align:center;margin:4px 0 6px;color:#fff3ed;font-size:21px}.v624-energy-modal>p{text-align:center;color:#b7c9cc;font-size:12px;line-height:1.45;margin:0 auto 12px;max-width:290px}.v624-heart-row{display:flex;justify-content:center;gap:7px;margin:10px 0 14px}.v624-heart-row span{font-size:22px;color:#405861;filter:none}.v624-heart-row span.on{color:#ff8e7f;filter:drop-shadow(0 0 8px rgba(255,128,113,.24))}
 .v624-energy-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0 12px}.v624-energy-stats div{padding:10px 6px;border-radius:14px;border:1px solid #2d4c55;background:#0a222b;text-align:center}.v624-energy-stats strong{display:block;color:#f4faf8;font-size:14px}.v624-energy-stats span{display:block;color:#8ba5aa;font-size:8px;letter-spacing:.7px;margin-top:3px}.v624-energy-tip{margin:10px 0 12px;padding:10px 11px;border-radius:13px;border:1px solid rgba(255,215,130,.16);background:rgba(64,45,18,.22);color:#ddceb0;font-size:10px;line-height:1.42}.v624-energy-actions{display:grid;gap:8px}.v624-energy-actions button{margin:0!important}.v624-energy-actions .primary-energy{background:linear-gradient(180deg,#ff9f78,#e66c65);box-shadow:0 4px 0 #944844;color:#fff}.v624-energy-actions .premium-energy{background:linear-gradient(180deg,#ffde82,#dba63e);box-shadow:0 4px 0 #8a6827;color:#2d2208}.v624-energy-actions .wait-energy{background:#0d2a34;border:1px solid #31505a;color:#b9d0d1;box-shadow:none}
 #resultView.v624-premium-result{padding-top:24px}.v624-result-topline{display:flex;justify-content:center;margin-bottom:8px}.v624-result-badge{display:inline-flex;align-items:center;gap:6px;padding:6px 11px;border-radius:999px;border:1px solid rgba(115,228,211,.23);background:rgba(7,29,36,.62);color:#a8f3e7;font-size:9px;font-weight:900;letter-spacing:.9px;text-transform:uppercase}.v624-result-badge.gold{border-color:rgba(240,213,132,.34);color:#f2dfad}.v624-result-badge.retry{border-color:rgba(255,139,119,.28);color:#ffc0af}
@@ -386,14 +388,3 @@
       {key:'listen_retrieve',title:'Dinle ve Hatırla',goal:'Dinledikten sonra ifadeyi ve anlamını geri çağır.',types:['listening_meaning','listening_select','fill_blank','multiple_choice'],cog:['recall','application'],dif:['medium','hard'],target:4,accent:'#dfc979',audio:true}
     ],
     mastery:[
-      {key:'mastery',title:'Ünite Challenge',goal:'Ünitenin temel kavramlarını farklı soru biçimleriyle ustalık seviyesinde kullan.',types:['scenario','error_spotting','progressive_recall','multiple_choice','matching','fill_blank','true_false','build_sequence'],cog:['application','recall','recognition'],dif:['hard','medium','easy'],target:10,accent:'#e8cf78',adaptive:true,challenge:true}
-    ]
-  };
-
-  function clone(x){try{return JSON.parse(JSON.stringify(x))}catch(e){return x}}
-  function defById(id){return window.DEEN_FIVE_STAGE?.all?.().find(d=>d.id===id)||null}
-  function mutableMeta(d){
-    state.macroStageMeta=state.macroStageMeta&&typeof state.macroStageMeta==='object'?state.macroStageMeta:{};
-    const raw=state.macroStageMeta[d.id]||{};
-    raw.completedLessons=Math.max(0,Math.min(d.lessons,Number(raw.completedLessons)||0));
-    raw.lessonScores=raw.lessonScores&&typeof raw.lessonScores==='object'?raw.lessonScores:{};

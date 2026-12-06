@@ -1,3 +1,52 @@
+     return out;
+   };
+   guardedCeremony.__deen9953=true;
+   guardedCeremony.__deen9953Original=LEGACY_CEREMONY;
+   window.ceremony=guardedCeremony;
+   try{ceremony=guardedCeremony}catch(_){}
+ }
+
+ if(typeof LEGACY_SECTION_RESULT==='function'){
+   const guardedSectionResult=function(...args){
+     let activeSession=null;
+     try{activeSession=session||null}catch(_){}
+     dispatch('deen:section-result-before',{session:activeSession});
+     const out=LEGACY_SECTION_RESULT.apply(this,args);
+     sectionResults++;
+     dispatch('deen:section-result',{session:activeSession,count:sectionResults});
+     return out;
+   };
+   guardedSectionResult.__deen9953=true;
+   guardedSectionResult.__deen9953Original=LEGACY_SECTION_RESULT;
+   window.showSectionFinalResult=guardedSectionResult;
+   try{showSectionFinalResult=guardedSectionResult}catch(_){}
+ }
+
+
+ if(typeof LEGACY_SAVE_STATE==='function'){
+   const guardedSaveState=function(...args){
+     dispatch('deen:state-saving',{count:stateSaves+1});
+     const out=LEGACY_SAVE_STATE.apply(this,args);
+     stateSaves++;
+     dispatch('deen:state-saved',{count:stateSaves,result:out});
+     return out;
+   };
+   guardedSaveState.__deen9953=true;
+   guardedSaveState.__deen9953Original=LEGACY_SAVE_STATE;
+   window.saveState=guardedSaveState;
+   try{saveState=guardedSaveState}catch(_){}
+ }
+
+ if(typeof LEGACY_COMMIT==='function'){
+   const guardedCommit=function(...args){
+     let activeSession=null;
+     try{activeSession=session||null}catch(_){}
+     dispatch('deen:commit-before',{session:activeSession,args});
+     const out=LEGACY_COMMIT.apply(this,args);
+     commits++;
+     dispatch('deen:committed',{session:activeSession,args,result:out,count:commits});
+     return out;
+   };
    guardedCommit.__deen9953=true;
    guardedCommit.__deen9953Original=LEGACY_COMMIT;
    window.commit=guardedCommit;
@@ -1163,50 +1212,3 @@ if(typeof LEGACY_RENDER==='function'){
 }
 @keyframes deen9102Leave{
   from{opacity:1;transform:translate3d(-50%,-50%,0) scale(1)}
-  to{opacity:0;transform:translate3d(-50%,-42%,0) scale(.98)}
-}
-@media(max-width:420px){
-  #deenAuthoritativeCombo .deen9102-animal{
-    width:min(78%,300px)!important;
-    max-height:56%!important;
-  }
-}
-@media(prefers-reduced-motion:reduce){
-  #deenAuthoritativeCombo .deen9102-animal,
-  #deenAuthoritativeCombo.closing .deen9102-animal{
-    animation-duration:.01ms!important;
-  }
-}
-</style>
-<script id="deen-v9102-authoritative-combo-js">/* deen-v9102-authoritative-combo-js: retired in Faz 3. The combo is drawn only by deen-v9103-direct-combo-js (#216), whose flags made every
-   function here return at once; measured over 115 tests, nothing here showed a combo. What remained ran at load or on
-   each question: an unused image preload and clean-up of overlays nothing creates any more. The tag stays because
-   validateRelease in index.html expects this id. */
-</script>
-
-<!-- DEEN v9.10.9 — 3-correct / 5-correct per-companion asset tiers -->
-<!-- deen-v9293-live-combo-source-fix: active 9103 renderer, lion + cat WebP only -->
-<style id="deen-v9106-combo-tier-marker"></style>
-<!-- DEEN v9.10.5 — Complete lion source asset + cache refresh -->
-<style id="deen-v9105-lion-asset-fix-marker"></style>
-<!-- DEEN v9.10.4 — User-supplied high-quality lion combo source -->
-<style id="deen-v9104-lion-hires-marker"></style>
-<!-- DEEN v9.10.3 — Direct 3-correct companion rise; bypass all legacy combo chains -->
-<style id="deen-v9103-direct-combo-css">
-/* All previous celebration overlays are retired. */
-#deenStreakOverlay,
-#deenComboMediaOverlay,
-#deenComboWebmOverlay,
-#deenComboCanvasOverlay,
-#deenSingleCompanionCombo,
-#deenAuthoritativeCombo{
-  display:none!important;
-}
-
-#deenDirectComboRise{
-  position:absolute!important;
-  inset:0!important;
-  z-index:2147483200!important;
-  pointer-events:none!important;
-  overflow:hidden!important;
-  background:transparent!important;

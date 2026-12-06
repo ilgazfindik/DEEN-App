@@ -191,4 +191,3 @@ const DEENSound=(()=>{
   reward:[[523.25,0,.13],[698.46,.09,.19]]
  };
  function enabled(){return !!state.settings.sound&&!document.hidden}
- function ensure(){if(context)return context;const Audio=window.AudioContext||window.webkitAudioContext;if(!Audio)return null;context=new Audio();stats.contexts++;master=context.createGain();master.gain.value=.245;master.connect(context.destination);return context}

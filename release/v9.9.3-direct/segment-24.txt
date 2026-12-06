@@ -434,4 +434,3 @@
  document.addEventListener('deen:question-rendered',onRendered);
  window.addEventListener('beforeunload',stopAudio);
  window.DEEN_LISTEN_SELECT_MINIGAME={version:VERSION,build:BUILD,eligible,decorate,requiresApprovedAudio:true,check:()=>({version:VERSION,build:BUILD,ready:true,rounds,plays,answers,correctAnswers,autoAdvanced,active:!!document.querySelector('.v860-listen-mode'),eventDriven:true})};
- document.documentElement.dataset.deenListenSelect='ready';

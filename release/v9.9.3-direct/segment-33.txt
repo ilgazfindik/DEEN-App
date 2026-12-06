@@ -1,3 +1,22 @@
+   line-height:1.12!important;margin:5px 0 5px!important;
+ }
+ #lesson .qtype,
+ #lesson .question-frame.v730-playful #qType{display:none!important}
+
+ /* Meryem / guide becomes a small in-question hint, not a second hero. */
+ #lesson .v730-presenter{
+   grid-template-columns:48px minmax(0,1fr)!important;
+   gap:7px!important;align-items:center!important;margin:0 0 6px!important;
+ }
+ #lesson .v730-avatar-wrap{height:50px!important}
+ #lesson .v730-avatar{width:44px!important;height:49px!important}
+ #lesson .v730-avatar-wrap:after{height:7px!important;left:7px!important;right:7px!important;filter:blur(3px)!important}
+ #lesson .v730-bubble{
+   min-height:46px!important;padding:7px 8px!important;
+   border-radius:12px 12px 12px 5px!important;
+ }
+ #lesson .v730-bubble:before{width:10px!important;height:10px!important;left:-6px!important;bottom:10px!important}
+ #lesson .v730-speaker{font-size:5.5px!important;letter-spacing:.7px!important;margin-bottom:2px!important}
  #lesson .v730-line{font-size:9px!important;line-height:1.24!important}
 
  /* Audio is one compact control. */
@@ -1099,28 +1118,3 @@
   display:block!important;
 }
 @media(max-width:380px){
-  .deen-character-question-row{grid-template-columns:54px minmax(0,1fr);gap:9px}
-  .deen-character-question-avatar{width:54px;height:64px;font-size:37px}
-  .deen-character-question-bubble{min-height:64px;padding:11px 42px 11px 12px}
-  .deen-character-question-text{font-size:16px}
-}
-</style>
-<script id="deen-v9918-character-question-row-js">
-(()=>{
- if(window.__deenV9918CharacterQuestionRow)return;window.__deenV9918CharacterQuestionRow=true;
- const VERSION='9.9.18-CHARACTER-QUESTION';
- const TYPES=new Set([
-   'multiple_choice','scenario','missing_item','error_spotting','progressive_recall',
-   'true_false','speed_review','listening_select','listening_meaning','next_word','fill_blank'
- ]);
- const qNow=()=>session?.questions?.[session?.index]||null;
- const frame=()=>document.querySelector('#lesson .question-frame');
- const area=()=>document.getElementById('answerArea');
-
- function companion(){
-   try{
-     const c=window.DEEN_COMPANION?.current?.();
-     if(c?.emoji)return c.emoji;
-   }catch(e){}
-   const id=String(state?.profile?.companion||'').toLowerCase();
-   return ({lion:'🦁',wolf:'🐺',owl:'🦉',turtle:'🐢',eagle:'🦅',cat:'🐈'})[id]||'🦉';

@@ -26,13 +26,8 @@
 /* This is the matching renderer actually visible in production. */
 #lesson .question-frame.v1013-match-ref .v853-match-wrap{
   width:100%!important;
-  display:grid!important;
-  grid-template-columns:minmax(0,1fr) minmax(0,1.04fr)!important;
   gap:0 11px!important;
-  align-items:stretch!important;
   margin:0!important;
-  flex:1 1 auto!important;
-  min-height:0!important;
 }
 #lesson .question-frame.v1013-match-ref .v853-match-rail{
   display:none!important;
@@ -40,16 +35,12 @@
 #lesson .question-frame.v1013-match-ref .v853-match-col{
   display:flex!important;
   flex-direction:column!important;
-  gap:11px!important;
   min-width:0!important;
 }
 #lesson .question-frame.v1013-match-ref .v853-match-card{
   position:relative!important;
   width:100%!important;
   min-width:0!important;
-  min-height:76px!important;
-  padding:13px 42px 13px 15px!important;
-  border-radius:19px!important;
   border:1px solid rgba(95,142,153,.54)!important;
   background:linear-gradient(180deg,rgba(18,57,68,.95),rgba(9,40,50,.98))!important;
   color:#f6faf8!important;
@@ -59,7 +50,6 @@
   font-family:Inter,system-ui,sans-serif!important;
   font-size:clamp(11.5px,3.15vw,14px)!important;
   font-weight:720!important;
-  line-height:1.28!important;
   text-align:left!important;
   display:flex!important;
   align-items:center!important;
@@ -88,11 +78,8 @@
 #lesson .question-frame.v1013-match-ref .v853-match-card:after{
   content:""!important;
   position:absolute!important;
-  right:13px!important;
   top:50%!important;
   transform:translateY(-50%)!important;
-  width:23px!important;
-  height:23px!important;
   border-radius:50%!important;
   border:1.5px solid rgba(116,158,168,.48)!important;
   background:rgba(4,29,37,.18)!important;
@@ -156,12 +143,7 @@
 
 /* Remove the old boxed status bar. Turn it into reference-style bottom progress. */
 #lesson .question-frame.v1013-match-ref .v853-match-status{
-  grid-column:1/-1!important;
   position:relative!important;
-  width:74%!important;
-  min-height:38px!important;
-  margin:auto auto 2px!important;
-  padding:19px 0 12px!important;
   display:flex!important;
   flex-direction:column!important;
   align-items:center!important;
@@ -197,7 +179,6 @@
 #lesson .question-frame.v1013-match-ref .v1015-match-fill{
   position:absolute!important;
   left:0!important;
-  bottom:12px!important;
   height:6px!important;
   width:0;
   border-radius:999px!important;
@@ -216,10 +197,6 @@
 #lesson .question-frame.v1013-match-ref .v1013-match-scenery:after{
   top:180px!important;
   opacity:.42!important;
-}
-#lesson .question-frame.v1013-match-ref:after{
-  height:39%!important;
-  opacity:.52!important;
 }
 
 @media(max-width:390px){
@@ -241,18 +218,6 @@
   }
   #lesson .question-frame.v1013-match-ref .v853-match-wrap{
     gap:0 8px!important;
-  }
-  #lesson .question-frame.v1013-match-ref .v853-match-col{
-    gap:9px!important;
-  }
-  #lesson .question-frame.v1013-match-ref .v853-match-card{
-    min-height:68px!important;
-    padding:10px 35px 10px 11px!important;
-    border-radius:17px!important;
-    font-size:10.5px!important;
-  }
-  #lesson .question-frame.v1013-match-ref .v853-match-card[data-side="left"]{
-    font-size:13px!important;
   }
   #lesson .question-frame.v1013-match-ref .v853-match-card:after{
     right:9px!important;width:20px!important;height:20px!important;

@@ -1,3 +1,9 @@
+        ctx.typeCounts[q.activity_type]=(ctx.typeCounts[q.activity_type]||0)+1;
+        ctx.conceptCounts[q.concept_id]=(ctx.conceptCounts[q.concept_id]||0)+1;
+        if(q.variant_group_id)ctx.variantCounts[q.variant_group_id]=(ctx.variantCounts[q.variant_group_id]||0)+1;
+      }
+      while(ctx.out.length<target){
+        const q=this.pick(pool,{priority:true},ctx);
         if(!q)break;
         ctx.out.push(q);ctx.used.add(q.id);
         ctx.typeCounts[q.activity_type]=(ctx.typeCounts[q.activity_type]||0)+1;
@@ -966,10 +972,3 @@
 
     const lessonHistory={};
     for(const[stage,ids]of Object.entries(safeObj(s.lessonHistory))){
-      if(validStageIds.has(stage))lessonHistory[stage]=uniqueValid(ids,validQuestionIds,20);
-    }
-    s.lessonHistory=lessonHistory;
-
-    s.history=Array.isArray(s.history)?s.history.slice(-2000).filter(h=>h&&typeof h==='object'):[];
-    s.achievements=Array.isArray(s.achievements)?[...new Set(s.achievements.filter(x=>typeof x==='string'))].slice(0,200):[];
-    s.celebratedUnits=Array.isArray(s.celebratedUnits)?[...new Set(s.celebratedUnits.filter(x=>/^U(?:0[1-9]|1[0-9]|2[0-9]|30)$/.test(x)))]:[];

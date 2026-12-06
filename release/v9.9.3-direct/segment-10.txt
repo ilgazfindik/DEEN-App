@@ -1,3 +1,6 @@
+   });
+   area.appendChild(wrap);
+   const cta=document.createElement('button');cta.className='template-action';cta.type='button';cta.disabled=true
    cta.textContent='Bir kart seç';
    cta.onclick=()=>{if(currentChoiceSelection)submitAnswer(currentChoiceSelection.value,currentChoiceSelection.button)};
    area.appendChild(cta);

@@ -1,3 +1,8 @@
+  return true;
+ }
+ [0,120,420,1000,2200].forEach(ms=>setTimeout(()=>{if(!installed)install()},ms));
+ window.DEEN_CONTENT_ENRICHMENT_V866={
+  version:VERSION,build:BUILD,target:TARGET,ids:ITEMS.map(x=>x.id),install,
   check:()=>({version:VERSION,build:BUILD,ready:installed,target:TARGET,attempts,added,beforeCount,afterCount,formats:['fill_blank','card','match','odd_one_out','mcq'],conceptPairs:['u01-s06-faith-worship-ethics','u01-s06-guidance-basics']})
  };
 })();
@@ -652,9 +657,3 @@
     ]
    },
    'DEEN-U01-S01-004':{
-    type:'card',question_type:'card',activity_type:'card_choice',
-    question_tr:'“Müslüman” denince hangi kart doğru tanımı verir?',
-    options_tr:['Allah’a inanan ve İslam’ın öğretilerini benimseyen kişi','Sadece belirli bir ülkede doğan kişi','Sadece Arapça konuşan kişi'],
-    correct_answer:'Allah’a inanan ve İslam’ın öğretilerini benimseyen kişi'
-   },
-   'DEEN-U01-S01-007':{

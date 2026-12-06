@@ -1,3 +1,50 @@
+  display:grid!important;
+  place-items:end center!important;
+  overflow:hidden!important;
+  position:relative!important;
+  background:none!important;
+  border:0!important;
+  border-radius:0!important;
+  box-shadow:none!important;
+  filter:none!important;
+  font-size:0!important;
+}
+
+#lesson .question-frame .deen-companion-runtime-img{
+  width:var(--deen-companion-art-w)!important;
+  max-width:var(--deen-companion-slot)!important;
+  height:var(--deen-companion-art-h)!important;
+  max-height:var(--deen-companion-height)!important;
+  left:var(--deen-companion-art-x)!important;
+  top:var(--deen-companion-art-y)!important;
+  position:relative!important;
+  display:block!important;
+  object-fit:contain!important;
+  object-position:center bottom!important;
+  pointer-events:none!important;
+  user-select:none!important;
+  -webkit-user-drag:none!important;
+  transform-origin:50% 88%!important;
+}
+
+/* Same slot, small visual-normalization differences inside the slot only. */
+#lesson .question-frame .deen-character-question-avatar[data-animal="lion"]{
+  --deen-companion-art-w:108px;
+  --deen-companion-art-h:124px;
+  --deen-companion-art-y:1px;
+}
+#lesson .question-frame .deen-character-question-avatar[data-animal="wolf"]{
+  --deen-companion-art-w:104px;
+  --deen-companion-art-h:122px;
+}
+#lesson .question-frame .deen-character-question-avatar[data-animal="owl"]{
+  --deen-companion-art-w:106px;
+  --deen-companion-art-h:124px;
+  --deen-companion-art-y:-2px;
+}
+#lesson .question-frame .deen-character-question-avatar[data-animal="turtle"]{
+  --deen-companion-art-w:104px;
+  --deen-companion-art-h:118px;
   --deen-companion-art-y:2px;
 }
 #lesson .question-frame .deen-character-question-avatar[data-animal="eagle"]{
@@ -1147,52 +1194,3 @@ try{window.DEEN_NO_HUMAN_GUIDE?.apply?.()}catch(_){}
      const out=LEGACY_CEREMONY.call(this,event,finish,...rest);
      ceremonies++;
      dispatch('deen:ceremony-opened',{event,count:ceremonies});
-     return out;
-   };
-   guardedCeremony.__deen9953=true;
-   guardedCeremony.__deen9953Original=LEGACY_CEREMONY;
-   window.ceremony=guardedCeremony;
-   try{ceremony=guardedCeremony}catch(_){}
- }
-
- if(typeof LEGACY_SECTION_RESULT==='function'){
-   const guardedSectionResult=function(...args){
-     let activeSession=null;
-     try{activeSession=session||null}catch(_){}
-     dispatch('deen:section-result-before',{session:activeSession});
-     const out=LEGACY_SECTION_RESULT.apply(this,args);
-     sectionResults++;
-     dispatch('deen:section-result',{session:activeSession,count:sectionResults});
-     return out;
-   };
-   guardedSectionResult.__deen9953=true;
-   guardedSectionResult.__deen9953Original=LEGACY_SECTION_RESULT;
-   window.showSectionFinalResult=guardedSectionResult;
-   try{showSectionFinalResult=guardedSectionResult}catch(_){}
- }
-
-
- if(typeof LEGACY_SAVE_STATE==='function'){
-   const guardedSaveState=function(...args){
-     dispatch('deen:state-saving',{count:stateSaves+1});
-     const out=LEGACY_SAVE_STATE.apply(this,args);
-     stateSaves++;
-     dispatch('deen:state-saved',{count:stateSaves,result:out});
-     return out;
-   };
-   guardedSaveState.__deen9953=true;
-   guardedSaveState.__deen9953Original=LEGACY_SAVE_STATE;
-   window.saveState=guardedSaveState;
-   try{saveState=guardedSaveState}catch(_){}
- }
-
- if(typeof LEGACY_COMMIT==='function'){
-   const guardedCommit=function(...args){
-     let activeSession=null;
-     try{activeSession=session||null}catch(_){}
-     dispatch('deen:commit-before',{session:activeSession,args});
-     const out=LEGACY_COMMIT.apply(this,args);
-     commits++;
-     dispatch('deen:committed',{session:activeSession,args,result:out,count:commits});
-     return out;
-   };

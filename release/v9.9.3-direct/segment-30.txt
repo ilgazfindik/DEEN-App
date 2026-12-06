@@ -1,3 +1,15 @@
+   completed++;last={type:'completed',stageId,key,score:checkpoint.score,at:checkpoint.completedAt};
+   try{saveState()}catch(_){}renderPanel();return clone(checkpoint);
+  }
+  function stageTitle(stageId){try{return STAGES.find(item=>item.id===stageId)?.title||stageId}catch(_){return stageId}}
+  function reviewQuestions(stageId,key){
+   const rule=CHECKPOINTS[key];if(!rule)return[];let pool=[];
+   try{pool=typeof chooseQuestions==='function'?chooseQuestions(stageId):window.chooseQuestions?.(stageId)||[]}catch(_){}
+   const ordered=[...pool].sort((a,b)=>(Number(a.pilot_order)||0)-(Number(b.pilot_order)||0));
+   return rule.positions.map(position=>ordered[position-1]).filter(Boolean).map(question=>{
+    const item=clone(question);delete item.teaching_card;item.__v940SpacedReview=true;item.__v940ReviewOriginalId=String(question.id);item.__v940Checkpoint=key;return item;
+   });
+  }
   function openReview(stageId,key,{force=false}={}){
    normalize();const entry=store()[stageId],checkpoint=entry?.checkpoints?.[key];if(!checkpoint||checkpoint.completedAt)return false;
    if(!force&&checkpoint.dueAt>Date.now())return false;
@@ -389,10 +401,3 @@
  function profile(){return state?.learningProfile||'adult'}
  function activity(q){return String(q?.activity_type||q?.question_type||q?.type||'question')}
  function activityLabel(t){return ({multiple_choice:'Çoktan seçmeli',choice_cards:'Kart seçimi',card_choice:'Kart seçimi',matching:'Eşleştirme',match:'Eşleştirme',fill_blank:'Boşluk doldurma',true_false:'Doğru / yanlış',binary:'Doğru / yanlış',rapid_recall:'Hızlı hatırlama',sequence:'Sıralama',drag_match:'Sürükle eşleştir',word_builder:'Kelime kurma',word_choice:'Kelime seçimi',typed_recall:'Yazarak hatırlama',branch_scenario:'Senaryo',bug_hunt:'Hata bulma',listen_pick:'Dinle ve seç'})[t]||t.replaceAll('_',' ')}
- function ensure(s=state){
-  if(!s||typeof s!=='object')return null;
-  const a=s.questionAnalytics=safe(s.questionAnalytics);a.version=2;a.items=safe(a.items);a.history=Array.isArray(a.history)?a.history.slice(-MAX_HISTORY):[];a.startedAt=Number(a.startedAt)||Date.now();
-  if(!a.seededFromReview){
-   for(const [id,r0] of Object.entries(s.reviewSchedule||{})){
-    const r=safe(r0),attempts=Math.max(0,(Number(r.correctCount)||0)+(Number(r.wrongCount)||0));if(!attempts)continue;const q=qById(id),x=a.items[id]=safe(a.items[id]);
-    x.id=id;x.stageId=x.stageId||q?.stage_id||'';x.unit=x.unit||q?.stage_id?.slice?.(0,3)||'';x.topic=x.topic||q?.topic||q?.stage_title||'';x.concept=x.concept||q?.concept_id||'';x.activity=x.activity||activity(q);x.difficulty=x.difficulty||q?.difficulty||'';

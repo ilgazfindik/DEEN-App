@@ -352,7 +352,6 @@
 #lesson .question-frame.v1017-match-screen .v1017-card.wrong{
   border-color:#ff8a87!important;
   background:linear-gradient(180deg,rgba(78,39,46,.97),rgba(48,27,34,.99))!important;
-  animation:v1017Wrong .28s ease!important;
 }
 @keyframes v1017Wrong{
   0%,100%{transform:translateX(0)}
@@ -379,7 +378,6 @@
 #lesson .question-frame.v1017-match-screen .v1017-meter{
   width:100%!important;
   height:5px!important;
-  overflow:hidden!important;
   border:1px solid rgba(99,150,160,.35)!important;
   border-radius:999px!important;
   background:rgba(20,59,69,.74)!important;
@@ -391,7 +389,6 @@
   border-radius:inherit!important;
   background:linear-gradient(90deg,#72dfb8,#92edce)!important;
   box-shadow:0 0 10px rgba(114,223,184,.24)!important;
-  transition:width .22s ease!important;
 }
 
 /* Pair-count density only affects this component. */

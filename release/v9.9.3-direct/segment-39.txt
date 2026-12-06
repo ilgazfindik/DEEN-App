@@ -1,3 +1,50 @@
+  to{opacity:0;transform:translate3d(-50%,-42%,0) scale(.98)}
+}
+@media(max-width:420px){
+  #deenAuthoritativeCombo .deen9102-animal{
+    width:min(78%,300px)!important;
+    max-height:56%!important;
+  }
+}
+@media(prefers-reduced-motion:reduce){
+  #deenAuthoritativeCombo .deen9102-animal,
+  #deenAuthoritativeCombo.closing .deen9102-animal{
+    animation-duration:.01ms!important;
+  }
+}
+</style>
+<script id="deen-v9102-authoritative-combo-js">/* deen-v9102-authoritative-combo-js: retired in Faz 3. The combo is drawn only by deen-v9103-direct-combo-js (#216), whose flags made every
+   function here return at once; measured over 115 tests, nothing here showed a combo. What remained ran at load or on
+   each question: an unused image preload and clean-up of overlays nothing creates any more. The tag stays because
+   validateRelease in index.html expects this id. */
+</script>
+
+<!-- DEEN v9.10.9 — 3-correct / 5-correct per-companion asset tiers -->
+<!-- deen-v9293-live-combo-source-fix: active 9103 renderer, lion + cat WebP only -->
+<style id="deen-v9106-combo-tier-marker"></style>
+<!-- DEEN v9.10.5 — Complete lion source asset + cache refresh -->
+<style id="deen-v9105-lion-asset-fix-marker"></style>
+<!-- DEEN v9.10.4 — User-supplied high-quality lion combo source -->
+<style id="deen-v9104-lion-hires-marker"></style>
+<!-- DEEN v9.10.3 — Direct 3-correct companion rise; bypass all legacy combo chains -->
+<style id="deen-v9103-direct-combo-css">
+/* All previous celebration overlays are retired. */
+#deenStreakOverlay,
+#deenComboMediaOverlay,
+#deenComboWebmOverlay,
+#deenComboCanvasOverlay,
+#deenSingleCompanionCombo,
+#deenAuthoritativeCombo{
+  display:none!important;
+}
+
+#deenDirectComboRise{
+  position:absolute!important;
+  inset:0!important;
+  z-index:2147483200!important;
+  pointer-events:none!important;
+  overflow:hidden!important;
+  background:transparent!important;
 }
 
 #deenDirectComboRise .deen9103-animal{
@@ -270,13 +317,7 @@
   position:relative!important;
   isolation:isolate!important;
   overflow:hidden!important;
-  padding:72px 14px 14px!important;
   border:1px solid rgba(92,155,160,.28)!important;
-  border-radius:24px!important;
-  background:
-    radial-gradient(circle at 82% 20%,rgba(34,128,132,.22),transparent 29%),
-    radial-gradient(circle at 16% 76%,rgba(35,116,91,.12),transparent 31%),
-    linear-gradient(180deg,#062c38 0%,#062630 48%,#041b25 100%)!important;
   box-shadow:
     inset 0 0 0 1px rgba(255,255,255,.018),
     0 16px 42px rgba(0,0,0,.24)!important;
@@ -284,18 +325,13 @@
 #lesson .question-frame.v1013-match-ref .v1013-match-scenery{
   position:absolute;inset:0;z-index:0;pointer-events:none;overflow:hidden
 }
-#lesson .question-frame.v1013-match-ref .v1013-match-scenery:before{
-  content:"";position:absolute;right:48px;top:126px;width:34px;height:34px;border-radius:50%;
-  background:#ffdda0;box-shadow:0 0 22px rgba(255,201,108,.38)
+#lesson .question-frame.v1013-match-ref .v1013-match-scenery:before{position:absolute
 }
 #lesson .question-frame.v1013-match-ref .v1013-match-scenery .v1013-moon-cut{
-  position:absolute;right:37px;top:118px;width:34px;height:34px;border-radius:50%;
-  background:#07303b
+  position:absolute;border-radius:50%
 }
 #lesson .question-frame.v1013-match-ref .v1013-match-scenery:after{
-  content:"";position:absolute;right:-6%;top:150px;width:58%;height:166px;
-  opacity:.18;
-  background:linear-gradient(180deg,#173f49,#0c2832);
+  content:"";position:absolute;
   clip-path:polygon(
     0 100%,0 77%,7% 77%,7% 61%,10% 61%,10% 39%,12% 31%,14% 39%,14% 61%,
     21% 61%,21% 72%,29% 72%,29% 58%,33% 58%,33% 44%,37% 37%,41% 44%,41% 58%,
@@ -339,16 +375,12 @@
 }
 
 #lesson .question-frame.v1013-match-ref .v9916-task-title{
-  margin:9px 0 4px!important;
-  max-width:88%!important;
   color:#fffaf2!important;
   font-size:clamp(26px,7vw,34px)!important;
-  font-weight:950!important;line-height:1.03!important;letter-spacing:-.9px!important
+  font-weight:950!important
 }
 #lesson .question-frame.v1013-match-ref .v9916-task-title .v1013-mint{color:#91ebc8}
-#lesson .question-frame.v1013-match-ref .v1013-match-subtitle{
-  margin:0 0 13px!important;max-width:92%;
-  color:#acc5ca;font-size:clamp(12px,3.55vw,15px);font-weight:560;line-height:1.35
+#lesson .question-frame.v1013-match-ref .v1013-match-subtitle{font-size:clamp(12px,3.55vw,15px);font-weight:560
 }
 #lesson .question-frame.v1013-match-ref .qtype,
 #lesson .question-frame.v1013-match-ref #qType,
@@ -358,18 +390,16 @@
 
 /* Narration becomes the compact reference pill. */
 #lesson .question-frame.v1013-match-ref .v960-narration-bar{
-  width:max-content!important;max-width:76%!important;
-  display:flex!important;align-items:center!important;
-  margin:2px 0 14px!important;padding:0!important;
+  width:max-content!important;
+  display:flex!important;align-items:center!important;padding:0!important;
   border:0!important;background:transparent!important
 }
 #lesson .question-frame.v1013-match-ref .v960-narration-note{display:none!important}
 #lesson .question-frame.v1013-match-ref .v960-speak{
-  min-height:44px!important;padding:0 16px!important;
   display:flex!important;align-items:center!important;gap:9px!important;
   border-radius:999px!important;border:1px solid rgba(104,207,180,.58)!important;
   background:linear-gradient(180deg,rgba(13,61,65,.82),rgba(8,44,53,.86))!important;
-  color:#f2f8f5!important;font-size:13px!important;font-weight:850!important;
+  color:#f2f8f5!important;font-weight:850!important;
   box-shadow:inset 0 1px rgba(255,255,255,.04),0 8px 20px rgba(0,0,0,.12)!important
 }
 #lesson .question-frame.v1013-match-ref .v960-speak>span:first-child{
@@ -378,28 +408,20 @@
 
 /* Matching board: two clean columns, large touch targets, radio/check affordances. */
 #lesson .question-frame.v1013-match-ref #answerArea{
-  flex:1 1 auto!important;min-height:0!important;
-  display:flex!important;flex-direction:column!important;justify-content:flex-start!important;
   gap:0!important
 }
 #lesson .question-frame.v1013-match-ref .match-column-title{display:none!important}
 #lesson .question-frame.v1013-match-ref .match-grid{
   width:100%!important;display:grid!important;
-  grid-template-columns:minmax(0,1fr) minmax(0,1.04fr)!important;
-  grid-auto-rows:minmax(58px,auto)!important;
-  gap:9px!important;align-content:start!important;margin:0!important
+  grid-template-columns:minmax(0,1fr) minmax(0,1.04fr)!important;align-content:start!important
 }
 #lesson .question-frame.v1013-match-ref .match-card{
   position:relative!important;min-width:0!important;
-  min-height:clamp(58px,8.3dvh,72px)!important;
-  padding:11px 40px 11px 13px!important;
-  border-radius:18px!important;
   border:1px solid rgba(95,140,153,.48)!important;
   background:linear-gradient(180deg,rgba(14,52,63,.92),rgba(8,37,47,.95))!important;
   color:#f4f8f7!important;
   box-shadow:inset 0 1px rgba(255,255,255,.025),0 8px 18px rgba(0,0,0,.12)!important;
-  text-align:left!important;font-size:clamp(11px,3.25vw,14px)!important;
-  line-height:1.28!important;overflow-wrap:anywhere!important;
+  text-align:left!important;font-size:clamp(11px,3.25vw,14px)!important;overflow-wrap:anywhere!important;
   transition:transform .14s ease,border-color .17s ease,background .17s ease,box-shadow .17s ease,opacity .17s ease!important
 }
 #lesson .question-frame.v1013-match-ref .match-card.match-left{
@@ -407,8 +429,7 @@
 }
 #lesson .question-frame.v1013-match-ref .match-card.match-right{font-weight:650!important}
 #lesson .question-frame.v1013-match-ref .match-card:after{
-  content:"";position:absolute;right:12px;top:50%;transform:translateY(-50%);
-  width:21px;height:21px;border-radius:50%;
+  content:"";position:absolute;top:50%;transform:translateY(-50%);border-radius:50%;
   border:1.5px solid rgba(121,159,169,.48);
   background:rgba(5,29,38,.18);
   box-sizing:border-box
@@ -455,16 +476,15 @@
 /* Reference-style bottom match counter and meter. */
 #lesson .question-frame.v1013-match-ref .matching-progress{
   display:flex!important;flex-direction:column!important;align-items:center!important;
-  justify-content:center!important;gap:7px!important;
-  width:72%!important;margin:auto auto 0!important;padding:14px 0 1px!important;
-  color:#c6d7d9!important;font-size:11px!important;font-weight:650!important
+  justify-content:center!important;
+  color:#c6d7d9!important;font-weight:650!important
 }
 #lesson .question-frame.v1013-match-ref .matching-progress>span{
-  color:#c9d9da!important;font-size:11px!important;letter-spacing:.1px!important
+  color:#c9d9da!important;letter-spacing:.1px!important
 }
 #lesson .question-frame.v1013-match-ref .matching-progress-dot{display:none!important}
 #lesson .question-frame.v1013-match-ref .v1013-match-meter{
-  position:relative;width:100%;height:5px;border-radius:999px;
+  position:relative;width:100%;border-radius:999px;
   border:1px solid rgba(103,153,163,.36);background:rgba(20,58,68,.72);overflow:hidden
 }
 #lesson .question-frame.v1013-match-ref .v1013-match-meter>i{
@@ -475,26 +495,17 @@
 }
 
 @media(max-width:390px){
-  #lesson .question-frame.v1013-match-ref{padding-left:11px!important;padding-right:11px!important}
-  #lesson .question-frame.v1013-match-ref .v9916-task-title{font-size:24px!important}
-  #lesson .question-frame.v1013-match-ref .v1013-match-subtitle{font-size:11.5px!important;margin-bottom:10px!important}
-  #lesson .question-frame.v1013-match-ref .v960-narration-bar{margin-bottom:11px!important}
-  #lesson .question-frame.v1013-match-ref .v960-speak{min-height:40px!important;padding:0 13px!important;font-size:12px!important}
-  #lesson .question-frame.v1013-match-ref .match-grid{gap:7px!important}
+  #lesson .question-frame.v1013-match-ref .v960-speak{padding:0 13px!important}
   #lesson .question-frame.v1013-match-ref .match-card{
-    min-height:54px!important;padding:9px 34px 9px 10px!important;border-radius:15px!important;
+    min-height:54px!important;
     font-size:10.5px!important
   }
   #lesson .question-frame.v1013-match-ref .match-card.match-left{font-size:12.5px!important}
   #lesson .question-frame.v1013-match-ref .match-card:after{right:9px;width:19px;height:19px}
-  #lesson .question-frame.v1013-match-ref .matching-progress{padding-top:10px!important}
   #lesson .question-frame.v1013-match-ref .v1013-match-scenery:after{top:148px;height:145px}
 }
 @media(max-height:720px){
-  #lesson .question-frame.v1013-match-ref{padding-top:62px!important}
-  #lesson .question-frame.v1013-match-ref .v9916-task-title{margin-top:4px!important;margin-bottom:2px!important;font-size:22px!important}
-  #lesson .question-frame.v1013-match-ref .v1013-match-subtitle{margin-bottom:7px!important;font-size:10.5px!important}
-  #lesson .question-frame.v1013-match-ref .v960-narration-bar{margin-bottom:8px!important}
+  #lesson .question-frame.v1013-match-ref .v9916-task-title{margin-bottom:2px!important}
   #lesson .question-frame.v1013-match-ref .v960-speak{min-height:36px!important}
   #lesson .question-frame.v1013-match-ref .match-card{min-height:48px!important}
   #lesson .question-frame.v1013-match-ref .matching-progress{padding-top:7px!important;gap:5px!important}
@@ -621,37 +632,23 @@
 #lesson .question-frame.v1013-match-ref .v1013-match-scenery{
   opacity:1!important
 }
-#lesson .question-frame.v1013-match-ref .v1013-match-scenery:before{
-  right:52px!important;top:142px!important;width:42px!important;height:42px!important;
-  box-shadow:0 0 28px rgba(255,202,107,.5)!important
-}
 #lesson .question-frame.v1013-match-ref .v1013-match-scenery .v1013-moon-cut{
   right:38px!important;top:132px!important;width:44px!important;height:44px!important;
   background:#07323d!important
 }
 #lesson .question-frame.v1013-match-ref .v1013-match-scenery:after{
-  right:-2%!important;top:165px!important;width:68%!important;height:190px!important;
-  opacity:.34!important;
+  right:-2%!important;width:68%!important;height:190px!important;
   background:
     linear-gradient(180deg,rgba(19,63,73,.85),rgba(6,34,43,.92))!important;
 }
 #lesson .question-frame.v1013-match-ref:after{
-  content:"";position:absolute;z-index:0;left:-8%;right:-8%;bottom:-2px;height:34%;
-  pointer-events:none;opacity:.42;
-  background:
-    radial-gradient(ellipse at 10% 100%,rgba(17,63,55,.95) 0 9%,transparent 10%),
-    radial-gradient(ellipse at 23% 100%,rgba(13,52,47,.9) 0 12%,transparent 13%),
-    radial-gradient(ellipse at 78% 100%,rgba(12,49,45,.9) 0 12%,transparent 13%),
-    radial-gradient(ellipse at 92% 100%,rgba(18,59,52,.92) 0 10%,transparent 11%),
-    linear-gradient(180deg,transparent,rgba(3,18,25,.64));
+  content:"";position:absolute;z-index:0;left:-8%;right:-8%;bottom:-2px;
+  pointer-events:none;
   filter:blur(.2px)
 }
 
 #lesson .question-frame.v1013-match-ref .v9916-task-title{
-  margin:16px 0 6px!important;
-  max-width:82%!important;
   font-size:clamp(28px,7.6vw,38px)!important;
-  line-height:1.02!important;
 }
 #lesson .question-frame.v1013-match-ref .v1013-match-subtitle{
   margin-bottom:18px!important;
@@ -660,20 +657,14 @@
   line-height:1.35!important;
 }
 #lesson .question-frame.v1013-match-ref .v960-narration-bar{
-  margin:0 0 28px!important;
   max-width:none!important;
 }
 #lesson .question-frame.v1013-match-ref .v960-speak{
-  min-height:48px!important;
-  padding:0 18px!important;
-  font-size:14px!important;
   border-width:1.5px!important;
 }
 
 /* Use the free vertical space instead of leaving half the screen empty. */
 #lesson .question-frame.v1013-match-ref #answerArea{
-  flex:1 1 auto!important;
-  min-height:0!important;
   justify-content:flex-start!important;
 }
 #lesson .question-frame.v1013-match-ref .match-grid{
@@ -730,14 +721,7 @@
   #lesson .question-frame.v1013-match-ref{
     padding:70px 14px 13px!important;
   }
-  #lesson .question-frame.v1013-match-ref .v9916-task-title{
-    margin-top:13px!important;font-size:27px!important;max-width:84%!important
-  }
-  #lesson .question-frame.v1013-match-ref .v1013-match-subtitle{
-    font-size:12px!important;margin-bottom:14px!important
-  }
-  #lesson .question-frame.v1013-match-ref .v960-narration-bar{
-    margin-bottom:20px!important
+  #lesson .question-frame.v1013-match-ref .v9916-task-title{max-width:84%!important
   }
   #lesson .question-frame.v1013-match-ref .v960-speak{
     min-height:44px!important;font-size:13px!important
@@ -762,15 +746,6 @@
 @media(max-height:720px){
   #lesson .question-frame.v1013-match-ref{
     padding-top:62px!important
-  }
-  #lesson .question-frame.v1013-match-ref .v9916-task-title{
-    margin-top:4px!important;font-size:24px!important
-  }
-  #lesson .question-frame.v1013-match-ref .v1013-match-subtitle{
-    margin-bottom:9px!important;font-size:11px!important
-  }
-  #lesson .question-frame.v1013-match-ref .v960-narration-bar{
-    margin-bottom:12px!important
   }
   #lesson .question-frame.v1013-match-ref.v1014-three-pairs .match-card{
     min-height:66px!important
@@ -834,13 +809,8 @@
 /* This is the matching renderer actually visible in production. */
 #lesson .question-frame.v1013-match-ref .v853-match-wrap{
   width:100%!important;
-  display:grid!important;
-  grid-template-columns:minmax(0,1fr) minmax(0,1.04fr)!important;
   gap:0 11px!important;
-  align-items:stretch!important;
   margin:0!important;
-  flex:1 1 auto!important;
-  min-height:0!important;
 }
 #lesson .question-frame.v1013-match-ref .v853-match-rail{
   display:none!important;
@@ -848,16 +818,12 @@
 #lesson .question-frame.v1013-match-ref .v853-match-col{
   display:flex!important;
   flex-direction:column!important;
-  gap:11px!important;
   min-width:0!important;
 }
 #lesson .question-frame.v1013-match-ref .v853-match-card{
   position:relative!important;
   width:100%!important;
   min-width:0!important;
-  min-height:76px!important;
-  padding:13px 42px 13px 15px!important;
-  border-radius:19px!important;
   border:1px solid rgba(95,142,153,.54)!important;
   background:linear-gradient(180deg,rgba(18,57,68,.95),rgba(9,40,50,.98))!important;
   color:#f6faf8!important;
@@ -867,7 +833,6 @@
   font-family:Inter,system-ui,sans-serif!important;
   font-size:clamp(11.5px,3.15vw,14px)!important;
   font-weight:720!important;
-  line-height:1.28!important;
   text-align:left!important;
   display:flex!important;
   align-items:center!important;
@@ -896,11 +861,8 @@
 #lesson .question-frame.v1013-match-ref .v853-match-card:after{
   content:""!important;
   position:absolute!important;
-  right:13px!important;
   top:50%!important;
   transform:translateY(-50%)!important;
-  width:23px!important;
-  height:23px!important;
   border-radius:50%!important;
   border:1.5px solid rgba(116,158,168,.48)!important;
   background:rgba(4,29,37,.18)!important;
@@ -964,12 +926,7 @@
 
 /* Remove the old boxed status bar. Turn it into reference-style bottom progress. */
 #lesson .question-frame.v1013-match-ref .v853-match-status{
-  grid-column:1/-1!important;
   position:relative!important;
-  width:74%!important;
-  min-height:38px!important;
-  margin:auto auto 2px!important;
-  padding:19px 0 12px!important;
   display:flex!important;
   flex-direction:column!important;
   align-items:center!important;
@@ -1005,7 +962,6 @@
 #lesson .question-frame.v1013-match-ref .v1015-match-fill{
   position:absolute!important;
   left:0!important;
-  bottom:12px!important;
   height:6px!important;
   width:0;
   border-radius:999px!important;
@@ -1024,10 +980,6 @@
 #lesson .question-frame.v1013-match-ref .v1013-match-scenery:after{
   top:180px!important;
   opacity:.42!important;
-}
-#lesson .question-frame.v1013-match-ref:after{
-  height:39%!important;
-  opacity:.52!important;
 }
 
 @media(max-width:390px){
@@ -1049,18 +1001,6 @@
   }
   #lesson .question-frame.v1013-match-ref .v853-match-wrap{
     gap:0 8px!important;
-  }
-  #lesson .question-frame.v1013-match-ref .v853-match-col{
-    gap:9px!important;
-  }
-  #lesson .question-frame.v1013-match-ref .v853-match-card{
-    min-height:68px!important;
-    padding:10px 35px 10px 11px!important;
-    border-radius:17px!important;
-    font-size:10.5px!important;
-  }
-  #lesson .question-frame.v1013-match-ref .v853-match-card[data-side="left"]{
-    font-size:13px!important;
   }
   #lesson .question-frame.v1013-match-ref .v853-match-card:after{
     right:9px!important;width:20px!important;height:20px!important;
@@ -1153,3 +1093,97 @@
 })();
 </script>
 
+
+<!-- DEEN v10.1.6 — Finish matching reference proportions -->
+<style id="deen-v1016-reference-finish-css">
+/* Replace the eclipse-looking moon with a clean crescent. */
+#lesson .question-frame.v1013-match-ref .v1013-match-scenery:before{
+  content:""!important;
+  right:48px!important;
+  top:132px!important;
+  width:42px!important;
+  height:42px!important;
+  border-radius:50%!important;
+  background:transparent!important;
+  box-shadow:-12px 9px 0 0 #ffdda0, -12px 9px 24px rgba(255,204,116,.28)!important;
+}
+#lesson .question-frame.v1013-match-ref .v1013-moon-cut{display:none!important}
+
+/* SVG scenery is intentionally subtle: atmosphere, not illustration noise. */
+#lesson .question-frame.v1013-match-ref .v1016-mosque{
+  position:absolute!important;
+  z-index:0!important;
+  right:-18px!important;
+  top:154px!important;
+  width:260px!important;
+  height:220px!important;
+  opacity:.32!important;
+  pointer-events:none!important;
+  filter:drop-shadow(0 10px 26px rgba(0,0,0,.22))!important;
+}
+#lesson .question-frame.v1013-match-ref .v1013-match-scenery:after{
+  display:none!important;
+}
+
+/* The board owns the screen now. */
+#lesson .question-frame.v1013-match-ref #answerArea{
+  flex:1 1 auto!important;
+  min-height:0!important;
+  display:flex!important;
+  flex-direction:column!important;
+}
+#lesson .question-frame.v1013-match-ref .v853-match-wrap{
+  flex:1 1 auto!important;
+  min-height:0!important;
+  height:100%!important;
+  display:grid!important;
+  grid-template-columns:minmax(0,.98fr) minmax(0,1.02fr)!important;
+  grid-template-rows:auto minmax(18px,1fr) auto!important;
+  column-gap:12px!important;
+  row-gap:0!important;
+  align-items:start!important;
+}
+#lesson .question-frame.v1013-match-ref .v853-match-col{
+  grid-row:1!important;
+  gap:12px!important;
+  align-self:start!important;
+}
+#lesson .question-frame.v1013-match-ref .v853-match-col:first-child{grid-column:1!important}
+#lesson .question-frame.v1013-match-ref .v853-match-col:nth-of-type(2){grid-column:2!important}
+#lesson .question-frame.v1013-match-ref .v853-match-status{
+  grid-column:1/-1!important;
+  grid-row:3!important;
+  align-self:end!important;
+  width:76%!important;
+  margin:0 auto 4px!important;
+  padding:0 0 11px!important;
+  min-height:44px!important;
+}
+#lesson .question-frame.v1013-match-ref .v1015-match-fill{
+  bottom:11px!important;
+}
+
+/* Reference-sized touch targets. */
+#lesson .question-frame.v1013-match-ref .v853-match-card{
+  min-height:84px!important;
+  padding:15px 44px 15px 17px!important;
+  border-radius:20px!important;
+  font-size:clamp(12.5px,3.4vw,15.5px)!important;
+  line-height:1.3!important;
+}
+#lesson .question-frame.v1013-match-ref .v853-match-card[data-side="left"]{
+  font-size:clamp(15px,4.05vw,18px)!important;
+}
+#lesson .question-frame.v1013-match-ref .v853-match-card:after{
+  width:25px!important;
+  height:25px!important;
+  right:14px!important;
+}
+
+/* Three-pair rounds can breathe even more. */
+#lesson .question-frame.v1013-match-ref.v1014-three-pairs .v853-match-card{
+  min-height:96px!important;
+}
+#lesson .question-frame.v1013-match-ref.v1014-three-pairs .v853-match-col{
+  gap:14px!important;
+}

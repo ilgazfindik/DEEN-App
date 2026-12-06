@@ -1,3 +1,14 @@
+      {key:'mastery',title:'Ünite Challenge',goal:'Ünitenin temel kavramlarını farklı soru biçimleriyle ustalık seviyesinde kullan.',types:['scenario','error_spotting','progressive_recall','multiple_choice','matching','fill_blank','true_false','build_sequence'],cog:['application','recall','recognition'],dif:['hard','medium','easy'],target:10,accent:'#e8cf78',adaptive:true,challenge:true}
+    ]
+  };
+
+  function clone(x){try{return JSON.parse(JSON.stringify(x))}catch(e){return x}}
+  function defById(id){return window.DEEN_FIVE_STAGE?.all?.().find(d=>d.id===id)||null}
+  function mutableMeta(d){
+    state.macroStageMeta=state.macroStageMeta&&typeof state.macroStageMeta==='object'?state.macroStageMeta:{};
+    const raw=state.macroStageMeta[d.id]||{};
+    raw.completedLessons=Math.max(0,Math.min(d.lessons,Number(raw.completedLessons)||0));
+    raw.lessonScores=raw.lessonScores&&typeof raw.lessonScores==='object'?raw.lessonScores:{};
     raw.seenIds=Array.isArray(raw.seenIds)?raw.seenIds:[];
     raw.lessonQuestionIds=raw.lessonQuestionIds&&typeof raw.lessonQuestionIds==='object'?raw.lessonQuestionIds:{};
     raw.lessonConcepts=raw.lessonConcepts&&typeof raw.lessonConcepts==='object'?raw.lessonConcepts:{};
@@ -568,28 +579,3 @@
     const s=e?.detail?.session;
     if(!s?.macroStage){v633PendingResult=null;return}
     const total=s.questions?.length||0;
-    const pct=total?Math.round((s.correct||0)/total*100):0;
-    v633PendingResult={s,pct};
-  });
-  document.addEventListener('deen:lesson-result',()=>{
-    const pending=v633PendingResult;v633PendingResult=null;
-    if(!pending)return;
-    try{
-      const row=record(pending.s,pending.pct);
-      debrief(pending.s,row);
-      saveState();
-    }catch(e){console.warn('V6.3.3 debrief',e)}
-  });
-  document.addEventListener('deen:state-saving',()=>{
-    ensureTelemetry();
-    for(const r of Object.values(state.reviewSchedule||{})){
-      if(!r||typeof r!=='object')continue;
-      const st=Number(r.stability);r.stability=Number.isFinite(st)?Math.max(0,Math.min(60,st)):0;
-      if(!Number.isFinite(Number(r.nextReview)))r.nextReview=0;
-    }
-  });
-  window.DEEN_RETENTION_QA={
-    version:'6.3.3',
-    snapshot:id=>clone633(state.reviewSchedule?.[id]||null),
-    telemetry:()=>clone633(ensureTelemetry()),
-    intervalDays:id=>{const r=state.reviewSchedule?.[id];return r&&r.lastSeen&&r.nextReview?Math.max(0,(r.nextReview-r.lastSeen)/DAY):0}

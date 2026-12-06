@@ -1,97 +1,3 @@
-<!-- DEEN v10.1.6 — Finish matching reference proportions -->
-<style id="deen-v1016-reference-finish-css">
-/* Replace the eclipse-looking moon with a clean crescent. */
-#lesson .question-frame.v1013-match-ref .v1013-match-scenery:before{
-  content:""!important;
-  right:48px!important;
-  top:132px!important;
-  width:42px!important;
-  height:42px!important;
-  border-radius:50%!important;
-  background:transparent!important;
-  box-shadow:-12px 9px 0 0 #ffdda0, -12px 9px 24px rgba(255,204,116,.28)!important;
-}
-#lesson .question-frame.v1013-match-ref .v1013-moon-cut{display:none!important}
-
-/* SVG scenery is intentionally subtle: atmosphere, not illustration noise. */
-#lesson .question-frame.v1013-match-ref .v1016-mosque{
-  position:absolute!important;
-  z-index:0!important;
-  right:-18px!important;
-  top:154px!important;
-  width:260px!important;
-  height:220px!important;
-  opacity:.32!important;
-  pointer-events:none!important;
-  filter:drop-shadow(0 10px 26px rgba(0,0,0,.22))!important;
-}
-#lesson .question-frame.v1013-match-ref .v1013-match-scenery:after{
-  display:none!important;
-}
-
-/* The board owns the screen now. */
-#lesson .question-frame.v1013-match-ref #answerArea{
-  flex:1 1 auto!important;
-  min-height:0!important;
-  display:flex!important;
-  flex-direction:column!important;
-}
-#lesson .question-frame.v1013-match-ref .v853-match-wrap{
-  flex:1 1 auto!important;
-  min-height:0!important;
-  height:100%!important;
-  display:grid!important;
-  grid-template-columns:minmax(0,.98fr) minmax(0,1.02fr)!important;
-  grid-template-rows:auto minmax(18px,1fr) auto!important;
-  column-gap:12px!important;
-  row-gap:0!important;
-  align-items:start!important;
-}
-#lesson .question-frame.v1013-match-ref .v853-match-col{
-  grid-row:1!important;
-  gap:12px!important;
-  align-self:start!important;
-}
-#lesson .question-frame.v1013-match-ref .v853-match-col:first-child{grid-column:1!important}
-#lesson .question-frame.v1013-match-ref .v853-match-col:nth-of-type(2){grid-column:2!important}
-#lesson .question-frame.v1013-match-ref .v853-match-status{
-  grid-column:1/-1!important;
-  grid-row:3!important;
-  align-self:end!important;
-  width:76%!important;
-  margin:0 auto 4px!important;
-  padding:0 0 11px!important;
-  min-height:44px!important;
-}
-#lesson .question-frame.v1013-match-ref .v1015-match-fill{
-  bottom:11px!important;
-}
-
-/* Reference-sized touch targets. */
-#lesson .question-frame.v1013-match-ref .v853-match-card{
-  min-height:84px!important;
-  padding:15px 44px 15px 17px!important;
-  border-radius:20px!important;
-  font-size:clamp(12.5px,3.4vw,15.5px)!important;
-  line-height:1.3!important;
-}
-#lesson .question-frame.v1013-match-ref .v853-match-card[data-side="left"]{
-  font-size:clamp(15px,4.05vw,18px)!important;
-}
-#lesson .question-frame.v1013-match-ref .v853-match-card:after{
-  width:25px!important;
-  height:25px!important;
-  right:14px!important;
-}
-
-/* Three-pair rounds can breathe even more. */
-#lesson .question-frame.v1013-match-ref.v1014-three-pairs .v853-match-card{
-  min-height:96px!important;
-}
-#lesson .question-frame.v1013-match-ref.v1014-three-pairs .v853-match-col{
-  gap:14px!important;
-}
-
 /* Four-pair rounds stay large without forcing global scale. */
 #lesson .question-frame.v1013-match-ref.v1014-four-pairs .v853-match-card{
   min-height:82px!important;
@@ -559,7 +465,6 @@
 #lesson .question-frame.v1017-match-screen .v1017-card.wrong{
   border-color:#ff8a87!important;
   background:linear-gradient(180deg,rgba(78,39,46,.97),rgba(48,27,34,.99))!important;
-  animation:v1017Wrong .28s ease!important;
 }
 @keyframes v1017Wrong{
   0%,100%{transform:translateX(0)}
@@ -586,7 +491,6 @@
 #lesson .question-frame.v1017-match-screen .v1017-meter{
   width:100%!important;
   height:5px!important;
-  overflow:hidden!important;
   border:1px solid rgba(99,150,160,.35)!important;
   border-radius:999px!important;
   background:rgba(20,59,69,.74)!important;
@@ -598,7 +502,6 @@
   border-radius:inherit!important;
   background:linear-gradient(90deg,#72dfb8,#92edce)!important;
   box-shadow:0 0 10px rgba(114,223,184,.24)!important;
-  transition:width .22s ease!important;
 }
 
 /* Pair-count density only affects this component. */
@@ -1235,3 +1138,88 @@
   }
   #lesson .question-frame.deen-premium-fill.v1039-fill-duo .v1039-fill-check{
     min-height:54px!important;
+  }
+}
+</style>
+
+
+<!-- DEEN v10.4.0 — Interactive fill slot + drag feedback -->
+<style id="deen-v1040-fill-interaction-css">
+@keyframes v1040SlotPop{
+  0%{transform:translateY(2px) scale(.92);opacity:.35}
+  60%{transform:translateY(-1px) scale(1.045);opacity:1}
+  100%{transform:translateY(0) scale(1);opacity:1}
+}
+#lesson .question-frame.deen-premium-fill.v1040-fill-interactive .v1040-fill-slot{
+  position:relative!important;
+  cursor:pointer!important;
+  transition:
+    background .16s ease,
+    border-color .16s ease,
+    box-shadow .16s ease,
+    transform .16s ease!important;
+}
+#lesson .question-frame.deen-premium-fill.v1040-fill-interactive .v1040-fill-slot-word{
+  display:inline-block!important;
+  padding:1px 4px 2px!important;
+  color:#86efd0!important;
+  font-weight:950!important;
+  letter-spacing:-.2px!important;
+  text-shadow:0 0 18px rgba(89,229,190,.22)!important;
+}
+#lesson .question-frame.deen-premium-fill.v1040-fill-interactive .v1040-fill-slot-placeholder{
+  display:inline-block!important;
+  min-width:70px!important;
+}
+#lesson .question-frame.deen-premium-fill.v1040-fill-interactive .v1040-slot-pop .v1040-fill-slot-word{
+  animation:v1040SlotPop .22s cubic-bezier(.2,.8,.2,1) both!important;
+}
+#lesson .question-frame.deen-premium-fill.v1040-fill-interactive .v1040-fill-slot.drag-over{
+  transform:translateY(-1px) scale(1.025)!important;
+  border-bottom-color:#9cf6da!important;
+  background:rgba(28,104,91,.42)!important;
+  box-shadow:
+    0 0 0 3px rgba(120,235,202,.11),
+    0 0 24px rgba(91,231,192,.18)!important;
+}
+#lesson .question-frame.deen-premium-fill.v1040-fill-interactive .v1040-fill-slot[data-filled="1"]{
+  border-bottom-color:#7ee9c8!important;
+  background:linear-gradient(180deg,rgba(23,88,78,.34),rgba(14,62,64,.28))!important;
+}
+#lesson .question-frame.deen-premium-fill.v1040-fill-interactive .v1040-fill-slot.correct .v1040-fill-slot-word{
+  color:#a4f5dc!important;
+}
+#lesson .question-frame.deen-premium-fill.v1040-fill-interactive .v1040-fill-slot.wrong .v1040-fill-slot-word{
+  color:#ffc7cb!important;
+  text-shadow:none!important;
+}
+
+#lesson .question-frame.deen-premium-fill.v1040-fill-interactive .v1040-fill-chip{
+  cursor:grab!important;
+  touch-action:none!important;
+  -webkit-user-select:none!important;
+  user-select:none!important;
+  transition:
+    transform .14s ease,
+    opacity .14s ease,
+    border-color .14s ease,
+    box-shadow .14s ease!important;
+}
+#lesson .question-frame.deen-premium-fill.v1040-fill-interactive .v1040-fill-chip:active{
+  cursor:grabbing!important;
+  transform:scale(.96)!important;
+}
+#lesson .question-frame.deen-premium-fill.v1040-fill-interactive .v1040-fill-chip.dragging{
+  opacity:.34!important;
+  transform:scale(.95)!important;
+  box-shadow:none!important;
+}
+#lesson .question-frame.deen-premium-fill.v1040-fill-interactive .v1040-fill-chip.selected{
+  opacity:.46!important;
+  border-style:dashed!important;
+}
+#lesson .question-frame.deen-premium-fill.v1040-fill-interactive .v1040-fill-chip.selected .v1040-fill-chip-label{
+  color:#a8cbc3!important;
+}
+
+/* Floating chip used by touch/pointer drag. */

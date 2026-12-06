@@ -16,37 +16,23 @@
 #lesson .question-frame.v1013-match-ref .v1013-match-scenery{
   opacity:1!important
 }
-#lesson .question-frame.v1013-match-ref .v1013-match-scenery:before{
-  right:52px!important;top:142px!important;width:42px!important;height:42px!important;
-  box-shadow:0 0 28px rgba(255,202,107,.5)!important
-}
 #lesson .question-frame.v1013-match-ref .v1013-match-scenery .v1013-moon-cut{
   right:38px!important;top:132px!important;width:44px!important;height:44px!important;
   background:#07323d!important
 }
 #lesson .question-frame.v1013-match-ref .v1013-match-scenery:after{
-  right:-2%!important;top:165px!important;width:68%!important;height:190px!important;
-  opacity:.34!important;
+  right:-2%!important;width:68%!important;height:190px!important;
   background:
     linear-gradient(180deg,rgba(19,63,73,.85),rgba(6,34,43,.92))!important;
 }
 #lesson .question-frame.v1013-match-ref:after{
-  content:"";position:absolute;z-index:0;left:-8%;right:-8%;bottom:-2px;height:34%;
-  pointer-events:none;opacity:.42;
-  background:
-    radial-gradient(ellipse at 10% 100%,rgba(17,63,55,.95) 0 9%,transparent 10%),
-    radial-gradient(ellipse at 23% 100%,rgba(13,52,47,.9) 0 12%,transparent 13%),
-    radial-gradient(ellipse at 78% 100%,rgba(12,49,45,.9) 0 12%,transparent 13%),
-    radial-gradient(ellipse at 92% 100%,rgba(18,59,52,.92) 0 10%,transparent 11%),
-    linear-gradient(180deg,transparent,rgba(3,18,25,.64));
+  content:"";position:absolute;z-index:0;left:-8%;right:-8%;bottom:-2px;
+  pointer-events:none;
   filter:blur(.2px)
 }
 
 #lesson .question-frame.v1013-match-ref .v9916-task-title{
-  margin:16px 0 6px!important;
-  max-width:82%!important;
   font-size:clamp(28px,7.6vw,38px)!important;
-  line-height:1.02!important;
 }
 #lesson .question-frame.v1013-match-ref .v1013-match-subtitle{
   margin-bottom:18px!important;
@@ -55,20 +41,14 @@
   line-height:1.35!important;
 }
 #lesson .question-frame.v1013-match-ref .v960-narration-bar{
-  margin:0 0 28px!important;
   max-width:none!important;
 }
 #lesson .question-frame.v1013-match-ref .v960-speak{
-  min-height:48px!important;
-  padding:0 18px!important;
-  font-size:14px!important;
   border-width:1.5px!important;
 }
 
 /* Use the free vertical space instead of leaving half the screen empty. */
 #lesson .question-frame.v1013-match-ref #answerArea{
-  flex:1 1 auto!important;
-  min-height:0!important;
   justify-content:flex-start!important;
 }
 #lesson .question-frame.v1013-match-ref .match-grid{
@@ -125,14 +105,7 @@
   #lesson .question-frame.v1013-match-ref{
     padding:70px 14px 13px!important;
   }
-  #lesson .question-frame.v1013-match-ref .v9916-task-title{
-    margin-top:13px!important;font-size:27px!important;max-width:84%!important
-  }
-  #lesson .question-frame.v1013-match-ref .v1013-match-subtitle{
-    font-size:12px!important;margin-bottom:14px!important
-  }
-  #lesson .question-frame.v1013-match-ref .v960-narration-bar{
-    margin-bottom:20px!important
+  #lesson .question-frame.v1013-match-ref .v9916-task-title{max-width:84%!important
   }
   #lesson .question-frame.v1013-match-ref .v960-speak{
     min-height:44px!important;font-size:13px!important
@@ -157,15 +130,6 @@
 @media(max-height:720px){
   #lesson .question-frame.v1013-match-ref{
     padding-top:62px!important
-  }
-  #lesson .question-frame.v1013-match-ref .v9916-task-title{
-    margin-top:4px!important;font-size:24px!important
-  }
-  #lesson .question-frame.v1013-match-ref .v1013-match-subtitle{
-    margin-bottom:9px!important;font-size:11px!important
-  }
-  #lesson .question-frame.v1013-match-ref .v960-narration-bar{
-    margin-bottom:12px!important
   }
   #lesson .question-frame.v1013-match-ref.v1014-three-pairs .match-card{
     min-height:66px!important

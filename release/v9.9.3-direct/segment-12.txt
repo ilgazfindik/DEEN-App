@@ -1,3 +1,4 @@
+ function ensure(){if(context)return context;const Audio=window.AudioContext||window.webkitAudioContext;if(!Audio)return null;context=new Audio();stats.contexts++;master=context.createGain();master.gain.value=.245;master.connect(context.destination);return context}
  function unlock(){if(!enabled())return;try{const c=ensure();if(!c)return;unlocked=true;if(c.state==='suspended')Promise.resolve(c.resume()).catch(()=>{})}catch(_){}}
  function release(group){if(group.released)return;group.released=true;clearTimeout(group.timer);for(const voice of group.voices){try{voice.o.onended=null;voice.o.stop();voice.o.disconnect();voice.g.disconnect()}catch(_){}voices.delete(voice)}group.voices.clear();try{group.gain.disconnect()}catch(_){}groups.delete(group)}
  function fade(group){if(group.closing)return;group.closing=true;try{const t=context.currentTime;group.gain.gain.cancelScheduledValues(t);group.gain.gain.setTargetAtTime(0,t,.008);for(const v of group.voices)v.o.stop(t+.035)}catch(_){release(group)}}
@@ -556,9 +557,3 @@ window.DEEN_GAMEPLAY_FEEL_VERSION='5.2.0';
         if(!q)q=this.pick(pool,{newType:slot.newType,forceHard:slot.forceHard},ctx);
         if(!q)break;
         ctx.out.push(q);ctx.used.add(q.id);
-        ctx.typeCounts[q.activity_type]=(ctx.typeCounts[q.activity_type]||0)+1;
-        ctx.conceptCounts[q.concept_id]=(ctx.conceptCounts[q.concept_id]||0)+1;
-        if(q.variant_group_id)ctx.variantCounts[q.variant_group_id]=(ctx.variantCounts[q.variant_group_id]||0)+1;
-      }
-      while(ctx.out.length<target){
-        const q=this.pick(pool,{priority:true},ctx);

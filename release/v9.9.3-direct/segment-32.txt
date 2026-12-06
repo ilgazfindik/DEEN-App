@@ -1,3 +1,12 @@
+/* Onboarding without decorative top artwork: preserve cards, choices and flow. */
+#v998Onboarding .v998-top{margin-bottom:clamp(14px,2.5vh,24px)}
+#v998Onboarding .v998-copy h1{line-height:1.06}
+@media(max-height:760px){#v998Onboarding .v998-top{margin-bottom:12px}}
+/* Smooth directional onboarding, staggered choices and final mint sweep. */
+@keyframes deenOnboardForward{from{opacity:0;transform:translate3d(22px,0,0)}to{opacity:1;transform:translate3d(0,0,0)}}
+@keyframes deenOnboardBackward{from{opacity:0;transform:translate3d(-22px,0,0)}to{opacity:1;transform:translate3d(0,0,0)}}
+@keyframes deenOnboardInitial{from{opacity:0;transform:translate3d(0,12px,0)}to{opacity:1;transform:translate3d(0,0,0)}}
+@keyframes deenOnboardCard{from{opacity:0;transform:translate3d(0,11px,0)}to{opacity:1;transform:translate3d(0,0,0)}}
 #v998Onboarding[data-deen-motion="initial"] :is(.v998-copy,.deen-guest-note,.v998-dots){animation:deenOnboardInitial 320ms cubic-bezier(.22,.8,.2,1) both}
 #v998Onboarding[data-deen-motion="forward"] :is(.v998-copy,.v998-field,.v998-helper,.deen-guest-note,.v998-dots){animation:deenOnboardForward 320ms cubic-bezier(.22,.8,.2,1) both}
 #v998Onboarding[data-deen-motion="backward"] :is(.v998-copy,.v998-field,.v998-helper,.deen-guest-note,.v998-dots){animation:deenOnboardBackward 320ms cubic-bezier(.22,.8,.2,1) both}
@@ -403,22 +412,3 @@
  #lesson .question,
  #lesson .question-frame.v730-playful #questionText{
    font-size:clamp(15px,4.5vw,18px)!important;
-   line-height:1.12!important;margin:5px 0 5px!important;
- }
- #lesson .qtype,
- #lesson .question-frame.v730-playful #qType{display:none!important}
-
- /* Meryem / guide becomes a small in-question hint, not a second hero. */
- #lesson .v730-presenter{
-   grid-template-columns:48px minmax(0,1fr)!important;
-   gap:7px!important;align-items:center!important;margin:0 0 6px!important;
- }
- #lesson .v730-avatar-wrap{height:50px!important}
- #lesson .v730-avatar{width:44px!important;height:49px!important}
- #lesson .v730-avatar-wrap:after{height:7px!important;left:7px!important;right:7px!important;filter:blur(3px)!important}
- #lesson .v730-bubble{
-   min-height:46px!important;padding:7px 8px!important;
-   border-radius:12px 12px 12px 5px!important;
- }
- #lesson .v730-bubble:before{width:10px!important;height:10px!important;left:-6px!important;bottom:10px!important}
- #lesson .v730-speaker{font-size:5.5px!important;letter-spacing:.7px!important;margin-bottom:2px!important}

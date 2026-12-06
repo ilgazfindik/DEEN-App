@@ -1,3 +1,4 @@
+ document.documentElement.dataset.deenListenSelect='ready';
 })();
 </script>
 
@@ -491,8 +492,3 @@
   document.documentElement.dataset.deenU01S06Enrichment='ready';
   try{document.dispatchEvent(new CustomEvent('deen:content:enriched',{detail:{version:VERSION,build:BUILD,target:TARGET,added,ids:ITEMS.map(x=>x.id)}}))}catch(_){}
   setTimeout(()=>{try{window.DEEN_QUESTION_COVERAGE?.scan?.()}catch(_){}},0);
-  return true;
- }
- [0,120,420,1000,2200].forEach(ms=>setTimeout(()=>{if(!installed)install()},ms));
- window.DEEN_CONTENT_ENRICHMENT_V866={
-  version:VERSION,build:BUILD,target:TARGET,ids:ITEMS.map(x=>x.id),install,

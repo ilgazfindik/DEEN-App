@@ -68,6 +68,26 @@ Bloğu silme; içeriğini neden kaldırıldığını anlatan bir yorumla değiş
 `validateRelease` artık blok kimliği istemiyor (#285), yani etiket bırakmak zorunlu değil; ama farkı küçük tutmak için
 dosyayı yorumla bırakmak tercih edildi.
 
+## Ezilen CSS'i temizlemek
+
+Sonraki bir bloğun her zaman ezdiği bildirimleri özellik klasörü klasörü siler:
+
+```bash
+node scripts/prune-overridden-css.mjs <özellik>          # yalnızca rapor
+node scripts/prune-overridden-css.mjs <özellik> --write  # siler
+node scripts/check-css-cascade.cjs                       # Chromium ile: kaskad HEAD ile aynı mı
+node scripts/build-release.mjs && node scripts/build-release-manifest.mjs   # ve BUILD'i değiştir
+```
+
+Bir bildirim yalnızca şu durumda silinir: kuralının her seçicisi için sonraki bir blokta aynı bağlam (`@media` vb.),
+aynı seçici ve aynı özellik var ve o kazanıyor (`!important` kurallarıyla). JavaScript'in kimliğiyle andığı stil
+blokları (taşınan, kapatılan, yeniden yazılan) hiç düzenlenmez ve kazanan sayılmaz. Kazanan değer eski tarayıcının
+düşürebileceği bir şeyse (`dvh`, `env()`, `clamp()`, `-webkit-`…) silinen bildirim yedek olabileceği için bırakılır.
+
+`check-css-cascade.cjs`, iki halin her bloğunu Chromium'un kendi ayrıştırıcısıyla okur, kısayolları alt özelliklere
+açar ve her (bağlam, seçici, özellik) için kazananı karşılaştırır. Fark varsa commit etme. Bu kontrol statik kaskadı
+görür; görsel regresyon ve ilgili tarayıcı testleri yine çalıştırılır.
+
 ## Dosya taşımak
 
 Silmek yerine `archive/` altına `git mv` (aynı göreli yolla) ve `archive/README.md`'ye ekle. Önce `git grep` ile

@@ -668,4 +668,3 @@ window.DEEN_ONBOARDING_ANIMAL_CARDS={version:'10.7.0',ids:['lion','wolf','owl','
       else{
         card.disabled=false;
         card.classList.remove('matched','wrong');
-        setIndicatorNeutral(card);
