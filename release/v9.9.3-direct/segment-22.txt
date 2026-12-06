@@ -1,47 +1,3 @@
-.v730-bubble{position:relative;min-height:68px;border:1px solid rgba(131,199,190,.3);border-radius:18px 18px 18px 7px;background:linear-gradient(180deg,rgba(25,65,72,.96),rgba(15,48,57,.98));padding:11px 12px 10px;box-shadow:0 8px 22px rgba(0,0,0,.12)}
-.v730-bubble:before{content:'';position:absolute;left:-8px;bottom:12px;width:15px;height:15px;background:#10343d;border-left:1px solid rgba(131,199,190,.3);border-bottom:1px solid rgba(131,199,190,.3);transform:rotate(45deg);border-radius:0 0 0 4px}
-.v730-speaker{display:block;font-size:7px;letter-spacing:1px;font-weight:950;color:#efcc7c;margin-bottom:4px;text-transform:uppercase}
-.v730-line{display:block;font-size:12px;line-height:1.38;font-weight:740;color:#edf8f6}
-.question-frame.v730-playful #questionText{font-family:inherit!important;font-size:clamp(18px,5.1vw,23px)!important;line-height:1.17!important;text-align:left!important;letter-spacing:-.25px!important;margin:6px 0 7px!important;max-width:none!important;color:#fff!important}
-.question-frame.v730-playful #qType{font-size:9px!important;line-height:1.4!important;color:#91adb3!important;text-align:left!important;margin:0 0 12px!important}
-.question-frame.v730-playful #answerArea{gap:9px!important}
-.question-frame.v730-playful .options,.question-frame.v730-playful .v710-decisions,.question-frame.v730-playful .v710-clues{gap:8px!important}
-.question-frame.v730-playful .option,.question-frame.v730-playful .v710-decision,.question-frame.v730-playful .v710-clue,.question-frame.v730-playful .fill-choice{border-radius:16px!important;border-color:rgba(99,147,156,.36)!important;background:linear-gradient(180deg,rgba(21,59,69,.98),rgba(13,43,52,.98))!important;min-height:54px!important;box-shadow:0 3px 0 rgba(4,24,30,.65)!important}
-.question-frame.v730-playful .option:nth-child(2n),.question-frame.v730-playful .v710-decision:nth-child(2n){background:linear-gradient(180deg,rgba(38,54,75,.96),rgba(25,42,61,.98))!important;border-color:rgba(142,148,220,.28)!important}
-.question-frame.v730-playful .option.selected,.question-frame.v730-playful .v710-decision.selected,.question-frame.v730-playful .v710-clue.selected,.question-frame.v730-playful .fill-choice.selected{border-color:#76ddc1!important;background:linear-gradient(180deg,#1d5b53,#174a46)!important;transform:translateY(-1px)}
-.question-frame.v730-playful .option-label,.question-frame.v730-playful .v710-decision,.question-frame.v730-playful .v710-clue{font-size:12px!important;line-height:1.3!important;font-weight:760!important}
-.question-frame.v730-playful .option-badge,.question-frame.v730-playful .fill-choice-badge{display:none!important}
-.question-frame.v730-playful .template-action{border-radius:15px!important;min-height:48px!important;font-size:9px!important;letter-spacing:.8px!important;background:linear-gradient(180deg,#64e1c1,#2ebda9)!important;color:#042a2d!important;box-shadow:0 4px 0 #0b796f!important}
-.question-frame.v730-playful .template-action:disabled{background:#183d45!important;color:#68868b!important;box-shadow:0 3px 0 #0b272e!important}
-.question-frame.v730-playful .v710-case{border-radius:18px!important;background:radial-gradient(circle at 90% 0,rgba(237,200,115,.12),transparent 35%),#172f35!important}
-.question-frame.v730-playful .v710-story{border-radius:18px!important;background:linear-gradient(180deg,#173a46,#112f3a)!important}
-.question-frame.v730-playful .v710-story-avatar{background:#1b6559!important;color:#dff7ed!important}
-.question-frame.v730-playful .v710-binary button{border-radius:18px!important;min-height:82px!important;font-size:18px!important}
-.question-frame.v730-playful .v710-word-chip{border-radius:15px!important;background:linear-gradient(180deg,#254b58,#193a45)!important;min-height:50px!important}
-.question-frame.v730-playful .v710-match-card{border-radius:15px!important;min-height:58px!important}
-.question-frame.v730-playful .v710-rapid{border-radius:17px!important}
-.question-frame.v730-playful .feedback-box{border-radius:18px!important}
-.question-frame.v730-playful .feedback-box:not(.bad){background:linear-gradient(180deg,rgba(21,75,62,.95),rgba(14,56,49,.98))!important;border-color:rgba(112,222,183,.45)!important}
-.question-frame.v730-playful .feedback-box.bad{background:linear-gradient(180deg,rgba(88,65,37,.92),rgba(58,48,34,.98))!important;border-color:rgba(229,184,102,.45)!important}
-.question-frame.v730-playful .feedback-icon{border-radius:14px!important}
-.v730-feedback-line{display:block;font-size:10px;color:#cdeee4;margin:4px 0 0;font-weight:700}
-.question-frame.v730-playful + .lesson-note{display:none!important}
-.question-frame.v730-playful[data-v710-mode="branch_scenario"] #questionText,.question-frame.v730-playful[data-v710-mode="bug_hunt"] #questionText{font-size:18px!important}
-.v730-playful.v730-correct .v730-avatar{animation:v730yay .44s cubic-bezier(.2,.8,.3,1.25)}
-.v730-playful.v730-wrong .v730-avatar{animation:v730think .4s ease}
-.v730-playful.v730-correct .v730-bubble{border-color:rgba(110,232,188,.56);background:linear-gradient(180deg,rgba(25,87,70,.96),rgba(16,58,51,.98))}
-.v730-playful.v730-wrong .v730-bubble{border-color:rgba(231,189,112,.46);background:linear-gradient(180deg,rgba(74,59,36,.96),rgba(49,44,33,.98))}
-@keyframes v730yay{0%{transform:translateY(0) rotate(0)}45%{transform:translateY(-7px) rotate(-2deg)}100%{transform:translateY(0) rotate(0)}}
-@keyframes v730think{0%,100%{transform:rotate(0)}35%{transform:rotate(-2.5deg)}70%{transform:rotate(2.5deg)}}
-@media(max-width:390px){.v730-presenter{grid-template-columns:66px minmax(0,1fr);gap:8px}.v730-avatar-wrap{height:76px}.v730-avatar{width:64px;height:72px}.v730-bubble{min-height:60px;padding:9px 10px}.v730-line{font-size:10.5px}.question-frame.v730-playful #questionText{font-size:18px!important}.question-frame.v730-playful .option-label,.question-frame.v730-playful .v710-decision,.question-frame.v730-playful .v710-clue{font-size:11px!important}}
-html.v5-reduce .v730-playful .v730-avatar,html.v625-motion-off .v730-playful .v730-avatar{animation:none!important;transition:none!important}
-@media(prefers-reduced-motion:reduce){.v730-playful .v730-avatar{animation:none!important;transition:none!important}}
-</style>
-<script id="deen-v730-playful-learning-js">
-(()=>{
- if(window.__deenV730Applied)return;window.__deenV730Applied=true;
- const VERSION='7.3.0',PILOT='U01';
- window.DEEN_PLAYFUL_LEARNING_VERSION=VERSION;window.DEEN_RELEASE_VERSION=VERSION;document.title='DEEN v7.3 — Playful Learning';
  const REWRITES={"DEEN-U01-S01-001":"İslam deyince aklımıza ilk olarak ne gelmeli?","DEEN-U01-S01-002":"Bir arkadaşın “İslam ne demek?” diye sordu. Ona hangisini söylersin?","DEEN-U01-S01-003":"İman, ibadet ve ahlak neden birlikte öğreniliyor?","DEEN-U01-S01-004":"“Müslüman” kimdir?","DEEN-U01-S01-005":"Müslüman olmak belirli bir ülkeye ya da millete bağlı mıdır?","DEEN-U01-S01-006":"Kayıp kelimeyi bul: İslam’ın temelinde Allah’a “___” olma düşüncesi vardır.","DEEN-U01-S01-007":"İman + ibadet + ahlak… Bu üçü nasıl bir araya geliyor?","DEEN-U01-S01-008":"“İman” ne demek?","DEEN-U01-S01-009":"İbadet sadece namazdan mı ibarettir?","DEEN-U01-S01-010":"Hangisi gerçek bir ibadet örneği olabilir?","DEEN-U01-S01-011":"Kayıp kelimeyi bul: İslam’ı benimseyen kişiye “___” denir.","DEEN-U01-S01-012":"Kur’an Müslümanlar için neden önemlidir?","DEEN-U01-S01-013":"Hz. Muhammed Müslümanlar için nasıl bir rehberdir?","DEEN-U01-S01-014":"İslam yalnızca tek bir kültüre ait bir gelenek midir?","DEEN-U01-S02-001":"“Müslüman” deyince kimi kastediyoruz?","DEEN-U01-S02-002":"İmanı en kısa nasıl anlatırsın?","DEEN-U01-S02-003":"İman kalpte başlar; ibadetler de onun hayata yansımasına yardım eder. Doğru mu?","DEEN-U01-S02-004":"İbadetin yönelişi ve amacı nedir?","DEEN-U01-S02-005":"Kayıp kelime: İslam’ı benimseyen kişiye “___” denir.","DEEN-U01-S02-006":"Boşluğu tamamla: Kulluk ______ has kılınır.","DEEN-U01-S02-007":"Boşluğu tamamla: İman, bir şeyi ___ ile kabul edip inanmaktır.","DEEN-U01-S02-008":"Kavramları doğru açıklamalarına götür.","DEEN-U01-S02-009":"Kur’an’ın hayatımızdaki yeri nedir?","DEEN-U01-S02-010":"Peygamberin görevi neydi?","DEEN-U01-S02-011":"İman, ibadet ve ahlak birbirinden tamamen kopuktur.","DEEN-U01-S02-012":"Kavramları ait oldukları alanlarla eşleştir.","DEEN-U01-S02-013":"Doğru kavram çiftlerini bul.","DEEN-U01-S02-014":"“Ahlak” deyince aklımıza ne gelir?","DEEN-U01-S03-001":"Dört kavram, dört açıklama. Eşleri bul.","DEEN-U01-S03-002":"Ahlak, Kur’an ve peygamber… Doğru eşleri bul.","DEEN-U01-S03-003":"Bir parça eksik: iman + ibadet + ____.","DEEN-U01-S03-004":"İmanla ibadet arasındaki farkı hangisi iyi anlatıyor?","DEEN-U01-S03-005":"Müslüman, iman ve ibadet… Eşleştirmeyi tamamla.","DEEN-U01-S03-006":"İbadet var ama dürüstlük yok. Burada hangi alanı güçlendirmek gerekir?","DEEN-U01-S03-007":"İnanç, kulluk davranışlarıyla görünür hâle geliyor. Bu hangi kavram?","DEEN-U01-S03-008":"Hz. Muhammed’in rehberliği hangi iki yönüyle öne çıkar?","DEEN-U01-S03-009":"Kur’an, peygamber ve ahlak… Doğru açıklamaları bul.","DEEN-U01-S03-010":"İslam ile Müslüman arasındaki bağı hangisi doğru kuruyor?","DEEN-U01-S03-011":"İslam, Müslüman, iman ve ahlak… Eşleri tamamla.","DEEN-U01-S03-012":"İman, ibadet ve ahlakın ilişkisini hangisi dengeli anlatıyor?","DEEN-U01-S03-013":"İbadet, ahlak ve iman… Doğru eşleri bul.","DEEN-U01-S03-014":"Kayıp parça hangisi? Bu ünitenin temel kutsal kaynağı: ____.","DEEN-U01-S04-001":"Ali bir yalanı fark edip “Bu doğru değil.” diye düşünüyor. Ali’de hangi farkındalık devrede?","DEEN-U01-S04-002":"Zeynep kopya çekmiyor çünkü Allah’ın her şeyi gördüğünü düşünüyor. Burada hangi iki alan birlikte çalışıyor?","DEEN-U01-S04-003":"Yusuf şöyle dedi: “İbadet ile insanlara nasıl davrandığımın hiç ilgisi yok.” Sence nerede yanılıyor?","DEEN-U01-S04-004":"Yusuf şöyle dedi: “Müslüman olmak için belirli bir ülkede doğmak gerekir.” Hatasını bul.","DEEN-U01-S04-005":"Mehmet kaba bir yorum yazacakken vazgeçip daha nazik bir cümle kuruyor. Bu seçim neyi gösteriyor?","DEEN-U01-S04-006":"Elif tartışmadan sonra sakinleşip özür diliyor. Burada hangi değer öne çıkıyor?","DEEN-U01-S04-007":"Birisi “İbadetine bakıp bir insanın bütün ahlakını kesin bilirim.” diyor. Buradaki hata ne?","DEEN-U01-S04-008":"Can yaptığı hatayı saklamıyor, dürüstçe anlatıyor. Hangi değer öne çıkıyor?","DEEN-U01-S04-009":"İslam günlük hayata da dokunur mu?","DEEN-U01-S04-010":"Ayşe dedikoduya katılmıyor. Bu tutum neyi gösteriyor?","DEEN-U01-S04-011":"Birisi “İslam sadece ibadetlerden ibaret, günlük hayatla ilgisi yok.” diyor. Hata nerede?","DEEN-U01-S04-012":"Emre fazla para üstünü geri götürüyor. Bu davranışın merkezinde hangi değer var?","DEEN-U01-S04-013":"İbadetlerine önem veren biri aynı zamanda dürüst ve saygılı davranıyor. Bu bize ne gösteriyor?","DEEN-U01-S04-014":"Selin yanlış bir dinî bilgiyi küçümsemeden düzeltiyor. Burada hangi değer var?","DEEN-U01-S04-015":"Yusuf şöyle dedi: “İbadet önemli ama insanlara karşı sorumluluklarım bununla ilgisiz.” Burada ne eksik?","DEEN-U01-S04-016":"Burak haksız yere suçlanınca bağırmak yerine sakin ve adil konuşuyor. Hangi değerler öne çıkıyor?","DEEN-U01-S05-001":"Bir arkadaşın “İslam nasıl bir yaşam anlayışı sunar?” diye sordu. Ne dersin?","DEEN-U01-S05-002":"Kayıp kelime: Dili ve milliyeti ne olursa olsun İslam’ı benimseyen kişiye “___” denir.","DEEN-U01-S05-003":"İman yalnızca dışarıdan gördüğümüz davranışlarla tam olarak ölçülebilir.","DEEN-U01-S05-004":"Arkadaşın “İbadet sadece namazdır.” dedi. Ona ne söylersin?","DEEN-U01-S05-005":"Ahlak İslam’ın neresinde duruyor?","DEEN-U01-S05-006":"Kayıp kelimeyi bul: İbadette Allah’ın ___ gözetilir.","DEEN-U01-S05-007":"Dört kavramı doğru açıklamalarına götür.","DEEN-U01-S05-008":"Şemada “İman = ibadet = ahlak” yazıyor. Hata nerede?","DEEN-U01-S05-009":"Arkadaşın kopya teklif ediyor, sen reddediyorsun. Bu tepki neyi gösteriyor?","DEEN-U01-S05-010":"Birisi “Peygamber sadece tarihte kalmış bir kişidir.” diyor. Ona ne söylersin?","DEEN-U01-S05-011":"Kur’an günlük yaşamımıza da yön verir.","DEEN-U01-S05-012":"Kayıp kelime: Güzel ve ___ davranışlar ahlakın önemli bir parçasıdır.","DEEN-U01-S05-013":"İman, ibadet ve ahlak üç ayrı din gibi düşünülebilir mi?","DEEN-U01-S05-014":"Birisi “Namaz kılıyorum, kimseye yardım etmesem de olur.” diyor. Burada ne eksik?","DEEN-U01-S05-015":"Kur’an, peygamber, ibadet ve ahlak… Eşleri bul.","DEEN-U01-S05-016":"Birisi “İslam’ı bilmek yeter, davranışların önemi yok.” diyor. Sen ne dersin?","DEEN-U01-S06-001":"Arkadaşın “İslam sadece birkaç ibadetten oluşur.” diyor. Ona nasıl cevap verirsin?","DEEN-U01-S06-002":"Arkadaşın “Müslüman olmak için belli bir soydan gelmek gerekir.” diyor. Ne dersin?","DEEN-U01-S06-003":"İbadetin amacı toplumda iyi görünmektir.","DEEN-U01-S06-004":"Yusuf şöyle dedi: “İnanç zihinde kalır; ibadet ve ahlakla bağlantısı yoktur.” Hata nerede?","DEEN-U01-S06-005":"Arkadaşın “Din sadece camide yaşanır.” diyor. Ona ne söylersin?","DEEN-U01-S06-006":"İman + ibadet + ahlak ilişkisini hangisi iyi özetliyor?","DEEN-U01-S06-007":"Birisi “Kur’an sadece geçmiş olayları anlatan bir tarih kitabıdır.” diyor. Neyi kaçırıyor?","DEEN-U01-S06-008":"Arkadaşın “İman sadece ağızdan söylenen bir cümledir.” diyor. Ona ne söylersin?","DEEN-U01-S06-009":"Peygamberin hayatı günlük davranışlarımız için de örnektir.","DEEN-U01-S06-010":"Bir arkadaşın sabırsız davrandığını fark edip kendini değerlendiriyor. Bu hangi farkındalık?","DEEN-U01-S06-011":"Hızlı hatırla: İbadet ne demek?","DEEN-U01-S06-012":"İman + ibadet + güzel ahlak birlikteyse bu bize ne gösterir?","DEEN-U01-S07-001":"Son tur: İslam’ı tek cümlede nasıl anlatırsın?","DEEN-U01-S07-002":"Kimse görmese bile dürüst davranmak hangi öğretiyle ilişkilidir?","DEEN-U01-S07-003":"İman sadece törenlere katılmak değil, kalben inanmakla da ilgilidir. Doğru mu?","DEEN-U01-S07-004":"Final eşleştirme: iman, ibadet, ahlak ve Kur’an.","DEEN-U01-S07-005":"Birisi “İman, ibadet ve ahlak tamamen kopuk konular.” diyor. Hatasını bul.","DEEN-U01-S07-006":"Farklı ülkelerden insanlar aynı camide buluşuyor. Bu, Müslüman kimliği hakkında ne anlatıyor?","DEEN-U01-S07-007":"Peygamberin temel rolünü hangisi en iyi anlatıyor?","DEEN-U01-S07-008":"Hızlı hatırla: İslam’ın merkezindeki fikir neydi?","DEEN-U01-S07-009":"Hızlı hatırla: İbadetin temel amacı ne?","DEEN-U01-S07-010":"Hızlı hatırla: Ahlak ne demek?","DEEN-U01-S07-011":"Kur’an ahlaki konularda da rehberlik eder.","DEEN-U01-S07-012":"İslam, Müslüman ve peygamber… Üç doğru eşleşmeyi bul.","DEEN-U01-S07-013":"İbadetlerine önem veren biri çevresine de saygılı ve dürüst. Bu hangi bağı gösteriyor?","DEEN-U01-S07-014":"Üniteyi kapatıyoruz: İslam’ı hangi ifade en iyi özetliyor?"};
  const FILL_CHOICES={"DEEN-U01-S01-006":["teslim","uzak","kayıtsız","bağımsız"],"DEEN-U01-S01-011":["Müslüman","peygamber","melek","ibadet"],"DEEN-U01-S02-005":["Müslüman","peygamber","melek","ibadet"],"DEEN-U01-S02-007":["kalp","dil","göz","el"],"DEEN-U01-S05-002":["Müslüman","peygamber","melek","ibadet"],"DEEN-U01-S05-006":["rızasını","şöhreti","alkışı","yarışını"],"DEEN-U01-S05-012":["dürüst","kırıcı","umursamaz","aceleci"]};
  const MODE_NAMES={choice_cards:'CEVAP KARTLARI',binary:'HIZLI KARAR',rapid_recall:'HIZLI HATIRLA',drag_match:'EŞLERİ BUL',word_choice:'KAYIP KELİME',bug_hunt:'HATA AVI',branch_scenario:'KARAR ANI',listen_pick:'DİNLE & BUL',word_builder:'KELİME OYUNU',typed_recall:'AKTİF HATIRLA',fallback:'MİNİ GÖREV'};
@@ -371,3 +327,95 @@ This placeholder preserves segment 18 in the fixed release manifest without rest
   if(!v)return[];
   if(Array.isArray(v))return v.map(x=>Array.isArray(x)?[normText(x[0]),normText(x[1])]:[normText(x?.left??x?.key),normText(x?.right??x?.value)]).sort((a,b)=>a[0].localeCompare(b[0],'tr'));
   if(typeof v==='object')return Object.entries(v).map(([k,val])=>[normText(k),normText(val)]).sort((a,b)=>a[0].localeCompare(b[0],'tr'));
+  return[];
+ }
+ function grade(input,response){
+  const q=normalizeQuestion(input);
+  if(q.type===TYPES.PRONUNCIATION)return {gradable:false,correct:null,reason:'speech_engine_required'};
+  let correct=false;
+  if([TYPES.MCQ,TYPES.CARD,TYPES.SCENARIO,TYPES.ODD_ONE_OUT,TYPES.LISTEN_SELECT].includes(q.type)) correct=sameValue(response,q.answer);
+  else if(q.type===TYPES.TRUE_FALSE) correct=Boolean(response)===q.answer;
+  else if(q.type===TYPES.FILL_BLANK){const accepted=Array.isArray(q.answer)?q.answer:[q.answer];correct=accepted.some(a=>normText(a)===normText(response))}
+  else if(q.type===TYPES.SEQUENCE){const expected=q.answer||q.sequence||[],got=Array.isArray(response)?response:[];correct=expected.length===got.length&&expected.every((x,i)=>sameValue(x,got[i]))}
+  else if(q.type===TYPES.MATCH){const expected=canonicalPairs(q.pairs||q.answer),got=canonicalPairs(response);correct=expected.length===got.length&&expected.every((p,i)=>p[0]===got[i]?.[0]&&p[1]===got[i]?.[1])}
+  return {gradable:true,correct,answer:clone(q.answer??q.pairs??q.sequence??null)};
+ }
+ function shuffle(a,rng=Math.random){const out=[...a];for(let i=out.length-1;i>0;i--){const j=Math.floor(rng()*(i+1));[out[i],out[j]]=[out[j],out[i]]}return out}
+ function buildSection(pool,opts={}){
+  const count=Math.max(1,Number(opts.count)||10),rng=typeof opts.rng==='function'?opts.rng:Math.random;
+  let items=(Array.isArray(pool)?pool:[]).map(normalizeQuestion);
+  if(Array.isArray(opts.allowedTypes)&&opts.allowedTypes.length){const allowed=new Set(opts.allowedTypes);items=items.filter(q=>allowed.has(q.type))}
+  items=shuffle(items,rng);
+  const out=[],usedTypeCount={};
+  while(items.length&&out.length<count){
+   const last=out.at(-1)?.type,prev=out.at(-2)?.type;
+   let candidates=items.filter(q=>q.type!==last&&q.type!==prev);
+   if(!candidates.length)candidates=items.filter(q=>q.type!==last);
+   if(!candidates.length)candidates=items;
+   candidates.sort((a,b)=>(usedTypeCount[a.type]||0)-(usedTypeCount[b.type]||0));
+   const min=usedTypeCount[candidates[0]?.type]||0;
+   const best=candidates.filter(q=>(usedTypeCount[q.type]||0)===min);
+   const pick=best[Math.floor(rng()*best.length)]||candidates[0];
+   out.push(pick);usedTypeCount[pick.type]=(usedTypeCount[pick.type]||0)+1;
+   items.splice(items.indexOf(pick),1);
+  }
+  return out;
+ }
+ function analyzeSection(items){
+  const q=(items||[]).map(normalizeQuestion),types=q.map(x=>x.type),counts={};types.forEach(t=>counts[t]=(counts[t]||0)+1);
+  let consecutiveRepeats=0;for(let i=1;i<types.length;i++)if(types[i]===types[i-1])consecutiveRepeats++;
+  return {count:q.length,uniqueTypes:Object.keys(counts).length,counts,consecutiveRepeats,diverse:consecutiveRepeats===0&&Object.keys(counts).length>=Math.min(6,q.length)};
+ }
+ function emit(name,detail){
+  const payload={version:VERSION,at:Date.now(),...detail};
+  try{document.dispatchEvent(new CustomEvent('deen:question:'+name,{detail:payload}))}catch(_){}
+  return payload;
+ }
+ function feedbackProfile(correct,streak){
+  if(!correct)return {tone:'coach',intensity:'soft',label:'Tekrar deneyelim'};
+  if(streak>=5)return {tone:'celebrate',intensity:'high',label:'Seri ×'+streak};
+  if(streak>=3)return {tone:'reward',intensity:'medium',label:'Harika seri!'};
+  return {tone:'reward',intensity:'light',label:'Doğru!'};
+ }
+ function createSession(pool,opts={}){
+  const questions=opts.keepOrder?(pool||[]).map(normalizeQuestion):buildSection(pool,{...opts,count:opts.count||Math.min(10,(pool||[]).length||10)});
+  const state={id:String(opts.id||('session_'+Date.now())),index:0,streak:0,bestStreak:0,correct:0,wrong:0,answers:[],startedAt:Date.now(),finishedAt:null};
+  const api={
+   questions,
+   state,
+   current:()=>questions[state.index]||null,
+   submit(response,extra={}){
+    const q=questions[state.index];if(!q)return {ok:false,reason:'finished'};
+    const result=grade(q,response),isCorrect=result.correct===true;
+    if(result.gradable){if(isCorrect){state.correct++;state.streak++;state.bestStreak=Math.max(state.bestStreak,state.streak)}else{state.wrong++;state.streak=0}}
+    const record={questionId:q.id,type:q.type,knowledgeKey:q.knowledgeKey,response:clone(response),correct:result.correct,gradable:result.gradable,elapsedMs:Number(extra.elapsedMs)||0,at:Date.now()};
+    state.answers.push(record);
+    const feedback=feedbackProfile(isCorrect,state.streak);
+    emit('answered',{sessionId:state.id,record,feedback,streak:state.streak});
+    if(result.gradable)emit(isCorrect?'correct':'incorrect',{sessionId:state.id,record,feedback,streak:state.streak});
+    if(isCorrect&&state.streak>=3)emit('combo',{sessionId:state.id,streak:state.streak,feedback});
+    state.index++;
+    if(state.index>=questions.length){state.finishedAt=Date.now();emit('complete',{sessionId:state.id,summary:api.summary()})}
+    return {ok:true,...result,feedback,streak:state.streak,next:api.current()};
+   },
+   summary:()=>({id:state.id,total:questions.length,answered:state.answers.length,correct:state.correct,wrong:state.wrong,bestStreak:state.bestStreak,accuracy:state.answers.filter(x=>x.gradable).length?Math.round(state.correct/state.answers.filter(x=>x.gradable).length*100):0,finished:!!state.finishedAt,durationMs:(state.finishedAt||Date.now())-state.startedAt}),
+   reset(){state.index=0;state.streak=0;state.bestStreak=0;state.correct=0;state.wrong=0;state.answers.length=0;state.startedAt=Date.now();state.finishedAt=null;emit('reset',{sessionId:state.id});return api}
+  };
+  emit('session',{sessionId:state.id,count:questions.length,analysis:analyzeSection(questions)});
+  return api;
+ }
+ window.DEEN_QUESTION_TYPES=TYPES;
+ window.DEEN_QUESTION_ENGINE={
+  version:VERSION,build:BUILD,types:TYPES,typeList:TYPE_LIST,typeMeta:TYPE_META,
+  normalize:normalizeQuestion,validate:validateQuestion,grade,buildSection,analyzeSection,createSession,feedbackProfile,
+  check:()=>({version:VERSION,build:BUILD,types:TYPE_LIST.length,labels:TYPE_LIST.map(t=>TYPE_META[t].label),ready:true})
+ };
+ document.documentElement.dataset.deenQuestionEngine='ready';
+})();
+</script>
+
+<!-- DEEN v8.5.2 — Premium Card Choice -->
+<style id="deen-v852-card-choice-css">
+.question-frame.v852-card-mode{padding-top:46px}
+.question-frame.v852-card-mode .qtype{margin-bottom:10px;color:#9fb9bd}
+.question-frame.v852-card-mode .template-action{display:none!important}

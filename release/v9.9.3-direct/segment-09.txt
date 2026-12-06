@@ -45,19 +45,14 @@ function loadState(){
  }catch(e){return JSON.parse(JSON.stringify(DEFAULT_STATE))}
 }
 function saveState(){try{storageSet('deen_v4_1_state',JSON.stringify(state))}catch(e){}}
-function refillEnergy(){if(state.premium)return;const now=Date.now(),g=Math.floor((now-(state.lastEnergyAt||now))/(5*60*1000));if(g>0){state.energy=Math.min(MAX_ENERGY,state.energy+g);state.lastEnergyAt=now;saveState()}}
+/* Engine clean-up (Mimari): the first definitions of refillEnergy, updateUI, stageState, scrollToCurrent, finalUnlocked, renderSectionFinal, showSectionFinalResult, shuffle, startSmartReview, renderAudioPanel, showEnergy, rewardAd, togglePremium, resetPreview and mountV5 were removed. Later in this block each is assigned anew (NAME=function...) without keeping the old one, and an instrumented build showed the old bodies never ran (tr/en/ar; new, onboarded and premium learners; load and lesson flows). */
 function unitStages(u){return STAGES.filter(s=>s.unit===u)}
 function masteryFor(u){const arr=unitStages(u);return Math.round(arr.reduce((a,s)=>a+(state.stageScores[s.id]||0),0)/arr.length)}
-function updateUI(){refillEnergy();const e=state.premium?'∞':state.energy;['energyTop','lessonEnergy','profileEnergy'].forEach(id=>{const x=document.getElementById(id);if(x)x.textContent=e});document.getElementById('xpTop').textContent=state.xp;document.getElementById('profileXp').textContent=state.xp;document.getElementById('leagueXp').textContent=state.xp+' XP';document.getElementById('streakTop').textContent=state.streak;const ls=document.getElementById('lessonStreakMini');if(ls)ls.textContent=state.streak;document.getElementById('completedCount').textContent=state.completed.length;document.getElementById('mistakeCount').textContent=state.mistakes.length;const ms=['U01','U02','U03','U04','U05'].map(masteryFor);document.getElementById('masteryPercent').textContent=Math.round(ms.reduce((a,b)=>a+b,0)/ms.length)+'%';ms.forEach((m,i)=>{const n=i+1;document.getElementById('m'+n).style.width=m+'%';document.getElementById('m'+n+'Txt').textContent=m+'%'});['U01','U02','U03','U04','U05'].forEach((u,i)=>{const n=state.completed.filter(x=>x.startsWith(u)).length;document.getElementById('u'+(i+1)+'Progress').style.width=(n/7*100)+'%';document.getElementById('u'+(i+1)+'Count').textContent=n+'/7 aşama'});renderPaths();renderSectionFinal()}
-function stageState(unit,index){const arr=unitStages(unit),s=arr[index],done=state.completed.includes(s.id);const gate={U01:null,U02:'U01-S07',U03:'U02-S07',U04:'U03-S07',U05:'U04-S07'}[unit];const unitOpen=!gate||state.completed.includes(gate);const prevOpen=index===0||state.completed.includes(arr[index-1].id);return{done,locked:!previewMode&&(!unitOpen||!prevOpen),current:!done&&unitOpen&&prevOpen}}
-function scrollToCurrent(unit){const arr=unitStages(unit);const s=arr.find(x=>!state.completed.includes(x.id))||arr[arr.length-1];document.getElementById('slot-'+s.id)?.scrollIntoView({behavior:'smooth',block:'center'})}
 
 const FINAL_UNIT_QUOTAS={U01:3,U02:4,U03:4,U04:4,U05:5};
 const FINAL_ALLOWED_TYPES=new Set(['multiple_choice','true_false','fill_blank','matching','missing_item','scenario','error_spotting','progressive_recall','speed_review']);
 const FINAL_REQUIRED_TYPES=['multiple_choice','scenario','matching','error_spotting','progressive_recall','fill_blank','true_false'];
 const FINAL_UNIT_NAMES={U01:'İslam Nedir?',U02:"Allah'a İman",U03:'Kelime-i Şehadet',U04:"İslam'ın Beş Şartı",U05:'İmanın Esasları'};
-function finalUnlocked(){return previewMode||state.completed.includes('U05-S07')}
-function renderSectionFinal(){const card=document.getElementById('sectionFinalCard'),btn=document.getElementById('startFinalBtn'),ey=document.getElementById('finalEyebrow'),best=document.getElementById('finalBest'),orb=document.getElementById('finalOrb');if(!card||!btn)return;const unlocked=finalUnlocked(),done=!!state.sectionFinal.completed;card.classList.toggle('locked',!unlocked);card.classList.toggle('completed',done);btn.disabled=!unlocked;best.textContent='En iyi skor · '+(state.sectionFinal.bestScore?state.sectionFinal.bestScore+'%':'—');if(done){ey.textContent='KISIM 1 TAMAMLANDI · '+(state.sectionFinal.rank||'USTALIK');btn.textContent='FİNALİ TEKRARLA · 20 SORU';orb.textContent=state.sectionFinal.rank==='ALTIN USTALIK'?'✦':'🏆'}else if(unlocked){ey.textContent='HAZIR · USTALIK SINAVI';btn.textContent='TEMELLER USTALIĞINI BAŞLAT';orb.textContent='🏆'}else{ey.textContent='KİLİTLİ · USTALIK SINAVI';btn.textContent="ÜNİTE 5 CHALLENGE'I TAMAMLA";orb.textContent='🔒'}btn.onclick=unlocked?startSectionFinal:null;const s2=document.getElementById('section2Card'),s2e=document.getElementById('section2Eyebrow'),s2c=document.getElementById('section2Copy'),s2l=document.getElementById('section2Lock');if(s2){s2.classList.toggle('unlocked',done);s2e.textContent=done?'SONRAKİ KISIM · AÇILDI':'SONRAKİ KISIM · KİLİTLİ';s2c.textContent=done?'Kısım 1 tamamlandı. Kısım 2 müfredatı eklenmeye hazır.':'Temeller Ustalığı sınavını %80 veya üzeriyle tamamladığında açılır.';s2l.textContent=done?'→':'🔒'}}
 function finalWeakConceptCounts(){const c={};for(const id of state.mistakes){const q=QUESTIONS.find(x=>x.id===id);if(q&&q.concept_id)c[q.concept_id]=(c[q.concept_id]||0)+1}return c}
 function finalQuestionWeight(q,unit,typeCounts,conceptCounts,weakConcepts){let w=1;if(state.mistakes.includes(q.id))w+=5;if(weakConcepts[q.concept_id])w+=Math.min(4,weakConcepts[q.concept_id]*1.15);const ss=state.stageScores[q.stage_id];if(Number.isFinite(ss))w+=Math.max(0,(100-ss)/24);w+=Math.max(0,(100-masteryFor(unit))/35);if(q.cognitive_level==='application')w+=1.35;else if(q.cognitive_level==='recall')w+=.7;if(q.difficulty==='hard')w+=.75;else if(q.difficulty==='medium')w+=.35;w/=1+(conceptCounts[q.concept_id]||0)*1.15;w/=1+Math.max(0,(typeCounts[q.activity_type]||0)-2)*.45;return Math.max(.08,w)}
 function weightedChoice(pool,weightFn){if(!pool.length)return null;const a=pool.map(q=>({q,w:weightFn(q)})),sum=a.reduce((s,x)=>s+x.w,0);let r=Math.random()*sum;for(const x of a){r-=x.w;if(r<=0)return x.q}return a[a.length-1].q}
@@ -68,10 +63,8 @@ function resetResultView(finalMode){DEENFeel.end('result');DEENFeel.end('return'
 function startSectionFinal(){if(window.DEEN_APP_LOCALE?.get?.()==='ar')return window.DEEN_ARABIC_UI?.pending?.();if(!finalUnlocked())return;const qs=chooseSectionFinal();if(qs.length!==20){alert('Final soru havuzu hazırlanamadı.');return}session={stage:{id:'SECTION1-FINAL',title:'Temeller Ustalığı',xp:260,energy:0},final:true,questions:qs,index:0,correct:0,combo:0,bestCombo:0,responses:[],priorityIds:finalPriorityIds(qs)};document.getElementById('lesson').classList.add('active');document.getElementById('quizView').style.display='flex';resetResultView(true);setLessonStatus(true);renderQuestion()}
 function finalUnitBreakdown(){const stats={};for(const u of Object.keys(FINAL_UNIT_QUOTAS))stats[u]={correct:0,total:0};for(const r of session.responses){if(stats[r.unit]){stats[r.unit].total++;if(r.correct)stats[r.unit].correct++}}return stats}
 function topWrongTopics(){const c={};for(const r of session.responses){if(!r.correct)c[r.topic]=(c[r.topic]||0)+1}return Object.entries(c).sort((a,b)=>b[1]-a[1]).slice(0,2).map(x=>x[0])}
-function showSectionFinalResult(){const total=session.questions.length,pct=Math.round(session.correct/total*100),passed=pct>=80,gold=pct>=95,priority=session.responses.filter(r=>r.priority),retention=priority.length?Math.round(priority.filter(r=>r.correct).length/priority.length*100):pct,knowledge=pct,earned=passed?(gold?320:260):90;state.xp+=earned;state.sectionFinal.attempts=(state.sectionFinal.attempts||0)+1;state.sectionFinal.bestScore=Math.max(state.sectionFinal.bestScore||0,pct);state.sectionFinal.lastKnowledge=knowledge;state.sectionFinal.lastRetention=retention;if(passed){state.sectionFinal.completed=true;state.sectionFinal.rank=gold?'ALTIN USTALIK':'USTALIK'}const breakdown=finalUnitBreakdown(),strength=Object.entries(breakdown).filter(([u,s])=>s.total&&s.correct/s.total>=.8).sort((a,b)=>(b[1].correct/b[1].total)-(a[1].correct/a[1].total)).slice(0,3).map(([u])=>FINAL_UNIT_NAMES[u]),wrong=topWrongTopics();document.getElementById('quizView').style.display='none';const rv=document.getElementById('resultView');rv.classList.add('show','final-mode');document.getElementById('resultTitle').textContent=gold?'Altın Ustalık':passed?'Kısım 1 tamamlandı':'Biraz daha pekiştirelim';document.getElementById('resultSubtitle').textContent=passed?'Temeller Ustalığı başarıyla tamamlandı':'Geçiş için %80 gerekiyor';document.getElementById('resultPct').textContent=pct+'%';document.getElementById('resultPct').style.color=gold?'#ffe06e':passed?'var(--teal)':'#ff9b72';document.getElementById('resultCorrect').textContent=session.correct+'/'+total;document.getElementById('resultXp').textContent='+'+earned;document.getElementById('resultCombo').textContent=session.bestCombo+'x';document.getElementById('finalKnowledge').textContent=knowledge+'%';document.getElementById('finalRetention').textContent=retention+'%';document.getElementById('finalStrengths').textContent=strength.length?strength.join(' · '):'Henüz belirgin bir güçlü alan yok';document.getElementById('finalReview').textContent=wrong.length?wrong.join(' · '):'Belirgin tekrar ihtiyacı yok';document.getElementById('finalRank').textContent=gold?'✦ ALTIN USTALIK':passed?'✓ TEMELLER USTASI':'↻ SMART REVIEW ÖNERİLİYOR';const medal=document.getElementById('resultMedal');medal.style.borderColor=gold?'#ffe06e':passed?'var(--teal)':'#ff8e68';medal.style.color=gold?'#ffe06e':passed?'var(--teal)':'#ff8e68';const btn=document.getElementById('resultContinueBtn');if(passed){btn.textContent='KISIM 1’İ TAMAMLA';btn.onclick=()=>{finishLesson();setTimeout(()=>document.getElementById('section2Card')?.scrollIntoView({behavior:'smooth',block:'center'}),120)}}else{btn.textContent='AKILLI TEKRARA GİT';btn.onclick=()=>{finishLesson();startSmartReview()}}saveState();updateUI()}
 
 function poolFor(id){return QUESTIONS.filter(q=>q.stage_id===id)}
-function shuffle(a){a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
 function startStage(id){
  const arabic=window.DEEN_APP_LOCALE?.get?.()==='ar';
  const pilot=window.DEEN_ARABIC_PILOT;
@@ -93,7 +86,6 @@ function startStage(id){
  renderQuestion();
  if(arabic)pilot.decorate?.();
 }
-function startSmartReview(){if(window.DEEN_APP_LOCALE?.get?.()==='ar')return window.DEEN_ARABIC_UI?.pending?.();const missed=QUESTIONS.filter(q=>state.mistakes.includes(q.id));if(!missed.length){startStage('U01-S06');return}if(!state.premium&&state.energy<3){showEnergy();return}if(!state.premium)state.energy-=3;session={stage:{id:'SMART',title:'Akıllı Tekrar',xp:45,energy:3},questions:shuffle(missed).slice(0,7),index:0,correct:0,combo:0,bestCombo:0};document.getElementById('lesson').classList.add('active');document.getElementById('quizView').style.display='flex';resetResultView(false);setLessonStatus(false);renderQuestion();try{saveState();updateUI()}catch(e){console.error('Smart review state update',e)}}
 function normalize(s){return (s||'').toLocaleLowerCase('tr-TR').trim().replace(/[.,;:!?\'"“”‘’()]/g,'').replace(/\s+/g,' ')}
 
 function iconForQuestion(q){
@@ -320,3 +312,174 @@ function renderQuestion(){
    renderedOptions(q).forEach((opt,idx)=>{
      const b=document.createElement('button');b.className='option';b.type='button';
      const badge=document.createElement('span');badge.className='option-badge';badge.textContent=letters[idx]||String(idx+1);
+     const label=document.createElement('span');label.className='option-label';label.textContent=opt;
+     b.appendChild(badge);
+     if((wrap.classList.contains('grid') || useCardGrid) && !useTF){
+        const icon=document.createElement('span');icon.className='option-icon';icon.textContent=optionVisualSymbol(opt);b.appendChild(icon);
+     }
+     b.appendChild(label);
+     b.onclick=()=>{if(document.getElementById('feedback').classList.contains('show'))return;wrap.querySelectorAll('.option').forEach(x=>x.classList.remove('selected'));b.classList.add('selected');currentChoiceSelection={value:opt,button:b};cta.disabled=false;cta.textContent='Kontrol Et'};
+     wrap.appendChild(b);
+   });
+   area.appendChild(wrap);
+   const cta=document.createElement('button');cta.className='template-action';cta.type='button';cta.disabled=true
+   cta.textContent='Bir kart seç';
+   cta.onclick=()=>{if(currentChoiceSelection)submitAnswer(currentChoiceSelection.value,currentChoiceSelection.button)};
+   area.appendChild(cta);
+ }
+}
+
+function renderFillBlank(q,area){
+ document.documentElement.dataset.deenFillOwner='segment-09';
+ document.documentElement.dataset.deenFillRenderer='core09-v1034';
+ const frame=document.querySelector('#lesson .question-frame');
+ if(frame)frame.dataset.deenFillRenderer='core09-v1034';
+ const letters='ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+
+ if(Array.isArray(q.options_tr) && q.options_tr.length){
+   if(frame)frame.classList.add('v1039-fill-duo','v1040-fill-interactive');
+   document.documentElement.dataset.deenFillRenderer='core09-v1041';
+   if(frame)frame.dataset.deenFillRenderer='core09-v1041';
+
+   const currentSentenceEl=()=>frame?.querySelector('.deen-character-question-text')||document.getElementById('questionText');
+   const source=String(q.question_tr||q.prompt_tr||q.question||'').trim();
+   let selected=null;
+   let slot=null;
+   let cta=null;
+   let grid=null;
+   let pointerGhost=null;
+   let pointerDrag=null;
+
+   function feedbackOpen(){
+     return document.getElementById('feedback')?.classList.contains('show');
+   }
+
+   function renderInlineSlot(value='',status=''){
+     const sentenceEl=currentSentenceEl();
+     if(!sentenceEl)return null;
+     const match=source.match(/_{3,}/);
+     if(!match){sentenceEl.textContent=source;return null}
+
+     const before=source.slice(0,match.index);
+     const after=source.slice(match.index+match[0].length);
+     sentenceEl.textContent='';
+     sentenceEl.appendChild(document.createTextNode(before));
+
+     const nextSlot=document.createElement('span');
+     nextSlot.className='v1039-fill-slot v1040-fill-slot';
+     nextSlot.dataset.filled=value?'1':'0';
+     nextSlot.setAttribute('aria-label',value?'Seçilen kelime: '+value:'Boşluk');
+     if(status)nextSlot.classList.add(status);
+
+     if(value){
+       const word=document.createElement('span');
+       word.className='v1040-fill-slot-word';
+       word.textContent=value;
+       nextSlot.appendChild(word);
+       nextSlot.classList.add('v1040-slot-pop');
+     }else{
+       const placeholder=document.createElement('span');
+       placeholder.className='v1040-fill-slot-placeholder';
+       placeholder.textContent='\u00A0\u00A0\u00A0\u00A0';
+       nextSlot.appendChild(placeholder);
+     }
+
+     nextSlot.addEventListener('click',()=>{
+       if(!feedbackOpen()&&selected)clearSelection();
+     });
+
+     nextSlot.addEventListener('dragover',e=>{
+       if(feedbackOpen())return;
+       e.preventDefault();
+       if(e.dataTransfer)e.dataTransfer.dropEffect='move';
+       nextSlot.classList.add('drag-over');
+     });
+     nextSlot.addEventListener('dragleave',()=>nextSlot.classList.remove('drag-over'));
+     nextSlot.addEventListener('drop',e=>{
+       if(feedbackOpen())return;
+       e.preventDefault();
+       nextSlot.classList.remove('drag-over');
+       const valueFromDrag=String(e.dataTransfer?.getData('text/plain')||'');
+       if(!valueFromDrag)return;
+       const btn=[...grid.querySelectorAll('.v1039-fill-chip')].find(x=>x.dataset.value===valueFromDrag);
+       if(btn)selectWord(valueFromDrag,btn,'drag');
+     });
+
+     sentenceEl.appendChild(nextSlot);
+     sentenceEl.appendChild(document.createTextNode(after));
+     return nextSlot;
+   }
+
+   function clearChipStates(){
+     grid?.querySelectorAll('.fill-choice').forEach(x=>x.classList.remove('selected','dragging'));
+   }
+
+   function clearSelection(){
+     clearChipStates();
+     selected=null;
+     slot=renderInlineSlot();
+     if(cta)cta.disabled=true;
+   }
+
+   function selectWord(value,button,sourceType='tap'){
+     if(feedbackOpen()||!button)return;
+     clearChipStates();
+     button.classList.add('selected');
+     selected={value,button,source:sourceType};
+     slot=renderInlineSlot(value);
+     if(slot){
+       slot.dataset.source=sourceType;
+       slot.classList.add('filled');
+     }
+     if(cta){
+       cta.disabled=false;
+       cta.textContent='Kontrol Et';
+     }
+     try{navigator.vibrate?.(sourceType==='drag'?12:7)}catch(_){}
+   }
+
+   function removePointerGhost(){
+     pointerGhost?.remove();
+     pointerGhost=null;
+     document.querySelectorAll('#lesson .v1040-fill-slot.drag-over').forEach(x=>x.classList.remove('drag-over'));
+   }
+
+   function startPointerDrag(e,button,value){
+     if(feedbackOpen()||e.button>0)return;
+     const sx=e.clientX,sy=e.clientY;
+     let active=false;
+     let suppressClick=false;
+
+     const move=ev=>{
+       if(ev.pointerId!==e.pointerId)return;
+       const dx=ev.clientX-sx,dy=ev.clientY-sy;
+       if(!active&&Math.hypot(dx,dy)<8)return;
+       active=true;
+       suppressClick=true;
+       ev.preventDefault();
+
+       if(!pointerGhost){
+         pointerGhost=button.cloneNode(true);
+         pointerGhost.classList.add('v1040-drag-ghost');
+         document.body.appendChild(pointerGhost);
+         button.classList.add('dragging');
+       }
+       pointerGhost.style.left=ev.clientX+'px';
+       pointerGhost.style.top=ev.clientY+'px';
+
+       const target=document.elementFromPoint(ev.clientX,ev.clientY)?.closest?.('.v1040-fill-slot');
+       document.querySelectorAll('#lesson .v1040-fill-slot.drag-over').forEach(x=>{
+         if(x!==target)x.classList.remove('drag-over');
+       });
+       target?.classList.add('drag-over');
+     };
+
+     const end=ev=>{
+       if(ev.pointerId!==e.pointerId)return;
+       button.releasePointerCapture?.(e.pointerId);
+       button.removeEventListener('pointermove',move);
+       button.removeEventListener('pointerup',end);
+       button.removeEventListener('pointercancel',cancel);
+
+       let target=null;
+       if(active)target=document.elementFromPoint(ev.clientX,ev.clientY)?.closest?.('.v1040-fill-slot');

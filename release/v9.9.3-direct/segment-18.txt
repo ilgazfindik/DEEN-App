@@ -1,99 +1,3 @@
-    choose:(id,no,seen=[])=>{const d=defById(id);if(!d)return[];const um=unitMeta(d.unit),before=[...um.firstPassSeenIds];if(Array.isArray(seen)&&seen.length)um.firstPassSeenIds=[...new Set(seen)];const out=compose(d,no,{persist:false,ignoreAssignment:true});um.firstPassSeenIds=before;return out},
-    exposure:u=>clone(exposure(u)),
-    uniqueCap:id=>{const d=defById(id);return d?uniqueCap(d):0},
-    lessonNewQuota:(id,no)=>{const d=defById(id);return d?lessonNewQuota(d,no):0},
-    pool:id=>{const d=defById(id);return d?safeStageQuestions(d).map(q=>q.id):[]},
-    unitPool:u=>safeUnitQuestions(u).map(q=>q.id),
-    ensure:()=>ensureState(),
-    rebuild:()=>rebuildExposureFromAssignments(),
-    leakageCheck:(id,ids,seen=[])=>{const d=defById(id);const qs=(ids||[]).map(x=>QMAP?.get?.(x)||QUESTIONS.find(q=>q.id===x)).filter(Boolean);return d?leakageCheck(d,qs,seen):[]}
-  };
-  window.DEEN_V632={version:'6.3.3',firstPassTarget:UNIT_FIRST_PASS_TARGET,genericUniqueCaps:[...GENERIC_UNIQUE_CAPS],u03UniqueCaps:[...U03_UNIQUE_CAPS],exposure:u=>clone(exposure(u))};
-  saveState();setTimeout(()=>{try{window.DEEN_PEDAGOGY.ensure();window.DEEN_PEDAGOGY.rebuild();updateUI()}catch(e){console.warn('V6.3.3 init',e)}},60);
-})();
-</script>
-
-<style id="deen-v633-retention-css">
-/* DEEN v6.3.3 — durable review memory + mini-lesson debrief. */
-.v633-debrief{margin-top:12px;border:1px solid rgba(104,205,188,.24);background:linear-gradient(180deg,rgba(8,39,47,.82),rgba(7,28,36,.9));border-radius:16px;padding:12px;text-align:left}
-.v633-debrief .head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:9px}.v633-debrief .head b{font-size:11px;color:#e9f4f2}.v633-debrief .head span{font-size:7px;letter-spacing:1px;color:#d9c27d;font-weight:900}
-.v633-debrief-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}.v633-debrief-grid>div{border:1px solid rgba(79,119,130,.34);border-radius:12px;padding:8px 6px;background:rgba(5,26,34,.72);text-align:center}.v633-debrief-grid strong{display:block;font-size:13px;color:#f1f6f4}.v633-debrief-grid small{display:block;margin-top:3px;font-size:7px;color:#8fa6ac;letter-spacing:.45px}
-.v633-debrief p{margin:9px 0 0;font-size:9px;line-height:1.45;color:#b8cccf}.v633-debrief .next{color:#e2c97f}
-@media(max-width:390px){.v633-debrief{padding:10px}.v633-debrief-grid{gap:5px}.v633-debrief-grid>div{padding:7px 4px}.v633-debrief-grid strong{font-size:12px}}
-</style>
-<script id="deen-v633-retention-js">
-(() => {
-  if(window.__deenV633RetentionApplied)return;
-  window.__deenV633RetentionApplied=true;
-  window.DEEN_RETENTION_SCHEDULER_VERSION='6.3.3';
-  window.DEEN_V633={version:'6.3.3',stateVersion:10};
-  const clone633=x=>{try{return JSON.parse(JSON.stringify(x))}catch(e){return x}};
-  function ensureTelemetry(){
-    state.pedagogyTelemetry=state.pedagogyTelemetry&&typeof state.pedagogyTelemetry==='object'?state.pedagogyTelemetry:{};
-    state.pedagogyTelemetry.version='6.3.3';
-    state.pedagogyTelemetry.lessons=state.pedagogyTelemetry.lessons&&typeof state.pedagogyTelemetry.lessons==='object'?state.pedagogyTelemetry.lessons:{};
-    return state.pedagogyTelemetry;
-  }
-  function counts(items,key){return (items||[]).reduce((m,q)=>{const k=q?.[key]||'unknown';m[k]=(m[k]||0)+1;return m},{})}
-  function scheduleSummary(s){
-    const ids=(s?.questions||[]).map(q=>q.id),now=Date.now();let durable=0,dueSoon=0;
-    for(const id of ids){const r=state.reviewSchedule?.[id];if(!r)continue;if(Number(r.stability)>0&&Number(r.nextReview)>Number(r.lastSeen))durable++;if(Number(r.nextReview)>now&&Number(r.nextReview)<=now+DAY)dueSoon++}
-    return {durable,dueSoon};
-  }
-  function record(s,pct){
-    if(!s?.macroStage)return null;const t=ensureTelemetry(),key=`${s.macroId}:L${s.lessonNo}`,prev=t.lessons[key]||{},responses=Array.isArray(s.v5responses)?s.v5responses:[];
-    const row={macroId:s.macroId,unit:s.stage?.unit||null,role:s.macroRole,lessonNo:s.lessonNo,profileKey:s.pedagogyProfile?.key||null,profileTitle:s.pedagogyProfile?.title||null,attempts:(Number(prev.attempts)||0)+1,lastScore:pct,lastAt:Date.now(),questionIds:(s.questions||[]).map(q=>q.id),wrongIds:responses.filter(r=>!r.correct).map(r=>r.id),activityCounts:counts(s.questions,'activity_type'),cognitiveCounts:counts(s.questions,'cognitive_level'),difficultyCounts:counts(s.questions,'difficulty'),review:scheduleSummary(s)};
-    t.lessons[key]=row;const keys=Object.keys(t.lessons);if(keys.length>225)keys.sort((a,b)=>(t.lessons[a]?.lastAt||0)-(t.lessons[b]?.lastAt||0)).slice(0,keys.length-225).forEach(k=>delete t.lessons[k]);return row;
-  }
-  function debrief(s,row){
-    const host=document.getElementById('v5ResultExtra');if(!host||!s?.macroStage||!row)return;host.querySelector('.v633-debrief')?.remove();
-    const d=s.macroDef,m=window.DEEN_FIVE_STAGE?.meta?.(d.id),passed=row.lastScore>=70,nextNo=Math.min(d.lessons,(Number(m?.completedLessons)||0)+1),next=window.DEEN_PEDAGOGY?.profile?.(d.id,nextNo),types=Object.keys(row.activityCounts||{}).filter(k=>k!=='unknown').length,wrong=row.wrongIds.length;
-    const box=document.createElement('div');box.className='v633-debrief';box.innerHTML=`<div class="head"><b>${esc(row.profileTitle||'Mini ders')} · öğrenme özeti</b><span>HAFIZA PLANI AKTİF</span></div><div class="v633-debrief-grid"><div><strong>${types}</strong><small>ETKİNLİK TÜRÜ</small></div><div><strong>${wrong}</strong><small>TEKRAR ÖNCELİĞİ</small></div><div><strong>${row.review.durable}/${row.questionIds.length}</strong><small>KALICI PLAN</small></div></div><p>${passed?(m?.completedLessons>=d.lessons?'Bu macro aşama tamamlandı; bir sonraki düğüm artık açılabilir.':`Sıradaki mini ders: <span class="next">${esc(next?.title||'sonraki adım')}</span>.`):'Aynı atanmış soru seti korunur; tekrar denemesi yeni first-pass içeriği tüketmez.'}</p>`;host.append(box);
-  }
-  let v633PendingResult=null;
-  document.addEventListener('deen:lesson-result-before',e=>{
-    const s=e?.detail?.session;
-    if(!s?.macroStage){v633PendingResult=null;return}
-    const total=s.questions?.length||0;
-    const pct=total?Math.round((s.correct||0)/total*100):0;
-    v633PendingResult={s,pct};
-  });
-  document.addEventListener('deen:lesson-result',()=>{
-    const pending=v633PendingResult;v633PendingResult=null;
-    if(!pending)return;
-    try{
-      const row=record(pending.s,pending.pct);
-      debrief(pending.s,row);
-      saveState();
-    }catch(e){console.warn('V6.3.3 debrief',e)}
-  });
-  document.addEventListener('deen:state-saving',()=>{
-    ensureTelemetry();
-    for(const r of Object.values(state.reviewSchedule||{})){
-      if(!r||typeof r!=='object')continue;
-      const st=Number(r.stability);r.stability=Number.isFinite(st)?Math.max(0,Math.min(60,st)):0;
-      if(!Number.isFinite(Number(r.nextReview)))r.nextReview=0;
-    }
-  });
-  window.DEEN_RETENTION_QA={
-    version:'6.3.3',
-    snapshot:id=>clone633(state.reviewSchedule?.[id]||null),
-    telemetry:()=>clone633(ensureTelemetry()),
-    intervalDays:id=>{const r=state.reviewSchedule?.[id];return r&&r.lastSeen&&r.nextReview?Math.max(0,(r.nextReview-r.lastSeen)/DAY):0}
-  };
-  ensureTelemetry();saveState();
-})();
-</script>
-
-
-
-<style id="deen-v640-adaptive-css">
-/* DEEN v6.4.1 — Adaptive Review & Mastery Engine.
-   Learning-path geometry remains v6.2.5-compatible; this layer only upgrades review/mastery UX. */
-.v640-memory-card{border:1px solid rgba(104,205,188,.28);background:radial-gradient(circle at 92% 12%,rgba(223,197,143,.10),transparent 28%),linear-gradient(180deg,rgba(10,48,55,.94),rgba(7,30,38,.96));border-radius:20px;padding:17px;margin:16px 0}
-.v640-memory-card .top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}.v640-memory-card .eyebrow{font-size:8px;letter-spacing:1.25px;color:#d8c486;font-weight:950}.v640-memory-card h2{font-size:23px;margin:5px 0 7px;line-height:1.15}.v640-memory-card p{font-size:12px;line-height:1.5;color:#b9cfd0;margin:0}
-.v640-plan-count{min-width:66px;height:66px;border-radius:20px;border:1px solid rgba(111,226,203,.27);background:rgba(8,43,49,.78);display:grid;place-items:center;text-align:center}.v640-plan-count b{display:block;font-size:24px;line-height:1;color:#83e6d0}.v640-plan-count small{display:block;font-size:7px;color:#9eb4b8;letter-spacing:.7px;margin-top:4px}
-.v640-plan-metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin:13px 0}.v640-plan-metrics>div{border:1px solid rgba(78,115,125,.4);border-radius:12px;background:rgba(5,25,33,.72);padding:9px 6px;text-align:center}.v640-plan-metrics b{display:block;font-size:14px}.v640-plan-metrics small{display:block;font-size:7px;color:#8fa7ad;margin-top:3px;letter-spacing:.4px}
 .v640-concepts{display:flex;gap:6px;overflow:auto;padding:2px 0 4px;scrollbar-width:none}.v640-concepts::-webkit-scrollbar{display:none}.v640-concept-chip{flex:0 0 auto;border:1px solid rgba(82,123,133,.42);background:rgba(7,29,37,.78);border-radius:999px;padding:7px 9px;font-size:8px;color:#bdcdcf;white-space:nowrap}.v640-concept-chip.weak{border-color:rgba(235,174,115,.4);color:#edc88f}.v640-concept-chip.due{border-color:rgba(112,214,206,.38);color:#9ce1d6}
 .v640-unit-card{display:block;width:100%;text-align:left;background:#112a33;border:1px solid #304b56;border-radius:14px;padding:15px 14px;margin-bottom:10px}.v640-unit-card .row{display:flex;align-items:center;justify-content:space-between;gap:10px}.v640-unit-card b{font-size:14px}.v640-unit-card .score{font-size:14px;color:#d9c583;font-weight:900}.v640-unit-card small{display:block;color:#9fb4b8;font-size:10px;margin-top:7px;line-height:1.4}.v640-unit-card .v5-bar{margin-top:9px}
 .v640-weak-list{display:grid;gap:8px;margin:8px 0 18px}.v640-weak-row{border:1px solid rgba(78,115,125,.38);border-radius:13px;background:rgba(7,29,37,.72);padding:10px 11px}.v640-weak-row .row{display:flex;align-items:center;justify-content:space-between;gap:8px}.v640-weak-row b{font-size:11px}.v640-weak-row span{font-size:9px;font-weight:900}.v640-weak-row small{display:block;color:#8da5aa;font-size:8px;margin-top:4px}
@@ -480,3 +384,70 @@
     const ss=steps(st),cur=ss.find(x=>x.current);
     if(!cur)return{kind:'done',label:'ÖĞRENME YOLUNA DÖN',action:"navigate('learnScreen')",title:'Bugünün yolculuğu tamamlandı.',detail:'Bugün için zorunlu bir adım kalmadı. Daha fazlası tamamen isteğe bağlı.'};
     if(cur.type==='review'){
+      if(st.reviewAvailable)return{kind:'review',label:st.warmupFirst&&!st.lessons?'5 SORULUK ISINMA':'5 SORULUK HATIRLAMA',action:"startSmartReview('quick')",title:st.warmupFirst&&!st.lessons?'Önce hafızanı ısıt.':'Şimdi bilgiyi sabitle.',detail:st.due?`${st.due} tekrar vadesi geldi; kısa plan en önemlileri seçer.`:'5 soruluk adaptif tekrar, bugünkü öğrenmeyi hafızada tutmaya yardım eder.'};
+      if(st.nextLearning)return{kind:'lesson',label:'DERSLE DEVAM ET',action:st.nextLearning.action,title:'Tekrar planı dersinden sonra oluşacak.',detail:st.nextLearning.title+' · '+st.nextLearning.detail};
+      return{kind:'empty',label:'ÖĞRENME YOLUNA DÖN',action:"navigate('learnScreen')",title:'Tekrar planı için önce öğrenme geçmişi gerekiyor.',detail:'İlk öğrenme oturumundan sonra kişisel hafıza planın oluşur.'};
+    }
+    if(st.nextLearning)return{kind:st.nextLearning.kind,label:st.nextLearning.kind==='final'?'FİNALE GİR':'SIRADAKİ MİNİ DERS',action:st.nextLearning.action,title:st.nextLearning.kind==='final'?st.nextLearning.title:'Bugünkü yeni öğrenmeye devam et.',detail:st.nextLearning.title+' · '+st.nextLearning.detail};
+    if(st.reviewAvailable)return{kind:'review',label:'HIZLI TEKRAR',action:"startSmartReview('quick')",title:'Yeni içerik tamamlandı.',detail:'Bugün kısa bir tekrar yaparak hafızanı canlı tutabilirsin.'};
+    return{kind:'done',label:'YOLA DÖN',action:"navigate('learnScreen')",title:'Bugünkü öğrenme hazır.',detail:'Kaldığın noktadan devam edebilirsin.'};
+  }
+  function evaluate(date=day(),notify=true){
+    ensureJourney();const st=status(date),r=rec(date);if(!st.complete||r.claimed)return{claimed:false,status:st};
+    r.claimed=true;r.claimedAt=Date.now();if(!state.dailyJourneyMeta.claimedDates.includes(date))state.dailyJourneyMeta.claimedDates.push(date);
+    const xp=typeof award==='function'?award(r.xpReward):(state.xp=(state.xp||0)+r.xpReward,r.xpReward);state.currency=(state.currency||0)+r.sparklesReward;
+    const row={date,at:r.claimedAt,progressionSessions:st.progressionUnique,reviewSessions:st.reviewSessions,xp,sparkles:r.sparklesReward};state.dailyJourneyMeta.history=[...state.dailyJourneyMeta.history,row].slice(-120);
+    if(notify&&typeof toast==='function')toast(`Günlük yolculuk tamamlandı · +${xp} XP · +${r.sparklesReward} Pırıltı`);
+    try{saveState()}catch(e){}return{claimed:true,reward:{xp,sparkles:r.sparklesReward},status:status(date)};
+  }
+  function journeyHtml(){
+    const st=status(),ss=steps(st),act=nextAction(st),q=window.DEEN_RETENTION?.daily?.()||{done:0},weekly=window.DEEN_RETENTION?.weekly?.()||{days:0,goal:5};
+    const completed=st.complete,headline=completed?'Bugünün yolculuğu tamamlandı.':act.title;
+    const copy=completed?'Yeni öğrenme ve hatırlama hedefin tamam. Bugün daha fazla oturum yapman gerekmiyor.':act.detail;
+    const stepHtml=ss.map((x,i)=>`<div class="v650-step ${x.done?'done':x.current?'current':''}"><i>${x.done?'✓':i+1}</i><b>${esc(x.label)}</b><small>${esc(x.small)}</small></div>`).join('');
+    const cta=completed?primary('ÖĞRENME YOLUNA DÖN',"navigate('learnScreen')"):primary(act.label,act.action);
+    return `<section class="lp-return v650-journey ${completed?'v650-complete':''}"><div class="v650-head"><div><span class="v5-kicker">BUGÜNKÜ YOLCULUK</span></div><div class="v650-plan-badge">${st.done}/${st.total}</div></div><h1>${esc(headline)}</h1><p>${esc(copy)}</p><div class="v650-steps" style="--v650-count:${Math.max(1,ss.length)}">${stepHtml}</div>${cta}<div class="v650-foot"><span>Görevler <b>${q.done||0}/3</b></span><span>Haftalık ritim <b>${Math.min(weekly.days||0,weekly.goal||5)}/${weekly.goal||5}</b></span>${st.due?`<span><b>${st.due}</b> tekrar</span>`:''}</div><div class="v650-soft">Ödüller yalnız öğrenme oturumları içindir; ibadetin kendisi puanlanmaz. Günlük plan bittikten sonra devam etmek isteğe bağlıdır.</div></section>`;
+  }
+  document.addEventListener('deen:return-card-rendered',()=>{try{evaluate(day(),false);const host=$('v5Return');if(host){host.innerHTML=journeyHtml();const stats=$('v5Stats');if(stats?.parentNode&&stats.nextElementSibling!==host)stats.after(host);const streak=$('v622StreakPanel');if(streak?.parentNode&&host.nextElementSibling!==streak)host.after(streak)}}catch(e){console.warn('V6.5.1 daily journey render',e)}});
+
+  document.addEventListener('deen:committed',()=>{try{evaluate(day(),true)}catch(e){console.warn('V6.5.1 journey commit',e)}});
+
+  function decorateResult(){
+    const host=$('v5ResultExtra');if(!host||host.querySelector('.v650-result-loop'))return;const st=status(),ss=steps(st),next=nextAction(st),box=document.createElement('div');box.className='v650-result-loop';
+    box.innerHTML=`<div class="row"><b>Bugünkü yolculuk</b><span>${st.done}/${st.total}</span></div><div class="v650-mini-track">${ss.map(x=>`<i class="${x.done?'done':x.current?'current':''}"></i>`).join('')}</div><p>${st.complete?'Bugünkü plan tamamlandı; bundan sonrası isteğe bağlı.':esc(next.title)}</p>`;host.append(box);
+  }
+  document.addEventListener('deen:lesson-result',()=>{try{evaluate(day(),true);decorateResult()}catch(e){console.warn('V6.5.1 result loop',e)}});
+  document.addEventListener('deen:section-result',()=>{try{evaluate(day(),true);decorateResult()}catch(e){}});
+
+  const BASE_MIGRATE=typeof migrate==='function'?migrate:null;
+  if(BASE_MIGRATE)migrate=function(...args){return ensureJourney(BASE_MIGRATE.apply(this,args))};
+  document.addEventListener('deen:state-saving',()=>{ensureJourney()});
+
+  window.DEEN_DAILY_JOURNEY={
+    version:VERSION,stateVersion:STATE_VERSION,status:(date=day())=>clone650(status(date)),steps:(date=day())=>clone650(steps(status(date))),next:(date=day())=>clone650(nextAction(status(date))),evaluate:(date=day(),notify=false)=>clone650(evaluate(date,notify)),progressionKeys:(date=day())=>[...progressionKeys(date)],reviewSessions:(date=day())=>reviewSessions(date).length,html:()=>journeyHtml()
+  };
+  window.DEEN_DAILY_JOURNEY_QA={
+    version:VERSION,stateVersion:STATE_VERSION,snapshot:(date=day())=>({status:clone650(status(date)),steps:clone650(steps(status(date))),next:clone650(nextAction(status(date))),record:clone650(rec(date))}),sameLessonFarmSafe:(date=day())=>progressionKeys(date).length<=todayHistory(date).filter(h=>!h.review).length
+  };
+  ensureJourney();try{saveState()}catch(e){}setTimeout(()=>{try{updateUI();returnCard()}catch(e){console.warn('V6.5.1 init',e)}},90);
+})();
+</script>
+
+
+<style id="deen-v660-economy-css">
+/* DEEN v6.6.0 — consolidated Daily Journey / Quest / Streak / Chest economy */
+.v660-economy-strip{margin-top:10px;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.v660-economy-chip{min-width:0;border:1px solid rgba(92,145,152,.32);border-radius:15px;padding:9px 10px;background:linear-gradient(180deg,rgba(6,35,44,.78),rgba(5,26,35,.9));display:flex;align-items:center;gap:8px}
+.v660-economy-chip.ready{border-color:rgba(238,199,104,.54);background:radial-gradient(circle at 88% 12%,rgba(255,218,119,.12),transparent 30%),linear-gradient(180deg,rgba(49,39,19,.86),rgba(15,29,32,.92));cursor:pointer}
+.v660-economy-icon{width:29px;height:29px;flex:0 0 auto;border-radius:9px;display:grid;place-items:center;background:rgba(7,47,53,.82);border:1px solid rgba(105,212,190,.22);font-size:14px}
+.v660-economy-chip.ready .v660-economy-icon{background:rgba(76,53,17,.82);border-color:rgba(255,216,119,.32)}
+.v660-economy-chip b{display:block;font-size:9.5px;color:#eef5f4;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.v660-economy-chip small{display:block;font-size:7.5px;color:#8faab0;margin-top:3px;line-height:1.2}
+.v660-quest{position:relative;border:1px solid rgba(65,108,121,.42);border-radius:18px;padding:12px 13px;margin-top:9px;background:linear-gradient(180deg,rgba(7,34,43,.93),rgba(5,25,33,.96))}
+.v660-quest.done{border-color:rgba(77,201,169,.4);background:linear-gradient(180deg,rgba(7,50,47,.92),rgba(5,31,35,.96))}
+.v660-quest .head{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.v660-quest b{font-size:11px}.v660-quest span{font-size:9px;color:#b9c8cb;font-weight:900}
+.v660-quest p{font-size:8px;color:#83a0a8;margin:7px 0 0;line-height:1.4}
+.v660-seal{display:inline-flex;align-items:center;gap:5px;color:#dfc17b!important}
+.v660-chest-card{margin-top:12px;border:1px solid rgba(232,193,104,.35);border-radius:19px;padding:13px;background:radial-gradient(circle at 90% 12%,rgba(255,220,125,.13),transparent 30%),linear-gradient(180deg,rgba(43,33,17,.92),rgba(11,28,32,.95))}
+.v660-chest-card.locked{border-color:rgba(84,109,115,.3);filter:saturate(.72)}

@@ -1,139 +1,3 @@
-    }
-    kicker.className = 'ml-result-kicker' + (stageCompletedNow ? ' gold' : (passed ? '' : ' bad'));
-    kicker.textContent = stageCompletedNow ? 'AŞAMA USTALIĞI' : (passed ? `DERS ${session.lessonNo}/${session.lessonTotal} GEÇİLDİ` : `DERS ${session.lessonNo}/${session.lessonTotal} TEKRAR`);
-
-    const resultText = document.getElementById('resultText') || document.getElementById('resultSubtitle');
-    if(resultText){
-      if(stageCompletedNow) resultText.textContent = 'Harika! Bu aşamadaki tüm dersler tamamlandı. Sıradaki aşama şimdi açıldı.';
-      else if(passed) resultText.textContent = `Çok iyi. Şimdi bu aşamadaki ${session.lessonNo < session.lessonTotal ? 'sonraki derse' : 'son adıma'} geçebilirsin.`;
-      else resultText.textContent = 'Bu aşamayı açmak için bu dersi %70 veya üzeriyle tamamlaman gerekiyor.';
-    }
-
-    const btn = document.getElementById('resultContinueBtn');
-    if(stageCompletedNow){
-      btn.textContent = 'YOLCULUĞA DEVAM';
-      btn.onclick = function(){ window.finishLesson(); };
-    }else if(passed){
-      const nextNo = Math.min(session.lessonNo + 1, session.lessonTotal);
-      btn.textContent = session.lessonNo >= session.lessonTotal ? 'AŞAMAYI TAMAMLA' : 'SONRAKİ DERS';
-      const stageIdCopy = stageId;
-      btn.onclick = function(){ beginMultiLessonStage(stageIdCopy, nextNo, false); };
-    }else{
-      const stageIdCopy = stageId, sameLesson = session.lessonNo;
-      btn.textContent = 'DERSİ TEKRARLA';
-      btn.onclick = function(){ beginMultiLessonStage(stageIdCopy, sameLesson, false); };
-    }
-    saveState();
-    updateUI();
-  }
-
-  window.showResult = function(){
-    if(session && session.multiLessonStage && !session.final && session.stage && session.stage.id !== 'SMART') return renderMultiLessonResult();
-    return __oldShowResult.apply(this, arguments);
-  };
-
-  document.addEventListener('deen:lesson-finishing',function(){
-    const kicker = document.getElementById('mlResultKicker');
-    if(kicker) kicker.remove();
-    const stageProgress = document.getElementById('mlStageProgress');
-    if(stageProgress) stageProgress.remove();
-  });
-
-  function decoratePathCards(){
-    document.querySelectorAll('.stage-card[data-stage]').forEach(card => {
-      const stageId = card.getAttribute('data-stage');
-      if(!stageId) return;
-      const st = STAGES.find(x=>x.id===stageId);
-      if(!st) return;
-      const total = lessonTotalFor(stageId);
-      const meta = getStageMeta(stageId);
-      const small = card.querySelector('small');
-      if(small){
-        small.classList.add('lesson-meta-override');
-        if(total===1){
-          small.textContent = `Challenge · ${lessonTargetFor(stageId)} soru`;
-        } else if(state.completed.includes(stageId)) {
-          small.textContent = `${total}/${total} ders tamamlandı`;
-        } else if(meta.completedLessons>0) {
-          small.textContent = `${meta.completedLessons}/${total} ders tamamlandı`;
-        } else {
-          small.textContent = `${total} ders · aşama akışı`;
-        }
-      }
-      const old = card.querySelector('.lesson-chip'); if(old) old.remove();
-      if(total>1){
-        const chip = document.createElement('div');
-        chip.className = 'lesson-chip' + (state.completed.includes(stageId) ? ' complete' : '');
-        let dots='';
-        const current = Math.min(total, meta.completedLessons + 1);
-        for(let i=1;i<=total;i++) dots += `<i class="${i<=meta.completedLessons?'done':(i===current && !state.completed.includes(stageId)?'current':'')}"></i>`;
-        chip.innerHTML = `<b>${state.completed.includes(stageId)?'Aşama bitti':('Ders ' + Math.max(1, current) + '/' + total)}</b><span class="lesson-dots">${dots}</span>`;
-        const chev = card.querySelector('.chev');
-        if(chev && chev.parentNode===card) card.insertBefore(chip, chev); else card.appendChild(chip);
-      }
-    });
-  }
-
-  document.addEventListener('deen:path-rendered',function(){
-    try{ decoratePathCards(); }catch(e){ console.warn(e); }
-  });
-
-  document.addEventListener('deen:ui-updated',function(){
-    try{ decoratePathCards(); if(session && session.multiLessonStage) ensureQuizStageProgress(); }catch(e){ console.warn(e); }
-  });
-
-  // initial paint sync
-  try{ saveState(); }catch(e){}
-  setTimeout(function(){ try{ decoratePathCards(); }catch(e){} }, 40);
-})();
-</script>
-
-
-<style id="deen-v621-gamefeel-css">
-#deenFxLayer{position:fixed;inset:0;pointer-events:none;z-index:9999;overflow:hidden}
-.deen-fx-burst{position:absolute;left:0;top:0;width:0;height:0}
-.deen-fx-burst i{position:absolute;left:0;top:0;width:8px;height:8px;border-radius:999px;background:var(--fx-color,#72ecdb);box-shadow:0 0 14px color-mix(in srgb,var(--fx-color,#72ecdb) 60%, transparent);animation:deenFxParticle 760ms cubic-bezier(.16,1,.3,1) forwards;transform:translate(-50%,-50%)}
-.deen-fx-burst.gold i{background:#efd687;box-shadow:0 0 16px rgba(239,214,135,.42)}
-.deen-fx-burst.bad i{background:#ff9078;box-shadow:0 0 16px rgba(255,144,120,.36)}
-@keyframes deenFxParticle{0%{opacity:1;transform:translate(-50%,-50%) translate(0,0) scale(1)}75%{opacity:1}100%{opacity:0;transform:translate(-50%,-50%) translate(var(--dx),var(--dy)) scale(.15)}}
-.deen-fx-banner{position:absolute;left:50%;top:calc(70px + env(safe-area-inset-top));transform:translate(-50%,-12px) scale(.96);min-width:220px;max-width:min(88vw,420px);padding:12px 14px;border-radius:18px;border:1px solid rgba(133,239,221,.26);background:linear-gradient(180deg,rgba(8,32,39,.92),rgba(8,26,32,.88));backdrop-filter:blur(12px);box-shadow:0 16px 42px rgba(0,0,0,.32),0 0 0 1px rgba(255,255,255,.03) inset;opacity:0;animation:deenFxBanner 2100ms cubic-bezier(.16,1,.3,1) forwards}
-.deen-fx-banner strong{display:block;font-size:12px;line-height:1.1;letter-spacing:.75px;color:#dffff8;text-transform:uppercase}
-.deen-fx-banner small{display:block;margin-top:4px;font-size:12px;line-height:1.35;color:#acd6d0}
-.deen-fx-banner.ok{border-color:rgba(133,239,221,.34)}
-.deen-fx-banner.gold{border-color:rgba(239,214,135,.38)}
-.deen-fx-banner.gold strong{color:#f5e8b9}
-.deen-fx-banner.gold small{color:#dfd0a0}
-.deen-fx-banner.bad{border-color:rgba(244,148,130,.36)}
-.deen-fx-banner.bad strong{color:#ffd5c9}
-.deen-fx-banner.bad small{color:#efb8a9}
-@keyframes deenFxBanner{0%{opacity:0;transform:translate(-50%,-14px) scale(.95)}10%,78%{opacity:1;transform:translate(-50%,0) scale(1)}100%{opacity:0;transform:translate(-50%,-8px) scale(.98)}}
-.feedback-box.gf-ok{animation:deenFeedbackOk 520ms cubic-bezier(.16,1,.3,1)}
-.feedback-box.gf-bad{animation:deenFeedbackBad 560ms cubic-bezier(.16,1,.3,1)}
-@keyframes deenFeedbackOk{0%{transform:scale(.97);box-shadow:0 0 0 rgba(114,236,219,0)}45%{transform:scale(1.015);box-shadow:0 0 0 8px rgba(114,236,219,.06),0 18px 44px rgba(0,0,0,.18)}100%{transform:scale(1)}}
-@keyframes deenFeedbackBad{0%{transform:translateX(0)}18%{transform:translateX(-6px)}36%{transform:translateX(6px)}54%{transform:translateX(-4px)}72%{transform:translateX(3px)}100%{transform:translateX(0)}}
-#continueBtn.gf-cta,#resultContinueBtn.gf-cta{animation:deenCtaPulse 900ms ease-out 1}
-@keyframes deenCtaPulse{0%{transform:scale(1)}25%{transform:scale(1.03)}55%{transform:scale(1)}70%{box-shadow:0 0 0 0 rgba(114,236,219,.28)}100%{box-shadow:0 0 0 16px rgba(114,236,219,0)}}
-.stage-node.gf-stage-complete,.stage-card.gf-stage-complete{animation:deenStageComplete 980ms cubic-bezier(.16,1,.3,1)}
-.stage-node.gf-stage-next,.stage-card.gf-stage-next{animation:deenStageNext 1200ms cubic-bezier(.16,1,.3,1)}
-@keyframes deenStageComplete{0%{transform:scale(1)}25%{transform:scale(1.08)}55%{transform:scale(.98)}100%{transform:scale(1)}}
-@keyframes deenStageNext{0%{transform:scale(.97);filter:brightness(1)}25%{transform:scale(1.05);filter:brightness(1.08)}100%{transform:scale(1);filter:brightness(1)}}
-.stage-card.gf-stage-complete{box-shadow:0 0 0 1px rgba(239,214,135,.18) inset,0 0 34px rgba(239,214,135,.12)}
-.stage-card.gf-stage-next{box-shadow:0 0 0 1px rgba(114,236,219,.18) inset,0 0 32px rgba(114,236,219,.12)}
-#resultView.gf-perfect #resultPct{color:#efd687!important;text-shadow:0 0 22px rgba(239,214,135,.25)}
-#resultView.gf-pass #resultPct{color:#72ecdb!important;text-shadow:0 0 18px rgba(114,236,219,.18)}
-#resultView.gf-retry #resultPct{color:#ffb29f!important;text-shadow:0 0 18px rgba(255,144,120,.16)}
-</style>
-<script id="deen-v621-gamefeel-script">
-(function(){
-  if(window.__deenV621GameFeelApplied) return;
-  window.__deenV621GameFeelApplied = true;
-
-  function ensureFxLayer(){
-    let layer=document.getElementById('deenFxLayer');
-    if(!layer){layer=document.createElement('div');layer.id='deenFxLayer';document.body.appendChild(layer)}
-    return layer;
-  }
-  function fxBurst(el, kind='ok', count=14){
     const layer=ensureFxLayer();
     const r=(el?.getBoundingClientRect?.())||{left:window.innerWidth/2,top:window.innerHeight/2,width:0,height:0};
     const wrap=document.createElement('div');
@@ -588,3 +452,93 @@
       }
     };
     const done=()=>{
+      if(consumed) return; consumed=true;
+      try{DEENFeel.end('ceremony')}catch(_){ }
+      dialog.close(); dialog.remove(); after(); finish();
+    };
+    celebrationFinish=done;
+    const card=dialog.querySelector('.v623-card');
+    const openBtn=dialog.querySelector('#v623Open');
+    const continueBtn=dialog.querySelector('#v623Continue');
+    const openChest=()=>{
+      if(opened) return; opened=true;
+      card.classList.remove('v623-closed'); card.classList.add('v623-opened');
+      try{sound?.('unlock')}catch(_){ }
+      if(!motionOff()){
+        try{DEENFeel.particles(dialog.querySelector('.v623-chest-wrap'),6,'ceremony','gold',820)}catch(_){ }
+      }
+      setTimeout(()=>{ try{sound?.(gold?'gold':(isUnit?'unit':'section'))}catch(_){ } }, motionOff()?10:360);
+      setTimeout(()=>{
+        openBtn.hidden=true; continueBtn.hidden=false; continueBtn.focus();
+      }, motionOff()?0:420);
+      state.v623ChestHistory.push({at:Date.now(),type:e.type,id:isUnit?e.unit:('S'+e.section)}); saveState();
+    };
+    openBtn.onclick=openChest;
+    continueBtn.onclick=done;
+    dialog.oncancel=(ev)=>{ev.preventDefault(); if(!opened) openChest(); else done();};
+    if(motionOff()) openChest();
+  };
+
+  let v623ResultCtx=null;
+  document.addEventListener('deen:lesson-result-before',event=>{
+    const active=event?.detail?.session;
+    const stageId=active?.stage?.id||null;
+    v623ResultCtx={stageId,wasDone:!!(stageId&&state.completed.includes(stageId)),session:active};
+  });
+  document.addEventListener('deen:lesson-result',()=>{
+    const ctx=v623ResultCtx;v623ResultCtx=null;
+    setTimeout(()=>{
+      const active=ctx?.session;
+      if(!active || !document.getElementById('resultView')?.classList.contains('show')) return;
+      const pct=active.questions?.length?Math.round(active.correct/active.questions.length*100):0;
+      const extra=document.getElementById('v5ResultExtra');
+      if(!extra || document.getElementById('v623ResultBanner')) return;
+      if(pct===100 || (!ctx.wasDone && ctx.stageId && state.completed.includes(ctx.stageId))){
+        const banner=document.createElement('div');
+        banner.id='v623ResultBanner'; banner.className='v623-result-banner';
+        banner.innerHTML=`<b>${pct===100?'Kusursuz ders ödülü hazır':'Yeni aşama ödülü hazır'}</b><small>${pct===100?'Bu mini dersi hatasız bitirdin. Devam ettiğinde daha güçlü bir ödül hissi göreceksin.':'Bu düğümü ilk kez geçtin. Devam ettiğinde açılma efekti ve ödül akışı seni bekliyor.'}</small>`;
+        extra.append(banner);
+        const btn=document.getElementById('resultContinueBtn');
+        if(btn) btn.textContent = pct===100 ? 'ÖDÜLÜ AL VE DEVAM ET' : 'AÇILMA EFEKTİNE GEÇ';
+      }
+    },80);
+  });
+
+  let v623SectionResultSession=null;
+  document.addEventListener('deen:section-result-before',event=>{
+    v623SectionResultSession=event?.detail?.session||null;
+  });
+  document.addEventListener('deen:section-result',()=>{
+    const active=v623SectionResultSession;v623SectionResultSession=null;
+    setTimeout(()=>{
+      if(!active || !document.getElementById('resultView')?.classList.contains('show')) return;
+      const total=active.questions?.length||0;
+      const pct=total?Math.round(active.correct/total*100):0;
+      if(pct>=80){
+        const btn=document.getElementById('resultContinueBtn');
+        if(btn) btn.textContent='BÜYÜK ÖDÜLÜ TOPLA';
+        const extra=document.getElementById('v5ResultExtra');
+        if(extra && !document.getElementById('v623ResultBanner')){
+          const banner=document.createElement('div');
+          banner.id='v623ResultBanner'; banner.className='v623-result-banner';
+          banner.innerHTML=`<b>Final kapısı açıldı</b><small>Bu kısım başarıyla tamamlandı. Devam ettiğinde güçlü bir sandık açılış seremonisi göreceksin.</small>`;
+          extra.append(banner);
+        }
+      }
+    },80);
+  });
+})();
+</script>
+
+
+<style id="deen-v624-energy-result-css">
+/* V6.2.4 — heart-style energy fail flow + premium result layout. Core 30-energy economy preserved. */
+#v624LessonEnergy{display:flex;align-items:center;justify-content:center;gap:9px;margin:0 auto 7px;padding:5px 10px;width:max-content;max-width:92%;border-radius:999px;border:1px solid rgba(116,225,209,.14);background:rgba(5,25,32,.56);font-size:9px;font-weight:850;letter-spacing:.5px;color:#9eb8bc}
+.v624-hearts{display:inline-flex;gap:3px}.v624-heart{font-size:11px;line-height:1;filter:drop-shadow(0 0 6px rgba(255,119,115,.13));transition:transform .2s ease,opacity .2s ease}.v624-heart.on{color:#ff8d80}.v624-heart.off{color:#35505a;filter:none;opacity:.62}.v624-heart.warn{animation:v624HeartWarn .48s ease}.v624-heart-burst{animation:v624HeartBurst .55s cubic-bezier(.16,1,.3,1)}
+@keyframes v624HeartWarn{0%,100%{transform:scale(1)}35%{transform:scale(1.25) rotate(-7deg)}65%{transform:scale(.92) rotate(6deg)}}
+@keyframes v624HeartBurst{0%{transform:scale(1)}30%{transform:scale(1.35)}100%{transform:scale(1)}}
+.v624-energy-modal{position:relative;overflow:hidden}.v624-energy-modal:before{content:"";position:absolute;inset:-70px -60px auto;height:170px;background:radial-gradient(circle,rgba(255,123,111,.13),transparent 64%);pointer-events:none}.v624-energy-icon{width:72px;height:72px;margin:0 auto 10px;border-radius:23px;display:grid;place-items:center;border:1px solid rgba(255,137,122,.24);background:radial-gradient(circle at 38% 28%,rgba(255,181,154,.22),transparent 42%),linear-gradient(180deg,#3a2020,#15252c);font-size:35px;box-shadow:0 18px 38px rgba(0,0,0,.22)}
+.v624-energy-modal h3{text-align:center;margin:4px 0 6px;color:#fff3ed;font-size:21px}.v624-energy-modal>p{text-align:center;color:#b7c9cc;font-size:12px;line-height:1.45;margin:0 auto 12px;max-width:290px}.v624-heart-row{display:flex;justify-content:center;gap:7px;margin:10px 0 14px}.v624-heart-row span{font-size:22px;color:#405861;filter:none}.v624-heart-row span.on{color:#ff8e7f;filter:drop-shadow(0 0 8px rgba(255,128,113,.24))}
+.v624-energy-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0 12px}.v624-energy-stats div{padding:10px 6px;border-radius:14px;border:1px solid #2d4c55;background:#0a222b;text-align:center}.v624-energy-stats strong{display:block;color:#f4faf8;font-size:14px}.v624-energy-stats span{display:block;color:#8ba5aa;font-size:8px;letter-spacing:.7px;margin-top:3px}.v624-energy-tip{margin:10px 0 12px;padding:10px 11px;border-radius:13px;border:1px solid rgba(255,215,130,.16);background:rgba(64,45,18,.22);color:#ddceb0;font-size:10px;line-height:1.42}.v624-energy-actions{display:grid;gap:8px}.v624-energy-actions button{margin:0!important}.v624-energy-actions .primary-energy{background:linear-gradient(180deg,#ff9f78,#e66c65);box-shadow:0 4px 0 #944844;color:#fff}.v624-energy-actions .premium-energy{background:linear-gradient(180deg,#ffde82,#dba63e);box-shadow:0 4px 0 #8a6827;color:#2d2208}.v624-energy-actions .wait-energy{background:#0d2a34;border:1px solid #31505a;color:#b9d0d1;box-shadow:none}
+#resultView.v624-premium-result{padding-top:24px}.v624-result-topline{display:flex;justify-content:center;margin-bottom:8px}.v624-result-badge{display:inline-flex;align-items:center;gap:6px;padding:6px 11px;border-radius:999px;border:1px solid rgba(115,228,211,.23);background:rgba(7,29,36,.62);color:#a8f3e7;font-size:9px;font-weight:900;letter-spacing:.9px;text-transform:uppercase}.v624-result-badge.gold{border-color:rgba(240,213,132,.34);color:#f2dfad}.v624-result-badge.retry{border-color:rgba(255,139,119,.28);color:#ffc0af}
+#resultView.v624-premium-result #resultTitle{margin:6px 0 4px;font-size:24px;line-height:1.08;color:#f7fbfa}#resultView.v624-premium-result #resultSubtitle{max-width:285px;margin:0 auto;color:#9fb5b9;line-height:1.45;font-size:11px}#resultView.v624-premium-result #resultPct{width:106px;height:106px;margin:14px auto 12px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 50% 43%,rgba(17,51,59,.96) 0 54%,transparent 56%),conic-gradient(var(--v624-ring,#4ce0c9) var(--v624-pct,0%),#173039 0);border:1px solid rgba(119,230,212,.16);box-shadow:0 15px 34px rgba(0,0,0,.21),inset 0 0 24px rgba(80,222,201,.05);font-size:27px;font-weight:950}.v624-loop{margin:10px auto 12px;max-width:325px;padding:11px 10px;border-radius:16px;border:1px solid #294851;background:#09232b}.v624-loop-title{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;color:#8fa9ad;font-size:9px;letter-spacing:.75px}.v624-loop-title b{color:#d9e9e6;font-size:10px}.v624-loop-steps{display:grid;grid-template-columns:repeat(5,1fr);gap:5px}.v624-loop-step{padding:7px 3px;border-radius:10px;text-align:center;border:1px solid #28434b;background:#0c2831;color:#647f84;font-size:8px;font-weight:800}.v624-loop-step.done{border-color:rgba(88,223,202,.19);background:rgba(39,112,103,.16);color:#85dccc}.v624-loop-step.active{border-color:rgba(241,211,127,.33);background:rgba(97,75,28,.22);color:#f1db9f;box-shadow:0 0 16px rgba(241,211,127,.08)}

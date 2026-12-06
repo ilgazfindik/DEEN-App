@@ -22,7 +22,7 @@ Toplam 368 blok (194 script, 174 stil). Özellik klasörleri (`src/features/`): 
 | 12 | style | `deen-v625-living-path-css` | 4.9 | 625 | yol | V6.2.5 — Living Learning Path. Geometry is intentionally untouched; all motion is paint/overlay only. |  |
 | 13 | style | `deen-v630-five-stage-css` | 3.7 | 630 | yol | V6.3.0 — five visible stages per unit. Existing question bank stays untouched. |  |
 | 14 | style | `deen-v631-pedagogy-css` | 2.8 | 631 | ders | V6.3.1 — pedagogical sequencing. No macro-path geometry changes. |  |
-| 15 | script | `(kimliksiz)` | 160.9 |  | cekirdek | veri: src/data/questions.json · Immutable source snapshot for full-bank validation before legacy runtime rewrites. |  |
+| 15 | script | `(kimliksiz)` | 151.3 |  | cekirdek | veri: src/data/questions.json · Immutable source snapshot for full-bank validation before legacy runtime rewrites. |  |
 | 16 | script | `deen-gameplay-feel-520-js` | 7.3 |  | ders | DEEN v5.2.0 — additive gameplay-feel layer. No question data or Learn layout mutation. |  |
 | 17 | script | `deen-v530-adaptive-lesson-composer` | 14.5 | 530 | ders | DEEN v5.3.0 Adaptive Lesson Composer. Visual theme, question data, sound/game-feel and final selectors are preserved. |  |
 | 18 | script | `deen-v540-retention-js` | 16.4 | 540 | seri-odul | DEEN v5.4.0 Deterministic retention/reward loop: - varied daily missions - all-missions bonus - weekly 5-day rhythm - streak milestone rewar |  |
@@ -40,16 +40,16 @@ Toplam 368 blok (194 script, 174 stil). Özellik klasörleri (`src/features/`): 
 | 30 | style | `deen-v623-chest-css` | 8.4 | 623 | seri-odul |  |  |
 | 31 | script | `deen-v623-chest-script` | 8.9 | 623 | seri-odul |  | ensureState←#29, ceremony←#15 |
 | 32 | style | `deen-v624-energy-result-css` | 6.7 | 624 | premium | V6.2.4 — heart-style energy fail flow + premium result layout. Core 30-energy economy preserved. |  |
-| 33 | script | `deen-v624-energy-result-script` | 11.1 | 624 | premium |  | showEnergy←#15 |
+| 33 | script | `deen-v624-energy-result-script` | 11.1 | 624 | premium |  |  |
 | 34 | script | `deen-v625-living-path-js` | 5.0 | 625 | yol |  |  |
-| 35 | script | `deen-v630-five-stage-js` | 16.0 | 630 | yol |  | ensure←#15, result←#15, scrollToCurrent←#15, preview←#15, showResult←#25 |
+| 35 | script | `deen-v630-five-stage-js` | 16.0 | 630 | yol |  | ensure←#15, result←#15, preview←#15, showResult←#25 |
 | 36 | script | `deen-v631-pedagogy-js` | 14.2 | 631 | ders | Accessible opening, harder ending. | clone←#35, pool←#35, add←#15, nextLessonNo←#25 |
 | 37 | style | `deen-v632-pedagogy-css` | 1.1 | 632 | ders | DEEN v6.3.3 — Mini Lesson Pedagogical Flow + retention integrity hardening. Keeps the v6.2.5 Living Learning Path geometry. |  |
 | 38 | script | `deen-v632-pedagogy-js` | 29.1 | 632 | ders | Every mini lesson is filled with questions the player has not seen in this unit; repeats are only a fallback when the | clone←#35, defs←#35, defById←#36, profile←#36, ensureState←#29, weakness←#36 +4 |
 | 39 | style | `deen-v633-retention-css` | 1.1 | 633 | tekrar | DEEN v6.3.3 — durable review memory + mini-lesson debrief. |  |
 | 40 | script | `deen-v633-retention-js` | 4.6 | 633 | tekrar |  |  |
 | 41 | style | `deen-v640-adaptive-css` | 3.6 | 640 | tekrar | DEEN v6.4.1 — Adaptive Review & Mastery Engine. Learning-path geometry remains v6.2.5-compatible; this layer only upgrades review/mastery UX |  |
-| 42 | script | `deen-v641-adaptive-js` | 22.9 | 641 | tekrar | A merely assigned-but-abandoned question is not reviewable yet. It becomes learned after an answer | DEEN_RELEASE_VERSION←#21, startSmartReview←#15, reviewView←#15 |
+| 42 | script | `deen-v641-adaptive-js` | 22.9 | 641 | tekrar | A merely assigned-but-abandoned question is not reviewable yet. It becomes learned after an answer | DEEN_RELEASE_VERSION←#21, reviewView←#15 |
 | 43 | style | `deen-v650-daily-journey-css` | 3.9 | 650 | seri-odul | DEEN v6.5.1 — Daily Journey / retention game loop. Learning is gamified; worship is not. |  |
 | 44 | script | `deen-v650-daily-journey-js` | 11.5 | 650 | seri-odul |  | dueCount←#19, decorateResult←#33, DEEN_RELEASE_VERSION←#21 |
 | 45 | style | `deen-v660-economy-css` | 3.4 | 660 | seri-odul | DEEN v6.6.0 — consolidated Daily Journey / Quest / Streak / Chest economy |  |
@@ -72,7 +72,7 @@ Toplam 368 blok (194 script, 174 stil). Özellik klasörleri (`src/features/`): 
 | 62 | style | `deen-v730-playful-learning-css` | 7.7 | 730 | ders | DEEN v7.3 — Playful Learning U01 pilot. The learning interaction is playful; worship itself is not scored. |  |
 | 63 | script | `deen-v730-playful-learning-js` | 22.3 | 730 | ders |  | DEEN_RELEASE_VERSION←#21 |
 | 64 | script | `deen-v733-sound-fx-js` | 10.6 | 733 | tema | Disable the older standalone demo oscillator callbacks so the app has one audible engine. | enabled←#15, ensure←#15, unlock←#15, play←#15, stop←#15, settingsChanged←#15 +1 |
-| 65 | script | `deen-v851-question-engine-core` | 9.8 | 851 | soru-tipleri |  | shuffle←#15 |
+| 65 | script | `deen-v851-question-engine-core` | 9.8 | 851 | soru-tipleri |  |  |
 | 66 | style | `deen-v852-card-choice-css` | 5.8 | 852 | soru-tipleri |  |  |
 | 67 | script | `deen-v852-card-choice-runtime` | 4.4 | 852 | soru-tipleri |  | haptic←#15, shouldUseCardGrid←#15 |
 | 68 | style | `deen-v853-matching-css` | 4.2 | 853 | soru-tipleri |  |  |
@@ -196,7 +196,7 @@ Toplam 368 blok (194 script, 174 stil). Özellik klasörleri (`src/features/`): 
 | 186 | style | `deen-v9949-companion-streak-css` | 5.3 | 9949 | arkadas | Source sheet is 2 columns × 6 rows. Each sprite cell is landscape, not square. Keep that cell aspect ratio so the mascot is never stretched. |  |
 | 187 | style | `deen-v9950-companion-streak-css` | 5.8 | 9950 | arkadas | Preserve the real 2×6 sprite-cell aspect ratio. The previous square box forced the sheet to scale differently on X/Y and visibly squashed ma |  |
 | 188 | script | `deen-v9950-companion-streak-js` | 0.6 | 9950 | arkadas | Kept: the one call with an effect outside the combo (re-applies the legacy-guide clean-up of #185 once at load). |  |
-| 189 | script | `deen-v9953-runtime-arbiter-js` | 25.8 | 9953 | cekirdek | The legacy game-feel nextQuestion schedules the real advance ~110 ms later. Keep the authoritative boundary locked until the next render or  | startStage←#15, finishLesson←#15, renderPaths←#35, returnCard←#15, profileView←#15, ceremony←#15 +16 |
+| 189 | script | `deen-v9953-runtime-arbiter-js` | 25.8 | 9953 | cekirdek | The legacy game-feel nextQuestion schedules the real advance ~110 ms later. Keep the authoritative boundary locked until the next render or  | startStage←#15, finishLesson←#15, renderPaths←#35, returnCard←#15, profileView←#15, ceremony←#15 +13 |
 | 190 | style | `deen-v9993-question-transition-css` | 0.2 | 9993 | ders |  |  |
 | 191 | script | `deen-v9993-question-transition-js` | 3.3 | 9993 | ders | Old v8.5x minigames call continueBtn.click() about one second after a correct answer. Feedback is now intentionally user-paced. Reject only  | onRendered←#67, __DEEN_COMPANION_REACTION_LOCK←#177 |
 | 192 | script | `deen-v9988-runtime-regression-js` | 2.1 | 9988 | cekirdek |  |  |
@@ -309,7 +309,7 @@ Toplam 368 blok (194 script, 174 stil). Özellik klasörleri (`src/features/`): 
 | 299 | style | `deen-v10922-ikhlas-memorization-css` | 3.7 | 10922 | kuran |  |  |
 | 300 | script | `deen-v10922-ikhlas-memorization-js` | 10.3 | 10922 | kuran |  | blockedHtml←#298, redraw←#298, open←#122, reveal←#298, model←#291, DEEN_QURAN←#288 |
 | 301 | style | `deen-v10923-quran-interactive-practice-css` | 4.9 | 10923 | kuran |  |  |
-| 302 | script | `deen-v10923-quran-interactive-practice-js` | 16.9 | 10923 | kuran |  | shuffle←#15, eligible←#67, sourceLine←#297, exerciseHtml←#300, sessionHtml←#300, redraw←#298 +7 |
+| 302 | script | `deen-v10923-quran-interactive-practice-js` | 16.9 | 10923 | kuran |  | shuffle←#65, eligible←#67, sourceLine←#297, exerciseHtml←#300, sessionHtml←#300, redraw←#298 +7 |
 | 303 | style | `deen-v10924-quran-audio-engine-css` | 1.8 | 10924 | kuran |  |  |
 | 304 | script | `deen-v10924-quran-audio-engine-js` | 10.4 | 10924 | kuran |  | stop←#15, play←#15, toggle←#286, audit←#97, DEEN_QURAN←#288 |
 | 305 | style | `deen-v10925-quran-srs-css` | 2.8 | 10925 | kuran |  |  |

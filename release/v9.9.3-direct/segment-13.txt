@@ -1,195 +1,3 @@
-      const last=ctx.out[ctx.out.length-1];
-      const prev=ctx.out[ctx.out.length-2];
-      if(last?.activity_type===q.activity_type)f*=.40;
-      if(last?.activity_type===q.activity_type&&prev?.activity_type===q.activity_type)f*=.08;
-      if(last?.concept_id===q.concept_id)f*=.58;
-
-      // Replays should feel fresh, but weak/mistake questions can still return.
-      if(ctx.recent.has(q.id)){
-        f*=state.mistakes?.includes(q.id)?.72:.18;
-      }
-
-      return Math.max(.005, f);
-    },
-    pick(pool,slot,ctx){
-      let candidates=pool.filter(q=>!ctx.used.has(q.id));
-      if(!candidates.length)return null;
-
-      // Hard constraints are applied only when the pool can satisfy them.
-      if(slot.forceHard){
-        const hard=candidates.filter(q=>q.difficulty==='hard');
-        if(hard.length)candidates=hard;
-      }
-      if(slot.newType){
-        const freshType=candidates.filter(q=>!(ctx.typeCounts[q.activity_type]||0));
-        if(freshType.length)candidates=freshType;
-      }
-
-      // Never allow three identical interaction types consecutively when an alternative exists.
-      const last=ctx.out[ctx.out.length-1],prev=ctx.out[ctx.out.length-2];
-      if(last&&prev&&last.activity_type===prev.activity_type){
-        const alternate=candidates.filter(q=>q.activity_type!==last.activity_type);
-        if(alternate.length)candidates=alternate;
-      }
-
-      // Normal lesson replays strongly prefer unseen questions.
-      // Smart Review is allowed to intentionally repeat due/mistake items.
-      if(!ctx.reviewMode&&ctx.recent?.size){
-        const unseen=candidates.filter(q=>!ctx.recent.has(q.id));
-        if(unseen.length)candidates=unseen;
-      }
-
-      return weightedChoice(candidates,q=>Math.max(.01,weight(q))*this.fit(q,slot,ctx));
-    },
-    compose(stageId){
-      const target=stageId.endsWith('S07')?10:7;
-      const pool=poolFor(stageId).filter(q=>!audioBlocked(q)&&!deenRetired(q));
-      if(pool.length<target)return [];
-      const profile=this.profileFor(stageId);
-      const slots=this.slotProfiles(target,profile);
-      const ctx={
-        out:[],used:new Set(),recent:new Set(this.recent(stageId)),
-        typeCounts:{},conceptCounts:{},variantCounts:{},profile,reviewMode:false
-      };
-      const desiredDiversity=Math.min(target===10?5:3,new Set(pool.map(q=>q.activity_type)).size);
-      const hardAvailable=profile.challenge&&pool.some(q=>q.difficulty==='hard');
-      for(let si=0;si<slots.length;si++){
-        const slot={...slots[si]};
-        const distinct=Object.keys(ctx.typeCounts).length;
-        const remaining=slots.length-si;
-        const diversityNeeded=desiredDiversity-distinct;
-        if(diversityNeeded>=remaining)slot.newType=true;
-        if(hardAvailable&&si===slots.length-1&&!ctx.out.some(q=>q.difficulty==='hard'))slot.forceHard=true;
-
-        let q=this.pick(pool,slot,ctx);
-        if(!q)q=this.pick(pool,{newType:slot.newType,forceHard:slot.forceHard},ctx);
-        if(!q)break;
-        ctx.out.push(q);ctx.used.add(q.id);
-        ctx.typeCounts[q.activity_type]=(ctx.typeCounts[q.activity_type]||0)+1;
-        ctx.conceptCounts[q.concept_id]=(ctx.conceptCounts[q.concept_id]||0)+1;
-        if(q.variant_group_id)ctx.variantCounts[q.variant_group_id]=(ctx.variantCounts[q.variant_group_id]||0)+1;
-      }
-      while(ctx.out.length<target){
-        const q=this.pick(pool,{priority:true},ctx);
-        if(!q)break;
-        ctx.out.push(q);ctx.used.add(q.id);
-        ctx.typeCounts[q.activity_type]=(ctx.typeCounts[q.activity_type]||0)+1;
-        ctx.conceptCounts[q.concept_id]=(ctx.conceptCounts[q.concept_id]||0)+1;
-        if(q.variant_group_id)ctx.variantCounts[q.variant_group_id]=(ctx.variantCounts[q.variant_group_id]||0)+1;
-      }
-      return this.repairSequence(ctx.out,pool,target,profile);
-    },
-    repairSequence(out,pool,target,profile){
-      const arr=[...out];
-      const ids=new Set(arr.map(q=>q.id));
-      const typeCounts=()=>arr.reduce((m,q)=>(m[q.activity_type]=(m[q.activity_type]||0)+1,m),{});
-      const desired=Math.min(target===10?5:3,new Set(pool.map(q=>q.activity_type)).size);
-
-      // Guarantee minimum activity diversity when the stage pool supports it.
-      let guard=0;
-      while(new Set(arr.map(q=>q.activity_type)).size<desired&&guard++<12){
-        const present=new Set(arr.map(q=>q.activity_type));
-        const candidates=pool.filter(q=>!ids.has(q.id)&&!present.has(q.activity_type));
-        if(!candidates.length)break;
-        const q=weightedChoice(candidates,x=>Math.max(.01,weight(x)));
-        const tc=typeCounts();
-        let idx=-1;
-        for(let i=arr.length-1;i>=1;i--)if(tc[arr[i].activity_type]>1){idx=i;break}
-        if(idx<0)break;
-        ids.delete(arr[idx].id);arr[idx]=q;ids.add(q.id);
-      }
-
-      // Challenge lessons must contain a hard item when the source pool has one.
-      if(profile.challenge&&pool.some(q=>q.difficulty==='hard')&&!arr.some(q=>q.difficulty==='hard')){
-        const candidates=pool.filter(q=>q.difficulty==='hard'&&!ids.has(q.id));
-        if(candidates.length){
-          const q=weightedChoice(candidates,x=>Math.max(.01,weight(x)));
-          const tc=typeCounts();
-          let idx=-1;
-          for(let i=arr.length-1;i>=1;i--)if(arr[i].difficulty!=='hard'&&tc[arr[i].activity_type]>1){idx=i;break}
-          if(idx<0)idx=arr.length-1;
-          ids.delete(arr[idx].id);arr[idx]=q;ids.add(q.id);
-        }
-      }
-
-      // Reorder the selected set so no interaction type appears 3 times consecutively.
-      // This preserves the chosen questions (and therefore weakness/difficulty priorities)
-      // while distributing dominant activity types more naturally.
-      const grouped={};
-      arr.forEach(q=>(grouped[q.activity_type]??=[]).push(q));
-      const reordered=[];
-      while(reordered.length<arr.length){
-        const last=reordered[reordered.length-1]?.activity_type;
-        const prev=reordered[reordered.length-2]?.activity_type;
-        const blocked=(last&&prev&&last===prev)?last:null;
-        let types=Object.keys(grouped).filter(t=>grouped[t].length&&t!==blocked);
-        if(!types.length)types=Object.keys(grouped).filter(t=>grouped[t].length);
-        types.sort((a,b)=>grouped[b].length-grouped[a].length);
-        const chosen=types[0];
-        reordered.push(grouped[chosen].shift());
-      }
-      return reordered;
-    },
-    reviewCompose(pool,target){
-      const clean=[...pool].filter(q=>!audioBlocked(q)&&!deenRetired(q));
-      if(clean.length<=target)return clean;
-      const ctx={
-        out:[],used:new Set(),recent:new Set(state.lastReviewIds||[]),
-        typeCounts:{},conceptCounts:{},variantCounts:{},
-        profile:{support:false,stretch:false,challenge:false},reviewMode:true
-      };
-      const slots=[
-        {priority:true,role:'due'},
-        {priority:true,cog:['recall','application'],role:'mistake'},
-        {types:['matching','fill_blank','missing_item','progressive_recall','build_sequence'],role:'retrieve'},
-        {cog:['application'],types:['scenario','error_spotting','multiple_choice'],role:'apply'},
-        {priority:true,role:'weak'},
-        {cog:['recall','application'],role:'mixed'},
-        {diff:['medium','hard','easy'],priority:true,role:'finish'}
-      ].slice(0,target);
-      for(const slot of slots){
-        const q=this.pick(clean,slot,ctx);
-        if(!q)continue;
-        ctx.out.push(q);ctx.used.add(q.id);
-        ctx.typeCounts[q.activity_type]=(ctx.typeCounts[q.activity_type]||0)+1;
-        ctx.conceptCounts[q.concept_id]=(ctx.conceptCounts[q.concept_id]||0)+1;
-        if(q.variant_group_id)ctx.variantCounts[q.variant_group_id]=(ctx.variantCounts[q.variant_group_id]||0)+1;
-      }
-      while(ctx.out.length<target){
-        const q=this.pick(clean,{priority:true},ctx);
-        if(!q)break;
-        ctx.out.push(q);ctx.used.add(q.id);
-        ctx.typeCounts[q.activity_type]=(ctx.typeCounts[q.activity_type]||0)+1;
-        ctx.conceptCounts[q.concept_id]=(ctx.conceptCounts[q.concept_id]||0)+1;
-      }
-      return this.repairSequence(ctx.out,clean,target,{challenge:false,support:false,stretch:false});
-    }
-  };
-
-  window.DEEN_LESSON_COMPOSER=V530;
-
-  // Replace only the lesson composition strategy. Finals remain untouched.
-  chooseQuestions=function(stageId){
-    return V530.compose(stageId);
-  };
-
-  // Remember a real lesson only after the authoritative start boundary succeeds.
-  function v530RememberStartedLesson(event){
-    const id=event?.detail?.stageId;
-    const active=event?.detail?.session;
-    if(active&&active.stage?.id===id&&Array.isArray(active.questions)&&active.questions.length){
-      V530.remember(id,active.questions.map(q=>q.id));
-      active.lessonComposer={
-        version:V530.version,
-        profile:V530.profileFor(id),
-        roles:V530.slotProfiles(active.questions.length,V530.profileFor(id)).map(x=>x.role)
-      };
-      try{saveState()}catch(e){}
-    }
-  }
-  document.addEventListener('deen:lesson-started',v530RememberStartedLesson);
-
-  // Upgrade Smart Review sequencing while keeping the existing UI/energy/state logic.
   startSmartReview=function(mode='smart',unit=null){
     if(typeof mode!=='string')mode='smart';
     let p=reviewPool(mode,unit);
@@ -953,3 +761,195 @@
     online:()=>mediaOnline(),
     sync:()=>syncAsset(),
     isReady:()=>!audioBlocked(QUESTIONS.find(q=>q.asset_requirement==='audio_shahada_verified')),
+    officialSource:SHAHADA_MEDIA.sourcePage,
+    youtubeSource:SHAHADA_MEDIA.youtubePage
+  };
+
+  try{updateUI()}catch(e){}
+})();
+</script>
+
+
+<script id="deen-v570-release-hardening">
+/* DEEN v5.7.0 RC
+   Release hardening only. No Learning Path redesign and no religious-content edits. */
+(() => {
+  window.DEEN_RELEASE_VERSION='6.0.0-section3';
+
+  const PRIMARY_KEY='deen_v4_1_state';
+  const LAST_GOOD_KEY='deen_v57_last_good_state';
+  const BEFORE_IMPORT_KEY='deen_v57_before_import';
+  const MAX_BACKUP_BYTES=2_000_000;
+  // New units (U16-U30, assets/learn/units-plus.js) register after the boot-time sanitize; their progress is kept too.
+  const baseStageIds=new Set(STAGES.map(s=>s.id)),PLUS_STAGE_ID=/^U(?:1[6-9]|2[0-9]|30)-S0[1-7]$/;
+  const validStageIds={has:id=>baseStageIds.has(id)||PLUS_STAGE_ID.test(id)};
+  // Question packs (e.g. the U01 pilot) register after this layer and after the boot-time sanitize,
+  // so a snapshot Set would silently wipe their mistakes and spaced-review history on every save.
+  const QUESTION_ID_PATTERN=/^DEEN-U(?:0[1-9]|1[0-9]|2[0-9]|30)-S\d{2}-[A-Z0-9-]{1,24}$/;
+  let questionIdCache=null,questionIdCount=-1;
+  const validQuestionIds={has(id){
+    if(QUESTION_ID_PATTERN.test(id))return true;
+    if(questionIdCount!==QUESTIONS.length){questionIdCache=new Set(QUESTIONS.map(q=>q.id));questionIdCount=QUESTIONS.length}
+    return questionIdCache.has(id);
+  }};
+
+  function finite(n,fallback=0,min=-Infinity,max=Infinity){
+    n=Number(n);return Number.isFinite(n)?Math.max(min,Math.min(max,n)):fallback;
+  }
+  function uniqueValid(arr,set,cap=5000){
+    if(!Array.isArray(arr))return[];
+    return [...new Set(arr.filter(x=>typeof x==='string'&&set.has(x)))].slice(0,cap);
+  }
+  function safeObj(x){return x&&typeof x==='object'&&!Array.isArray(x)?x:{}}
+
+  function sanitizeState(s){
+    s=safeObj(s);
+    s.completed=uniqueValid(s.completed,validStageIds,210);
+    s.mistakes=uniqueValid(s.mistakes,validQuestionIds,1000);
+    s.energy=finite(s.energy,30,0,30);
+    s.xp=finite(s.xp,0,0,100_000_000);
+    s.streak=finite(s.streak,0,0,100_000);
+    s.currency=finite(s.currency,0,0,100_000_000);
+    s.dailyGoal=[1,2,3].includes(Number(s.dailyGoal))?Number(s.dailyGoal):2;
+    s.minutes=[5,10,15].includes(Number(s.minutes))?Number(s.minutes):10;
+
+    const scores={};
+    for(const[id,v]of Object.entries(safeObj(s.stageScores))){
+      if(validStageIds.has(id))scores[id]=finite(v,0,0,100);
+    }
+    s.stageScores=scores;
+
+    const attempts={};
+    for(const[k,v]of Object.entries(safeObj(s.stageAttempts))){
+      if(/^\d{4}-\d{2}-\d{2}:U\d{2}-S\d{2}$/.test(k)||/^\d{4}-\d{2}-\d{2}:SMART$/.test(k)){
+        attempts[k]=finite(v,0,0,1000);
+      }
+    }
+    s.stageAttempts=attempts;
+
+    const review={};
+    for(const[id,r0]of Object.entries(safeObj(s.reviewSchedule))){
+      if(!validQuestionIds.has(id))continue;
+      const r=safeObj(r0);
+      const lastSeen=finite(r.lastSeen,0,0,Number.MAX_SAFE_INTEGER);
+      const nextReview=finite(r.nextReview,0,0,Number.MAX_SAFE_INTEGER);
+      const inferredStability=(lastSeen&&nextReview>lastSeen)?Math.max(0,Math.min(60,(nextReview-lastSeen)/DAY)):0;
+      review[id]={
+        lastSeen,
+        nextReview,
+        correctCount:finite(r.correctCount,0,0,100000),
+        wrongCount:finite(r.wrongCount,0,0,100000),
+        stability:finite(r.stability,inferredStability,0,60),
+        recent:Array.isArray(r.recent)?r.recent.slice(-10).map(x=>x?1:0):[]
+      };
+    }
+    s.reviewSchedule=review;
+
+    const lessonHistory={};
+    for(const[stage,ids]of Object.entries(safeObj(s.lessonHistory))){
+      if(validStageIds.has(stage))lessonHistory[stage]=uniqueValid(ids,validQuestionIds,20);
+    }
+    s.lessonHistory=lessonHistory;
+
+    s.history=Array.isArray(s.history)?s.history.slice(-2000).filter(h=>h&&typeof h==='object'):[];
+    s.achievements=Array.isArray(s.achievements)?[...new Set(s.achievements.filter(x=>typeof x==='string'))].slice(0,200):[];
+    s.celebratedUnits=Array.isArray(s.celebratedUnits)?[...new Set(s.celebratedUnits.filter(x=>/^U(?:0[1-9]|1[0-9]|2[0-9]|30)$/.test(x)))]:[];
+    s.celebratedSections=Array.isArray(s.celebratedSections)?[...new Set(s.celebratedSections.filter(x=>x===1||x===2||x===3))]:[];
+
+    s.settings={sound:true,animation:true,haptic:false,reducedMotion:false,...safeObj(s.settings)};
+    for(const k of ['sound','animation','haptic','reducedMotion'])s.settings[k]=!!s.settings[k];
+
+    s.profile={name:'Yolcu',frame:false,goldPath:false,...safeObj(s.profile)};
+    if(typeof s.profile.name!=='string'||!s.profile.name.trim())s.profile.name='Yolcu';
+    s.profile.name=s.profile.name.slice(0,60);
+
+    s.sectionFinal={...DEFAULT_STATE.sectionFinal,...safeObj(s.sectionFinal)};
+    s.section2Final={...DEFAULT_STATE.sectionFinal,...safeObj(s.section2Final)};
+    s.section3Final={...DEFAULT_STATE.sectionFinal,...safeObj(s.section3Final)};
+    for(const f of [s.sectionFinal,s.section2Final,s.section3Final]){
+      f.completed=!!f.completed;
+      f.bestScore=finite(f.bestScore,0,0,100);
+      f.attempts=finite(f.attempts,0,0,100000);
+      f.lastKnowledge=finite(f.lastKnowledge,0,0,100);
+      f.lastRetention=finite(f.lastRetention,0,0,100);
+      if(typeof f.rank!=='string')f.rank='';
+    }
+
+    s.streakMeta={
+      lastStudyDate:null,currentStreak:s.streak||0,longestStreak:s.streak||0,
+      streakFreeze:0,weeklyActivity:{},freezeDates:[],legacyCarry:false,
+      ...safeObj(s.streakMeta)
+    };
+    s.streakMeta.currentStreak=finite(s.streakMeta.currentStreak,s.streak,0,100000);
+    s.streakMeta.longestStreak=Math.max(s.streakMeta.currentStreak,finite(s.streakMeta.longestStreak,s.streak,0,100000));
+    s.streakMeta.streakFreeze=finite(s.streakMeta.streakFreeze,0,0,100);
+    s.streakMeta.weeklyActivity=safeObj(s.streakMeta.weeklyActivity);
+    s.streakMeta.freezeDates=Array.isArray(s.streakMeta.freezeDates)?[...new Set(s.streakMeta.freezeDates.filter(x=>typeof x==='string'))].slice(-500):[];
+
+    s.league={week:week(),xp:0,tier:0,history:[],...safeObj(s.league)};
+    s.league.xp=finite(s.league.xp,0,0,100_000_000);
+    s.league.tier=finite(s.league.tier,0,0,TIERS.length-1);
+    s.league.history=Array.isArray(s.league.history)?s.league.history.slice(-20):[];
+
+    s.retention={version:1,weeklyClaims:[],streakRewards:[],lifetimeQuestsCompleted:0,lifetimeWeeklyGoals:0,...safeObj(s.retention)};
+    s.retention.weeklyClaims=Array.isArray(s.retention.weeklyClaims)?[...new Set(s.retention.weeklyClaims.filter(x=>typeof x==='string'))].slice(-100):[];
+    s.retention.streakRewards=Array.isArray(s.retention.streakRewards)?[...new Set(s.retention.streakRewards.map(Number).filter(Number.isFinite))]:[];
+    s.retention.lifetimeQuestsCompleted=finite(s.retention.lifetimeQuestsCompleted,0,0,1_000_000);
+    s.retention.lifetimeWeeklyGoals=finite(s.retention.lifetimeWeeklyGoals,0,0,1_000_000);
+
+    s.dailyQuests=safeObj(s.dailyQuests);
+    s.onboarded=!!s.onboarded;
+    s.premium=!!s.premium;
+    // v6.3.3 persistence migration: durable spaced-repetition state.
+    s.stateVersion=Math.max(10,Number(s.stateVersion)||0);
+    delete s.__recoveredFromBackup;
+    return s;
+  }
+
+  const V570_BASE_MIGRATE=migrate;
+  migrate=function(s,existing=true){
+    return sanitizeState(V570_BASE_MIGRATE(safeObj(s),existing));
+  };
+
+  const V570_BASE_SAVE=saveState;
+  saveState=function(){
+    // Admin full reset must not resurrect deleted progress on pagehide/beforeunload.
+    if(window.__DEEN_FULL_RESET_PENDING__===true)return false;
+    try{
+      state=sanitizeState(state);
+      const raw=JSON.stringify(state);
+      if(raw.length>MAX_BACKUP_BYTES){
+        console.warn('DEEN state is unusually large:',raw.length);
+      }
+      storageSet(LAST_GOOD_KEY,raw);
+      storageSet(PRIMARY_KEY,raw);
+      return true;
+    }catch(e){
+      console.error('DEEN save failed',e);
+      try{V570_BASE_SAVE()}catch(_){}
+      return false;
+    }
+  };
+
+  // If boot recovered a corrupt primary save from last-good, immediately heal primary storage.
+  if(state.__recoveredFromBackup){
+    delete state.__recoveredFromBackup;
+    state=migrate(state,true);
+    saveState();
+    setTimeout(()=>toast('Kayıt kurtarıldı. Son sağlam ilerleme geri yüklendi.'),50);
+  }else{
+    state=migrate(state,true);
+    saveState();
+  }
+
+  // Stronger import validation and sanitization.
+  importProgress=async function(file){
+    if(!file)return;
+    try{
+      if(Number(file.size)>MAX_BACKUP_BYTES)throw Error('Too large');
+      const text=await file.text();
+      const p=JSON.parse(text),candidate=p?.state||p;
+      if(!candidate||typeof candidate!=='object'||Array.isArray(candidate))throw Error('Invalid root');
+      if(p?.app&&p.app!=='DEEN')throw Error('Wrong app');
+      if(candidate.completed!=null&&!Array.isArray(candidate.completed))throw Error('Invalid completed');
+      if(candidate.mistakes!=null&&!Array.isArray(candidate.mistakes))throw Error('Invalid mistakes');
