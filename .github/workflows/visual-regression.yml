@@ -27,6 +27,7 @@ jobs:
           npm install --no-save --package-lock=false playwright@1.62.1
           npx playwright install --with-deps chromium
           node scripts/test-e2e-core-flows.cjs
+          node scripts/test-sky.cjs
   visual:
     runs-on: ubuntu-24.04
     timeout-minutes: 40

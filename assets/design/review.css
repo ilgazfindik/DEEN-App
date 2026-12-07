@@ -222,7 +222,7 @@ html body #reviewScreenBody .dsr-empty .dsr-cta{max-width:360px}
 
 /* ---------- Review tab in the game's palette: indigo ground and cards, a colour per mode and per number ---------- */
 html body:has(#reviewScreen.active){--ds-primary:#9db4ff;--ds-primary-strong:#7e9bff;--ds-primary-soft:rgba(157,180,255,.16);--ds-border:rgba(150,175,255,.3);--ds-border-strong:rgba(150,175,255,.5);--ds-surface:#16264d;--ds-surface-2:#1b2c52;--ds-surface-3:#223665;--ds-bg:#0c1a33}
-html body:has(#reviewScreen.active) #phone{background:radial-gradient(70% 38% at 85% 0%,rgba(255,196,92,.10),transparent 70%),radial-gradient(80% 45% at 8% 100%,rgba(122,108,255,.16),transparent 70%),linear-gradient(180deg,#14213f 0%,#0c1a33 55%,#091426 100%)!important}
+html body:has(#reviewScreen.active) #phone{background:var(--ds-sky)!important}
 html body #reviewScreen #reviewScreenBody:not(#a):not(#b){background:none!important}
 html body #reviewScreen #reviewScreenBody .dsr-plan:not(#a):not(#b){background:radial-gradient(70% 45% at 70% 18%,rgba(255,196,92,.16),transparent 62%),linear-gradient(170deg,#1f3262,#101d3d)!important;border-color:rgba(150,175,255,.42)!important;box-shadow:0 14px 34px rgba(3,6,20,.45)!important}
 html body #reviewScreen #reviewScreenBody .dsr-live:not(#a):not(#b){background:rgba(18,28,66,.7)!important;border-color:rgba(157,180,255,.5)!important}
