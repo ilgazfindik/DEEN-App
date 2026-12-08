@@ -30,6 +30,7 @@ jobs:
           node scripts/test-sky.cjs
           node scripts/test-home-rerender.cjs
           node scripts/test-premium-steady.cjs
+          node scripts/test-unit-intro.cjs
   visual:
     runs-on: ubuntu-24.04
     timeout-minutes: 40

@@ -533,3 +533,102 @@
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',install,{once:true});else install();
  window.DEEN_LISTENING=Object.freeze({version:'listening-2',source:localSrc,syncSkip,decorate});
 })();
+
+/* Stage intro sheet (previewMacro, src/features/ders/0038): every unit gets its own look — its colours, an emblem drawn for
+   the unit's subject, a background pattern and a matching start button — instead of the one purple card for all units.
+   The legacy elements stay (locale layers translate them in place; motion.js animates .v5-primary); this only adds a theme
+   to them right after the sheet is written, before it is painted. Units 16+ reuse the 15 themes in turn. */
+(()=>{
+ 'use strict';
+ if(window.DEEN_UNIT_INTRO)return;
+ const P={ // background pattern tiles (white, faint; the unit colour comes from the card gradient under them)
+  stars:'<path d="M18 4l3.5 8.5L30 16l-8.5 3.5L18 28l-3.5-8.5L6 16l8.5-3.5Z" fill="none" stroke="#fff" stroke-width="1.1" opacity=".08"/>',
+  dots:'<circle cx="6" cy="6" r="1.6" fill="#fff" opacity=".09"/><circle cx="24" cy="24" r="1.6" fill="#fff" opacity=".07"/>',
+  arches:'<path d="M4 34V18a14 14 0 0 1 28 0v16" fill="none" stroke="#fff" stroke-width="1.1" opacity=".07"/>',
+  waves:'<path d="M0 12q9-8 18 0t18 0M0 30q9-8 18 0t18 0" fill="none" stroke="#fff" stroke-width="1.1" opacity=".07"/>',
+  hex:'<path d="M18 3l13 7.5v15L18 33 5 25.5v-15Z" fill="none" stroke="#fff" stroke-width="1.1" opacity=".07"/>',
+  rays:'<path d="M18 0v36M0 18h36M5 5l26 26M31 5 5 31" stroke="#fff" stroke-width=".8" opacity=".05"/>'
+ };
+ const tile=k=>'url("data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="36" height="36">'+P[k]+'</svg>')+'")';
+ const E={
+  crescent:'<path d="M29 8a16 16 0 1 0 11 26A13 13 0 0 1 29 8Z"/><path d="m35 13 1.5 3.3 3.6.4-2.7 2.4.8 3.5-3.2-1.8-3.2 1.8.8-3.5-2.7-2.4 3.6-.4Z"/>',
+  oneness:'<rect x="13" y="13" width="22" height="22" rx="2"/><rect x="13" y="13" width="22" height="22" rx="2" transform="rotate(45 24 24)"/><circle cx="24" cy="24" r="4"/>',
+  scroll:'<path d="M15 9h20a4 4 0 0 1 0 8h-4"/><path d="M15 9a4 4 0 0 0-4 4v22a4 4 0 0 0 4 4h20a4 4 0 0 0 4-4V17"/><path d="M18 23h13M18 29h9"/>',
+  pillars:'<path d="M7 17 24 7l17 10Z"/><path d="M11 21v16M17.5 21v16M24 21v16M30.5 21v16M37 21v16"/><path d="M6 41h36"/>',
+  six:'<path d="M24 5l16.5 9.5v19L24 43 7.5 33.5v-19Z"/><circle cx="24" cy="15" r="2.2"/><circle cx="31.8" cy="19.5" r="2.2"/><circle cx="31.8" cy="28.5" r="2.2"/><circle cx="24" cy="33" r="2.2"/><circle cx="16.2" cy="28.5" r="2.2"/><circle cx="16.2" cy="19.5" r="2.2"/>',
+  wings:'<path d="M24 31C18 19 10 14 4 14c2 9 9 17 20 17Z"/><path d="M24 31c6-12 14-17 20-17-2 9-9 17-20 17Z"/><path d="M10 20c3 3 7 5 11 6M38 20c-3 3-7 5-11 6"/><circle cx="24" cy="37" r="3"/>',
+  book:'<path d="M8 12c6-2 11-1 16 2v25c-5-3-10-4-16-2zM40 12c-6-2-11-1-16 2v25c5-3 10-4 16-2zM24 14v25"/>',
+  path:'<path d="M15 43 21 25M33 43 27 25"/><path d="M24 31v3M24 38v3"/><path d="m24 5 2.2 4.8 5.2.6-3.9 3.5 1.1 5.1L24 16.4 19.4 19l1.1-5.1-3.9-3.5 5.2-.6Z"/>',
+  dawn:'<path d="M5 34h38M11 40h26"/><path d="M14 34a10 10 0 0 1 20 0"/><path d="M24 13v6M12.5 18.5l4 4M35.5 18.5l-4 4M6 27h4M38 27h4"/>',
+  quill:'<rect x="7" y="12" width="22" height="29" rx="3"/><path d="M12 20h12M12 26h12M12 32h7"/><path d="M42 5 29 25l-2 6 5-4L44 8Z"/>',
+  beads:'<circle cx="18.5" cy="28.5" r="2.4"/><circle cx="14.2" cy="23.9" r="2.4"/><circle cx="13.1" cy="17.7" r="2.4"/><circle cx="15.6" cy="11.9" r="2.4"/><circle cx="20.8" cy="8.5" r="2.4"/><circle cx="27.2" cy="8.5" r="2.4"/><circle cx="32.4" cy="11.9" r="2.4"/><circle cx="34.9" cy="17.7" r="2.4"/><circle cx="33.8" cy="23.9" r="2.4"/><circle cx="29.5" cy="28.5" r="2.4"/><path d="M24 30v6M24 36l-3 7M24 36l3 7"/>',
+  drop:'<path d="M24 5c7 10 12 16 12 24a12 12 0 0 1-24 0c0-8 5-14 12-24Z"/><path d="M18 30a6 6 0 0 0 6 6"/><path d="M6 44h8M34 44h8"/>',
+  rug:'<rect x="10" y="5" width="28" height="35" rx="2"/><path d="M16 34V21a8 8 0 0 1 16 0v13Z"/><path d="M12 40v4M18 40v4M24 40v4M30 40v4M36 40v4"/>',
+  mosque:'<path d="M9 40V29a13 13 0 0 1 26 0v11"/><path d="M22 10v6M20 10a3 3 0 0 0 4 0"/><path d="M4 40h40"/><path d="M41 40V17M39 17h4M41 17v-6"/><path d="M18 40v-6a4 4 0 0 1 8 0v6"/>',
+  lantern:'<path d="M24 4v4"/><path d="M18 8h12l3 6H15Z"/><path d="M15 14h18v17l-4 6H19l-4-6Z"/><path d="M24 18c-3 4-3 8 0 12 3-4 3-8 0-12Z"/><path d="M20 42h8"/>'
+ };
+ // a: accent, b: light accent, d: deep card tint, e: emblem, p: pattern
+ const T=[
+  {a:'#3fd6b4',b:'#a6f2df',d:'#0c3a3a',e:'crescent',p:'stars'},   // 1 İslam Nedir?
+  {a:'#f2cf84',b:'#fff0c4',d:'#33290f',e:'oneness',p:'rays'},     // 2 Allah'a İman
+  {a:'#7cc4ff',b:'#cbe7ff',d:'#0f2c4f',e:'scroll',p:'dots'},      // 3 Kelime-i Şehadet
+  {a:'#f2a65a',b:'#ffd8ae',d:'#3a2412',e:'pillars',p:'arches'},   // 4 İslam'ın Beş Şartı
+  {a:'#a58bff',b:'#d9ceff',d:'#241c4f',e:'six',p:'hex'},          // 5 İmanın Esasları
+  {a:'#bcd6ff',b:'#eef5ff',d:'#1c2a4a',e:'wings',p:'stars'},      // 6 Meleklere İman
+  {a:'#e7c38b',b:'#f8e6c6',d:'#34260f',e:'book',p:'waves'},       // 7 Kitaplara İman
+  {a:'#ef8f6c',b:'#ffcdb9',d:'#3a1d16',e:'path',p:'dots'},        // 8 Peygamberlere İman
+  {a:'#ff9db0',b:'#ffd6de',d:'#3a1a2a',e:'dawn',p:'rays'},        // 9 Ahiret Gününe İman
+  {a:'#c39bff',b:'#e6d6ff',d:'#2a1a46',e:'quill',p:'waves'},      // 10 Kader ve Kazaya İman
+  {a:'#5fd38b',b:'#bdf1cf',d:'#12361f',e:'beads',p:'hex'},        // 11 İbadet Bilinci
+  {a:'#5ad0f0',b:'#c2f0fb',d:'#0b3446',e:'drop',p:'waves'},       // 12 Temizlik ve Abdest
+  {a:'#d9c25e',b:'#f3e7b0',d:'#2e2a10',e:'rug',p:'arches'},       // 13 Namaza Hazırlık
+  {a:'#6f9cff',b:'#c9d9ff',d:'#13235a',e:'mosque',p:'arches'},    // 14 Namazın Yapısı
+  {a:'#ffb35c',b:'#ffe0b8',d:'#2e1840',e:'lantern',p:'stars'}     // 15 Oruç ve Ramazan
+ ];
+ const KIND={
+  tr:{lesson:'DERS',special:'ÖZEL',scenario:'SENARYO',review:'TEKRAR',challenge:'MEYDAN OKUMA',audio:'DİNLE'},
+  en:{lesson:'LESSON',special:'SPECIAL',scenario:'SCENARIO',review:'REVIEW',challenge:'CHALLENGE',audio:'LISTEN'},
+  de:{lesson:'LEKTION',special:'SPEZIAL',scenario:'SZENARIO',review:'WIEDERHOLEN',challenge:'HERAUSFORDERUNG',audio:'HÖREN'},
+  fr:{lesson:'LEÇON',special:'SPÉCIAL',scenario:'SCÉNARIO',review:'RÉVISION',challenge:'DÉFI',audio:'ÉCOUTER'},
+  ar:{lesson:'درس',special:'خاص',scenario:'موقف',review:'مراجعة',challenge:'تحدٍّ',audio:'استماع'}
+ };
+ const lang=()=>{try{return window.DEEN_APP_LOCALE?.get?.()||'tr'}catch(_){return 'tr'}};
+ const theme=n=>T[((Math.max(1,n)-1)%T.length+T.length)%T.length];
+ const svg=k=>'<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">'+E[k]+'</svg>';
+ function decorate(id){
+  const box=document.querySelector('#v5Sheet .deen-stage-intro');if(!box||box.dataset.dsUnit)return;
+  const d=window.DEEN_FIVE_STAGE?.all?.().find(x=>x.id===id);if(!d)return;
+  const n=Number(String(d.unit).slice(1))||1,t=theme(n);
+  box.dataset.dsUnit=String(n);box.classList.add('ds-unit-intro');
+  box.style.setProperty('--ui-a',t.a);box.style.setProperty('--ui-b',t.b);box.style.setProperty('--ui-d',t.d);
+  box.style.setProperty('--ui-pattern',tile(t.p));
+  box.style.setProperty('--deen-intro-accent',t.a);box.style.setProperty('--deen-intro-soft',t.b);
+  document.getElementById('v5Sheet')?.style.setProperty('--ui-a',t.a);
+  document.getElementById('v5Sheet')?.style.setProperty('--ui-d',t.d);
+  const art=box.querySelector('.deen-intro-art');
+  if(art){
+   const old=art.querySelector(':scope>svg');if(old)old.outerHTML=svg(t.e);
+   if(!art.querySelector('.ds-ui-ring'))art.insertAdjacentHTML('afterbegin','<span class="ds-ui-ring" aria-hidden="true"></span>');
+  }
+  const title=box.querySelector('.deen-intro-title');
+  if(title&&!box.querySelector('.ds-ui-steps')){
+   const done=(i)=>{try{return !!window.DEEN_FIVE_STAGE.state(window.DEEN_FIVE_STAGE.defs(d.unit)[i].id).done}catch(_){return false}};
+   let dots='';for(let i=0;i<5;i++)dots+='<i class="'+(i===d.index?'on':done(i)?'done':'')+'"></i>';
+   title.insertAdjacentHTML('afterend','<div class="ds-ui-steps" aria-hidden="true">'+dots+'</div>');
+  }
+  const reward=box.querySelector('.deen-intro-reward');
+  const L=KIND[lang()]||KIND.tr,label=L[d.kind]||L.lesson;
+  if(!box.querySelector('.ds-ui-kind')){
+   const chip='<span class="ds-ui-kind">'+label+'</span>';
+   if(reward)reward.insertAdjacentHTML('afterbegin',chip);
+   else (box.querySelector('.deen-intro-desc')||title)?.insertAdjacentHTML('beforebegin','<div class="ds-ui-kindrow">'+chip+'</div>');
+  }
+ }
+ function wrap(){
+  const orig=window.previewMacro;if(typeof orig!=='function'||orig.__dsUnit)return false;
+  const next=function(id){const r=orig.apply(this,arguments);try{decorate(id)}catch(_){}return r};
+  next.__dsUnit=true;window.previewMacro=next;return true;
+ }
+ if(!wrap())[300,1200,3000].forEach(ms=>setTimeout(wrap,ms));
+ window.DEEN_UNIT_INTRO=Object.freeze({version:'unit-intro-1',themes:T.length,theme,decorate,wrap});
+})();
