@@ -1,4 +1,3 @@
-     row:document.querySelector('#lesson .deen-character-question-row')?.dataset?.companionAnimal||null,
      polished:document.querySelector('#lesson .deen-character-question-row')?.dataset?.deenCompanionPolish||null
    })
  };
@@ -1177,3 +1176,7 @@
   }
   #lesson .question-frame .deen-character-question-row.deen-companion-runtime-row[data-companion-animal="wolf"]{
     --deen-final-slot:104px;
+    --deen-final-h:118px;
+    --deen-final-art-w:100px;
+    --deen-final-art-h:116px;
+  }

@@ -177,7 +177,10 @@
  // The panel draws itself again after most actions; put the section back each time.
  if(typeof MutationObserver!=='undefined')new MutationObserver(()=>{if(document.getElementById('deenAdminBody'))setTimeout(inject,0)}).observe(document.body,{childList:true,subtree:true});
  // A reload keeps the mode: lift the Learn path's locks again after each run of the production guard (100 ... 6500 ms).
- if(on())[1800,3800,5300,6800,8000].forEach(ms=>setTimeout(()=>{if(on()){legacy(true);refresh()}},ms));
+ // Re-apply only if something turned the mode's effects off; re-applying unchanged values re-rendered the whole home
+ // screen each time (premium/energy flickered between ∞ and 30 after login).
+ const drifted=()=>{try{return !state.premium||!previewMode}catch(_){return false}};
+ if(on())[1800,3800,5300,6800,8000].forEach(ms=>setTimeout(()=>{if(on()&&drifted()){legacy(true);refresh()}},ms));
  // Keep the unlimited balance topped up (spending in the store or wardrobe lowers it).
  if(typeof setInterval!=='undefined')setInterval(topUp,1200);
  window.DEEN_ADMIN_TEST=Object.freeze({on,set,go,inject,wardrobeOn,sparklesOn,roomOn,setWardrobe,setSparkles,setRoom,unitsOn,setUnits});

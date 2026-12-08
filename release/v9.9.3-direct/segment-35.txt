@@ -1250,3 +1250,4 @@
    apply,
    snapshot:()=>({
      animal:document.querySelector('#lesson .deen-character-question-avatar')?.dataset?.animal||null,
+     row:document.querySelector('#lesson .deen-character-question-row')?.dataset?.companionAnimal||null,
