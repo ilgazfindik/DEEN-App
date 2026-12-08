@@ -82,6 +82,28 @@ const session=()=>({access_token:'h.'+Buffer.from(JSON.stringify({sub:'u1',exp:M
   const tok=calls.filter(c=>c.path==='/auth/v1/token').pop();assert.equal(tok.q.grant_type,'pkce');assert.equal(tok.body.auth_code,'abc123');
   assert.equal(pg.url().startsWith(base),true,'the page never left the app');
   console.log('  ok Google in the in-app sheet, code exchanged, cancel handled');
+  // 4) Email links come back into the app (Supabase's default email has only a link): sign-up in the app asks Supabase to
+  //    send the link to ilnura://auth-callback, and opening that link signs the learner in.
+  await gate();await pg.click('#deenAccountGate .da-email');
+  await pg.fill('#deenAccountGate [name=email]','c@d.co');await pg.fill('#deenAccountGate [name=password]','abcdefgh1');await pg.click('#deenAccountGate .da-submit');
+  await pg.waitForSelector('#deenAccountGate [name=code]',{timeout:15000});
+  const su2=calls.filter(c=>c.path==='/auth/v1/signup').pop();assert.equal(su2.q.redirect_to,'ilnura://auth-callback','in the app the confirm link returns to the app');
+  assert.ok(await pg.evaluate(()=>window.DEEN_AUTH_GATE.openLink('ilnura://auth-callback?code=link1')),'link handled');
+  await pg.waitForFunction(()=>!document.getElementById('deenAccountGate'),null,{timeout:10000});
+  assert.equal(calls.filter(c=>c.path==='/auth/v1/token').pop().body.auth_code,'link1');
+  assert.equal(await pg.evaluate(()=>window.DEEN_AUTH_GATE.openLink('ilnura://auth-callback?code=link1')),false,'the same link is not used twice');
+  console.log('  ok confirm link opens the app and signs in');
+  // Password reset by link: the link signs in, then the app asks for the new password.
+  await gate();await pg.click('#deenAccountGate .da-email');await pg.click('#deenAccountGate .da-reset');
+  await pg.fill('#deenAccountGate [name=email]','c@d.co');await pg.click('#deenAccountGate .da-submit');
+  await pg.waitForSelector('#deenAccountGate [name=code]',{timeout:15000});
+  assert.equal(calls.filter(c=>c.path==='/auth/v1/recover').pop().q.redirect_to,'ilnura://auth-callback');
+  await pg.evaluate(()=>window.DEEN_AUTH_GATE.openLink('ilnura://auth-callback?code=link2'));
+  await pg.waitForSelector('#deenAccountGate .da-newpass-form',{timeout:10000});
+  await pg.fill('#deenAccountGate .da-newpass-form [name=password]','another99');await pg.click('#deenAccountGate .da-newpass-form .da-submit');
+  await pg.waitForFunction(()=>!document.getElementById('deenAccountGate'),null,{timeout:10000});
+  assert.ok(calls.some(c=>c.path==='/auth/v1/user'&&c.m==='PUT'&&c.body.password==='another99'),'new password saved after the reset link');
+  console.log('  ok reset link opens the app and asks for the new password');
   assert.deepEqual(errs,[],'no page errors');
   console.log('PASS: sign-up, reset and provider sign-in stay in the app');
  }finally{await b.close();srv.close()}
