@@ -475,6 +475,8 @@ window.DEEN_NATIVE_PLUGIN=window.DEEN_NATIVE_PLUGIN||function(name){
   const isStreak=!!body.querySelector(':scope>.v5-calendar')&&!!body.querySelector(':scope>.v5-metricrow');
   if(d.classList.contains('ds-xpsheet')!==isXp)d.classList.toggle('ds-xpsheet',isXp);
   if(d.classList.contains('ds-streaksheet')!==isStreak)d.classList.toggle('ds-streaksheet',isStreak);
+  const isName=!!body.querySelector('#v5Name');
+  if(d.classList.contains('ds-namesheet')!==isName)d.classList.toggle('ds-namesheet',isName);
   if(isXp&&!body.querySelector('.ds-xp-hero')){
    const title=d.querySelector('#v5SheetTitle')?.textContent||'',lvl=num(title),pct=Math.max(0,Math.min(100,Number(body.querySelector(':scope>.v5-bar')?.getAttribute('aria-valuenow'))||0));
    const C=2*Math.PI*54,hero=document.createElement('div');hero.className='ds-xp-hero';hero.setAttribute('aria-hidden','true');
