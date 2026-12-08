@@ -37,3 +37,8 @@
 #deenAccountGate .da-status{min-height:18px;font-size:12px;color:#ffdba4;margin:10px 0 0;word-break:break-word}
 #deenAccountGate .da-back{min-height:36px;background:none;border:none;color:#f2cf84;text-align:start;margin-bottom:10px;font-size:13px}
 @media(prefers-reduced-motion:no-preference){#deenAccountGate .da-panel{animation:deenAccountAppear .3s ease-out both}@keyframes deenAccountAppear{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}}
+/* Email code step (sign-up confirmation and password reset happen in the app with a code, not a link). */
+#deenAccountGate .da-code-note{font-size:14px;line-height:1.45;color:#dfe7ff;margin:2px 0 12px;overflow-wrap:anywhere}
+#deenAccountGate .da-code-form input[name="code"]{letter-spacing:.35em;font-size:22px;font-weight:800;text-align:center;font-variant-numeric:tabular-nums}
+#deenAccountGate .da-resend{min-height:40px;background:none;border:0;color:#f2cf84;text-decoration:underline;font-size:13px;font-weight:650;margin-top:6px}
+#deenAccountGate .da-resend:disabled{opacity:.5}
