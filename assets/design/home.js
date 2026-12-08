@@ -215,10 +215,19 @@
 
  // Re-decorate after the legacy renderers rebuild the path; our own attribute writes do not loop.
  let queued=false;
- const schedule=()=>{if(queued)return;queued=true;setTimeout(()=>{queued=false;decorate()},0)};
+ // Decorate in a microtask so a rebuilt card is restyled before the next paint (a setTimeout let one frame of the
+ // undecorated card show). A burst guard falls back to setTimeout if decorating keeps triggering itself.
+ let burst=0,burstReset=0;
+ const schedule=()=>{if(queued)return;queued=true;
+  const run=()=>{queued=false;decorate()};
+  if(++burst>8){setTimeout(run,0)}else queueMicrotask(run);
+  if(!burstReset)burstReset=requestAnimationFrame(()=>{burst=0;burstReset=0});
+ };
  let observer=null;
  function watch(){
-  const scroll=document.getElementById('learnScroll');
+  // Watch #learnScreen, not #learnScroll: the core renderHome() rebuilds #learnScreen's innerHTML, which replaces
+  // #learnScroll; an observer on the old node then saw nothing and the home card showed undecorated (old look) for a moment.
+  const scroll=document.getElementById('learnScreen')||document.getElementById('learnScroll');
   if(!scroll){setTimeout(watch,300);return}
   // Text changes matter too: the locale layers translate the next-step title in place.
   observer=new MutationObserver(records=>{if(records.some(r=>r.type==='childList'||r.type==='characterData'))schedule()});
