@@ -97,6 +97,7 @@
   return key=>{let v=null;try{v=api.translate(key)}catch(_){}return v&&v!==key?v:null};
  }
  const TURKISH=/[ğışĞİŞ]|\bsoru\b|finali/;
+ const MINI_LESSON=/Mini ders\s+(\d+)\s*\/\s*(\d+)/,MINI_WORD={en:'Mini lesson',de:'Mini-Lektion',fr:'Mini-leçon'};
  function localizeNextStep(card){
   let code='';try{code=window.DEEN_APP_LOCALE?.get?.()||''}catch(_){}
   code=String(code||document.documentElement.lang||'').slice(0,2).toLowerCase();
@@ -106,8 +107,12 @@
   for(const node of nodes){
    const text=node.data.trim();
    if(LESSON_BUTTON.has(text)){node.data=node.data.replace(text,C.lesson);continue}
-   if(!TURKISH.test(text))continue;
+   // Whole line first: the locale layers translate "<title> · ÖĞREN · Mini ders n/m" only as one piece, so translating
+   // its parts one by one (below) would leave "Mini ders" behind.
+   const whole=tx(text);if(whole){node.data=node.data.replace(text,whole);continue}
+   if(!TURKISH.test(text)&&!MINI_LESSON.test(text))continue;
    let out=text;
+   if(MINI_WORD[code])out=out.replace(MINI_LESSON,(_,a,b)=>MINI_WORD[code]+' '+a+'/'+b);
    if(C.due)out=out.replace(/^(\d+) tekrar vadesi geldi; kısa plan en önemlileri seçer\.$/,(_,n)=>C.due(Number(n)));
    if(C.final)out=out.replace(/Kısım (\d+) finali · (\d+) soru/,(_,k,q)=>C.final(k,q));
    if(C.part)out=out.replace(/Kısım (\d+) finali/,(_,k)=>C.part(k));
@@ -215,10 +220,19 @@
 
  // Re-decorate after the legacy renderers rebuild the path; our own attribute writes do not loop.
  let queued=false;
- const schedule=()=>{if(queued)return;queued=true;setTimeout(()=>{queued=false;decorate()},0)};
+ // Decorate in a microtask so a rebuilt card is restyled before the next paint (a setTimeout let one frame of the
+ // undecorated card show). A burst guard falls back to setTimeout if decorating keeps triggering itself.
+ let burst=0,burstReset=0;
+ const schedule=()=>{if(queued)return;queued=true;
+  const run=()=>{queued=false;decorate()};
+  if(++burst>8){setTimeout(run,0)}else queueMicrotask(run);
+  if(!burstReset)burstReset=requestAnimationFrame(()=>{burst=0;burstReset=0});
+ };
  let observer=null;
  function watch(){
-  const scroll=document.getElementById('learnScroll');
+  // Watch #learnScreen, not #learnScroll: the core renderHome() rebuilds #learnScreen's innerHTML, which replaces
+  // #learnScroll; an observer on the old node then saw nothing and the home card showed undecorated (old look) for a moment.
+  const scroll=document.getElementById('learnScreen')||document.getElementById('learnScroll');
   if(!scroll){setTimeout(watch,300);return}
   // Text changes matter too: the locale layers translate the next-step title in place.
   observer=new MutationObserver(records=>{if(records.some(r=>r.type==='childList'||r.type==='characterData'))schedule()});

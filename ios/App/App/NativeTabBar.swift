@@ -9,6 +9,7 @@ class MainViewController: CAPBridgeViewController {
         bridge?.registerPluginInstance(NativeTabBarPlugin())
         bridge?.registerPluginInstance(WidgetBridgePlugin())
         bridge?.registerPluginInstance(SubscriptionsPlugin())
+        bridge?.registerPluginInstance(AuthSessionPlugin())
     }
 
     /// TestFlight and debug builds get the developer tools (the admin panel); the App Store build never does. The flag goes
