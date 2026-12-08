@@ -97,6 +97,7 @@
   return key=>{let v=null;try{v=api.translate(key)}catch(_){}return v&&v!==key?v:null};
  }
  const TURKISH=/[ğışĞİŞ]|\bsoru\b|finali/;
+ const MINI_LESSON=/Mini ders\s+(\d+)\s*\/\s*(\d+)/,MINI_WORD={en:'Mini lesson',de:'Mini-Lektion',fr:'Mini-leçon'};
  function localizeNextStep(card){
   let code='';try{code=window.DEEN_APP_LOCALE?.get?.()||''}catch(_){}
   code=String(code||document.documentElement.lang||'').slice(0,2).toLowerCase();
@@ -106,8 +107,12 @@
   for(const node of nodes){
    const text=node.data.trim();
    if(LESSON_BUTTON.has(text)){node.data=node.data.replace(text,C.lesson);continue}
-   if(!TURKISH.test(text))continue;
+   // Whole line first: the locale layers translate "<title> · ÖĞREN · Mini ders n/m" only as one piece, so translating
+   // its parts one by one (below) would leave "Mini ders" behind.
+   const whole=tx(text);if(whole){node.data=node.data.replace(text,whole);continue}
+   if(!TURKISH.test(text)&&!MINI_LESSON.test(text))continue;
    let out=text;
+   if(MINI_WORD[code])out=out.replace(MINI_LESSON,(_,a,b)=>MINI_WORD[code]+' '+a+'/'+b);
    if(C.due)out=out.replace(/^(\d+) tekrar vadesi geldi; kısa plan en önemlileri seçer\.$/,(_,n)=>C.due(Number(n)));
    if(C.final)out=out.replace(/Kısım (\d+) finali · (\d+) soru/,(_,k,q)=>C.final(k,q));
    if(C.part)out=out.replace(/Kısım (\d+) finali/,(_,k)=>C.part(k));
