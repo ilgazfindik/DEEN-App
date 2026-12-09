@@ -32,6 +32,7 @@ jobs:
           node scripts/test-premium-steady.cjs
           node scripts/test-unit-intro.cjs
           node scripts/test-auth-in-app.cjs
+          node scripts/test-quran-no-legacy-flash.cjs
   visual:
     runs-on: ubuntu-24.04
     timeout-minutes: 40
