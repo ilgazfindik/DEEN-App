@@ -1,3 +1,9 @@
+  border:1px solid rgba(108,163,170,.28)!important;border-radius:999px!important;
+  background:rgba(25,67,78,.76)!important;overflow:hidden!important
+}
+#lesson .question-frame.v1013-match-ref #v9914MiniProgress i{
+  background:linear-gradient(90deg,#70e5bd,#8ce9c9)!important;
+  box-shadow:0 0 12px rgba(112,229,189,.28)!important
 }
 #lesson .question-frame.v1013-match-ref #v9916MiniEnergy{
   right:12px!important;top:12px!important;width:auto!important;min-width:50px!important;height:42px!important;
@@ -1171,14 +1177,3 @@
 }
 
 /* Answer area now gets real remaining viewport height. */
-#lesson .question-frame.v1017-match-screen #answerArea{
-  position:relative!important;
-  z-index:6!important;
-  flex:1 1 auto!important;
-  min-height:0!important;
-  width:100%!important;
-  margin:0!important;
-  padding:118px 0 0!important;
-  display:flex!important;
-  flex-direction:column!important;
-  overflow:hidden!important;

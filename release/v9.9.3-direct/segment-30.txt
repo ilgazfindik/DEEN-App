@@ -427,3 +427,4 @@
  function audit(){
   const qs=activeU01(),media=qs.filter(isMediaQuestion),narratable=qs.filter(q=>!isMediaQuestion(q));
   const issues=[];if(qs.length!==84)issues.push('u01_count:'+qs.length);if(!ensure()?.settings)issues.push('settings');if(typeof speak!=='function')issues.push('speak');
+  lastAudit={version:VERSION,build:BUILD,pass:issues.length===0,totalU01:qs.length,narratable:narratable.length,mediaProtected:media.length,issues,speechApi:supported(),profile:profile(),settings:{...ensure().settings,narrationRate:ensure().settings.narrationRate},buttons:{question:questionButtons,feedback:feedbackButtons},events:{speaks,stops},lastVoice,lastError,at:Date.now()};return JSON.parse(JSON.stringify(lastAudit))

@@ -1,4 +1,3 @@
-  lastAudit={version:VERSION,build:BUILD,pass:issues.length===0,totalU01:qs.length,narratable:narratable.length,mediaProtected:media.length,issues,speechApi:supported(),profile:profile(),settings:{...ensure().settings,narrationRate:ensure().settings.narrationRate},buttons:{question:questionButtons,feedback:feedbackButtons},events:{speaks,stops},lastVoice,lastError,at:Date.now()};return JSON.parse(JSON.stringify(lastAudit))
  }
  ensure();try{saveState()}catch(_){}setTimeout(()=>{try{refresh();lastAudit=audit()}catch(e){lastError=String(e?.message||e)}},160);
  window.DEEN_NARRATION={version:VERSION,build:BUILD,supported,questionText,feedbackText,speakQuestion:()=>speak(questionText(),{kind:'question'}),speakFeedback:()=>speak(feedbackText(),{kind:'feedback'}),stop,setSetting,setRate,refresh,audit,check:()=>lastAudit||audit()};
@@ -204,8 +203,9 @@
   rv.querySelector('#v994ResultCompanion')?.remove();
   const total=Number(session?.questions?.length)||0,pct=total?Math.round((Number(session?.correct)||0)/total*100):0;
   const perfect=pct===100;
-  const msg=perfect?a.name+' seninle kutluyor!':pct>=70?a.name+' gururla yanında.':'Bir adım daha — '+a.name+' yanında.';
-  const sub=perfect?'Kusursuz ders · '+a.trait:pct>=70?'Dersi tamamladın · '+a.trait:'Tekrar ettikçe güçlenir · '+a.trait;
+  const ok70=pct>=70||(typeof session!=='undefined'&&session?.reviewMastery===100);
+  const msg=perfect?a.name+' seninle kutluyor!':ok70?a.name+' gururla yanında.':'Bir adım daha — '+a.name+' yanında.';
+  const sub=perfect?'Kusursuz ders · '+a.trait:ok70?'Dersi tamamladın · '+a.trait:'Tekrar ettikçe güçlenir · '+a.trait;
   const card='<div class="v994-result-companion '+(perfect?'perfect':'')+'" id="v994ResultCompanion"><span class="animal" aria-hidden="true">'+a.emoji+'</span><div><b>'+esc(msg)+'</b><small>'+esc(sub)+'</small></div></div>';
   const subtitle=document.getElementById('resultSubtitle');
   if(subtitle)subtitle.insertAdjacentHTML('afterend',card);else rv.insertAdjacentHTML('afterbegin',card);
@@ -424,3 +424,6 @@
 .v998-secondary{width:100%;border:0;background:transparent;color:#b8c7c9;text-decoration:underline;text-underline-offset:4px;font-size:14px;padding:18px 0 2px;cursor:pointer}
 .v998-field{display:flex;align-items:center;gap:12px;margin-top:24px;border:1.5px solid #81d7c4;border-radius:18px;background:rgba(7,34,43,.75);min-height:66px;padding:0 18px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.025)}
 .v998-field .ico{font-size:25px;color:#98e5d3}.v998-field input{min-width:0;flex:1;border:0;outline:0;background:transparent;color:#f0f6f4;font-size:17px}.v998-field input::placeholder{color:#859da2}
+.v998-helper{text-align:center;margin:12px 0 0;color:#9fb1b5;font-size:11px}
+.v998-list{display:grid;gap:11px;margin-top:20px}
+.v998-choice{width:100%;border:1px solid #355964;border-radius:18px;background:rgba(6,34,43,.74);color:#edf6f3;padding:14px 16px;text-align:left;display:grid;grid-template-columns:48px 1fr 28px;align-items:center;gap:13px;min-height:78px;cursor:pointer;transition:.18s ease}

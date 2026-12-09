@@ -1,3 +1,9 @@
+     try{activeSession=session||null}catch(_){}
+     dispatch('deen:lesson-result-before',{
+       session:activeSession,
+       correct:(()=>{try{return Number(activeSession?.correct)||0}catch(_){return 0}})(),
+       total:(()=>{try{return Number(activeSession?.questions?.length)||0}catch(_){return 0}})()
+     });
      const out=LEGACY_RESULT.apply(this,args);
      queueMicrotask(()=>dispatch('deen:lesson-result',{
        session:activeSession,
@@ -1169,9 +1175,3 @@
 }
 #lesson .question-frame.v1013-match-ref #v9914MiniProgress{
   left:72px!important;right:72px!important;top:28px!important;height:6px!important;
-  border:1px solid rgba(108,163,170,.28)!important;border-radius:999px!important;
-  background:rgba(25,67,78,.76)!important;overflow:hidden!important
-}
-#lesson .question-frame.v1013-match-ref #v9914MiniProgress i{
-  background:linear-gradient(90deg,#70e5bd,#8ce9c9)!important;
-  box-shadow:0 0 12px rgba(112,229,189,.28)!important

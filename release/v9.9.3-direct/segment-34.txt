@@ -1,3 +1,13 @@
+  if(!window.DEEN_RUNTIME_SCHEDULE?.question?.('v9916',event?.detail,apply,{"raf":false,"delays":[0]}))apply();
+ });
+
+ window.DEEN_QUESTION_TEMPLATES={
+   version:VERSION,
+   apply,
+   titleFor,
+   supported:['matching','fill_blank','listening_select','listening_meaning','speaking'],
+   snapshot:()=>({
+     type:qNow()?.activity_type||null,
      template:[...frame()?.classList||[]].find(x=>x.startsWith('deen-template-'))||null,
      title:frame()?.querySelector('.v9916-task-title')?.textContent||null,
      energy:document.getElementById('v9916MiniEnergy')?.textContent||null
@@ -1141,18 +1151,3 @@
  document.addEventListener('deen:question-rendered',event=>{
   if(!window.DEEN_RUNTIME_SCHEDULE?.question?.('v9927',event?.detail,apply,{"raf":true,"delays":[80,220,520]}))apply();
  });
-
- window.DEEN_COMPANION_STAGE={
-   version:VERSION,
-   apply,
-   snapshot:()=>({
-     active:!!frame()?.classList.contains('deen-premium-fill'),
-     mascot:!!frame()?.querySelector('.v9926-mascot'),
-     bubble:!!frame()?.querySelector('.deen-character-question-bubble')
-   })
- };
- setTimeout(apply,750);
-})();
-</script>
-
-

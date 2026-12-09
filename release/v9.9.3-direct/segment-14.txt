@@ -401,7 +401,7 @@
     rv.classList.remove('final-mode');
     const total = session.questions.length;
     const pct = Math.round(session.correct / total * 100);
-    const passed = pct >= 70;
+    const passed = pct >= 70 || session.reviewMastery === 100;
     const stageId = session.stage.id;
     const meta = getStageMeta(stageId);
     meta.lastPct = pct;

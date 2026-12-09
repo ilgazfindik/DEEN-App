@@ -190,7 +190,7 @@ if(!state.onboarded||state?.settings?.onboardingLanguageConfirmed!==true){
     }
     if(attempt<160){setTimeout(()=>waitForLanguageFirst(attempt+1),50);return}
     window.__DEEN_WAIT_FOR_PREMIUM_ONBOARDING__=false;
-    if(!state.onboarded)try{window.onboarding?.(0)}catch(_){}
+    if(!state.onboarded)try{window.onboarding?.(Number(state.onboardingStep)||0)}catch(_){}
   })();
 }
 

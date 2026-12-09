@@ -1,6 +1,3 @@
-     if(last&&x.family!==last.family)s+=.38;
-     if(pos===0&&['card','match','fill_blank','mcq'].includes(x.type))s+=.45;
-     if(pos>=Math.max(1,total-2)&&['scenario','odd_one_out','sequence'].includes(x.type))s+=.72;
      if(x.type==='true_false'&&pos>=Math.max(1,total-2))s-=.9;
      if(x.concept&&lastConceptPos.has(x.concept)){
       const gap=pos-lastConceptPos.get(x.concept),seen=conceptTypes.get(x.concept)||new Set();
@@ -412,10 +409,16 @@
      s.questions.splice(0,s.questions.length,...base);
    }
    const total=Math.max(0,Number(m.baseCount)||base.length||0);
-   ['wrong','wrongs','wrongCount','incorrect','incorrectCount','mistakes','mistakeCount','errors','errorCount'].forEach(k=>setIfNumber(s,k,0));
-   ['correct','correctCount','correctAnswers','right','rightCount'].forEach(k=>setIfNumber(s,k,total));
+   // Corrected mistakes still complete the lesson (reviewMastery), but the score shows the real
+   // first-attempt result: a lesson with mistakes is never "perfect" and earns no flawless bonus.
+   const missed=Math.min(total,new Set(m.wrongIds||[]).size),firstTry=Math.max(0,total-missed);
+   ['wrong','wrongs','wrongCount','incorrect','incorrectCount','mistakes','mistakeCount','errors','errorCount'].forEach(k=>setIfNumber(s,k,missed));
+   ['correct','correctCount','correctAnswers','right','rightCount'].forEach(k=>setIfNumber(s,k,firstTry));
    ['answered','answeredCount','totalAnswered'].forEach(k=>setIfNumber(s,k,total));
-   ['accuracy','accuracyPct','accuracyPercent','percentage','percent','mastery','masteryScore','masteryPercent'].forEach(k=>setIfNumber(s,k,100));
+   const acc=total?Math.round(firstTry/total*100):100;
+   ['accuracy','accuracyPct','accuracyPercent','percentage','percent'].forEach(k=>setIfNumber(s,k,acc));
+   ['mastery','masteryScore','masteryPercent'].forEach(k=>setIfNumber(s,k,100));
+   s.firstTryCorrect=firstTry;
    s.reviewMastery=100;
    s.masteryPercent=100;
    masteredLessons++;
@@ -430,6 +433,7 @@
    m.pending++;
    m.hadMistake=true;
    m.wrongAttempts++;
+   if(!isRetry){m.wrongIds=m.wrongIds||[];m.wrongIds.push(questionId(q))}
    if(isRetry)requeued++;else queued++;
    emit(isRetry?'requeued':'queued',{id:questionId(q),pending:m.pending,index:Number(s.index)||0,total:s.questions.length});
  }
@@ -680,10 +684,3 @@
    for(let i=1;i<families.length;i++){
     if(families[i]===families[i-1]&&families[i]!=='other')familyRepeats++;
    }
-
-   const conceptMap=new Map();
-   (items||[]).forEach((q,i)=>{
-    const c=String(q?.concept_id||q?.knowledgeKey||q?.skill||q?.objective||q?.topic||'').trim();
-    if(!c)return;
-    const arr=conceptMap.get(c)||[];
-    arr.push({i,type:types[i]});

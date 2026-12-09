@@ -244,3 +244,5 @@ html body #v5Sheet.deen-intro-dialog .deen-stage-intro.ds-unit-intro .deen-intro
 }
 @keyframes dsUiRing{to{transform:rotate(360deg)}}
 @keyframes dsUiRise{from{opacity:0;transform:translateY(8px) scale(.94)}to{opacity:1;transform:none}}
+/* True/false statement uses the app font like every other question (legacy 0170 forced Georgia) */
+html body #lesson .question-frame.deen-premium-boolean .deen-character-question-text:not(#a){font-family:var(--ds-font)!important;letter-spacing:0!important}

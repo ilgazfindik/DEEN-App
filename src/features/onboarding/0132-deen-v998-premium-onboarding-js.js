@@ -94,6 +94,8 @@
   if(state?.settings?.onboardingLanguageConfirmed!==true)
     return window.DEEN_LANGUAGE_ONBOARDING?.render?.()||false;
   step=Math.max(0,Math.min(5,Number(step)||0));
+  // Remember the step so a restart (iOS can kill the app in the background) resumes here.
+  if(!state.onboarded&&state.onboardingStep!==step){state.onboardingStep=step;try{saveState()}catch(_){}}
 
   if(step===0)return frame(0,
     '<div class="v998-copy"><h1>'+esc(T('welcome'))+'</h1><p>'+esc(T('welcomeSub'))+'</p></div>'+
@@ -138,7 +140,16 @@
  function nameNext(){
   ensure();
   const input=document.getElementById('v998Name');
-  state.profile.name=String(input?.value||'').trim().slice(0,24)||'Yolcu';
+  const name=String(input?.value||'').trim().slice(0,24);
+  // A name is required: an empty field used to continue silently as "Yolcu".
+  if(input&&!name){
+   const help=input.closest('.v998-field')?.nextElementSibling;
+   if(help&&help.classList.contains('v998-helper')){help.textContent=T('nameRequired')||help.textContent;help.classList.add('is-error')}
+   const field=input.closest('.v998-field');if(field){field.classList.remove('is-error');void field.offsetWidth;field.classList.add('is-error')}
+   input.setAttribute('aria-invalid','true');try{input.focus()}catch(e){}
+   return;
+  }
+  state.profile.name=name||'Yolcu';
   try{saveState()}catch(e){}
   render(2);
  }

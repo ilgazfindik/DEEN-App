@@ -451,3 +451,4 @@
 .v660-seal{display:inline-flex;align-items:center;gap:5px;color:#dfc17b!important}
 .v660-chest-card{margin-top:12px;border:1px solid rgba(232,193,104,.35);border-radius:19px;padding:13px;background:radial-gradient(circle at 90% 12%,rgba(255,220,125,.13),transparent 30%),linear-gradient(180deg,rgba(43,33,17,.92),rgba(11,28,32,.95))}
 .v660-chest-card.locked{border-color:rgba(84,109,115,.3);filter:saturate(.72)}
+.v660-chest-card .row{display:flex;align-items:center;justify-content:space-between;gap:10px}

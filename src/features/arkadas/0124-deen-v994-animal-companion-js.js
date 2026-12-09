@@ -77,8 +77,9 @@
   rv.querySelector('#v994ResultCompanion')?.remove();
   const total=Number(session?.questions?.length)||0,pct=total?Math.round((Number(session?.correct)||0)/total*100):0;
   const perfect=pct===100;
-  const msg=perfect?a.name+' seninle kutluyor!':pct>=70?a.name+' gururla yanında.':'Bir adım daha — '+a.name+' yanında.';
-  const sub=perfect?'Kusursuz ders · '+a.trait:pct>=70?'Dersi tamamladın · '+a.trait:'Tekrar ettikçe güçlenir · '+a.trait;
+  const ok70=pct>=70||(typeof session!=='undefined'&&session?.reviewMastery===100);
+  const msg=perfect?a.name+' seninle kutluyor!':ok70?a.name+' gururla yanında.':'Bir adım daha — '+a.name+' yanında.';
+  const sub=perfect?'Kusursuz ders · '+a.trait:ok70?'Dersi tamamladın · '+a.trait:'Tekrar ettikçe güçlenir · '+a.trait;
   const card='<div class="v994-result-companion '+(perfect?'perfect':'')+'" id="v994ResultCompanion"><span class="animal" aria-hidden="true">'+a.emoji+'</span><div><b>'+esc(msg)+'</b><small>'+esc(sub)+'</small></div></div>';
   const subtitle=document.getElementById('resultSubtitle');
   if(subtitle)subtitle.insertAdjacentHTML('afterend',card);else rv.insertAdjacentHTML('afterbegin',card);
