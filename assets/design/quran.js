@@ -244,12 +244,30 @@
   [...landing.querySelectorAll('.dsq-unit,.dsq-node')].slice(0,9).forEach((n,i)=>n.style.setProperty('--dsq-k',String(i)));
   landing.classList.add('dsq-enter');setTimeout(()=>landing.classList.remove('dsq-enter'),1600);
  }
+ // Hub <-> Arabic path / Sure Yolu: the new view arrives as one piece (rise + soft zoom, a gold
+ // light sweep over the hero); going back slides the hub in from the left. Runs in the same
+ // microtask as decorate(), so the first painted frame is already the start of the animation.
+ const VT_VIEWS=new Set(['home','arabic','surah']);
+ function viewTransition(body,from,to){
+  if(!from||!VT_VIEWS.has(from)||!VT_VIEWS.has(to)||from===to)return;
+  if(!document.getElementById('leagueScreen')?.classList.contains('active'))return;
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  const back=to==='home';
+  const targets=back?[body.querySelector('#deenQuranPathView.deen-path-home, #deenQuranPathView .deen-path-home')]
+   :to==='arabic'?[body.querySelector('#deenQuranPathView .deen-path-arabic-landing')]
+   :[body.querySelector('#deenQuranPathView'),body.querySelector('.deen-quran-shell')];
+  const cls=back?'ds-vt-back':'ds-vt-in';
+  for(const t of targets){if(!t)continue;t.classList.remove('ds-vt-in','ds-vt-back');void t.offsetWidth;t.classList.add(cls);
+   t.addEventListener('animationend',e=>{if(e.target===t)t.classList.remove(cls)},{once:false});setTimeout(()=>t.classList.remove(cls),1400)}
+ }
  function decorate(){
   const body=document.getElementById('leagueScreenBody');if(!body)return;
   const T=L[lang()];
   const home=body.querySelector('#deenQuranPathView .deen-path-home');if(home)decorateHome(home,T);
   const landing=body.querySelector('#deenQuranPathView .deen-path-arabic-landing');if(landing){decorateArabic(landing,T);entrance(landing)}
-  lastView=landing?'arabic':body.dataset.deenLearningPath||'';
+  const view=landing?'arabic':body.dataset.deenLearningPath||'';
+  if(view!==lastView)viewTransition(body,lastView,view);
+  lastView=view;
   const shell=body.querySelector('.deen-quran-shell');
   if(shell){surahIcons(body);if(window.DEEN_QURAN_PATHS?.status?.().view==='surah')window.DEEN_QURAN_PATH?.mount?.(shell)}
   if(document.getElementById('leagueScreen')?.classList.contains('active'))textFloor(body);
