@@ -255,8 +255,14 @@
   if(document.getElementById('leagueScreen')?.classList.contains('active'))textFloor(body);
  }
 
- let queued=false;
- const schedule=()=>{if(queued)return;queued=true;setTimeout(()=>{queued=false;decorate()},60)};
+ // Decorate in a microtask so the legacy markup never reaches the screen (a 60ms timer let the
+ // old teal view paint for a frame). A burst guard falls back to a timer if decorating keeps
+ // re-triggering the observer within one frame.
+ let queued=false,burst=0,burstReset=false;
+ const run=()=>{queued=false;try{decorate()}catch(e){console.error(e)}};
+ const schedule=()=>{if(queued)return;queued=true;
+  if(!burstReset){burstReset=true;requestAnimationFrame(()=>{burst=0;burstReset=false})}
+  if(++burst>8)setTimeout(run,60);else queueMicrotask(run)};
  function install(){
   const body=document.getElementById('leagueScreenBody');
   if(!body){setTimeout(install,300);return}
