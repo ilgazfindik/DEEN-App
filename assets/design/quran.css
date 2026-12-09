@@ -773,3 +773,7 @@ html body .dsa .dsa-level:not(#a):not(#b){--c1:#8fbcff;--c2:#4a86e8;--sh:#1f3a8a
 html body .dsa .dsa-level[data-lv="2"]:not(#a):not(#b){--c1:#ffe08a;--c2:#e0ae42;--sh:#8a6a1f;color:#3d2c08!important}
 html body .dsa .dsa-level[data-lv="3"]:not(#a):not(#b){--c1:#ff9fb4;--c2:#e0627f;--sh:#8a2f4a;color:#3d0f1c!important}
 html body .dsa :is(.dsa-close,.dsa-chip,.dsa-level):focus-visible:not(#a):not(#b){outline-color:#f2cf84!important}
+/* Sure Yolu hero: bleed edge to edge like the Arabic path hero (was clamped by max-width and shifted left) */
+html body #leagueScreenBody .dsr-path>.dsr-hero:not(#a){margin-left:-13px;margin-right:-13px;max-width:none;width:auto}
+/* Unit card shows at once; only the lesson nodes rise in (the card used to sit faded for ~0.8s) */
+html body #leagueScreenBody .dsq-enter .dsq-unit:not(#a){animation:none}
