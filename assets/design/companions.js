@@ -301,7 +301,8 @@
   if(full){
    const ov={};['head','neck','body','hand'].forEach(sl=>{const o=outItem(eff('o:'+sl));if(o&&o.art&&o.art[a]&&o.slot===sl)ov[sl]=o});
    const fullO=ov.body&&ov.body.full===true?ov.body:null,layers=Object.values(ov).filter(o=>o!==fullO).sort((x,y)=>(Number(x.z)||0)-(Number(y.z)||0));
-   inner='<img class="dcz-base" src="'+esc(fullO?fullO.art[a]:bodySrc(a))+'" alt="">'+layers.map(o=>'<img class="dcz-layer" data-slot="'+o.slot+'" style="z-index:'+(Number(o.z)||10)+'" src="'+esc(o.art[a])+'" alt="">').join('');
+   const hd=o=>!cls&&o.artHd&&typeof o.artHd[a]==='string'&&/^assets\/companions\/outfits\/[a-z]+\/hd\/ot_[a-z0-9_]+\.webp$/.test(o.artHd[a])?o.artHd[a]:o.art[a];
+   inner='<img class="dcz-base" src="'+esc(fullO?hd(fullO):bodySrc(a))+'" alt="">'+layers.map(o=>'<img class="dcz-layer" data-slot="'+o.slot+'" style="z-index:'+(Number(o.z)||10)+'" src="'+esc(o.art[a])+'" alt="">').join('');
   }else inner='<img class="dcz-base dcz-av" src="'+avatarSrc(a)+'" alt="">';
   return '<div class="'+(cls||'dcz-char')+'">'+inner+(ac?'<i class="dcz-badge dcz-bdg" aria-hidden="true">'+ICON[ac.svg]+'</i>':'')+'</div>';
  }
