@@ -130,7 +130,10 @@
   paint();
   if(native()){refresh();if(!products){loadProducts().then(()=>paint());paint()}}
  }
- function close(){if(!sheet)return;const s=sheet;sheet=null;s.classList.remove('in');setTimeout(()=>s.remove(),250)}
+ // The parent gate's number field brings up the iPhone keyboard, and the web view can stay scrolled after it goes
+ // down: the page then sits too high and the tab bar is left out of place. Put the page back once the field is gone.
+ function settle(){try{const a=document.activeElement;if(a&&/^(INPUT|TEXTAREA)$/.test(a.tagName))a.blur();if(window.scrollX||window.scrollY)window.scrollTo(0,0);const se=document.scrollingElement;if(se&&se.scrollTop)se.scrollTop=0}catch(_){}}
+ function close(){if(!sheet)return;const s=sheet;sheet=null;s.classList.remove('in');settle();setTimeout(()=>{s.remove();settle()},250)}
  // A small sum a young child is unlikely to solve, asked before any purchase.
  function gate(){
   return new Promise(res=>{
@@ -138,7 +141,7 @@
    const g=document.createElement('div');g.className='sub-gate';g.setAttribute('role','dialog');g.setAttribute('aria-modal','true');g.dir=lang()==='ar'?'rtl':'ltr';
    g.innerHTML='<div class="sub-gate-card"><h3>'+esc(t.gateT)+'</h3><p>'+esc(t.gateQ(a,b))+'</p><input inputmode="numeric" pattern="[0-9]*" autocomplete="off" aria-label="'+esc(t.gateQ(a,b))+'"><p class="sub-gate-err" hidden>'+esc(t.gateWrong)+'</p><div><button type="button" class="sub-gate-no">'+esc(t.close)+'</button><button type="button" class="sub-gate-ok">'+esc(t.gateOk)+'</button></div></div>';
    (sheet||document.body).append(g);const inp=g.querySelector('input');setTimeout(()=>inp.focus(),60);
-   const done=v=>{g.remove();res(v)};
+   const done=v=>{try{inp.blur()}catch(_){}g.remove();setTimeout(settle,60);res(v)};
    g.querySelector('.sub-gate-no').onclick=()=>done(false);
    g.querySelector('.sub-gate-ok').onclick=()=>{if(Number(inp.value)===a+b)done(true);else{g.querySelector('.sub-gate-err').hidden=false;inp.value=''}};
    inp.addEventListener('keydown',e=>{if(e.key==='Enter')g.querySelector('.sub-gate-ok').click()});
