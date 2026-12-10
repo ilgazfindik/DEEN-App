@@ -32,7 +32,15 @@ const shown=await pg.evaluate(()=>!!document.querySelector('[data-acc="useCloud"
 await pg.click('[data-acc="useCloud"]');await pg.waitForNavigation({timeout:15000}).catch(()=>null);
 await pg.waitForTimeout(1500);
 const xpNow=await pg.evaluate(()=>JSON.parse(localStorage.getItem('deen_v4_1_state')).xp),bk=await pg.evaluate(()=>!!localStorage.getItem('deen_cloud_backup'));
+// same device wrote the cloud copy last and only its note of the revision fell behind: no question, it just saves
+await pg.waitForTimeout(1500);
+const dev=await pg.evaluate(()=>localStorage.getItem('deen_cloud_dev'));
+const cur2=await pg.evaluate(()=>JSON.parse(localStorage.getItem('deen_v4_1_state')));cur2.xp=5;row={data:{deen_v4_1_state:JSON.stringify(cur2)},revision:12,device_id:dev,updated_at:new Date().toISOString()};
+await pg.evaluate(()=>{document.querySelectorAll('[data-acc="useCloud"]').forEach(n=>n.closest('dialog,.sheet,section,div')?.remove());localStorage.setItem('deen_cloud_meta',JSON.stringify({uid:'u1',revision:3,at:1}))});
+await pg.evaluate(()=>window.DEEN_ACCOUNT.onSignedIn());await pg.waitForTimeout(4000);
+const askedSame=await pg.evaluate(()=>!!document.querySelector('[data-acc="useCloud"]')),xpSame=row&&JSON.parse(row.data.deen_v4_1_state).xp,devSynced=row&&('deen_cloud_dev' in row.data);
 await b.close();srv.close();
+assert(dev,'device id kept outside the progress copy');assert(!askedSame,'no conflict question for this device\'s own copy');assert.strictEqual(xpSame,999,'this device\'s progress saved');assert(!devSynced,'device id not synced');
 assert.deepStrictEqual(provs,['da-google','da-email'],'only enabled providers shown');
 assert(!calls.some(c=>/auth\/v1\/(token|signup)/.test(c)),'no sign-in call without user action');
 assert(row&&sync1===50,'first sign-in uploads local progress');

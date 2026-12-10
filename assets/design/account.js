@@ -5,7 +5,7 @@
  'use strict';
  if(window.DEEN_ACCOUNT)return;
  const TABLE='progress',META='deen_cloud_meta',BACKUP='deen_cloud_backup',AUTH_KEY='deen-auth-v2',MAX=2900000;
- const SKIP=/^(deen_cloud_meta|deen_cloud_backup|deen_v57_last_good_state|deen_v5_migration_backup|deen_app_language_v1|deen_admin_|deen_dev)/;
+ const SKIP=/^(deen_cloud_meta|deen_cloud_backup|deen_cloud_dev\b|deen_v57_last_good_state|deen_v5_migration_backup|deen_app_language_v1|deen_admin_|deen_dev)/;
  const S={
   tr:{remDeniedApp:'Bildirim izni verilmedi. iPhone Ayarları’ndan izin verebilirsin.',saveT:'İlerlemeni kaybetme',saveB:'Ücretsiz hesap aç: ilerlemen yedeklensin, başka cihazda da devam edebil.',saveBtn:'Hesap aç',saveLater:'Şimdi değil',remind:'Günlük hatırlatma',remindSub:'O gün çalışmadıysan seni nazikçe hatırlatırız.',remOn:'Hatırlatmayı aç',remOff:'Hatırlatmayı kapat',remAt:'Saat',remDenied:'Bildirim izni verilmedi. Tarayıcı ayarlarından izin verebilirsin.',remUnsup:'Bu tarayıcı bildirimi desteklemiyor. iPhone’da önce uygulamayı ana ekrana ekle.',remDone:'Hatırlatma açık.',label:'Hesap ve yedek',title:'Hesap',intro:'Hesap açarsan ilerlemen güvenle yedeklenir ve başka bir cihazda da devam edebilirsin. Hesap açmak zorunlu değil.',signin:'Giriş yap veya kayıt ol',as:'Giriş yapıldı:',sync:'Şimdi eşitle',syncing:'Eşitleniyor…',synced:'Yedeklendi',last:'Son eşitleme:',never:'henüz yok',out:'Çıkış yap',exp:'Verilerimi indir',del:'Hesabımı sil',sure:'Hesabın ve buluttaki ilerlemen kalıcı olarak silinecek. Bu cihazdaki ilerleme kalır. Emin misin?',yes:'Evet, kalıcı olarak sil',no:'Vazgeç',deleted:'Hesabın silindi.',err:'Bağlantı kurulamadı. Biraz sonra tekrar dene.',cTitle:'İlerleme bulundu',cBody:'Bu cihazdaki ilerleme ile hesabındaki ilerleme farklı. Hangisiyle devam edelim? Seçmediğin taraf silinmez: bu cihazın kopyası yedek olarak saklanır.',cloud:'Hesaptakini kullan',local:'Bu cihazdakini kullan'},
   en:{remDeniedApp:'Notification permission was not granted. You can allow it in the iPhone Settings.',saveT:'Don’t lose your progress',saveB:'Create a free account to back up your progress and continue on any device.',saveBtn:'Create account',saveLater:'Not now',remind:'Daily reminder',remindSub:'If you have not studied that day, we will give you a gentle nudge.',remOn:'Turn reminder on',remOff:'Turn reminder off',remAt:'Time',remDenied:'Notification permission was not granted. You can allow it in your browser settings.',remUnsup:'This browser does not support notifications. On iPhone, add the app to your Home Screen first.',remDone:'Reminder is on.',label:'Account & backup',title:'Account',intro:'With an account your progress is backed up safely and you can continue on another device. An account is optional.',signin:'Sign in or create account',as:'Signed in as',sync:'Sync now',syncing:'Syncing…',synced:'Backed up',last:'Last sync:',never:'not yet',out:'Sign out',exp:'Download my data',del:'Delete my account',sure:'Your account and the progress stored online will be deleted permanently. Progress on this device stays. Are you sure?',yes:'Yes, delete permanently',no:'Cancel',deleted:'Your account was deleted.',err:'Could not connect. Please try again later.',cTitle:'Progress found',cBody:'The progress on this device differs from the progress in your account. Which one should we continue with? Nothing is thrown away: this device\'s copy is kept as a backup.',cloud:'Use my account\'s progress',local:'Use this device\'s progress'},
@@ -38,10 +38,13 @@
  // freeze its writes to deen_* keys so that stale in-memory state cannot overwrite it before the reload.
  function freezeWrites(){
   try{const st=Storage.prototype,keep=st.setItem,keepRm=st.removeItem;
-   st.setItem=function(k,v){if(this===localStorage&&/^deen_/.test(String(k)))return;return keep.call(this,k,v)};
-   st.removeItem=function(k){if(this===localStorage&&/^deen_/.test(String(k)))return;return keepRm.call(this,k)};}catch(_){}
+   st.setItem=function(k,v){if(this===localStorage&&/^deen_/.test(String(k))&&!SKIP.test(String(k)))return;return keep.call(this,k,v)};
+   st.removeItem=function(k){if(this===localStorage&&/^deen_/.test(String(k))&&!SKIP.test(String(k)))return;return keepRm.call(this,k)};}catch(_){}
  }
- function reloadSoon(){status='reload';freezeWrites();setTimeout(()=>location.reload(),150)}
+ function reloadSoon(){status='reload';freezeWrites();setTimeout(()=>{try{location.reload()}catch(_){}},150);
+  // The iPhone app does not always reload on location.reload(); load the page again in that case, so the frozen
+  // writes never outlive the switch.
+  setTimeout(()=>{try{location.replace(location.href.split('#')[0])}catch(_){}},2500)}
 
  async function ensureClient(){
   if(client)return client;
@@ -58,12 +61,15 @@
  function startTimer(){stopTimer();timer=setInterval(()=>{if(!document.hidden)push().catch(()=>{})},20000);}
 
  async function fetchRow(){
-  const {data,error}=await client.from(TABLE).select('data,revision,updated_at').eq('user_id',user.id).maybeSingle();
+  const {data,error}=await client.from(TABLE).select('data,revision,updated_at,device_id').eq('user_id',user.id).maybeSingle();
   if(error)throw error;return data;
  }
+ // This install's own id. Never synced (the older deen_cloud_device key travelled inside the progress copy, so
+ // devices could end up sharing it); a fresh key per install, kept out of the copy by SKIP.
+ function deviceId(){let d=ls.get('deen_cloud_dev');if(!d){d=(crypto.randomUUID?.()||String(Date.now())+Math.random().toString(36).slice(2)).slice(0,36);ls.set('deen_cloud_dev',d)}return d}
  async function upload(row){
   const snap=snapshot();const size=JSON.stringify(snap).length;if(size>MAX)throw Error('TOO_LARGE');
-  const device=(ls.get('deen_cloud_device')||(()=>{const d=(crypto.randomUUID?.()||String(Date.now())).slice(0,36);ls.set('deen_cloud_device',d);return d})());
+  const device=deviceId();
   let res;
   if(!row)res=await client.from(TABLE).insert({user_id:user.id,data:snap,device_id:device}).select('revision,updated_at').single();
   else{
@@ -85,6 +91,8 @@
     const cx=xpOf(row.data);
     if(!lx.onboarded&&lx.xp===0){applyCloud(row.data);setMeta({uid:user.id,revision:row.revision,at:Date.now()});reloadSoon();return}
     if(hashOf(row.data)===hashOf(local)){setMeta({uid:user.id,revision:row.revision,at:Date.now()})}
+    // This device wrote the cloud copy last: only its own note of the revision was lost, there is nothing to choose.
+    else if(m.uid===user.id&&row.device_id&&row.device_id===deviceId()){await upload(row)}
     else if(!cx.onboarded&&cx.xp===0){await upload(row)}
     else await ask(row);
    }
