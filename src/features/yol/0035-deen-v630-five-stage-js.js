@@ -94,7 +94,14 @@
  document.addEventListener('deen:lesson-finishing',()=>{$('v630LessonProgress')?.remove()});
  document.addEventListener('deen:lesson-finished',()=>{setTimeout(()=>{try{renderFiveStagePaths()}catch(e){}},80)});
  document.addEventListener('deen:ui-updating',()=>{try{syncFromLegacy()}catch(e){}});
- document.addEventListener('deen:ui-updated',()=>{try{renderFiveStagePaths();if($('completedCount'))$('completedCount').textContent=allDefs().filter(done).length}catch(e){}});
+ // Skip redrawing the learn path while another tab is showing: every tap runs updateUI, and rebuilding
+ // the hidden path made tab switches feel slow on phones. Redraw once when the learn screen is shown again.
+ let pathsDirty=false,pathObs=null;
+ const pathScreen=()=>$('v5Paths')?.closest('.screen');
+ function watchPathScreen(){const sc=pathScreen();if(!sc||pathObs||typeof MutationObserver!=='function')return;pathObs=new MutationObserver(()=>{if(!pathsDirty||!sc.classList.contains('active'))return;setTimeout(()=>{if(!pathsDirty||!sc.classList.contains('active'))return;pathsDirty=false;try{(window.renderPaths||renderFiveStagePaths)();document.dispatchEvent(new CustomEvent('deen:paths-shown'))}catch(e){}},0)});pathObs.observe(sc,{attributes:true,attributeFilter:['class']})}
+ function pathsHidden(){const sc=pathScreen();if(sc&&!sc.classList.contains('active')){pathsDirty=true;watchPathScreen();return true}return false}
+ window.DEEN_PATHS_HIDDEN=pathsHidden;
+ document.addEventListener('deen:ui-updated',()=>{try{if(pathsHidden())return;pathsDirty=false;renderFiveStagePaths();if($('completedCount'))$('completedCount').textContent=allDefs().filter(done).length}catch(e){}});
  document.addEventListener('deen:return-card-rendered',()=>{try{const dec=DEEN_RETURN_FLOW?.decide?.(),d=currentMacro();if(d&&dec?.action?.includes('preview(')){const p=$('v5Return')?.querySelector('p');const m=meta(d);if(p)p.textContent=`${d.title} · Aşama ${d.index+1}/5 · Mini ders ${Math.min(d.lessons,m.completedLessons+1)}/${d.lessons} · ${d.target} soru.`}}catch(e){}});
  document.addEventListener('deen:ceremony-opened',event=>{const e=event?.detail?.event;if(e?.type==='unit_complete')setTimeout(()=>{const dlg=document.querySelector('.v623-ceremony[open]');const first=dlg?.querySelector('.v623-metric strong');if(first)first.textContent='5 / 5'},0)});
  window.DEEN_FIVE_STAGE={version:'6.3.0',defs:u=>defs(u),all:()=>allDefs(),current:u=>currentMacro(u),meta:id=>{const d=allDefs().find(x=>x.id===id);return d?clone(meta(d)):null},done:id=>{const d=allDefs().find(x=>x.id===id);return d?done(d):false},state:id=>{const d=allDefs().find(x=>x.id===id);return d?clone(stateOf(d)):null},choose:(id,l)=>{const d=allDefs().find(x=>x.id===id);return d?choose(d,l):[]},sync:()=>syncFromLegacy(),render:renderFiveStagePaths};

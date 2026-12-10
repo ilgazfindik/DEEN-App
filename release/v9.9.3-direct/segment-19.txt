@@ -1,3 +1,14 @@
+.v660-economy-chip b{display:block;font-size:9.5px;color:#eef5f4;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.v660-economy-chip small{display:block;font-size:7.5px;color:#8faab0;margin-top:3px;line-height:1.2}
+.v660-quest{position:relative;border:1px solid rgba(65,108,121,.42);border-radius:18px;padding:12px 13px;margin-top:9px;background:linear-gradient(180deg,rgba(7,34,43,.93),rgba(5,25,33,.96))}
+.v660-quest.done{border-color:rgba(77,201,169,.4);background:linear-gradient(180deg,rgba(7,50,47,.92),rgba(5,31,35,.96))}
+.v660-quest .head{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.v660-quest b{font-size:11px}.v660-quest span{font-size:9px;color:#b9c8cb;font-weight:900}
+.v660-quest p{font-size:8px;color:#83a0a8;margin:7px 0 0;line-height:1.4}
+.v660-seal{display:inline-flex;align-items:center;gap:5px;color:#dfc17b!important}
+.v660-chest-card{margin-top:12px;border:1px solid rgba(232,193,104,.35);border-radius:19px;padding:13px;background:radial-gradient(circle at 90% 12%,rgba(255,220,125,.13),transparent 30%),linear-gradient(180deg,rgba(43,33,17,.92),rgba(11,28,32,.95))}
+.v660-chest-card.locked{border-color:rgba(84,109,115,.3);filter:saturate(.72)}
+.v660-chest-card .row{display:flex;align-items:center;justify-content:space-between;gap:10px}
 .v660-chest-card strong{font-size:12px;color:#fff2d2}.v660-chest-card small{font-size:8px;color:#bfae8b;line-height:1.35}.v660-chest-card b{font-size:10px;color:#f0ca72}
 .v660-chest-card button{width:100%;min-height:42px;margin-top:10px;border:0;border-radius:14px;background:linear-gradient(180deg,#f0d18e,#c89e4d);color:#182329;font-size:10px;font-weight:1000;letter-spacing:.45px;cursor:pointer}
 .v660-chest-card button:disabled{background:#172b31;color:#6e858d;border:1px solid #314950;cursor:not-allowed}
@@ -235,19 +246,3 @@
   document.addEventListener('deen:profile-rendered',()=>{try{const f=document.querySelector('#profileScreenBody .v5-footer-note');if(f)f.innerHTML='DEEN 6.7.0 · Reward Presentation<br>XP ve Pırıltı yalnız öğrenme sistemini oyunlaştırır; ibadet puanlanmaz.'}catch(e){}});
   window.DEEN_REWARD_PRESENTATION={version:VERSION,openDaily:()=>openReward('daily'),openWeekly:()=>openReward('weekly'),nextTarget:(kind='daily')=>nextTarget(kind),status:()=>({daily:safe(status().dailyChest),weekly:safe(status().weeklyChest),lastReveal:state.rewardPresentationMeta?.lastReveal||null})};
   window.DEEN_REWARD_PRESENTATION_QA={version:VERSION,dialogState:()=>{const d=document.querySelector('dialog.v670-reward[open]');return d?{open:true,opened:d.querySelector('.v670-card')?.classList.contains('opened'),tier:d.querySelector('.v670-tier')?.textContent,title:d.querySelector('h2')?.textContent,loot:[...d.querySelectorAll('.v670-loot-item')].map(x=>x.textContent.trim()),next:d.querySelector('.v670-next b')?.textContent}: {open:false}},grandState:()=>{const d=document.querySelector('dialog.v623-ceremony[open]');return d?{open:true,unified:d.classList.contains('v670-grand'),tier:d.querySelector('.v623-kicker')?.dataset?.v670Tier||null,metric:d.querySelector('.v623-metric strong')?.textContent}: {open:false}}};
-  try{saveState()}catch(e){}
-})();
-</script>
-
-
-<style id="deen-v680-next-best-action-css">
-/* DEEN v6.8.0 — Session Start / End + Next-Best-Action Loop */
-.v680-nba{padding:19px 18px 17px!important;border-color:#4f7678!important;background:
- radial-gradient(circle at 88% 7%,rgba(238,210,143,.13),transparent 27%),
- linear-gradient(145deg,rgba(12,55,61,.99),rgba(7,31,40,.99))!important}
-.v680-nba .v680-top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
-.v680-nba .v680-kicker{font-size:8px;letter-spacing:1.3px;font-weight:950;color:#a8e8da}
-.v680-nba .v680-badge{flex:0 0 auto;min-width:62px;min-height:32px;padding:0 10px;border-radius:999px;border:1px solid rgba(238,210,143,.27);background:rgba(67,52,26,.48);display:grid;place-items:center;color:#f1dda8;font-size:9px;font-weight:950;letter-spacing:.65px}
-.v680-nba h1{font-size:27px!important;line-height:1.08!important;margin:9px 0 7px!important;letter-spacing:-.45px!important}
-.v680-nba>p{font-size:12px!important;line-height:1.48!important;color:#c5d8d8!important;margin:0 0 11px!important}
-.v680-why{display:flex;align-items:center;gap:7px;margin:0 0 11px;padding:8px 10px;border:1px solid rgba(99,151,153,.28);border-radius:13px;background:rgba(6,29,37,.55);font-size:8.5px;line-height:1.35;color:#93afb1}

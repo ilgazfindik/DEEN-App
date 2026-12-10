@@ -684,3 +684,5 @@
    for(let i=1;i<families.length;i++){
     if(families[i]===families[i-1]&&families[i]!=='other')familyRepeats++;
    }
+
+   const conceptMap=new Map();

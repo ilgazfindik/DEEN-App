@@ -179,6 +179,10 @@
 
  if(typeof LEGACY_RETURN_CARD==='function'){
    const guardedReturnCard=function(...args){
+     // The card lives on the learn screen; skip it while another tab shows. navigate() runs updateUI,
+     // which draws it again, when the learn screen comes back.
+     const sc=document.getElementById('v5Return')?.closest('.screen');
+     if(sc&&!sc.classList.contains('active'))return;
      dispatch('deen:return-card-rendering',{count:returnCardRenders+1});
      const out=LEGACY_RETURN_CARD.apply(this,args);
      returnCardRenders++;

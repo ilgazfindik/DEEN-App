@@ -1,3 +1,29 @@
+      if(recent.length&&recent.slice(-3).some(x=>!x))w+=1;
+    }
+    return w;
+  }
+  function score(q,p,seen,conceptUsed){
+    let s=Math.random()*.18;
+    const ti=p.types.indexOf(q.activity_type);
+    if(ti>=0)s+=5-(ti*.28);
+    if(p.cog.includes(q.cognitive_level))s+=2.1;
+    const di=p.dif.indexOf(q.difficulty);
+    if(di>=0)s+=1.55-(di*.18);
+    if(!seen.has(q.id))s+=2.25; else s-=1.7;
+    if(q.concept_id&&!conceptUsed.has(q.concept_id))s+=1.35;
+    if(p.adaptive)s+=weakness(q)*1.25;
+    else if(weakness(q)>0)s+=.55;
+    return s;
+  }
+  function difficultyRank(q){
+    const d={easy:0,medium:1,hard:2}[q.difficulty]??1;
+    const c={recognition:0,recall:1,application:2}[q.cognitive_level]??1;
+    return d*2+c;
+  }
+  function orderQuestions(items,p){
+    const copy=[...items];
+    if(p.key==='error') return copy.sort((a,b)=>{
+      const ax=a.activity_type==='error_spotting'?0:a.activity_type==='scenario'?1:2;
       const bx=b.activity_type==='error_spotting'?0:b.activity_type==='scenario'?1:2;
       return ax-bx||difficultyRank(a)-difficultyRank(b);
     });
@@ -73,8 +99,11 @@
     }));
   }
   function decorateCards(){
-    document.querySelectorAll('.v630-stage-card[data-stage-card]').forEach(card=>{
-      const d=defById(card.dataset.stageCard);if(!d)return;
+    const cards=document.querySelectorAll('.v630-stage-card[data-stage-card]');if(!cards.length)return;
+    // Build the id lookup once: all() rebuilds every definition, and calling it per card made this slow.
+    const byId=new Map((window.DEEN_FIVE_STAGE?.all?.()||[]).map(d=>[d.id,d]));
+    cards.forEach(card=>{
+      const d=byId.get(card.dataset.stageCard)||null;if(!d)return;
       const m=mutableMeta(d),no=nextLessonNo(d),p=profile(d,no);
       const small=card.querySelector('small');
       const prog=card.querySelector('.v630-progress b');
@@ -95,7 +124,8 @@
   document.addEventListener('deen:question-rendered',()=>{try{objectiveBar()}catch(e){console.warn('V6.3.1 objective',e)}});
   document.addEventListener('deen:lesson-finishing',()=>{$('v631Objective')?.remove()});
   document.addEventListener('deen:path-rendered',()=>{try{decorateCards()}catch(e){console.warn('V6.3.1 path cards',e)}});
-  document.addEventListener('deen:ui-updated',()=>{try{decorateCards();if(session?.macroStage)objectiveBar()}catch(e){console.warn('V6.3.1 updateUI',e)}});
+  document.addEventListener('deen:ui-updated',()=>{try{if(!window.DEEN_PATHS_HIDDEN?.())decorateCards();if(session?.macroStage)objectiveBar()}catch(e){console.warn('V6.3.1 updateUI',e)}});
+  document.addEventListener('deen:paths-shown',()=>{try{decorateCards()}catch(e){console.warn('V6.3.1 path cards',e)}});
 
   window.DEEN_PEDAGOGY={
     version:'6.3.1',
@@ -537,7 +567,3 @@
 <style id="deen-v640-adaptive-css">
 /* DEEN v6.4.1 — Adaptive Review & Mastery Engine.
    Learning-path geometry remains v6.2.5-compatible; this layer only upgrades review/mastery UX. */
-.v640-memory-card{border:1px solid rgba(104,205,188,.28);background:radial-gradient(circle at 92% 12%,rgba(223,197,143,.10),transparent 28%),linear-gradient(180deg,rgba(10,48,55,.94),rgba(7,30,38,.96));border-radius:20px;padding:17px;margin:16px 0}
-.v640-memory-card .top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}.v640-memory-card .eyebrow{font-size:8px;letter-spacing:1.25px;color:#d8c486;font-weight:950}.v640-memory-card h2{font-size:23px;margin:5px 0 7px;line-height:1.15}.v640-memory-card p{font-size:12px;line-height:1.5;color:#b9cfd0;margin:0}
-.v640-plan-count{min-width:66px;height:66px;border-radius:20px;border:1px solid rgba(111,226,203,.27);background:rgba(8,43,49,.78);display:grid;place-items:center;text-align:center}.v640-plan-count b{display:block;font-size:24px;line-height:1;color:#83e6d0}.v640-plan-count small{display:block;font-size:7px;color:#9eb4b8;letter-spacing:.7px;margin-top:4px}
-.v640-plan-metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin:13px 0}.v640-plan-metrics>div{border:1px solid rgba(78,115,125,.4);border-radius:12px;background:rgba(5,25,33,.72);padding:9px 6px;text-align:center}.v640-plan-metrics b{display:block;font-size:14px}.v640-plan-metrics small{display:block;font-size:7px;color:#8fa7ad;margin-top:3px;letter-spacing:.4px}

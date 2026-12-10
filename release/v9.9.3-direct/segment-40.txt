@@ -1,3 +1,12 @@
+  margin:7px 0 0!important;
+  max-width:88%!important;
+  color:#aec6ca!important;
+  font-size:clamp(12.5px,3.5vw,15px)!important;
+  font-weight:560!important;
+  line-height:1.35!important;
+}
+
+/* Answer area now gets real remaining viewport height. */
 #lesson .question-frame.v1017-match-screen #answerArea{
   position:relative!important;
   z-index:6!important;

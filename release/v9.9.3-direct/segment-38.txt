@@ -1,3 +1,11 @@
+   guardedComplete.__deen9953Original=LEGACY_COMPLETE;
+   window.completeQuestion=guardedComplete;
+   try{completeQuestion=guardedComplete}catch(_){}
+ }
+
+ if(typeof LEGACY_RESULT==='function'){
+   const guardedResult=function(...args){
+     let activeSession=null;
      try{activeSession=session||null}catch(_){}
      dispatch('deen:lesson-result-before',{
        session:activeSession,
@@ -1170,8 +1178,3 @@
   left:12px!important;top:12px!important;width:42px!important;height:42px!important;
   border-radius:15px!important;border:1px solid rgba(91,151,158,.32)!important;
   background:rgba(7,42,52,.78)!important;color:#fff2dc!important;
-  box-shadow:inset 0 1px rgba(255,255,255,.035)!important;
-  font-size:28px!important;line-height:1!important
-}
-#lesson .question-frame.v1013-match-ref #v9914MiniProgress{
-  left:72px!important;right:72px!important;top:28px!important;height:6px!important;

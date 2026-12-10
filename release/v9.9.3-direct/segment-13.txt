@@ -954,3 +954,4 @@
       const p=JSON.parse(text),candidate=p?.state||p;
       if(!candidate||typeof candidate!=='object'||Array.isArray(candidate))throw Error('Invalid root');
       if(p?.app&&p.app!=='DEEN')throw Error('Wrong app');
+      if(candidate.completed!=null&&!Array.isArray(candidate.completed))throw Error('Invalid completed');

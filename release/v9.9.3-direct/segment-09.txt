@@ -483,3 +483,4 @@ function renderFillBlank(q,area){
 
        let target=null;
        if(active)target=document.elementFromPoint(ev.clientX,ev.clientY)?.closest?.('.v1040-fill-slot');
+       removePointerGhost();
