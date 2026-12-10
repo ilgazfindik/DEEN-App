@@ -5,14 +5,12 @@ const mime={'.html':'text/html','.js':'text/javascript','.json':'application/jso
 const server=http.createServer((q,r)=>{let p=path.join(root,decodeURIComponent(q.url.split('?')[0]));if(p.endsWith('/'))p+='index.html';fs.readFile(p,(e,b)=>{if(e){r.writeHead(404);return r.end()}r.writeHead(200,{'content-type':mime[path.extname(p)]||'application/octet-stream'});r.end(b)})});
 const VARIANTS={
  base:'',
- noAnim:'*,*::before,*::after{animation:none!important;transition:none!important}',
- noFilter:'#profileScreen *,#marketScreen *{filter:none!important}',
- noMask:'#profileScreen *{-webkit-mask-image:none!important;mask-image:none!important}',
- noShadow:'#profileScreen *,#profileScreen *::before,#profileScreen *::after{box-shadow:none!important;text-shadow:none!important}',
- noGrad:'#profileScreen *,#profileScreen *::before,#profileScreen *::after{background-image:none!important}',
- noAvatar:'#profileScreen .dsp-avatar-slot,#profileScreen .dsp-avatar{display:none!important}',
- noPremArt:'#profileScreen .dsp-prem-art{display:none!important}',
- contain:'#profileScreenBody>*{contain:paint}',
+ noBackdropAll:'*,*::before,*::after{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}',
+ noBgAll:'html,body,#phone,.screen,.screen *,html::before,html::after,body::before,body::after,#phone::before,#phone::after,.screen::before,.screen::after{background-image:none!important}',
+ noPseudoPattern:'html::before,html::after,body::before,body::after,#phone::before,#phone::after,.screen::before,.screen::after{display:none!important}',
+ noFilterAll:'*,*::before,*::after{filter:none!important}',
+ noShadowAll:'*,*::before,*::after{box-shadow:none!important;text-shadow:none!important}',
+ allOff:'*,*::before,*::after{-webkit-backdrop-filter:none!important;backdrop-filter:none!important;filter:none!important;box-shadow:none!important;text-shadow:none!important;background-image:none!important;animation:none!important}',
 };
 (async()=>{
  await new Promise(r=>server.listen(0,r));const url='http://127.0.0.1:'+server.address().port;
@@ -24,7 +22,7 @@ const VARIANTS={
   const pg=await ctx.newPage();const errs=[];pg.on('pageerror',e=>errs.push(e.message));
   await pg.goto(url+'/index.html');await pg.waitForTimeout(9000);
   if(css)await pg.addStyleTag({content:css});
-  for(const scr of ['profileScreen','marketScreen','learnScreen']){
+  for(const scr of ['profileScreen','marketScreen']){
    await pg.evaluate(s=>document.querySelector('nav.bottomnav button[data-screen="'+s+'"]')?.click(),scr);await pg.waitForTimeout(2500);
    const r=await pg.evaluate(async scr=>{
     const sc=document.getElementById(scr);let el=null;for(const e of [sc,...sc.querySelectorAll('*')]){const cs=getComputedStyle(e);if(/(auto|scroll)/.test(cs.overflowY)&&e.scrollHeight>e.clientHeight+50){el=e;break}}
