@@ -5,12 +5,14 @@ const mime={'.html':'text/html','.js':'text/javascript','.json':'application/jso
 const server=http.createServer((q,r)=>{let p=path.join(root,decodeURIComponent(q.url.split('?')[0]));if(p.endsWith('/'))p+='index.html';fs.readFile(p,(e,b)=>{if(e){r.writeHead(404);return r.end()}r.writeHead(200,{'content-type':mime[path.extname(p)]||'application/octet-stream'});r.end(b)})});
 const VARIANTS={
  base:'',
- noBackdropAll:'*,*::before,*::after{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}',
- noBgAll:'html,body,#phone,.screen,.screen *,html::before,html::after,body::before,body::after,#phone::before,#phone::after,.screen::before,.screen::after{background-image:none!important}',
- noPseudoPattern:'html::before,html::after,body::before,body::after,#phone::before,#phone::after,.screen::before,.screen::after{display:none!important}',
- noFilterAll:'*,*::before,*::after{filter:none!important}',
- noShadowAll:'*,*::before,*::after{box-shadow:none!important;text-shadow:none!important}',
- allOff:'*,*::before,*::after{-webkit-backdrop-filter:none!important;backdrop-filter:none!important;filter:none!important;box-shadow:none!important;text-shadow:none!important;background-image:none!important;animation:none!important}',
+ noTop:'#profileScreenBody>.dsp-top{display:none!important}',
+ noPrem:'#profileScreenBody>.deen-hub-profile{display:none!important}',
+ noStats:'#profileScreenBody .dsp-rest>.dsp-section:nth-child(1){display:none!important}',
+ noToday:'#profileScreenBody .dsp-today{display:none!important}',
+ noBadges:'#profileScreenBody .dsp-badges{display:none!important}',
+ noAnalytics:'#profileScreenBody .dsp-analytics{display:none!important}',
+ noPrefs:'#profileScreenBody .dsp-prefs{display:none!important}',
+ noHidden:'#profileScreenBody>.dsp-hide{display:none!important}',
 };
 (async()=>{
  await new Promise(r=>server.listen(0,r));const url='http://127.0.0.1:'+server.address().port;
@@ -22,16 +24,16 @@ const VARIANTS={
   const pg=await ctx.newPage();const errs=[];pg.on('pageerror',e=>errs.push(e.message));
   await pg.goto(url+'/index.html');await pg.waitForTimeout(9000);
   if(css)await pg.addStyleTag({content:css});
-  for(const scr of ['profileScreen','marketScreen']){
+  for(const scr of ['profileScreen']){
    await pg.evaluate(s=>document.querySelector('nav.bottomnav button[data-screen="'+s+'"]')?.click(),scr);await pg.waitForTimeout(2500);
    const r=await pg.evaluate(async scr=>{
     const sc=document.getElementById(scr);let el=null;for(const e of [sc,...sc.querySelectorAll('*')]){const cs=getComputedStyle(e);if(/(auto|scroll)/.test(cs.overflowY)&&e.scrollHeight>e.clientHeight+50){el=e;break}}
     if(!el)return {err:'no scroller'};el.scrollTop=0;await new Promise(r=>setTimeout(r,300));
-    const ts=[];let last=performance.now();const max=el.scrollHeight-el.clientHeight;
+    window.__mo=0;const mo=new MutationObserver(r=>{window.__mo+=r.length});mo.observe(document.documentElement,{subtree:true,childList:true,attributes:true,characterData:true});const ts=[];let last=performance.now();const max=el.scrollHeight-el.clientHeight;
     for(let i=0;i<150&&el.scrollTop<max-2;i++){el.scrollTop+=22;await new Promise(r=>requestAnimationFrame(r));const n=performance.now();ts.push(n-last);last=n}
     const idle=[];last=performance.now();for(let i=0;i<60;i++){await new Promise(r=>requestAnimationFrame(r));const n=performance.now();idle.push(n-last);last=n}
     const st=a=>{const s=[...a].sort((x,y)=>x-y);return {n:a.length,avg:+(a.reduce((p,c)=>p+c,0)/a.length).toFixed(1),p90:+s[Math.floor(s.length*.9)].toFixed(1),max:+s[s.length-1].toFixed(1),slow:a.filter(x=>x>34).length}};
-    return {scroller:el.id||String(el.className).slice(0,30),h:el.scrollHeight,scroll:st(ts),idle:st(idle),anims:document.getAnimations().length};
+    mo.disconnect();return {mo:window.__mo,scroller:el.id||String(el.className).slice(0,30),h:el.scrollHeight,scroll:st(ts),idle:st(idle),anims:document.getAnimations().length};
    },scr);
    results.push({variant:vname,screen:scr,...r});console.log(JSON.stringify({variant:vname,screen:scr,...r}));
   }
