@@ -1,4 +1,3 @@
-   audio.addEventListener('pause',()=>setPlaying(false));audio.addEventListener('ended',()=>{setPlaying(false);unlock()});
    audio.addEventListener('error',()=>{setPlaying(false);play.disabled=true;state.classList.add('error');state.querySelector('b').textContent='SES YÜKLENEMEDİ';sub.textContent='Ses kaynağını kontrol et.'});
    play.onclick=async()=>{if(!audio)return;if(!audio.paused){audio.pause();return}try{await audio.play()}catch(err){state.classList.add('error');state.querySelector('b').textContent='OYNATMA BAŞLATILAMADI';console.error('DEEN listen audio',err)}};
   }
@@ -478,3 +477,4 @@
     {left:'Ahlak',right:'Davranış ve tutumlar'}
    ],
    explanation_tr:'Bu eşleştirme, bölüm boyunca tekrar edilen Kur’an, peygamber, ibadet ve ahlak kavramlarını birlikte hatırlatır.',
+   source_reference:'DEEN U01 mevcut kavram çerçevesi',source_evidence_note:'U01-S06-007, U01-S06-009, U01-S06-011 ve önceki U01 aşamalarındaki mevcut kavram açıklamalarını eşleştirme biçiminde toplar.',source_urls:[],

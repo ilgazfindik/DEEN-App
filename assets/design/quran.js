@@ -253,24 +253,30 @@
   if(!document.getElementById('leagueScreen')?.classList.contains('active'))return;
   if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
   const back=to==='home';
-  const targets=back?[body.querySelector('#deenQuranPathView.deen-path-home, #deenQuranPathView .deen-path-home')]
-   :to==='arabic'?[body.querySelector('#deenQuranPathView .deen-path-arabic-landing')]
-   :[body.querySelector('#deenQuranPathView'),body.querySelector('.deen-quran-shell')];
+  const view=body.querySelector('#deenQuranPathView');
+  const host=back?(view?.matches('.deen-path-home')?view:view?.querySelector('.deen-path-home'))
+   :to==='arabic'?view?.querySelector('.deen-path-arabic-landing')
+   :body.querySelector('.deen-quran-shell>.dsr-path');
+  if(!host)return;
+  // Animate only the pieces on screen, never the whole (Sure Yolu is ~6500px tall): a layer that
+  // size made iOS drop the web view and restart the app.
+  const vh=innerHeight||800,items=[...host.children].filter(c=>{const r=c.getBoundingClientRect();return r.height&&r.top<vh&&r.bottom>0});
+  if(to==='surah'&&view)items.unshift(view);
   const cls=back?'ds-vt-back':'ds-vt-in';
-  for(const t of targets){if(!t)continue;t.classList.remove('ds-vt-in','ds-vt-back');void t.offsetWidth;t.classList.add(cls);
-   t.addEventListener('animationend',e=>{if(e.target===t)t.classList.remove(cls)},{once:false});setTimeout(()=>t.classList.remove(cls),1400)}
+  host.classList.add('ds-vt-on');setTimeout(()=>host.classList.remove('ds-vt-on'),1300);
+  for(const t of items){t.classList.remove('ds-vt-in','ds-vt-back');t.classList.add(cls);setTimeout(()=>t.classList.remove(cls),1300)}
  }
  function decorate(){
   const body=document.getElementById('leagueScreenBody');if(!body)return;
   const T=L[lang()];
   const home=body.querySelector('#deenQuranPathView .deen-path-home');if(home)decorateHome(home,T);
   const landing=body.querySelector('#deenQuranPathView .deen-path-arabic-landing');if(landing){decorateArabic(landing,T);entrance(landing)}
-  const view=landing?'arabic':body.dataset.deenLearningPath||'';
-  if(view!==lastView)viewTransition(body,lastView,view);
+  const view=landing?'arabic':body.dataset.deenLearningPath||'',prevView=lastView;
   lastView=view;
   const shell=body.querySelector('.deen-quran-shell');
   if(shell){surahIcons(body);if(window.DEEN_QURAN_PATHS?.status?.().view==='surah')window.DEEN_QURAN_PATH?.mount?.(shell)}
   if(document.getElementById('leagueScreen')?.classList.contains('active'))textFloor(body);
+  if(view!==prevView)viewTransition(body,prevView,view);
  }
 
  // Decorate in a microtask so the legacy markup never reaches the screen (a 60ms timer let the

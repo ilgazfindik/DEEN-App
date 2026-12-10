@@ -1,3 +1,18 @@
+ window.DEEN_COMPANION_STAGE={
+   version:VERSION,
+   apply,
+   snapshot:()=>({
+     active:!!frame()?.classList.contains('deen-premium-fill'),
+     mascot:!!frame()?.querySelector('.v9926-mascot'),
+     bubble:!!frame()?.querySelector('.deen-character-question-bubble')
+   })
+ };
+ setTimeout(apply,750);
+})();
+</script>
+
+
+
 <!-- DEEN v9.9.29 — Vector companion artwork -->
 <!-- DEEN v9.9.30 — Center companion + question block -->
 <style id="deen-v9930-center-companion-row-css">
@@ -1241,13 +1256,3 @@
    const animal=avatar.dataset.animal||row.dataset.companionAnimal||'';
    if(animal)row.dataset.companionAnimal=animal;
    row.dataset.deenCompanionPolish='9942';
-   try{window.DEEN_MOBILE_LESSON?.fit?.()}catch(_){}
-   return true;
- }
-
- window.DEEN_COMPANION_POLISH={
-   version:VERSION,
-   apply,
-   snapshot:()=>({
-     animal:document.querySelector('#lesson .deen-character-question-avatar')?.dataset?.animal||null,
-     row:document.querySelector('#lesson .deen-character-question-row')?.dataset?.companionAnimal||null,

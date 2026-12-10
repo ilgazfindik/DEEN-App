@@ -112,12 +112,20 @@
  const BSM=skel('بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ');
  function noBismillah(t){const w=t.trim().split(/\s+/);return w.length>4&&skel(w.slice(0,4).join(' '))===BSM?w.slice(4).join(' '):t}
  // The recorded ayahs of one surah as card items; the meaning only where a verified one exists.
+ // A classic meal split per ayah leaves fragments like "o rahman, rahîm," — as a card or an answer
+ // option that reads like a typo. Show each ayah's meaning as a sentence: first letter capitalised,
+ // trailing comma/semicolon dropped. The wording itself is untouched.
+ function tidyMeal(text,code){
+  let t=String(text||'').trim();if(!t||(code!=='tr'&&code!=='en'))return t;
+  t=t.replace(/[\s,;:–—-]+$/u,'');
+  return t.charAt(0).toLocaleUpperCase(code==='tr'?'tr':'en')+t.slice(1);
+ }
  function itemsOf(sid,code){
   const ps=packSurah(sid);
   if(ps){
    const xt=x();
    return ps.ayahs.map(a=>{
-    const meal=code==='tr'?a.tr:code==='en'?a.en:code==='ar'?a.ms:'';
+    const meal=tidyMeal(code==='tr'?a.tr:code==='en'?a.en:code==='ar'?a.ms:'',code);
     const ar=a.n===1?noBismillah(a.ar):a.ar,gr=code==='tr'?a.trGroup:code==='ar'?a.msGroup:null,grp=gr?' · '+xt.grp(gr[0],gr[1]):'';
     return {id:sid+':'+a.n,num:a.n,glyph:ar,name:meal,hint:meal?(code==='tr'?xt.srcTr+grp:code==='ar'?xt.srcAr+grp:xt.srcEn):'',audio:a.audio||ps.audio?.chapter||'',audioLabel:a.audio?'':xt.audio.listen,audioPause:xt.audio.pause,audioCredit:a.audio||!ps.audio?'':xt.audio.reciter+': '+ps.audio.credit.reciter+' · '+ps.audio.credit.license,parts:ar.split(/\s+/).filter(w=>ARABIC.test(w))};
    });
@@ -126,6 +134,7 @@
   return rows.map(r=>{
    const n=r.ayah_number,text=String(r.arabic?.text||'');
    let meal='';try{meal=(code==='tr'||code==='en')?(tr?.get?.(r)?.text||''):old?.[n-1]?.ms||''}catch(_){}
+   meal=tidyMeal(meal,code);
    const gr=old?.[n-1]?.msGroup,hint=meal?(code==='ar'?x().srcAr+(gr?' · '+x().grp(gr[0],gr[1]):''):t.source):'';
    const audio=r.recitation?.verification_status==='production_ready'&&r.recitation?.rights_status==='cleared'?r.recitation.audio_url:'';
    return {id:sid+':'+n,num:n,glyph:text,name:meal,hint,audio,parts:text.split(/\s+/).filter(w=>ARABIC.test(w))};

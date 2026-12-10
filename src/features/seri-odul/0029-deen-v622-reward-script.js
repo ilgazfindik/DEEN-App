@@ -84,7 +84,7 @@
       extra.append(strip);
       const chest=document.createElement('div');
       chest.className='v622-chest';
-      chest.innerHTML=`<div class="v622-chest-head"><div class="v622-chest-icon">${completedNow?'👑':pct===100?'⭐':'🎁'}</div><div><small>${completedNow?'AŞAMA ÖDÜLÜ':'DERS ÖDÜLÜ'}</small><b>${completedNow?'Yeni düğüm açıldı':'Ritmini koruyorsun'}</b></div></div><p>${completedNow?'Bu ders zincirini geçtin. Sonraki düğüm ve ünite ilerleyişi daha güçlü hissettirilecek.':pct>=70?'Mini ders geçti. İstersen hemen sıradaki mini derse atlayabilirsin.':'Bu mini ders için akıllı tekrar öneriliyor.'}</p>`;
+      chest.innerHTML=`<div class="v622-chest-head"><div class="v622-chest-icon">${completedNow?'👑':pct===100?'⭐':'🎁'}</div><div><small>${completedNow?'AŞAMA ÖDÜLÜ':'DERS ÖDÜLÜ'}</small><b>${completedNow?'Yeni düğüm açıldı':'Ritmini koruyorsun'}</b></div></div><p>${completedNow?'Bu ders zincirini geçtin. Sonraki düğüm ve ünite ilerleyişi daha güçlü hissettirilecek.':(pct>=70||session?.reviewMastery===100)?'Mini ders geçti. İstersen hemen sıradaki mini derse atlayabilirsin.':'Bu mini ders için akıllı tekrar öneriliyor.'}</p>`;
       extra.append(chest);
     },60);
   });

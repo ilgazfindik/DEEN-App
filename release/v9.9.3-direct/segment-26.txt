@@ -1,4 +1,3 @@
-   source_reference:'DEEN U01 mevcut kavram çerçevesi',source_evidence_note:'U01-S06-007, U01-S06-009, U01-S06-011 ve önceki U01 aşamalarındaki mevcut kavram açıklamalarını eşleştirme biçiminde toplar.',source_urls:[],
    terminology_note:'Yalnızca mevcut kavram rollerini tekrar eder; yeni dinî ayrıntı eklemez.'
   },
   {
@@ -628,3 +627,6 @@
    candidates.sort((a,b)=>{
     const score=x=>{
      let s=0;s-=Math.abs(x.difficulty-target)*.58;
+     if(last&&x.family!==last.family)s+=.38;
+     if(pos===0&&['card','match','fill_blank','mcq'].includes(x.type))s+=.45;
+     if(pos>=Math.max(1,total-2)&&['scenario','odd_one_out','sequence'].includes(x.type))s+=.72;

@@ -122,3 +122,7 @@ html[dir=rtl] body #v998Onboarding.ds-ob-pick:not(#a) .v998-animal-grid .ds-ob-l
 html body #v998Onboarding.ds-ob-pick-locked:not(#a) .v998-primary{filter:grayscale(.85) brightness(.7)!important;box-shadow:none!important;transform:translateY(5px)!important;cursor:not-allowed!important}
 html body #v998Onboarding.ds-ob-pick:not(#a) .ds-ob-hero.ds-ob-nudge{animation:dsObNudge .42s ease}
 @keyframes dsObNudge{0%,100%{transform:none}20%{transform:translateX(-7px)}40%{transform:translateX(6px)}60%{transform:translateX(-4px)}80%{transform:translateX(2px)}}
+/* Name step: an empty name is refused with a gentle shake and a red hint */
+@keyframes dsObShake{0%,100%{transform:none}20%{transform:translateX(-7px)}40%{transform:translateX(6px)}60%{transform:translateX(-4px)}80%{transform:translateX(3px)}}
+html body #v998Onboarding .v998-field.is-error:not(#a){border-color:#ff8f8f!important;box-shadow:0 0 0 3px rgba(255,120,120,.18)!important;animation:dsObShake .42s ease both}
+html body #v998Onboarding .v998-helper.is-error:not(#a){color:#ffb0b0!important;font-weight:700!important}

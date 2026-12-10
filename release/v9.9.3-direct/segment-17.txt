@@ -194,7 +194,7 @@
     }catch(_){return []}
   }
   let extraIdx=null;
-  function extraById(id){if(!extraIdx){extraIdx=new Map();for(const q of window.DEEN_EXTRA_QUESTIONS||[])extraIdx.set(q.id,q)}return extraIdx.get(id)}
+  function extraById(id){const all=window.DEEN_EXTRA_QUESTIONS||[];if(!extraIdx||extraIdx.size!==all.length){extraIdx=new Map();for(const q of all)extraIdx.set(q.id,q)}return extraIdx.get(id)}
   function qById(id){return QMAP?.get?.(id)||QUESTIONS.find(q=>q.id===id)||extraById(id)}
   function allUnitQuestions(u){return QUESTIONS.filter(q=>q.stage_id?.startsWith(u+'-')).concat(extras().filter(q=>q.stage_id?.startsWith(u+'-')))}
   function stageQuestions(d){const ids=new Set(d.legacyIds);return QUESTIONS.filter(q=>ids.has(q.stage_id)).concat(extras().filter(q=>ids.has(q.stage_id)))}
@@ -232,7 +232,7 @@
       const raw=s.unitPedagogyMeta[u]&&typeof s.unitPedagogyMeta[u]==='object'?s.unitPedagogyMeta[u]:{};
       raw.firstPassTarget=UNIT_FIRST_PASS_TARGET;
       raw.firstPassSeenIds=Array.isArray(raw.firstPassSeenIds)?raw.firstPassSeenIds:[];
-      raw.firstPassSeenIds=[...new Set(raw.firstPassSeenIds.filter(id=>QMAP?.has?.(id)||QUESTIONS.some(q=>q.id===id)||!!extraById(id)))];
+      raw.firstPassSeenIds=[...new Set(raw.firstPassSeenIds.filter(id=>typeof id==='string'&&id))];
       raw.firstPassStartedAt=Number(raw.firstPassStartedAt)||0;
       raw.firstPassCompletedAt=Number(raw.firstPassCompletedAt)||0;
       raw.version='6.3.3';
