@@ -262,6 +262,9 @@ html.ilnura-glass body nav.bottomnav.has-lens{touch-action:pan-y}
 /* Native iOS tab bar shown (home.js + NativeTabBar.swift): the web tab bar stays in place as the router and hit-test
    target but is not drawn; content keeps scrolling under the native glass bar. */
 html.native-tabbar body nav.bottomnav:not(#a):not(#b):not(#c){opacity:0!important}
+/* Not drawn, so it must not cost anything either: WebKit still ran the glass blur (and its shadows and lens) over the
+   scrolling content under the invisible bar, so long screens such as Profile painted late on the phone while scrolling. */
+html.native-tabbar body nav.bottomnav:not(#a):not(#b):not(#c),html.native-tabbar body nav.bottomnav:not(#a):not(#b):not(#c) *,html.native-tabbar body nav.bottomnav:not(#a):not(#b):not(#c)::before,html.native-tabbar body nav.bottomnav:not(#a):not(#b):not(#c)::after{-webkit-backdrop-filter:none!important;backdrop-filter:none!important;filter:none!important;box-shadow:none!important;background:transparent!important;transition:none!important;animation:none!important;will-change:auto!important}
 html.native-tabbar body .phone>.screen>.scroll:not(#a){bottom:0!important;padding-bottom:calc(var(--native-tabbar-h,84px) + 28px)!important}
 
 /* Energy sheet (home.js "Energy sheet"): indigo and gold, a glowing bolt, hearts, the count with a bar and the countdown,

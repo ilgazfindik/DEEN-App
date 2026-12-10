@@ -213,6 +213,7 @@
 
  // ---- mount ---------------------------------------------------------------------------------
  let busy=false,lastRender=0,approachOpen=false;
+ let lastSig='';
  function render(){
   const body=document.getElementById('profileScreenBody');if(!body||busy)return false;
   const head=body.querySelector(':scope>.v5-profilehead');if(!head)return false;
@@ -221,11 +222,23 @@
    const d=read(body),code=lang(),T=L[code];
    const keep=body.scrollTop,animate=Date.now()-lastRender>1500;lastRender=Date.now();
    approachOpen=!!body.querySelector('.dsp-approach[open]')||approachOpen&&!!body.querySelector('.dsp-approach');
+   const topHtml='<div class="dsp-kicker">'+esc(T.kicker)+'</div>'+identity(d,T);
+   const restHtml=stats(d,T)+today(d,T)+badges(d,T)+analytics(d)+prefs(d,T)+(d.footer?'<p class="dsp-footer">'+[...d.footer.childNodes].filter(n=>n.nodeType===3).map(n=>data(n.textContent.trim())).join(' ')+'</p>':'');
+   // Nothing changed: keep the drawn page. Rebuilding the whole long page on every update made the iPhone app repaint
+   // it again and again, so scrolling showed blank areas and taps waited.
+   const sig=code+'|'+(appState().profile?.companion||'')+'|'+topHtml+'|'+restHtml;
+   const oldTop=body.querySelector(':scope>.dsp-top'),oldRest=body.querySelector(':scope>.dsp-rest'),oldHub=body.querySelector(':scope>.deen-hub-profile');
+   if(sig===lastSig&&oldTop&&oldRest&&oldTop.previousElementSibling===head&&(oldHub?oldTop.nextElementSibling===oldHub&&oldHub.nextElementSibling===oldRest:oldTop.nextElementSibling===oldRest)){
+    if(oldHub)decoratePremium(oldHub,code);
+    for(const child of body.children){if(child!==oldTop&&child!==oldRest&&child!==oldHub&&!child.classList.contains('dsp-hide'))child.classList.add('dsp-hide')}
+    return true;
+   }
+   lastSig=sig;
    body.querySelectorAll(':scope>.dsp-top,:scope>.dsp-rest').forEach(n=>n.remove());
    const top=document.createElement('div');top.className='dsp dsp-top'+(animate?' dsp-anim':'');top.dataset.dspLang=code;
-   top.innerHTML='<div class="dsp-kicker">'+esc(T.kicker)+'</div>'+identity(d,T);
+   top.innerHTML=topHtml;
    const rest=document.createElement('div');rest.className='dsp dsp-rest'+(animate?' dsp-anim':'');rest.dataset.dspLang=code;
-   rest.innerHTML=stats(d,T)+today(d,T)+badges(d,T)+analytics(d)+prefs(d,T)+(d.footer?'<p class="dsp-footer">'+[...d.footer.childNodes].filter(n=>n.nodeType===3).map(n=>data(n.textContent.trim())).join(' ')+'</p>':'');
+   rest.innerHTML=restHtml;
    // The real avatar and badge art are cloned so their images and state stay identical.
    // Companion artwork; the legacy avatar (emoji or initial) is the fallback.
    const slot=top.querySelector('.dsp-avatar-slot'),animal=String(appState().profile?.companion||'').replace(/[^a-z]/g,'');
