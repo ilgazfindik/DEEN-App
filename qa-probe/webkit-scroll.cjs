@@ -5,14 +5,11 @@ const mime={'.html':'text/html','.js':'text/javascript','.json':'application/jso
 const server=http.createServer((q,r)=>{let p=path.join(root,decodeURIComponent(q.url.split('?')[0]));if(p.endsWith('/'))p+='index.html';fs.readFile(p,(e,b)=>{if(e){r.writeHead(404);return r.end()}r.writeHead(200,{'content-type':mime[path.extname(p)]||'application/octet-stream'});r.end(b)})});
 const VARIANTS={
  base:'',
- noTop:'#profileScreenBody>.dsp-top{display:none!important}',
- noPrem:'#profileScreenBody>.deen-hub-profile{display:none!important}',
- noStats:'#profileScreenBody .dsp-rest>.dsp-section:nth-child(1){display:none!important}',
- noToday:'#profileScreenBody .dsp-today{display:none!important}',
- noBadges:'#profileScreenBody .dsp-badges{display:none!important}',
- noAnalytics:'#profileScreenBody .dsp-analytics{display:none!important}',
- noPrefs:'#profileScreenBody .dsp-prefs{display:none!important}',
- noHidden:'#profileScreenBody>.dsp-hide{display:none!important}',
+ noShadowAll:'*,*::before,*::after{box-shadow:none!important;text-shadow:none!important}',
+ noFilterAll:'*,*::before,*::after{filter:none!important}',
+ noBackdropAll:'*,*::before,*::after{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}',
+ noAnim:'*,*::before,*::after{animation:none!important}',
+ allOff:'*,*::before,*::after{-webkit-backdrop-filter:none!important;backdrop-filter:none!important;filter:none!important;box-shadow:none!important;text-shadow:none!important;background-image:none!important;animation:none!important}',
 };
 (async()=>{
  await new Promise(r=>server.listen(0,r));const url='http://127.0.0.1:'+server.address().port;
@@ -24,7 +21,7 @@ const VARIANTS={
   const pg=await ctx.newPage();const errs=[];pg.on('pageerror',e=>errs.push(e.message));
   await pg.goto(url+'/index.html');await pg.waitForTimeout(9000);
   if(css)await pg.addStyleTag({content:css});
-  for(const scr of ['profileScreen']){
+  for(const scr of ['profileScreen','marketScreen','learnScreen']){
    await pg.evaluate(s=>document.querySelector('nav.bottomnav button[data-screen="'+s+'"]')?.click(),scr);await pg.waitForTimeout(2500);
    const r=await pg.evaluate(async scr=>{
     const sc=document.getElementById(scr);let el=null;for(const e of [sc,...sc.querySelectorAll('*')]){const cs=getComputedStyle(e);if(/(auto|scroll)/.test(cs.overflowY)&&e.scrollHeight>e.clientHeight+50){el=e;break}}
