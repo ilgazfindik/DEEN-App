@@ -191,8 +191,11 @@
     }));
   }
   function decorateCards(){
-    document.querySelectorAll('.v630-stage-card[data-stage-card]').forEach(card=>{
-      const d=defById(card.dataset.stageCard);if(!d)return;
+    const cards=document.querySelectorAll('.v630-stage-card[data-stage-card]');if(!cards.length)return;
+    // Build the id lookup once: all() rebuilds every definition, and calling it per card made this slow.
+    const byId=new Map((window.DEEN_FIVE_STAGE?.all?.()||[]).map(d=>[d.id,d]));
+    cards.forEach(card=>{
+      const d=byId.get(card.dataset.stageCard)||null;if(!d)return;
       const m=mutableMeta(d),no=nextLessonNo(d),p=profile(d,no);
       const small=card.querySelector('small');
       const prog=card.querySelector('.v630-progress b');
@@ -213,7 +216,8 @@
   document.addEventListener('deen:question-rendered',()=>{try{objectiveBar()}catch(e){console.warn('V6.3.1 objective',e)}});
   document.addEventListener('deen:lesson-finishing',()=>{$('v631Objective')?.remove()});
   document.addEventListener('deen:path-rendered',()=>{try{decorateCards()}catch(e){console.warn('V6.3.1 path cards',e)}});
-  document.addEventListener('deen:ui-updated',()=>{try{decorateCards();if(session?.macroStage)objectiveBar()}catch(e){console.warn('V6.3.1 updateUI',e)}});
+  document.addEventListener('deen:ui-updated',()=>{try{if(!window.DEEN_PATHS_HIDDEN?.())decorateCards();if(session?.macroStage)objectiveBar()}catch(e){console.warn('V6.3.1 updateUI',e)}});
+  document.addEventListener('deen:paths-shown',()=>{try{decorateCards()}catch(e){console.warn('V6.3.1 path cards',e)}});
 
   window.DEEN_PEDAGOGY={
     version:'6.3.1',

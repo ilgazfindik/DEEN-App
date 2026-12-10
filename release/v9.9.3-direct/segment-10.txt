@@ -1,4 +1,3 @@
-       removePointerGhost();
        button.classList.remove('dragging');
 
        if(active&&target){
