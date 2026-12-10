@@ -373,7 +373,10 @@ window.DEEN_NATIVE_PLUGIN=window.DEEN_NATIVE_PLUGIN||function(name){
   const prep=document.getElementById('deenPreparation');if(prep&&getComputedStyle(prep).display!=='none'&&getComputedStyle(prep).visibility!=='hidden')return true;
   const r=nav.getBoundingClientRect();if(r.width<10||r.height<10)return true;
   const cs=getComputedStyle(nav);if(cs.display==='none'||cs.visibility==='hidden')return true;
-  const pts=[[r.left+r.width*.25,r.top+r.height/2],[r.left+r.width*.75,r.top+r.height/2]];
+  // Read the spot inside the visible area: if the keyboard left the page scrolled, the bar's box can sit below the
+  // screen edge, where nothing is hit and the native bar would stay hidden for good.
+  const y=Math.min(innerHeight-2,Math.max(1,r.top+r.height/2));
+  const pts=[[r.left+r.width*.25,y],[r.left+r.width*.75,y]];
   return pts.some(([x,y])=>{const el=document.elementFromPoint(x,y);return !el||!nav.contains(el)});
  }
  const visibility=push;
@@ -386,6 +389,8 @@ window.DEEN_NATIVE_PLUGIN=window.DEEN_NATIVE_PLUGIN||function(name){
    new MutationObserver(push).observe(nav,{subtree:true,attributes:true,attributeFilter:['class','aria-label'],childList:true,characterData:true});
    let t=0;new MutationObserver(()=>{if(t)return;t=setTimeout(()=>{t=0;visibility()},80)}).observe(document.body,{subtree:true,childList:true,attributes:true,attributeFilter:['class','open','style','hidden']});
    new MutationObserver(visibility).observe(document.documentElement,{attributes:true,attributeFilter:['data-deen-design','class']});
+   // When the keyboard goes down, put back a page the web view left scrolled (the app itself never scrolls the document).
+   try{window.visualViewport&&visualViewport.addEventListener('resize',()=>{setTimeout(()=>{const a=document.activeElement;if(a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName))return;if(window.scrollY)window.scrollTo(0,0);push()},120)})}catch(_){}
    setInterval(visibility,400);push();
   });
  }
