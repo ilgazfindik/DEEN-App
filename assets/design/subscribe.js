@@ -17,35 +17,35 @@
  const LANGS=['tr','en','de','fr','ar'];
  const lang=()=>{let l='tr';try{l=window.DEEN_APP_LOCALE?.get?.()||localStorage.getItem('deen_app_language_v1')||'tr'}catch(_){}return LANGS.includes(l)?l:'tr'};
  const T={
-  tr:{card:{head:'Öğrenmenin en rahat hâli.',sum:'Dinî dersler herkese açık; Premium konfor katar.',perks:'Sınırsız enerji · Haftalık seri kurtarma · Ilnura’ya destek',main:'Premium’u keşfet',trial:'7 gün ücretsiz dene',on:'Premium etkin',onMain:'Aboneliğim'},crown:'Premium',brand:'ILNURA PREMIUM',title:'Öğrenmenin en rahat hâli',perks:['Sınırsız enerji: dersler hiç durmaz','Kopan serini haftada bir ücretsiz kurtar','Ilnura’nın gelişmesine ve daha çok kişiye ulaşmasına destek'],
+  tr:{member:'Premium üye',card:{head:'Öğrenmenin en rahat hâli.',sum:'Dinî dersler herkese açık; Premium konfor katar.',perks:'Sınırsız enerji · Haftalık seri kurtarma · Ilnura’ya destek',main:'Premium’u keşfet',trial:'7 gün ücretsiz dene',on:'Premium etkin',onMain:'Aboneliğim'},crown:'Premium',brand:'ILNURA PREMIUM',title:'Öğrenmenin en rahat hâli',perks:['Sınırsız enerji: dersler hiç durmaz','Kopan serini haftada bir ücretsiz kurtar','Ilnura’nın gelişmesine ve daha çok kişiye ulaşmasına destek'],
    yearly:'Yıllık',monthly:'Aylık',best:'EN AVANTAJLI',save:p=>'%'+p+' tasarruf',perMonth:p=>p+' / ay',trial:'7 gün ücretsiz',then:(p,per)=>'sonra '+p+' / '+per,year:'yıl',month:'ay',
    cta:'7 gün ücretsiz başla',ctaPlain:'Premium’a geç',restore:'Satın alımları geri yükle',terms:'Kullanım Şartları',privacy:'Gizlilik',later:'Şimdi değil',
    fine:'Ödeme, satın almayı onayladığında Apple hesabından alınır. Abonelik, dönem bitmeden en az 24 saat önce iptal edilmezse aynı fiyattan otomatik yenilenir. Ücretsiz deneme bitmeden iptal edersen ücret alınmaz. Aboneliğini iPhone Ayarları › Apple hesabın › Abonelikler’den yönetebilir ve iptal edebilirsin.',
    gateT:'Ebeveyn onayı',gateQ:(a,b)=>a+' + '+b+' kaç eder?',gateOk:'Devam',gateWrong:'Yanlış cevap. Lütfen bir yetişkinden yardım iste.',
    loading:'Fiyatlar yükleniyor…',noProducts:'Abonelikler şu an yüklenemedi. Biraz sonra tekrar dene.',active:'Premium etkin',activeUntil:d=>d+' tarihine kadar',inTrial:'Ücretsiz deneme sürüyor',manage:'Aboneliği yönet',
    done:'Premium etkin! Hayırlı olsun 🎉',pending:'Satın alma onay bekliyor.',restored:'Premium geri yüklendi.',nothing:'Geri yüklenecek bir abonelik bulunamadı.',err:'Bir sorun oluştu. Lütfen tekrar dene.',web:'Premium, iPhone uygulamasındaki App Store aboneliği ile alınır.',close:'Kapat'},
-  en:{card:{head:'Learning at its most comfortable.',sum:'Religious lessons are open to all; Premium adds comfort.',perks:'Unlimited energy · Weekly streak repair · Support Ilnura',main:'Explore Premium',trial:'Try 7 days free',on:'Premium active',onMain:'My subscription'},crown:'Premium',brand:'ILNURA PREMIUM',title:'Learning at its most comfortable',perks:['Unlimited energy: lessons never stop','Repair a broken streak for free once a week','Support Ilnura as it grows and reaches more learners'],
+  en:{member:'Premium member',card:{head:'Learning at its most comfortable.',sum:'Religious lessons are open to all; Premium adds comfort.',perks:'Unlimited energy · Weekly streak repair · Support Ilnura',main:'Explore Premium',trial:'Try 7 days free',on:'Premium active',onMain:'My subscription'},crown:'Premium',brand:'ILNURA PREMIUM',title:'Learning at its most comfortable',perks:['Unlimited energy: lessons never stop','Repair a broken streak for free once a week','Support Ilnura as it grows and reaches more learners'],
    yearly:'Yearly',monthly:'Monthly',best:'BEST VALUE',save:p=>'Save '+p+'%',perMonth:p=>p+' / month',trial:'7 days free',then:(p,per)=>'then '+p+' / '+per,year:'year',month:'month',
    cta:'Start 7 days free',ctaPlain:'Get Premium',restore:'Restore purchases',terms:'Terms of Use',privacy:'Privacy',later:'Not now',
    fine:'Payment is charged to your Apple Account when you confirm the purchase. The subscription renews automatically at the same price unless cancelled at least 24 hours before the end of the period. Cancel before the free trial ends and you will not be charged. Manage or cancel in iPhone Settings › your Apple Account › Subscriptions.',
    gateT:'Ask a parent',gateQ:(a,b)=>'What is '+a+' + '+b+'?',gateOk:'Continue',gateWrong:'Wrong answer. Please ask an adult for help.',
    loading:'Loading prices…',noProducts:'Subscriptions could not be loaded right now. Please try again later.',active:'Premium is active',activeUntil:d=>'until '+d,inTrial:'Free trial in progress',manage:'Manage subscription',
    done:'Premium is active! 🎉',pending:'The purchase is waiting for approval.',restored:'Premium restored.',nothing:'No subscription to restore was found.',err:'Something went wrong. Please try again.',web:'Premium is bought with an App Store subscription in the iPhone app.',close:'Close'},
-  de:{card:{head:'Lernen in seiner bequemsten Form.',sum:'Religiöse Lektionen sind für alle offen; Premium bringt Komfort.',perks:'Unbegrenzte Energie · Wöchentliche Serien-Rettung · Ilnura unterstützen',main:'Premium entdecken',trial:'7 Tage gratis testen',on:'Premium aktiv',onMain:'Mein Abo'},crown:'Premium',brand:'ILNURA PREMIUM',title:'Lernen in seiner bequemsten Form',perks:['Unbegrenzte Energie: Lektionen ohne Pause','Einmal pro Woche eine verlorene Serie gratis retten','Unterstütze Ilnura dabei, mehr Lernende zu erreichen'],
+  de:{member:'Premium-Mitglied',card:{head:'Lernen in seiner bequemsten Form.',sum:'Religiöse Lektionen sind für alle offen; Premium bringt Komfort.',perks:'Unbegrenzte Energie · Wöchentliche Serien-Rettung · Ilnura unterstützen',main:'Premium entdecken',trial:'7 Tage gratis testen',on:'Premium aktiv',onMain:'Mein Abo'},crown:'Premium',brand:'ILNURA PREMIUM',title:'Lernen in seiner bequemsten Form',perks:['Unbegrenzte Energie: Lektionen ohne Pause','Einmal pro Woche eine verlorene Serie gratis retten','Unterstütze Ilnura dabei, mehr Lernende zu erreichen'],
    yearly:'Jährlich',monthly:'Monatlich',best:'BESTER PREIS',save:p=>p+' % sparen',perMonth:p=>p+' / Monat',trial:'7 Tage gratis',then:(p,per)=>'danach '+p+' / '+per,year:'Jahr',month:'Monat',
    cta:'7 Tage gratis starten',ctaPlain:'Premium holen',restore:'Käufe wiederherstellen',terms:'Nutzungsbedingungen',privacy:'Datenschutz',later:'Nicht jetzt',
    fine:'Die Zahlung wird bei Bestätigung des Kaufs deinem Apple Account belastet. Das Abo verlängert sich automatisch zum selben Preis, wenn es nicht mindestens 24 Stunden vor Ende des Zeitraums gekündigt wird. Kündigst du vor Ende der Testphase, wird nichts berechnet. Verwalten oder kündigen in den iPhone-Einstellungen › dein Apple Account › Abonnements.',
    gateT:'Frag deine Eltern',gateQ:(a,b)=>'Was ist '+a+' + '+b+'?',gateOk:'Weiter',gateWrong:'Falsche Antwort. Bitte frag einen Erwachsenen.',
    loading:'Preise werden geladen…',noProducts:'Abos konnten gerade nicht geladen werden. Bitte später erneut versuchen.',active:'Premium ist aktiv',activeUntil:d=>'bis '+d,inTrial:'Gratis-Testphase läuft',manage:'Abo verwalten',
    done:'Premium ist aktiv! 🎉',pending:'Der Kauf wartet auf Freigabe.',restored:'Premium wiederhergestellt.',nothing:'Kein Abo zum Wiederherstellen gefunden.',err:'Etwas ist schiefgelaufen. Bitte erneut versuchen.',web:'Premium gibt es als App-Store-Abo in der iPhone-App.',close:'Schließen'},
-  fr:{card:{head:'Apprendre en toute sérénité.',sum:'Les leçons religieuses sont ouvertes à tous ; Premium ajoute du confort.',perks:'Énergie illimitée · Série réparée chaque semaine · Soutenir Ilnura',main:'Découvrir Premium',trial:'Essayer 7 jours gratuits',on:'Premium actif',onMain:'Mon abonnement'},crown:'Premium',brand:'ILNURA PREMIUM',title:'Apprendre en toute sérénité',perks:['Énergie illimitée : les leçons ne s’arrêtent jamais','Répare gratuitement une série perdue une fois par semaine','Soutiens Ilnura pour qu’il aide plus de personnes'],
+  fr:{member:'Membre Premium',card:{head:'Apprendre en toute sérénité.',sum:'Les leçons religieuses sont ouvertes à tous ; Premium ajoute du confort.',perks:'Énergie illimitée · Série réparée chaque semaine · Soutenir Ilnura',main:'Découvrir Premium',trial:'Essayer 7 jours gratuits',on:'Premium actif',onMain:'Mon abonnement'},crown:'Premium',brand:'ILNURA PREMIUM',title:'Apprendre en toute sérénité',perks:['Énergie illimitée : les leçons ne s’arrêtent jamais','Répare gratuitement une série perdue une fois par semaine','Soutiens Ilnura pour qu’il aide plus de personnes'],
    yearly:'Annuel',monthly:'Mensuel',best:'MEILLEURE OFFRE',save:p=>'−'+p+' %',perMonth:p=>p+' / mois',trial:'7 jours gratuits',then:(p,per)=>'puis '+p+' / '+per,year:'an',month:'mois',
    cta:'Essayer 7 jours gratuits',ctaPlain:'Passer à Premium',restore:'Restaurer les achats',terms:'Conditions d’utilisation',privacy:'Confidentialité',later:'Pas maintenant',
    fine:'Le paiement est débité de ton compte Apple à la confirmation de l’achat. L’abonnement se renouvelle automatiquement au même prix sauf s’il est annulé au moins 24 heures avant la fin de la période. Si tu annules avant la fin de l’essai gratuit, rien n’est facturé. Gère ou annule dans Réglages de l’iPhone › ton compte Apple › Abonnements.',
    gateT:'Demande à un parent',gateQ:(a,b)=>'Combien font '+a+' + '+b+' ?',gateOk:'Continuer',gateWrong:'Mauvaise réponse. Demande de l’aide à un adulte.',
    loading:'Chargement des prix…',noProducts:'Impossible de charger les abonnements pour le moment. Réessaie plus tard.',active:'Premium est actif',activeUntil:d=>'jusqu’au '+d,inTrial:'Essai gratuit en cours',manage:'Gérer l’abonnement',
    done:'Premium est actif ! 🎉',pending:'L’achat attend une validation.',restored:'Premium restauré.',nothing:'Aucun abonnement à restaurer.',err:'Un problème est survenu. Réessaie.',web:'Premium s’obtient avec un abonnement App Store dans l’app iPhone.',close:'Fermer'},
-  ar:{card:{head:'التعلّم بأريح طريقة.',sum:'الدروس الدينية متاحة للجميع؛ Premium يضيف الراحة.',perks:'طاقة غير محدودة · إصلاح السلسلة أسبوعيًا · دعم Ilnura',main:'اكتشف Premium',trial:'جرّب ٧ أيام مجانًا',on:'Premium مفعّل',onMain:'اشتراكي'},crown:'Premium',brand:'ILNURA PREMIUM',title:'التعلّم بأريح طريقة',perks:['طاقة غير محدودة: الدروس لا تتوقف','أصلح سلسلتك المنقطعة مجانًا مرة كل أسبوع','ادعم Ilnura ليصل إلى مزيد من المتعلمين'],
+  ar:{member:'عضو بريميوم',card:{head:'التعلّم بأريح طريقة.',sum:'الدروس الدينية متاحة للجميع؛ Premium يضيف الراحة.',perks:'طاقة غير محدودة · إصلاح السلسلة أسبوعيًا · دعم Ilnura',main:'اكتشف Premium',trial:'جرّب ٧ أيام مجانًا',on:'Premium مفعّل',onMain:'اشتراكي'},crown:'Premium',brand:'ILNURA PREMIUM',title:'التعلّم بأريح طريقة',perks:['طاقة غير محدودة: الدروس لا تتوقف','أصلح سلسلتك المنقطعة مجانًا مرة كل أسبوع','ادعم Ilnura ليصل إلى مزيد من المتعلمين'],
    yearly:'سنوي',monthly:'شهري',best:'الأفضل قيمة',save:p=>'وفّر '+p+'٪',perMonth:p=>p+' / شهر',trial:'٧ أيام مجانًا',then:(p,per)=>'ثم '+p+' / '+per,year:'سنة',month:'شهر',
    cta:'ابدأ ٧ أيام مجانًا',ctaPlain:'احصل على Premium',restore:'استعادة المشتريات',terms:'شروط الاستخدام',privacy:'الخصوصية',later:'ليس الآن',
    fine:'يُخصم المبلغ من حساب Apple عند تأكيد الشراء. يتجدد الاشتراك تلقائيًا بالسعر نفسه ما لم يُلغَ قبل ٢٤ ساعة على الأقل من نهاية الفترة. إذا ألغيت قبل انتهاء التجربة المجانية فلن يُخصم شيء. يمكنك الإدارة أو الإلغاء من إعدادات iPhone › حساب Apple › الاشتراكات.',
@@ -79,6 +79,8 @@
  function applyPremium(){
   const s=app();if(!s||!native())return;
   const on=cacheActive();
+  // Lasting marks of Premium (profile name, badge, avatar crown) follow one class on the page.
+  try{const d=document.documentElement;d.classList.toggle('deen-premium',on);d.style.setProperty('--sub-prem-label',JSON.stringify(L().member||'Premium'))}catch(_){}
   if(!!s.premium!==on){s.premium=on;try{saveState()}catch(_){}try{updateUI()}catch(_){}}
  }
  function takeEntitlement(e){if(!e)return;writeCache(e);applyPremium();if(sheet)paint();try{entries()}catch(_){}}
@@ -163,11 +165,42 @@
    if(r&&r.status==='purchased'){
     // A store answer that still says "no Premium" right after a successful purchase is stale: the purchase counts.
     const e=r.entitlement&&r.entitlement.active===true?r.entitlement:{active:true,productId:id};
-    clearForcedOff();takeEntitlement(e);toastMsg(t.done);close()}
+    clearForcedOff();takeEntitlement(e);close();setTimeout(welcome,320)}
    else if(r&&r.status==='pending')toastMsg(t.pending);
    else if(r&&r.status!=='cancelled'&&r.status!=='canceled')toastMsg(t.err);
   }catch(_){toastMsg(t.err)}
   finally{busy=false;paint()}
+ }
+
+ // ---- Welcome (once, right after a purchase) ----
+ // A golden crown drops in with turning rays and gold sparks, the learner's companion puts on a crown, then what
+ // Premium gives appears line by line. Tapping the button (or outside it after the show) closes it.
+ const W={
+  tr:{title:'Ilnura Premium’a hoş geldin',pet:'Artık enerjimiz sınırsız!',perks:['Sınırsız enerji','Tüm ders yolları açık','Özel kıyafetler'],go:'Başlayalım'},
+  en:{title:'Welcome to Ilnura Premium',pet:'Our energy is unlimited now!',perks:['Unlimited energy','Every learning path open','Special outfits'],go:'Let’s go'},
+  de:{title:'Willkommen bei Ilnura Premium',pet:'Unsere Energie ist jetzt unbegrenzt!',perks:['Unbegrenzte Energie','Alle Lernpfade offen','Besondere Outfits'],go:'Los geht’s'},
+  fr:{title:'Bienvenue dans Ilnura Premium',pet:'Notre énergie est illimitée !',perks:['Énergie illimitée','Tous les parcours ouverts','Tenues spéciales'],go:'C’est parti'},
+  ar:{title:'مرحبًا بك في إلنورا بريميوم',pet:'طاقتنا الآن غير محدودة!',perks:['طاقة غير محدودة','كل مسارات التعلم مفتوحة','ملابس خاصة'],go:'لنبدأ'}};
+ const CROWN_SVG='<svg viewBox="0 0 24 24" aria-hidden="true"><defs><linearGradient id="subWg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fbe5ae"/><stop offset="1" stop-color="#d9a94a"/></linearGradient></defs><path d="M3.5 8.5 8 12l4-6.5 4 6.5 4.5-3.5-1.8 9.5H5.3L3.5 8.5Z" fill="url(#subWg)"/><rect x="5.3" y="19" width="13.4" height="2.2" rx="1.1" fill="url(#subWg)"/></svg>';
+ function welcome(){
+  if(document.querySelector('.sub-welcome'))return;
+  const l=lang(),w=W[l]||W.tr,st=app();
+  const pet=String(st&&st.profile&&st.profile.companion||'owl').replace(/[^a-z]/g,'')||'owl';
+  const o=document.createElement('div');o.className='sub-welcome';o.dir=l==='ar'?'rtl':'ltr';o.setAttribute('role','dialog');o.setAttribute('aria-modal','true');o.setAttribute('aria-label',w.title);
+  const cols=['#f2cf84','#e2b95f','#fff2cc','#ffffff','#c9b8ff'];let bits='';
+  for(let k=0;k<30;k++){const a=k/30*Math.PI*2+(k%3)*.3,d=90+(k*37%110);bits+='<i style="background:'+cols[k%5]+';--x:'+Math.round(Math.cos(a)*d)+'px;--y:'+Math.round(Math.sin(a)*d+70)+'px;--r:'+(k*97%720)+'deg;animation-delay:'+(0.75+(k%4)*.08).toFixed(2)+'s"></i>'}
+  o.innerHTML='<div class="sw-rays" aria-hidden="true"></div><div class="sw-burst" aria-hidden="true">'+bits+'</div>'+
+   '<div class="sw-body"><div class="sw-crown">'+CROWN_SVG+'</div><h2 class="sw-title sw-in" style="--d:.8s">'+esc(w.title)+'</h2>'+
+   '<div class="sw-pet sw-in" style="--d:1.2s"><span class="sw-bubble">'+esc(w.pet)+'</span><span class="sw-petbox"><img alt="" src="assets/companions/'+pet+'/'+pet+'_celebrate.png"><span class="sw-petcrown">'+CROWN_SVG+'</span></span></div>'+
+   '<ul class="sw-perks">'+w.perks.map((x,i)=>'<li class="sw-in" style="--d:'+(1.9+i*.25).toFixed(2)+'s"><b>'+['∞','✦','♛'][i]+'</b>'+esc(x)+'</li>').join('')+'</ul>'+
+   '<button type="button" class="sw-go sw-in" style="--d:2.7s">'+esc(w.go)+'</button></div>';
+  const img=o.querySelector('img');img.onerror=()=>{img.onerror=null;img.src='assets/companions/owl/owl_celebrate.png'};
+  const shut=()=>{o.classList.add('out');setTimeout(()=>o.remove(),280);try{updateUI()}catch(_){}};
+  o.querySelector('.sw-go').addEventListener('click',shut);
+  document.body.appendChild(o);requestAnimationFrame(()=>o.classList.add('on'));
+  setTimeout(()=>{o.addEventListener('click',e=>{if(e.target===o)shut()})},2700);
+  try{sound&&sound('levelup')}catch(_){}try{navigator.vibrate&&navigator.vibrate(30)}catch(_){}
+  setTimeout(()=>{try{o.querySelector('.sw-go').focus({preventScroll:true})}catch(_){}},2800);
  }
  async function restore(){
   const p=store(),t=L();if(!p||busy)return;busy=true;paint();
@@ -245,5 +278,5 @@
   applyPremium();if(sheet)paint();try{entries()}catch(_){}
   if(!v)refresh();
  }
- window.DEEN_SUBSCRIBE=Object.freeze({version:'subscribe-1',ids:Object.assign({},IDS),open,close,refresh,manage,isActive:()=>native()&&cacheActive(),entitlement:()=>readCache(),forcedOff,setForcedOff});
+ window.DEEN_SUBSCRIBE=Object.freeze({version:'subscribe-1',ids:Object.assign({},IDS),open,close,refresh,manage,isActive:()=>native()&&cacheActive(),entitlement:()=>readCache(),forcedOff,setForcedOff,welcome});
 })();

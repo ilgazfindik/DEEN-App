@@ -42,3 +42,40 @@ header.app-header .stats .sub-crown{flex:0 0 auto;width:40px;min-width:40px;padd
 header.app-header .stats .sub-crown svg{width:22px!important;height:22px!important;flex:none;filter:drop-shadow(0 1px 0 rgba(0,0,0,.35))}
 header.app-header .stats .sub-crown.on{background:linear-gradient(180deg,#ffe28a,#e7a83a);color:#5a2a00;box-shadow:0 0 14px rgba(255,200,90,.55)}
 @media (max-width:370px){header.app-header:has(.sub-crown) .brand-name{display:none}header.app-header .stats .sub-crown{width:36px;min-width:36px}}
+
+/* Welcome after a purchase */
+.sub-welcome{position:fixed;inset:0;z-index:9800;display:grid;place-items:center;padding:calc(24px + env(safe-area-inset-top,0px)) 22px calc(24px + env(safe-area-inset-bottom,0px));background:radial-gradient(120% 70% at 50% 32%,#2b2270,#120e32 72%);color:#f6f2ff;text-align:center;opacity:0;transition:opacity .28s ease;overflow:hidden;font-family:inherit}
+.sub-welcome.on{opacity:1}.sub-welcome.out{opacity:0}
+.sw-rays{position:absolute;left:50%;top:30%;width:520px;height:520px;margin:-260px 0 0 -260px;border-radius:50%;background:repeating-conic-gradient(rgba(242,207,132,.16) 0 10deg,transparent 10deg 20deg);-webkit-mask:radial-gradient(circle,#000 28%,transparent 68%);mask:radial-gradient(circle,#000 28%,transparent 68%);opacity:0;animation:swRays 7s linear .1s forwards}
+@keyframes swRays{0%{opacity:0;transform:rotate(0)}15%{opacity:1}100%{opacity:.75;transform:rotate(80deg)}}
+.sw-burst{position:absolute;left:50%;top:26%;width:0;height:0}
+.sw-burst i{position:absolute;width:8px;height:12px;border-radius:2px;opacity:0;animation:swBurst 1.7s cubic-bezier(.2,.7,.3,1) forwards}
+@keyframes swBurst{0%{opacity:1;transform:translate(0,0) rotate(0)}100%{opacity:0;transform:translate(var(--x),var(--y)) rotate(var(--r))}}
+.sw-body{position:relative;max-width:360px;width:100%}
+.sw-crown{width:86px;height:86px;margin:0 auto 8px;opacity:0;animation:swDrop .9s cubic-bezier(.3,1.6,.5,1) .15s forwards}
+.sw-crown svg{width:100%;height:100%;filter:drop-shadow(0 0 16px rgba(242,207,132,.5))}
+@keyframes swDrop{0%{opacity:0;transform:translateY(-150px) scale(.6)}100%{opacity:1;transform:none}}
+.sw-title{font:800 26px/1.15 var(--ds-font,system-ui),sans-serif;letter-spacing:-.01em;margin:0 0 10px;color:#fff}
+.sw-in{opacity:0;animation:swIn .55s ease var(--d,1s) forwards}
+@keyframes swIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.sw-pet{display:flex;flex-direction:column;align-items:center}
+.sw-bubble{background:#fff;color:#16122f;font-weight:800;font-size:14px;border-radius:14px;padding:7px 12px;position:relative;margin-bottom:6px}
+.sw-bubble::after{content:"";position:absolute;left:50%;bottom:-7px;margin-left:-7px;border:7px solid transparent;border-bottom:0;border-top-color:#fff}
+.sw-petbox{position:relative;width:132px;height:132px;display:block}
+.sw-petbox img{width:100%;height:100%;object-fit:contain;animation:swHop .45s ease 2.1s 2 alternate}
+.sw-petcrown{position:absolute;left:50%;top:-10px;width:46px;height:46px;margin-left:-23px;opacity:0;animation:swPlace .8s cubic-bezier(.3,1.5,.5,1) 1.55s forwards}
+.sw-petcrown svg{width:100%;height:100%}
+@keyframes swPlace{0%{opacity:0;transform:translateY(-80px) rotate(-20deg)}100%{opacity:1;transform:rotate(-8deg)}}
+@keyframes swHop{to{transform:translateY(-12px)}}
+.sw-perks{list-style:none;margin:12px auto 0;padding:0;display:inline-flex;flex-direction:column;gap:6px;text-align:start;font-weight:800;font-size:15px}
+.sw-perks li{display:flex;gap:10px;align-items:center}
+.sw-perks b{color:#f2cf84;width:20px;text-align:center}
+.sw-go{display:block;margin:18px auto 0;min-width:180px;min-height:48px;border:0;border-radius:999px;background:linear-gradient(135deg,#f2cf84,#e2b95f);color:#16122f;font:800 16px/1 inherit;font-family:inherit;cursor:pointer}
+.sw-go:focus-visible{outline:3px solid #fff;outline-offset:3px}
+@media (prefers-reduced-motion:reduce){.sub-welcome *{animation-duration:.01s!important;animation-delay:0s!important;animation-iteration-count:1!important}}
+
+/* Lasting Premium marks */
+.deen-premium .dsp-id-text h1{color:#f2cf84!important}
+.deen-premium .dsp-id-text h1::after{content:var(--sub-prem-label,"Premium");display:inline-block;margin-inline-start:8px;vertical-align:4px;font:800 11px/1 Nunito,system-ui,sans-serif;letter-spacing:.04em;color:#3a2805;background:linear-gradient(135deg,#fbe5ae,#d9a94a);border-radius:7px;padding:4px 7px}
+.deen-premium .dsp-avatar-slot{box-shadow:0 0 0 3px #f2cf84,0 0 14px rgba(242,207,132,.45)}
+.deen-premium .dsp-avatar::before{content:"";position:absolute;z-index:2;left:50%;top:-14px;width:30px;height:30px;margin-left:-15px;transform:rotate(-10deg);background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M3.5 8.5 8 12l4-6.5 4 6.5 4.5-3.5-1.8 9.5H5.3L3.5 8.5Z' fill='%23f2cf84' stroke='%238a5d12' stroke-width='.8'/%3E%3Crect x='5.3' y='19' width='13.4' height='2.2' rx='1.1' fill='%23f2cf84'/%3E%3C/svg%3E") center/contain no-repeat;filter:drop-shadow(0 2px 3px rgba(0,0,0,.4))}
