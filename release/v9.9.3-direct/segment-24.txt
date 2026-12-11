@@ -1,3 +1,19 @@
+@keyframes v856Wrong{0%,100%{transform:translateX(0)}28%{transform:translateX(-4px)}62%{transform:translateX(4px)}}
+@keyframes v856Pop{0%{opacity:0;transform:translateY(5px) scale(.9)}25%,72%{opacity:1;transform:translateY(0) scale(1)}100%{opacity:0;transform:translateY(-4px) scale(.98)}}
+@media(max-width:390px){.v856-swipe-stage{min-height:220px}.v856-swipe-card{min-height:188px;padding:24px 18px;border-radius:24px}.v856-action{min-height:54px;border-radius:16px}}
+@media(prefers-reduced-motion:reduce){.v856-swipe-card,.v856-action,.v856-combo{animation:none!important;transition:none!important}}
+</style>
+<script id="deen-v856-true-false-runtime">
+(()=>{
+ if(window.__deenV856TrueFalse)return;window.__deenV856TrueFalse=true;
+ const VERSION='9.9.63-TRUE-FALSE-EVENT-SWIPE',BUILD='9963renderlifecycle1';
+ let rounds=0,swipes=0,taps=0,correctAnswers=0,wrongAnswers=0,autoAdvanced=0,advanceTimer=0;
+ const norm=v=>String(v??'').trim().toLocaleLowerCase('tr-TR').replace(/\s+/g,' ');
+ const truthy=v=>/^(doğru|dogru|true|evet|yes)$/.test(norm(v));
+ const falsy=v=>/^(yanlış|yanlis|false|hayır|hayir|no)$/.test(norm(v));
+ function currentQuestion(){try{return session?.questions?.[session.index]||null}catch(_){return null}}
+ function isTF(q){
+  if(!q||!Array.isArray(q.options_tr)||q.options_tr.length!==2)return false;
   let old=false;try{old=typeof shouldUseTrueFalseTemplate==='function'&&shouldUseTrueFalseTemplate(q)}catch(_){}
   if(!(old||q.type==='true_false'||q.question_type==='true_false'||q.activity_type==='true_false'))return false;
   const vals=q.options_tr.map(String);return vals.some(truthy)&&vals.some(falsy);
@@ -416,13 +432,3 @@
   const state=document.createElement('div');state.className='v860-audio-state';state.innerHTML='<span>DİNLEME DURUMU</span><b>ÖNCE SESİ DİNLE</b>';
   card.append(top,wave,state);
   const hear=document.createElement('div');hear.className='v860-hear-first';hear.textContent='SEÇENEKLER DİNLEDİKTEN SONRA AÇILIR';
-  const list=document.createElement('div');list.className='v860-list locked';
-  area.append(card,hear,list);
-  let heard=false,locked=false;
-  const setPlaying=on=>{play.classList.toggle('playing',on);wave.classList.toggle('playing',on);play.textContent=on?'Ⅱ':'▶';play.setAttribute('aria-label',on?'Ses kaydını duraklat':'Ses kaydını oynat')};
-  const unlock=()=>{if(heard)return;heard=true;list.classList.remove('locked');list.querySelectorAll('button').forEach(b=>b.disabled=false);state.classList.add('ready');state.querySelector('b').textContent='DİNLENDİ · SEÇEBİLİRSİN';hear.textContent='ŞİMDİ DOĞRU CEVABI SEÇ';try{document.dispatchEvent(new CustomEvent('deen:listen:unlocked',{detail:{version:VERSION,id:q.id||''}}))}catch(_){}};
-  if(!src){play.disabled=true;state.classList.add('error');state.querySelector('b').textContent='SES KAYDI BAĞLI DEĞİL';sub.textContent='Bu soru yayınlanmadan önce onaylı bir ses dosyası bağlanmalı.'}
-  else{
-   audio=new Audio();audio.preload='metadata';audio.src=src;
-   audio.addEventListener('playing',()=>{setPlaying(true);plays++;clearTimeout(unlockTimer);unlockTimer=setTimeout(unlock,550);try{document.dispatchEvent(new CustomEvent('deen:listen:play',{detail:{version:VERSION,id:q.id||'',plays}}))}catch(_){}});
-   audio.addEventListener('pause',()=>setPlaying(false));audio.addEventListener('ended',()=>{setPlaying(false);unlock()});

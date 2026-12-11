@@ -1,3 +1,34 @@
+        if(!q)break;
+        ctx.out.push(q);ctx.used.add(q.id);
+        ctx.typeCounts[q.activity_type]=(ctx.typeCounts[q.activity_type]||0)+1;
+        ctx.conceptCounts[q.concept_id]=(ctx.conceptCounts[q.concept_id]||0)+1;
+      }
+      return this.repairSequence(ctx.out,clean,target,{challenge:false,support:false,stretch:false});
+    }
+  };
+
+  window.DEEN_LESSON_COMPOSER=V530;
+
+  // Replace only the lesson composition strategy. Finals remain untouched.
+  chooseQuestions=function(stageId){
+    return V530.compose(stageId);
+  };
+
+  // Remember a real lesson only after the authoritative start boundary succeeds.
+  function v530RememberStartedLesson(event){
+    const id=event?.detail?.stageId;
+    const active=event?.detail?.session;
+    if(active&&active.stage?.id===id&&Array.isArray(active.questions)&&active.questions.length){
+      V530.remember(id,active.questions.map(q=>q.id));
+      active.lessonComposer={
+        version:V530.version,
+        profile:V530.profileFor(id),
+        roles:V530.slotProfiles(active.questions.length,V530.profileFor(id)).map(x=>x.role)
+      };
+      try{saveState()}catch(e){}
+    }
+  }
+  document.addEventListener('deen:lesson-started',v530RememberStartedLesson);
 
   // Upgrade Smart Review sequencing while keeping the existing UI/energy/state logic.
   startSmartReview=function(mode='smart',unit=null){
@@ -922,35 +953,3 @@
       const raw=JSON.stringify(state);
       if(raw.length>MAX_BACKUP_BYTES){
         console.warn('DEEN state is unusually large:',raw.length);
-      }
-      storageSet(LAST_GOOD_KEY,raw);
-      storageSet(PRIMARY_KEY,raw);
-      return true;
-    }catch(e){
-      console.error('DEEN save failed',e);
-      try{V570_BASE_SAVE()}catch(_){}
-      return false;
-    }
-  };
-
-  // If boot recovered a corrupt primary save from last-good, immediately heal primary storage.
-  if(state.__recoveredFromBackup){
-    delete state.__recoveredFromBackup;
-    state=migrate(state,true);
-    saveState();
-    setTimeout(()=>toast('Kayıt kurtarıldı. Son sağlam ilerleme geri yüklendi.'),50);
-  }else{
-    state=migrate(state,true);
-    saveState();
-  }
-
-  // Stronger import validation and sanitization.
-  importProgress=async function(file){
-    if(!file)return;
-    try{
-      if(Number(file.size)>MAX_BACKUP_BYTES)throw Error('Too large');
-      const text=await file.text();
-      const p=JSON.parse(text),candidate=p?.state||p;
-      if(!candidate||typeof candidate!=='object'||Array.isArray(candidate))throw Error('Invalid root');
-      if(p?.app&&p.app!=='DEEN')throw Error('Wrong app');
-      if(candidate.completed!=null&&!Array.isArray(candidate.completed))throw Error('Invalid completed');

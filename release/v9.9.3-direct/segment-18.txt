@@ -1,3 +1,39 @@
+    const total=s.questions?.length||0;
+    const pct=total?Math.round((s.correct||0)/total*100):0;
+    v633PendingResult={s,pct};
+  });
+  document.addEventListener('deen:lesson-result',()=>{
+    const pending=v633PendingResult;v633PendingResult=null;
+    if(!pending)return;
+    try{
+      const row=record(pending.s,pending.pct);
+      debrief(pending.s,row);
+      saveState();
+    }catch(e){console.warn('V6.3.3 debrief',e)}
+  });
+  document.addEventListener('deen:state-saving',()=>{
+    ensureTelemetry();
+    for(const r of Object.values(state.reviewSchedule||{})){
+      if(!r||typeof r!=='object')continue;
+      const st=Number(r.stability);r.stability=Number.isFinite(st)?Math.max(0,Math.min(60,st)):0;
+      if(!Number.isFinite(Number(r.nextReview)))r.nextReview=0;
+    }
+  });
+  window.DEEN_RETENTION_QA={
+    version:'6.3.3',
+    snapshot:id=>clone633(state.reviewSchedule?.[id]||null),
+    telemetry:()=>clone633(ensureTelemetry()),
+    intervalDays:id=>{const r=state.reviewSchedule?.[id];return r&&r.lastSeen&&r.nextReview?Math.max(0,(r.nextReview-r.lastSeen)/DAY):0}
+  };
+  ensureTelemetry();saveState();
+})();
+</script>
+
+
+
+<style id="deen-v640-adaptive-css">
+/* DEEN v6.4.1 — Adaptive Review & Mastery Engine.
+   Learning-path geometry remains v6.2.5-compatible; this layer only upgrades review/mastery UX. */
 .v640-memory-card{border:1px solid rgba(104,205,188,.28);background:radial-gradient(circle at 92% 12%,rgba(223,197,143,.10),transparent 28%),linear-gradient(180deg,rgba(10,48,55,.94),rgba(7,30,38,.96));border-radius:20px;padding:17px;margin:16px 0}
 .v640-memory-card .top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}.v640-memory-card .eyebrow{font-size:8px;letter-spacing:1.25px;color:#d8c486;font-weight:950}.v640-memory-card h2{font-size:23px;margin:5px 0 7px;line-height:1.15}.v640-memory-card p{font-size:12px;line-height:1.5;color:#b9cfd0;margin:0}
 .v640-plan-count{min-width:66px;height:66px;border-radius:20px;border:1px solid rgba(111,226,203,.27);background:rgba(8,43,49,.78);display:grid;place-items:center;text-align:center}.v640-plan-count b{display:block;font-size:24px;line-height:1;color:#83e6d0}.v640-plan-count small{display:block;font-size:7px;color:#9eb4b8;letter-spacing:.7px;margin-top:4px}
@@ -431,17 +467,3 @@
     version:VERSION,stateVersion:STATE_VERSION,status:(date=day())=>clone650(status(date)),steps:(date=day())=>clone650(steps(status(date))),next:(date=day())=>clone650(nextAction(status(date))),evaluate:(date=day(),notify=false)=>clone650(evaluate(date,notify)),progressionKeys:(date=day())=>[...progressionKeys(date)],reviewSessions:(date=day())=>reviewSessions(date).length,html:()=>journeyHtml()
   };
   window.DEEN_DAILY_JOURNEY_QA={
-    version:VERSION,stateVersion:STATE_VERSION,snapshot:(date=day())=>({status:clone650(status(date)),steps:clone650(steps(status(date))),next:clone650(nextAction(status(date))),record:clone650(rec(date))}),sameLessonFarmSafe:(date=day())=>progressionKeys(date).length<=todayHistory(date).filter(h=>!h.review).length
-  };
-  ensureJourney();try{saveState()}catch(e){}setTimeout(()=>{try{updateUI();returnCard()}catch(e){console.warn('V6.5.1 init',e)}},90);
-})();
-</script>
-
-
-<style id="deen-v660-economy-css">
-/* DEEN v6.6.0 — consolidated Daily Journey / Quest / Streak / Chest economy */
-.v660-economy-strip{margin-top:10px;display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.v660-economy-chip{min-width:0;border:1px solid rgba(92,145,152,.32);border-radius:15px;padding:9px 10px;background:linear-gradient(180deg,rgba(6,35,44,.78),rgba(5,26,35,.9));display:flex;align-items:center;gap:8px}
-.v660-economy-chip.ready{border-color:rgba(238,199,104,.54);background:radial-gradient(circle at 88% 12%,rgba(255,218,119,.12),transparent 30%),linear-gradient(180deg,rgba(49,39,19,.86),rgba(15,29,32,.92));cursor:pointer}
-.v660-economy-icon{width:29px;height:29px;flex:0 0 auto;border-radius:9px;display:grid;place-items:center;background:rgba(7,47,53,.82);border:1px solid rgba(105,212,190,.22);font-size:14px}
-.v660-economy-chip.ready .v660-economy-icon{background:rgba(76,53,17,.82);border-color:rgba(255,216,119,.32)}

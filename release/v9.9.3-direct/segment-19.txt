@@ -1,3 +1,17 @@
+    version:VERSION,stateVersion:STATE_VERSION,snapshot:(date=day())=>({status:clone650(status(date)),steps:clone650(steps(status(date))),next:clone650(nextAction(status(date))),record:clone650(rec(date))}),sameLessonFarmSafe:(date=day())=>progressionKeys(date).length<=todayHistory(date).filter(h=>!h.review).length
+  };
+  ensureJourney();try{saveState()}catch(e){}setTimeout(()=>{try{updateUI();returnCard()}catch(e){console.warn('V6.5.1 init',e)}},90);
+})();
+</script>
+
+
+<style id="deen-v660-economy-css">
+/* DEEN v6.6.0 — consolidated Daily Journey / Quest / Streak / Chest economy */
+.v660-economy-strip{margin-top:10px;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.v660-economy-chip{min-width:0;border:1px solid rgba(92,145,152,.32);border-radius:15px;padding:9px 10px;background:linear-gradient(180deg,rgba(6,35,44,.78),rgba(5,26,35,.9));display:flex;align-items:center;gap:8px}
+.v660-economy-chip.ready{border-color:rgba(238,199,104,.54);background:radial-gradient(circle at 88% 12%,rgba(255,218,119,.12),transparent 30%),linear-gradient(180deg,rgba(49,39,19,.86),rgba(15,29,32,.92));cursor:pointer}
+.v660-economy-icon{width:29px;height:29px;flex:0 0 auto;border-radius:9px;display:grid;place-items:center;background:rgba(7,47,53,.82);border:1px solid rgba(105,212,190,.22);font-size:14px}
+.v660-economy-chip.ready .v660-economy-icon{background:rgba(76,53,17,.82);border-color:rgba(255,216,119,.32)}
 .v660-economy-chip b{display:block;font-size:9.5px;color:#eef5f4;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .v660-economy-chip small{display:block;font-size:7.5px;color:#8faab0;margin-top:3px;line-height:1.2}
 .v660-quest{position:relative;border:1px solid rgba(65,108,121,.42);border-radius:18px;padding:12px 13px;margin-top:9px;background:linear-gradient(180deg,rgba(7,34,43,.93),rgba(5,25,33,.96))}
@@ -242,7 +256,3 @@
   document.addEventListener('deen:ceremony-opened',event=>{
     const e=event?.detail?.event;
     if(e?.type==='unit_complete'||e?.type==='section_complete')setTimeout(()=>{const d=document.querySelector('dialog.v623-ceremony[open]');if(!d)return;d.classList.add('v670-grand');const k=d.querySelector('.v623-kicker');if(k)k.dataset.v670Tier=e.type==='section_complete'?'USTALIK SANDIĞI':'BÜYÜK SANDIK';const note=d.querySelector('.v623-stage-note');if(note&&!/SIRADAKİ HEDEF/i.test(note.textContent||'')){const html=note.innerHTML.replace(/<b>Sıradaki adım:<\/b>/i,'<b>SIRADAKİ HEDEF:</b>');note.innerHTML=html}},0);
-  });
-  document.addEventListener('deen:profile-rendered',()=>{try{const f=document.querySelector('#profileScreenBody .v5-footer-note');if(f)f.innerHTML='DEEN 6.7.0 · Reward Presentation<br>XP ve Pırıltı yalnız öğrenme sistemini oyunlaştırır; ibadet puanlanmaz.'}catch(e){}});
-  window.DEEN_REWARD_PRESENTATION={version:VERSION,openDaily:()=>openReward('daily'),openWeekly:()=>openReward('weekly'),nextTarget:(kind='daily')=>nextTarget(kind),status:()=>({daily:safe(status().dailyChest),weekly:safe(status().weeklyChest),lastReveal:state.rewardPresentationMeta?.lastReveal||null})};
-  window.DEEN_REWARD_PRESENTATION_QA={version:VERSION,dialogState:()=>{const d=document.querySelector('dialog.v670-reward[open]');return d?{open:true,opened:d.querySelector('.v670-card')?.classList.contains('opened'),tier:d.querySelector('.v670-tier')?.textContent,title:d.querySelector('h2')?.textContent,loot:[...d.querySelectorAll('.v670-loot-item')].map(x=>x.textContent.trim()),next:d.querySelector('.v670-next b')?.textContent}: {open:false}},grandState:()=>{const d=document.querySelector('dialog.v623-ceremony[open]');return d?{open:true,unified:d.classList.contains('v670-grand'),tier:d.querySelector('.v623-kicker')?.dataset?.v670Tier||null,metric:d.querySelector('.v623-metric strong')?.textContent}: {open:false}}};

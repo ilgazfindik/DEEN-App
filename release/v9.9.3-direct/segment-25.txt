@@ -1,3 +1,13 @@
+  const list=document.createElement('div');list.className='v860-list locked';
+  area.append(card,hear,list);
+  let heard=false,locked=false;
+  const setPlaying=on=>{play.classList.toggle('playing',on);wave.classList.toggle('playing',on);play.textContent=on?'Ⅱ':'▶';play.setAttribute('aria-label',on?'Ses kaydını duraklat':'Ses kaydını oynat')};
+  const unlock=()=>{if(heard)return;heard=true;list.classList.remove('locked');list.querySelectorAll('button').forEach(b=>b.disabled=false);state.classList.add('ready');state.querySelector('b').textContent='DİNLENDİ · SEÇEBİLİRSİN';hear.textContent='ŞİMDİ DOĞRU CEVABI SEÇ';try{document.dispatchEvent(new CustomEvent('deen:listen:unlocked',{detail:{version:VERSION,id:q.id||''}}))}catch(_){}};
+  if(!src){play.disabled=true;state.classList.add('error');state.querySelector('b').textContent='SES KAYDI BAĞLI DEĞİL';sub.textContent='Bu soru yayınlanmadan önce onaylı bir ses dosyası bağlanmalı.'}
+  else{
+   audio=new Audio();audio.preload='metadata';audio.src=src;
+   audio.addEventListener('playing',()=>{setPlaying(true);plays++;clearTimeout(unlockTimer);unlockTimer=setTimeout(unlock,550);try{document.dispatchEvent(new CustomEvent('deen:listen:play',{detail:{version:VERSION,id:q.id||'',plays}}))}catch(_){}});
+   audio.addEventListener('pause',()=>setPlaying(false));audio.addEventListener('ended',()=>{setPlaying(false);unlock()});
    audio.addEventListener('error',()=>{setPlaying(false);play.disabled=true;state.classList.add('error');state.querySelector('b').textContent='SES YÜKLENEMEDİ';sub.textContent='Ses kaynağını kontrol et.'});
    play.onclick=async()=>{if(!audio)return;if(!audio.paused){audio.pause();return}try{await audio.play()}catch(err){state.classList.add('error');state.querySelector('b').textContent='OYNATMA BAŞLATILAMADI';console.error('DEEN listen audio',err)}};
   }
@@ -459,22 +469,3 @@
     'İman, ibadet ve ahlak ilişki kurabilen alanlardır.',
     'İman yalnızca sözden ibarettir.',
     'İbadet sadece başkalarının gördüğü davranışlardır.',
-    'Ahlakın inançla hiçbir ilişkisi yoktur.'
-   ],
-   correct_answer:'İman, ibadet ve ahlak ilişki kurabilen alanlardır.',
-   explanation_tr:'Bölümde bu üç alan eşitlenmeden, aralarındaki bağın fark edilmesi hedefleniyor.',
-   source_reference:'DEEN U01-S06 mevcut içerik',source_evidence_note:'U01-S06-004 ve U01-S06-006 içindeki aynı kazanımı büyük kart seçimiyle yeniden ölçer.',source_urls:[],
-   terminology_note:'Mevcut ünite anlatımını yeniden ifade eder; yeni hüküm eklemez.'
-  },
-  {
-   id:'DEEN-U01-S06-015',stage_id:TARGET,unit_id:'U01',type:'match',question_type:'match',activity_type:'matching',difficulty:2,
-   topic:'Temel rehberlik kavramları',concept_id:'u01-s06-guidance-basics',
-   question_tr:'Kavramları bu ünitedeki rollerine göre eşleştir.',
-   pairs:[
-    {left:'Kur’an',right:'Temel rehber'},
-    {left:'Hz. Muhammed',right:'Peygamber ve örnek rehber'},
-    {left:'İbadet',right:'Kulluk davranışları'},
-    {left:'Ahlak',right:'Davranış ve tutumlar'}
-   ],
-   explanation_tr:'Bu eşleştirme, bölüm boyunca tekrar edilen Kur’an, peygamber, ibadet ve ahlak kavramlarını birlikte hatırlatır.',
-   source_reference:'DEEN U01 mevcut kavram çerçevesi',source_evidence_note:'U01-S06-007, U01-S06-009, U01-S06-011 ve önceki U01 aşamalarındaki mevcut kavram açıklamalarını eşleştirme biçiminde toplar.',source_urls:[],

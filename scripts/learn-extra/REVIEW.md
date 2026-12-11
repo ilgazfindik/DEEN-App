@@ -471,7 +471,7 @@ Kaynak: Diyanet İşleri Başkanlığı ilmihali ve Din İşleri Yüksek Kurulu 
 - Açıklama: Lokman 31/13’te Hz. Lokman oğluna Allah’a ortak koşmamasını öğütler ve şirkin büyük bir zulüm olduğunu bildirir.
 
 **DEEN-U02-S05-X004** · İman Hayata Nasıl Yansır? · multiple_choice
-- Soru: Hz. Lokman’ın oğluna Allah’a ortak koşmamasını öğütlediği âyet hangi surededir?
+- Soru: Hz. Lokman’ın oğluna Allah’a ortak koşmamasını öğütlediği âyet hangi suredir?
 - Seçenekler: Kehf | Meryem | Yûsuf | Lokman
 - Doğru cevap: Lokman
 - Açıklama: Lokman Suresi’nin 13. âyetinde bu öğüt yer alır.
@@ -1158,8 +1158,8 @@ Kaynak: Diyanet İşleri Başkanlığı ilmihali ve Din İşleri Yüksek Kurulu 
 
 **DEEN-U04-S05-X008** · Hangisi Hangi Şart? · multiple_choice
 - Soru: Hanefî mezhebinde umre hangi hükme sahiptir?
-- Seçenekler: Vaciptir | Farzdır | Sünnet-i müekkeded | Haramdır
-- Doğru cevap: Sünnet-i müekkeded
+- Seçenekler: Vaciptir | Farzdır | Sünnet-i müekkede | Haramdır
+- Doğru cevap: Sünnet-i müekkede
 - Açıklama: Hanefîlere göre umre sünnet-i müekkededir; hac ise farzdır.
 
 **DEEN-U04-S06-X004** · Akıllı Tekrar · multiple_choice
@@ -1618,8 +1618,8 @@ Kaynak: Diyanet İşleri Başkanlığı ilmihali ve Din İşleri Yüksek Kurulu 
 
 **DEEN-U06-S01-X005** · Melekler Kimdir? · multiple_choice
 - Soru: Müddessir Suresi’ne göre cehennemin bekçileri kaç melektir?
-- Seçenekler: Onbir | Ondokuz | Kırk | Yedi
-- Doğru cevap: Ondokuz
+- Seçenekler: Onbir | On dokuz | Kırk | Yedi
+- Doğru cevap: On dokuz
 - Açıklama: Müddessir 30’da cehennem üzerinde ondokuz meleğin görevli olduğu bildirilir.
 
 **DEEN-U06-S02-X004** · Meleklerin Özellikleri · multiple_choice
@@ -1925,13 +1925,13 @@ Kaynak: Diyanet İşleri Başkanlığı ilmihali ve Din İşleri Yüksek Kurulu 
 - Açıklama: Mekkî sureler, çoğunlukla hicretten önce inen surelerdir.
 
 **DEEN-U07-S02-X003** · Tevrat, İncil, Zebur ve Sahifeler · multiple_choice
-- Soru: Aşağıdakilerden hangisi Medenî bir surededir?
+- Soru: Aşağıdakilerden hangisi Medenî bir suredir?
 - Seçenekler: Alak Suresi | Kureyş Suresi | Fil Suresi | Bakara Suresi
 - Doğru cevap: Bakara Suresi
 - Açıklama: Bakara Suresi Medine döneminde inmiştir.
 
 **DEEN-U07-S02-X004** · Tevrat, İncil, Zebur ve Sahifeler · multiple_choice
-- Soru: Aşağıdakilerden hangisi Mekkî bir surededir?
+- Soru: Aşağıdakilerden hangisi Mekkî bir suredir?
 - Seçenekler: Bakara Suresi | Nisâ Suresi | Alak Suresi | Mâide Suresi
 - Doğru cevap: Alak Suresi
 - Açıklama: Alak Suresi, ilk vahyin geldiği Mekkî bir suredir.
@@ -1955,7 +1955,7 @@ Kaynak: Diyanet İşleri Başkanlığı ilmihali ve Din İşleri Yüksek Kurulu 
 - Açıklama: Hz. Osman, kıraat ihtilaflarını önlemek ve birliği sağlamak için nüshalar çoğalttırdı (TDV).
 
 **DEEN-U07-S03-X005** · Kur'an'ın Konumu · multiple_choice
-- Soru: Hz. Osman’un çoğalttırdığı mushafların bir kısmı hangi şehirlere gönderilmiştir?
+- Soru: Hz. Osman’ın çoğalttırdığı mushafların bir kısmı hangi şehirlere gönderilmiştir?
 - Seçenekler: Yalnızca Kudüs’e | Hiçbir şehre | Mekke, Kûfe, Basra ve Dımaşk gibi merkezlere | Sadece Hind’e
 - Doğru cevap: Mekke, Kûfe, Basra ve Dımaşk gibi merkezlere
 - Açıklama: TDV’ye göre nüshalardan biri Medine’de kalmış, diğerleri Mekke, Kûfe, Basra ve Dımaşk gibi merkezlere gönderilmiştir.
@@ -2185,10 +2185,10 @@ Kaynak: Diyanet İşleri Başkanlığı ilmihali ve Din İşleri Yüksek Kurulu 
 - Açıklama: Yusuf’un kıssası Yusuf Suresi’nde ayrıntılı anlatılır.
 
 **DEEN-U08-S04-X002** · Ortak Çağrı ve İman Birliği · multiple_choice
-- Soru: Hz. Yunus’un balık kıssası Yusuf Suresi dışında hangi surede de anılır?
+- Soru: Hz. Yunus’un balığın karnındaki duası hangi surede geçer?
 - Seçenekler: Kevser | Nas | Enbiyâ | Fil
 - Doğru cevap: Enbiyâ
-- Açıklama: Hz. Yunus’un kıssası Enbiyâ Suresi’nde de anılır (87).
+- Açıklama: Hz. Yunus’un balığın karnındaki duası Enbiyâ Suresi’nde geçer (21:87).
 
 **DEEN-U08-S04-X003** · Ortak Çağrı ve İman Birliği · multiple_choice
 - Soru: Peygamberlerin gönderilmesinin temel amacı nedir?
@@ -2353,10 +2353,10 @@ Kaynak: Diyanet İşleri Başkanlığı ilmihali ve Din İşleri Yüksek Kurulu 
 - Açıklama: Âl-i İmrân 49’da Îsâ’nın mucizeleri “Allah’ın izniyle” gerçekleşir.
 
 **DEEN-U08-S03-X010** · Tebliğ, Müjde ve Uyarı · multiple_choice
-- Soru: Hz. Salih’ın kavmine gösterdiği mucize hangisidir?
+- Soru: Hz. Salih’in kavmine gösterdiği mucize hangisidir?
 - Seçenekler: Mucizevî bir deve | Gökten inen sofra | Yağmur | Denizin yarılması
 - Doğru cevap: Mucizevî bir deve
-- Açıklama: Hz. Salih’ın kavmine Allah’ın devesi mucize olarak gösterilmiştir.
+- Açıklama: Hz. Salih’in kavmine Allah’ın devesi mucize olarak gösterilmiştir.
 
 **DEEN-U08-S04-X004** · Ortak Çağrı ve İman Birliği · multiple_choice
 - Soru: Hz. Dâvûd’un genç yaşta karşılaştığı ve yendiği düşman komutan kimdir?
@@ -3025,7 +3025,7 @@ Kaynak: Diyanet İşleri Başkanlığı ilmihali ve Din İşleri Yüksek Kurulu 
 ## U11 — ibadet_bilinci (69 soru)
 
 **DEEN-U11-S01-X001** · İbadet Nedir? · multiple_choice
-- Soru: “Ben cinleri ve insanları ancak bana kulluk etsinler diye yarattım” âyeti hangi surededir?
+- Soru: “Ben cinleri ve insanları ancak bana kulluk etsinler diye yarattım” âyeti hangi suredir?
 - Seçenekler: Zâriyât (51:56) | Fil (105:1) | İhlâs (112:1) | Kevser (108:1)
 - Doğru cevap: Zâriyât (51:56)
 - Açıklama: Zâriyât 51:56, insanın yaratılış gayesinin Allah’a kulluk olduğunu bildirir.
@@ -3440,7 +3440,7 @@ Kaynak: Diyanet İşleri Başkanlığı ilmihali ve Din İşleri Yüksek Kurulu 
 - Açıklama: Müslim’de geçen hadis temizliğin imandaki yerini vurgular.
 
 **DEEN-U12-S01-X002** · Temizlik ve Taharet · multiple_choice
-- Soru: “Allah, çokça tövbe edenleri ve temizlenenleri sever” âyeti hangi surededir?
+- Soru: “Allah, çokça tövbe edenleri ve temizlenenleri sever” âyeti hangi suredir?
 - Seçenekler: Bakara (2:222) | İhlâs (112:1) | Asr (103:1) | Nas (114:1)
 - Doğru cevap: Bakara (2:222)
 - Açıklama: Bakara 2:222 tövbe edenleri ve temizlenenleri sevdiğini bildirir.
@@ -3476,7 +3476,7 @@ Kaynak: Diyanet İşleri Başkanlığı ilmihali ve Din İşleri Yüksek Kurulu 
 - Açıklama: Hadise göre denizin suyu temizdir ve temizleyicidir (Ebû Dâvûd, Tirmizî).
 
 **DEEN-U12-S02-X001** · Abdestin Temeli · multiple_choice
-- Soru: Abdestin nasıl alınacağını bildiren âyet (5:6) hangi surededir?
+- Soru: Abdestin nasıl alınacağını bildiren âyet (5:6) hangi suredir?
 - Seçenekler: Mâide | Bakara | Kevser | Fâtiha
 - Doğru cevap: Mâide
 - Açıklama: Mâide 5:6 abdestin farzlarını bildirir; aynı âyette gusül ve teyemmüm de geçer.
@@ -4049,7 +4049,7 @@ Kaynak: Diyanet İşleri Başkanlığı ilmihali ve Din İşleri Yüksek Kurulu 
 - Açıklama: Buhârî ve Müslim’deki hadise göre cemaatle namaz, tek başına kılınan namazdan 27 derece üstündür.
 
 **DEEN-U13-S06-X003** · Akıllı Tekrar · speed_review
-- Soru: Hızlı tekrar: “Namazı kılın, zekâtı verin, rükû edenlerle beraber rükû edin” ayeti hangi surededir?
+- Soru: Hızlı tekrar: “Namazı kılın, zekâtı verin, rükû edenlerle beraber rükû edin” ayeti hangi suredir?
 - Seçenekler: Kevser | Bakara | İhlâs | Fâtiha
 - Doğru cevap: Bakara
 - Açıklama: Bakara 2:43 namazı, zekâtı ve cemaatle rükûyu emreder.
@@ -10836,8 +10836,8 @@ Kaynak: Diyanet İşleri Başkanlığı ilmihali ve Din İşleri Yüksek Kurulu 
 
 **DEEN-U25-S05-X004** · Bayramlar ve Özel Oruçlar · multiple_choice
 - Soru: Bayram günlerinde oruç tutmak hakkında hüküm nedir?
-- Seçenekler: Bayramda iki gün oruç gerekir | Bayramın ilk günü oruç tutmak yasaktır | Bayramda oruç farzdır | Bayram orucu Ramazan’dan sevaplıdır
-- Doğru cevap: Bayramın ilk günü oruç tutmak yasaktır
+- Seçenekler: Bayramda iki gün oruç gerekir | Ramazan Bayramı’nın 1. günü ve Kurban Bayramı’nın 4 günü oruç tutulmaz | Bayramda oruç farzdır | Bayram orucu Ramazan’dan sevaplıdır
+- Doğru cevap: Ramazan Bayramı’nın 1. günü ve Kurban Bayramı’nın 4 günü oruç tutulmaz
 - Açıklama: Hz. Peygamber iki bayram gününde oruç tutmayı yasakladı (Buhârî).
 
 **DEEN-U25-S05-X005** · Bayramlar ve Özel Oruçlar · multiple_choice
@@ -13399,7 +13399,7 @@ Kaynak: Diyanet İşleri Başkanlığı ilmihali ve Din İşleri Yüksek Kurulu 
 - Açıklama: Günün her anında Allah anılır.
 
 **DEEN-U29-S07-X013** · Ünite Challenge · scenario
-- Soru: Kardeşin sana kızdırdı ve ona beddua etmek istiyorsun. Ne yaparsın?
+- Soru: Kardeşin seni kızdırdı ve ona beddua etmek istiyorsun. Ne yaparsın?
 - Seçenekler: Herkese onu kötülerim | Ağır bir beddua ederim | Ona da beddua etmesini söylerim | Sakinleşip onun ve kendim için hayır duası ederim
 - Doğru cevap: Sakinleşip onun ve kendim için hayır duası ederim
 - Açıklama: Hz. Peygamber kişinin yakınlarına beddua etmesini yasakladı (Müslim).
@@ -13931,7 +13931,7 @@ Kaynak: Diyanet İşleri Başkanlığı ilmihali ve Din İşleri Yüksek Kurulu 
 - Açıklama: Zümer 39:53: Allah’ın rahmetinden ümit kesmeyin.
 
 **DEEN-U30-S07-X003** · Ünite Challenge · multiple_choice
-- Soru: Âyetü’l-kürsî hangi surededir?
+- Soru: Âyetü’l-kürsî hangi suredir?
 - Seçenekler: Âl-i İmrân | Bakara | Nisâ | Mâide
 - Doğru cevap: Bakara
 - Açıklama: Bakara 2:255.

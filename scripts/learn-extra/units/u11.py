@@ -3,7 +3,7 @@ SLUG = 'ibadet_bilinci'
 TITLES = {1: 'İbadet Nedir?', 2: 'Niyet ve İhlas', 3: 'Kavramları Eşleştir', 4: 'İbadetin Hayata Etkisi', 5: 'Bildiklerini Kullan', 6: 'Akıllı Tekrar', 7: 'Ünite Challenge'}
 
 Q = [
- ('mc', 1, 'zariyat', 'Yaratılışın gayesi', 'm', '“Ben cinleri ve insanları ancak bana kulluk etsinler diye yarattım” âyeti hangi surededir?', 'Zâriyât (51:56)', ['Kevser (108:1)', 'İhlâs (112:1)', 'Fil (105:1)'], 'Zâriyât 51:56, insanın yaratılış gayesinin Allah’a kulluk olduğunu bildirir.'),
+ ('mc', 1, 'zariyat', 'Yaratılışın gayesi', 'm', '“Ben cinleri ve insanları ancak bana kulluk etsinler diye yarattım” âyeti hangi suredir?', 'Zâriyât (51:56)', ['Kevser (108:1)', 'İhlâs (112:1)', 'Fil (105:1)'], 'Zâriyât 51:56, insanın yaratılış gayesinin Allah’a kulluk olduğunu bildirir.'),
  ('mc', 1, 'beser_sart', 'İslam’ın şartları', 'e', 'İslam’ın şartları kaç tanedir?', 'Beş', ['Üç', 'Yedi', 'On'], 'İslam’ın şartları: kelime-i şehadet, namaz, zekât, oruç ve gücü yetenlere hac.'),
  ('fb', 1, 'hac_omur', 'Hac', 'm', 'Hac, gücü yetene ömründe ___ kez farzdır.', 'bir', ['iki', 'üç', 'her yıl'], 'Sağlığı ve malı yeten Müslümana hac ömründe bir kez farzdır.'),
  ('mc', 1, 'ibadet_tanim', 'İbadetin tanımı', 'e', 'Aşağıdakilerden hangisi ibadetin tanımına en uygundur?', 'Allah’ın rızasını gözeterek O’nun emirlerini yerine getirmek', ['Yalnızca kalabalık içinde dua etmek', 'Sadece insanlara yardım etmek', 'Yalnızca bayramlarda yapılan ritüeller'], 'İbadet, Allah’a kulluk bilinciyle O’nun emirlerini yerine getirip yasaklarından kaçınmaktır.'),

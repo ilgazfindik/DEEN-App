@@ -10,7 +10,7 @@ Q = [
   ['Bir sahabenin görüşüdür', 'Bir ilmihal yazarının sözüdür', 'Kur’an’da geçen bir âyettir'],
   'Müslim’de geçen hadis temizliğin imandaki yerini vurgular.'),
  ('mc', 1, 'bakara_222', 'Temizlenenleri sevmesi', 'm',
-  '“Allah, çokça tövbe edenleri ve temizlenenleri sever” âyeti hangi surededir?', 'Bakara (2:222)',
+  '“Allah, çokça tövbe edenleri ve temizlenenleri sever” âyeti hangi suredir?', 'Bakara (2:222)',
   ['İhlâs (112:1)', 'Nas (114:1)', 'Asr (103:1)'],
   'Bakara 2:222 tövbe edenleri ve temizlenenleri sevdiğini bildirir.'),
  ('fb', 1, 'kucuk_hades', 'Küçük hades', 'm',
@@ -32,7 +32,7 @@ Q = [
   'Hadise göre denizin suyu temizdir ve temizleyicidir (Ebû Dâvûd, Tirmizî).'),
  # --- 2. Abdestin Temeli
  ('mc', 2, 'maide_6', 'Abdest ayeti', 'm',
-  'Abdestin nasıl alınacağını bildiren âyet (5:6) hangi surededir?', 'Mâide', ['Bakara', 'Fâtiha', 'Kevser'],
+  'Abdestin nasıl alınacağını bildiren âyet (5:6) hangi suredir?', 'Mâide', ['Bakara', 'Fâtiha', 'Kevser'],
   'Mâide 5:6 abdestin farzlarını bildirir; aynı âyette gusül ve teyemmüm de geçer.'),
  ('tf', 2, 'besmele_abdest', 'Besmele', 'e', 'Hanefî mezhebine göre abdeste besmele çekerek başlamak sünnettir.', True, 'Abdeste “Bismillâh” diyerek başlamak Hanefî, Şâfiî ve Mâlikîlere göre sünnettir; Hanbelîlere göre ise gerekli (vacip) kabul edilir.'),
  ('mc', 2, 'misvak', 'Misvak', 'm',

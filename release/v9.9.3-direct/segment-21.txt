@@ -1,3 +1,7 @@
+ function setMode(mode,q){const f=document.querySelector('.question-frame');if(f)f.dataset.v710Mode=mode;const meta=document.getElementById('qMeta'),type=document.getElementById('qType');const labels={drag_match:['SÜRÜKLE & EŞLEŞTİR','Bir kavramı açıklamasının üzerine sürükle. Dokunarak eşleştirme de çalışır.'],word_builder:['KELİME BLOKLARI','Parçaları doğru sıraya kur. İstersen dokun, istersen sürükle.'],bug_hunt:['HATA AVI','Şüpheli ifadeyi incele ve hatayı açıklayan ipucuna dokun.'],branch_scenario:['KARAR ANI','Durumu oku, bir yol seç ve kararını kilitle.'],listen_pick:['DİNLE & SEÇ','Yalnız doğrulanmış kaydı dinleyip doğru kartı seç.'],word_choice:['KELİME SEÇ','Eksik parçayı kelime bankasından tamamla.'],rapid_recall:['HIZLI HATIRLAMA','Daha önce gördüğün bilgiyi hızlıca çağır. Süre dolsa da cevaplayabilirsin.'],binary:['HIZLI KONTROL','İki seçenekten birini seç.'],choice_cards:['CEVAP KARTLARI','Harf ezberleme yok; doğrudan anlamı olan kartı seç.'],typed_recall:['AKTİF HATIRLAMA','Cevabı seçenek görmeden kendin üret.']};if(labels[mode]){if(meta)meta.textContent=labels[mode][0];if(type)type.textContent=labels[mode][1]}
+   ensure710();state.interactionEngine.renders++;state.interactionEngine.byMode[mode]=(Number(state.interactionEngine.byMode[mode])||0)+1;state.interactionEngine.last={mode,questionId:q?.id||null,at:Date.now()};
+ }
+ function disableAll(root){root.querySelectorAll('button,input').forEach(x=>x.disabled=true)}
  function finishChoice(root,q,value,button){if(document.getElementById('feedback')?.classList.contains('show'))return;const ok=normalize(value)===normalize(q.correct_answer);root.querySelectorAll('[data-value]').forEach(el=>{if(normalize(el.dataset.value)===normalize(q.correct_answer))el.classList.add('correct');else if(el===button&&!ok)el.classList.add('wrong')});disableAll(root);completeQuestion(ok,q)}
  function actionButton(label='Kontrol Et'){const b=document.createElement('button');b.type='button';b.className='template-action';b.textContent=label;return b}
  function renderWordChoice(q,area){const pill=document.createElement('div');pill.className='v710-type-pill';pill.textContent=q.activity_type==='next_word'?'Cümleyi tamamla':'Kelime bankası';const bank=document.createElement('div');bank.className='v710-word-bank';let sel=null;renderedOptions(q).forEach(opt=>{const b=document.createElement('button');b.type='button';b.className='v710-word-chip';b.dataset.value=opt;b.textContent=opt;b.onclick=()=>{if(b.disabled)return;bank.querySelectorAll('button').forEach(x=>x.classList.remove('selected'));b.classList.add('selected');sel=b;cta.disabled=false};bank.append(b)});const cta=actionButton();cta.disabled=true;cta.onclick=()=>sel&&finishChoice(bank,q,sel.dataset.value,sel);area.append(pill,bank,cta)}
@@ -288,15 +292,3 @@ html.v5-reduce .v711-streak-main,html.v5-reduce .v711-currency,html.v5-reduce .v
 .v730-playful.v730-correct .v730-avatar{animation:v730yay .44s cubic-bezier(.2,.8,.3,1.25)}
 .v730-playful.v730-wrong .v730-avatar{animation:v730think .4s ease}
 .v730-playful.v730-correct .v730-bubble{border-color:rgba(110,232,188,.56);background:linear-gradient(180deg,rgba(25,87,70,.96),rgba(16,58,51,.98))}
-.v730-playful.v730-wrong .v730-bubble{border-color:rgba(231,189,112,.46);background:linear-gradient(180deg,rgba(74,59,36,.96),rgba(49,44,33,.98))}
-@keyframes v730yay{0%{transform:translateY(0) rotate(0)}45%{transform:translateY(-7px) rotate(-2deg)}100%{transform:translateY(0) rotate(0)}}
-@keyframes v730think{0%,100%{transform:rotate(0)}35%{transform:rotate(-2.5deg)}70%{transform:rotate(2.5deg)}}
-@media(max-width:390px){.v730-presenter{grid-template-columns:66px minmax(0,1fr);gap:8px}.v730-avatar-wrap{height:76px}.v730-avatar{width:64px;height:72px}.v730-bubble{min-height:60px;padding:9px 10px}.v730-line{font-size:10.5px}.question-frame.v730-playful #questionText{font-size:18px!important}.question-frame.v730-playful .option-label,.question-frame.v730-playful .v710-decision,.question-frame.v730-playful .v710-clue{font-size:11px!important}}
-html.v5-reduce .v730-playful .v730-avatar,html.v625-motion-off .v730-playful .v730-avatar{animation:none!important;transition:none!important}
-@media(prefers-reduced-motion:reduce){.v730-playful .v730-avatar{animation:none!important;transition:none!important}}
-</style>
-<script id="deen-v730-playful-learning-js">
-(()=>{
- if(window.__deenV730Applied)return;window.__deenV730Applied=true;
- const VERSION='7.3.0',PILOT='U01';
- window.DEEN_PLAYFUL_LEARNING_VERSION=VERSION;window.DEEN_RELEASE_VERSION=VERSION;document.title='DEEN v7.3 — Playful Learning';
