@@ -67,7 +67,10 @@
  // so the free experience and the paywall can be tried at once. The Apple subscription itself is not touched.
  const OFF='deen_admin_premium_off';
  const forcedOff=()=>{try{return !!window.__DEEN_DEV_MODE__&&localStorage.getItem(OFF)==='1'}catch(_){return false}};
- const cacheActive=()=>{if(forcedOff())return false;const c=readCache();return !!(c&&c.active&&(!c.expires||c.expires>Date.now()))};
+ // The cached answer is only a stand-in until the App Store answers again: one without an end date counts for 3 days
+ // after it was checked (a hand-made {active:true} never counts), one with an end date until then.
+ const cacheActive=()=>{if(forcedOff())return false;const c=readCache();if(!c||c.active!==true)return false;const now=Date.now(),at=Number(c.checkedAt)||0;
+  if(Number(c.expires)>0)return c.expires>now;return at>0&&at<=now+60000&&now-at<3*864e5};
  const entitlement={source:'app-store',get active(){return native()&&cacheActive()},get info(){return readCache()}};
  // In the iPhone app the App Store decides; on the web the developer preview keeps its own local trial object.
  if(native()||!window.DEEN_PREMIUM_ENTITLEMENT)window.DEEN_PREMIUM_ENTITLEMENT=entitlement;

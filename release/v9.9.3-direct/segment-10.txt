@@ -1,3 +1,19 @@
+       document.querySelectorAll('#lesson .v1040-fill-slot.drag-over').forEach(x=>{
+         if(x!==target)x.classList.remove('drag-over');
+       });
+       target?.classList.add('drag-over');
+     };
+
+     const end=ev=>{
+       if(ev.pointerId!==e.pointerId)return;
+       button.releasePointerCapture?.(e.pointerId);
+       button.removeEventListener('pointermove',move);
+       button.removeEventListener('pointerup',end);
+       button.removeEventListener('pointercancel',cancel);
+
+       let target=null;
+       if(active)target=document.elementFromPoint(ev.clientX,ev.clientY)?.closest?.('.v1040-fill-slot');
+       removePointerGhost();
        button.classList.remove('dragging');
 
        if(active&&target){

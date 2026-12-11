@@ -11,7 +11,10 @@
  // Not 'deen_admin_unlock_all': the production guard purges that name, and resets the Learn path's preview switch and
  // the premium flag on every load for about 6.5 s, so the mode is applied again after it has finished.
  const KEY='deen_admin_test_unlock',PREM='deen_admin_test_prev_premium';
- const stored=()=>{try{return localStorage.getItem(KEY)==='1'}catch(_){return false}};
+ // Only where the admin panel itself is allowed (TestFlight, ?dev=1 on the web, localhost): in the App Store app these
+ // switches stay off even if the stored values are edited by hand.
+ const dev=()=>window.__DEEN_DEV_MODE__===true;
+ const stored=()=>{if(!dev())return false;try{return localStorage.getItem(KEY)==='1'}catch(_){return false}};
  const on=()=>stored();
  window.DEEN_ADMIN_UNLOCK=on;
 
@@ -19,7 +22,7 @@
     badge and outfit usable without buying (nothing is saved as bought); "unlimited Sparkles" keeps the balance topped up
     and puts the real balance back when it is turned off. Own storage names, so the production guard does not purge them. */
  const RKEY='deen_admin_room_open',WKEY='deen_admin_all_wardrobe',SKEY='deen_admin_inf_sparkles',SPREV='deen_admin_inf_sparkles_prev',BIG=999999;
- const flag=k=>{try{return localStorage.getItem(k)==='1'}catch(_){return false}};
+ const flag=k=>{if(!dev())return false;try{return localStorage.getItem(k)==='1'}catch(_){return false}};
  const wardrobeOn=()=>flag(WKEY),sparklesOn=()=>flag(SKEY),roomOn=()=>flag(RKEY);
  window.DEEN_ADMIN_ROOM=roomOn;
  window.DEEN_ADMIN_WARDROBE=wardrobeOn;

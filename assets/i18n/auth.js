@@ -197,8 +197,9 @@
   const u=new URL(raw),q=new URLSearchParams(u.search),h=new URLSearchParams(u.hash.replace(/^#/,''));
   try{
    const api=await sdk();let r;
+   // Only a PKCE code: it can be exchanged only with the verifier this app stored when it started the flow. Bare tokens in
+   // the link (#access_token=...) are refused, otherwise any link could silently sign the learner into someone else's account.
    if(q.get('code'))r=await api.auth.exchangeCodeForSession(q.get('code'));
-   else if(h.get('access_token'))r=await api.auth.setSession({access_token:h.get('access_token'),refresh_token:h.get('refresh_token')||''});
    else{note(T(33));return false}
    if(r.error)throw r.error;
    let recovering=false;try{const at=Number(localStorage.getItem(RECOVERY)||0);recovering=h.get('type')==='recovery'||q.get('type')==='recovery'||(at&&Date.now()-at<3600e3)}catch(_){}

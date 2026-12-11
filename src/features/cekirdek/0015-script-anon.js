@@ -36,6 +36,11 @@ function loadState(){
  try{
   const out=Object.assign({},JSON.parse(JSON.stringify(DEFAULT_STATE)),s||{});
   out.sectionFinal=Object.assign({},DEFAULT_STATE.sectionFinal,(s&&s.sectionFinal)||{});out.section2Final=Object.assign({},DEFAULT_STATE.sectionFinal,(s&&s.section2Final)||{});out.section3Final=Object.assign({},DEFAULT_STATE.sectionFinal,(s&&s.section3Final)||{});
+  /* counters are written into the page as markup in many places: anything that is not a finite number (a hand-edited
+     or synced copy) goes back to its default before the first render */
+  const num=(v,d)=>{const n=typeof v==='number'?v:typeof v==='string'&&v.trim()!==''?Number(v):NaN;return Number.isFinite(n)?n:d};
+  for(const k of ['xp','currency','energy','streak','dailyGoal','lastEnergyAt'])if(k in out)out[k]=num(out[k],typeof DEFAULT_STATE[k]==='number'?DEFAULT_STATE[k]:0);
+  if(out.streakMeta&&typeof out.streakMeta==='object')for(const k of ['currentStreak','longestStreak','streakFreeze'])if(k in out.streakMeta)out.streakMeta[k]=num(out.streakMeta[k],0);
   out.completed=Array.isArray(out.completed)?out.completed:[];
   out.mistakes=Array.isArray(out.mistakes)?out.mistakes:[];
   out.stageScores=out.stageScores&&typeof out.stageScores==='object'?out.stageScores:{};
