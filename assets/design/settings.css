@@ -55,3 +55,8 @@ html body dialog#v5Sheet.ds-settings .v690-safety-pill{background:rgba(242,207,1
 html body dialog#v5Sheet.ds-settings .v690-state-note{display:none!important}
 html body dialog#v5Sheet.ds-settings .ds-ntf-msg{color:#ff9b8a!important}
 html body dialog#v5Sheet.ds-settings [data-ds-sec=about]>.ds-set-madhhab{margin:0 0 10px;padding:10px 12px;border-radius:12px;background:rgba(242,207,132,.08);border:1px solid rgba(242,207,132,.22);color:#dfe5fb;font-size:13px;line-height:1.45}
+/* Language row in the navy and gold settings sheet */
+#v5Sheet .deen-app-language-setting{border:1px solid rgba(226,185,95,.28);background:rgba(19,32,63,.92);color:#f4ecd8;border-radius:18px}
+#v5Sheet .deen-app-language-setting select{border:1px solid rgba(226,185,95,.55);background:#0b1430;color:#f4ecd8}
+#v5Sheet .deen-app-language-setting p{color:#b9b3a3}
+#v5Sheet .deen-app-language-setting select:focus-visible{outline:2px solid #f2cf84}
