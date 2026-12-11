@@ -66,7 +66,7 @@
    n.de+' wird als '+l.glyph+' geschrieben.',
    'La lettre '+n.fr+' s’écrit '+l.glyph+'.');
   if(kind==='dots')return localized(
-   l.glyph+' harfinde '+dotTypes[answer].tr.toLocaleLowerCase('tr')+' bulunur.',
+   answer==='none'?l.glyph+' harfinde nokta bulunmaz.':l.glyph+' harfinde '+dotTypes[answer].tr.toLocaleLowerCase('tr')+' bulunur.',
    l.glyph+' has '+dotTypes[answer].en.toLowerCase()+'.',
    'يتميز الحرف '+l.glyph+' بوصف النقاط: '+dotTypes[answer].ar+'.',
    l.glyph+' hat '+dotTypes[answer].de.toLowerCase()+'.',
@@ -148,7 +148,9 @@
  }
  for(const [i,[a,b]] of sharedShape.entries())for(const [j,id] of [a,b].entries()){
   const l=byId(id),correct=byId(id===a?b:a);
-  const wrong=wrongLetters(l,3,[...familyOf(l.id),correct.id]);
+  // ب ت ث (and ن ي at the start or middle of a word) share one body, ج ح خ another: none of them may be offered as a wrong answer.
+  const kin={ba:['tha','nun','ya'],ta:['tha','nun','ya'],jim:['kha'],hha:['kha']}[l.id]||[];
+  const wrong=wrongLetters(l,3,[...familyOf(l.id),correct.id,...kin]);
   add('shape',l,letterOption(correct),wrong.map(x=>letterOption(x)),(i+j+3)%4,'letter-shape-family');
  }
  if(questions.length!==100||new Set(questions.map(q=>q.id)).size!==100)
