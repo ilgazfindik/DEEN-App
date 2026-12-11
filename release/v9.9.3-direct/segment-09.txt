@@ -31,6 +31,8 @@ function loadState(){
   try{if(primary&&primary.length<2000000)storageSet('deen_corrupt_state_backup',primary)}catch(_){}
   try{s=JSON.parse(backup||'null');recovered=!!s}catch(_){s=null}
  }
+ /* valid JSON that is not a saved game ("null", a number, a list): use the last good copy instead of starting over */
+ if(!s||typeof s!=='object'||Array.isArray(s)){if(primary&&primary!=='undefined'){try{const b=JSON.parse(backup||'null');if(b&&typeof b==='object'&&!Array.isArray(b)){s=b;recovered=true}else s=null}catch(_){s=null}}else s=null}
  try{
   const out=Object.assign({},JSON.parse(JSON.stringify(DEFAULT_STATE)),s||{});
   out.sectionFinal=Object.assign({},DEFAULT_STATE.sectionFinal,(s&&s.sectionFinal)||{});out.section2Final=Object.assign({},DEFAULT_STATE.sectionFinal,(s&&s.section2Final)||{});out.section3Final=Object.assign({},DEFAULT_STATE.sectionFinal,(s&&s.section3Final)||{});
@@ -465,11 +467,3 @@ function renderFillBlank(q,area){
 
        if(!pointerGhost){
          pointerGhost=button.cloneNode(true);
-         pointerGhost.classList.add('v1040-drag-ghost');
-         document.body.appendChild(pointerGhost);
-         button.classList.add('dragging');
-       }
-       pointerGhost.style.left=ev.clientX+'px';
-       pointerGhost.style.top=ev.clientY+'px';
-
-       const target=document.elementFromPoint(ev.clientX,ev.clientY)?.closest?.('.v1040-fill-slot');

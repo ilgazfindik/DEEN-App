@@ -33,6 +33,8 @@ function loadState(){
   try{if(primary&&primary.length<2000000)storageSet('deen_corrupt_state_backup',primary)}catch(_){}
   try{s=JSON.parse(backup||'null');recovered=!!s}catch(_){s=null}
  }
+ /* valid JSON that is not a saved game ("null", a number, a list): use the last good copy instead of starting over */
+ if(!s||typeof s!=='object'||Array.isArray(s)){if(primary&&primary!=='undefined'){try{const b=JSON.parse(backup||'null');if(b&&typeof b==='object'&&!Array.isArray(b)){s=b;recovered=true}else s=null}catch(_){s=null}}else s=null}
  try{
   const out=Object.assign({},JSON.parse(JSON.stringify(DEFAULT_STATE)),s||{});
   out.sectionFinal=Object.assign({},DEFAULT_STATE.sectionFinal,(s&&s.sectionFinal)||{});out.section2Final=Object.assign({},DEFAULT_STATE.sectionFinal,(s&&s.section2Final)||{});out.section3Final=Object.assign({},DEFAULT_STATE.sectionFinal,(s&&s.section3Final)||{});
@@ -1119,7 +1121,7 @@ function settingsPanel(){sheet('Ayarlar','<div class="v5-settings">'+[['sound','
 function exportProgress(){const b=new Blob([JSON.stringify({app:'DEEN',exportedAt:new Date().toISOString(),state},null,2)],{type:'application/json'}),url=URL.createObjectURL(b),a=document.createElement('a');a.href=url;a.download='deen_progress_backup.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),5000)}
 async function importProgress(file){if(!file)return;try{const p=JSON.parse(await file.text()),s=p.state||p;if(!Array.isArray(s.completed)||!Array.isArray(s.mistakes)||!Number.isFinite(s.xp)||!s.stageScores)throw Error('Invalid');if(!confirm('Mevcut ilerleme yedeklenerek içe aktarılan kayıtla değiştirilsin mi?'))return;storageSet('deen_v5_before_import',JSON.stringify(state));state=migrate({...JSON.parse(JSON.stringify(DEFAULT_STATE)),...s},true);state.energy=Math.max(0,Math.min(30,Number(state.energy)||0));saveState();closeSheet();updateUI();toast('İlerleme yedeği içe aktarıldı.')}catch(e){toast('Yedek okunamadı. Geçerli bir DEEN JSON dosyası seç.')}}
 resetPreview=function(){sheet('İlerleme sıfırlansın mı?','<p>Dersler, XP, hatalar ve hedefler bu tarayıcıda sıfırlanır. Önce yedek almanı öneririz.</p>'+list('Önce yedek indir','exportProgress()','↓')+primary('Evet, ilerlememi sıfırla','confirmReset()')+list('Vazgeç','closeSheet()'))};
-function confirmReset(){storageSet('deen_v5_before_reset',JSON.stringify(state));state=migrate(JSON.parse(JSON.stringify(DEFAULT_STATE)),true);state.lastEnergyAt=Date.now();saveState();closeSheet();navigate('learnScreen');toast('İlerleme sıfırlandı. Yeni bir başlangıç.')}
+function confirmReset(){storageSet('deen_v5_before_reset',JSON.stringify(state));state=migrate(JSON.parse(JSON.stringify(DEFAULT_STATE)),true);state.lastEnergyAt=Date.now();saveState();closeSheet();navigate('learnScreen');toast('İlerleme sıfırlandı. Yeni bir başlangıç.');try{window.DEEN_SUBSCRIBE?.refresh?.()}catch(_){}}
 function unitPicker(){sheet('Üniteler',U.map((n,i)=>list(String(i+1).padStart(2,'0')+' · '+n,`closeSheet();document.getElementById('v5Unit${i+1}').scrollIntoView({block:'start',behavior:'smooth'})`)).join(''))}
 /* One presenter owns every celebration. Stage precedes its unit; section milestones lead. */
 const celebrationQueue=[];

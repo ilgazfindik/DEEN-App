@@ -182,7 +182,7 @@
  // Profile: a Premium card right under the learner's identity (the profile design places and styles .deen-hub-profile).
  function profileCard(){
   const body=document.getElementById('profileScreenBody');if(!body||!body.querySelector(':scope>.v5-profilehead'))return;
-  const c=L().card,on=cacheActive(),sig=lang()+'|'+on;
+  const c=L().card,on=cacheActive(),noTrial=!!(products&&products[IDS.yearly]&&!(products[IDS.yearly].trial&&products[IDS.yearly].eligibleForTrial)),sig=lang()+'|'+on+'|'+noTrial;
   let card=body.querySelector(':scope>.deen-hub-profile');
   if(card&&card.dataset.sub===sig)return;
   if(card)card.remove();
@@ -190,7 +190,7 @@
   card.innerHTML='<div class="dh-topline"><span class="dh-crown" aria-hidden="true"></span><span class="dh-brand"></span><span class="dh-status"></span></div><h2 class="dh-headline"></h2><p class="dh-summary"></p><p class="dh-perks"></p><div class="dh-profile-actions"><button type="button" class="dh-main" data-sub-open="1"><span class="dh-main-label"></span><span aria-hidden="true">→</span></button>'+(on?'':'<button type="button" class="dh-compare" data-sub-open="1"></button>')+'</div>';
   card.querySelector('.dh-brand').textContent='ILNURA PREMIUM';card.querySelector('.dh-status').textContent=on?c.on:'ILNURA PREMIUM';
   card.querySelector('.dh-headline').textContent=c.head;card.querySelector('.dh-summary').textContent=c.sum;card.querySelector('.dh-perks').textContent=c.perks;
-  card.querySelector('.dh-main-label').textContent=on?c.onMain:c.main;const tr=card.querySelector('.dh-compare');if(tr)tr.textContent=c.trial;
+  card.querySelector('.dh-main-label').textContent=on?c.onMain:c.main;const tr=card.querySelector('.dh-compare');if(tr){if(noTrial)tr.remove();else tr.textContent=c.trial}
   const head=body.querySelector(':scope>.v5-profilehead');head.after(card);
  }
  // Top bar: a crown next to the stats; gold when Premium is on.

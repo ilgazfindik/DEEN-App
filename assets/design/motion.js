@@ -472,7 +472,9 @@
   }
   const cta=card.querySelector('.ds-streak-cta');cta.textContent=say.cta;
   d.append(card);(document.getElementById('phone')||document.body).append(d);
-  d.addEventListener('close',()=>{d.remove();scheduleHome()},{once:true});
+  /* A second quick tap on "Continue" must not land on the path behind the closed card. */
+  const swallow=()=>{const until=Date.now()+600;const h=e=>{if(Date.now()>until){['click','pointerup','touchend'].forEach(t=>document.removeEventListener(t,h,true));return}e.stopPropagation();e.preventDefault()};['click','pointerup','touchend'].forEach(t=>document.addEventListener(t,h,true));setTimeout(()=>['click','pointerup','touchend'].forEach(t=>document.removeEventListener(t,h,true)),650)};
+  d.addEventListener('close',()=>{d.remove();swallow();scheduleHome()},{once:true});
   cta.addEventListener('click',()=>d.close());
   try{d.showModal()}catch(_){d.remove();return}
   cta.focus({preventScroll:true});
