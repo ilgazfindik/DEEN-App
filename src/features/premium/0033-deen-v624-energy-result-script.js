@@ -18,7 +18,7 @@
     sheet.className='sheet v624-energy-modal';
     sheet.innerHTML=`<div class="v624-energy-icon">♥</div><h3>${state.energy<=0?'Enerjin bitti':'Biraz daha enerji gerekiyor'}</h3><p>${intent.stageId?`${esc((STAGES.find(s=>s.id===intent.stageId)||{}).title||'Bu ders')} için ${cost} enerji gerekiyor.`:'Bu derse devam etmek için enerjini yenile.'} Mevcut sistemde yanlış cevap ayrıca enerji düşürmez.</p><div class="v624-heart-row">${heartMarkup('')}</div><div class="v624-energy-stats"><div><strong>${state.premium?'∞':state.energy+'/30'}</strong><span>ENERJİ</span></div><div><strong>${missing||0}</strong><span>EKSİK</span></div><div><strong>${state.premium?'—':regenMinutes()+' dk'}</strong><span>YENİLENME</span></div></div><div class="v624-energy-tip">Enerji 5 dakikada +1 yenilenir. Premium yalnız konfor sağlar; dinî içerik kilitlenmez. Ödüllü reklam bu HTML prototipinde simülasyondur.</div><div class="v624-energy-actions"><button class="btn primary-energy" id="v624AdEnergy">ÖDÜLLÜ REKLAM SİMÜLASYONU · +10</button><button class="btn premium-energy" id="v624PremiumEnergy">PREMIUM · SINIRSIZ ENERJİ</button><button class="btn wait-energy" id="v624WaitEnergy">ŞİMDİLİK KAPAT</button></div>`;
     sheet.querySelector('#v624AdEnergy').onclick=()=>{rewardAd();retryIntent()};
-    sheet.querySelector('#v624PremiumEnergy').onclick=()=>{if(!state.premium){state.premium=true;saveState();updateUI()}hideEnergy();retryIntent()};
+    sheet.querySelector('#v624PremiumEnergy').onclick=()=>{hideEnergy();try{premiumPanel()}catch(_){}};
     sheet.querySelector('#v624WaitEnergy').onclick=()=>hideEnergy();
   }
   window.showEnergy=function(){paintEnergyModal();document.getElementById('energyModal')?.classList.add('show');try{sound?.('wrong')}catch(_){}};

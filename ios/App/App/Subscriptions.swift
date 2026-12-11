@@ -76,6 +76,11 @@ public class SubscriptionsPlugin: CAPPlugin, CAPBridgedPlugin {
             if best == nil || (t.expirationDate ?? .distantPast) > (best?.expirationDate ?? .distantPast) { best = t }
         }
         guard let t = best else { return ["active": false] }
+        return await info(for: t)
+    }
+
+    /// What the web side needs to know about one Premium transaction.
+    static func info(for t: Transaction) async -> [String: Any] {
         var info: [String: Any] = ["active": true, "productId": t.productID]
         if let e = t.expirationDate { info["expires"] = e.timeIntervalSince1970 * 1000 }
         if #available(iOS 17.2, *) {
@@ -116,7 +121,11 @@ public class SubscriptionsPlugin: CAPPlugin, CAPBridgedPlugin {
                 case .success(let verification):
                     guard case .verified(let t) = verification else { call.reject("unverified"); return }
                     await t.finish()
-                    call.resolve(["status": "purchased", "entitlement": await Self.currentEntitlement()])
+                    // Right after a purchase the list of current entitlements can still be the old one (no Premium);
+                    // the verified transaction just bought is the answer then.
+                    var entitlement = await Self.currentEntitlement()
+                    if (entitlement["active"] as? Bool) != true { entitlement = await Self.info(for: t) }
+                    call.resolve(["status": "purchased", "entitlement": entitlement])
                 case .userCancelled:
                     call.resolve(["status": "cancelled"])
                 case .pending:
