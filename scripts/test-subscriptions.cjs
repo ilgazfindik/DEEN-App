@@ -60,7 +60,12 @@ const IPHONE='Mozilla/5.0 (iPhone; CPU iPhone OS 18_6 like Mac OS X) AppleWebKit
  assert.ok(!(await page.evaluate(()=>__st.calls)).some(c=>c.startsWith('purchase')),'nothing bought');
  if(SHOT)await page.screenshot({path:SHOT+'-gate.png'});
  const sum=await page.evaluate(()=>{const m=document.querySelector('.sub-gate p').textContent.match(/(\d+) \+ (\d+)/);return +m[1]+ +m[2]});
+ // The admin "Premium off" test switch (TestFlight) was left on: the purchase turns it off and Premium on.
+ await page.evaluate(()=>{window.__DEEN_DEV_MODE__=true;localStorage.setItem('deen_admin_premium_off','1')});
  await page.fill('.sub-gate input',String(sum));await page.click('.sub-gate-ok');
+ await page.waitForFunction(()=>state.premium===true,null,{timeout:5000});
+ assert.equal(await page.evaluate(()=>[localStorage.getItem('deen_admin_premium_off'),DEEN_SUBSCRIBE.forcedOff()].join()),',false','test switch cleared by the purchase');
+ await page.evaluate(()=>{window.__DEEN_DEV_MODE__=false});
  await page.waitForFunction(()=>state.premium===true,null,{timeout:5000});
  assert.ok((await page.evaluate(()=>__st.calls)).includes('purchase:com.ilgazfindik.ilnura.premium.yearly'),'yearly bought');
  await page.waitForTimeout(300);assert.equal(await page.locator('header.app-header .sub-crown.on').count(),1,'gold crown when Premium');

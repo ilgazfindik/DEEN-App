@@ -66,6 +66,8 @@
  // Admin test switch (TestFlight / dev mode only): Premium is treated as off on this device, whatever the App Store says,
  // so the free experience and the paywall can be tried at once. The Apple subscription itself is not touched.
  const OFF='deen_admin_premium_off';
+ // Buying or restoring Premium ends that test on its own: the tester plainly wants Premium again.
+ const clearForcedOff=()=>{try{localStorage.removeItem(OFF)}catch(_){}};
  const forcedOff=()=>{try{return !!window.__DEEN_DEV_MODE__&&localStorage.getItem(OFF)==='1'}catch(_){return false}};
  // The cached answer is only a stand-in until the App Store answers again: one without an end date counts for 3 days
  // after it was checked (a hand-made {active:true} never counts), one with an end date until then.
@@ -161,7 +163,7 @@
    if(r&&r.status==='purchased'){
     // A store answer that still says "no Premium" right after a successful purchase is stale: the purchase counts.
     const e=r.entitlement&&r.entitlement.active===true?r.entitlement:{active:true,productId:id};
-    takeEntitlement(e);toastMsg(t.done);close()}
+    clearForcedOff();takeEntitlement(e);toastMsg(t.done);close()}
    else if(r&&r.status==='pending')toastMsg(t.pending);
    else if(r&&r.status!=='cancelled'&&r.status!=='canceled')toastMsg(t.err);
   }catch(_){toastMsg(t.err)}
@@ -169,7 +171,7 @@
  }
  async function restore(){
   const p=store(),t=L();if(!p||busy)return;busy=true;paint();
-  try{const e=await p.restore();takeEntitlement(e);toastMsg(e&&e.active?t.restored:t.nothing);if(e&&e.active)close()}catch(_){toastMsg(t.err)}
+  try{const e=await p.restore();if(e&&e.active)clearForcedOff();takeEntitlement(e);toastMsg(e&&e.active?t.restored:t.nothing);if(e&&e.active)close()}catch(_){toastMsg(t.err)}
   finally{busy=false;paint()}
  }
  async function manage(){const p=store();if(!p)return;try{await p.manage()}catch(_){}setTimeout(refresh,1500)}
