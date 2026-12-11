@@ -158,7 +158,10 @@
   busy=true;paint();
   try{
    const r=await p.purchase({id});
-   if(r&&r.status==='purchased'){takeEntitlement(r.entitlement||{active:true,productId:id});toastMsg(t.done);close()}
+   if(r&&r.status==='purchased'){
+    // A store answer that still says "no Premium" right after a successful purchase is stale: the purchase counts.
+    const e=r.entitlement&&r.entitlement.active===true?r.entitlement:{active:true,productId:id};
+    takeEntitlement(e);toastMsg(t.done);close()}
    else if(r&&r.status==='pending')toastMsg(t.pending);
    else if(r&&r.status!=='cancelled'&&r.status!=='canceled')toastMsg(t.err);
   }catch(_){toastMsg(t.err)}

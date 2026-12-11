@@ -23,7 +23,7 @@ const IPHONE='Mozilla/5.0 (iPhone; CPU iPhone OS 18_6 like Mac OS X) AppleWebKit
     'com.ilgazfindik.ilnura.premium.monthly':{id:'com.ilgazfindik.ilnura.premium.monthly',displayPrice:'9,99 €',price:9.99,currency:'EUR',period:'P1M',eligibleForTrial:false}};
    const save=()=>sessionStorage.setItem('ent',JSON.stringify(__st.ent));
    const S={products:a=>{__st.calls.push('products');return {products:a.ids.map(i=>P[i]).filter(Boolean)}},
-    purchase:a=>{__st.calls.push('purchase:'+a.id);__st.ent={active:true,productId:a.id,expires:Date.now()+7*864e5,inTrial:true,willRenew:true};save();return {status:'purchased',entitlement:__st.ent}},
+    purchase:a=>{__st.calls.push('purchase:'+a.id);__st.ent={active:true,productId:a.id,expires:Date.now()+7*864e5,inTrial:true,willRenew:true};save();return {status:'purchased',entitlement:{active:false}}},
     entitlement:()=>{__st.calls.push('entitlement');return __st.ent},restore:()=>{__st.calls.push('restore');return __st.ent},manage:()=>{__st.calls.push('manage');return {shown:true}}};
    window.Capacitor={isNativePlatform:()=>true,getPlatform:()=>'ios',nativePromise:(pl,m,a)=>{if(pl==='DeenStore'&&S[m])return Promise.resolve(S[m](a));if(pl==='LocalNotifications'&&m==='checkPermissions')return Promise.resolve({display:'prompt'});return Promise.reject(new Error('n/a'))},addListener:(pl,ev,cb)=>{if(pl==='DeenStore')__st.listeners[ev]=cb;return {remove:async()=>{}}}};
   },[native,lang]);
@@ -65,6 +65,8 @@ const IPHONE='Mozilla/5.0 (iPhone; CPU iPhone OS 18_6 like Mac OS X) AppleWebKit
  assert.ok((await page.evaluate(()=>__st.calls)).includes('purchase:com.ilgazfindik.ilnura.premium.yearly'),'yearly bought');
  await page.waitForTimeout(300);assert.equal(await page.locator('header.app-header .sub-crown.on').count(),1,'gold crown when Premium');
  assert.equal(await page.evaluate(()=>DEEN_PREMIUM_ENTITLEMENT.active),true);
+ // The store's answer right after the purchase said "no Premium" (stale); the purchase still counts.
+ assert.equal(await page.evaluate(()=>JSON.parse(localStorage.getItem('deen_premium_entitlement_v1')||'{}').active),true,'purchase cached as active');
  await page.waitForTimeout(400);assert.equal(await page.$('.sub-sheet'),null,'paywall closes');
  // Active: the paywall shows the status and Manage.
  await page.evaluate(()=>premiumPanel());await page.waitForSelector('.sub-active');
