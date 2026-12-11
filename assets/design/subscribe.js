@@ -58,7 +58,7 @@
  const app=()=>{try{return typeof state==='object'&&state?state:null}catch(_){return null}};
  const native=()=>{try{const C=window.Capacitor;return !!(C&&C.isNativePlatform&&C.isNativePlatform())}catch(_){return false}};
  const store=()=>{try{return native()&&window.DEEN_NATIVE_PLUGIN?window.DEEN_NATIVE_PLUGIN('DeenStore'):null}catch(_){return null}};
- const toastMsg=m=>{try{toast(m)}catch(_){}};
+ const toastMsg=m=>{try{const t=document.getElementById('v5Toast');if(t&&t.parentElement!==document.body){document.body.appendChild(t);t.style.position='fixed'}toast(m)}catch(_){}};
 
  // ---- Entitlement ----
  const readCache=()=>{try{const c=JSON.parse(localStorage.getItem(CACHE)||'null');return c&&typeof c==='object'?c:null}catch(_){return null}};
@@ -86,7 +86,7 @@
  let products=null,loading=null;
  async function loadProducts(){
   const p=store();if(!p)return null;if(products)return products;
-  if(!loading)loading=p.products({ids:[IDS.yearly,IDS.monthly]}).then(r=>{const m={};(r&&r.products||[]).forEach(x=>{m[x.id]=x});products=(m[IDS.yearly]||m[IDS.monthly])?m:null;return products}).catch(()=>null).finally(()=>{loading=null});
+  if(!loading)loading=Promise.race([p.products({ids:[IDS.yearly,IDS.monthly]}),new Promise((_,rej)=>setTimeout(()=>rej(new Error('timeout')),12000))]).then(r=>{const m={};(r&&r.products||[]).forEach(x=>{m[x.id]=x});products=(m[IDS.yearly]||m[IDS.monthly])?m:null;if(products&&!products[IDS[plan]])plan=products[IDS.monthly]?'monthly':'yearly';return products}).catch(()=>null).finally(()=>{loading=null});
   return loading;
  }
  // A price written like the store writes it: the store's own text with the number replaced ("49,99 €" -> "4,17 €").
@@ -152,13 +152,15 @@
  }
  async function buy(){
   const p=store(),t=L();if(!p||busy||!products)return;
-  const id=IDS[plan];if(!products[id])return;
+  if(!products[IDS[plan]]){const alt=Object.keys(IDS).find(k=>products[IDS[k]]);if(!alt)return;plan=alt}
+  const id=IDS[plan];
   if(!(await gate()))return;
   busy=true;paint();
   try{
    const r=await p.purchase({id});
    if(r&&r.status==='purchased'){takeEntitlement(r.entitlement||{active:true,productId:id});toastMsg(t.done);close()}
    else if(r&&r.status==='pending')toastMsg(t.pending);
+   else if(r&&r.status!=='cancelled'&&r.status!=='canceled')toastMsg(t.err);
   }catch(_){toastMsg(t.err)}
   finally{busy=false;paint()}
  }

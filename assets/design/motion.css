@@ -135,7 +135,7 @@ html body #lesson #feedback.show #feedbackTitle{margin:2px 0 4px!important;font:
 html body #lesson #feedback.show #feedbackBox.bad #feedbackTitle{color:#ffb4a9!important}
 html body #lesson #feedback.show #feedbackText{font:700 14px/1.45 var(--ds-font)!important;color:#d6e8e4!important}
 html body #lesson #feedback.show #feedbackBox.bad #feedbackText{color:#f3d6d1!important}
-html body #lesson #feedback.show .v9945-correct-answer{margin-top:10px!important;padding:10px 12px!important;border-radius:12px!important;background:rgba(0,0,0,.22)!important;border:1px solid rgba(255,255,255,.1)!important}
+html body #lesson #feedback.show .v9945-correct-answer{margin:6px 0 8px!important;padding:10px 12px!important;border-radius:12px!important;background:rgba(0,0,0,.22)!important;border:1px solid rgba(255,255,255,.1)!important}
 html body #lesson #feedback.show .v9945-correct-answer :is(span,strong){font-size:14px!important}
 html body #lesson #feedback.show .v960-feedback-speak{align-self:start!important}
 html body #lesson #feedback.show #continueBtn{flex:none!important;width:100%!important;min-height:56px!important;margin:0!important;border:0!important;border-radius:16px!important;font:900 17px/1 var(--ds-font)!important;letter-spacing:.06em!important;text-transform:uppercase!important;

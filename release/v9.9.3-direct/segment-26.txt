@@ -630,3 +630,4 @@
      if(last&&x.family!==last.family)s+=.38;
      if(pos===0&&['card','match','fill_blank','mcq'].includes(x.type))s+=.45;
      if(pos>=Math.max(1,total-2)&&['scenario','odd_one_out','sequence'].includes(x.type))s+=.72;
+     if(x.type==='true_false'&&pos>=Math.max(1,total-2))s-=.9;

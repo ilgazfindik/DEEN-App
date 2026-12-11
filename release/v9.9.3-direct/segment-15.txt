@@ -1,4 +1,3 @@
-    return layer;
   }
   function fxBurst(el, kind='ok', count=14){
     const layer=ensureFxLayer();

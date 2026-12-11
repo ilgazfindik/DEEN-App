@@ -622,3 +622,4 @@ window.DEEN_GAMEPLAY_FEEL_VERSION='5.2.0';
       try{saveState()}catch(e){}
     }
   }
+  document.addEventListener('deen:lesson-started',v530RememberStartedLesson);

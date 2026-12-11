@@ -39,8 +39,16 @@ const cur2=await pg.evaluate(()=>JSON.parse(localStorage.getItem('deen_v4_1_stat
 await pg.evaluate(()=>{document.querySelectorAll('[data-acc="useCloud"]').forEach(n=>n.closest('dialog,.sheet,section,div')?.remove());localStorage.setItem('deen_cloud_meta',JSON.stringify({uid:'u1',revision:3,at:1}))});
 await pg.evaluate(()=>window.DEEN_ACCOUNT.onSignedIn());await pg.waitForTimeout(4000);
 const askedSame=await pg.evaluate(()=>!!document.querySelector('[data-acc="useCloud"]')),xpSame=row&&JSON.parse(row.data.deen_v4_1_state).xp,devSynced=row&&('deen_cloud_dev' in row.data);
+// another device: the question is closed with x and no choice; it must not reopen on every background sync, and the cloud copy must stay
+const cur3=await pg.evaluate(()=>JSON.parse(localStorage.getItem('deen_v4_1_state')));cur3.xp=4321;row={data:{deen_v4_1_state:JSON.stringify(cur3)},revision:20,device_id:'other',updated_at:new Date().toISOString()};
+await pg.evaluate(()=>localStorage.setItem('deen_cloud_meta',JSON.stringify({uid:'u1',revision:12,at:1})));
+await pg.evaluate(()=>window.DEEN_ACCOUNT.onSignedIn());await pg.waitForSelector('[data-acc="useCloud"]',{timeout:30000}).catch(()=>{});
+const askedOther=await pg.evaluate(()=>!!document.querySelector('#v5Sheet[open] [data-acc="useCloud"]'));
+await pg.evaluate(()=>window.closeSheet());await pg.waitForTimeout(300);
+await pg.evaluate(()=>window.DEEN_ACCOUNT.onSignedIn());await pg.waitForTimeout(4000);
+const reopened=await pg.evaluate(()=>!!document.querySelector('#v5Sheet[open] [data-acc="useCloud"]')),cloudKept=JSON.parse(row.data.deen_v4_1_state).xp;
 await b.close();srv.close();
-assert(dev,'device id kept outside the progress copy');assert(!askedSame,'no conflict question for this device\'s own copy');assert.strictEqual(xpSame,999,'this device\'s progress saved');assert(!devSynced,'device id not synced');
+assert(dev,'device id kept outside the progress copy');assert(!askedSame,'no conflict question for this device\'s own copy');assert.strictEqual(xpSame,999,'this device\'s progress saved');assert(!devSynced,'device id not synced');assert(askedOther,'other device asks');assert(!reopened,'closed question does not reopen by itself');assert.strictEqual(cloudKept,4321,'cloud copy untouched without a choice');
 assert.deepStrictEqual(provs,['da-google','da-email'],'only enabled providers shown');
 assert(!calls.some(c=>/auth\/v1\/(token|signup)/.test(c)),'no sign-in call without user action');
 assert(row&&sync1===50,'first sign-in uploads local progress');

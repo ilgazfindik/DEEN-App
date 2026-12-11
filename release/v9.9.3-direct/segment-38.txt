@@ -1,3 +1,6 @@
+     return out;
+   };
+   guardedComplete.__deen9953=true;
    guardedComplete.__deen9953Original=LEGACY_COMPLETE;
    window.completeQuestion=guardedComplete;
    try{completeQuestion=guardedComplete}catch(_){}
@@ -1177,4 +1180,3 @@
 #lesson .question-frame.v1013-match-ref #v9914ExitLesson{
   left:12px!important;top:12px!important;width:42px!important;height:42px!important;
   border-radius:15px!important;border:1px solid rgba(91,151,158,.32)!important;
-  background:rgba(7,42,52,.78)!important;color:#fff2dc!important;

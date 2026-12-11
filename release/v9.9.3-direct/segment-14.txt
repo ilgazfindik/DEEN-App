@@ -563,3 +563,4 @@
   function ensureFxLayer(){
     let layer=document.getElementById('deenFxLayer');
     if(!layer){layer=document.createElement('div');layer.id='deenFxLayer';document.body.appendChild(layer)}
+    return layer;

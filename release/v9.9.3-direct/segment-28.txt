@@ -1,4 +1,3 @@
-   (items||[]).forEach((q,i)=>{
     const c=String(q?.concept_id||q?.knowledgeKey||q?.skill||q?.objective||q?.topic||'').trim();
     if(!c)return;
     const arr=conceptMap.get(c)||[];

@@ -18,7 +18,7 @@
  const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
  const ls={get(k){try{return localStorage.getItem(k)}catch(_){return null}},set(k,v){try{localStorage.setItem(k,v);return true}catch(_){return false}},del(k){try{localStorage.removeItem(k)}catch(_){}}};
  let rem={on:false,hour:19,msg:'',busy:false};
- let client=null,user=null,busy=false,timer=null,lastHash='',conflictOpen=false,status='';
+ let client=null,user=null,busy=false,timer=null,lastHash='',conflictOpen=false,status='',pending=false,dismissedAt=0,forceAsk=false;
 
  function keys(){const out=[];try{for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k&&/^deen_/.test(k)&&!SKIP.test(k))out.push(k)}}catch(_){}return out.sort()}
  function snapshot(){const o={};for(const k of keys()){const v=ls.get(k);if(v!=null)o[k]=v}return o}
@@ -83,6 +83,7 @@
  async function reconcile(){
   if(busy||!user)return;busy=true;status='syncing';render();
   try{
+   pending=false;
    const row=await fetchRow(),m=meta(),local=snapshot(),lx=xpOf(local);
    if(!row){if(lx.onboarded||lx.xp>0)await upload(null);else setMeta({uid:user.id,revision:0,at:Date.now()});}
    else if(m.uid===user.id&&m.revision===row.revision){
@@ -96,15 +97,21 @@
     else if(!cx.onboarded&&cx.xp===0){await upload(row)}
     else await ask(row);
    }
-   lastHash=hashOf(snapshot());status='ok';startTimer();
+   lastHash=hashOf(snapshot());status=pending?'wait':'ok';startTimer();
   }catch(e){status='err'}
   finally{busy=false;render()}
  }
  function ask(row){
-  if(conflictOpen)return;conflictOpen=true;const t=T();
+  pending=true;
+  if(conflictOpen)return;
+  // Closed without a choice a moment ago: do not open it again on every background sync, only when asked.
+  if(!forceAsk&&Date.now()-dismissedAt<10*60*1000)return;
+  forceAsk=false;conflictOpen=true;const t=T();
   const html='<p>'+esc(t.cBody)+'</p><div class="dacc-actions"><button type="button" class="dacc-btn" data-acc="useCloud">'+esc(t.cloud)+'</button><button type="button" class="dacc-btn dacc-alt" data-acc="useLocal">'+esc(t.local)+'</button></div>';
   window.__deenAccRow=row;
   try{window.sheet?.(t.cTitle,html)}catch(_){}
+  const dlg=document.getElementById('v5Sheet');
+  if(dlg)dlg.addEventListener('close',()=>{if(conflictOpen){conflictOpen=false;dismissedAt=Date.now();status='wait';render()}},{once:true});
  }
  async function push(){
   if(busy||!user||!client||conflictOpen)return;
@@ -117,10 +124,10 @@
   catch(_){status='err'}
   finally{busy=false}
  }
- async function chooseCloud(){const row=window.__deenAccRow;conflictOpen=false;if(!row)return;applyCloud(row.data);setMeta({uid:user.id,revision:row.revision,at:Date.now()});reloadSoon()}
+ async function chooseCloud(){const row=window.__deenAccRow;conflictOpen=false;pending=false;if(!row)return;applyCloud(row.data);setMeta({uid:user.id,revision:row.revision,at:Date.now()});reloadSoon()}
  async function chooseLocal(){
-  const row=window.__deenAccRow;conflictOpen=false;if(!row)return;
-  try{ls.set(BACKUP,JSON.stringify({at:Date.now(),data:row.data}));const r=await upload(row);if(r==='conflict')throw Error('conflict');status='ok'}catch(_){status='err'}
+  const row=window.__deenAccRow;conflictOpen=false;pending=false;if(!row)return;
+  try{ls.set(BACKUP,JSON.stringify({at:Date.now(),data:row.data}));const r=await upload(row);if(r==='conflict')throw Error('conflict');status='ok';lastHash=hashOf(snapshot());try{window.closeSheet?.()}catch(_){}}catch(_){status='err'}
   render();
  }
 
@@ -228,7 +235,7 @@
  function body(){
   const t=T(),m=meta();
   if(!user)return '<p>'+esc(t.intro)+'</p><div class="dacc-actions"><button type="button" class="dacc-btn" data-acc="signin">'+esc(t.signin)+'</button></div>'+(nat()?pushBlock():'');
-  const msg=status==='syncing'?t.syncing:status==='err'?t.err:status==='ok'?t.synced:'';
+  const msg=status==='syncing'?t.syncing:status==='err'?t.err:status==='wait'?t.cTitle:status==='ok'?t.synced:'';
   return '<p>'+esc(t.as)+' <b dir="ltr">'+esc(user.email||'')+'</b></p><p class="dacc-small">'+esc(t.last)+' '+esc(m.at?fmt(m.at):t.never)+'</p><p class="dacc-status" role="status" aria-live="polite">'+esc(msg)+'</p>'+
    '<div class="dacc-actions"><button type="button" class="dacc-btn" data-acc="sync">'+esc(t.sync)+'</button><button type="button" class="dacc-btn dacc-alt" data-acc="export">'+esc(t.exp)+'</button><button type="button" class="dacc-btn dacc-alt" data-acc="out">'+esc(t.out)+'</button><button type="button" class="dacc-btn dacc-danger" data-acc="del">'+esc(t.del)+'</button></div>'+pushBlock();
  }
@@ -252,7 +259,7 @@
   const b=ev.target.closest?.('[data-acc]');if(!b)return;const a=b.dataset.acc,t=T();
   if(a==='signin'){try{closeSheet()}catch(_){}window.DEEN_AUTH_GATE?.show?.({explicit:true});ensureClient().catch(()=>{})}
   else if(a==='saveLater'){const m=saveMeta();ls.set(SAVE_KEY,JSON.stringify({at:Date.now(),n:(m.n||0)+1}));document.getElementById('dsSaveCard')?.remove()}
-  else if(a==='sync'){status='syncing';render();try{await ensureClient();if(!user){const {data}=await client.auth.getSession();user=data?.session?.user||null}lastHash='';await reconcile()}catch(_){status='err';render()}}
+  else if(a==='sync'){status='syncing';render();try{await ensureClient();if(!user){const {data}=await client.auth.getSession();user=data?.session?.user||null}lastHash='';forceAsk=true;pending=false;await reconcile()}catch(_){status='err';render()}}
   else if(a==='export')download();
   else if(a==='out'){try{await client.auth.signOut()}catch(_){}user=null;stopTimer();status='';render()}
   else if(a==='del'){const n=document.getElementById('daccBody');if(n)n.innerHTML='<p>'+esc(t.sure)+'</p><div class="dacc-actions"><button type="button" class="dacc-btn dacc-danger" data-acc="delYes">'+esc(t.yes)+'</button><button type="button" class="dacc-btn dacc-alt" data-acc="delNo">'+esc(t.no)+'</button></div>'}

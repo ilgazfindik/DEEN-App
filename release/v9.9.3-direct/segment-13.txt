@@ -1,4 +1,3 @@
-  document.addEventListener('deen:lesson-started',v530RememberStartedLesson);
 
   // Upgrade Smart Review sequencing while keeping the existing UI/energy/state logic.
   startSmartReview=function(mode='smart',unit=null){
