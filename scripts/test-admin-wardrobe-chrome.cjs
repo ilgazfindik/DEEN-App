@@ -13,6 +13,7 @@ const server=http.createServer((req,res)=>{
  let browser;try{browser=await chromium.launch({channel:'chrome',headless:true,args:['--no-sandbox','--disable-dev-shm-usage']})}catch(_){browser=await chromium.launch({headless:true,args:['--no-sandbox']})}
  const page=await browser.newPage({viewport:{width:390,height:844}}),errors=[];
  page.on('pageerror',e=>errors.push(e.message));
+  await page.addInitScript(()=>{window.__DEEN_DEV_MODE__=true}); // admin tools work only in developer mode
  await page.goto('http://127.0.0.1:'+server.address().port);
  await page.evaluate(()=>{
   window.state={xp:0,currency:42,onboarded:true,profile:{name:'T',companion:'cat'}};
