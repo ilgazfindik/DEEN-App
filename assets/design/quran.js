@@ -30,7 +30,7 @@
 
  function arabicProgress(){
   const s=window.DEEN_QURAN_PATHS?.status?.();if(!s)return null;
-  let done=0;for(const [k,v] of Object.entries(s))if(/CompletedLessons$/.test(k)&&typeof v==='number')done+=v;
+  let done=0;for(const [k,v] of Object.entries(s))if(/(^c|C)ompletedLessons$/.test(k)&&typeof v==='number')done+=v;
   let total=Number(s.overallLessonCount)||0;
   for(const extra of [window.DEEN_ARABIC_MARKS,window.DEEN_ARABIC_FORMS]){const m=extra?.progress?.();if(m&&total){done+=m.done;total+=m.total}}
   return total?{done:Math.min(done,total),total}:null;

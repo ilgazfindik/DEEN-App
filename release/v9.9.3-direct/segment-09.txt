@@ -31,9 +31,16 @@ function loadState(){
   try{if(primary&&primary.length<2000000)storageSet('deen_corrupt_state_backup',primary)}catch(_){}
   try{s=JSON.parse(backup||'null');recovered=!!s}catch(_){s=null}
  }
+ /* valid JSON that is not a saved game ("null", a number, a list): use the last good copy instead of starting over */
+ if(!s||typeof s!=='object'||Array.isArray(s)){if(primary&&primary!=='undefined'){try{const b=JSON.parse(backup||'null');if(b&&typeof b==='object'&&!Array.isArray(b)){s=b;recovered=true}else s=null}catch(_){s=null}}else s=null}
  try{
   const out=Object.assign({},JSON.parse(JSON.stringify(DEFAULT_STATE)),s||{});
   out.sectionFinal=Object.assign({},DEFAULT_STATE.sectionFinal,(s&&s.sectionFinal)||{});out.section2Final=Object.assign({},DEFAULT_STATE.sectionFinal,(s&&s.section2Final)||{});out.section3Final=Object.assign({},DEFAULT_STATE.sectionFinal,(s&&s.section3Final)||{});
+  /* counters are written into the page as markup in many places: anything that is not a finite number (a hand-edited
+     or synced copy) goes back to its default before the first render */
+  const num=(v,d)=>{const n=typeof v==='number'?v:typeof v==='string'&&v.trim()!==''?Number(v):NaN;return Number.isFinite(n)?n:d};
+  for(const k of ['xp','currency','energy','streak','dailyGoal','lastEnergyAt'])if(k in out)out[k]=num(out[k],typeof DEFAULT_STATE[k]==='number'?DEFAULT_STATE[k]:0);
+  if(out.streakMeta&&typeof out.streakMeta==='object')for(const k of ['currentStreak','longestStreak','streakFreeze'])if(k in out.streakMeta)out.streakMeta[k]=num(out.streakMeta[k],0);
   out.completed=Array.isArray(out.completed)?out.completed:[];
   out.mistakes=Array.isArray(out.mistakes)?out.mistakes:[];
   out.stageScores=out.stageScores&&typeof out.stageScores==='object'?out.stageScores:{};
@@ -460,27 +467,3 @@ function renderFillBlank(q,area){
 
        if(!pointerGhost){
          pointerGhost=button.cloneNode(true);
-         pointerGhost.classList.add('v1040-drag-ghost');
-         document.body.appendChild(pointerGhost);
-         button.classList.add('dragging');
-       }
-       pointerGhost.style.left=ev.clientX+'px';
-       pointerGhost.style.top=ev.clientY+'px';
-
-       const target=document.elementFromPoint(ev.clientX,ev.clientY)?.closest?.('.v1040-fill-slot');
-       document.querySelectorAll('#lesson .v1040-fill-slot.drag-over').forEach(x=>{
-         if(x!==target)x.classList.remove('drag-over');
-       });
-       target?.classList.add('drag-over');
-     };
-
-     const end=ev=>{
-       if(ev.pointerId!==e.pointerId)return;
-       button.releasePointerCapture?.(e.pointerId);
-       button.removeEventListener('pointermove',move);
-       button.removeEventListener('pointerup',end);
-       button.removeEventListener('pointercancel',cancel);
-
-       let target=null;
-       if(active)target=document.elementFromPoint(ev.clientX,ev.clientY)?.closest?.('.v1040-fill-slot');
-       removePointerGhost();

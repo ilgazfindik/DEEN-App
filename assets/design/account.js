@@ -5,7 +5,7 @@
  'use strict';
  if(window.DEEN_ACCOUNT)return;
  const TABLE='progress',META='deen_cloud_meta',BACKUP='deen_cloud_backup',AUTH_KEY='deen-auth-v2',MAX=2900000;
- const SKIP=/^(deen_cloud_meta|deen_cloud_backup|deen_cloud_dev\b|deen_v57_last_good_state|deen_v5_migration_backup|deen_app_language_v1|deen_admin_|deen_dev)/;
+ const SKIP=/^(deen_cloud_meta|deen_cloud_backup|deen_cloud_dev\b|deen_premium_entitlement_v1|deen_v57_last_good_state|deen_v5_migration_backup|deen_app_language_v1|deen_admin_|deen_dev)/;
  const S={
   tr:{remDeniedApp:'Bildirim izni verilmedi. iPhone Ayarları’ndan izin verebilirsin.',saveT:'İlerlemeni kaybetme',saveB:'Ücretsiz hesap aç: ilerlemen yedeklensin, başka cihazda da devam edebil.',saveBtn:'Hesap aç',saveLater:'Şimdi değil',remind:'Günlük hatırlatma',remindSub:'O gün çalışmadıysan seni nazikçe hatırlatırız.',remOn:'Hatırlatmayı aç',remOff:'Hatırlatmayı kapat',remAt:'Saat',remDenied:'Bildirim izni verilmedi. Tarayıcı ayarlarından izin verebilirsin.',remUnsup:'Bu tarayıcı bildirimi desteklemiyor. iPhone’da önce uygulamayı ana ekrana ekle.',remDone:'Hatırlatma açık.',label:'Hesap ve yedek',title:'Hesap',intro:'Hesap açarsan ilerlemen güvenle yedeklenir ve başka bir cihazda da devam edebilirsin. Hesap açmak zorunlu değil.',signin:'Giriş yap veya kayıt ol',as:'Giriş yapıldı:',sync:'Şimdi eşitle',syncing:'Eşitleniyor…',synced:'Yedeklendi',last:'Son eşitleme:',never:'henüz yok',out:'Çıkış yap',exp:'Verilerimi indir',del:'Hesabımı sil',sure:'Hesabın ve buluttaki ilerlemen kalıcı olarak silinecek. Bu cihazdaki ilerleme kalır. Emin misin?',yes:'Evet, kalıcı olarak sil',no:'Vazgeç',deleted:'Hesabın silindi.',err:'Bağlantı kurulamadı. Biraz sonra tekrar dene.',cTitle:'İlerleme bulundu',cBody:'Bu cihazdaki ilerleme ile hesabındaki ilerleme farklı. Hangisiyle devam edelim? Seçmediğin taraf silinmez: bu cihazın kopyası yedek olarak saklanır.',cloud:'Hesaptakini kullan',local:'Bu cihazdakini kullan'},
   en:{remDeniedApp:'Notification permission was not granted. You can allow it in the iPhone Settings.',saveT:'Don’t lose your progress',saveB:'Create a free account to back up your progress and continue on any device.',saveBtn:'Create account',saveLater:'Not now',remind:'Daily reminder',remindSub:'If you have not studied that day, we will give you a gentle nudge.',remOn:'Turn reminder on',remOff:'Turn reminder off',remAt:'Time',remDenied:'Notification permission was not granted. You can allow it in your browser settings.',remUnsup:'This browser does not support notifications. On iPhone, add the app to your Home Screen first.',remDone:'Reminder is on.',label:'Account & backup',title:'Account',intro:'With an account your progress is backed up safely and you can continue on another device. An account is optional.',signin:'Sign in or create account',as:'Signed in as',sync:'Sync now',syncing:'Syncing…',synced:'Backed up',last:'Last sync:',never:'not yet',out:'Sign out',exp:'Download my data',del:'Delete my account',sure:'Your account and the progress stored online will be deleted permanently. Progress on this device stays. Are you sure?',yes:'Yes, delete permanently',no:'Cancel',deleted:'Your account was deleted.',err:'Could not connect. Please try again later.',cTitle:'Progress found',cBody:'The progress on this device differs from the progress in your account. Which one should we continue with? Nothing is thrown away: this device\'s copy is kept as a backup.',cloud:'Use my account\'s progress',local:'Use this device\'s progress'},
@@ -18,7 +18,7 @@
  const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
  const ls={get(k){try{return localStorage.getItem(k)}catch(_){return null}},set(k,v){try{localStorage.setItem(k,v);return true}catch(_){return false}},del(k){try{localStorage.removeItem(k)}catch(_){}}};
  let rem={on:false,hour:19,msg:'',busy:false};
- let client=null,user=null,busy=false,timer=null,lastHash='',conflictOpen=false,status='';
+ let client=null,user=null,busy=false,timer=null,lastHash='',conflictOpen=false,status='',pending=false,dismissedAt=0,forceAsk=false;
 
  function keys(){const out=[];try{for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k&&/^deen_/.test(k)&&!SKIP.test(k))out.push(k)}}catch(_){}return out.sort()}
  function snapshot(){const o={};for(const k of keys()){const v=ls.get(k);if(v!=null)o[k]=v}return o}
@@ -83,6 +83,7 @@
  async function reconcile(){
   if(busy||!user)return;busy=true;status='syncing';render();
   try{
+   pending=false;
    const row=await fetchRow(),m=meta(),local=snapshot(),lx=xpOf(local);
    if(!row){if(lx.onboarded||lx.xp>0)await upload(null);else setMeta({uid:user.id,revision:0,at:Date.now()});}
    else if(m.uid===user.id&&m.revision===row.revision){
@@ -96,15 +97,21 @@
     else if(!cx.onboarded&&cx.xp===0){await upload(row)}
     else await ask(row);
    }
-   lastHash=hashOf(snapshot());status='ok';startTimer();
+   lastHash=hashOf(snapshot());status=pending?'wait':'ok';startTimer();
   }catch(e){status='err'}
   finally{busy=false;render()}
  }
  function ask(row){
-  if(conflictOpen)return;conflictOpen=true;const t=T();
+  pending=true;
+  if(conflictOpen)return;
+  // Closed without a choice a moment ago: do not open it again on every background sync, only when asked.
+  if(!forceAsk&&Date.now()-dismissedAt<10*60*1000)return;
+  forceAsk=false;conflictOpen=true;const t=T();
   const html='<p>'+esc(t.cBody)+'</p><div class="dacc-actions"><button type="button" class="dacc-btn" data-acc="useCloud">'+esc(t.cloud)+'</button><button type="button" class="dacc-btn dacc-alt" data-acc="useLocal">'+esc(t.local)+'</button></div>';
   window.__deenAccRow=row;
   try{window.sheet?.(t.cTitle,html)}catch(_){}
+  const dlg=document.getElementById('v5Sheet');
+  if(dlg)dlg.addEventListener('close',()=>{if(conflictOpen){conflictOpen=false;dismissedAt=Date.now();status='wait';render()}},{once:true});
  }
  async function push(){
   if(busy||!user||!client||conflictOpen)return;
@@ -117,10 +124,10 @@
   catch(_){status='err'}
   finally{busy=false}
  }
- async function chooseCloud(){const row=window.__deenAccRow;conflictOpen=false;if(!row)return;applyCloud(row.data);setMeta({uid:user.id,revision:row.revision,at:Date.now()});reloadSoon()}
+ async function chooseCloud(){const row=window.__deenAccRow;conflictOpen=false;pending=false;if(!row)return;applyCloud(row.data);setMeta({uid:user.id,revision:row.revision,at:Date.now()});reloadSoon()}
  async function chooseLocal(){
-  const row=window.__deenAccRow;conflictOpen=false;if(!row)return;
-  try{ls.set(BACKUP,JSON.stringify({at:Date.now(),data:row.data}));const r=await upload(row);if(r==='conflict')throw Error('conflict');status='ok'}catch(_){status='err'}
+  const row=window.__deenAccRow;conflictOpen=false;pending=false;if(!row)return;
+  try{ls.set(BACKUP,JSON.stringify({at:Date.now(),data:row.data}));const r=await upload(row);if(r==='conflict')throw Error('conflict');status='ok';lastHash=hashOf(snapshot());try{window.closeSheet?.()}catch(_){}}catch(_){status='err'}
   render();
  }
 
@@ -228,7 +235,7 @@
  function body(){
   const t=T(),m=meta();
   if(!user)return '<p>'+esc(t.intro)+'</p><div class="dacc-actions"><button type="button" class="dacc-btn" data-acc="signin">'+esc(t.signin)+'</button></div>'+(nat()?pushBlock():'');
-  const msg=status==='syncing'?t.syncing:status==='err'?t.err:status==='ok'?t.synced:'';
+  const msg=status==='syncing'?t.syncing:status==='err'?t.err:status==='wait'?t.cTitle:status==='ok'?t.synced:'';
   return '<p>'+esc(t.as)+' <b dir="ltr">'+esc(user.email||'')+'</b></p><p class="dacc-small">'+esc(t.last)+' '+esc(m.at?fmt(m.at):t.never)+'</p><p class="dacc-status" role="status" aria-live="polite">'+esc(msg)+'</p>'+
    '<div class="dacc-actions"><button type="button" class="dacc-btn" data-acc="sync">'+esc(t.sync)+'</button><button type="button" class="dacc-btn dacc-alt" data-acc="export">'+esc(t.exp)+'</button><button type="button" class="dacc-btn dacc-alt" data-acc="out">'+esc(t.out)+'</button><button type="button" class="dacc-btn dacc-danger" data-acc="del">'+esc(t.del)+'</button></div>'+pushBlock();
  }
@@ -252,7 +259,7 @@
   const b=ev.target.closest?.('[data-acc]');if(!b)return;const a=b.dataset.acc,t=T();
   if(a==='signin'){try{closeSheet()}catch(_){}window.DEEN_AUTH_GATE?.show?.({explicit:true});ensureClient().catch(()=>{})}
   else if(a==='saveLater'){const m=saveMeta();ls.set(SAVE_KEY,JSON.stringify({at:Date.now(),n:(m.n||0)+1}));document.getElementById('dsSaveCard')?.remove()}
-  else if(a==='sync'){status='syncing';render();try{await ensureClient();if(!user){const {data}=await client.auth.getSession();user=data?.session?.user||null}lastHash='';await reconcile()}catch(_){status='err';render()}}
+  else if(a==='sync'){status='syncing';render();try{await ensureClient();if(!user){const {data}=await client.auth.getSession();user=data?.session?.user||null}lastHash='';forceAsk=true;pending=false;await reconcile()}catch(_){status='err';render()}}
   else if(a==='export')download();
   else if(a==='out'){try{await client.auth.signOut()}catch(_){}user=null;stopTimer();status='';render()}
   else if(a==='del'){const n=document.getElementById('daccBody');if(n)n.innerHTML='<p>'+esc(t.sure)+'</p><div class="dacc-actions"><button type="button" class="dacc-btn dacc-danger" data-acc="delYes">'+esc(t.yes)+'</button><button type="button" class="dacc-btn dacc-alt" data-acc="delNo">'+esc(t.no)+'</button></div>'}
@@ -284,6 +291,6 @@
   _keys:keys,_snapshot:snapshot,version:'account-v1'
  });
  // Small, self-contained styling for the sheet content.
- const st=document.createElement('style');st.textContent='#dsSaveCard{display:grid;gap:6px;margin:10px 14px;padding:14px;border-radius:16px;background:rgba(49,239,207,.08);border:1.5px solid rgba(49,239,207,.34)}#dsSaveCard b{font-size:1rem}#dsSaveCard span{opacity:.85;font-size:.88rem;line-height:1.4}#dsSaveCard .dsc-actions{display:flex;gap:10px;align-items:center;margin-top:6px}#dsSaveCard .dsc-btn{min-height:40px;border-radius:12px;border:0;padding:0 16px;font:inherit;font-weight:800;background:#31efcf;color:#04231d;cursor:pointer}#dsSaveCard .dsc-alt{background:none;border:0;color:inherit;opacity:.7;font:inherit;text-decoration:underline;cursor:pointer;min-height:40px}.dacc-actions{display:grid;gap:10px;margin-top:14px}.dacc-btn{min-height:48px;border-radius:14px;border:0;padding:0 16px;font:inherit;font-weight:800;background:var(--ds-green,#58cc02);color:#fff;cursor:pointer}.dacc-alt{background:transparent;border:2px solid currentColor;color:inherit;opacity:.85}.dacc-danger{background:#d93f3f}.dacc-small{opacity:.7;font-size:.9em}.dacc-status{min-height:1.2em;font-weight:700}.dacc-hr{border:0;border-top:1px solid currentColor;opacity:.2;margin:18px 0 12px}.dacc-h{margin:0 0 4px}.dacc-row{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:10px;font-weight:700}.dacc-row select{min-height:40px;border-radius:10px;padding:0 10px;font:inherit}';
+ const st=document.createElement('style');st.textContent='#dsSaveCard{display:grid;gap:6px;margin:10px 14px;padding:14px;border-radius:16px;background:rgba(226,185,95,.08);border:1.5px solid rgba(226,185,95,.38)}#dsSaveCard b{font-size:1rem}#dsSaveCard span{opacity:.85;font-size:.88rem;line-height:1.4}#dsSaveCard .dsc-actions{display:flex;gap:10px;align-items:center;margin-top:6px}#dsSaveCard .dsc-btn{min-height:40px;border-radius:12px;border:0;padding:0 16px;font:inherit;font-weight:800;background:#31efcf;color:#04231d;cursor:pointer}#dsSaveCard .dsc-alt{background:none;border:0;color:inherit;opacity:.7;font:inherit;text-decoration:underline;cursor:pointer;min-height:40px}.dacc-actions{display:grid;gap:10px;margin-top:14px}.dacc-btn{min-height:48px;border-radius:14px;border:0;padding:0 16px;font:inherit;font-weight:800;background:linear-gradient(180deg,#f2cf84,#e2b95f);color:#16122f;box-shadow:0 3px 0 #a9823a;cursor:pointer}.dacc-alt{background:transparent;border:2px solid rgba(226,185,95,.6);color:#f2cf84;box-shadow:none;opacity:1}.dacc-danger{background:#d93f3f}.dacc-small{opacity:.7;font-size:.9em}.dacc-status{min-height:1.2em;font-weight:700}.dacc-hr{border:0;border-top:1px solid currentColor;opacity:.2;margin:18px 0 12px}.dacc-h{margin:0 0 4px}.dacc-row{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:10px;font-weight:700}.dacc-row select{min-height:40px;border-radius:10px;padding:0 10px;font:inherit}';
  document.head.appendChild(st);
 })();

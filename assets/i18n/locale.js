@@ -81,5 +81,8 @@
  window.DEEN_I18N=Object.freeze({t,showGate,hasPreference,languages:()=>languages.map(l=>({...l})),keys:()=>Object.keys(copy.tr),version:'global-locale-entry-v1'});
  window.DEEN_APP_LOCALE=Object.freeze({get,set,apply,commit,hydrate,persist,normalize,renderSettings,supported:()=>languages.map(l=>l.id),version:'global-locale-entry-v1'});
  document.addEventListener('deen:settings-rendered',renderSettings);
+ // Some ways of opening Settings do not send the event; add the language row whenever the Settings sheet is drawn without it.
+ (function watchSettings(){const body=document.getElementById('v5SheetBody');if(!body){setTimeout(watchSettings,500);return}
+  let q=false;new MutationObserver(()=>{if(q)return;q=true;requestAnimationFrame(()=>{q=false;if(!body.querySelector('[data-deen-app-language]'))renderSettings()})}).observe(body,{childList:true})})();
  apply(current);
 })();

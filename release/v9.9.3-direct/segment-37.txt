@@ -1,3 +1,5 @@
+    --deen-final-slot:96px;
+    --deen-final-h:116px;
     --deen-final-art-w:94px;
     --deen-final-art-h:114px;
     column-gap:8px!important;
@@ -1179,6 +1181,3 @@ if(typeof LEGACY_RENDER==='function'){
        question:actualQuestion
      };
      queueMicrotask(()=>dispatch('deen:question-graded',detail));
-     return out;
-   };
-   guardedComplete.__deen9953=true;

@@ -89,7 +89,7 @@
   const title=document.getElementById('lessonNoteTitle'),note=document.getElementById('lessonNoteText');
   if(title){const base=setBase(title,qid+'-note-title');title.textContent=profile==='child'?'Küçük adım, kalıcı öğrenme.':profile==='teen'?'Kısa odak, net cevap.':base}
   if(note){const base=setBase(note,qid+'-note');note.textContent=profile==='child'?'Önce soruyu anla, sonra cevabı seç. Yanlış yaparsan birlikte düzeltiriz.':profile==='teen'?'Soruyu dikkatle değerlendir; hata olursa açıklamayla hemen pekiştir.':base}
-  const frame=document.querySelector('.question-frame');if(frame){let badge=frame.querySelector('.v950-age-badge');if(!badge){badge=document.createElement('div');badge.className='v950-age-badge';const anchor=document.getElementById('qStage');anchor?.before(badge)}if(badge)badge.textContent=meta(profile).icon+' '+meta(profile).label.toUpperCase()+' ANLATIM'}
+  const frame=document.querySelector('.question-frame');if(frame){let badge=frame.querySelector('.v950-age-badge');if(!badge){badge=document.createElement('div');badge.className='v950-age-badge';const anchor=document.getElementById('qStage');anchor?.before(badge)}if(badge)badge.textContent=meta(profile).icon+' '+meta(profile).label.toLocaleUpperCase('tr-TR')+' ANLATIM'}
   document.querySelectorAll('.v857-scene-body').forEach(el=>{const base=setBase(el,qid+'-scene');el.textContent=profile==='adult'?base:presentExplanation(base,profile,false)});
   renders++;return true;
  }

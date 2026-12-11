@@ -25,7 +25,7 @@ html.dac-open,html.dac-open body{overflow:hidden!important}
 .dac-prompt{font-size:23px;font-weight:900;line-height:1.22;margin:0 0 18px;text-wrap:balance}
 
 .dac-card{background:linear-gradient(180deg,#123439,#0d282c);border:1px solid rgba(214,255,240,.09);border-radius:26px;padding:22px 20px 20px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;box-shadow:0 8px 0 #071d20}
-.dac-big{font-family:var(--dac-ar);font-size:118px;line-height:1.25;color:#e9cf93}
+.dac-big{font-family:var(--dac-ar);font-size:118px;line-height:1.7;padding-bottom:.1em;color:#e9cf93}
 .dac-name{font-size:26px;font-weight:900}
 .dac-name.is-sm{font-size:21px}
 .dac-tip{color:#c9ddd8;font-size:15.5px;line-height:1.45;max-width:32ch;font-weight:700}
@@ -47,7 +47,7 @@ html.dac-open,html.dac-open body{overflow:hidden!important}
 .dac-form b.is-to{color:#e9cf93}
 .dac-arrow{color:#9bb7b0;font-size:20px}
 
-.dac-shown{align-self:center;font-family:var(--dac-ar);font-size:96px;line-height:1.25;color:#e9cf93;margin:-4px 0 14px}
+.dac-shown{align-self:center;position:relative;z-index:1;font-family:var(--dac-ar);font-size:96px;line-height:1.8;color:#e9cf93;margin:-14px 0 8px;padding-bottom:.12em}
 .dac-listen{align-self:center;width:96px;height:96px;border-radius:28px;background:linear-gradient(180deg,#52e5bd,#2fc39b)!important;color:#053329!important;display:grid;place-items:center;box-shadow:0 7px 0 #1b8a6c;margin:4px 0 26px}
 .dac-listen svg{width:44px;height:44px}
 .dac-listen:active{transform:translateY(5px);box-shadow:0 2px 0 #1b8a6c}
@@ -114,7 +114,7 @@ html:has(#deenMobileAdminButton) .dac-top{padding-right:74px}
 /* Words, phrases and verses: sized glyphs, parts, the verse with the word marked, build and find. */
 .dac-big.is-mid{font-size:76px;line-height:1.5}
 .dac-big.is-long{font-size:38px;line-height:1.8}
-.dac-shown.is-mid{font-size:64px;line-height:1.5}
+.dac-shown.is-mid{font-size:64px;line-height:1.9}
 .dac-shown.is-long{font-size:34px;line-height:1.8;text-align:center}
 .dac-opts.is-long{grid-template-columns:1fr}
 .dac-opts.is-long:not(.is-text) .dac-opt{font-size:30px;line-height:1.7;min-height:72px}

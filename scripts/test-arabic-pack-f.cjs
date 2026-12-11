@@ -71,7 +71,8 @@ for(const lesson of lessons){
    const parts=(card.excerpt||card.glyph).split(/\s+/);
    const expected=match[1]==='first'?parts[0]:match[1]==='last'?parts.at(-1):parts[1];
    assert.equal(correct.glyph,expected);
-   assert.equal(q.target,card.glyph);
+   // the whole excerpt the answer is counted in is shown, not only the card's word
+   assert.equal(q.target,card.excerpt||card.glyph);
   }else if(kind==='neighbor'){
    const tokens=card.excerpt.split(/\s+/),i=tokens.indexOf(card.glyph);
    assert.ok(i>=0);

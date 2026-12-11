@@ -58,7 +58,8 @@
        const strong=document.createElement('strong');
        strong.textContent=answer;
        line.append(label,strong);
-       document.getElementById('feedbackText')?.after(line);
+       const ft=document.getElementById('feedbackText');
+       if(ft)ft.before(line);else document.getElementById('feedbackTitle')?.after(line);
      }
    }
 

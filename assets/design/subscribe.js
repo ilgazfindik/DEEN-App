@@ -58,7 +58,7 @@
  const app=()=>{try{return typeof state==='object'&&state?state:null}catch(_){return null}};
  const native=()=>{try{const C=window.Capacitor;return !!(C&&C.isNativePlatform&&C.isNativePlatform())}catch(_){return false}};
  const store=()=>{try{return native()&&window.DEEN_NATIVE_PLUGIN?window.DEEN_NATIVE_PLUGIN('DeenStore'):null}catch(_){return null}};
- const toastMsg=m=>{try{toast(m)}catch(_){}};
+ const toastMsg=m=>{try{const t=document.getElementById('v5Toast');if(t&&t.parentElement!==document.body){document.body.appendChild(t);t.style.position='fixed'}toast(m)}catch(_){}};
 
  // ---- Entitlement ----
  const readCache=()=>{try{const c=JSON.parse(localStorage.getItem(CACHE)||'null');return c&&typeof c==='object'?c:null}catch(_){return null}};
@@ -67,7 +67,10 @@
  // so the free experience and the paywall can be tried at once. The Apple subscription itself is not touched.
  const OFF='deen_admin_premium_off';
  const forcedOff=()=>{try{return !!window.__DEEN_DEV_MODE__&&localStorage.getItem(OFF)==='1'}catch(_){return false}};
- const cacheActive=()=>{if(forcedOff())return false;const c=readCache();return !!(c&&c.active&&(!c.expires||c.expires>Date.now()))};
+ // The cached answer is only a stand-in until the App Store answers again: one without an end date counts for 3 days
+ // after it was checked (a hand-made {active:true} never counts), one with an end date until then.
+ const cacheActive=()=>{if(forcedOff())return false;const c=readCache();if(!c||c.active!==true)return false;const now=Date.now(),at=Number(c.checkedAt)||0;
+  if(Number(c.expires)>0)return c.expires>now;return at>0&&at<=now+60000&&now-at<3*864e5};
  const entitlement={source:'app-store',get active(){return native()&&cacheActive()},get info(){return readCache()}};
  // In the iPhone app the App Store decides; on the web the developer preview keeps its own local trial object.
  if(native()||!window.DEEN_PREMIUM_ENTITLEMENT)window.DEEN_PREMIUM_ENTITLEMENT=entitlement;
@@ -83,7 +86,7 @@
  let products=null,loading=null;
  async function loadProducts(){
   const p=store();if(!p)return null;if(products)return products;
-  if(!loading)loading=p.products({ids:[IDS.yearly,IDS.monthly]}).then(r=>{const m={};(r&&r.products||[]).forEach(x=>{m[x.id]=x});products=(m[IDS.yearly]||m[IDS.monthly])?m:null;return products}).catch(()=>null).finally(()=>{loading=null});
+  if(!loading)loading=Promise.race([p.products({ids:[IDS.yearly,IDS.monthly]}),new Promise((_,rej)=>setTimeout(()=>rej(new Error('timeout')),12000))]).then(r=>{const m={};(r&&r.products||[]).forEach(x=>{m[x.id]=x});products=(m[IDS.yearly]||m[IDS.monthly])?m:null;if(products&&!products[IDS[plan]])plan=products[IDS.monthly]?'monthly':'yearly';return products}).catch(()=>null).finally(()=>{loading=null});
   return loading;
  }
  // A price written like the store writes it: the store's own text with the number replaced ("49,99 €" -> "4,17 €").
@@ -149,13 +152,15 @@
  }
  async function buy(){
   const p=store(),t=L();if(!p||busy||!products)return;
-  const id=IDS[plan];if(!products[id])return;
+  if(!products[IDS[plan]]){const alt=Object.keys(IDS).find(k=>products[IDS[k]]);if(!alt)return;plan=alt}
+  const id=IDS[plan];
   if(!(await gate()))return;
   busy=true;paint();
   try{
    const r=await p.purchase({id});
    if(r&&r.status==='purchased'){takeEntitlement(r.entitlement||{active:true,productId:id});toastMsg(t.done);close()}
    else if(r&&r.status==='pending')toastMsg(t.pending);
+   else if(r&&r.status!=='cancelled'&&r.status!=='canceled')toastMsg(t.err);
   }catch(_){toastMsg(t.err)}
   finally{busy=false;paint()}
  }
@@ -177,7 +182,7 @@
  // Profile: a Premium card right under the learner's identity (the profile design places and styles .deen-hub-profile).
  function profileCard(){
   const body=document.getElementById('profileScreenBody');if(!body||!body.querySelector(':scope>.v5-profilehead'))return;
-  const c=L().card,on=cacheActive(),sig=lang()+'|'+on;
+  const c=L().card,on=cacheActive(),noTrial=!!(products&&products[IDS.yearly]&&!(products[IDS.yearly].trial&&products[IDS.yearly].eligibleForTrial)),sig=lang()+'|'+on+'|'+noTrial;
   let card=body.querySelector(':scope>.deen-hub-profile');
   if(card&&card.dataset.sub===sig)return;
   if(card)card.remove();
@@ -185,7 +190,7 @@
   card.innerHTML='<div class="dh-topline"><span class="dh-crown" aria-hidden="true"></span><span class="dh-brand"></span><span class="dh-status"></span></div><h2 class="dh-headline"></h2><p class="dh-summary"></p><p class="dh-perks"></p><div class="dh-profile-actions"><button type="button" class="dh-main" data-sub-open="1"><span class="dh-main-label"></span><span aria-hidden="true">→</span></button>'+(on?'':'<button type="button" class="dh-compare" data-sub-open="1"></button>')+'</div>';
   card.querySelector('.dh-brand').textContent='ILNURA PREMIUM';card.querySelector('.dh-status').textContent=on?c.on:'ILNURA PREMIUM';
   card.querySelector('.dh-headline').textContent=c.head;card.querySelector('.dh-summary').textContent=c.sum;card.querySelector('.dh-perks').textContent=c.perks;
-  card.querySelector('.dh-main-label').textContent=on?c.onMain:c.main;const tr=card.querySelector('.dh-compare');if(tr)tr.textContent=c.trial;
+  card.querySelector('.dh-main-label').textContent=on?c.onMain:c.main;const tr=card.querySelector('.dh-compare');if(tr){if(noTrial)tr.remove();else tr.textContent=c.trial}
   const head=body.querySelector(':scope>.v5-profilehead');head.after(card);
  }
  // Top bar: a crown next to the stats; gold when Premium is on.

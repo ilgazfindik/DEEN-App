@@ -1,3 +1,22 @@
+    'Ahlakın inançla hiçbir ilişkisi yoktur.'
+   ],
+   correct_answer:'İman, ibadet ve ahlak ilişki kurabilen alanlardır.',
+   explanation_tr:'Bölümde bu üç alan eşitlenmeden, aralarındaki bağın fark edilmesi hedefleniyor.',
+   source_reference:'DEEN U01-S06 mevcut içerik',source_evidence_note:'U01-S06-004 ve U01-S06-006 içindeki aynı kazanımı büyük kart seçimiyle yeniden ölçer.',source_urls:[],
+   terminology_note:'Mevcut ünite anlatımını yeniden ifade eder; yeni hüküm eklemez.'
+  },
+  {
+   id:'DEEN-U01-S06-015',stage_id:TARGET,unit_id:'U01',type:'match',question_type:'match',activity_type:'matching',difficulty:2,
+   topic:'Temel rehberlik kavramları',concept_id:'u01-s06-guidance-basics',
+   question_tr:'Kavramları bu ünitedeki rollerine göre eşleştir.',
+   pairs:[
+    {left:'Kur’an',right:'Temel rehber'},
+    {left:'Hz. Muhammed',right:'Peygamber ve örnek rehber'},
+    {left:'İbadet',right:'Kulluk davranışları'},
+    {left:'Ahlak',right:'Davranış ve tutumlar'}
+   ],
+   explanation_tr:'Bu eşleştirme, bölüm boyunca tekrar edilen Kur’an, peygamber, ibadet ve ahlak kavramlarını birlikte hatırlatır.',
+   source_reference:'DEEN U01 mevcut kavram çerçevesi',source_evidence_note:'U01-S06-007, U01-S06-009, U01-S06-011 ve önceki U01 aşamalarındaki mevcut kavram açıklamalarını eşleştirme biçiminde toplar.',source_urls:[],
    terminology_note:'Yalnızca mevcut kavram rollerini tekrar eder; yeni dinî ayrıntı eklemez.'
   },
   {
@@ -610,23 +629,3 @@
  function balancedPlan(items){
   const src=Array.isArray(items)?items.filter(Boolean):[];if(src.length<2)return[...src];
   const pool=src.map((q,i)=>({q,i,type:classify(q),family:FAMILY[classify(q)]||'other',concept:concept(q),difficulty:difficulty(q)}));
-  const out=[],lastConceptPos=new Map(),conceptTypes=new Map(),typeUse={};
-  while(pool.length){
-   const pos=out.length,total=src.length,last=out.at(-1),prev=out.at(-2),counts={};
-   pool.forEach(x=>counts[x.type]=(counts[x.type]||0)+1);
-   let typeChoices=Object.keys(counts).filter(t=>!last||t!==last.type);if(!typeChoices.length)typeChoices=Object.keys(counts);
-   typeChoices.sort((a,b)=>{
-    const countDiff=counts[b]-counts[a];if(countDiff)return countDiff;
-    const aTwo=prev&&a===prev.type?1:0,bTwo=prev&&b===prev.type?1:0;if(aTwo!==bTwo)return aTwo-bTwo;
-    const useDiff=Number(typeUse[a]||0)-Number(typeUse[b]||0);if(useDiff)return useDiff;
-    return a.localeCompare(b,'tr');
-   });
-   const chosenType=typeChoices[0];let candidates=pool.filter(x=>x.type===chosenType);
-   const spaced=candidates.filter(x=>!x.concept||!lastConceptPos.has(x.concept)||pos-lastConceptPos.get(x.concept)>=3);if(spaced.length)candidates=spaced;
-   const target=desiredDifficulty(pos,total);
-   candidates.sort((a,b)=>{
-    const score=x=>{
-     let s=0;s-=Math.abs(x.difficulty-target)*.58;
-     if(last&&x.family!==last.family)s+=.38;
-     if(pos===0&&['card','match','fill_blank','mcq'].includes(x.type))s+=.45;
-     if(pos>=Math.max(1,total-2)&&['scenario','odd_one_out','sequence'].includes(x.type))s+=.72;

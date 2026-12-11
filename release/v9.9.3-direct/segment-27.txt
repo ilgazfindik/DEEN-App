@@ -1,3 +1,23 @@
+  const out=[],lastConceptPos=new Map(),conceptTypes=new Map(),typeUse={};
+  while(pool.length){
+   const pos=out.length,total=src.length,last=out.at(-1),prev=out.at(-2),counts={};
+   pool.forEach(x=>counts[x.type]=(counts[x.type]||0)+1);
+   let typeChoices=Object.keys(counts).filter(t=>!last||t!==last.type);if(!typeChoices.length)typeChoices=Object.keys(counts);
+   typeChoices.sort((a,b)=>{
+    const countDiff=counts[b]-counts[a];if(countDiff)return countDiff;
+    const aTwo=prev&&a===prev.type?1:0,bTwo=prev&&b===prev.type?1:0;if(aTwo!==bTwo)return aTwo-bTwo;
+    const useDiff=Number(typeUse[a]||0)-Number(typeUse[b]||0);if(useDiff)return useDiff;
+    return a.localeCompare(b,'tr');
+   });
+   const chosenType=typeChoices[0];let candidates=pool.filter(x=>x.type===chosenType);
+   const spaced=candidates.filter(x=>!x.concept||!lastConceptPos.has(x.concept)||pos-lastConceptPos.get(x.concept)>=3);if(spaced.length)candidates=spaced;
+   const target=desiredDifficulty(pos,total);
+   candidates.sort((a,b)=>{
+    const score=x=>{
+     let s=0;s-=Math.abs(x.difficulty-target)*.58;
+     if(last&&x.family!==last.family)s+=.38;
+     if(pos===0&&['card','match','fill_blank','mcq'].includes(x.type))s+=.45;
+     if(pos>=Math.max(1,total-2)&&['scenario','odd_one_out','sequence'].includes(x.type))s+=.72;
      if(x.type==='true_false'&&pos>=Math.max(1,total-2))s-=.9;
      if(x.concept&&lastConceptPos.has(x.concept)){
       const gap=pos-lastConceptPos.get(x.concept),seen=conceptTypes.get(x.concept)||new Set();
@@ -648,41 +668,3 @@
 
   // Zorluk hesaplama (çocuk için basitleştirilmiş)
   function difficulty(q){
-   const d={easy:0,medium:1,hard:2}[String(q?.difficulty||'').toLowerCase()]??1;
-   const c={recognition:0,recall:1,application:2}[String(q?.cognitive_level||'').toLowerCase()]??1;
-   // Toddler tipleri daha düşük zorlukta başlar
-   const toddlerBoost=TODDLER_TYPES[classify(q)]?-0.5:0;
-   return Math.max(0,d*2+c+toddlerBoost);
-  }
-
-  // İstenen zorluk eğrisi (yavaş artış)
-  function desiredDifficulty(pos,total){
-   if(total<=1)return 1;
-   const x=pos/(total-1);
-   // Daha yavaş zorluk artışı - çocuklar için
-   if(x<0.2)return 1;      // İlk %20: çok kolay
-   if(x<0.5)return 1.8;    // Orta: kolay-orta
-   if(x<0.8)return 2.5;    // Geç orta: orta
-   return 3.5;             // Son: orta-zor
-  }
-
-  // Analiz fonksiyonu
-  function analyze(items){
-   const types=(items||[]).map(classify);
-   const counts={};
-   types.forEach(t=>counts[t]=(counts[t]||0)+1);
-
-   let immediateRepeats=0,twoBackRepeats=0;
-   for(let i=1;i<types.length;i++){
-    if(types[i]===types[i-1])immediateRepeats++;
-    if(i>1&&types[i]===types[i-2])twoBackRepeats++;
-   }
-
-   // Aile tekrarlarını kontrol et
-   let familyRepeats=0;
-   const families=types.map(getFamily);
-   for(let i=1;i<families.length;i++){
-    if(families[i]===families[i-1]&&families[i]!=='other')familyRepeats++;
-   }
-
-   const conceptMap=new Map();

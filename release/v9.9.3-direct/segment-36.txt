@@ -699,7 +699,8 @@
        const strong=document.createElement('strong');
        strong.textContent=answer;
        line.append(label,strong);
-       document.getElementById('feedbackText')?.after(line);
+       const ft=document.getElementById('feedbackText');
+       if(ft)ft.before(line);else document.getElementById('feedbackTitle')?.after(line);
      }
    }
 
@@ -1178,5 +1179,3 @@
 
 @media(max-width:420px){
   #lesson .question-frame .deen-character-question-row.deen-companion-runtime-row{
-    --deen-final-slot:96px;
-    --deen-final-h:116px;

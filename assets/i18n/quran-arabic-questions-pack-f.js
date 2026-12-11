@@ -29,13 +29,13 @@
    'Lernbedeutung von '+item.glyph+': '+item.gloss.de+'.',
    'Sens étudié de '+item.glyph+' : '+item.gloss.fr+'.');
   if(kind==='note'||kind==='role') {
-   const label=kind==='role'?item.role:item.note;
+   const label=kind==='role'?item.role:item.note,end=x=>/[.!?…]$/.test(String(x).trim())?String(x).trim():String(x).trim()+'.';
    return t(
-    '«'+item.glyph+'»: '+label.tr+'.',
-    item.glyph+': '+label.en+'.',
-    item.glyph+': '+label.ar+'.',
-    item.glyph+': '+label.de+'.',
-    item.glyph+' : '+label.fr+'.');
+    '«'+item.glyph+'»: '+end(label.tr),
+    item.glyph+': '+end(label.en),
+    item.glyph+': '+end(label.ar),
+    item.glyph+': '+end(label.de),
+    item.glyph+' : '+end(label.fr));
   }
   if(kind==='find')return t(
    '«'+item.glyph+'», '+ref+' kaynağındaki doğru ifadedir: '+item.gloss.tr+'.',
@@ -138,7 +138,8 @@
  function ordinal(lesson,item,position,variant){
   const tokens=item.excerpt.split(/\s+/),right=tokens[position-1];
   if(!right)throw Error('PACK_F_POSITION_OUT_OF_BOUNDS:'+item.id+'/'+position);
-  add({lesson,item,kind:'ordinal',variant,target:item.glyph,correct:'right',
+  // The position is counted in the whole verse, so the whole verse is what the learner sees.
+  add({lesson,item,kind:'ordinal',variant,target:item.excerpt,correct:'right',
    choices:wordOptions(right,tokens),detail:{position},level:3});
  }
  // Meaning lessons: 12 + 12 + 10 = 34.

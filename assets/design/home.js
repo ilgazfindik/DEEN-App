@@ -442,13 +442,13 @@ window.DEEN_NATIVE_PLUGIN=window.DEEN_NATIVE_PLUGIN||function(name){
     '<div class="ds-en-count"><b>'+e+'</b><span>/ '+MAX+'</span></div><div class="ds-en-bar"><i style="width:'+Math.round(e/MAX*100)+'%"></i></div>'+
     '<p class="ds-en-next" id="dsEnNext">'+esc(e>=MAX?L.full:L.next(countdown()))+'</p>'+
     '<p class="ds-en-note">'+esc(L.every)+' '+esc(L.faith)+'</p>')+
-   '<div class="ds-en-actions">'+(prem?'':(e<MAX?'<button type="button" class="ds-en-btn ad" data-act="ad">'+BOLT+'<span>'+esc(L.ad)+'</span></button><small class="ds-en-adnote">'+esc(L.adNote)+'</small>':'')+
+   '<div class="ds-en-actions">'+(prem?'':(e<MAX&&window.__DEEN_DEV_MODE__===true?'<button type="button" class="ds-en-btn ad" data-act="ad">'+BOLT+'<span>'+esc(L.ad)+'</span></button><small class="ds-en-adnote">'+esc(L.adNote)+'</small>':'')+
     '<button type="button" class="ds-en-btn prem" data-act="prem">'+esc(L.prem)+'</button>')+'<button type="button" class="ds-en-btn ok" data-act="ok">'+esc(L.ok)+'</button></div>';
   sheet.querySelector('.ds-en-x').onclick=close;
   sheet.querySelectorAll('[data-act]').forEach(b=>b.onclick=ev=>{
    ev.stopPropagation();const a=b.dataset.act;try{window.DEEN_DS_HAPTIC&&DEEN_DS_HAPTIC.tap()}catch(_){}
    if(a==='ok')return close();
-   if(a==='ad'){const s=app();s.energy=Math.min(MAX,(Number(s.energy)||0)+10);s.lastEnergyAt=Date.now();try{saveState()}catch(_){}try{updateUI()}catch(_){}close();try{toast(L.got)}catch(_){}retry();return}
+   if(a==='ad'&&window.__DEEN_DEV_MODE__===true){const s=app();s.energy=Math.min(MAX,(Number(s.energy)||0)+10);s.lastEnergyAt=Date.now();try{saveState()}catch(_){}try{updateUI()}catch(_){}close();try{toast(L.got)}catch(_){}retry();return}
    if(a==='prem'){close();setTimeout(()=>{try{if(window.DEEN_PREMIUM_OFFER&&DEEN_PREMIUM_OFFER.open)DEEN_PREMIUM_OFFER.open();else premiumPanel()}catch(_){try{premiumPanel()}catch(__){}}},150)}
   });
   clearInterval(timer);timer=setInterval(()=>{const n=document.getElementById('dsEnNext');if(!n||!m.classList.contains('show')){clearInterval(timer);timer=0;return}const s=app(),v=Math.max(0,Math.min(MAX,Number(s.energy)||0));n.textContent=v>=MAX?L.full:L.next(countdown())},1000);

@@ -182,7 +182,7 @@
  let installEvent=null;
  const standalone=()=>{try{return matchMedia('(display-mode: standalone)').matches||navigator.standalone===true}catch(_){return false}};
  const iosSafari=()=>{try{const ua=navigator.userAgent||'';return /iPad|iPhone|iPod/.test(ua)&&!window.MSStream}catch(_){return false}};
- const canInstall=()=>!standalone()&&(!!installEvent||iosSafari());
+ const canInstall=()=>!(window.Capacitor&&window.Capacitor.isNativePlatform&&window.Capacitor.isNativePlatform())&&!standalone()&&(!!installEvent||iosSafari());
  try{
   window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();installEvent=e;setTimeout(()=>{try{render()}catch(_){}},300)});
   window.addEventListener('appinstalled',()=>{installEvent=null;setTimeout(()=>{try{render()}catch(_){}},300)});

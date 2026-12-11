@@ -140,7 +140,7 @@ Q = [
   ['5', '15', '70'],
   'Buhârî ve Müslim’deki hadise göre cemaatle namaz, tek başına kılınan namazdan 27 derece üstündür.'),
  ('sr', 6, 'sr_ayet', 'Namaz ayeti', 'h',
-  '“Namazı kılın, zekâtı verin, rükû edenlerle beraber rükû edin” ayeti hangi surededir?', 'Bakara',
+  '“Namazı kılın, zekâtı verin, rükû edenlerle beraber rükû edin” ayeti hangi suredir?', 'Bakara',
   ['Fâtiha', 'İhlâs', 'Kevser'],
   'Bakara 2:43 namazı, zekâtı ve cemaatle rükûyu emreder.'),
  # --- 7. Ünite Challenge
