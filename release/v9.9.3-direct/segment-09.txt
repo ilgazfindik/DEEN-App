@@ -472,3 +472,4 @@ function renderFillBlank(q,area){
          button.classList.add('dragging');
        }
        pointerGhost.style.left=ev.clientX+'px';
+       pointerGhost.style.top=ev.clientY+'px';

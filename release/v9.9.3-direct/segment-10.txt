@@ -1,4 +1,3 @@
-       pointerGhost.style.top=ev.clientY+'px';
 
        const target=document.elementFromPoint(ev.clientX,ev.clientY)?.closest?.('.v1040-fill-slot');
        document.querySelectorAll('#lesson .v1040-fill-slot.drag-over').forEach(x=>{

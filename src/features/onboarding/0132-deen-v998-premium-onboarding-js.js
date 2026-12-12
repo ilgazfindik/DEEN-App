@@ -220,7 +220,7 @@
    Array.from({length:16},(_,i)=>{const ang=i/16*Math.PI*2,d=140+(i%3)*60;return '<i class="dawn-spark" style="--tx:'+Math.round(Math.cos(ang)*d)+'px;--ty:'+Math.round(Math.sin(ang)*d)+'px;--d:'+(0.1+(i%4)*0.05).toFixed(2)+'s"></i>'}).join('')+
    '<img class="dawn-pet" alt="" src="'+petArt(id)+'"><p class="dawn-text">'+esc(T('journeyStarts'))+'</p>';
   document.body.appendChild(wave);
-  setTimeout(()=>wave.remove(),1950);
+  setTimeout(()=>wave.remove(),4850);
  }
 
  function finish(){
