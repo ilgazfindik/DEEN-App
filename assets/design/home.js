@@ -511,3 +511,123 @@ window.DEEN_NATIVE_PLUGIN=window.DEEN_NATIVE_PLUGIN||function(name){
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',install,{once:true});else install();
  window.DEEN_DS_PANELS=Object.freeze({version:'ds-panels-1',decorate});
 })();
+
+/* First-run guide: the companion walks a brand-new player through the home screen (Clash-style spotlight).
+   Only the highlighted control is tappable on "tap here" steps; "Rehberi geç" skips it. Runs once, for players
+   with no progress, after onboarding and once no sheet is open. DEEN_TOUR.start() replays it (admin panel). */
+(()=>{
+ 'use strict';
+ const KEY='deen_tour_v1',LANGS=['tr','en','de','fr','ar'];
+ const lang=()=>{let l='tr';try{l=window.DEEN_APP_LOCALE?.get?.()||localStorage.getItem('deen_app_language_v1')||'tr'}catch(_){}return LANGS.includes(l)?l:'tr'};
+ const app=()=>{try{return typeof state==='object'&&state?state:null}catch(_){return null}};
+ const native=()=>{try{return !!window.Capacitor?.isNativePlatform?.()}catch(_){return false}};
+ const PET={tr:{cat:'Kedi',owl:'Baykuş',eagle:'Kartal',lion:'Aslan',wolf:'Kurt',turtle:'Kaplumbağa'},en:{cat:'Cat',owl:'Owl',eagle:'Eagle',lion:'Lion',wolf:'Wolf',turtle:'Turtle'},de:{cat:'Katze',owl:'Eule',eagle:'Adler',lion:'Löwe',wolf:'Wolf',turtle:'Schildkröte'},fr:{cat:'Chat',owl:'Chouette',eagle:'Aigle',lion:'Lion',wolf:'Loup',turtle:'Tortue'},ar:{cat:'القط',owl:'البومة',eagle:'النسر',lion:'الأسد',wolf:'الذئب',turtle:'السلحفاة'}};
+ const T={
+  tr:{hi:(n,p)=>`Selam ${n}! Ben ${p}, yol arkadaşın. Sana Ilnura’yı kısaca göstereyim.`,stats:'Burada serin 🔥, enerjin ⚡ ve XP’n ⭐ duruyor. Her gün bir ders yaparsan serin büyür.',crown:'Bu taç Premium’u açar: sınırsız enerji ve daha fazlası. İstersen sonra bakarsın.',card:'Burası “Şimdiki en iyi adım”. Her gün nereden devam edeceğini burada gösteririm.',nav:'Alttan Tekrar, Kur’an, Market ve Profil’e geçersin. Kur’an’da Arapça harfleri ve sureleri öğrenirsin.',go:'Hadi ilk dersine başlayalım! Şu butona dokun.',lesson:'Doğru cevabı seç. Yanlış yaparsan sorun değil, birlikte düzeltiriz.',next:'Devam',ok:'Anladım',skip:'Rehberi geç',tap:'Buraya dokun'},
+  en:{hi:(n,p)=>`Hi ${n}! I’m ${p}, your companion. Let me show you around Ilnura.`,stats:'Here are your streak 🔥, energy ⚡ and XP ⭐. Do one lesson a day and your streak grows.',crown:'This crown opens Premium: unlimited energy and more. You can look at it later.',card:'This is “Your best next step”. Every day I show you where to continue right here.',nav:'Down below you switch to Review, The Quran, Shop and Profile. In The Quran you learn Arabic letters and surahs.',go:'Let’s start your first lesson! Tap this button.',lesson:'Pick the right answer. Mistakes are fine, we fix them together.',next:'Next',ok:'Got it',skip:'Skip the guide',tap:'Tap here'},
+  de:{hi:(n,p)=>`Hallo ${n}! Ich bin ${p}, dein Begleiter. Ich zeige dir kurz Ilnura.`,stats:'Hier sind deine Serie 🔥, Energie ⚡ und XP ⭐. Mach jeden Tag eine Lektion, dann wächst deine Serie.',crown:'Diese Krone öffnet Premium: unbegrenzte Energie und mehr. Du kannst später schauen.',card:'Das ist „Dein bester nächster Schritt“. Hier zeige ich dir jeden Tag, wo es weitergeht.',nav:'Unten wechselst du zu Wiederholen, Koran, Shop und Profil. Im Koran lernst du arabische Buchstaben und Suren.',go:'Lass uns mit deiner ersten Lektion starten! Tippe auf diesen Knopf.',lesson:'Wähle die richtige Antwort. Fehler sind okay, wir korrigieren sie zusammen.',next:'Weiter',ok:'Verstanden',skip:'Anleitung überspringen',tap:'Hier tippen'},
+  fr:{hi:(n,p)=>`Salut ${n} ! Je suis ${p}, ton compagnon. Je te fais faire le tour d’Ilnura.`,stats:'Voici ta série 🔥, ton énergie ⚡ et tes XP ⭐. Fais une leçon par jour et ta série grandit.',crown:'Cette couronne ouvre Premium : énergie illimitée et plus encore. Tu pourras regarder plus tard.',card:'Voici « Ta meilleure prochaine étape ». Chaque jour, je te montre ici où continuer.',nav:'En bas, tu passes à Révision, Le Coran, Boutique et Profil. Dans Le Coran, tu apprends les lettres arabes et les sourates.',go:'Commençons ta première leçon ! Touche ce bouton.',lesson:'Choisis la bonne réponse. Les erreurs ne sont pas graves, on les corrige ensemble.',next:'Suivant',ok:'Compris',skip:'Passer le guide',tap:'Touche ici'},
+  ar:{hi:(n,p)=>`مرحبًا ${n}! أنا ${p}، رفيقك. دعني أعرّفك على إلنورا.`,stats:'هنا سلسلتك 🔥 وطاقتك ⚡ ونقاطك ⭐. أكمل درسًا كل يوم لتكبر سلسلتك.',crown:'هذا التاج يفتح بريميوم: طاقة غير محدودة والمزيد. يمكنك رؤيته لاحقًا.',card:'هذه «أفضل خطوة تالية». كل يوم أريك هنا من أين تكمل.',nav:'من الأسفل تنتقل إلى المراجعة والقرآن والمتجر والملف الشخصي. في القرآن تتعلم الحروف العربية والسور.',go:'لنبدأ درسك الأول! اضغط هذا الزر.',lesson:'اختر الإجابة الصحيحة. الخطأ لا بأس به، سنصححه معًا.',next:'التالي',ok:'فهمت',skip:'تخطَّ الدليل',tap:'اضغط هنا'}
+ };
+ const done=()=>{try{if(localStorage.getItem(KEY)==='1')return true}catch(_){}const s=app();return !!(s&&s.settings&&s.settings.tourV1)};
+ const markDone=()=>{try{localStorage.setItem(KEY,'1')}catch(_){}const s=app();if(s){s.settings=s.settings||{};s.settings.tourV1=true;try{saveState()}catch(_){}}};
+ const fresh=()=>{const s=app();if(!s||!s.onboarded)return null;const c=s.completed;const n=Array.isArray(c)?c.length:Object.keys(c||{}).length;return n===0&&!(Number(s.xp)>0)};
+ const vis=e=>{if(!e||!e.getClientRects().length)return false;const r=e.getBoundingClientRect(),c=getComputedStyle(e);return r.width>0&&r.height>0&&c.visibility!=='hidden'&&c.display!=='none'};
+ const busy=()=>!!document.querySelector('dialog[open],.sub-welcome,.deen-onboard-liquid,[class*="onboard"][class*="overlay"]:not([hidden]),#deenOnboarding:not([hidden])')||!vis(document.getElementById('learnScreen'))||(window.DEEN_BOOT&&window.DEEN_BOOT.isReady&&!window.DEEN_BOOT.isReady());
+ let root=null,steps=[],idx=0,lessonTip=false;
+ const q=s=>document.querySelector(s);
+ function buildSteps(){
+  const t=T[lang()]||T.tr,s=app()||{},pet=String(s.profile&&s.profile.companion||'owl').replace(/[^a-z]/g,'')||'owl';
+  const name=String(s.profile&&s.profile.name||'').trim().split(/\s+/)[0]||'';
+  const nav=()=>{const n=q('nav.bottomnav');if(!native()&&vis(n))return n.getBoundingClientRect();return {left:8,top:innerHeight-88,width:innerWidth-16,height:80}};
+  return {t,pet,list:[
+   {text:t.hi(name||'👋',(PET[lang()]||PET.tr)[pet]||pet)},
+   {sel:'#learnScreen .app-header .stats .stat:not(.sub-crown)',group:true,text:t.stats},
+   {sel:'#learnScreen .app-header .sub-crown',text:t.crown,optional:true},
+   {sel:'#learnScreen .ds-nba',text:t.card,scroll:true},
+   {rect:nav,text:t.nav},
+   {sel:'#v680HomeAction',text:t.go,tap:true,scroll:true}
+  ].filter(st=>!st.optional||vis(q(st.sel)))};
+ }
+ function rectOf(st){
+  if(st.rect)return st.rect();
+  if(!st.sel)return null;
+  const els=[...document.querySelectorAll(st.sel)].filter(vis);if(!els.length)return null;
+  const rs=els.map(e=>e.getBoundingClientRect());
+  const l=Math.min(...rs.map(r=>r.left)),tp=Math.min(...rs.map(r=>r.top)),r=Math.max(...rs.map(r=>r.right)),b=Math.max(...rs.map(r=>r.bottom));
+  return {left:l,top:tp,width:r-l,height:b-tp};
+ }
+ function close(finished){
+  if(root){root.classList.add('out');const r=root;setTimeout(()=>r.remove(),260);root=null}
+  removeEventListener('resize',place);document.removeEventListener('scroll',place,true);
+  markDone();
+  if(finished)lessonTip=true,watchLesson();
+ }
+ function place(){
+  if(!root)return;const st=steps.list[idx];const hole=root.querySelector('.dtour-hole'),card=root.querySelector('.dtour-card');
+  const r=rectOf(st);const pad=8;
+  if(r){hole.hidden=false;hole.style.cssText=`left:${r.left-pad}px;top:${r.top-pad}px;width:${r.width+pad*2}px;height:${r.height+pad*2}px`}else hole.hidden=true;
+  const ch=card.offsetHeight||180,m=14,safeTop=(native()?56:16);
+  let top;
+  if(!r)top=Math.max(safeTop,(innerHeight-ch)/2-40);
+  else if(r.top+r.height/2<innerHeight/2)top=Math.min(r.top+r.height+pad+m,innerHeight-ch-(native()?100:90));
+  else top=Math.max(safeTop,r.top-pad-m-ch);
+  card.style.top=top+'px';
+  root.classList.toggle('tap',!!st.tap);
+ }
+ function show(i){
+  idx=i;const st=steps.list[i];if(!st)return close(true);
+  const el=st.sel&&q(st.sel);
+  if(st.scroll&&el){try{el.scrollIntoView({block:'center',behavior:'smooth'})}catch(_){el.scrollIntoView()}}
+  if(st.sel&&!st.rect&&!rectOf(st))return show(i+1);
+  const card=root.querySelector('.dtour-card');card.classList.remove('in');
+  root.querySelector('.dtour-text').textContent=st.text;
+  root.querySelector('.dtour-next').hidden=!!st.tap;
+  root.querySelector('.dtour-hint').hidden=!st.tap;
+  root.querySelector('.dtour-dots').innerHTML=steps.list.map((_,k)=>`<i class="${k===i?'on':''}"></i>`).join('');
+  setTimeout(()=>{place();void card.offsetWidth;card.classList.add('in')},st.scroll?380:30);
+ }
+ function start(force){
+  if(root)return;if(!force&&(done()||busy()))return;
+  steps=buildSteps();const t=steps.t,l=lang();
+  root=document.createElement('div');root.className='dtour';root.dir=l==='ar'?'rtl':'ltr';root.setAttribute('role','dialog');root.setAttribute('aria-modal','true');
+  root.innerHTML=`<div class="dtour-block"></div><div class="dtour-hole" hidden></div><div class="dtour-card"><img class="dtour-pet" alt="" src="assets/companions/${steps.pet}/${steps.pet}_avatar.png" onerror="this.src='assets/companions/owl/owl_avatar.png'"><div class="dtour-body"><p class="dtour-text"></p><div class="dtour-row"><span class="dtour-dots"></span><span class="dtour-hint">👆 ${t.tap}</span><button type="button" class="dtour-next">${t.next}</button></div><button type="button" class="dtour-skip">${t.skip}</button></div></div>`;
+  document.body.appendChild(root);
+  root.querySelector('.dtour-next').onclick=e=>{e.stopPropagation();show(idx+1)};
+  root.querySelector('.dtour-skip').onclick=e=>{e.stopPropagation();close(false)};
+  root.querySelector('.dtour-block').addEventListener('click',e=>{
+   const st=steps.list[idx];if(!st)return;
+   if(!st.tap){if(!st.sel&&!st.rect)return;return show(idx+1)}
+   const r=rectOf(st);if(r&&e.clientX>=r.left-8&&e.clientX<=r.left+r.width+8&&e.clientY>=r.top-8&&e.clientY<=r.top+r.height+8){const el=q(st.sel);close(true);el&&el.click()}
+   else{const h=root.querySelector('.dtour-hole');h.classList.remove('nudge');void h.offsetWidth;h.classList.add('nudge')}
+  });
+  addEventListener('resize',place);document.addEventListener('scroll',place,true);
+  show(0);
+ }
+ function watchLesson(){
+  let n=0;const tm=setInterval(()=>{
+   if(++n>40||!lessonTip)return clearInterval(tm);
+   const ls=document.getElementById('lesson');if(!vis(ls))return;
+   clearInterval(tm);lessonTip=false;
+   const t=T[lang()]||T.tr,s=app()||{},pet=String(s.profile&&s.profile.companion||'owl').replace(/[^a-z]/g,'')||'owl';
+   const tip=document.createElement('div');tip.className='dtour-tip';tip.dir=lang()==='ar'?'rtl':'ltr';
+   tip.innerHTML=`<img alt="" src="assets/companions/${pet}/${pet}_avatar.png"><p>${t.lesson}</p><button type="button">${t.ok}</button>`;
+   document.body.appendChild(tip);requestAnimationFrame(()=>tip.classList.add('in'));
+   const bye=()=>{tip.classList.remove('in');setTimeout(()=>tip.remove(),260);ls.removeEventListener('click',onAns,true)};
+   const onAns=e=>{if(e.target.closest&&e.target.closest('button')&&!e.target.closest('.dtour-tip'))bye()};
+   tip.querySelector('button').onclick=bye;ls.addEventListener('click',onAns,true);
+   setTimeout(()=>{if(tip.isConnected)bye()},12000);
+  },250);
+ }
+ // Automated test browsers (navigator.webdriver) never get the guide unless deen_tour_test=1, so it cannot block other tests.
+ const auto=(()=>{try{return navigator.webdriver===true&&localStorage.getItem('deen_tour_test')!=='1'}catch(_){return false}})();
+ let tries=0;
+ const poll=auto?0:setInterval(()=>{
+  if(++tries>600||root)return tries>600&&clearInterval(poll);
+  if(done())return clearInterval(poll);
+  const f=fresh();if(f===null)return;
+  if(f===false){markDone();return clearInterval(poll)}
+  if(!busy()){clearInterval(poll);setTimeout(()=>{if(!busy())start(false);else{tries=0;}},700)}
+ },1000);
+ window.DEEN_TOUR={start:()=>start(true),reset:()=>{try{localStorage.removeItem(KEY)}catch(_){}const s=app();if(s&&s.settings)delete s.settings.tourV1}};
+})();
