@@ -30,6 +30,18 @@ async function boot(b,url,{xp}){
   await pg.waitForSelector('.dtour-tip.in',{timeout:8000}).catch(()=>fail('lesson tip did not appear'));
   if(await pg.$('.dtour'))fail('guide still open after the lesson started');
   if(await pg.evaluate(()=>localStorage.getItem('deen_tour_v1'))!=='1')fail('finished guide not remembered');
+  if(!/cevap seç/.test(await pg.textContent('.dtour-tip p')))fail('coach does not ask for an answer');
+  await pg.evaluate(()=>{const b=[...document.querySelectorAll('#lesson button')].find(b=>b.getClientRects().length&&/choice|option/.test(b.className));b&&b.click()});
+  await pg.waitForFunction(()=>/kontrol et|Harika|Sorun değil/i.test(document.querySelector('.dtour-tip p')?.textContent||''),null,{timeout:4000}).catch(()=>fail('coach did not react to the answer'));
+  // First lesson finished: welcome chest on the way home, then the starter tasks card.
+  const before=await pg.evaluate(()=>Number(state.currency)||0);
+  await pg.evaluate(()=>{const st=JSON.parse(localStorage.getItem('deen_starter_v1'));st.done.lesson=true;localStorage.setItem('deen_starter_v1',JSON.stringify(st));document.getElementById('lesson').style.display='none';navigate('learnScreen')});
+  await pg.waitForSelector('.dchest.on',{timeout:8000}).catch(()=>fail('welcome chest did not appear'));
+  await pg.click('.dch-open');await pg.waitForTimeout(500);await pg.click('.dch-open');await pg.waitForTimeout(2500);
+  const after=await pg.evaluate(()=>[Number(state.currency)||0,state.streakMeta&&state.streakMeta.streakFreeze,!!document.querySelector('#dStarter')]);
+  if(after[0]-before<20)fail('chest did not add Pırıltı: '+before+' -> '+after[0]);
+  if(!(after[1]>=1))fail('chest did not add a streak freeze');
+  if(!after[2])fail('starter tasks card missing');
   if(errs.length)fail('page errors: '+errs.join(' | '));
   await ctx.close();
   // Skip ends it.
@@ -46,6 +58,6 @@ async function boot(b,url,{xp}){
   await pg.waitForTimeout(5000);
   if(await pg.$('.dtour'))fail('guide shown to a player with progress');
   await ctx.close();
-  console.log('PASS: first-run guide (new player walk-through, tap-only highlight, lesson tip, skip, existing players)');
+  console.log('PASS: first-run guide (new player walk-through, tap-only highlight, first-lesson coach, welcome chest, starter tasks, skip, existing players)');
  }finally{await b.close();server.close()}
 })().catch(e=>fail(e&&e.stack||String(e)));
