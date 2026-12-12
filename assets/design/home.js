@@ -575,13 +575,23 @@ window.DEEN_NATIVE_PLUGIN=window.DEEN_NATIVE_PLUGIN||function(name){
   card.style.top=top+'px';
   root.classList.toggle('tap',!!st.tap);
  }
+ const sfx=k=>{try{window.DEENSound?.play?.(k)}catch(_){}};
+ let typing=0;
+ // The companion "says" the line: letters appear quickly with soft blips.
+ function typeText(p,txt){
+  clearInterval(typing);const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(reduce){p.textContent=txt;return}
+  const ch=[...txt];let k=0;p.textContent='';p.setAttribute('aria-label',txt);
+  setTimeout(()=>{typing=setInterval(()=>{if(!p.isConnected)return clearInterval(typing);k=Math.min(ch.length,k+2);p.textContent=ch.slice(0,k).join('');if(k%4===0)sfx('guideType');if(k>=ch.length)clearInterval(typing)},26)},260);
+ }
  function show(i){
   idx=i;const st=steps.list[i];if(!st)return close(true);
   const el=st.sel&&q(st.sel);
   if(st.scroll&&el){try{el.scrollIntoView({block:'center',behavior:'smooth'})}catch(_){el.scrollIntoView()}}
   if(st.sel&&!st.rect&&!rectOf(st))return show(i+1);
   const card=root.querySelector('.dtour-card');card.classList.remove('in');
-  root.querySelector('.dtour-text').textContent=st.text;
+  typeText(root.querySelector('.dtour-text'),st.text);
+  sfx(i===0?'guideIn':st.tap?'guideTap':'guideMove');
   root.querySelector('.dtour-next').hidden=!!st.tap;
   root.querySelector('.dtour-hint').hidden=!st.tap;
   root.querySelector('.dtour-dots').innerHTML=steps.list.map((_,k)=>`<i class="${k===i?'on':''}"></i>`).join('');
@@ -598,8 +608,8 @@ window.DEEN_NATIVE_PLUGIN=window.DEEN_NATIVE_PLUGIN||function(name){
   root.querySelector('.dtour-block').addEventListener('click',e=>{
    const st=steps.list[idx];if(!st)return;
    if(!st.tap){if(!st.sel&&!st.rect)return;return show(idx+1)}
-   const r=rectOf(st);if(r&&e.clientX>=r.left-8&&e.clientX<=r.left+r.width+8&&e.clientY>=r.top-8&&e.clientY<=r.top+r.height+8){const el=q(st.sel);close(true);el&&el.click()}
-   else{const h=root.querySelector('.dtour-hole');h.classList.remove('nudge');void h.offsetWidth;h.classList.add('nudge')}
+   const r=rectOf(st);if(r&&e.clientX>=r.left-8&&e.clientX<=r.left+r.width+8&&e.clientY>=r.top-8&&e.clientY<=r.top+r.height+8){const el=q(st.sel);sfx('guideDone');close(true);el&&el.click()}
+   else{const h=root.querySelector('.dtour-hole');h.classList.remove('nudge');void h.offsetWidth;h.classList.add('nudge');sfx('softWrong')}
   });
   addEventListener('resize',place);document.addEventListener('scroll',place,true);
   show(0);
@@ -627,7 +637,7 @@ window.DEEN_NATIVE_PLUGIN=window.DEEN_NATIVE_PLUGIN||function(name){
    if(fbOn){fbOn=false;if(seen>=3){say(t.cDone,'happy');clearInterval(tm);setTimeout(bye,2200);return}}
    const chk=[...ls.querySelectorAll('button')].find(x=>vis(x)&&/kontrol|check|prüf|vérif|تحقق/i.test(x.textContent));
    const ph=chk&&!chk.disabled?'check':'pick';
-   if(ph!==phase){phase=ph;say(ph==='check'?t.cCheck:t.cPick)}
+   if(ph!==phase){phase=ph;say(ph==='check'?t.cCheck:t.cPick);sfx('coachPop')}
   },250);
  }
  // Automated test browsers (navigator.webdriver) never get the guide unless deen_tour_test=1, so it cannot block other tests.

@@ -636,3 +636,4 @@
   const before=orch()?.analyze?.(s.questions)||null,ordered=balancedPlan(s.questions);s.questions.splice(0,s.questions.length,...ordered);
   s.__v873Planned=true;s.__v862Planned=true;const after=orch()?.analyze?.(s.questions)||null;
   s.questionFlow={version:VERSION,build:BUILD,before,after,types:s.questions.map(classify)};
+  lastPlan={stage:s.stage?.id||'',lessonNo:s.lessonNo||null,final:!!s.final,review:!!s.review,before,after,types:[...s.questionFlow.types],at:Date.now()};plans++;

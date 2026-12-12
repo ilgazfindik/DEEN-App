@@ -20,7 +20,7 @@ async function boot(b,url,{xp}){
   // New player: guide appears and walks to the lesson button.
   let {ctx,pg,errs}=await boot(b,url,{xp:0});
   await pg.waitForSelector('.dtour .dtour-card.in',{timeout:15000}).catch(()=>fail('guide did not appear for a new player'));
-  const first=await pg.textContent('.dtour-text');if(!/Ayşe/.test(first)||!/Kedi/.test(first))fail('greeting misses name or companion: '+first);
+  await pg.waitForFunction(()=>{const p=document.querySelector('.dtour-text');return p&&p.textContent===p.getAttribute('aria-label')},null,{timeout:6000}).catch(()=>{});const first=await pg.textContent('.dtour-text');if(!/Ayşe/.test(first)||!/Kedi/.test(first))fail('greeting misses name or companion: '+first);
   let guard=0;while(!(await pg.$eval('.dtour',r=>r.classList.contains('tap')))){if(++guard>8)fail('never reached the tap step');await pg.click('.dtour-next');await pg.waitForTimeout(450)}
   // A tap outside the highlighted button does nothing.
   await pg.mouse.click(20,800);await pg.waitForTimeout(400);

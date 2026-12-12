@@ -575,3 +575,4 @@
       dot.style.setProperty('--dy', (Math.sin(angle)*dist)+'px');
       wrap.appendChild(dot);
     }
+    layer.appendChild(wrap);
