@@ -379,12 +379,26 @@
   if(c)return c==='recall'||c==='recognition';
   return !READING.test(String(q.activity_type||q.type||''));
  }
- // A lesson gets an envelope only when at least half of its questions ask for concept knowledge.
- function conceptLesson(s){const qs=((s&&s.questions)||[]).filter(Boolean);if(!qs.length)return false;return qs.filter(conceptQuestion).length*2>=qs.length}
+ // A definition question asks only what a term means: "Tevekkülün en doğru anlamı hangisidir?", "… inanmaya ___ denir.",
+ // "Tevekkülü tek cümleyle tanımla.", "Tevhid kavramı neyi ifade eder?". Its importance, purpose, examples, relations,
+ // verse quotations and spot-the-mistake questions are not definitions. Judged on the question's Turkish source text.
+ const DEF_TYPES=/^(multiple_choice|fill_blank|missing_item|progressive_recall)$/;
+ const DEF=new RegExp(['anlam(ı|ına)(?![a-zçğıöşü])[^?]{0,30}(hangisi|nedir|gelir)','\\btanım(la|lar|ı)','(_{2,}|kime|neye|\\bne)\\W{0,3}\\s*(denir|denilir|adı verilir|ad verilir)','\\bne demek','\\bne ad verilir',
+  '(kavramı|kelimesi|terimi)(?![a-zçğıöşü])[^?]{0,50}(açıklanır|ifade eder|anlatır|karşılar|neyi ifade eder|nasıl açıklanır|tanımlanır)','hangi ifadeyle tanımlanır',
+  '^\\W?\\S+(\\s\\S+)?\\s(nedir|ne demektir)\\?','^[A-ZÇĞİÖŞÜ][^\\s,]{2,}(\\s[^\\s,]+)?,\\s.*(mektir|maktır)\\W*$'].map(p=>'(?:'+p+')').join('|'),'i');
+ const NOT_DEF=/(\d+:\d+|önemi|rolü|amacı|farkı|hikmeti|faydası|örne[kğ]|ilişki|yanlış|değildir|sorunlu|hata)/i;
+ function definitionQuestion(q){
+  if(!q||!DEF_TYPES.test(String(q.activity_type||q.type||'')))return false;
+  // In another language the lesson's question is a translated copy; the Turkish source decides.
+  let src=q.__deenSourceQuestion;if(!src||typeof src!=='object'){try{src=(typeof QUESTIONS!=='undefined'?QUESTIONS:[]).find(x=>x&&x.id===q.id)}catch(_){src=null}}
+  const x=String((src&&src.question_tr)||q.question_tr||'').trim();return !!x&&DEF.test(x)&&!NOT_DEF.test(x);
+ }
+ // A lesson gets an envelope only when it asks at least one definition question; too many envelopes would lose their worth.
+ function conceptLesson(s){return ((s&&s.questions)||[]).some(definitionQuestion)}
  function stageNotes(s,max,used){
   const id=stageOf(s);if(!/^U\d\d-S\d\d$/.test(id))return [];used=used||new Set();max=max||2;
   const qs=(s.questions||[]).filter(Boolean),inSession=new Set(qs.map(q=>q.id));
-  const freq=new Map();qs.filter(conceptQuestion).forEach(q=>{if(q.concept_id)freq.set(q.concept_id,(freq.get(q.concept_id)||0)+1)});
+  const freq=new Map();qs.filter(definitionQuestion).forEach(q=>{if(q.concept_id)freq.set(q.concept_id,(freq.get(q.concept_id)||0)+1)});
   const order=[...freq.keys()].sort((a,b)=>freq.get(b)-freq.get(a));
   const pool=[];for(const sid of unitStages(id))for(const q of bank(sid))if(!inSession.has(q.id))pool.push(q);
   const out=[],concepts=new Set();
@@ -392,7 +406,7 @@
    for(const q of ranked(pool.filter(q=>q.concept_id===c),used)){const n=note(q);if(!n)continue;concepts.add(c);out.push(n);break}
    if(out.length>=max)return out;
   }
-  for(const q of ranked(pool,used)){const n=note(q);if(!n||concepts.has(n.concept)||out.some(o=>o.id===n.id))continue;concepts.add(n.concept);out.push(n);if(out.length>=max)break}
+  // Only the concepts the lesson's definition questions ask about: no general note fills in.
   return out;
  }
  // The first and the last stage of a unit (kept for the stage-kind checks; every stage now gets an envelope).
@@ -451,7 +465,7 @@
   const k=+String(id).slice(5,7);if(k>=1&&k<=5)return true;
   try{const st=STAGES.find(x=>x.id===id);return /kavram/i.test(String(st&&st.title||''))}catch(_){return false}
  }
- // Lesson watcher: every lesson on the learning path whose questions mostly ask for concept knowledge opens with an
+ // Lesson watcher: a lesson on the learning path that asks a definition question opens with an
  // envelope as soon as the learner enters (on the first question, after the stage's own intro card), with one or two hint
  // notes; none in the middle of a lesson, and none in reading-comprehension lessons.
  const done=new WeakMap();
@@ -475,7 +489,7 @@
   let q=0;new MutationObserver(()=>{if(q)return;q=setTimeout(()=>{q=0;tick()},450)}).observe(lesson,{subtree:true,childList:true,attributes:true,attributeFilter:['class']});
  }
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',install,{once:true});else install();
- window.DEEN_DS_ENVELOPE=Object.freeze({show,stageNotes,important,conceptStage,conceptQuestion,conceptLesson,note,isOpen:()=>!!open,version:'ds-envelope-5'});
+ window.DEEN_DS_ENVELOPE=Object.freeze({show,stageNotes,important,conceptStage,conceptQuestion,conceptLesson,definitionQuestion,note,isOpen:()=>!!open,version:'ds-envelope-5'});
 })();
 
 /* Listening questions (Unit 3, "Dinle ve Tanı": the Kelime-i Şehadet recording). They were tied to a remote DiyanetTV

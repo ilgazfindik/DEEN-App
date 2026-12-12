@@ -73,6 +73,13 @@ const IPHONE='Mozilla/5.0 (iPhone; CPU iPhone OS 18_6 like Mac OS X) AppleWebKit
  // The store's answer right after the purchase said "no Premium" (stale); the purchase still counts.
  assert.equal(await page.evaluate(()=>JSON.parse(localStorage.getItem('deen_premium_entitlement_v1')||'{}').active),true,'purchase cached as active');
  await page.waitForTimeout(400);assert.equal(await page.$('.sub-sheet'),null,'paywall closes');
+ // A welcome follows the purchase once: crown, companion, perks; its button closes it. Premium marks stay on the page.
+ await page.waitForSelector('.sub-welcome.on .sw-go',{timeout:5000});
+ assert.match(await page.textContent('.sub-welcome'),/Willkommen bei Ilnura Premium.*Unbegrenzte Energie/s,'welcome text');
+ if(SHOT){await page.waitForTimeout(3200);await page.screenshot({path:SHOT+'-welcome.png'})}
+ await page.waitForTimeout(2900);await page.click('.sw-go');await page.waitForTimeout(500);
+ assert.equal(await page.$('.sub-welcome'),null,'welcome closes');
+ assert.equal(await page.evaluate(()=>document.documentElement.classList.contains('deen-premium')),true,'Premium marks on');
  // Active: the paywall shows the status and Manage.
  await page.evaluate(()=>premiumPanel());await page.waitForSelector('.sub-active');
  assert.match(await page.textContent('.sub-active'),/Premium ist aktiv.*Gratis-Testphase läuft/);
