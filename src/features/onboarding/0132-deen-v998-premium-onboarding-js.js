@@ -220,6 +220,7 @@
    Array.from({length:16},(_,i)=>{const ang=i/16*Math.PI*2,d=140+(i%3)*60;return '<i class="dawn-spark" style="--tx:'+Math.round(Math.cos(ang)*d)+'px;--ty:'+Math.round(Math.sin(ang)*d)+'px;--d:'+(0.1+(i%4)*0.05).toFixed(2)+'s"></i>'}).join('')+
    '<img class="dawn-pet" alt="" src="'+petArt(id)+'"><p class="dawn-text">'+esc(T('journeyStarts'))+'</p>';
   document.body.appendChild(wave);
+  try{typeof sound==='function'&&sound('dawn')}catch(e){}
   setTimeout(()=>wave.remove(),4850);
  }
 
@@ -292,14 +293,14 @@
   const p=o.querySelector('.v998-meet-say'),go=o.querySelector('.v998-meet-go');
   requestAnimationFrame(()=>o.classList.add('on'));
   try{navigator.vibrate&&navigator.vibrate([15,60,25])}catch(e){}
-  try{typeof sound==='function'&&sound('levelup')}catch(e){}
+  try{typeof sound==='function'&&sound('meet')}catch(e){}
   // The line types itself out, then the button appears.
   let k=0;const chars=[...say];const start=motionOff()?0:900;
   const type=()=>{if(!o.isConnected)return;if(motionOff()){p.textContent=say;go.classList.add('show');return}
-   p.textContent=chars.slice(0,++k).join('');if(k<chars.length)setTimeout(type,28);else go.classList.add('show')};
+   p.textContent=chars.slice(0,++k).join('');if(k%3===0)try{typeof sound==='function'&&sound('guideType')}catch(e){}if(k<chars.length)setTimeout(type,28);else go.classList.add('show')};
   setTimeout(type,start);
   const done=()=>{if(!o.isConnected)return;o.classList.add('out');setTimeout(()=>{o.remove();render(4)},motionOff()?0:320)};
-  go.onclick=e=>{e.stopPropagation();done()};
+  go.onclick=e=>{e.stopPropagation();try{typeof sound==='function'&&sound('guideMove')}catch(_){}done()};
   o.addEventListener('click',()=>{if(k<chars.length){k=chars.length;p.textContent=say;go.classList.add('show')}});
   return o;
  }
@@ -311,14 +312,14 @@
  }
  function armPledge(){
   const b=document.querySelector('#v998Onboarding .v998-hold');if(!b||b.dataset.armed)return;b.dataset.armed='1';
-  const MS=motionOff()?300:1300;let t0=0,raf=0,doneFlag=false;
+  const MS=motionOff()?300:1300;let t0=0,raf=0,doneFlag=false,lastStep=0;
   const fill=b.querySelector('.v998-hold-fill');
   const tick=()=>{const k=Math.min(1,(performance.now()-t0)/MS);fill.style.transform='scaleX('+k+')';
    if(k>=1){doneFlag=true;b.classList.add('done');b.querySelector('span').textContent=T('pledgeDone');try{navigator.vibrate&&navigator.vibrate([30,50,60])}catch(e){}
-    try{typeof sound==='function'&&sound('levelup')}catch(e){}setTimeout(finish,motionOff()?0:650);return}
-   if(k>0.25&&k<0.27)try{navigator.vibrate&&navigator.vibrate(8)}catch(e){}
+    try{typeof sound==='function'&&sound('pledgeDone')}catch(e){}setTimeout(finish,motionOff()?0:650);return}
+   const step=k>=.75?3:k>=.5?2:k>=.25?1:0;if(step>lastStep){lastStep=step;try{typeof sound==='function'&&sound('pledge'+step)}catch(e){}try{navigator.vibrate&&navigator.vibrate(8)}catch(e){}}
    raf=requestAnimationFrame(tick)};
-  const down=e=>{if(doneFlag)return;e.preventDefault();t0=performance.now();b.classList.add('holding');cancelAnimationFrame(raf);raf=requestAnimationFrame(tick)};
+  const down=e=>{if(doneFlag)return;e.preventDefault();t0=performance.now();lastStep=0;b.classList.add('holding');cancelAnimationFrame(raf);raf=requestAnimationFrame(tick)};
   const up=()=>{if(doneFlag)return;cancelAnimationFrame(raf);b.classList.remove('holding');fill.style.transform='scaleX(0)';
    if(t0&&performance.now()-t0<MS){const h=document.querySelector('#v998Onboarding .v998-pledge-line');if(h){h.classList.remove('nudge');void h.offsetWidth;h.classList.add('nudge')}}t0=0};
   b.addEventListener('pointerdown',down);['pointerup','pointerleave','pointercancel'].forEach(ev=>b.addEventListener(ev,up));

@@ -1,4 +1,3 @@
-    let p=reviewPool(mode,unit);
     if(!p.length){
       sheet('Tekrar listen hazır değil','<p>Bu listede henüz soru yok. Yeni bir ders tamamladığında tekrar planın oluşur.</p>'+primary('Öğrenmeye dön',"closeSheet();navigate('learnScreen')"));
       return;

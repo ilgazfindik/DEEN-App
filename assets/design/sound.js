@@ -116,7 +116,18 @@
   level:()=>{[N.C5,N.G5,N.C6,N.E6].forEach((f,i)=>bell(f,i*.1,.6,.15));sparkle(.45,8,.045)},
   unit:()=>{[N.G5,N.B5,N.D6,N.G6].forEach((f,i)=>bell(f,i*.11,.7,.16));[N.G5,N.D6,N.G6].forEach(f=>bell(f,.48,1.5,.09));whoosh(.4,.5,.06);sparkle(.6,10,.045)},
   section:()=>{[N.C5,N.E5,N.G5,N.C6,N.E6].forEach((f,i)=>bell(f,i*.12,.7,.16));[N.C6,N.E6,N.G6,N.C7].forEach(f=>bell(f,.62,1.7,.08));whoosh(.5,.6,.07);sparkle(.75,12,.05)},
-  gold:()=>{[N.A5,up(N.C6,1),N.E6,N.A6].forEach((f,i)=>bell(f,i*.1,.7,.16));[N.A5,N.E6,N.A6].forEach(f=>bell(f,.45,1.6,.09));sparkle(.55,12,.05)}
+  gold:()=>{[N.A5,up(N.C6,1),N.E6,N.A6].forEach((f,i)=>bell(f,i*.1,.7,.16));[N.A5,N.E6,N.A6].forEach(f=>bell(f,.45,1.6,.09));sparkle(.55,12,.05)},
+  // First-run guide and onboarding: the companion arrives, the light moves, it talks, it cheers.
+  guideIn:()=>{whoosh(0,.5,.1,220,2400);bell(N.E6,.22,.45,.12);bell(N.A6,.3,.55,.1);sparkle(.36,4,.035)},
+  guideMove:()=>{whoosh(0,.3,.075,700,3600);pluck(N.A5,.17,.1,.08)},
+  guideType:()=>pluck(up(N.E6,Math.round(Math.random()*4)),0,.03,.028),
+  guideTap:()=>{whoosh(0,.26,.06,900,3800);bell(N.C6,.12,.35,.1);bell(N.G6,.2,.45,.08)},
+  guideDone:()=>{whoosh(0,.42,.09,300,3200);[N.C6,N.E6,N.G6].forEach((f,i)=>bell(f,.1+i*.07,.5,.11));sparkle(.32,5,.04)},
+  coachPop:()=>{pluck(N.G5,0,.06,.07);pluck(N.D6,.035,.07,.05)},
+  meet:()=>{thud(110,0,.45,.2);whoosh(.04,.7,.12,180,2800);[N.G5,N.C6,N.E6,N.G6].forEach((f,i)=>bell(f,.42+i*.08,.6,.12));sparkle(.7,7,.04)},
+  pledge1:()=>pluck(N.C6,0,.09,.07),pledge2:()=>pluck(N.E6,0,.09,.08),pledge3:()=>pluck(N.G6,0,.09,.09),
+  pledgeDone:()=>{bell(N.C6,0,.5,.14);bell(N.E6,.06,.55,.13);bell(N.G6,.12,.7,.12);sparkle(.16,6,.045)},
+  dawn:()=>{whoosh(0,.9,.12,160,3000);[N.C5,N.G5,N.C6,N.E6,N.G6].forEach((f,i)=>bell(f,.35+i*.11,.9,.12));[N.C6,N.G6].forEach(f=>bell(f,1.0,2.2,.07));sparkle(.9,10,.045)}
  };
  SOUNDS.combo=SOUNDS.combo3;SOUNDS.correct2=SOUNDS.correct;SOUNDS.correct3=SOUNDS.correct;
 
