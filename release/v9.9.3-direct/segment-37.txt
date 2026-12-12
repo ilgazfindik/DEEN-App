@@ -1,3 +1,18 @@
+    min-height:88px!important;
+    padding:14px 45px 14px 15px!important;
+    border-radius:18px!important;
+  }
+  #lesson .question-frame .deen-character-question-text{
+    font-size:16.5px!important;
+    line-height:1.20!important;
+  }
+  #lesson .question-frame .deen-character-question-row.deen-question-long .deen-character-question-text{
+    font-size:15.6px!important;
+  }
+  #lesson .question-frame .deen-character-question-row.deen-question-very-long .deen-character-question-text{
+    font-size:14.8px!important;
+  }
+  #lesson .question-frame .deen-character-question-row.deen-question-ultra-long .deen-character-question-text{
     font-size:14px!important;
   }
 }
@@ -1165,17 +1180,3 @@ try{window.DEEN_NO_HUMAN_GUIDE?.apply?.()}catch(_){}
    const guardedSettingsPanel=function(...args){
      dispatch('deen:settings-rendering',{count:settingsOpens+1});
      const out=LEGACY_SETTINGS_PANEL.apply(this,args);
-     settingsOpens++;
-     dispatch('deen:settings-rendered',{count:settingsOpens,result:out});
-     return out;
-   };
-   guardedSettingsPanel.__deen9953=true;
-   guardedSettingsPanel.__deen9953Original=LEGACY_SETTINGS_PANEL;
-   window.settingsPanel=guardedSettingsPanel;
-   try{settingsPanel=guardedSettingsPanel}catch(_){}
- }
-
- if(typeof LEGACY_START_REVIEW==='function'){
-   const guardedStartReview=function(...args){
-     if(window.DEEN_APP_LOCALE?.get?.()==='ar'&&!window.DEEN_ARABIC_PILOT?.ready)return window.DEEN_ARABIC_PILOT?.notice?.('AR_BANK_NOT_READY');
-     let before=null;

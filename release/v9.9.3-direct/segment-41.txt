@@ -1,3 +1,19 @@
+  padding:18px 28px max(18px,env(safe-area-inset-bottom))!important;
+  overflow:hidden!important;
+}
+#v998Onboarding[data-step="0"] .v998-brand{
+  text-shadow:0 6px 24px rgba(238,191,112,.14)!important;
+}
+#v998Onboarding[data-step="0"] .v998-brand-mark{
+  border-color:#efc988!important;
+  border-radius:50px 50px 0 0!important;
+}
+#v998Onboarding[data-step="0"] .v998-brand-mark:before{
+  top:-17px!important;
+  color:#f4d59f!important;
+}
+#v998Onboarding[data-step="0"] .v998-hero.v9912-login-hero{
+  position:relative!important;
   height:clamp(205px,28vh,290px)!important;
   overflow:hidden!important;
 }
@@ -352,12 +368,3 @@
   #v998Onboarding[data-step="0"] .v998-dots{margin:10px 0 4px!important}
   #v998Onboarding[data-step="0"] .v998-bottom{padding-top:7px!important}
   #v998Onboarding[data-step="0"] .v998-primary{min-height:54px!important}
-  #v998Onboarding[data-step="0"] .v998-secondary{padding-top:10px!important}
-}
-@media(max-width:370px){
-  #v998Onboarding[data-step="0"] .v998-screen{padding-left:20px!important;padding-right:20px!important}
-  #v998Onboarding[data-step="0"] .v998-copy h1{font-size:32px!important}
-}
-/* Keep the welcome message centered despite the legacy !important dot margins.
-   The brand stays at the top, the CTA stays at the bottom, and short screens flex naturally. */
-#v998Onboarding[data-step="0"] .v998-copy{margin-top:auto!important}

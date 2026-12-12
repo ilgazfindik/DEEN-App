@@ -1,4 +1,3 @@
-    if(typeof mode!=='string')mode='smart';
     let p=reviewPool(mode,unit);
     if(!p.length){
       sheet('Tekrar listen hazır değil','<p>Bu listede henüz soru yok. Yeni bir ders tamamladığında tekrar planın oluşur.</p>'+primary('Öğrenmeye dön',"closeSheet();navigate('learnScreen')"));
@@ -954,3 +953,5 @@
       if(candidate.mistakes!=null&&!Array.isArray(candidate.mistakes))throw Error('Invalid mistakes');
       if(candidate.stageScores!=null&&(typeof candidate.stageScores!=='object'||Array.isArray(candidate.stageScores)))throw Error('Invalid scores');
       if(!confirm('Mevcut ilerleme yedeklenerek içe aktarılan kayıtla değiştirilsin mi?'))return;
+      storageSet(BEFORE_IMPORT_KEY,JSON.stringify(state));
+      state=migrate({...JSON.parse(JSON.stringify(DEFAULT_STATE)),...candidate},true);

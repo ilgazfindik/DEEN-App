@@ -1,7 +1,3 @@
-      dot.style.setProperty('--dx', (Math.cos(angle)*dist)+'px');
-      dot.style.setProperty('--dy', (Math.sin(angle)*dist)+'px');
-      wrap.appendChild(dot);
-    }
     layer.appendChild(wrap);
     setTimeout(()=>wrap.remove(), 900);
   }

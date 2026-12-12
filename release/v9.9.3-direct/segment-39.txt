@@ -1,3 +1,16 @@
+   owl:{3:'assets/companions/owl/owl_combo_3.avif',5:'assets/companions/owl/owl_combo_5.avif'},
+   wolf:{3:'assets/companions/wolf/wolf_combo_3.avif',5:'assets/companions/wolf/wolf_combo_5.avif'}
+ };
+
+ function selectedCompanion(){
+   let id='owl';
+   try{id=String(window.DEEN_COMPANION_ASSETS?.selected?.()||state?.profile?.companion||'owl').toLowerCase()}catch(_){}
+   return COMBO_ASSETS[id]?id:'owl';
+ }
+
+ function fallbackCompanionSrc(){
+   const id=selectedCompanion();
+   const live=document.querySelector('#lesson .question-frame .deen-companion-runtime-img');
    if(live?.complete && live?.naturalWidth>0 && live.src)return live.src;
    if(live?.src)return live.src;
 
@@ -1129,20 +1142,3 @@
 })();
 </script>
 
-
-<!-- DEEN v10.1.7 — Single authoritative matching screen -->
-<style id="deen-v1017-authoritative-matching-css">
-/*
-  Matching is now one component:
-  HUD -> hero -> listen -> board -> footer.
-  No legacy scaling, no v853 rail/status, no layered matching decorators.
-*/
-#lesson .qarea:has(.question-frame.v1017-match-screen){
-  height:100dvh!important;
-  min-height:100dvh!important;
-  padding:6px!important;
-  overflow:hidden!important;
-  display:block!important;
-}
-#lesson .question-frame.v1017-match-screen{
-  position:relative!important;

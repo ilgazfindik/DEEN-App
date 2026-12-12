@@ -204,15 +204,23 @@
   render(4);
  }
 
+ // After the promise: warm gold light opens from the button, the companion and "your journey begins", then home.
  function finishWave(){
   if(window.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches)return;
   document.querySelector('.deen-onboard-liquid')?.remove();
+  const btn=document.querySelector('#v998Onboarding .v998-hold,#v998Onboarding .v998-primary');
+  const r=btn?.getBoundingClientRect?.();
+  const x=r?((r.left+r.width/2)/innerWidth*100).toFixed(1)+'%':'50%',y=r?((r.top+r.height/2)/innerHeight*100).toFixed(1)+'%':'85%';
+  const id=state.profile?.companion||'owl';
   const wave=document.createElement('div');
   wave.className='deen-onboard-liquid';
   wave.setAttribute('aria-hidden','true');
-  wave.addEventListener('animationend',()=>wave.remove(),{once:true});
+  wave.style.setProperty('--x',x);wave.style.setProperty('--y',y);
+  wave.innerHTML='<div class="dawn-light"></div><div class="dawn-rays"></div>'+
+   Array.from({length:16},(_,i)=>{const ang=i/16*Math.PI*2,d=140+(i%3)*60;return '<i class="dawn-spark" style="--tx:'+Math.round(Math.cos(ang)*d)+'px;--ty:'+Math.round(Math.sin(ang)*d)+'px;--d:'+(0.1+(i%4)*0.05).toFixed(2)+'s"></i>'}).join('')+
+   '<img class="dawn-pet" alt="" src="'+petArt(id)+'"><p class="dawn-text">'+esc(T('journeyStarts'))+'</p>';
   document.body.appendChild(wave);
-  setTimeout(()=>wave.remove(),850);
+  setTimeout(()=>wave.remove(),1950);
  }
 
  function finish(){

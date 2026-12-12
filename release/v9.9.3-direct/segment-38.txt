@@ -1,3 +1,17 @@
+     settingsOpens++;
+     dispatch('deen:settings-rendered',{count:settingsOpens,result:out});
+     return out;
+   };
+   guardedSettingsPanel.__deen9953=true;
+   guardedSettingsPanel.__deen9953Original=LEGACY_SETTINGS_PANEL;
+   window.settingsPanel=guardedSettingsPanel;
+   try{settingsPanel=guardedSettingsPanel}catch(_){}
+ }
+
+ if(typeof LEGACY_START_REVIEW==='function'){
+   const guardedStartReview=function(...args){
+     if(window.DEEN_APP_LOCALE?.get?.()==='ar'&&!window.DEEN_ARABIC_PILOT?.ready)return window.DEEN_ARABIC_PILOT?.notice?.('AR_BANK_NOT_READY');
+     let before=null;
      try{before=session||null}catch(_){}
      dispatch('deen:review-starting',{session:before,args});
      const out=LEGACY_START_REVIEW.apply(this,args);
@@ -1195,16 +1209,3 @@ if(typeof LEGACY_RENDER==='function'){
    cat:{3:'assets/companions/cat/cat_combo_3.webp',5:'assets/companions/cat/cat_combo_5.webp'},
    eagle:{3:'assets/companions/eagle/eagle_combo_3.avif',5:'assets/companions/eagle/eagle_combo_5.avif'},
    turtle:{3:'assets/companions/turtle/turtle_combo_3.avif',5:'assets/companions/turtle/turtle_combo_5.avif'},
-   owl:{3:'assets/companions/owl/owl_combo_3.avif',5:'assets/companions/owl/owl_combo_5.avif'},
-   wolf:{3:'assets/companions/wolf/wolf_combo_3.avif',5:'assets/companions/wolf/wolf_combo_5.avif'}
- };
-
- function selectedCompanion(){
-   let id='owl';
-   try{id=String(window.DEEN_COMPANION_ASSETS?.selected?.()||state?.profile?.companion||'owl').toLowerCase()}catch(_){}
-   return COMBO_ASSETS[id]?id:'owl';
- }
-
- function fallbackCompanionSrc(){
-   const id=selectedCompanion();
-   const live=document.querySelector('#lesson .question-frame .deen-companion-runtime-img');

@@ -1,3 +1,15 @@
+  display:flex!important;flex-direction:column!important;gap:8px!important
+}
+#lesson .question-frame.deen-template-listen .option{
+  min-height:48px!important;border-radius:11px!important;border:2px solid #40545c!important;
+  background:#17282f!important;color:#f5f8f7!important;padding:10px 12px!important;
+  box-shadow:0 2px 0 #2b3f47!important;font-size:13px!important;text-align:center!important
+}
+#lesson .question-frame.deen-template-listen .option .option-badge,
+#lesson .question-frame.deen-template-listen .option-icon{display:none!important}
+
+/* Future-ready speaking template */
+#lesson .question-frame.deen-template-speak #questionText{display:none!important}
 .v9916-speak-row{display:grid;grid-template-columns:62px minmax(0,1fr);gap:10px;align-items:start;margin-top:4px}
 .v9916-speak-avatar{font-size:42px;width:58px;height:72px;border-radius:18px;display:grid;place-items:center;background:#253943;border:1px solid #435b64}
 .v9916-speech-bubble{position:relative;border:2px solid #40545c;background:#17282f;border-radius:13px;padding:13px;color:#f5f8f7;font-size:17px;line-height:1.35}
@@ -1099,20 +1111,3 @@
 #lesson .question-frame.deen-premium-fill .deen-character-question-avatar.v998-companion-hero[data-animal="owl"]{background-position:2% 50%!important}
 #lesson .question-frame.deen-premium-fill .deen-character-question-avatar.v998-companion-hero[data-animal="turtle"]{background-position:98% 50%!important}
 #lesson .question-frame.deen-premium-fill .deen-character-question-avatar.v998-companion-hero[data-animal="eagle"]{background-position:2% 99%!important}
-#lesson .question-frame.deen-premium-fill .deen-character-question-avatar.v998-companion-hero[data-animal="cat"]{background-position:98% 99%!important}
-#lesson .question-frame.deen-premium-fill .deen-character-question-audio{
-  top:11px!important;
-  right:10px!important;
-  width:30px!important;
-  height:30px!important;
-}
-
-/* Make the answer block feel deliberately grouped rather than stretched. */
-#lesson .question-frame.deen-premium-fill .v710-word-chip{
-  font-weight:600!important;
-}
-#lesson .question-frame.deen-premium-fill .v710-word-bank + .template-action{
-  font-size:17px!important;
-}
-#lesson .question-frame.deen-premium-fill .v710-word-bank + .template-action:disabled{
-  opacity:1!important;

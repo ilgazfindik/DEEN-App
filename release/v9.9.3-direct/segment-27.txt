@@ -1,5 +1,3 @@
-  s.__v873Planned=true;s.__v862Planned=true;const after=orch()?.analyze?.(s.questions)||null;
-  s.questionFlow={version:VERSION,build:BUILD,before,after,types:s.questions.map(classify)};
   lastPlan={stage:s.stage?.id||'',lessonNo:s.lessonNo||null,final:!!s.final,review:!!s.review,before,after,types:[...s.questionFlow.types],at:Date.now()};plans++;
   try{document.documentElement.dataset.deenQuestionFlow='balanced';document.dispatchEvent(new CustomEvent('deen:flow:balanced',{detail:{version:VERSION,...lastPlan}}))}catch(_){}
   return true;
@@ -709,3 +707,12 @@
     type:classify(q),
     family:getFamily(classify(q)),
     concept:String(q?.concept_id||q?.knowledgeKey||q?.skill||'').trim(),
+    difficulty:difficulty(q),
+    isToddlerType:!!TODDLER_TYPES[classify(q)]
+   }));
+
+   const out=[];
+   const lastConceptPos=new Map();
+   const conceptTypes=new Map();
+   const typeUse={};
+   const recentTypes=[]; // Son 5 tip - tekrar önleme

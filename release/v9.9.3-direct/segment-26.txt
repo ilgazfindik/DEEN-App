@@ -1,4 +1,3 @@
-   source_reference:'DEEN U01-S06 mevcut içerik',source_evidence_note:'U01-S06-002, U01-S06-005, U01-S06-007 ve U01-S06-009 içindeki mevcut bilgileri hata avı formatında karşılaştırır.',source_urls:[],
    terminology_note:'Yeni hüküm eklemez; mevcut bölüm ifadelerinden doğru-yanlış ayrımı yaptırır.'
   },
   {
@@ -635,3 +634,5 @@
  function prepareSession(){
   const s=getSession();if(!s||!Array.isArray(s.questions)||s.questions.length<2||s.index!==0||s.__v873Planned)return false;
   const before=orch()?.analyze?.(s.questions)||null,ordered=balancedPlan(s.questions);s.questions.splice(0,s.questions.length,...ordered);
+  s.__v873Planned=true;s.__v862Planned=true;const after=orch()?.analyze?.(s.questions)||null;
+  s.questionFlow={version:VERSION,build:BUILD,before,after,types:s.questions.map(classify)};

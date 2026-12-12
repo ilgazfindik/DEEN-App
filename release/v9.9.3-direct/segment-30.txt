@@ -1,4 +1,3 @@
-  function store(){if(!state[KEY]||typeof state[KEY]!=='object'||Array.isArray(state[KEY]))state[KEY]={};return state[KEY]}
   function checkpointTemplate(key,learnedAt){const rule=CHECKPOINTS[key];return{key,label:rule.label,dueAt:learnedAt+rule.days*DAY,completedAt:null,firstCorrect:null,total:rule.positions.length,score:null}}
   function normalize(){
    const data=store();let changed=false;
@@ -428,3 +427,7 @@
  }
  ensure();try{saveState()}catch(_){}setTimeout(()=>{try{refresh();lastAudit=audit()}catch(e){lastError=String(e?.message||e)}},160);
  window.DEEN_NARRATION={version:VERSION,build:BUILD,supported,questionText,feedbackText,speakQuestion:()=>speak(questionText(),{kind:'question'}),speakFeedback:()=>speak(feedbackText(),{kind:'feedback'}),stop,setSetting,setRate,refresh,audit,check:()=>lastAudit||audit()};
+ document.documentElement.dataset.deenNarration='ready';
+})();
+</script>
+<!-- deen-v960-release-guard retired: DEEN_BOOT owns build identity. -->

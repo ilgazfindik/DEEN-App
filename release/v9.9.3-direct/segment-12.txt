@@ -626,3 +626,4 @@ window.DEEN_GAMEPLAY_FEEL_VERSION='5.2.0';
 
   // Upgrade Smart Review sequencing while keeping the existing UI/energy/state logic.
   startSmartReview=function(mode='smart',unit=null){
+    if(typeof mode!=='string')mode='smart';

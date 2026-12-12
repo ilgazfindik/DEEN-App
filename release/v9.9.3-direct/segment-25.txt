@@ -1,4 +1,3 @@
-   const num=document.createElement('span');num.className='v860-choice-num';num.textContent=String(idx+1);
    const label=document.createElement('span');label.className='option-label';label.textContent=String(opt);
    const arrow=document.createElement('span');arrow.className='v860-choice-arrow';arrow.textContent='›';b.append(num,label,arrow);list.append(b);
    b.onclick=e=>{
@@ -487,3 +486,4 @@
    ],
    correct_answer:'Müslüman olmak belirli bir soydan gelmeyi gerektirir.',
    explanation_tr:'Bu ünitede Müslüman kimliğinin belirli bir soy veya millete bağlı olmadığı özellikle vurgulanıyor.',
+   source_reference:'DEEN U01-S06 mevcut içerik',source_evidence_note:'U01-S06-002, U01-S06-005, U01-S06-007 ve U01-S06-009 içindeki mevcut bilgileri hata avı formatında karşılaştırır.',source_urls:[],

@@ -278,3 +278,4 @@
   const KEY='u01SpacedReviews',RETRY='__deenReviewRetry';let scheduled=0,started=0,completed=0,last=null;
   const clone=value=>JSON.parse(JSON.stringify(value));
   function getSession(){let value=null;try{value=session}catch(_){try{value=window.session}catch(__){}}return value}
+  function store(){if(!state[KEY]||typeof state[KEY]!=='object'||Array.isArray(state[KEY]))state[KEY]={};return state[KEY]}

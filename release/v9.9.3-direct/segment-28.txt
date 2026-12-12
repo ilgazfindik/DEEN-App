@@ -1,12 +1,3 @@
-    difficulty:difficulty(q),
-    isToddlerType:!!TODDLER_TYPES[classify(q)]
-   }));
-
-   const out=[];
-   const lastConceptPos=new Map();
-   const conceptTypes=new Map();
-   const typeUse={};
-   const recentTypes=[]; // Son 5 tip - tekrar önleme
    const recentFamilies=[]; // Son 5 aile - aile tekrarı önleme
 
    while(pool.length){

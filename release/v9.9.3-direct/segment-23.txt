@@ -429,3 +429,5 @@
   const vals=q.options_tr.map(String);return vals.some(truthy)&&vals.some(falsy);
  }
  function haptic(ok){try{navigator.vibrate?.(ok?16:[10,24,10])}catch(_){}}
+ function decorate(){
+  clearTimeout(advanceTimer);

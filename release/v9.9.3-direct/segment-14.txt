@@ -1,5 +1,3 @@
-      storageSet(BEFORE_IMPORT_KEY,JSON.stringify(state));
-      state=migrate({...JSON.parse(JSON.stringify(DEFAULT_STATE)),...candidate},true);
       saveState();
       closeSheet();updateUI();toast('İlerleme yedeği güvenli biçimde içe aktarıldı.');
     }catch(e){
@@ -573,3 +571,7 @@
       const dot=document.createElement('i');
       const angle=(Math.PI*2/count)*i + Math.random()*0.35;
       const dist=28 + Math.random()*46;
+      dot.style.setProperty('--dx', (Math.cos(angle)*dist)+'px');
+      dot.style.setProperty('--dy', (Math.sin(angle)*dist)+'px');
+      wrap.appendChild(dot);
+    }

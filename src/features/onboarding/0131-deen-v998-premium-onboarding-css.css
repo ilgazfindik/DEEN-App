@@ -77,9 +77,18 @@
 #v998Onboarding .v998-animal:nth-child(6){--deen-card-index:5}
 #v998Onboarding .v998-primary{transition:transform 120ms ease}
 #v998Onboarding .v998-primary:active{transform:scale(.985)}
-.deen-onboard-liquid{position:fixed;inset:-12vh 0;z-index:90005;pointer-events:none;background:#31efcf;animation:deenOnboardLiquid 720ms cubic-bezier(.53,.02,.44,1) both}
-.deen-onboard-liquid:after{content:"";position:absolute;bottom:-7vh;left:-15%;width:130%;height:17vh;border-radius:50% 50% 0 0;background:#31efcf}
-@keyframes deenOnboardLiquid{from{transform:translate3d(0,-120%,0)}to{transform:translate3d(0,120%,0)}}
+.deen-onboard-liquid{position:fixed;inset:0;z-index:90005;pointer-events:none;overflow:hidden;background:radial-gradient(120% 80% at 50% 40%,#1c2a63,#0b1233 60%,#050a1f);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;animation:deenDawnOut .5s 1.35s ease-in forwards}
+.deen-onboard-liquid .dawn-light{position:absolute;inset:0;background:radial-gradient(circle at var(--x,50%) var(--y,85%),#fff6d6 0,#f7dc9b 18%,#d9a94e 42%,#1c2a63 78%,#0b1233 100%);clip-path:circle(0 at var(--x,50%) var(--y,85%));animation:deenDawnOpen .7s cubic-bezier(.6,.05,.3,1) forwards}
+.deen-onboard-liquid .dawn-rays{position:absolute;left:50%;top:44%;width:900px;height:900px;margin:-450px 0 0 -450px;background:repeating-conic-gradient(from 0deg,rgba(255,250,230,.28) 0 8deg,transparent 8deg 22deg);border-radius:50%;-webkit-mask:radial-gradient(circle,#000 0,#000 25%,transparent 65%);mask:radial-gradient(circle,#000 0,#000 25%,transparent 65%);opacity:0;animation:deenDawnRays 1.6s .35s ease-out forwards}
+.deen-onboard-liquid .dawn-spark{position:absolute;left:var(--x,50%);top:var(--y,85%);width:7px;height:7px;margin:-3px;border-radius:50%;background:#fff3cf;box-shadow:0 0 10px #f2cf84;opacity:0;animation:deenDawnSpark .9s var(--d,0s) cubic-bezier(.2,.8,.3,1) forwards}
+.deen-onboard-liquid .dawn-pet{position:relative;width:150px;height:auto;filter:drop-shadow(0 12px 24px rgba(26,20,64,.45));opacity:0;transform:scale(.4) translateY(30px);animation:deenDawnPet .6s .45s cubic-bezier(.2,1.5,.4,1) forwards}
+.deen-onboard-liquid .dawn-text{position:relative;margin:0;color:#1a1440;font-size:24px;font-weight:900;letter-spacing:.01em;text-shadow:0 1px 0 rgba(255,255,255,.5);opacity:0;transform:translateY(10px);animation:deenDawnText .45s .65s ease-out forwards}
+@keyframes deenDawnOpen{to{clip-path:circle(150% at var(--x,50%) var(--y,85%))}}
+@keyframes deenDawnRays{30%{opacity:1}to{opacity:.6;rotate:40deg}}
+@keyframes deenDawnSpark{20%{opacity:1}to{opacity:0;transform:translate(var(--tx),var(--ty)) scale(.4)}}
+@keyframes deenDawnPet{to{opacity:1;transform:none}}
+@keyframes deenDawnText{to{opacity:1;transform:none}}
+@keyframes deenDawnOut{to{opacity:0;transform:scale(1.08)}}
 @media(prefers-reduced-motion:reduce){
  #v998Onboarding :is(.v998-copy,.deen-guest-note,.v998-dots,.v998-field,.v998-helper,.v998-choice,.v998-animal,.v998-summary-row){animation:none!important}
  #v998Onboarding .v998-primary{transition:none!important}

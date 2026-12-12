@@ -1,4 +1,3 @@
-    if(p.cog.includes(q.cognitive_level))s+=2.1;
     const di=p.dif.indexOf(q.difficulty);
     if(di>=0)s+=1.55-(di*.18);
     if(!seen.has(q.id))s+=2.25; else s-=1.7;

@@ -448,3 +448,4 @@
     let s=Math.random()*.18;
     const ti=p.types.indexOf(q.activity_type);
     if(ti>=0)s+=5-(ti*.28);
+    if(p.cog.includes(q.cognitive_level))s+=2.1;
