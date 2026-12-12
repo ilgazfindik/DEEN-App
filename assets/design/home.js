@@ -630,58 +630,6 @@ window.DEEN_NATIVE_PLUGIN=window.DEEN_NATIVE_PLUGIN||function(name){
    if(ph!==phase){phase=ph;say(ph==='check'?t.cCheck:t.cPick)}
   },250);
  }
- // Welcome chest + starter tasks for new players (also those who skipped the guide).
- const SK='deen_starter_v1';
- const starter=()=>{try{return JSON.parse(localStorage.getItem(SK)||'null')}catch(_){return null}};
- const putStarter=o=>{try{localStorage.setItem(SK,JSON.stringify(o))}catch(_){}};
- const beginStarter=()=>{if(!starter())putStarter({start:Date.now(),done:{},chest:false,bonus:false})};
- const give=(pirilti,freeze,xp)=>{const s=app();if(!s)return;s.currency=(Number(s.currency)||0)+pirilti;if(freeze){s.streakMeta=s.streakMeta||{};s.streakMeta.streakFreeze=Math.min(2,(Number(s.streakMeta.streakFreeze)||0)+freeze)}if(xp)s.xp=(Number(s.xp)||0)+xp;try{saveState()}catch(_){}try{updateUI()}catch(_){}};
- function chest(title,loot){
-  if(document.querySelector('.dchest'))return;
-  const t=T[lang()]||T.tr,s=app()||{},pet=String(s.profile&&s.profile.companion||'owl').replace(/[^a-z]/g,'')||'owl';
-  const o=document.createElement('div');o.className='dchest';o.dir=lang()==='ar'?'rtl':'ltr';o.setAttribute('role','dialog');o.setAttribute('aria-modal','true');
-  o.innerHTML=`<div class="dch-rays"></div><div class="dch-box"><i class="dch-lid"></i><i class="dch-body"></i><i class="dch-glow"></i></div><h2></h2><div class="dch-loot">${loot.map(([v,l])=>`<div><b>${v}</b><span>${l}</span></div>`).join('')}</div><div class="dch-say"><img alt="" src="assets/companions/${pet}/${pet}_celebrate.png" onerror="this.src='assets/companions/${pet}/${pet}_avatar.png'"><p></p></div><button type="button" class="dch-open">${t.open}</button>`;
-  o.querySelector('h2').textContent=title;o.querySelector('.dch-say p').textContent=t.chestSay;
-  document.body.appendChild(o);requestAnimationFrame(()=>o.classList.add('on'));
-  const btn=o.querySelector('.dch-open');
-  btn.onclick=()=>{if(!o.classList.contains('opened')){o.classList.add('opened');btn.textContent=t.collect;try{typeof sound==='function'&&sound('levelup')}catch(_){}try{navigator.vibrate&&navigator.vibrate([20,40,30])}catch(_){}return}o.classList.remove('on');setTimeout(()=>o.remove(),300)};
- }
- const arabicDone=()=>{try{for(const k of ['deen_arabic_adaptive_v1','deen_arabic_foundations_intro_v1','deen_quran_path_v1']){const v=localStorage.getItem(k);if(v&&/"(completed|lessons|history)"\s*:\s*\[\s*["{0-9]/.test(v))return true}}catch(_){}return false};
- const TASKS=[
-  {id:'lesson',ok:st=>!!st.done.lesson,go:()=>{try{navigate('learnScreen')}catch(_){}const b=q('#v680HomeAction');b&&b.scrollIntoView({block:'center',behavior:'smooth'})}},
-  {id:'goal',ok:st=>!!st.done.goal,go:()=>{try{goalPanel()}catch(_){}}},
-  {id:'quran',ok:()=>arabicDone(),go:()=>{try{navigate('leagueScreen')}catch(_){}setTimeout(()=>{try{window.DEEN_QURAN_PATHS?.home?.()}catch(_){}},400)}},
-  {id:'market',ok:st=>!!st.done.market,go:()=>{try{navigate('marketScreen')}catch(_){}}},
-  {id:'review',ok:()=>{const s=app();return !!(s&&Array.isArray(s.history)&&s.history.some(x=>x&&x.review))},go:()=>{try{navigate('reviewScreen')}catch(_){}}}
- ];
- function renderTasks(st){
-  const host=q('#v5Return');const old=q('#dStarter');
-  const expired=Date.now()-st.start>3*864e5;
-  if(!host||st.bonus||expired){old&&old.remove();return}
-  const t=T[lang()]||T.tr,n=TASKS.filter(x=>x.ok(st)).length;
-  let c=old;if(!c||c.previousElementSibling!==host){old&&old.remove();c=document.createElement('section');c.id='dStarter';c.className='dstarter';host.after(c)}
-  const key=lang()+n+TASKS.map(x=>x.ok(st)?1:0).join('');if(c.dataset.k===key)return;c.dataset.k=key;c.dir=lang()==='ar'?'rtl':'ltr';
-  c.innerHTML=`<header><b>${t.tasksT}</b><span>${n}/${TASKS.length}</span></header><div class="dst-bar"><i style="width:${n/TASKS.length*100}%"></i></div>`+TASKS.map((x,i)=>{const d=x.ok(st);return `<button type="button" class="dst-row${d?' done':''}" data-i="${i}" ${d?'disabled':''}><i class="dst-box"></i><span>${t.task[x.id]}</span><em>${d?'✓':'+10 ✦'}</em></button>`}).join('')+`<p class="dst-final">${t.tasksFinal}</p>`;
-  c.querySelectorAll('.dst-row').forEach(r=>r.onclick=()=>TASKS[+r.dataset.i].go());
- }
- let resultSeen=false;
- function starterTick(){
-  const st=starter();if(!st)return;
-  const s=app();if(!s)return;
-  if(vis(document.getElementById('resultView')))resultSeen=true;
-  if(resultSeen)st.done.lesson=true;
-  if(vis(document.getElementById('marketScreen')))st.done.market=true;
-  st.claimed=st.claimed||{};
-  const fresh=[];TASKS.forEach(x=>{if(x.ok(st)&&!st.claimed[x.id]){st.claimed[x.id]=true;fresh.push(x.id)}});
-  if(fresh.length){give(10*fresh.length,0,0);putStarter(st);try{typeof showToast==='function'&&showToast('+'+10*fresh.length+' ✦')}catch(_){}}
-  const home=vis(document.getElementById('learnScreen'))&&!vis(document.getElementById('resultView'))&&!vis(document.getElementById('lesson'))&&!document.querySelector('dialog[open],.dtour,.sub-welcome');
-  const t=T[lang()]||T.tr;
-  if(home&&st.done.lesson&&!st.chest){st.chest=true;putStarter(st);give(20,1,20);chest(t.chestT,[['+20',t.lootP],['+1',t.lootF],['+20',t.lootX]])}
-  else if(home&&st.chest&&!st.bonus&&TASKS.every(x=>x.ok(st))&&!document.querySelector('.dchest')){st.bonus=true;putStarter(st);give(30,0,0);chest(t.bonusT,[['+30',t.lootP]])}
-  putStarter(st);
-  if(vis(document.getElementById('learnScreen')))renderTasks(st);
- }
- const wrapGoal=()=>{if(typeof window.setGoal!=='function'||window.setGoal.__dtour)return;const o=window.setGoal;const w=function(){const st=starter();if(st){st.done.goal=true;putStarter(st)}return o.apply(this,arguments)};w.__dtour=1;window.setGoal=w};
  // Automated test browsers (navigator.webdriver) never get the guide unless deen_tour_test=1, so it cannot block other tests.
  const auto=(()=>{try{return navigator.webdriver===true&&localStorage.getItem('deen_tour_test')!=='1'}catch(_){return false}})();
  let tries=0;
@@ -690,9 +638,7 @@ window.DEEN_NATIVE_PLUGIN=window.DEEN_NATIVE_PLUGIN||function(name){
   if(done())return clearInterval(poll);
   const f=fresh();if(f===null)return;
   if(f===false){markDone();return clearInterval(poll)}
-  beginStarter();
   if(!busy()){clearInterval(poll);setTimeout(()=>{if(!busy())start(false);else{tries=0;}},700)}
  },1000);
- if(!auto)setInterval(()=>{try{wrapGoal();starterTick()}catch(_){}},1500);
- window.DEEN_TOUR={starterTick,beginStarter,start:()=>start(true),reset:()=>{try{localStorage.removeItem(KEY);localStorage.removeItem(SK)}catch(_){}const s=app();if(s&&s.settings)delete s.settings.tourV1}};
+ window.DEEN_TOUR={start:()=>start(true),reset:()=>{try{localStorage.removeItem(KEY)}catch(_){}const s=app();if(s&&s.settings)delete s.settings.tourV1}};
 })();
