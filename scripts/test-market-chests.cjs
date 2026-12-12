@@ -30,7 +30,7 @@ const server=http.createServer((req,res)=>{let p=path.join(root,decodeURICompone
   const sp=+s.last.got[0].slice(3);assert.ok(sp>=15&&sp<=30,'Sparkles in range '+sp);
   const dupes=s.last.got.filter(g=>/:dupe$/.test(g)).length;assert.equal(dupes,0,'a new learner gets new outfits');
   assert.equal(s.cur,1000-100+sp,'paid and Sparkles added at once');assert.equal(s.saved,s.cur,'saved before the animation');
-  assert.deepEqual(s.items,s.last.got.slice(1).map(g=>g.split(':')[1]),'the outfits are owned');
+  assert.deepEqual(s.items,s.last.got.slice(1).filter(g=>!/^animal:/.test(g)).map(g=>g.split(':')[1]),'the outfits are owned');
   const ov=page.locator('.mko');
   await ov.click({position:{x:196,y:300}});await page.waitForTimeout(650);assert.match(await page.locator('.mko-chest').getAttribute('class'),/\btr\b/,'first tap: right');
   await ov.click({position:{x:196,y:300}});await page.waitForTimeout(650);assert.match(await page.locator('.mko-chest').getAttribute('class'),/\btl\b/,'second tap: left');

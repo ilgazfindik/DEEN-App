@@ -426,3 +426,5 @@ html body #learnScreen #learnScroll .app-header .stat-copy strong{font:800 15px/
 @keyframes dtourPulse{50%{box-shadow:0 0 0 3px #f2cf84,0 0 0 9999px rgba(4,8,26,.74),0 0 36px 12px rgba(242,207,132,.75)}}
 @keyframes dtourNudge{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
 @media (prefers-reduced-motion:reduce){.dtour,.dtour *,.dtour-tip{animation:none!important;transition:none!important}}
+.dtour-tip.pop p{animation:dtourPop .35s cubic-bezier(.2,1.4,.4,1)}
+@keyframes dtourPop{from{transform:scale(.92);opacity:.4}}

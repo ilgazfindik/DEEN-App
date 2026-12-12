@@ -523,11 +523,11 @@ window.DEEN_NATIVE_PLUGIN=window.DEEN_NATIVE_PLUGIN||function(name){
  const native=()=>{try{return !!window.Capacitor?.isNativePlatform?.()}catch(_){return false}};
  const PET={tr:{cat:'Kedi',owl:'Baykuş',eagle:'Kartal',lion:'Aslan',wolf:'Kurt',turtle:'Kaplumbağa'},en:{cat:'Cat',owl:'Owl',eagle:'Eagle',lion:'Lion',wolf:'Wolf',turtle:'Turtle'},de:{cat:'Katze',owl:'Eule',eagle:'Adler',lion:'Löwe',wolf:'Wolf',turtle:'Schildkröte'},fr:{cat:'Chat',owl:'Chouette',eagle:'Aigle',lion:'Lion',wolf:'Loup',turtle:'Tortue'},ar:{cat:'القط',owl:'البومة',eagle:'النسر',lion:'الأسد',wolf:'الذئب',turtle:'السلحفاة'}};
  const T={
-  tr:{hi:(n,p)=>`Merhaba ${n}, ben ${p}. Kısa bir tur yapalım.`,stats:'Seri, enerji ve XP. Her gün bir ders serini büyütür.',crown:'Premium: sınırsız enerji ve ek özellikler.',card:'Her gün nereden devam edeceğin burada.',nav:'Tekrar, Kur’an, Market ve Profil alttan açılır.',go:'Hazırsın. İlk bölümü başlat.',lesson:'Doğru cevabı seç, ardından kontrol et.',next:'Devam',ok:'Tamam',skip:'Rehberi geç',tap:'Dokun'},
-  en:{hi:(n,p)=>`Hi ${n}, I’m ${p}. Let’s take a quick tour.`,stats:'Streak, energy and XP. One lesson a day grows your streak.',crown:'Premium: unlimited energy and extra features.',card:'Your next step, every day.',nav:'Review, The Quran, Shop and Profile are below.',go:'You’re ready. Start the first lesson.',lesson:'Choose the right answer, then check it.',next:'Next',ok:'OK',skip:'Skip the guide',tap:'Tap'},
-  de:{hi:(n,p)=>`Hallo ${n}, ich bin ${p}. Eine kurze Tour.`,stats:'Serie, Energie und XP. Eine Lektion pro Tag lässt deine Serie wachsen.',crown:'Premium: unbegrenzte Energie und mehr Funktionen.',card:'Dein nächster Schritt, jeden Tag.',nav:'Wiederholen, Koran, Shop und Profil findest du unten.',go:'Du bist bereit. Starte die erste Lektion.',lesson:'Wähle die richtige Antwort und prüfe sie.',next:'Weiter',ok:'OK',skip:'Anleitung überspringen',tap:'Tippen'},
-  fr:{hi:(n,p)=>`Bonjour ${n}, je suis ${p}. Faisons un petit tour.`,stats:'Série, énergie et XP. Une leçon par jour fait grandir ta série.',crown:'Premium : énergie illimitée et fonctions en plus.',card:'Ta prochaine étape, chaque jour.',nav:'Révision, Le Coran, Boutique et Profil sont en bas.',go:'Tu es prêt. Lance la première leçon.',lesson:'Choisis la bonne réponse, puis vérifie.',next:'Suivant',ok:'OK',skip:'Passer le guide',tap:'Touche'},
-  ar:{hi:(n,p)=>`مرحبًا ${n}، أنا ${p}. لنقم بجولة قصيرة.`,stats:'السلسلة والطاقة والنقاط. درس واحد يوميًا ينمّي سلسلتك.',crown:'بريميوم: طاقة غير محدودة وميزات إضافية.',card:'خطوتك التالية كل يوم.',nav:'المراجعة والقرآن والمتجر والملف الشخصي في الأسفل.',go:'أنت جاهز. ابدأ الدرس الأول.',lesson:'اختر الإجابة الصحيحة ثم تحقق.',next:'التالي',ok:'حسنًا',skip:'تخطَّ الدليل',tap:'اضغط'}
+  tr:{hi:(n,p)=>`Merhaba ${n}, ben ${p}. Kısa bir tur yapalım.`,stats:'Seri, enerji ve XP. Her gün bir ders serini büyütür.',crown:'Premium: sınırsız enerji ve ek özellikler.',card:'Her gün nereden devam edeceğin burada.',nav:'Tekrar, Kur’an, Market ve Profil alttan açılır.',go:'Hazırsın. İlk bölümü başlat.',lesson:'Doğru cevabı seç, ardından kontrol et.',next:'Devam',ok:'Tamam',skip:'Rehberi geç',tap:'Dokun',cPick:'Bir cevap seç.',cCheck:'Şimdi kontrol et.',cGood:'Harika! Devam et.',cBad:'Sorun değil. Doğrusunu gör, sonra devam et.',cDone:'Çok iyi gidiyorsun. Gerisi sende!',open:'Sandığı aç',collect:'Topla',chestSay:'İlk dersin tamam. Bu senin için!',chestT:'Hoş geldin sandığı',bonusT:'Başlangıç görevleri tamam',lootP:'Pırıltı',lootF:'Seri koruması',lootX:'XP',tasksT:'Başlangıç görevleri',tasksFinal:'Hepsi bitince bir sandık daha seni bekliyor.',task:{lesson:'İlk dersini bitir',goal:'Günlük hedefini seç',quran:'Kur’an’da ilk dersini bitir',market:'Market’i keşfet',review:'Bir tekrar yap'}},
+  en:{hi:(n,p)=>`Hi ${n}, I’m ${p}. Let’s take a quick tour.`,stats:'Streak, energy and XP. One lesson a day grows your streak.',crown:'Premium: unlimited energy and extra features.',card:'Your next step, every day.',nav:'Review, The Quran, Shop and Profile are below.',go:'You’re ready. Start the first lesson.',lesson:'Choose the right answer, then check it.',next:'Next',ok:'OK',skip:'Skip the guide',tap:'Tap',cPick:'Pick an answer.',cCheck:'Now check it.',cGood:'Great! Keep going.',cBad:'No problem. See the right answer, then continue.',cDone:'You’re doing great. Over to you!',open:'Open the chest',collect:'Collect',chestSay:'Your first lesson is done. This is for you!',chestT:'Welcome chest',bonusT:'Starter tasks complete',lootP:'Sparkles',lootF:'Streak freeze',lootX:'XP',tasksT:'Starter tasks',tasksFinal:'Finish them all for one more chest.',task:{lesson:'Finish your first lesson',goal:'Choose your daily goal',quran:'Finish your first Quran lesson',market:'Explore the Shop',review:'Do one review'}},
+  de:{hi:(n,p)=>`Hallo ${n}, ich bin ${p}. Eine kurze Tour.`,stats:'Serie, Energie und XP. Eine Lektion pro Tag lässt deine Serie wachsen.',crown:'Premium: unbegrenzte Energie und mehr Funktionen.',card:'Dein nächster Schritt, jeden Tag.',nav:'Wiederholen, Koran, Shop und Profil findest du unten.',go:'Du bist bereit. Starte die erste Lektion.',lesson:'Wähle die richtige Antwort und prüfe sie.',next:'Weiter',ok:'OK',skip:'Anleitung überspringen',tap:'Tippen',cPick:'Wähle eine Antwort.',cCheck:'Jetzt prüfen.',cGood:'Super! Weiter so.',cBad:'Kein Problem. Sieh dir die richtige Antwort an und mach weiter.',cDone:'Du machst das toll. Jetzt du!',open:'Truhe öffnen',collect:'Einsammeln',chestSay:'Deine erste Lektion ist geschafft. Das ist für dich!',chestT:'Willkommenstruhe',bonusT:'Startaufgaben erledigt',lootP:'Glanzpunkte',lootF:'Serienschutz',lootX:'XP',tasksT:'Startaufgaben',tasksFinal:'Schaffst du alle, wartet noch eine Truhe.',task:{lesson:'Erste Lektion abschließen',goal:'Tagesziel wählen',quran:'Erste Koran-Lektion abschließen',market:'Den Shop entdecken',review:'Eine Wiederholung machen'}},
+  fr:{hi:(n,p)=>`Bonjour ${n}, je suis ${p}. Faisons un petit tour.`,stats:'Série, énergie et XP. Une leçon par jour fait grandir ta série.',crown:'Premium : énergie illimitée et fonctions en plus.',card:'Ta prochaine étape, chaque jour.',nav:'Révision, Le Coran, Boutique et Profil sont en bas.',go:'Tu es prêt. Lance la première leçon.',lesson:'Choisis la bonne réponse, puis vérifie.',next:'Suivant',ok:'OK',skip:'Passer le guide',tap:'Touche',cPick:'Choisis une réponse.',cCheck:'Maintenant, vérifie.',cGood:'Super ! Continue.',cBad:'Pas de souci. Regarde la bonne réponse, puis continue.',cDone:'Tu te débrouilles très bien. À toi de jouer !',open:'Ouvrir le coffre',collect:'Récupérer',chestSay:'Ta première leçon est terminée. C’est pour toi !',chestT:'Coffre de bienvenue',bonusT:'Missions de départ terminées',lootP:'Éclats',lootF:'Protection de série',lootX:'XP',tasksT:'Missions de départ',tasksFinal:'Termine-les toutes pour un coffre de plus.',task:{lesson:'Termine ta première leçon',goal:'Choisis ton objectif du jour',quran:'Termine ta première leçon du Coran',market:'Découvre la Boutique',review:'Fais une révision'}},
+  ar:{hi:(n,p)=>`مرحبًا ${n}، أنا ${p}. لنقم بجولة قصيرة.`,stats:'السلسلة والطاقة والنقاط. درس واحد يوميًا ينمّي سلسلتك.',crown:'بريميوم: طاقة غير محدودة وميزات إضافية.',card:'خطوتك التالية كل يوم.',nav:'المراجعة والقرآن والمتجر والملف الشخصي في الأسفل.',go:'أنت جاهز. ابدأ الدرس الأول.',lesson:'اختر الإجابة الصحيحة ثم تحقق.',next:'التالي',ok:'حسنًا',skip:'تخطَّ الدليل',tap:'اضغط',cPick:'اختر إجابة.',cCheck:'تحقق الآن.',cGood:'رائع! تابع.',cBad:'لا بأس. انظر إلى الإجابة الصحيحة ثم تابع.',cDone:'أنت تبلي حسنًا. الآن دورك!',open:'افتح الصندوق',collect:'اجمع',chestSay:'أنهيت درسك الأول. هذا لك!',chestT:'صندوق الترحيب',bonusT:'اكتملت مهام البداية',lootP:'بريق',lootF:'حماية السلسلة',lootX:'نقاط',tasksT:'مهام البداية',tasksFinal:'أكملها كلها لتحصل على صندوق آخر.',task:{lesson:'أنهِ درسك الأول',goal:'اختر هدفك اليومي',quran:'أنهِ أول درس في القرآن',market:'استكشف المتجر',review:'قم بمراجعة واحدة'}}
  };
  const done=()=>{try{if(localStorage.getItem(KEY)==='1')return true}catch(_){}const s=app();return !!(s&&s.settings&&s.settings.tourV1)};
  const markDone=()=>{try{localStorage.setItem(KEY,'1')}catch(_){}const s=app();if(s){s.settings=s.settings||{};s.settings.tourV1=true;try{saveState()}catch(_){}}};
@@ -604,19 +604,30 @@ window.DEEN_NATIVE_PLUGIN=window.DEEN_NATIVE_PLUGIN||function(name){
   addEventListener('resize',place);document.addEventListener('scroll',place,true);
   show(0);
  }
+ // First-lesson coach: stays with the player for the first questions of the first lesson.
  function watchLesson(){
-  let n=0;const tm=setInterval(()=>{
-   if(++n>40||!lessonTip)return clearInterval(tm);
-   const ls=document.getElementById('lesson');if(!vis(ls))return;
-   clearInterval(tm);lessonTip=false;
-   const t=T[lang()]||T.tr,s=app()||{},pet=String(s.profile&&s.profile.companion||'owl').replace(/[^a-z]/g,'')||'owl';
-   const tip=document.createElement('div');tip.className='dtour-tip';tip.dir=lang()==='ar'?'rtl':'ltr';
-   tip.innerHTML=`<img alt="" src="assets/companions/${pet}/${pet}_avatar.png"><p>${t.lesson}</p><button type="button">${t.ok}</button>`;
-   document.body.appendChild(tip);requestAnimationFrame(()=>tip.classList.add('in'));
-   const bye=()=>{tip.classList.remove('in');setTimeout(()=>tip.remove(),260);ls.removeEventListener('click',onAns,true)};
-   const onAns=e=>{if(e.target.closest&&e.target.closest('button')&&!e.target.closest('.dtour-tip'))bye()};
-   tip.querySelector('button').onclick=bye;ls.addEventListener('click',onAns,true);
-   setTimeout(()=>{if(tip.isConnected)bye()},12000);
+  let n=0,seen=0,phase='',fbOn=false,tip=null;
+  const t=T[lang()]||T.tr,s=app()||{},pet=String(s.profile&&s.profile.companion||'owl').replace(/[^a-z]/g,'')||'owl';
+  const say=(txt,mood)=>{
+   if(!tip){tip=document.createElement('div');tip.className='dtour-tip';tip.dir=lang()==='ar'?'rtl':'ltr';tip.innerHTML=`<img alt=""><p></p>`;document.body.appendChild(tip);requestAnimationFrame(()=>tip.classList.add('in'))}
+   const img=tip.querySelector('img'),src=`assets/companions/${pet}/${pet}_${mood==='happy'?'celebrate':mood==='oops'?'try_again':'avatar'}.png`;
+   if(img.getAttribute('src')!==src){img.onerror=()=>{img.onerror=null;img.src=`assets/companions/${pet}/${pet}_avatar.png`};img.src=src}
+   const p=tip.querySelector('p');if(p.textContent!==txt){p.textContent=txt;tip.classList.remove('pop');void tip.offsetWidth;tip.classList.add('pop')}
+  };
+  const bye=()=>{if(!tip)return;const x=tip;tip=null;x.classList.remove('in');setTimeout(()=>x.remove(),260)};
+  const tm=setInterval(()=>{
+   const ls=document.getElementById('lesson');
+   if(++n>2400){clearInterval(tm);return bye()}
+   if(!vis(ls)){if(seen>0||n>80){clearInterval(tm);bye()}return}
+   const fb=document.getElementById('feedback'),fbShow=!!(fb&&fb.classList.contains('show')&&vis(fb));
+   if(fbShow){
+    if(!fbOn){fbOn=true;seen++;const bad=!!document.querySelector('#feedbackBox.bad,#feedbackBox.gf-bad');say(bad?t.cBad:t.cGood,bad?'oops':'happy')}
+    return;
+   }
+   if(fbOn){fbOn=false;if(seen>=3){say(t.cDone,'happy');clearInterval(tm);setTimeout(bye,2200);return}}
+   const chk=[...ls.querySelectorAll('button')].find(x=>vis(x)&&/kontrol|check|prüf|vérif|تحقق/i.test(x.textContent));
+   const ph=chk&&!chk.disabled?'check':'pick';
+   if(ph!==phase){phase=ph;say(ph==='check'?t.cCheck:t.cPick)}
   },250);
  }
  // Automated test browsers (navigator.webdriver) never get the guide unless deen_tour_test=1, so it cannot block other tests.
