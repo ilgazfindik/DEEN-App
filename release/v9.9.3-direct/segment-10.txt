@@ -1,8 +1,3 @@
-         pointerGhost.classList.add('v1040-drag-ghost');
-         document.body.appendChild(pointerGhost);
-         button.classList.add('dragging');
-       }
-       pointerGhost.style.left=ev.clientX+'px';
        pointerGhost.style.top=ev.clientY+'px';
 
        const target=document.elementFromPoint(ev.clientX,ev.clientY)?.closest?.('.v1040-fill-slot');
@@ -591,3 +586,4 @@ function nextQuestion(){
  if(motionOff()){advance();return}
  const frameEl=document.querySelector('.question-frame');DEENFeel.classes(frameEl,'gf-question-out','transition',115);DEENFeel.cleanup('transition',()=>frameEl?.classList.remove('gf-question-out'));DEENFeel.later('transition',advance,110);
 };
+function badges(){return[{id:'first',name:'İlk Adım',desc:'İlk dersini tamamla',ok:state.history.length>0||state.completed.length>0},{id:'streak7',name:'İstikrar',desc:'7 günlük öğrenme serisi',ok:state.streakMeta.longestStreak>=7},{id:'lessons25',name:'Bilgi Yolcusu',desc:'25 ders tamamla',ok:state.history.length+state.legacyCompletedCount>=25},{id:'master',name:'Usta Öğrenci',desc:'Bir ünitede %100 ustalık',ok:U.some((_,i)=>masteryFor(uid(i+1))===100)},{id:'final',name:'Kısım Ustası',desc:'Bir kısım finalini geç',ok:state.sectionFinal.completed||state.section2Final.completed},{id:'xp1000',name:'1000 XP',desc:'Öğrenerek 1000 XP kazan',ok:state.xp>=1000},{id:'perfect10',name:'Keskin Odak',desc:'10 kusursuz ders tamamla',ok:state.history.filter(x=>x.perfect).length>=10},{id:'reviews10',name:'Hatırlama Ritmi',desc:'10 tekrar dersi tamamla',ok:state.history.filter(x=>x.review).length>=10},{id:'lessons50',name:'Uzun Yol',desc:'50 ders tamamla',ok:state.history.length+state.legacyCompletedCount>=50},{id:'xp5000',name:'Bilgi Birikimi',desc:'Öğrenerek 5000 XP kazan',ok:state.xp>=5000}]}

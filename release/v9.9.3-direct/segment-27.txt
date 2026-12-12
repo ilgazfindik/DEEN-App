@@ -1,42 +1,3 @@
-  const out=[],lastConceptPos=new Map(),conceptTypes=new Map(),typeUse={};
-  while(pool.length){
-   const pos=out.length,total=src.length,last=out.at(-1),prev=out.at(-2),counts={};
-   pool.forEach(x=>counts[x.type]=(counts[x.type]||0)+1);
-   let typeChoices=Object.keys(counts).filter(t=>!last||t!==last.type);if(!typeChoices.length)typeChoices=Object.keys(counts);
-   typeChoices.sort((a,b)=>{
-    const countDiff=counts[b]-counts[a];if(countDiff)return countDiff;
-    const aTwo=prev&&a===prev.type?1:0,bTwo=prev&&b===prev.type?1:0;if(aTwo!==bTwo)return aTwo-bTwo;
-    const useDiff=Number(typeUse[a]||0)-Number(typeUse[b]||0);if(useDiff)return useDiff;
-    return a.localeCompare(b,'tr');
-   });
-   const chosenType=typeChoices[0];let candidates=pool.filter(x=>x.type===chosenType);
-   const spaced=candidates.filter(x=>!x.concept||!lastConceptPos.has(x.concept)||pos-lastConceptPos.get(x.concept)>=3);if(spaced.length)candidates=spaced;
-   const target=desiredDifficulty(pos,total);
-   candidates.sort((a,b)=>{
-    const score=x=>{
-     let s=0;s-=Math.abs(x.difficulty-target)*.58;
-     if(last&&x.family!==last.family)s+=.38;
-     if(pos===0&&['card','match','fill_blank','mcq'].includes(x.type))s+=.45;
-     if(pos>=Math.max(1,total-2)&&['scenario','odd_one_out','sequence'].includes(x.type))s+=.72;
-     if(x.type==='true_false'&&pos>=Math.max(1,total-2))s-=.9;
-     if(x.concept&&lastConceptPos.has(x.concept)){
-      const gap=pos-lastConceptPos.get(x.concept),seen=conceptTypes.get(x.concept)||new Set();
-      if(gap>=3&&gap<=5&&!seen.has(x.type))s+=.95;if(gap<3)s-=2.2;
-     }
-     s-=Math.abs(x.i-pos)*.018;return s;
-    };
-    return score(b)-score(a)||a.i-b.i;
-   });
-   const pick=candidates[0]||pool[0];out.push(pick);typeUse[pick.type]=(typeUse[pick.type]||0)+1;
-   if(pick.concept){lastConceptPos.set(pick.concept,pos);const set=conceptTypes.get(pick.concept)||new Set();set.add(pick.type);conceptTypes.set(pick.concept,set)}
-   pool.splice(pool.indexOf(pick),1);
-  }
-  return out.map(x=>x.q);
- }
- function getSession(){let s=null;try{s=session}catch(_){try{s=window.session}catch(__){}}return s}
- function prepareSession(){
-  const s=getSession();if(!s||!Array.isArray(s.questions)||s.questions.length<2||s.index!==0||s.__v873Planned)return false;
-  const before=orch()?.analyze?.(s.questions)||null,ordered=balancedPlan(s.questions);s.questions.splice(0,s.questions.length,...ordered);
   s.__v873Planned=true;s.__v862Planned=true;const after=orch()?.analyze?.(s.questions)||null;
   s.questionFlow={version:VERSION,build:BUILD,before,after,types:s.questions.map(classify)};
   lastPlan={stage:s.stage?.id||'',lessonNo:s.lessonNo||null,final:!!s.final,review:!!s.review,before,after,types:[...s.questionFlow.types],at:Date.now()};plans++;
@@ -668,3 +629,83 @@
 
   // Zorluk hesaplama (çocuk için basitleştirilmiş)
   function difficulty(q){
+   const d={easy:0,medium:1,hard:2}[String(q?.difficulty||'').toLowerCase()]??1;
+   const c={recognition:0,recall:1,application:2}[String(q?.cognitive_level||'').toLowerCase()]??1;
+   // Toddler tipleri daha düşük zorlukta başlar
+   const toddlerBoost=TODDLER_TYPES[classify(q)]?-0.5:0;
+   return Math.max(0,d*2+c+toddlerBoost);
+  }
+
+  // İstenen zorluk eğrisi (yavaş artış)
+  function desiredDifficulty(pos,total){
+   if(total<=1)return 1;
+   const x=pos/(total-1);
+   // Daha yavaş zorluk artışı - çocuklar için
+   if(x<0.2)return 1;      // İlk %20: çok kolay
+   if(x<0.5)return 1.8;    // Orta: kolay-orta
+   if(x<0.8)return 2.5;    // Geç orta: orta
+   return 3.5;             // Son: orta-zor
+  }
+
+  // Analiz fonksiyonu
+  function analyze(items){
+   const types=(items||[]).map(classify);
+   const counts={};
+   types.forEach(t=>counts[t]=(counts[t]||0)+1);
+
+   let immediateRepeats=0,twoBackRepeats=0;
+   for(let i=1;i<types.length;i++){
+    if(types[i]===types[i-1])immediateRepeats++;
+    if(i>1&&types[i]===types[i-2])twoBackRepeats++;
+   }
+
+   // Aile tekrarlarını kontrol et
+   let familyRepeats=0;
+   const families=types.map(getFamily);
+   for(let i=1;i<families.length;i++){
+    if(families[i]===families[i-1]&&families[i]!=='other')familyRepeats++;
+   }
+
+   const conceptMap=new Map();
+   (items||[]).forEach((q,i)=>{
+    const c=String(q?.concept_id||q?.knowledgeKey||q?.skill||q?.objective||q?.topic||'').trim();
+    if(!c)return;
+    const arr=conceptMap.get(c)||[];
+    arr.push({i,type:types[i]});
+    conceptMap.set(c,arr);
+   });
+
+   let crossFormatConcepts=0;
+   for(const arr of conceptMap.values()){
+    if(arr.length>1&&new Set(arr.map(x=>x.type)).size>1)crossFormatConcepts++;
+   }
+
+   const toddlerTypes=types.filter(t=>TODDLER_TYPES[t]).length;
+   const toddlerShare=types.length?toddlerTypes/types.length:0;
+
+   return{
+    count:types.length,
+    uniqueTypes:Object.keys(counts).length,
+    counts,
+    immediateRepeats,
+    twoBackRepeats,
+    familyRepeats,
+    trueFalse:counts.true_false||0,
+    crossFormatConcepts,
+    diverse:immediateRepeats===0&&Object.keys(counts).length>=Math.min(types.length,5),
+    toddlerTypes,
+    toddlerShare:Number((toddlerShare*100).toFixed(1)),
+    passCriteria:immediateRepeats===0&&familyRepeats<2
+   };
+  }
+
+  // ANA PLANLAMA FONKSİYONU - ASLA 2x üst üste aynı format
+  function plan(items,opts={}){
+   const src=Array.isArray(items)?items.filter(Boolean):[];
+   if(src.length<2)return[...src];
+
+   const pool=src.map((q,i)=>({
+    q,i,
+    type:classify(q),
+    family:getFamily(classify(q)),
+    concept:String(q?.concept_id||q?.knowledgeKey||q?.skill||'').trim(),

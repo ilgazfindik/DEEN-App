@@ -1,3 +1,194 @@
+.v9916-speak-row{display:grid;grid-template-columns:62px minmax(0,1fr);gap:10px;align-items:start;margin-top:4px}
+.v9916-speak-avatar{font-size:42px;width:58px;height:72px;border-radius:18px;display:grid;place-items:center;background:#253943;border:1px solid #435b64}
+.v9916-speech-bubble{position:relative;border:2px solid #40545c;background:#17282f;border-radius:13px;padding:13px;color:#f5f8f7;font-size:17px;line-height:1.35}
+.v9916-speech-bubble:before{content:"";position:absolute;left:-8px;top:20px;width:14px;height:14px;background:#17282f;border-left:2px solid #40545c;border-bottom:2px solid #40545c;transform:rotate(45deg)}
+.v9916-mic{
+  width:100%;min-height:64px;margin-top:18px;border-radius:13px;border:2px solid #40545c;
+  background:#17282f;color:#67c9f8;font-weight:950;font-size:14px;cursor:pointer
+}
+.v9916-skip-speak{margin-top:auto;border:0;background:transparent;color:#788b92;font-size:10px;font-weight:850;cursor:pointer;padding:12px}
+
+/* Generic focused-choice cleanup */
+#lesson .question-frame.deen-template-choice .option{
+  min-height:52px!important;border-radius:12px!important;
+  border:2px solid #40545c!important;background:#17282f!important;
+  box-shadow:0 2px 0 #2b3f47!important
+}
+@media(max-height:700px){
+  .v9916-task-title{margin-bottom:10px!important;font-size:19px!important}
+  #lesson .question-frame.deen-template-match .match-grid{gap:7px!important}
+  #lesson .question-frame.deen-template-match .match-card{min-height:48px!important;font-size:11px!important}
+  #lesson .question-frame.deen-template-fill #questionText{margin:8px 0 16px!important;font-size:20px!important}
+}
+</style>
+<script id="deen-v9916-duo-question-templates-js">
+(()=>{
+ if(window.__deenV9916DuoTemplates)return;window.__deenV9916DuoTemplates=true;
+ const VERSION='9.9.16-DUO-TEMPLATES';
+ const SPEAK_TYPES=new Set(['speaking','speak','speaking_repeat','recitation_repeat']);
+
+ const qNow=()=>session?.questions?.[session?.index];
+ const frame=()=>document.querySelector('#lesson .question-frame');
+ const area=()=>document.getElementById('answerArea');
+
+ function titleFor(q){
+   if(!q)return 'Soruyu cevapla';
+   const t=q.activity_type;
+   if(t==='matching')return 'Eşleşen çiftleri bul';
+   if(t==='fill_blank')return 'Cümleyi tamamla';
+   if(t==='listening_select'||t==='listening_meaning')return 'Dinle ve cevapla';
+   if(SPEAK_TYPES.has(t))return 'Bu cümleyi söyle';
+   if(t==='build_sequence')return 'Doğru sıraya koy';
+   if(t==='true_false'||t==='speed_review')return 'Doğru mu, yanlış mı?';
+   return 'Doğru cevabı seç';
+ }
+
+ function companionEmoji(){
+   try{return window.DEEN_COMPANION?.current?.()?.emoji||'🦉'}catch(e){return '🦉'}
+ }
+
+ function setClass(q){
+   const f=frame();if(!f)return;
+   f.classList.remove('deen-template-match','deen-template-fill','deen-template-listen','deen-template-speak','deen-template-choice');
+   if(q?.activity_type==='matching')f.classList.add('deen-template-match');
+   else if(q?.activity_type==='fill_blank')f.classList.add('deen-template-fill');
+   else if(q?.activity_type==='listening_select'||q?.activity_type==='listening_meaning')f.classList.add('deen-template-listen');
+   else if(SPEAK_TYPES.has(q?.activity_type))f.classList.add('deen-template-speak');
+   else f.classList.add('deen-template-choice');
+ }
+
+ function chrome(q){
+   const f=frame();if(!f)return;
+   let title=f.querySelector('.v9916-task-title');
+   if(!title){
+     title=document.createElement('h2');
+     title.className='v9916-task-title';
+     const exit=document.getElementById('v9914ExitLesson');
+     const progress=document.getElementById('v9914MiniProgress');
+     if(progress?.nextSibling)f.insertBefore(title,progress.nextSibling);
+     else if(exit?.nextSibling)f.insertBefore(title,exit.nextSibling);
+     else f.prepend(title);
+   }
+   title.textContent=titleFor(q);
+
+   let energy=document.getElementById('v9916MiniEnergy');
+   if(!energy){
+     energy=document.createElement('div');
+     energy.id='v9916MiniEnergy';
+     energy.setAttribute('aria-label','Enerji');
+     f.prepend(energy);
+   }
+   const value=state?.premium?'∞':Math.max(0,Number(state?.energy)||0);
+   energy.innerHTML='<i>♥</i><span>'+value+'</span>';
+ }
+
+ function decorateMatch(q){
+   const a=area();if(!a)return;
+   a.querySelectorAll('.match-column-title,.matching-progress').forEach(el=>el.setAttribute('aria-hidden','true'));
+   [...a.querySelectorAll('.match-left')].forEach((b,i)=>b.style.gridRow=String(i+1));
+   [...a.querySelectorAll('.match-right')].forEach((b,i)=>b.style.gridRow=String(i+1));
+ }
+
+ function decorateFill(q){
+   const a=area();if(!a)return;
+   a.querySelectorAll('.fill-choice').forEach(b=>{
+     const badge=b.querySelector('.fill-choice-badge');if(badge)badge.setAttribute('aria-hidden','true');
+   });
+ }
+
+ function decorateListen(q){
+   const f=frame(),a=area();if(!f||!a)return;
+   const original=document.getElementById('questionText');
+   original?.classList.add('v9916-original-hidden');
+   a.querySelectorAll('.v9916-listen-top,.v9916-listen-question').forEach(x=>x.remove());
+
+   const audio=a.querySelector('.audio-panel');
+   if(audio){
+     const row=document.createElement('div');row.className='v9916-listen-top';
+     const avatar=document.createElement('div');avatar.className='v9916-listen-avatar';avatar.textContent=companionEmoji();avatar.setAttribute('aria-hidden','true');
+     row.append(avatar,audio);
+
+     const nativeAudio=audio.querySelector('audio');
+     if(nativeAudio){
+       const slow=document.createElement('button');slow.type='button';slow.className='v9916-slow';slow.textContent='YAVAŞ';
+       slow.onclick=()=>{nativeAudio.playbackRate=.75;try{nativeAudio.currentTime=0;nativeAudio.play()}catch(e){}};
+       audio.append(slow);
+     }
+     a.prepend(row);
+   }
+
+   const prompt=document.createElement('div');prompt.className='v9916-listen-question';prompt.textContent=q?.question_tr||'Dinlediğine göre doğru cevabı seç.';
+   const firstChoice=a.querySelector('.options,.mc-standard,.v710-listen-options,.option');
+   if(firstChoice&&firstChoice.parentElement===a)a.insertBefore(prompt,firstChoice);else a.append(prompt);
+ }
+
+ function skipUnscored(){
+   if(!session?.questions?.length)return;
+   session.questions.splice(session.index,1);
+   if(session.index>=session.questions.length){
+     if(typeof showResult==='function')showResult();
+   }else{
+     renderQuestion();
+   }
+ }
+
+ function renderSpeak(q){
+   const a=area(),original=document.getElementById('questionText');if(!a)return;
+   original?.classList.add('v9916-original-hidden');
+   a.innerHTML='';
+   const target=String(q?.speak_text||q?.correct_answer||q?.question_tr||'').trim();
+
+   const row=document.createElement('div');row.className='v9916-speak-row';
+   const avatar=document.createElement('div');avatar.className='v9916-speak-avatar';avatar.textContent=companionEmoji();
+   const bubble=document.createElement('div');bubble.className='v9916-speech-bubble';bubble.textContent=target;
+   row.append(avatar,bubble);
+
+   const mic=document.createElement('button');mic.type='button';mic.className='v9916-mic';mic.innerHTML='🎙 &nbsp; KONUŞ';
+   const skip=document.createElement('button');skip.type='button';skip.className='v9916-skip-speak';skip.textContent='Şimdi konuşamıyorum';
+   skip.onclick=skipUnscored;
+
+   mic.onclick=()=>{
+     const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+     if(!SR){
+       mic.textContent='Bu tarayıcı konuşma tanımayı desteklemiyor';
+       setTimeout(()=>mic.innerHTML='🎙 &nbsp; KONUŞ',1600);
+       return;
+     }
+     const rec=new SR();
+     rec.lang=q?.speech_lang||'tr-TR';rec.interimResults=false;rec.maxAlternatives=1;
+     mic.disabled=true;mic.textContent='Dinliyorum…';
+     rec.onresult=e=>{
+       const heard=String(e.results?.[0]?.[0]?.transcript||'').trim();
+       mic.disabled=false;mic.textContent=heard?'Duyulan: '+heard:'Tekrar dene';
+       if(heard){
+         const note=document.createElement('div');note.className='v9916-listen-question';note.textContent='Telaffuz alıştırması tamamlandı. Bu aktivite şu aşamada puanlanmıyor.';
+         a.insertBefore(note,skip);
+         skip.textContent='Devam et';
+       }
+     };
+     rec.onerror=()=>{mic.disabled=false;mic.innerHTML='🎙 &nbsp; TEKRAR DENE'};
+     try{rec.start()}catch(e){mic.disabled=false}
+   };
+
+   a.append(row,mic,skip);
+ }
+
+ function apply(){
+   const q=qNow(),f=frame();if(!q||!f)return;
+   document.getElementById('questionText')?.classList.remove('v9916-original-hidden');
+   setClass(q);chrome(q);
+   if(q.activity_type==='matching')decorateMatch(q);
+   else if(q.activity_type==='fill_blank')decorateFill(q);
+   else if(q.activity_type==='listening_select'||q.activity_type==='listening_meaning')decorateListen(q);
+   else if(SPEAK_TYPES.has(q.activity_type))renderSpeak(q);
+   try{window.DEEN_CLEAN_LESSON?.apply?.()}catch(e){}
+   try{window.DEEN_MOBILE_LESSON?.fit?.()}catch(e){}
+ }
+
+ document.addEventListener('deen:question-rendered',event=>{
+  if(!window.DEEN_RUNTIME_SCHEDULE?.question?.('v9916',event?.detail,apply,{"raf":true,"delays":[70]}))apply();
+ });
+ document.addEventListener('deen:question-graded',event=>{
   if(!window.DEEN_RUNTIME_SCHEDULE?.question?.('v9916',event?.detail,apply,{"raf":false,"delays":[0]}))apply();
  });
 
@@ -925,229 +1116,3 @@
 }
 #lesson .question-frame.deen-premium-fill .v710-word-bank + .template-action:disabled{
   opacity:1!important;
-  background:linear-gradient(180deg,rgba(95,128,126,.72),rgba(72,103,104,.74))!important;
-  border-color:rgba(135,170,166,.24)!important;
-  color:rgba(7,32,38,.86)!important;
-  box-shadow:none!important;
-}
-
-/* This icon was visually stranded under the CTA. Keep source details out of the active answering state. */
-#lesson .question-frame.deen-premium-fill .v5-source{
-  display:none!important;
-}
-
-@media(max-width:420px){
-  #lesson .question-frame.deen-premium-fill .deen-character-question-row{
-    margin-bottom:14px!important;
-  }
-  #lesson .question-frame.deen-premium-fill .deen-character-question-avatar.v998-companion-hero{
-    background-size:240% 360%!important;
-  }
-  #lesson .question-frame.deen-premium-fill .deen-character-question-text{
-    line-height:1.26!important;
-  }
-  #lesson .question-frame.deen-premium-fill .v710-word-chip{
-    min-height:48px!important;
-  }
-}
-</style>
-<script id="deen-v9923-companion-hero-cleanup-js">
-(()=>{
- if(window.__deenV9923CompanionHeroCleanup)return;window.__deenV9923CompanionHeroCleanup=true;
- const VERSION='9.9.23-COMPANION-HERO-CLEANUP';
- const frame=()=>document.querySelector('#lesson .question-frame');
- const qNow=()=>session?.questions?.[session?.index]||null;
-
- function apply(){
-   const f=frame(),q=qNow();
-   if(!f||String(q?.activity_type||'')!=='fill_blank')return;
-   f.classList.add('deen-premium-fill');
-
-   /* Remove legacy narration UI and any surviving lesson chrome. */
-   f.querySelectorAll('.v960-narration-bar,.v950-age-badge,.v710-type-pill,.audio-panel,#v624LessonEnergy,.v624-lesson-energy').forEach(el=>el.remove());
-
-   const avatar=f.querySelector('.deen-character-question-avatar');
-   if(avatar && !window.__DEEN_COMPANION_ASSET_MODE && !avatar.classList.contains('deen-companion-runtime-ready')){
-     avatar.classList.add('v998-companion-hero');
-     const id=String(state?.profile?.companion||avatar.dataset.animal||'owl').toLowerCase();
-     avatar.dataset.animal=['lion','wolf','owl','turtle','eagle','cat'].includes(id)?id:'owl';
-     avatar.textContent='';
-   }
-
-   /* Keep narration only as the small speaker inside the bubble. */
-   const bubble=f.querySelector('.deen-character-question-bubble');
-   if(bubble){
-     let b=bubble.querySelector('.deen-character-question-audio');
-     if(typeof window.DEEN_NARRATION?.speakQuestion==='function'){
-       if(!b){
-         b=document.createElement('button');
-         b.type='button';
-         b.className='deen-character-question-audio';
-         b.textContent='🔊';
-         bubble.appendChild(b);
-       }
-       b.setAttribute('aria-label',window.DEEN_ARABIC_UI?.active?.()?'استمع إلى السؤال':'Soruyu dinle');
-       b.title=window.DEEN_ARABIC_UI?.active?.()?'استمع إلى السؤال':'Soruyu dinle';
-       b.onclick=e=>{
-         e.preventDefault();e.stopPropagation();
-         try{window.DEEN_NARRATION.stop?.('bubble-replay')}catch(_){}
-         try{window.DEEN_NARRATION.speakQuestion()}catch(_){}
-       };
-     }else b?.remove();
-   }
-
-   f.querySelectorAll('.v5-source').forEach(el=>el.hidden=true);
-   try{window.DEEN_MOBILE_LESSON?.fit?.()}catch(_){}
- }
-
- document.addEventListener('deen:question-rendered',event=>{
-  if(!window.DEEN_RUNTIME_SCHEDULE?.question?.('v9923',event?.detail,apply,{"raf":true,"delays":[50,160,320]}))apply();
- });
- document.addEventListener('deen:question-graded',event=>{
-  if(!window.DEEN_RUNTIME_SCHEDULE?.question?.('v9923',event?.detail,apply,{"raf":false,"delays":[0]}))apply();
- });
-
- window.DEEN_COMPANION_HERO_CLEANUP={
-   version:VERSION,
-   apply,
-   snapshot:()=>({
-     active:!!frame()?.classList.contains('deen-premium-fill'),
-     companion:frame()?.querySelector('.deen-character-question-avatar')?.dataset?.animal||null,
-     sourceVisible:!!frame()?.querySelector('.v5-source:not([hidden])'),
-     narrationRow:!!frame()?.querySelector('.v960-narration-bar'),
-     bubbleAudio:!!frame()?.querySelector('.deen-character-question-audio')
-   })
- };
- setTimeout(apply,700);
-})();
-</script>
-
-
-
-<!-- DEEN v9.9.24 — Companion asset reset -->
-<!-- DEEN v9.9.25 — Premium mascot medallion -->
-<style id="deen-v9925-mascot-medallion-css">
-/* Turn the raw emoji into a deliberate premium companion badge. */
-#lesson .question-frame.deen-premium-fill .deen-character-question-avatar.v998-companion-hero{
-  text-shadow:none!important;
-}
-#lesson .question-frame.deen-premium-fill .deen-character-question-avatar.v998-companion-hero:before{
-  content:none!important;
-}
-#lesson .question-frame.deen-premium-fill .v9925-mascot-glyph{
-  display:block!important;
-  font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif!important;
-}
-
-/* The bubble no longer needs to visually collide with an oversized mascot. */
-#lesson .question-frame.deen-premium-fill .deen-character-question-bubble{
-  box-shadow:
-    inset 0 0 0 1px rgba(255,255,255,.02),
-    0 12px 28px rgba(0,0,0,.19)!important;
-}
-#lesson .question-frame.deen-premium-fill .deen-character-question-bubble:before{
-  width:13px!important;
-  height:13px!important;
-}
-
-/* Preserve breathing room while keeping the answering flow compact. */
-</style>
-<!-- DEEN v9.9.26 — Mascot render stability -->
-<style id="deen-v9926-mascot-stability-css">
-#lesson .question-frame.deen-premium-fill .deen-character-question-avatar.v998-companion-hero{
-  visibility:visible!important;
-  opacity:1!important;
-}
-</style>
-<!-- DEEN v9.9.27 — Companion scene refinement -->
-<style id="deen-v9927-companion-stage-css">
-/* Stop treating the companion like a badge. Make it read as a character beside the speech bubble. */
-#lesson .question-frame.deen-premium-fill .deen-character-question-avatar.v998-companion-hero{
-  display:grid!important;
-  place-items:center!important;
-  position:relative!important;
-  overflow:visible!important;
-  font-size:0!important;
-  filter:none!important;
-}
-#lesson .question-frame.deen-premium-fill .v9926-mascot,
-#lesson .question-frame.deen-premium-fill .v9925-mascot-medallion{
-  width:74px!important;
-  height:86px!important;
-  display:grid!important;
-  place-items:center!important;
-  position:relative!important;
-  border:0!important;
-  border-radius:0!important;
-  background:none!important;
-  box-shadow:none!important;
-}
-#lesson .question-frame.deen-premium-fill .v9926-mascot:before,
-#lesson .question-frame.deen-premium-fill .v9925-mascot-medallion:after{
-  content:""!important;
-  position:absolute!important;
-  width:78px!important;
-  height:78px!important;
-  inset:auto!important;
-  border-radius:50%!important;
-  background:radial-gradient(circle,rgba(124,229,202,.11) 0%,rgba(124,229,202,.04) 48%,transparent 72%)!important;
-  z-index:-1!important;
-  pointer-events:none!important;
-}
-#lesson .question-frame.deen-premium-fill .v9926-mascot-glyph,
-#lesson .question-frame.deen-premium-fill .v9925-mascot-glyph{
-  font-size:58px!important;
-  line-height:1!important;
-  transform:translateY(2px) scale(.98)!important;
-  filter:
-    saturate(.72)
-    contrast(.96)
-    drop-shadow(0 9px 10px rgba(0,0,0,.30))
-    drop-shadow(0 0 12px rgba(117,221,196,.07))!important;
-}
-
-/* Give the bubble a calmer, less cramped proportion. */
-#lesson .question-frame.deen-premium-fill .deen-character-question-bubble:before{
-  left:-7px!important;
-  top:33px!important;
-}
-#lesson .question-frame.deen-premium-fill .deen-character-question-text{
-  text-wrap:pretty!important;
-}
-
-/* Keep the answer stack visually quiet and consistent. */
-@media(max-width:420px){
-  #lesson .question-frame.deen-premium-fill .v9926-mascot,
-  #lesson .question-frame.deen-premium-fill .v9925-mascot-medallion{
-    width:68px!important;
-    height:82px!important;
-  }
-  #lesson .question-frame.deen-premium-fill .v9926-mascot-glyph,
-  #lesson .question-frame.deen-premium-fill .v9925-mascot-glyph{
-    font-size:53px!important;
-  }
-}
-</style>
-<script id="deen-v9927-companion-stage-js">
-(()=>{
- if(window.__deenV9927CompanionStage)return;
- window.__deenV9927CompanionStage=true;
- const VERSION='9.9.27-COMPANION-STAGE';
- const frame=()=>document.querySelector('#lesson .question-frame');
- const qNow=()=>session?.questions?.[session?.index]||null;
-
- function apply(){
-   const f=frame(),q=qNow();
-   if(!f||String(q?.activity_type||'')!=='fill_blank')return;
-   f.classList.add('deen-premium-fill');
-
-   /* Let the stability layer own the mascot DOM; this patch only owns presentation. */
-   if(!window.__DEEN_COMPANION_ASSET_MODE){try{window.DEEN_MASCOT_STABILITY?.apply?.()}catch(_){}}
-
-   f.querySelectorAll('.v960-narration-bar,.v960-narration-note,.audio-panel,.v5-source,details.v5-source,.source,[class*="source-note"]').forEach(el=>el.remove());
-   try{window.DEEN_MOBILE_LESSON?.fit?.()}catch(_){}
- }
-
- document.addEventListener('deen:question-rendered',event=>{
-  if(!window.DEEN_RUNTIME_SCHEDULE?.question?.('v9927',event?.detail,apply,{"raf":true,"delays":[80,220,520]}))apply();
- });

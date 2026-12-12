@@ -86,3 +86,36 @@
  #v998Onboarding .v998-primary:active{transform:none!important}
  .deen-onboard-liquid{display:none!important;animation:none!important}
 }
+
+/* Why-screen error shake, companion meeting scene, pledge hold button. */
+#v998Onboarding .v998-list.is-error{animation:v998Shake .4s}
+@keyframes v998Shake{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
+#v998Onboarding .v998-meet{position:fixed;inset:0;z-index:30;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:24px 22px calc(28px + env(safe-area-inset-bottom));background:radial-gradient(120% 80% at 50% 38%,#1c2a63 0%,#0b1233 55%,#050a1f 100%);opacity:0;transition:opacity .35s;overflow:hidden;text-align:center}
+#v998Onboarding .v998-meet.on{opacity:1}
+#v998Onboarding .v998-meet.out{opacity:0}
+.v998-meet-rays{position:absolute;left:50%;top:40%;width:760px;height:760px;margin:-380px 0 0 -380px;background:repeating-conic-gradient(from 0deg,rgba(242,207,132,.16) 0 9deg,transparent 9deg 24deg);border-radius:50%;-webkit-mask:radial-gradient(circle,#000 0,#000 30%,transparent 68%);mask:radial-gradient(circle,#000 0,#000 30%,transparent 68%);opacity:0;transform:scale(.4);animation:v998Rays 1s .25s cubic-bezier(.2,.9,.3,1) forwards,v998Spin 26s linear infinite}
+@keyframes v998Rays{to{opacity:1;transform:scale(1)}}
+@keyframes v998Spin{to{rotate:360deg}}
+.v998-meet-glow{position:absolute;left:50%;top:40%;width:300px;height:300px;margin:-150px 0 0 -150px;border-radius:50%;background:radial-gradient(circle,rgba(255,232,170,.55),rgba(242,207,132,.12) 45%,transparent 70%);transform:scale(0);animation:v998Glow .9s .1s cubic-bezier(.2,1.2,.3,1) forwards}
+@keyframes v998Glow{to{transform:scale(1)}}
+.v998-meet-stars{position:absolute;inset:0;pointer-events:none}
+.v998-meet-stars i{position:absolute;left:var(--x);top:var(--y);width:4px;height:4px;border-radius:50%;background:#f7dc9b;box-shadow:0 0 8px #f2cf84;opacity:0;animation:v998Twinkle 2.4s var(--d) ease-in-out infinite}
+@keyframes v998Twinkle{50%{opacity:.9}}
+.v998-meet-pet{position:relative;width:min(62vw,250px);height:auto;max-height:42vh;object-fit:contain;filter:drop-shadow(0 18px 30px rgba(0,0,0,.45));opacity:0;transform:translateY(40px) scale(.5);animation:v998Pet .8s .35s cubic-bezier(.2,1.5,.4,1) forwards,v998Bob 3s 1.4s ease-in-out infinite}
+@keyframes v998Pet{to{opacity:1;transform:none}}
+@keyframes v998Bob{50%{translate:0 -8px}}
+.v998-meet-name{position:relative;margin-top:-4px;padding:4px 16px;border-radius:999px;background:linear-gradient(180deg,#f7dc9b,#d9a94e);color:#1a1440;font-weight:900;font-size:15px;letter-spacing:.04em;text-transform:uppercase;opacity:0;animation:v998Fade .4s .9s forwards}
+@keyframes v998Fade{to{opacity:1}}
+.v998-meet-say{position:relative;min-height:3.6em;max-width:330px;margin:8px 0 0;padding:14px 18px;border-radius:20px;background:rgba(14,22,58,.85);border:1.5px solid rgba(242,207,132,.55);color:#f4f1ff;font-size:17px;font-weight:800;line-height:1.4;opacity:0;animation:v998Fade .3s .85s forwards}
+#v998Onboarding .v998-meet-go{position:relative;margin-top:14px;width:min(100%,340px);opacity:0;transform:translateY(12px);pointer-events:none;transition:opacity .35s,transform .35s}
+#v998Onboarding .v998-meet-go.show{opacity:1;transform:none;pointer-events:auto}
+.v998-pledge-line{margin:0 0 10px;text-align:center;color:inherit;font-weight:800;font-size:15px;opacity:.92}
+.v998-pledge-line.nudge{animation:v998Shake .4s}
+#v998Onboarding .v998-hold{position:relative;overflow:hidden;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+#v998Onboarding .v998-hold>span{position:relative;z-index:1}
+.v998-hold-fill{position:absolute;inset:0;background:linear-gradient(90deg,#fff3cf,#fffaf0);box-shadow:inset -3px 0 0 #fff;transform:scaleX(0);transform-origin:left center;pointer-events:none}
+[dir=rtl] .v998-hold-fill,#v998Onboarding[lang=ar] .v998-hold-fill{transform-origin:right center}
+#v998Onboarding .v998-hold.holding{transform:scale(.97)}
+#v998Onboarding .v998-hold.done{animation:v998Done .6s}
+@keyframes v998Done{40%{transform:scale(1.06);box-shadow:0 0 0 10px rgba(242,207,132,.25),0 0 40px rgba(242,207,132,.6)}}
+@media (prefers-reduced-motion:reduce){.v998-meet *{animation-duration:.01s!important;animation-delay:0s!important;animation-iteration-count:1!important}}

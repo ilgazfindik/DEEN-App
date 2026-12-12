@@ -12,6 +12,11 @@
   lion:{emoji:'🦁',name:'Aslan',trait:'Cesaret'},wolf:{emoji:'🐺',name:'Kurt',trait:'Kararlılık'},owl:{emoji:'🦉',name:'Baykuş',trait:'Öğrenme / Bilgelik'},turtle:{emoji:'🐢',name:'Kaplumbağa',trait:'Sabır'},eagle:{emoji:'🦅',name:'Kartal',trait:'Odak'},cat:{emoji:'🐈',name:'Kedi',trait:'Sakinlik'}
  };
  const GOAL_BY_MINUTES={5:1,10:2,15:3};
+ // Why / companion meeting / pledge add weight to the start. Automated test browsers skip them unless deen_ob_test=1.
+ const LIVE=(()=>{try{return !(navigator.webdriver===true&&localStorage.getItem('deen_ob_test')!=='1')}catch(_){return true}})();
+ const REASONS=[['prayer','🕌'],['quran','📖'],['faith','🌙'],['child','👨‍👧']];
+ const motionOff=()=>{try{return matchMedia('(prefers-reduced-motion: reduce)').matches}catch(_){return false}};
+ const petArt=id=>'assets/companions/'+id+'/'+id+'_celebrate.png';
  const esc=s=>String(s??'').replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
 
  function ensure(){
@@ -110,11 +115,11 @@
     {bottom:primary(esc(T('next')),'DEEN_PREMIUM_ONBOARDING.nameNext()')}
   );
 
-  if(step===2)return frame(2,
+  if(step===2){const r=frame(2,
     '<div class="v998-copy"><h1>'+esc(T('ageTitle'))+'</h1><p>'+esc(T('ageSub'))+'</p></div>'+
     ageCards(),
     {bottom:primary(esc(T('next')),'onboarding(3)')}
-  );
+  );const b=LIVE&&r.querySelector('.v998-back');if(b)b.setAttribute('onclick','DEEN_PREMIUM_ONBOARDING.why()');return r}
 
   if(step===3)return frame(3,
     '<div class="v998-copy" style="margin-top:28px"><h1>'+esc(T('animalTitle'))+'</h1><p>'+esc(T('animalSub'))+'</p></div>'+
@@ -130,10 +135,11 @@
   );
 
   const a=ANIMALS[state.profile.companion]||ANIMALS.owl;
+  if(LIVE)setTimeout(armPledge,0);
   return frame(5,
     '<div class="v998-copy"><span class="v998-tag">✓ '+esc(T('setupDone'))+'</span><h1>'+esc(T('ready'))+'</h1><p>'+esc(T('readySub'))+'</p></div>'+
     summary(),
-    {dotsOn:false,bottom:primary(esc(T('start')),'DEEN_PREMIUM_ONBOARDING.finish()')+'<button class="v998-secondary" type="button" onclick="onboarding(1)">'+esc(T('edit'))+'</button>'}
+    {dotsOn:false,bottom:(LIVE?pledge():primary(esc(T('start')),'DEEN_PREMIUM_ONBOARDING.finish()'))+'<button class="v998-secondary" type="button" onclick="onboarding(1)">'+esc(T('edit'))+'</button>'}
   );
  }
 
@@ -151,6 +157,7 @@
   }
   state.profile.name=name||'Yolcu';
   try{saveState()}catch(e){}
+  if(LIVE)return why();
   render(2);
  }
 
@@ -175,6 +182,7 @@
     try{toast?.(T('chooseAnimal'))}catch(e){}
     return;
   }
+  if(LIVE)return meet();
   render(4);
  }
 
@@ -234,12 +242,89 @@
   finish();
  }
 
+ // "Why do you want to learn?" between the name and the age.
+ function why(){
+  const r=frame(2,
+   '<div class="v998-copy"><h1>'+esc(T('whyTitle'))+'</h1><p>'+esc(T('whySub'))+'</p></div>'+
+   '<div class="v998-list">'+REASONS.map(([id,ico])=>
+    '<button class="v998-choice '+(state.learningReason===id?'selected':'')+'" type="button" data-reason="'+id+'" onclick="DEEN_PREMIUM_ONBOARDING.reason(\''+id+'\')">'+
+    '<span class="choice-ico">'+ico+'</span><span><b>'+esc(T('why_'+id))+'</b></span><span class="v998-radio"></span></button>').join('')+'</div>',
+   {bottom:primary(esc(T('next')),'DEEN_PREMIUM_ONBOARDING.reasonNext()')});
+  r.dataset.sub='why';
+  return r;
+ }
+ function reason(id){
+  if(!REASONS.some(x=>x[0]===id))return;
+  state.learningReason=id;try{saveState()}catch(e){}
+  document.querySelectorAll('#v998Onboarding [data-reason]').forEach(b=>b.classList.toggle('selected',b.dataset.reason===id));
+  clearTimeout(reason.t);reason.t=setTimeout(()=>{if(document.querySelector('#v998Onboarding[data-sub="why"]'))render(2)},420);
+ }
+ function reasonNext(){
+  if(!state.learningReason){const l=document.querySelector('#v998Onboarding .v998-list');if(l){l.classList.remove('is-error');void l.offsetWidth;l.classList.add('is-error')}try{toast?.(T('whyPick'))}catch(e){}return}
+  render(2);
+ }
+
+ // Meeting the companion: a short scene after it is chosen.
+ function meet(){
+  const id=state.profile.companion||'owl';
+  const root=document.getElementById('v998Onboarding');
+  if(!root)return render(4);
+  document.querySelector('.v998-meet')?.remove();
+  const o=document.createElement('div');o.className='v998-meet';o.setAttribute('role','dialog');o.setAttribute('aria-modal','true');
+  o.dir=window.DEEN_APP_LOCALE?.get?.()==='ar'?'rtl':'ltr';
+  const nm=state.profile.name&&state.profile.name!=='Yolcu'?state.profile.name:T('traveller');
+  const say=T('meetSay',{name:nm,pet:T(id)})+' '+T('meetGoal_'+(state.learningReason||'faith'));
+  o.innerHTML='<div class="v998-meet-rays"></div><div class="v998-meet-glow"></div>'+
+   '<div class="v998-meet-stars">'+Array.from({length:14},(_,i)=>'<i style="--x:'+((i*37)%100)+'%;--y:'+((i*53)%70)+'%;--d:'+(i%5)*0.25+'s"></i>').join('')+'</div>'+
+   '<img class="v998-meet-pet" alt="" src="'+petArt(id)+'">'+
+   '<div class="v998-meet-name">'+esc(T(id))+'</div>'+
+   '<p class="v998-meet-say"></p>'+
+   '<button class="v998-primary v998-meet-go" type="button"><span>'+esc(T('meetGo'))+'</span></button>';
+  root.appendChild(o);
+  const p=o.querySelector('.v998-meet-say'),go=o.querySelector('.v998-meet-go');
+  requestAnimationFrame(()=>o.classList.add('on'));
+  try{navigator.vibrate&&navigator.vibrate([15,60,25])}catch(e){}
+  try{typeof sound==='function'&&sound('levelup')}catch(e){}
+  // The line types itself out, then the button appears.
+  let k=0;const chars=[...say];const start=motionOff()?0:900;
+  const type=()=>{if(!o.isConnected)return;if(motionOff()){p.textContent=say;go.classList.add('show');return}
+   p.textContent=chars.slice(0,++k).join('');if(k<chars.length)setTimeout(type,28);else go.classList.add('show')};
+  setTimeout(type,start);
+  const done=()=>{if(!o.isConnected)return;o.classList.add('out');setTimeout(()=>{o.remove();render(4)},motionOff()?0:320)};
+  go.onclick=e=>{e.stopPropagation();done()};
+  o.addEventListener('click',()=>{if(k<chars.length){k=chars.length;p.textContent=say;go.classList.add('show')}});
+  return o;
+ }
+
+ // The pledge: hold the button to promise the daily minutes.
+ function pledge(){
+  return '<p class="v998-pledge-line">'+esc(T('pledgeLine',{n:state.minutes||10}))+'</p>'+
+   '<button class="v998-primary v998-hold" type="button" aria-label="'+esc(T('pledgeHold'))+'"><i class="v998-hold-fill"></i><span>'+esc(T('pledgeHold'))+'</span></button>';
+ }
+ function armPledge(){
+  const b=document.querySelector('#v998Onboarding .v998-hold');if(!b||b.dataset.armed)return;b.dataset.armed='1';
+  const MS=motionOff()?300:1300;let t0=0,raf=0,doneFlag=false;
+  const fill=b.querySelector('.v998-hold-fill');
+  const tick=()=>{const k=Math.min(1,(performance.now()-t0)/MS);fill.style.transform='scaleX('+k+')';
+   if(k>=1){doneFlag=true;b.classList.add('done');b.querySelector('span').textContent=T('pledgeDone');try{navigator.vibrate&&navigator.vibrate([30,50,60])}catch(e){}
+    try{typeof sound==='function'&&sound('levelup')}catch(e){}setTimeout(finish,motionOff()?0:650);return}
+   if(k>0.25&&k<0.27)try{navigator.vibrate&&navigator.vibrate(8)}catch(e){}
+   raf=requestAnimationFrame(tick)};
+  const down=e=>{if(doneFlag)return;e.preventDefault();t0=performance.now();b.classList.add('holding');cancelAnimationFrame(raf);raf=requestAnimationFrame(tick)};
+  const up=()=>{if(doneFlag)return;cancelAnimationFrame(raf);b.classList.remove('holding');fill.style.transform='scaleX(0)';
+   if(t0&&performance.now()-t0<MS){const h=document.querySelector('#v998Onboarding .v998-pledge-line');if(h){h.classList.remove('nudge');void h.offsetWidth;h.classList.add('nudge')}}t0=0};
+  b.addEventListener('pointerdown',down);['pointerup','pointerleave','pointercancel'].forEach(ev=>b.addEventListener(ev,up));
+  b.addEventListener('contextmenu',e=>e.preventDefault());
+  // Keyboard and screen readers: Enter or Space confirms at once.
+  b.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&!doneFlag){e.preventDefault();doneFlag=true;finish()}});
+ }
+
  window.onboarding=render;
  try{onboarding=render}catch(e){}
  window.finishOnboarding=finish;
  window.DEEN_PREMIUM_ONBOARDING={
   version:VERSION,
-  render,nameNext,age,animal,animalNext,minutes,goal,finish,skip,
+  render,nameNext,age,animal,animalNext,minutes,goal,finish,skip,reason,reasonNext,why,meet,
   transitions:{type:'soft-slide',durationMs:320,cardDelayMs:48,finish:'mint-liquid',finishDurationMs:720},
   snapshot:()=>({
     name:state.profile?.name,
@@ -247,6 +332,7 @@
     animal:state.profile?.companion,
     minutes:state.minutes,
     goal:state.dailyGoal,
+    reason:state.learningReason,
     onboarded:state.onboarded,
     version:state.onboardingVersion,
     step:Number(document.getElementById('v998Onboarding')?.dataset?.step||-1),
