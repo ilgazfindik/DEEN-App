@@ -275,3 +275,7 @@
 <script id="deen-v940-u01-spaced-review">(function runtime(config){
   if(window.__deenV940SpacedReview)return;window.__deenV940SpacedReview=true;
   const VERSION=config.version,BUILD=config.build,DAY=config.day,TARGETS=config.targets,CHECKPOINTS=config.checkpoints;
+  const KEY='u01SpacedReviews',RETRY='__deenReviewRetry';let scheduled=0,started=0,completed=0,last=null;
+  const clone=value=>JSON.parse(JSON.stringify(value));
+  function getSession(){let value=null;try{value=session}catch(_){try{value=window.session}catch(__){}}return value}
+  function store(){if(!state[KEY]||typeof state[KEY]!=='object'||Array.isArray(state[KEY]))state[KEY]={};return state[KEY]}

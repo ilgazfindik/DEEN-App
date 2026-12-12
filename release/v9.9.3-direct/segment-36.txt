@@ -1,3 +1,250 @@
+}
+#lesson .question-frame.deen-premium-boolean .deen-character-question-text{
+  font-family:Georgia,"Times New Roman",serif!important;
+  font-size:clamp(16px,4.15vw,20px)!important;
+  line-height:1.27!important;
+  font-weight:700!important;
+  letter-spacing:-.12px!important;
+  overflow-wrap:normal!important;
+  word-break:normal!important;
+  hyphens:none!important;
+}
+#lesson .question-frame.deen-premium-boolean .deen-boolean-narration{
+  position:absolute!important;
+  right:10px!important;
+  top:50%!important;
+  transform:translateY(-50%)!important;
+  width:34px!important;
+  height:34px!important;
+  min-width:34px!important;
+  min-height:34px!important;
+  padding:0!important;
+  border-radius:50%!important;
+  display:grid!important;
+  place-items:center!important;
+  border:1px solid rgba(111,187,190,.42)!important;
+  background:rgba(10,44,53,.88)!important;
+  color:#8ee8d3!important;
+  box-shadow:none!important;
+  font-size:15px!important;
+}
+#lesson .question-frame.deen-premium-boolean #answerArea{
+  width:100%!important;
+  margin-top:0!important;
+}
+#lesson .question-frame.deen-premium-boolean #answerArea .options,
+#lesson .question-frame.deen-premium-boolean #answerArea .option-grid,
+#lesson .question-frame.deen-premium-boolean #answerArea .template-options{
+  gap:10px!important;
+}
+#lesson .question-frame.deen-premium-boolean .template-action{
+  width:100%!important;
+  min-height:56px!important;
+  margin-top:14px!important;
+  border-radius:18px!important;
+}
+@media(max-width:420px){
+  #lesson .question-frame.deen-premium-boolean .deen-character-question-row{
+    margin-top:clamp(18px,5vh,42px)!important;
+  }
+  #lesson .question-frame.deen-premium-boolean .deen-character-question-bubble{
+    min-height:102px!important;
+    padding:15px 44px 15px 16px!important;
+  }
+}
+</style>
+
+<script id="deen-v9941-boolean-screen-repair-js">
+(()=>{
+ if(window.__deenV9941BooleanRepair)return;
+ window.__deenV9941BooleanRepair=true;
+
+ const VERSION='9.9.41-BOOLEAN-SCREEN-REPAIR';
+ const qNow=()=>session?.questions?.[session?.index]||null;
+ const frame=()=>document.querySelector('#lesson .question-frame');
+
+ function isBoolean(q){
+   return String(q?.activity_type||q?.question_type||q?.type||'').toLowerCase()==='true_false';
+ }
+
+ function mountBubbleAudio(f){
+   const bubble=f.querySelector('.deen-character-question-bubble');
+   if(!bubble||bubble.querySelector('.deen-boolean-narration'))return;
+   const button=document.createElement('button');
+   button.type='button';
+   button.className='deen-character-question-audio deen-boolean-narration';
+   button.textContent='🔊';
+   button.setAttribute('aria-label',window.DEEN_ARABIC_UI?.active?.()?'استمع إلى السؤال':'Soruyu dinle');
+   button.title=window.DEEN_ARABIC_UI?.active?.()?'استمع إلى السؤال':'Soruyu dinle';
+   button.onclick=e=>{
+     e.preventDefault();
+     e.stopPropagation();
+     try{window.DEEN_NARRATION?.speakQuestion?.()}catch(_){}
+   };
+   bubble.appendChild(button);
+ }
+
+ function apply(){
+   const f=frame(),q=qNow();
+   if(!f)return;
+
+   if(!isBoolean(q)){
+     f.classList.remove('deen-premium-boolean');
+     return;
+   }
+
+   f.classList.add('deen-premium-boolean');
+
+   /* Remove legacy age/type/narration chrome after old renderers re-inject it. */
+   [
+     '.v950-age-badge','.v710-type-pill','.question-type-pill','.lesson-age-pill',
+     '.v960-narration-bar','.v960-narration-note','.audio-panel'
+   ].forEach(sel=>f.querySelectorAll(sel).forEach(el=>el.style.setProperty('display','none','important')));
+
+   mountBubbleAudio(f);
+
+   const action=f.querySelector('.template-action');
+   if(action && /kararını\s+kilitle/i.test(action.textContent||'')) action.textContent='Kontrol Et';
+
+   try{window.DEEN_COMPANION_ASSETS?.renderLesson?.('lesson_idle')}catch(_){}
+   try{window.DEEN_COMPANION_LOCK?.apply?.()}catch(_){}
+   try{window.DEEN_MOBILE_LESSON?.fit?.()}catch(_){}
+ }
+
+ document.addEventListener('deen:question-rendered',event=>{
+  if(!window.DEEN_RUNTIME_SCHEDULE?.question?.('v9941',event?.detail,apply,{"raf":true,"delays":[70,180,420,850]}))apply();
+ });
+ document.addEventListener('deen:question-graded',event=>{
+  if(!window.DEEN_RUNTIME_SCHEDULE?.question?.('v9941',event?.detail,apply,{"raf":false,"delays":[90]}))apply();
+ });
+
+ window.DEEN_BOOLEAN_SCREEN_REPAIR={
+   version:VERSION,
+   apply,
+   snapshot:()=>({
+     active:!!frame()?.classList.contains('deen-premium-boolean'),
+     type:qNow()?.activity_type||null,
+     animal:frame()?.querySelector('.deen-character-question-avatar')?.dataset?.animal||null,
+     image:!!frame()?.querySelector('.deen-companion-runtime-img'),
+     legacyNarration:!!frame()?.querySelector('.v960-narration-bar:not([style*="display: none"])')
+   })
+ };
+
+ [250,650,1200].forEach(ms=>setTimeout(apply,ms));
+})();
+</script>
+
+
+
+<!-- DEEN v9.9.42 — Per-animal visual polish -->
+<style id="deen-v9942-companion-polish-css">
+/*
+  Final visual normalization for the six selectable companions.
+  Positioning uses width/height/top/left instead of transform so the
+  correct/try-again/celebrate transform animations stay intact.
+*/
+
+/* Lion — wide silhouette, keep the full robe/body visible. */
+#lesson .question-frame .deen-character-question-avatar[data-animal="lion"].deen-companion-runtime-ready{
+  width:124px!important;
+  min-width:124px!important;
+  height:136px!important;
+}
+
+/* Wolf — slightly wider than the bird companions. */
+#lesson .question-frame .deen-character-question-avatar[data-animal="wolf"].deen-companion-runtime-ready{
+  width:108px!important;
+  min-width:108px!important;
+  height:128px!important;
+}
+
+/* Owl + eagle — lift them slightly so faces align with question text. */
+#lesson .question-frame .deen-character-question-avatar[data-animal="owl"].deen-companion-runtime-ready,
+#lesson .question-frame .deen-character-question-avatar[data-animal="eagle"].deen-companion-runtime-ready{
+  width:96px!important;
+  min-width:96px!important;
+  height:124px!important;
+}
+
+/* Turtle — lower centre of gravity. */
+#lesson .question-frame .deen-character-question-avatar[data-animal="turtle"].deen-companion-runtime-ready{
+  width:102px!important;
+  min-width:102px!important;
+  height:122px!important;
+}
+
+/* Cat — was visually too small on 390–420 px phones; enlarge it. */
+#lesson .question-frame .deen-character-question-avatar[data-animal="cat"].deen-companion-runtime-ready{
+  width:110px!important;
+  min-width:110px!important;
+  height:130px!important;
+}
+
+/* Mobile tuning: preserve enough bubble width while keeping companions prominent. */
+@media(max-width:420px){
+  #lesson .question-frame .deen-character-question-row.deen-companion-runtime-row[data-companion-animal="lion"]{
+    grid-template-columns:108px minmax(0,1fr)!important;
+  }
+  #lesson .question-frame .deen-character-question-avatar[data-animal="lion"].deen-companion-runtime-ready{
+    width:108px!important;
+    min-width:108px!important;
+    height:124px!important;
+  }
+
+  #lesson .question-frame .deen-character-question-row.deen-companion-runtime-row[data-companion-animal="wolf"]{
+    grid-template-columns:96px minmax(0,1fr)!important;
+  }
+  #lesson .question-frame .deen-character-question-avatar[data-animal="wolf"].deen-companion-runtime-ready{
+    width:96px!important;
+    min-width:96px!important;
+    height:118px!important;
+  }
+
+  #lesson .question-frame .deen-character-question-row.deen-companion-runtime-row[data-companion-animal="owl"],
+  #lesson .question-frame .deen-character-question-row.deen-companion-runtime-row[data-companion-animal="eagle"]{
+    grid-template-columns:88px minmax(0,1fr)!important;
+  }
+  #lesson .question-frame .deen-character-question-avatar[data-animal="owl"].deen-companion-runtime-ready,
+  #lesson .question-frame .deen-character-question-avatar[data-animal="eagle"].deen-companion-runtime-ready{
+    width:88px!important;
+    min-width:88px!important;
+    height:116px!important;
+  }
+
+  #lesson .question-frame .deen-character-question-row.deen-companion-runtime-row[data-companion-animal="turtle"]{
+    grid-template-columns:92px minmax(0,1fr)!important;
+  }
+  #lesson .question-frame .deen-character-question-avatar[data-animal="turtle"].deen-companion-runtime-ready{
+    width:92px!important;
+    min-width:92px!important;
+    height:114px!important;
+  }
+
+  #lesson .question-frame .deen-character-question-row.deen-companion-runtime-row[data-companion-animal="cat"]{
+    grid-template-columns:98px minmax(0,1fr)!important;
+  }
+  #lesson .question-frame .deen-character-question-avatar[data-animal="cat"].deen-companion-runtime-ready{
+    width:98px!important;
+    min-width:98px!important;
+    height:122px!important;
+  }
+}
+</style>
+
+<script id="deen-v9942-companion-polish-js">
+(()=>{
+ if(window.__deenV9942CompanionPolish)return;
+ window.__deenV9942CompanionPolish=true;
+
+ const VERSION='9.9.42-COMPANION-POLISH';
+
+ function apply(){
+   const row=document.querySelector('#lesson .deen-character-question-row.deen-companion-runtime-row');
+   const avatar=row?.querySelector('.deen-character-question-avatar.deen-companion-runtime-ready');
+   if(!row||!avatar)return false;
+   const animal=avatar.dataset.animal||row.dataset.companionAnimal||'';
+   if(animal)row.dataset.companionAnimal=animal;
+   row.dataset.deenCompanionPolish='9942';
    try{window.DEEN_MOBILE_LESSON?.fit?.()}catch(_){}
    return true;
  }
@@ -956,226 +1203,3 @@
   }
 
   #lesson .question-frame .deen-character-question-bubble{
-    min-height:88px!important;
-    padding:14px 45px 14px 15px!important;
-    border-radius:18px!important;
-  }
-  #lesson .question-frame .deen-character-question-text{
-    font-size:16.5px!important;
-    line-height:1.20!important;
-  }
-  #lesson .question-frame .deen-character-question-row.deen-question-long .deen-character-question-text{
-    font-size:15.6px!important;
-  }
-  #lesson .question-frame .deen-character-question-row.deen-question-very-long .deen-character-question-text{
-    font-size:14.8px!important;
-  }
-  #lesson .question-frame .deen-character-question-row.deen-question-ultra-long .deen-character-question-text{
-    font-size:14px!important;
-  }
-}
-
-@media(max-width:370px){
-  #lesson .question-frame .deen-character-question-row.deen-companion-runtime-row{
-    --deen-companion-slot:88px;
-    --deen-companion-height:110px;
-    --deen-companion-art-w:88px;
-    --deen-companion-art-h:110px;
-  }
-  #lesson .question-frame .deen-character-question-text{
-    font-size:15.5px!important;
-  }
-  #lesson .question-frame .deen-character-question-row.deen-question-long .deen-character-question-text{
-    font-size:14.8px!important;
-  }
-  #lesson .question-frame .deen-character-question-row.deen-question-very-long .deen-character-question-text,
-  #lesson .question-frame .deen-character-question-row.deen-question-ultra-long .deen-character-question-text{
-    font-size:13.9px!important;
-  }
-}
-</style>
-
-<script id="deen-v9946-unified-companion-layout-js">
-(()=>{
- if(window.__deenV9946UnifiedCompanionLayout)return;
- window.__deenV9946UnifiedCompanionLayout=true;
-
- const VERSION='9.9.56-UNIFIED-COMPANION-EVENT-LAYOUT';
- let applyCount=0;
-
- function dirty(source){
-   try{document.dispatchEvent(new CustomEvent('deen:layout-dirty',{detail:{source}}))}catch(_){}
- }
-
- function classify(){
-   const row=document.querySelector('#lesson .deen-character-question-row.deen-companion-runtime-row');
-   const text=row?.querySelector('.deen-character-question-text');
-   const avatar=row?.querySelector('.deen-character-question-avatar.deen-companion-runtime-ready');
-   if(!row||!text||!avatar)return false;
-
-   const animal=avatar.dataset.animal||row.dataset.companionAnimal||'';
-   if(animal)row.dataset.companionAnimal=animal;
-
-   const raw=(text.textContent||'').replace(/\s+/g,' ').trim();
-   const len=raw.length;
-   const before=row.className;
-
-   row.classList.remove('deen-question-long','deen-question-very-long','deen-question-ultra-long');
-
-   /*
-     Length-only classification is deterministic. The old ResizeObserver used
-     measured line count, then changed font/width, which could retrigger itself.
-   */
-   if(len>=112){
-     row.classList.add('deen-question-ultra-long');
-   }else if(len>=82){
-     row.classList.add('deen-question-very-long');
-   }else if(len>=55){
-     row.classList.add('deen-question-long');
-   }
-
-   row.dataset.deenUnifiedCompanion='9956';
-   row.dataset.deenPromptLength=String(len);
-   delete row.dataset.deenPromptLines;
-   applyCount++;
-
-   if(before!==row.className)dirty('companion-classify');
-   return true;
- }
-
- function apply(){return classify()}
-
- document.addEventListener('deen:question-rendered',()=>requestAnimationFrame(apply));
- document.addEventListener('deen:companion-rendered',()=>requestAnimationFrame(apply));
- window.addEventListener('resize',()=>requestAnimationFrame(apply),{passive:true});
-
- window.DEEN_UNIFIED_COMPANION_LAYOUT={
-   version:VERSION,
-   apply,
-   snapshot:()=>({
-     animal:document.querySelector('#lesson .deen-character-question-avatar')?.dataset?.animal||null,
-     promptLength:document.querySelector('#lesson .deen-character-question-row')?.dataset?.deenPromptLength||null,
-     long:document.querySelector('#lesson .deen-character-question-row')?.classList.contains('deen-question-long')||false,
-     veryLong:document.querySelector('#lesson .deen-character-question-row')?.classList.contains('deen-question-very-long')||false,
-     ultraLong:document.querySelector('#lesson .deen-character-question-row')?.classList.contains('deen-question-ultra-long')||false,
-     applyCount,
-     resizeObserver:false
-   })
- };
-})();
-</script>
-
-
-
-<!-- DEEN v9.9.47 — Final companion stabilization -->
-<style id="deen-v9947-final-companion-stabilization-css">
-/*
-  Final companion normalization:
-  - one stable box for every mood/state
-  - state artwork may change, layout never jumps
-  - wolf gets a slightly wider safe slot for its full-body silhouette
-  - no companion can enter the speech-bubble column
-*/
-#lesson .question-frame .deen-character-question-row.deen-companion-runtime-row{
-  --deen-final-slot:108px;
-  --deen-final-h:124px;
-  --deen-final-art-w:104px;
-  --deen-final-art-h:122px;
-  grid-template-columns:var(--deen-final-slot) minmax(0,1fr)!important;
-  column-gap:10px!important;
-  align-items:center!important;
-}
-
-#lesson .question-frame .deen-character-question-avatar.deen-companion-runtime-ready{
-  width:var(--deen-final-slot)!important;
-  min-width:var(--deen-final-slot)!important;
-  max-width:var(--deen-final-slot)!important;
-  height:var(--deen-final-h)!important;
-  min-height:var(--deen-final-h)!important;
-  max-height:var(--deen-final-h)!important;
-  overflow:hidden!important;
-  display:grid!important;
-  place-items:end center!important;
-  align-self:center!important;
-  justify-self:center!important;
-  background:none!important;
-  border:0!important;
-  border-radius:0!important;
-  box-shadow:none!important;
-}
-
-#lesson .question-frame .deen-character-question-avatar.deen-companion-runtime-ready .deen-companion-runtime-img{
-  width:var(--deen-final-art-w)!important;
-  max-width:var(--deen-final-slot)!important;
-  height:var(--deen-final-art-h)!important;
-  max-height:var(--deen-final-h)!important;
-  position:relative!important;
-  left:0!important;
-  top:0!important;
-  display:block!important;
-  object-fit:contain!important;
-  object-position:center bottom!important;
-  transform-origin:50% 88%!important;
-}
-
-/* Full-body wolf needs a touch more breathing room than the other mascots. */
-#lesson .question-frame .deen-character-question-row.deen-companion-runtime-row[data-companion-animal="wolf"]{
-  --deen-final-slot:116px;
-  --deen-final-h:126px;
-  --deen-final-art-w:112px;
-  --deen-final-art-h:124px;
-}
-
-/* Keep perceived weight consistent without changing the reserved column. */
-#lesson .question-frame .deen-character-question-row.deen-companion-runtime-row[data-companion-animal="lion"]{
-  --deen-final-art-w:106px;
-  --deen-final-art-h:124px;
-}
-#lesson .question-frame .deen-character-question-row.deen-companion-runtime-row[data-companion-animal="owl"]{
-  --deen-final-art-w:104px;
-  --deen-final-art-h:124px;
-}
-#lesson .question-frame .deen-character-question-row.deen-companion-runtime-row[data-companion-animal="turtle"]{
-  --deen-final-art-w:102px;
-  --deen-final-art-h:118px;
-}
-#lesson .question-frame .deen-character-question-row.deen-companion-runtime-row[data-companion-animal="eagle"]{
-  --deen-final-art-w:104px;
-  --deen-final-art-h:124px;
-}
-#lesson .question-frame .deen-character-question-row.deen-companion-runtime-row[data-companion-animal="cat"]{
-  --deen-final-art-w:106px;
-  --deen-final-art-h:122px;
-}
-
-/*
-  Every visual state uses exactly the same geometry. Only the artwork and
-  animation change, so correct/wrong/celebrate cannot resize or crop the row.
-*/
-#lesson .question-frame .deen-character-question-row[data-companion-state="lesson_idle"] .deen-companion-runtime-img,
-#lesson .question-frame .deen-character-question-row[data-companion-state="correct"] .deen-companion-runtime-img,
-#lesson .question-frame .deen-character-question-row[data-companion-state="try_again"] .deen-companion-runtime-img,
-#lesson .question-frame .deen-character-question-row[data-companion-state="celebrate"] .deen-companion-runtime-img{
-  width:var(--deen-final-art-w)!important;
-  height:var(--deen-final-art-h)!important;
-  max-width:var(--deen-final-slot)!important;
-  max-height:var(--deen-final-h)!important;
-  object-fit:contain!important;
-  object-position:center bottom!important;
-}
-
-/* Wrong answer: gentle, premium reaction rather than a harsh shake. */
-#lesson .question-frame .deen-character-question-row[data-companion-state="try_again"] .deen-companion-runtime-img{
-  filter:saturate(.94) brightness(.97) drop-shadow(0 12px 14px rgba(0,0,0,.24))!important;
-}
-
-/* Correct / lesson complete keep positive visual emphasis. */
-#lesson .question-frame .deen-character-question-row[data-companion-state="correct"] .deen-companion-runtime-img{
-  filter:saturate(1.04) brightness(1.025) drop-shadow(0 14px 16px rgba(73,218,176,.18))!important;
-}
-#lesson .question-frame .deen-character-question-row[data-companion-state="celebrate"] .deen-companion-runtime-img{
-  filter:saturate(1.06) brightness(1.035) drop-shadow(0 15px 18px rgba(240,199,92,.20))!important;
-}
-
-@media(max-width:420px){
-  #lesson .question-frame .deen-character-question-row.deen-companion-runtime-row{

@@ -467,3 +467,9 @@ function renderFillBlank(q,area){
 
        if(!pointerGhost){
          pointerGhost=button.cloneNode(true);
+         pointerGhost.classList.add('v1040-drag-ghost');
+         document.body.appendChild(pointerGhost);
+         button.classList.add('dragging');
+       }
+       pointerGhost.style.left=ev.clientX+'px';
+       pointerGhost.style.top=ev.clientY+'px';
