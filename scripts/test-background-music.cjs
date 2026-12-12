@@ -13,7 +13,9 @@ const fail=m=>{console.error('FAIL: background music · '+m);process.exitCode=1}
    localStorage.setItem('deen_v4_1_state',JSON.stringify({onboarded:true,energy:30,xp:50,currency:10,profile:{name:'Ayşe',companion:'cat'},settings:{sound:true,onboardingLanguageConfirmed:true,tourV1:true},completed:['U01-S01']}))});
   const pg=await ctx.newPage();const errs=[];pg.on('pageerror',e=>errs.push(e.message));
   await pg.goto(url);await pg.waitForSelector('.navbtn',{timeout:90000});await pg.waitForTimeout(1500);
-  await pg.mouse.click(200,420);
+  // A touch that does nothing: the app header's empty corner.
+  await pg.mouse.click(6,6);
+  await pg.evaluate(()=>{const l=document.getElementById('lesson');if(l&&l.classList.contains('active')){try{closeLesson?.()}catch(_){}l.classList.remove('active')}try{navigate('learnScreen')}catch(_){}});
   await pg.waitForFunction(()=>window.DEEN_MUSIC&&DEEN_MUSIC.state().loaded,null,{timeout:20000}).catch(()=>fail('track did not load'));
   await pg.waitForTimeout(2500);
   const home=await pg.evaluate(()=>DEEN_MUSIC.state());if(!(home.gain>0.3))fail('not playing on home: '+JSON.stringify(home));
