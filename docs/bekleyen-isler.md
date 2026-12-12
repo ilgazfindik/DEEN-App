@@ -32,3 +32,8 @@ Son güncelleme: 11 Aralık 2026 (PR #312 sonrası)
 - Sekme geçişleri yavaş (özellikle Öğren); ders sonu seri kutlaması bazen sonraki dersin ilk sorusunun üstünde açılıyor.
 - Erişilebilirlik: ders ekranında `inert`/`role=dialog` yok, pencerelerde odak tuzağı yok, düşük kontrast, büyük yazıda taşma.
 - Google Fonts dış bağımlılığı (çevrimdışı ve gizlilik).
+
+
+## Arka plan müziği (geçici)
+- Şu an Gemini (Lyria) ile üretilmiş "Morning in the Valley" geçici olarak çalıyor (`assets/audio/music-loop.m4a` / `.mp3`).
+- Yayından önce: Gemini şartlarında ticari kullanım iznini kontrol et, ya da kendi yaptığın / lisanslı bir müzikle değiştir. Değiştirmek için iki dosyayı ve `assets/design/sound.js` içindeki `LOOP_LEN` değerini güncellemek yeterli.

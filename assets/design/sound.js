@@ -198,3 +198,89 @@
  watchMatches();
  window.DEEN_DS_SOUND=Object.freeze({version:'ds-sound-1',play,kinds:Object.keys(SOUNDS)});
 })();
+
+/* Background music: one seamless loop, quiet under everything else.
+   - On by default, switch in Settings ("Background music"), stored in state.settings.music.
+   - Silent in the Qur'an section (Arabic, surahs, recitation) and while any recording or narration plays.
+   - Ducked during lessons; paused when the app is hidden.
+   - Web Audio buffer loop, so there is no gap at the loop point (an <audio loop> leaves one).
+   The track is temporary; replacing it is replacing assets/audio/music-loop.{m4a,mp3} and LOOP_LEN. */
+(()=>{
+ 'use strict';
+ if(window.DEEN_MUSIC)return;
+ const LOOP_LEN=149.3334,BASE=.5,DUCK=.32,FADE=.9;
+ const LABEL={tr:'Arka plan müziği',en:'Background music',de:'Hintergrundmusik',fr:'Musique de fond',ar:'موسيقى الخلفية',es:'Música de fondo'};
+ const lang=()=>{try{return window.DEEN_APP_LOCALE?.get?.()||'tr'}catch(_){return 'tr'}};
+ const auto=(()=>{try{return navigator.webdriver===true&&localStorage.getItem('deen_music_test')!=='1'}catch(_){return false}})();
+ const app=()=>{try{return state}catch(_){return null}};
+ const wanted=()=>{const s=app();return !!s&&!!s.settings&&s.settings.music!==false};
+ let ctx=null,gain=null,src=null,buf=null,loading=null,started=false,target=-1;
+ const vis=el=>!!el&&el.getClientRects().length>0&&getComputedStyle(el).visibility!=='hidden';
+ function quranOpen(){return !!document.getElementById('leagueScreen')?.classList.contains('active')}
+ function lessonOpen(){const l=document.getElementById('lesson');return !!l&&(l.classList.contains('active')||vis(l))}
+ function otherAudio(){
+  try{if(window.speechSynthesis&&speechSynthesis.speaking)return true}catch(_){}
+  for(const m of document.querySelectorAll('audio,video'))if(!m.paused&&!m.ended&&!m.muted&&m.volume>0)return true;
+  return false;
+ }
+ function level(){
+  if(!wanted()||document.hidden||quranOpen()||otherAudio())return 0;
+  return lessonOpen()?BASE*DUCK:BASE;
+ }
+ async function load(){
+  if(buf)return buf;if(loading)return loading;
+  loading=(async()=>{
+   for(const f of ['assets/audio/music-loop.m4a','assets/audio/music-loop.mp3']){
+    try{const r=await fetch(f);if(!r.ok)continue;const ab=await r.arrayBuffer();buf=await new Promise((ok,no)=>ctx.decodeAudioData(ab,ok,no));if(buf)return buf}catch(_){}
+   }
+   return null;
+  })();
+  return loading;
+ }
+ function ensure(){
+  if(ctx)return ctx;let A=window.AudioContext||window.webkitAudioContext;if(!A)return null;
+  // The sound layer above mutes every later AudioContext class; the music needs the real one.
+  if(A.__dsMuted)A=Object.getPrototypeOf(A);
+  ctx=new A();gain=ctx.createGain();gain.gain.value=0;gain.connect(ctx.destination);return ctx;
+ }
+ async function begin(){
+  if(started||auto||!wanted())return;started=true;
+  const c=ensure();if(!c){started=false;return}
+  try{if(c.state==='suspended')await c.resume()}catch(_){}
+  const b=await load();if(!b){started=false;return}
+  // Encoders pad the start (AAC priming, MP3 delay): the loop starts at the first real sample.
+  const d=b.getChannelData(0);let lead=0;const lim=Math.min(d.length,Math.floor(b.sampleRate*.12));while(lead<lim&&Math.abs(d[lead])<1e-4)lead++;
+  const ls=lead/b.sampleRate,le=Math.min(b.duration,ls+LOOP_LEN);
+  src=c.createBufferSource();src.buffer=b;src.loop=true;src.loopStart=ls;src.loopEnd=le;src.connect(gain);src.start(0,ls);
+  target=-1;tick();
+ }
+ function tick(){
+  if(!ctx||!gain)return;
+  const v=level();if(v===target)return;target=v;
+  const t=ctx.currentTime;try{gain.gain.cancelScheduledValues(t);gain.gain.setValueAtTime(gain.gain.value,t);gain.gain.linearRampToValueAtTime(v,t+(v>gain.gain.value?FADE*1.6:FADE))}catch(_){}
+  if(v===0&&document.hidden){setTimeout(()=>{if(document.hidden&&ctx.state==='running')ctx.suspend().catch(()=>{})},FADE*1000+100)}
+  else if(v>0&&ctx.state==='suspended')ctx.resume().catch(()=>{});
+ }
+ function set(on){const s=app();if(!s)return;s.settings=s.settings||{};s.settings.music=!!on;try{saveState()}catch(_){}if(on)begin().then(tick);else tick()}
+ // The first touch unlocks audio on iOS; the music starts there if it is on.
+ for(const ev of ['pointerdown','keydown','touchend'])document.addEventListener(ev,()=>{if(!started)begin()},{capture:true,passive:true});
+ document.addEventListener('visibilitychange',tick);
+ document.addEventListener('play',()=>setTimeout(tick,30),true);
+ for(const ev of ['pause','ended'])document.addEventListener(ev,()=>setTimeout(tick,60),true);
+ setInterval(tick,700);
+ // Settings: a switch right under "Interface sounds".
+ function addSwitch(){
+  const body=document.getElementById('v5SheetBody');if(!body)return;
+  const snd=body.querySelector('input[onchange*="state.settings.sound"]');if(!snd)return;
+  const row=snd.closest('label');if(!row)return;
+  let mine=body.querySelector('label[data-deen-music]');
+  if(!mine){mine=document.createElement('label');mine.className=row.className;mine.dataset.deenMusic='1';
+   mine.innerHTML='<span></span><input type="checkbox">';row.after(mine);
+   mine.querySelector('input').addEventListener('change',e=>set(e.target.checked))}
+  const t=LABEL[lang()]||LABEL.tr,sp=mine.querySelector('span'),inp=mine.querySelector('input');
+  if(sp.textContent!==t)sp.textContent=t;if(inp.checked!==wanted())inp.checked=wanted();
+ }
+ const watch=()=>{const sh=document.getElementById('v5Sheet');if(!sh)return setTimeout(watch,400);new MutationObserver(()=>{try{addSwitch()}catch(_){}}).observe(sh,{childList:true,subtree:true})};
+ watch();
+ window.DEEN_MUSIC=Object.freeze({version:'music-1',start:begin,set,level,state:()=>({started,ctx:ctx&&ctx.state,gain:gain?+gain.gain.value.toFixed(3):0,target,loaded:!!buf,wanted:wanted()})});
+})();
