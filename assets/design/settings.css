@@ -60,3 +60,28 @@ html body dialog#v5Sheet.ds-settings [data-ds-sec=about]>.ds-set-madhhab{margin:
 #v5Sheet .deen-app-language-setting select{border:1px solid rgba(226,185,95,.55);background:#0b1430;color:#f4ecd8}
 #v5Sheet .deen-app-language-setting p{color:#b9b3a3}
 #v5Sheet .deen-app-language-setting select:focus-visible{outline:2px solid #f2cf84}
+
+/* Every other bottom sheet (goal, Pırıltı shop, narration profile, account, legal, …): same navy + gold as Settings */
+html body dialog#v5Sheet:not([class*="ds-"]):not(#a){background:radial-gradient(120% 40% at 50% 0%,rgba(84,116,226,.34),rgba(84,116,226,0) 60%),linear-gradient(180deg,#1b2a57,#111b3b 55%,#0d1531)!important;border:1px solid rgba(242,207,132,.26)!important;border-bottom:0!important;color:#e8edff!important;box-shadow:0 -18px 50px rgba(0,0,0,.5)!important}
+html body dialog#v5Sheet:not([class*="ds-"]) .v5-kicker{color:#f2cf84!important}
+html body dialog#v5Sheet:not([class*="ds-"]) .v5-iconbtn,html body dialog#v5Sheet:not([class*="ds-"]) .v5-iconbtn:is(:focus,:focus-visible){background:rgba(150,175,255,.12)!important;border:1px solid rgba(150,175,255,.3)!important;box-shadow:none!important;outline:none!important;color:#e8edff!important}
+html body dialog#v5Sheet:not([class*="ds-"]) #v5SheetTitle{color:#fff!important;font-weight:900!important}
+html body dialog#v5Sheet:not([class*="ds-"]) #v5SheetBody>p,html body dialog#v5Sheet:not([class*="ds-"]) .v690-state-note,html body dialog#v5Sheet:not([class*="ds-"]) .dacc-small{color:#b9c3ea!important}
+html body dialog#v5Sheet:not([class*="ds-"]) :is(.v5-listbtn,.v950-profile-option):not(#a){background:linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,.035))!important;border:1px solid rgba(150,175,255,.18)!important;border-radius:18px!important;color:#fff!important;box-shadow:none!important}
+html body dialog#v5Sheet:not([class*="ds-"]) :is(.v5-listbtn,.v950-profile-option) :is(small,span:not(.v950-profile-icon)){color:#b9c3ea!important}
+html body dialog#v5Sheet:not([class*="ds-"]) :is(.v5-listbtn,.v950-profile-option)>:last-child:not(div):not(small){color:#f2cf84!important}
+html body dialog#v5Sheet:not([class*="ds-"]) :is(.v5-listbtn,.v950-profile-option).selected:not(#a){background:linear-gradient(180deg,rgba(242,207,132,.16),rgba(242,207,132,.07))!important;border-color:#f2cf84!important;box-shadow:0 0 0 1px rgba(242,207,132,.35),0 8px 22px rgba(242,207,132,.12)!important}
+html body dialog#v5Sheet:not([class*="ds-"]) .v950-profile-icon{background:rgba(150,175,255,.1)!important;border:1px solid rgba(150,175,255,.28)!important;color:#f2cf84!important}
+html body dialog#v5Sheet:not([class*="ds-"]) .v950-profile-option strong,html body dialog#v5Sheet:not([class*="ds-"]) .v950-profile-option b{color:#fff!important}
+html body dialog#v5Sheet:not([class*="ds-"]) .dacc-btn:not(#a){background:linear-gradient(180deg,#f9e7b4,#e2b95f)!important;color:#0b1430!important;border:0!important;box-shadow:0 4px 0 #a8823a,0 10px 24px rgba(226,185,95,.22)!important;font-weight:900!important}
+html body dialog#v5Sheet:not([class*="ds-"]) .dacc-btn.dacc-alt:not(#a){background:rgba(150,175,255,.08)!important;color:#f2cf84!important;border:1px solid rgba(242,207,132,.45)!important;box-shadow:none!important}
+html body dialog#v5Sheet:not([class*="ds-"]) .dacc-btn.dacc-danger:not(#a){background:rgba(255,107,107,.12)!important;color:#ff9b8a!important;border:1px solid rgba(255,120,110,.5)!important;box-shadow:none!important}
+html body dialog#v5Sheet:not([class*="ds-"]) .dacc-hr{border:0!important;border-top:1px solid rgba(150,175,255,.16)!important}
+html body dialog#v5Sheet:not([class*="ds-"]) .dacc-h{color:#fff!important}
+html body dialog#v5Sheet:not([class*="ds-"]) .dacc-row select,html body dialog#v5Sheet:not([class*="ds-"]) .dacc-row input{padding:7px 12px!important;border-radius:12px!important;border:1px solid rgba(150,175,255,.3)!important;background:rgba(255,255,255,.08)!important;color:#fff!important;font:inherit!important;color-scheme:dark}
+html body dialog#v5Sheet:not([class*="ds-"]) .dlg{color:#d6ddf7!important}
+html body dialog#v5Sheet:not([class*="ds-"]) .dlg-tab:not(#a){background:rgba(150,175,255,.08)!important;border-color:rgba(150,175,255,.26)!important;color:#e8edff!important}
+html body dialog#v5Sheet:not([class*="ds-"]) .dlg-tab[aria-selected=true]:not(#a){background:linear-gradient(180deg,#f9e7b4,#e2b95f)!important;border-color:#f2cf84!important;color:#0b1430!important}
+html body dialog#v5Sheet:not([class*="ds-"]) .dlg-meta{color:#9ea9d4!important}
+html body dialog#v5Sheet:not([class*="ds-"]) .dlg-sec h3{color:#fff!important}
+html body dialog#v5Sheet:not([class*="ds-"]) .dlg a{color:#f2cf84!important}

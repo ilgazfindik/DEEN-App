@@ -132,7 +132,8 @@
    (unitsOn()?'YENİ ÜNİTELER (U16+): AÇIK · SADECE SEN':'YENİ ÜNİTELER (U16+): GİZLİ · UZMAN ONAYI BEKLİYOR')+'</button>'+
    '<button class="deen-admin-btn '+(premOff()?'gold':'primary')+'" data-adm2="premoff">'+(premOff()?'PREMIUM KAPALI (TEST) · GERİ AÇ':'PREMIUM’DAN HEMEN ÇIK (TEST)')+'</button>'+
    '<button class="deen-admin-btn" data-adm2="manage">APPLE ABONELİK AYARLARI</button>'+
-   '<button class="deen-admin-btn '+(perfOn()?'gold':'primary')+'" data-adm2="perf" style="grid-column:1/-1">'+(perfOn()?'PERFORMANS GÖSTERGESİ AÇIK · KAPAT':'PERFORMANS GÖSTERGESİ (YAVAŞLIK ÖLÇ)')+'</button></div>'+
+   '<button class="deen-admin-btn '+(perfOn()?'gold':'primary')+'" data-adm2="perf" style="grid-column:1/-1">'+(perfOn()?'PERFORMANS GÖSTERGESİ AÇIK · KAPAT':'PERFORMANS GÖSTERGESİ (YAVAŞLIK ÖLÇ)')+'</button>'+
+   '<button class="deen-admin-btn primary" data-adm2="tour" style="grid-column:1/-1">İLK GİRİŞ REHBERİNİ GÖSTER</button></div>'+
    '<p class="deen-admin-note">“Premium’dan hemen çık” yalnızca bu cihazda Premium’u kapatır; ücretsiz deneyimi ve ödeme ekranını hemen görürsün. Apple aboneliğin iptal olmaz; iptal için “Apple abonelik ayarları”nı kullan. Tekrar basınca Premium App Store’daki duruma döner.</p>'+
    '<p class="deen-admin-note">Açıkken Öğren, Arapça yolu (harfler, harekeler, okuma, kelimeler, anlam…), okuma işaretleri, harf biçimleri, ünite tekrarları ve Sure Yolu’nun tüm kilitleri kalkar ve enerji sınırsız olur. Hiçbir ders tamamlanmış sayılmaz, ilerlemen silinmez; kapatınca kilitler geri gelir.</p>'+
    '<h4 style="margin:12px 0 6px;font-size:11px;letter-spacing:.12em;opacity:.7">BÖLÜME GİT</h4>'+
@@ -179,6 +180,7 @@
   else if(b.dataset.adm2==='units')setUnits(!unitsOn());
   else if(b.dataset.adm2==='premoff')setPremOff(!premOff());
   else if(b.dataset.adm2==='perf')setPerf(!perfOn());
+  else if(b.dataset.adm2==='tour'){document.querySelectorAll('dialog[open]').forEach(d=>{try{d.close()}catch(_){}});try{closeSheet()}catch(_){}go('learn');setTimeout(()=>window.DEEN_TOUR&&window.DEEN_TOUR.start(),400)}
   else if(b.dataset.adm2==='manage'){try{window.DEEN_SUBSCRIBE?.manage?.()}catch(_){}}
  },true);
  // The panel draws itself again after most actions; put the section back each time.
