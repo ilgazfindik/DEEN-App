@@ -101,6 +101,7 @@ jobs:
           node scripts/test-chest-reveal.cjs
           node scripts/test-subscriptions.cjs
           node scripts/test-first-run-tour.cjs
+          node scripts/test-onboarding-pledge.cjs
           node scripts/test-settings-design.cjs
           node scripts/test-units-plus.cjs
           node scripts/test-level-up-design.cjs

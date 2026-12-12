@@ -1,3 +1,47 @@
+  #lesson .question-frame.v1017-match-screen .v1017-card.selected,
+  #lesson .question-frame.v1017-match-screen .v1017-card.selected .v1017-choice-indicator,
+  #lesson .question-frame.v1017-match-screen .v1017-card.matched,
+  #lesson .question-frame.v1017-match-screen .v1017-card.matched .v1017-choice-indicator,
+  #lesson .question-frame.v1017-match-screen .v1017-card.wrong,
+  #lesson .question-frame.v1017-match-screen .v1017-meter i:after{
+    animation:none!important;
+  }
+}
+</style>
+
+<!-- DEEN v10.6.1 — Final matching settle polish -->
+<style id="deen-v1061-matching-final-polish-css">
+/*
+  FINAL MATCHING POLISH
+  CSS only. No renderer/state/input/observer changes.
+*/
+
+/* Completed pairs visually step back without changing layout. */
+#lesson .question-frame.v1017-match-screen .v1017-card.matched{
+  animation:v1061PairSettle .52s cubic-bezier(.2,.88,.24,1.18) both!important;
+  opacity:.74!important;
+  filter:saturate(.88) brightness(.98)!important;
+  transform-origin:center!important;
+}
+
+#lesson .question-frame.v1017-match-screen .v1017-card.matched .v1017-card-label{
+  opacity:.84!important;
+}
+
+#lesson .question-frame.v1017-match-screen .v1017-card.matched .v1017-choice-indicator{
+  animation:v1061FinalCheck .44s cubic-bezier(.2,.92,.22,1.28) both!important;
+}
+
+/* When every card is matched, give the board one compact completion pulse. */
+#lesson .question-frame.v1017-match-screen .v1017-board:not(:has(.v1017-card:not(.matched))){
+  animation:v1061BoardComplete .36s ease-out both!important;
+}
+
+#lesson .question-frame.v1017-match-screen .v1017-board:not(:has(.v1017-card:not(.matched))) + .v1017-footer .v1017-count{
+  color:#9df0cf!important;
+  animation:v1061CountComplete .36s ease-out both!important;
+}
+
 #lesson .question-frame.v1017-match-screen .v1017-board:not(:has(.v1017-card:not(.matched))) + .v1017-footer .v1017-meter{
   border-color:rgba(139,236,203,.58)!important;
   box-shadow:0 0 18px rgba(111,226,188,.18)!important;

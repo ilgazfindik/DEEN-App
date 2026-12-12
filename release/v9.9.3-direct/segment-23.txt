@@ -1,25 +1,3 @@
-   summary:()=>({id:state.id,total:questions.length,answered:state.answers.length,correct:state.correct,wrong:state.wrong,bestStreak:state.bestStreak,accuracy:state.answers.filter(x=>x.gradable).length?Math.round(state.correct/state.answers.filter(x=>x.gradable).length*100):0,finished:!!state.finishedAt,durationMs:(state.finishedAt||Date.now())-state.startedAt}),
-   reset(){state.index=0;state.streak=0;state.bestStreak=0;state.correct=0;state.wrong=0;state.answers.length=0;state.startedAt=Date.now();state.finishedAt=null;emit('reset',{sessionId:state.id});return api}
-  };
-  emit('session',{sessionId:state.id,count:questions.length,analysis:analyzeSection(questions)});
-  return api;
- }
- window.DEEN_QUESTION_TYPES=TYPES;
- window.DEEN_QUESTION_ENGINE={
-  version:VERSION,build:BUILD,types:TYPES,typeList:TYPE_LIST,typeMeta:TYPE_META,
-  normalize:normalizeQuestion,validate:validateQuestion,grade,buildSection,analyzeSection,createSession,feedbackProfile,
-  check:()=>({version:VERSION,build:BUILD,types:TYPE_LIST.length,labels:TYPE_LIST.map(t=>TYPE_META[t].label),ready:true})
- };
- document.documentElement.dataset.deenQuestionEngine='ready';
-})();
-</script>
-
-<!-- DEEN v8.5.2 — Premium Card Choice -->
-<style id="deen-v852-card-choice-css">
-.question-frame.v852-card-mode{padding-top:46px}
-.question-frame.v852-card-mode .qtype{margin-bottom:10px;color:#9fb9bd}
-.question-frame.v852-card-mode .template-action{display:none!important}
-.options.grid.premium-grid.v852-card-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px;margin-top:4px}
 .options.grid.premium-grid.v852-card-grid .option{position:relative;min-height:128px;padding:15px 11px 13px;border-radius:23px;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;overflow:hidden;border:1px solid rgba(97,157,159,.38);background:linear-gradient(180deg,rgba(10,43,52,.97),rgba(6,28,36,.99));box-shadow:inset 0 1px rgba(255,255,255,.035),0 12px 22px rgba(0,0,0,.18);transform:translateZ(0);transition:transform 130ms ease,border-color 180ms ease,box-shadow 180ms ease,background 180ms ease}
 .options.grid.premium-grid.v852-card-grid .option:before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 50% 22%,rgba(83,216,187,.085),transparent 50%);pointer-events:none}
 .options.grid.premium-grid.v852-card-grid .option:not(:disabled):active,.options.grid.premium-grid.v852-card-grid .option.v852-tap{transform:scale(.965)}
@@ -430,3 +408,26 @@
 .v856-action:disabled{opacity:.45}
 .v856-tf-tip{text-align:center;color:#698a90;font:800 7px/1.2 Inter,system-ui,sans-serif;letter-spacing:.7px}
 .v856-combo{align-self:center;margin-top:-2px;padding:7px 12px;border-radius:999px;border:1px solid rgba(232,203,118,.30);background:linear-gradient(180deg,rgba(48,42,24,.95),rgba(27,31,29,.96));color:#ead58d;font:950 8px/1 Inter,system-ui,sans-serif;letter-spacing:.65px;animation:v856Pop 760ms ease both}
+@keyframes v856Wrong{0%,100%{transform:translateX(0)}28%{transform:translateX(-4px)}62%{transform:translateX(4px)}}
+@keyframes v856Pop{0%{opacity:0;transform:translateY(5px) scale(.9)}25%,72%{opacity:1;transform:translateY(0) scale(1)}100%{opacity:0;transform:translateY(-4px) scale(.98)}}
+@media(max-width:390px){.v856-swipe-stage{min-height:220px}.v856-swipe-card{min-height:188px;padding:24px 18px;border-radius:24px}.v856-action{min-height:54px;border-radius:16px}}
+@media(prefers-reduced-motion:reduce){.v856-swipe-card,.v856-action,.v856-combo{animation:none!important;transition:none!important}}
+</style>
+<script id="deen-v856-true-false-runtime">
+(()=>{
+ if(window.__deenV856TrueFalse)return;window.__deenV856TrueFalse=true;
+ const VERSION='9.9.63-TRUE-FALSE-EVENT-SWIPE',BUILD='9963renderlifecycle1';
+ let rounds=0,swipes=0,taps=0,correctAnswers=0,wrongAnswers=0,autoAdvanced=0,advanceTimer=0;
+ const norm=v=>String(v??'').trim().toLocaleLowerCase('tr-TR').replace(/\s+/g,' ');
+ const truthy=v=>/^(doğru|dogru|true|evet|yes)$/.test(norm(v));
+ const falsy=v=>/^(yanlış|yanlis|false|hayır|hayir|no)$/.test(norm(v));
+ function currentQuestion(){try{return session?.questions?.[session.index]||null}catch(_){return null}}
+ function isTF(q){
+  if(!q||!Array.isArray(q.options_tr)||q.options_tr.length!==2)return false;
+  let old=false;try{old=typeof shouldUseTrueFalseTemplate==='function'&&shouldUseTrueFalseTemplate(q)}catch(_){}
+  if(!(old||q.type==='true_false'||q.question_type==='true_false'||q.activity_type==='true_false'))return false;
+  const vals=q.options_tr.map(String);return vals.some(truthy)&&vals.some(falsy);
+ }
+ function haptic(ok){try{navigator.vibrate?.(ok?16:[10,24,10])}catch(_){}}
+ function decorate(){
+  clearTimeout(advanceTimer);

@@ -1,3 +1,46 @@
+  background-size:200% 300%!important;
+  background-repeat:no-repeat!important;
+  image-rendering:auto!important;
+}
+#v998Onboarding .v998-companion-hero[data-animal="lion"]{background-position:0 0!important}
+#v998Onboarding .v998-companion-hero[data-animal="wolf"]{background-position:100% 0!important}
+#v998Onboarding .v998-companion-hero[data-animal="owl"]{background-position:0 50%!important}
+#v998Onboarding .v998-companion-hero[data-animal="turtle"]{background-position:100% 50%!important}
+#v998Onboarding .v998-companion-hero[data-animal="eagle"]{background-position:0 100%!important}
+#v998Onboarding .v998-companion-hero[data-animal="cat"]{background-position:100% 100%!important}
+</style>
+<script id="deen-v1069-onboarding-animal-hq-js">
+window.DEEN_ONBOARDING_ANIMAL_HQ={
+ version:'10.6.9',
+ atlas:'800x675-webp',
+ cell:'400x225',
+ ids:['lion','wolf','owl','turtle','eagle','cat'],
+ check:()=>({
+  cards:document.querySelectorAll('#v998Onboarding[data-step="3"] .v998-animal').length,
+  selected:document.querySelector('#v998Onboarding[data-step="3"] .v998-animal.selected')?.dataset?.animal||null,
+  ready:!!document.getElementById('deen-v1069-onboarding-animal-hq-css')
+ })
+};
+</script>
+
+<!-- DEEN v10.7.0 — Individual HQ onboarding animal cards -->
+<style id="deen-v1070-animal-cards-individual-css">
+#v998Onboarding[data-step="3"] .v998-animal{
+  min-height:164px!important;
+  padding:112px 8px 13px!important;
+  background:#082630!important;
+  overflow:hidden!important;
+}
+#v998Onboarding[data-step="3"] .v998-animal:before{
+  content:""!important;
+  display:block!important;
+  position:absolute!important;
+  inset:0 0 auto 0!important;
+  width:100%!important;
+  height:112px!important;
+  background-repeat:no-repeat!important;
+  background-size:cover!important;
+  background-position:center!important;
   image-rendering:auto!important;
   z-index:0!important;
   opacity:1!important;
@@ -1223,46 +1266,3 @@ window.DEEN_ONBOARDING_ANIMAL_CARDS={version:'10.7.0',ids:['lion','wolf','owl','
 }
 
 @media(prefers-reduced-motion:reduce){
-  #lesson .question-frame.v1017-match-screen .v1017-card.selected,
-  #lesson .question-frame.v1017-match-screen .v1017-card.selected .v1017-choice-indicator,
-  #lesson .question-frame.v1017-match-screen .v1017-card.matched,
-  #lesson .question-frame.v1017-match-screen .v1017-card.matched .v1017-choice-indicator,
-  #lesson .question-frame.v1017-match-screen .v1017-card.wrong,
-  #lesson .question-frame.v1017-match-screen .v1017-meter i:after{
-    animation:none!important;
-  }
-}
-</style>
-
-<!-- DEEN v10.6.1 — Final matching settle polish -->
-<style id="deen-v1061-matching-final-polish-css">
-/*
-  FINAL MATCHING POLISH
-  CSS only. No renderer/state/input/observer changes.
-*/
-
-/* Completed pairs visually step back without changing layout. */
-#lesson .question-frame.v1017-match-screen .v1017-card.matched{
-  animation:v1061PairSettle .52s cubic-bezier(.2,.88,.24,1.18) both!important;
-  opacity:.74!important;
-  filter:saturate(.88) brightness(.98)!important;
-  transform-origin:center!important;
-}
-
-#lesson .question-frame.v1017-match-screen .v1017-card.matched .v1017-card-label{
-  opacity:.84!important;
-}
-
-#lesson .question-frame.v1017-match-screen .v1017-card.matched .v1017-choice-indicator{
-  animation:v1061FinalCheck .44s cubic-bezier(.2,.92,.22,1.28) both!important;
-}
-
-/* When every card is matched, give the board one compact completion pulse. */
-#lesson .question-frame.v1017-match-screen .v1017-board:not(:has(.v1017-card:not(.matched))){
-  animation:v1061BoardComplete .36s ease-out both!important;
-}
-
-#lesson .question-frame.v1017-match-screen .v1017-board:not(:has(.v1017-card:not(.matched))) + .v1017-footer .v1017-count{
-  color:#9df0cf!important;
-  animation:v1061CountComplete .36s ease-out both!important;
-}

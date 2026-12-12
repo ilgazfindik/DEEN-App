@@ -1,4 +1,3 @@
-#resultView.v624-premium-result #resultTitle{margin:6px 0 4px;font-size:24px;line-height:1.08;color:#f7fbfa}#resultView.v624-premium-result #resultSubtitle{max-width:285px;margin:0 auto;color:#9fb5b9;line-height:1.45;font-size:11px}#resultView.v624-premium-result #resultPct{width:106px;height:106px;margin:14px auto 12px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 50% 43%,rgba(17,51,59,.96) 0 54%,transparent 56%),conic-gradient(var(--v624-ring,#4ce0c9) var(--v624-pct,0%),#173039 0);border:1px solid rgba(119,230,212,.16);box-shadow:0 15px 34px rgba(0,0,0,.21),inset 0 0 24px rgba(80,222,201,.05);font-size:27px;font-weight:950}.v624-loop{margin:10px auto 12px;max-width:325px;padding:11px 10px;border-radius:16px;border:1px solid #294851;background:#09232b}.v624-loop-title{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;color:#8fa9ad;font-size:9px;letter-spacing:.75px}.v624-loop-title b{color:#d9e9e6;font-size:10px}.v624-loop-steps{display:grid;grid-template-columns:repeat(5,1fr);gap:5px}.v624-loop-step{padding:7px 3px;border-radius:10px;text-align:center;border:1px solid #28434b;background:#0c2831;color:#647f84;font-size:8px;font-weight:800}.v624-loop-step.done{border-color:rgba(88,223,202,.19);background:rgba(39,112,103,.16);color:#85dccc}.v624-loop-step.active{border-color:rgba(241,211,127,.33);background:rgba(97,75,28,.22);color:#f1db9f;box-shadow:0 0 16px rgba(241,211,127,.08)}
 #resultView.v624-premium-result .result-grid{gap:8px;margin-top:4px}#resultView.v624-premium-result .result-grid>div{border-radius:15px;border:1px solid #294951;background:linear-gradient(180deg,#0b2932,#092129);padding:11px 6px}#resultView.v624-premium-result .result-grid strong{font-size:16px;color:#eef8f5}#resultView.v624-premium-result .result-grid span{font-size:8px;letter-spacing:.75px;color:#829da2}.v624-next-card{margin:12px 0 2px;padding:13px;border-radius:18px;border:1px solid rgba(114,226,209,.18);background:radial-gradient(circle at 86% 15%,rgba(94,231,211,.09),transparent 26%),linear-gradient(180deg,#0c2a33,#092129)}.v624-next-card.gold{border-color:rgba(240,213,132,.25);background:radial-gradient(circle at 86% 15%,rgba(240,213,132,.10),transparent 26%),linear-gradient(180deg,#2b2718,#0b2229)}.v624-next-kicker{font-size:9px;letter-spacing:.85px;color:#82a5aa;margin-bottom:4px}.v624-next-title{font-size:13px;color:#f0f8f6;font-weight:850}.v624-next-copy{font-size:10px;color:#9eb3b7;line-height:1.42;margin-top:4px}.v624-progress-line{height:8px;border-radius:999px;background:#17323a;border:1px solid #2b4b54;overflow:hidden;margin-top:9px}.v624-progress-line i{display:block;height:100%;border-radius:inherit;background:linear-gradient(90deg,#44dcc5,#9df1df);width:0}.v624-next-card.gold .v624-progress-line i{background:linear-gradient(90deg,#c99c3f,#f3db96)}#resultContinueBtn.v624-main-cta{margin-top:12px;background:linear-gradient(180deg,#47eed1,#1ec1ac);box-shadow:0 5px 0 #0d7f72;color:#032126;font-weight:950;letter-spacing:.35px}.v624-secondary-result{margin-top:8px;width:100%;height:40px;border-radius:13px;border:1px solid #2e4d55;background:#0b2831;color:#9db7ba;font-size:10px;font-weight:800;letter-spacing:.35px}
 </style>
 <script id="deen-v624-energy-result-script">
@@ -403,3 +402,50 @@
     raw.lessonScores=raw.lessonScores&&typeof raw.lessonScores==='object'?raw.lessonScores:{};
     raw.seenIds=Array.isArray(raw.seenIds)?raw.seenIds:[];
     raw.lessonQuestionIds=raw.lessonQuestionIds&&typeof raw.lessonQuestionIds==='object'?raw.lessonQuestionIds:{};
+    raw.lessonConcepts=raw.lessonConcepts&&typeof raw.lessonConcepts==='object'?raw.lessonConcepts:{};
+    raw.totalLessons=d.lessons;
+    state.macroStageMeta[d.id]=raw;
+    return raw;
+  }
+  function pool(d){
+    const seen=new Set();
+    return d.legacyIds.flatMap(id=>poolFor(id)).filter(q=>{
+      if(!q||seen.has(q.id))return false;
+      seen.add(q.id);
+      return !(typeof audioBlocked==='function'&&audioBlocked(q))&&!deenRetired(q);
+    });
+  }
+  function phaseList(d){
+    if(d.kind==='challenge'||d.role==='USTALAŞ') return PHASES.mastery;
+    if(d.kind==='audio'||d.role==='DİNLE') return PHASES.listen;
+    if(d.role==='ÖĞREN') return PHASES.learn;
+    if(d.role==='ANLA') return PHASES.understand;
+    if(d.role==='UYGULA') return PHASES.apply;
+    if(d.role==='HATIRLA') return d.lessons>=4?PHASES.recall4:PHASES.recall3;
+    return PHASES.learn;
+  }
+  function profile(d,lessonNo){
+    const arr=phaseList(d);
+    return arr[Math.max(0,Math.min(arr.length-1,(Number(lessonNo)||1)-1))]||arr[0];
+  }
+  function dueReview(q){
+    const r=state.reviewSchedule?.[q.id];
+    return !!(r&&Number(r.nextReview||0)<=Date.now());
+  }
+  function weakness(q){
+    let w=0;
+    if(state.mistakes?.includes(q.id))w+=3;
+    const r=state.reviewSchedule?.[q.id];
+    if(r){
+      w+=Math.min(2,Number(r.wrongCount||0)*.6);
+      if(dueReview(q))w+=1.4;
+      const recent=Array.isArray(r.recent)?r.recent:[];
+      if(recent.length&&recent.slice(-3).some(x=>!x))w+=1;
+    }
+    return w;
+  }
+  function score(q,p,seen,conceptUsed){
+    let s=Math.random()*.18;
+    const ti=p.types.indexOf(q.activity_type);
+    if(ti>=0)s+=5-(ti*.28);
+    if(p.cog.includes(q.cognitive_level))s+=2.1;

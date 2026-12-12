@@ -1,3 +1,198 @@
+   owl:{3:'assets/companions/owl/owl_combo_3.avif',5:'assets/companions/owl/owl_combo_5.avif'},
+   wolf:{3:'assets/companions/wolf/wolf_combo_3.avif',5:'assets/companions/wolf/wolf_combo_5.avif'}
+ };
+
+ function selectedCompanion(){
+   let id='owl';
+   try{id=String(window.DEEN_COMPANION_ASSETS?.selected?.()||state?.profile?.companion||'owl').toLowerCase()}catch(_){}
+   return COMBO_ASSETS[id]?id:'owl';
+ }
+
+ function fallbackCompanionSrc(){
+   const id=selectedCompanion();
+   const live=document.querySelector('#lesson .question-frame .deen-companion-runtime-img');
+   if(live?.complete && live?.naturalWidth>0 && live.src)return live.src;
+   if(live?.src)return live.src;
+
+   try{
+     const s=window.DEEN_COMPANION_ASSETS?.asset?.('lesson_idle');
+     if(s)return s;
+   }catch(_){}
+
+   return 'assets/companions/'+id+'/'+id+'_lesson_idle.png?v='+BUILD;
+ }
+
+ function comboCompanionSrc(combo){
+   const id=selectedCompanion();
+   const tier=(Number(combo)===5)?5:3;
+   return (COMBO_ASSETS[id]?.[tier]||'')+'?v='+BUILD;
+ }
+
+ function show(detail={},combo=3){
+   removeOld();
+   clear(true);
+
+   const frame=document.querySelector('#lesson .question-frame');
+   if(!frame)return false;
+
+   const src=comboCompanionSrc(combo);
+   if(!src)return false;
+   source=src;
+
+   const overlay=document.createElement('div');
+   overlay.id='deenDirectComboRise';
+   overlay.setAttribute('aria-hidden','true');
+
+   const img=document.createElement('img');
+   img.className='deen9103-animal';
+   img.alt='';
+   img.decoding='async';
+   img.src=src;
+
+   img.onerror=()=>{
+     const id=selectedCompanion();
+     const tier=(Number(combo)===5)?5:3;
+     const webp='assets/companions/'+id+'/'+id+'_combo_'+tier+'.webp?v='+BUILD;
+     if(!img.dataset.webpFallback && /\.avif(?:\?|$)/i.test(img.src)){
+       img.dataset.webpFallback='1';
+       img.src=webp;
+       return;
+     }
+     const fallback=fallbackCompanionSrc();
+     if(fallback && img.src!==fallback)img.src=fallback;
+   };
+
+   overlay.appendChild(img);
+   frame.appendChild(overlay);
+   active=overlay;
+   shows++;
+
+   timer=setTimeout(()=>clear(false),1900);
+   try{navigator.vibrate?.([18,24,18])}catch(_){}
+   return true;
+ }
+
+ function checkAndShow(detail={}){
+   if(detail.correct!==true)return false;
+
+   let combo=0;
+   try{combo=Number(session?.combo)||0}catch(_){}
+   if(combo!==3 && combo!==5)combo=Math.max(0,Number(detail.combo)||0);
+   if(combo!==3 && combo!==5)return false;
+
+   const key=keyFor(detail)+'::'+combo;
+   if(key && key===lastKey)return false;
+   lastKey=key;
+   return show(detail,combo);
+ }
+
+ document.addEventListener('deen:question-graded',event=>{
+   const detail=event?.detail||{};
+   if(detail.correct!==true){
+     clear(true);
+     return;
+   }
+
+   // Read authoritative session.combo after completeQuestion has committed it.
+   queueMicrotask(()=>checkAndShow(detail));
+   setTimeout(()=>checkAndShow(detail),80);
+ });
+
+ document.addEventListener('deen:question-advancing',()=>clear(true));
+ document.addEventListener('deen:question-rendering',()=>clear(true));
+ document.addEventListener('deen:lesson-result',()=>clear(true));
+ document.addEventListener('deen:lesson-closed',()=>clear(true));
+ document.addEventListener('deen:navigating',()=>clear(true));
+ document.addEventListener('deen:question-rendered',removeOld);
+
+ removeOld();
+
+ window.DEEN_DIRECT_COMBO={
+   version:VERSION,
+   build:BUILD,
+   show,
+   clear,
+   snapshot:()=>({
+     version:VERSION,
+     build:BUILD,
+     shows,
+     active:!!active,
+     lastKey,
+     source,
+     selected:selectedCompanion(),
+     renderedSrc:active?.querySelector?.('img')?.currentSrc||active?.querySelector?.('img')?.src||'',
+     combo:(()=>{try{return Number(session?.combo)||0}catch(_){return 0}})()
+   })
+ };
+})();
+</script>
+
+<script id="deen-v993-production-guard">(()=>{const VERSION='9.12.77-PRODUCTION',BUILD=window.__DEEN_DEPLOY_ID__||'9397globalentrydraft1',TITLE='Ilnura';const clean=()=>{try{['deen_admin_question_inspector','deen_admin_unlimited_money','deen_admin_unlock_all','deen_beta_user_test_v1'].forEach(k=>localStorage.removeItem(k))}catch(_){}};const adminTest=()=>{try{return typeof window.DEEN_ADMIN_UNLOCK==='function'?!!window.DEEN_ADMIN_UNLOCK():localStorage.getItem('deen_admin_test_unlock')==='1'}catch(_){return false}};const lockDev=final=>{let premiumChanged=false;if(adminTest())return;try{document.getElementById('deenAdminTestPanel')?.remove();delete window.DEEN_ADMIN_PANEL}catch(_){}try{document.getElementById('previewToggle')?.remove();previewMode=false}catch(_){}try{if(typeof state==='object'&&state?.premium&&(window.DEEN_PREMIUM_ENTITLEMENT?!window.DEEN_PREMIUM_ENTITLEMENT.active:final)){state.premium=false;premiumChanged=true;window.saveState?.()}}catch(_){}if(premiumChanged)try{window.updateUI?.()}catch(_){}};const apply=final=>{clean();lockDev(final===true);document.title=TITLE;window.DEEN_RELEASE_VERSION=VERSION;window.DEEN_BUILD_ID=BUILD;document.documentElement.dataset.deenRelease=VERSION;document.documentElement.dataset.deenEnvironment='production'};apply();window.addEventListener('load',apply,{once:true});[100,500,1600,3600,5000].forEach(ms=>setTimeout(apply,ms));setTimeout(()=>apply(true),6500);})();</script>
+<!-- DEEN v9.9.88 — Final release freeze manifest -->
+<script id="deen-v9988-release-freeze-js">
+(()=>{
+ const VERSION='9.10.9',BUILD='9109wolfhd1';
+ function snapshot(){
+  const checks={
+   production:document.documentElement.dataset.deenEnvironment==='production'||window.DEEN_RELEASE_VERSION==='9.10.9-PRODUCTION',
+   arbiter:window.DEEN_RUNTIME_ARBITER?.version==='9.9.93-RUNTIME-ARBITER',
+   regression:window.DEEN_RUNTIME_REGRESSION?.build===BUILD,
+   adminRemoved:!window.DEEN_ADMIN_PANEL&&!document.getElementById('deenAdminTestPanel'),
+   previewRemoved:!document.getElementById('previewToggle'),
+   previewLocked:(()=>{try{return previewMode===false}catch(_){return true}})(),
+   premiumSimulationDisabled:(()=>{try{return typeof togglePremium!=='function'||togglePremium.__deenProductionDisabled===true}catch(_){return true}})(),
+   worldRetired:window.__DEEN_WORLD_RETIRED_RUNTIME__===true,
+   nativeMutationObserver:!window.MutationObserver?.__deenV850
+  };
+  const failed=Object.entries(checks).filter(([,ok])=>ok!==true).map(([k])=>k);
+  return{version:VERSION,build:BUILD,frozen:true,pass:failed.length===0,failed,checks};
+ }
+ window.DEEN_RELEASE_FREEZE={version:VERSION,build:BUILD,snapshot};
+ setTimeout(()=>{const s=snapshot();document.documentElement.dataset.deenReleaseFreeze=s.pass?'pass':'fail';if(!s.pass)console.error('DEEN release freeze failed',s)},2700);
+})();
+</script>
+
+
+
+<!-- DEEN v10.1.3 — Reference-inspired premium matching screen -->
+<style id="deen-v1013-reference-matching-css">
+#lesson .question-frame.v1013-match-ref{
+  position:relative!important;
+  isolation:isolate!important;
+  overflow:hidden!important;
+  border:1px solid rgba(92,155,160,.28)!important;
+  box-shadow:
+    inset 0 0 0 1px rgba(255,255,255,.018),
+    0 16px 42px rgba(0,0,0,.24)!important;
+}
+#lesson .question-frame.v1013-match-ref .v1013-match-scenery{
+  position:absolute;inset:0;z-index:0;pointer-events:none;overflow:hidden
+}
+#lesson .question-frame.v1013-match-ref .v1013-match-scenery:before{position:absolute
+}
+#lesson .question-frame.v1013-match-ref .v1013-match-scenery .v1013-moon-cut{
+  position:absolute;border-radius:50%
+}
+#lesson .question-frame.v1013-match-ref .v1013-match-scenery:after{
+  content:"";position:absolute;
+  clip-path:polygon(
+    0 100%,0 77%,7% 77%,7% 61%,10% 61%,10% 39%,12% 31%,14% 39%,14% 61%,
+    21% 61%,21% 72%,29% 72%,29% 58%,33% 58%,33% 44%,37% 37%,41% 44%,41% 58%,
+    49% 58%,49% 73%,55% 73%,55% 51%,58% 51%,58% 31%,60% 23%,62% 31%,62% 51%,
+    69% 51%,69% 72%,76% 72%,76% 57%,80% 57%,80% 43%,83% 35%,86% 43%,86% 57%,
+    92% 57%,92% 70%,96% 70%,96% 44%,98% 36%,100% 44%,100% 100%
+  )
+}
+#lesson .question-frame.v1013-match-ref .v9916-task-title,
+#lesson .question-frame.v1013-match-ref .v1013-match-subtitle,
+#lesson .question-frame.v1013-match-ref .v960-narration-bar,
+#lesson .question-frame.v1013-match-ref #answerArea{
+  position:relative;z-index:2
+}
+
+#lesson .question-frame.v1013-match-ref #v9914ExitLesson{
+  left:12px!important;top:12px!important;width:42px!important;height:42px!important;
+  border-radius:15px!important;border:1px solid rgba(91,151,158,.32)!important;
   background:rgba(7,42,52,.78)!important;color:#fff2dc!important;
   box-shadow:inset 0 1px rgba(255,255,255,.035)!important;
   font-size:28px!important;line-height:1!important
@@ -947,229 +1142,3 @@
 })();
 </script>
 
-
-<!-- DEEN v10.1.7 — Single authoritative matching screen -->
-<style id="deen-v1017-authoritative-matching-css">
-/*
-  Matching is now one component:
-  HUD -> hero -> listen -> board -> footer.
-  No legacy scaling, no v853 rail/status, no layered matching decorators.
-*/
-#lesson .qarea:has(.question-frame.v1017-match-screen){
-  height:100dvh!important;
-  min-height:100dvh!important;
-  padding:6px!important;
-  overflow:hidden!important;
-  display:block!important;
-}
-#lesson .question-frame.v1017-match-screen{
-  position:relative!important;
-  isolation:isolate!important;
-  box-sizing:border-box!important;
-  width:100%!important;
-  max-width:none!important;
-  height:calc(100dvh - 12px)!important;
-  min-height:calc(100dvh - 12px)!important;
-  margin:0!important;
-  padding:72px 18px 15px!important;
-  overflow:hidden!important;
-  display:flex!important;
-  flex-direction:column!important;
-  transform:none!important;
-  border-radius:25px!important;
-  border:1px solid rgba(85,151,157,.34)!important;
-  background:
-    radial-gradient(circle at 82% 18%,rgba(24,104,120,.26),transparent 28%),
-    radial-gradient(circle at 15% 88%,rgba(28,92,74,.12),transparent 33%),
-    linear-gradient(180deg,#062d39 0%,#052631 53%,#031923 100%)!important;
-  box-shadow:
-    inset 0 0 0 1px rgba(255,255,255,.018),
-    0 18px 44px rgba(0,0,0,.26)!important;
-}
-
-/* Old matching classes must not drive layout on this screen. */
-#lesson .question-frame.v1017-match-screen.v853-match-mode{padding-top:72px!important}
-#lesson .question-frame.v1017-match-screen.v1013-match-ref{padding:72px 18px 15px!important}
-#lesson .question-frame.v1017-match-screen .v1013-match-scenery,
-#lesson .question-frame.v1017-match-screen .v1013-match-subtitle,
-#lesson .question-frame.v1017-match-screen .v1016-mosque,
-#lesson .question-frame.v1017-match-screen .matching-progress,
-#lesson .question-frame.v1017-match-screen .match-grid,
-#lesson .question-frame.v1017-match-screen .match-column-title,
-#lesson .question-frame.v1017-match-screen .v853-match-wrap{
-  display:none!important;
-}
-
-/* Persistent HUD */
-#lesson .question-frame.v1017-match-screen #v9914ExitLesson{
-  position:absolute!important;
-  z-index:20!important;
-  left:12px!important;
-  top:12px!important;
-  width:44px!important;
-  height:44px!important;
-  min-width:44px!important;
-  padding:0!important;
-  display:grid!important;
-  place-items:center!important;
-  border-radius:15px!important;
-  border:1px solid rgba(97,157,163,.34)!important;
-  background:rgba(7,42,52,.82)!important;
-  color:#fff0d5!important;
-  font-size:27px!important;
-  line-height:1!important;
-  box-shadow:inset 0 1px rgba(255,255,255,.035)!important;
-}
-#lesson .question-frame.v1017-match-screen #v9914MiniProgress{
-  position:absolute!important;
-  z-index:20!important;
-  left:74px!important;
-  right:72px!important;
-  top:29px!important;
-  height:6px!important;
-  border:1px solid rgba(106,159,166,.28)!important;
-  border-radius:999px!important;
-  overflow:hidden!important;
-  background:rgba(27,68,78,.82)!important;
-}
-#lesson .question-frame.v1017-match-screen #v9914MiniProgress i{
-  display:block!important;
-  height:100%!important;
-  border-radius:inherit!important;
-  background:linear-gradient(90deg,#71e2bc,#91eacb)!important;
-  box-shadow:0 0 12px rgba(113,226,188,.24)!important;
-}
-#lesson .question-frame.v1017-match-screen #v9916MiniEnergy{
-  position:absolute!important;
-  z-index:20!important;
-  right:12px!important;
-  top:12px!important;
-  width:auto!important;
-  min-width:52px!important;
-  height:44px!important;
-  padding:0 11px!important;
-  border-radius:15px!important;
-  border:1px solid rgba(97,157,163,.3)!important;
-  background:rgba(7,42,52,.82)!important;
-  color:#f6faf8!important;
-  display:flex!important;
-  align-items:center!important;
-  justify-content:center!important;
-  gap:5px!important;
-  font-size:14px!important;
-  font-weight:900!important;
-}
-#lesson .question-frame.v1017-match-screen #v9916MiniEnergy i{
-  color:#ff817b!important;
-  font-size:18px!important;
-}
-
-/* Hide legacy question chrome; the component supplies its own hero. */
-#lesson .question-frame.v1017-match-screen .v9916-task-title,
-#lesson .question-frame.v1017-match-screen #qStage,
-#lesson .question-frame.v1017-match-screen #qMeta,
-#lesson .question-frame.v1017-match-screen #qType,
-#lesson .question-frame.v1017-match-screen #questionText,
-#lesson .question-frame.v1017-match-screen .question-stage,
-#lesson .question-frame.v1017-match-screen .question,
-#lesson .question-frame.v1017-match-screen .qtype{
-  display:none!important;
-}
-
-/* Use existing narration control inside our hero flow. */
-#lesson .question-frame.v1017-match-screen .v960-narration-bar{
-  position:absolute!important;
-  z-index:7!important;
-  left:18px!important;
-  top:198px!important;
-  width:max-content!important;
-  max-width:68%!important;
-  margin:0!important;
-  padding:0!important;
-  border:0!important;
-  background:transparent!important;
-}
-#lesson .question-frame.v1017-match-screen .v960-narration-note{display:none!important}
-#lesson .question-frame.v1017-match-screen .v960-speak{
-  min-height:48px!important;
-  padding:0 17px!important;
-  display:flex!important;
-  align-items:center!important;
-  gap:9px!important;
-  border-radius:999px!important;
-  border:1.5px solid rgba(104,207,180,.58)!important;
-  background:linear-gradient(180deg,rgba(13,61,65,.86),rgba(8,44,53,.9))!important;
-  color:#f4f9f7!important;
-  font-size:13px!important;
-  font-weight:850!important;
-  box-shadow:inset 0 1px rgba(255,255,255,.04),0 8px 20px rgba(0,0,0,.12)!important;
-}
-
-/* Matching owns its own header; legacy learning-profile badges must never appear here. */
-#lesson .question-frame.v1017-match-screen .v950-age-badge,
-#lesson .question-frame.v1017-match-screen .v710-type-pill,
-#lesson .question-frame.v1017-match-screen .question-type-pill,
-#lesson .question-frame.v1017-match-screen .lesson-age-pill{
-  display:none!important;
-}
-
-/* Authoritative component layers */
-#lesson .question-frame.v1017-match-screen .v1017-bg{
-  position:absolute!important;
-  inset:0!important;
-  z-index:0!important;
-  pointer-events:none!important;
-  overflow:hidden!important;
-}
-#lesson .question-frame.v1017-match-screen .v1017-bg:after{
-  content:""!important;
-  position:absolute!important;
-  left:-8%!important;
-  right:-8%!important;
-  bottom:-1px!important;
-  height:32%!important;
-  background:
-    radial-gradient(ellipse at 6% 102%,rgba(13,52,46,.96) 0 13%,transparent 14%),
-    radial-gradient(ellipse at 18% 106%,rgba(9,44,41,.96) 0 16%,transparent 17%),
-    radial-gradient(ellipse at 82% 105%,rgba(10,47,43,.94) 0 15%,transparent 16%),
-    radial-gradient(ellipse at 96% 102%,rgba(14,56,49,.95) 0 13%,transparent 14%),
-    linear-gradient(180deg,transparent 0 18%,rgba(4,25,31,.14) 52%,rgba(2,16,22,.62) 100%)!important;
-  opacity:.62!important;
-}
-#lesson .question-frame.v1017-match-screen .v1017-moon{
-  position:absolute!important;
-  right:50px!important;
-  top:132px!important;
-  width:44px!important;
-  height:44px!important;
-  border-radius:50%!important;
-  box-shadow:-13px 9px 0 0 #ffdda0,-13px 9px 26px rgba(255,204,116,.3)!important;
-}
-#lesson .question-frame.v1017-match-screen .v1017-mosque{
-  position:absolute!important;
-  right:-14px!important;
-  top:155px!important;
-  width:255px!important;
-  height:214px!important;
-  opacity:.31!important;
-  filter:drop-shadow(0 10px 25px rgba(0,0,0,.2))!important;
-}
-#lesson .question-frame.v1017-match-screen .v1017-hero{
-  position:relative!important;
-  z-index:5!important;
-  flex:0 0 auto!important;
-  width:100%!important;
-  padding:14px 0 0!important;
-}
-#lesson .question-frame.v1017-match-screen .v1017-title{
-  width:100%!important;
-  margin:0!important;
-  color:#fffaf2!important;
-  white-space:nowrap!important;
-  font-family:Inter,system-ui,sans-serif!important;
-  font-size:clamp(27px,7.2vw,36px)!important;
-  font-weight:950!important;
-  line-height:1.03!important;
-  letter-spacing:-.9px!important;
-}
-#lesson .question-frame.v1017-match-screen .v1017-title span{color:#91ebc8!important}
