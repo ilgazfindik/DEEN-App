@@ -1,15 +1,15 @@
 /* DEEN Premium • midnight sapphire, emerald glass and champagne gold. */
 #deenPremiumOffer{
- --dp-ink:#06131b;--dp-gold:#f1d49a;--dp-champagne:#fff0ca;--dp-emerald:#58e1ba;
+ --dp-ink:#06131b;--dp-gold:#f1d49a;--dp-champagne:#fff0ca;--dp-emerald:#dab75f;
  box-sizing:border-box;position:fixed;inset:0;isolation:isolate;
  width:min(408px,calc(100% - 30px));max-height:min(88dvh,820px);
  margin:auto;padding:0;overflow-x:hidden;overflow-y:auto;
  overscroll-behavior:contain;-webkit-overflow-scrolling:touch;
  border:1px solid rgba(239,209,145,.57);border-radius:28px;
  background:
-  radial-gradient(ellipse at 50% -12%,rgba(113,194,167,.24),transparent 34%),
+  radial-gradient(ellipse at 50% -12%,rgba(190,169,117,.24),transparent 34%),
   radial-gradient(ellipse at 105% 9%,rgba(246,209,133,.09),transparent 37%),
-  linear-gradient(162deg,#102e37 0%,#081e29 39%,#06131d 84%,#081d25 100%);
+  linear-gradient(162deg,#0f1834 0%,#081e29 39%,#06131d 84%,#081d25 100%);
  color:#f7f7f1;
  box-shadow:0 32px 90px rgba(0,0,0,.7),0 0 37px rgba(216,180,112,.12),inset 0 1px 0 rgba(253,238,195,.18);
  font-family:Inter,"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif;
@@ -58,14 +58,14 @@
 #deenPremiumOffer .dp-features{display:grid;gap:8px;list-style:none;margin:0 0 13px;padding:0}
 #deenPremiumOffer .dp-features li{
  display:flex;align-items:center;gap:11px;min-height:52px;padding:8px 12px;margin:0;
- border:1px solid rgba(150,215,201,.22);border-radius:13px;
- background:linear-gradient(110deg,rgba(26,79,77,.59),rgba(13,45,53,.7) 75%,rgba(15,54,53,.49));
+ border:1px solid rgba(212,195,153,.22);border-radius:13px;
+ background:linear-gradient(110deg,rgba(25,37,75,.59),rgba(14,23,49,.7) 75%,rgba(15,24,51,.49));
  box-shadow:inset 0 1px 0 rgba(242,229,183,.08),0 6px 14px rgba(0,0,0,.075);
  color:#f5faf7
 }
 #deenPremiumOffer .dp-feature-icon{
  display:grid;place-items:center;flex:0 0 35px;width:35px;height:35px;border-radius:50%;
- border:1px solid rgba(254,223,154,.74);background:radial-gradient(circle at 45% 25%,rgba(112,213,165,.24),rgba(7,30,41,.88) 78%);
+ border:1px solid rgba(254,223,154,.74);background:radial-gradient(circle at 45% 25%,rgba(208,182,117,.24),rgba(7,30,41,.88) 78%);
  color:#f6d998;font-size:19px;line-height:1;font-weight:650;
  box-shadow:0 0 12px rgba(242,211,140,.09)
 }
@@ -87,9 +87,9 @@
 }
 #deenPremiumOffer button.dp-start{
  position:relative;padding:11px 13px;
- background:linear-gradient(168deg,#a4f4cf 0%,#64d9b6 20%,#2abbad 76%,#1c9b9c 100%)!important;
- border:1px solid #f5e0a7!important;color:#052931!important;-webkit-text-fill-color:#052931!important;
- box-shadow:0 0 0 3px rgba(217,184,112,.17),inset 0 1px 0 rgba(255,255,255,.4),0 12px 28px rgba(18,196,165,.24);
+ background:linear-gradient(168deg,#f0dca8 0%,#d3b56a 20%,#b48f31 76%,#bb922b 100%)!important;
+ border:1px solid #f5e0a7!important;color:#0c1328!important;-webkit-text-fill-color:#0c1328!important;
+ box-shadow:0 0 0 3px rgba(217,184,112,.17),inset 0 1px 0 rgba(255,255,255,.4),0 12px 28px rgba(201,152,29,.24);
 }
 #deenPremiumOffer button.dp-start:disabled{opacity:.55!important;cursor:default;box-shadow:none}
 #deenPremiumOffer .dp-start-spark{font-size:16px;color:#fff9d4;-webkit-text-fill-color:#fff9d4}
@@ -102,7 +102,7 @@
  text-shadow:none!important;
 }
 #deenPremiumOffer button.dp-later span{display:block;color:#f6e4b7!important;-webkit-text-fill-color:#f6e4b7!important;visibility:visible!important;opacity:1!important}
-#deenPremiumOffer button:focus-visible{outline:3px solid #a4f4d2!important;outline-offset:3px}
+#deenPremiumOffer button:focus-visible{outline:3px solid #f0dca8!important;outline-offset:3px}
 #deenPremiumOffer .dp-divider{display:flex;align-items:center;gap:8px;margin:16px 0 12px}
 #deenPremiumOffer .dp-divider:before,#deenPremiumOffer .dp-divider:after{content:"";height:1px;flex:1;background:linear-gradient(90deg,transparent,rgba(235,207,152,.36),transparent)}
 #deenPremiumOffer .dp-divider span{width:7px;height:7px;border:1px solid rgba(243,207,143,.7);transform:rotate(45deg)}

@@ -865,3 +865,5 @@
 }
 #lesson .question-frame.deen-template-listen .options,
 #lesson .question-frame.deen-template-listen .mc-standard{
+  display:flex!important;flex-direction:column!important;gap:8px!important
+}

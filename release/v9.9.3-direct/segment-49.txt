@@ -1,3 +1,61 @@
+      '<div class="deen-quran-pending">İçerik paketi henüz doğrulama aşamasında. Öğrenme motoru hazır; ayet/meal/ses bağlandığında bu adımlar aktif olacak.</div>'
+    );
+  }
+  function step(n,title,desc){
+    return '<div class="deen-quran-step"><i>'+n+'</i><span><b>'+title+'</b><small>'+desc+'</small></span></div>';
+  }
+  function memorize(){
+    sheet('Ezber Modu',
+      '<p class="v5-muted">Ezber çalışması tek bir yönteme bağlı kalmayacak.</p>'+
+      '<div class="deen-quran-flow">'+
+        step('1','Dinle & takip et','Kıraat ilerlerken metni takip et.')+
+        step('2','Gizleyerek oku','Kelimeler aşamalı kaybolur; sen devam edersin.')+
+        step('3','Sırala','Ayet parçalarını doğru sıraya getir.')+
+        step('4','Hatırlama testi','Yalnız başlangıç ipucu verilir; devamını hatırlarsın.')+
+      '</div>'+
+      '<div class="deen-quran-pending">Telaffuz/kıraat için otomatik “doğru-yanlış” hükmü bu ilk sürümde verilmeyecek. İlk aşama dinleme ve self-check odaklı olacak.</div>'
+    );
+  }
+  function dailyVerse(){
+    sheet('Bugünün Ayeti',
+      '<div class="v5-kicker">GÜNLÜK AYET ÇALIŞMASI</div>'+
+      '<h2 style="margin:8px 0 6px">Ayet havuzu hazırlanıyor</h2>'+
+      '<p class="v5-muted">Burada Arapça ayet, sure/ayet numarası, doğrulanmış Türkçe meal ve kısa öğrenme notu birlikte gösterilecek.</p>'+
+      '<div class="deen-quran-pending">Doğrulanmış kaynak bağlanmadan rastgele ayet veya meal yayınlamıyoruz.</div>'
+    );
+  }
+  function review(){
+    const q=ensure();
+    sheet('Kur’an Tekrarı',
+      '<div class="v5-kicker">'+q.reviewQueue.length+' TEKRAR BEKLİYOR</div>'+
+      '<h2 style="margin:8px 0 6px">'+(q.reviewQueue.length?'Bugünkü ezber tekrarların':'Şimdilik tekrar yok')+'</h2>'+
+      '<p class="v5-muted">'+(q.reviewQueue.length?'Öğrendiğin sure ve ayetler unutma aralığına göre burada sıralanacak.':'İlk sure çalışmalarını tamamladıkça tekrar planın burada oluşacak.')+'</p>'+
+      '<div class="deen-quran-pending">Kur’an tekrarları genel “Tekrar” sekmesinden ayrı tutulur; burada yalnız sure/ayet ezberi yönetilir.</div>'
+    );
+  }
+
+  // Retire user-facing league mechanics while preserving legacy state compatibility.
+  window.rollWeek=function quranEraWeekRoll(){
+    try{
+      const w=week();
+      if(state.league&&state.league.week!==w){
+        state.league.week=w;
+        state.league.xp=0;
+      }
+    }catch(_){}
+  };
+
+  window.leagueView=render;
+  try{leagueView=render}catch(_){}
+
+  const baseProfile=window.profileView;
+  if(typeof baseProfile==='function'&&!baseProfile.__deenQuranWrapped){
+    const wrapped=function(){
+      const out=baseProfile.apply(this,arguments);
+      try{
+        const q=ensure();
+        const metrics=document.querySelectorAll('#profileScreenBody .v5-profilemetrics > div');
+        const last=metrics[metrics.length-1];
         if(last){
           const strong=last.querySelector('strong');
           const small=last.querySelector('small');
@@ -1138,80 +1196,3 @@
         ).join('')+
       '</div>'+
       '<div class="deen-quran-library-note">Arapça metin, meal ve ses kaynakları ayrı izlenir; uzman release onayı admin doğrulama hattında yönetilir.</div>'
-    );
-    document.documentElement.dataset.deenQuranLibrary='v10919';
-    try{window.DEEN_ARABIC_UI?.localize?.(document.getElementById('v5Sheet'))}catch(_){}
-    return true;
-  }
-
-  window.DEEN_QURAN=window.DEEN_QURAN||{};
-  window.DEEN_QURAN.surahList=render;
-  window.DEEN_QURAN.libraryRows=rows;
-  window.DEEN_QURAN.checkLibrary=()=>{
-    const r=rows();
-    return {
-      count:r.length,
-      current:r.find(x=>x.current)?.id||null,
-      statuses:r.reduce((acc,x)=>{acc[x.id]=x.status;return acc;},{}),
-      progress:r.reduce((acc,x)=>{acc[x.id]=x.progress;return acc;},{})
-    };
-  };
-})();
-</script>
-
-
-<!-- DEEN v10.9.20 — verified Quran content registry and production gate -->
-<script id="deen-v10920-quran-content-registry-js">
-(()=>{
-  if(window.__deenV10920QuranContentRegistry)return;
-  window.__deenV10920QuranContentRegistry=true;
-
-  const SCHEMA_VERSION=1;
-  const STATUS=['draft','needs_review','verified','production_ready','rejected'];
-  const SURAH_META={
-    fatiha:{number:1,name:'Fâtiha',ayahs:7},
-    asr:{number:103,name:'Asr',ayahs:3},
-    kawthar:{number:108,name:'Kevser',ayahs:3},
-    kafirun:{number:109,name:'Kâfirûn',ayahs:6},
-    nasr:{number:110,name:'Nasr',ayahs:3},
-    masad:{number:111,name:'Tebbet',ayahs:5},
-    fil:{number:105,name:'Fîl',ayahs:5},
-    quraysh:{number:106,name:'Kureyş',ayahs:4},
-    maun:{number:107,name:'Mâûn',ayahs:7},
-    sharh:{number:94,name:'İnşirah',ayahs:8},
-    tin:{number:95,name:'Tîn',ayahs:8},
-    bayyina:{number:98,name:'Beyyine',ayahs:8},
-    zilzal:{number:99,name:'Zilzâl',ayahs:8},
-    ikhlas:{number:112,name:'İhlâs',ayahs:4},
-    falaq:{number:113,name:'Felak',ayahs:5},
-    nas:{number:114,name:'Nâs',ayahs:6}
-  };
-
-  const store={};
-  const isObj=v=>!!v&&typeof v==='object'&&!Array.isArray(v);
-  const clone=v=>JSON.parse(JSON.stringify(v));
-  const trim=v=>typeof v==='string'?v.trim():'';
-  const iso=v=>{
-    if(typeof v!=='string'||!v)return null;
-    const t=Date.parse(v);
-    return Number.isFinite(t)?new Date(t).toISOString():null;
-  };
-  const cleanStatus=v=>STATUS.includes(v)?v:'needs_review';
-  const validSurah=id=>Object.prototype.hasOwnProperty.call(SURAH_META,id);
-  const ayahCount=id=>SURAH_META[id]?.ayahs||0;
-  const validAyah=(id,n)=>validSurah(id)&&Number.isInteger(Number(n))&&Number(n)>=1&&Number(n)<=ayahCount(id);
-  const key=(id,n)=>id+':'+Number(n);
-
-  function blankSource(){
-    return {
-      provider:null,
-      edition:null,
-      reference:null,
-      url:null,
-      license:null,
-      rights_reference:null
-    };
-  }
-  function normalizeSource(raw){
-    const s=isObj(raw)?raw:{};
-    return {

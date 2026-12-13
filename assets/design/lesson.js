@@ -646,3 +646,39 @@
  if(!wrap())[300,1200,3000].forEach(ms=>setTimeout(wrap,ms));
  window.DEEN_UNIT_INTRO=Object.freeze({version:'unit-intro-1',themes:T.length,theme,decorate,wrap});
 })();
+
+/* Accessibility: the lesson is a full-screen modal. While it is open, screen readers and the keyboard stay inside it
+   (the header, tab bar and screens underneath are inert), and it is announced as a dialog. Custom overlays that mark
+   themselves aria-modal="true" (not native <dialog>, which the browser already handles) keep Tab focus inside. */
+(()=>{
+ 'use strict';
+ if(window.DEEN_A11Y_MODAL)return;
+ const under=les=>[...document.querySelectorAll('header.app-header,nav.bottomnav,.screen')].filter(el=>!el.contains(les)&&!les.contains(el));
+ let inerted=[];
+ function sync(){
+  const les=document.getElementById('lesson');if(!les)return;
+  const on=les.classList.contains('active');
+  if(on){
+   les.setAttribute('role','dialog');les.setAttribute('aria-modal','true');
+   if(!les.hasAttribute('aria-label'))les.setAttribute('aria-label',document.documentElement.lang==='ar'?'الدرس':document.documentElement.lang==='en'?'Lesson':document.documentElement.lang==='de'?'Lektion':document.documentElement.lang==='fr'?'Leçon':'Ders');
+   for(const el of under(les))if(!el.inert){el.inert=true;inerted.push(el)}
+  }else{
+   les.removeAttribute('aria-modal');
+   for(const el of inerted)el.inert=false;inerted=[];
+  }
+ }
+ const start=()=>{const les=document.getElementById('lesson');if(!les)return setTimeout(start,300);sync();new MutationObserver(sync).observe(les,{attributes:true,attributeFilter:['class']})};
+ start();
+ const FOCUSABLE='a[href],button:not([disabled]),input:not([disabled]),select:not([disabled]),textarea:not([disabled]),[tabindex]:not([tabindex="-1"])';
+ document.addEventListener('keydown',e=>{
+  if(e.key!=='Tab')return;
+  if(document.activeElement?.closest?.('dialog[open]')||document.querySelector('dialog[open]'))return;
+  const boxes=[...document.querySelectorAll('[aria-modal="true"]:not(dialog)')].filter(b=>b.getClientRects().length&&!b.inert);
+  const box=boxes[boxes.length-1];if(!box)return;
+  const items=[...box.querySelectorAll(FOCUSABLE)].filter(x=>x.getClientRects().length);if(!items.length)return;
+  const first=items[0],last=items[items.length-1],cur=document.activeElement;
+  if(!box.contains(cur)){e.preventDefault();first.focus();return}
+  if(e.shiftKey&&cur===first){e.preventDefault();last.focus()}else if(!e.shiftKey&&cur===last){e.preventDefault();first.focus()}
+ },true);
+ window.DEEN_A11Y_MODAL=Object.freeze({version:'a11y-modal-1',sync});
+})();

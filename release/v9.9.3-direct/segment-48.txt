@@ -1,3 +1,82 @@
+    lastResultBadges=[];
+    clearResultArt();
+  },true);
+  document.addEventListener('deen:section-result',()=>{
+    const ids=diff(sectionBefore);
+    sectionBefore=null;
+    if(ids.length)requestAnimationFrame(()=>renderResultBadge(ids));
+  },true);
+
+  function audit(){
+    const registry=window.DEEN_BADGE_ART;
+    let defined=[];
+    try{defined=badges().map(b=>String(b.id))}catch(_){}
+    const atlas=registry?.ids?[...registry.ids]:[];
+    const missingAchievementArt=defined.filter(id=>!registry?.known?.(id));
+    const orphanAtlas=atlas.filter(id=>!defined.includes(id));
+    const savedUnknown=achievements().filter(id=>!registry?.known?.(id));
+    let unitTitles=[];
+    try{unitTitles=Array.isArray(UNIT_TITLES)?[...UNIT_TITLES]:[]}catch(_){}
+    const openPopup=document.querySelector('.gf-reward-modal[open],.gf-reward-modal');
+    const popupArt=openPopup?.querySelector('.deen-reward-badge-art[data-badge-id]')||null;
+    const popupMissing=openPopup?.querySelector('.deen-reward-badge-missing')||null;
+    const resultArt=document.querySelector('#resultMedal.deen-result-badge-art[data-badge-id]');
+    const profile=registry?.check?.()||null;
+    const issues=[];
+    if(!registry)issues.push('achievement_registry_missing');
+    if(missingAchievementArt.length)issues.push('achievement_art_missing');
+    if(savedUnknown.length)issues.push('saved_achievement_unknown');
+    if(popupMissing)issues.push('open_reward_badge_missing_art');
+    return{
+      version:'10.9.11',
+      build:'9212badgecleanup1',
+      achievement:{
+        defined,
+        atlas,
+        missingAchievementArt,
+        orphanAtlas,
+        savedUnknown,
+        profile,
+        popup:popupArt?.dataset.badgeId||null,
+        result:resultArt?.dataset.badgeId||null,
+        lastResultBadges:[...lastResultBadges]
+      },
+      unitTitles:{
+        expected:unitTitles.length,
+        values:[...unitTitles],
+        collectible:false,
+        note:'Unit completion labels are progression titles, not collectible badges. They intentionally have no badge artwork.'
+      },
+      issues,
+      pass:issues.length===0
+    };
+  }
+
+  window.DEEN_BADGE_AUDIT={version:'10.9.11',build:'9212badgecleanup1',run:audit,snapshot:audit};
+  document.documentElement.dataset.deenBadgeSurfaces='v10910';
+})();
+</script>
+
+
+<!-- DEEN v10.9.13 — Authoritative comprehensive developer admin panel -->
+<style id="deen-v10913-admin-panel-css">
+#deenAdminPanelV2{
+  width:min(94vw,460px);
+  max-width:460px;
+  max-height:92dvh;
+  margin:auto;
+  padding:0;
+  border:1px solid rgba(107,170,160,.34);
+  border-radius:26px;
+  background:#071b23;
+  color:#eef8f5;
+  box-shadow:0 28px 100px rgba(0,0,0,.68);
+  overflow:hidden;
+}
+#deenAdminPanelV2::backdrop{background:rgba(1,8,12,.78);backdrop-filter:blur(7px)}
+.deen-admin-shell{display:flex;flex-direction:column;max-height:92dvh}
+.deen-admin-head{
+  position:sticky;top:0;z-index:3;
   display:flex;align-items:center;justify-content:space-between;gap:12px;
   padding:16px 17px 14px;
   border-bottom:1px solid rgba(118,170,164,.16);
@@ -938,61 +1017,3 @@ window.DEEN_DOM_WATCH={on,count:()=>fns.length};
         step('4','Hatırla','Kelimeler ve parçalar aşamalı olarak gizlenir.')+
         step('5','Ezberden tamamla','Başlangıç ipucundan sonra devamını zihninden getir.')+
       '</div>'+
-      '<div class="deen-quran-pending">İçerik paketi henüz doğrulama aşamasında. Öğrenme motoru hazır; ayet/meal/ses bağlandığında bu adımlar aktif olacak.</div>'
-    );
-  }
-  function step(n,title,desc){
-    return '<div class="deen-quran-step"><i>'+n+'</i><span><b>'+title+'</b><small>'+desc+'</small></span></div>';
-  }
-  function memorize(){
-    sheet('Ezber Modu',
-      '<p class="v5-muted">Ezber çalışması tek bir yönteme bağlı kalmayacak.</p>'+
-      '<div class="deen-quran-flow">'+
-        step('1','Dinle & takip et','Kıraat ilerlerken metni takip et.')+
-        step('2','Gizleyerek oku','Kelimeler aşamalı kaybolur; sen devam edersin.')+
-        step('3','Sırala','Ayet parçalarını doğru sıraya getir.')+
-        step('4','Hatırlama testi','Yalnız başlangıç ipucu verilir; devamını hatırlarsın.')+
-      '</div>'+
-      '<div class="deen-quran-pending">Telaffuz/kıraat için otomatik “doğru-yanlış” hükmü bu ilk sürümde verilmeyecek. İlk aşama dinleme ve self-check odaklı olacak.</div>'
-    );
-  }
-  function dailyVerse(){
-    sheet('Bugünün Ayeti',
-      '<div class="v5-kicker">GÜNLÜK AYET ÇALIŞMASI</div>'+
-      '<h2 style="margin:8px 0 6px">Ayet havuzu hazırlanıyor</h2>'+
-      '<p class="v5-muted">Burada Arapça ayet, sure/ayet numarası, doğrulanmış Türkçe meal ve kısa öğrenme notu birlikte gösterilecek.</p>'+
-      '<div class="deen-quran-pending">Doğrulanmış kaynak bağlanmadan rastgele ayet veya meal yayınlamıyoruz.</div>'
-    );
-  }
-  function review(){
-    const q=ensure();
-    sheet('Kur’an Tekrarı',
-      '<div class="v5-kicker">'+q.reviewQueue.length+' TEKRAR BEKLİYOR</div>'+
-      '<h2 style="margin:8px 0 6px">'+(q.reviewQueue.length?'Bugünkü ezber tekrarların':'Şimdilik tekrar yok')+'</h2>'+
-      '<p class="v5-muted">'+(q.reviewQueue.length?'Öğrendiğin sure ve ayetler unutma aralığına göre burada sıralanacak.':'İlk sure çalışmalarını tamamladıkça tekrar planın burada oluşacak.')+'</p>'+
-      '<div class="deen-quran-pending">Kur’an tekrarları genel “Tekrar” sekmesinden ayrı tutulur; burada yalnız sure/ayet ezberi yönetilir.</div>'
-    );
-  }
-
-  // Retire user-facing league mechanics while preserving legacy state compatibility.
-  window.rollWeek=function quranEraWeekRoll(){
-    try{
-      const w=week();
-      if(state.league&&state.league.week!==w){
-        state.league.week=w;
-        state.league.xp=0;
-      }
-    }catch(_){}
-  };
-
-  window.leagueView=render;
-  try{leagueView=render}catch(_){}
-
-  const baseProfile=window.profileView;
-  if(typeof baseProfile==='function'&&!baseProfile.__deenQuranWrapped){
-    const wrapped=function(){
-      const out=baseProfile.apply(this,arguments);
-      try{
-        const q=ensure();
-        const metrics=document.querySelectorAll('#profileScreenBody .v5-profilemetrics > div');
-        const last=metrics[metrics.length-1];

@@ -1,16 +1,3 @@
-    const last=out.at(-1);
-    const prev=out.at(-2);
-
-    let candidates=[...pool];
-
-    // KURAL 1: ASLA aynı tip üst üste (immediate repeat prevention)
-    if(last){
-     const noImmediate=candidates.filter(x=>x.type!==last.type);
-     if(noImmediate.length)candidates=noImmediate;
-    }
-
-    // KURAL 2: 2 adım önceki tipten kaçın
-    if(prev){
      const noTwoBack=candidates.filter(x=>x.type!==prev.type);
      if(noTwoBack.length)candidates=noTwoBack;
     }

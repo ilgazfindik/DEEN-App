@@ -1,3 +1,80 @@
+    );
+    document.documentElement.dataset.deenQuranLibrary='v10919';
+    try{window.DEEN_ARABIC_UI?.localize?.(document.getElementById('v5Sheet'))}catch(_){}
+    return true;
+  }
+
+  window.DEEN_QURAN=window.DEEN_QURAN||{};
+  window.DEEN_QURAN.surahList=render;
+  window.DEEN_QURAN.libraryRows=rows;
+  window.DEEN_QURAN.checkLibrary=()=>{
+    const r=rows();
+    return {
+      count:r.length,
+      current:r.find(x=>x.current)?.id||null,
+      statuses:r.reduce((acc,x)=>{acc[x.id]=x.status;return acc;},{}),
+      progress:r.reduce((acc,x)=>{acc[x.id]=x.progress;return acc;},{})
+    };
+  };
+})();
+</script>
+
+
+<!-- DEEN v10.9.20 — verified Quran content registry and production gate -->
+<script id="deen-v10920-quran-content-registry-js">
+(()=>{
+  if(window.__deenV10920QuranContentRegistry)return;
+  window.__deenV10920QuranContentRegistry=true;
+
+  const SCHEMA_VERSION=1;
+  const STATUS=['draft','needs_review','verified','production_ready','rejected'];
+  const SURAH_META={
+    fatiha:{number:1,name:'Fâtiha',ayahs:7},
+    asr:{number:103,name:'Asr',ayahs:3},
+    kawthar:{number:108,name:'Kevser',ayahs:3},
+    kafirun:{number:109,name:'Kâfirûn',ayahs:6},
+    nasr:{number:110,name:'Nasr',ayahs:3},
+    masad:{number:111,name:'Tebbet',ayahs:5},
+    fil:{number:105,name:'Fîl',ayahs:5},
+    quraysh:{number:106,name:'Kureyş',ayahs:4},
+    maun:{number:107,name:'Mâûn',ayahs:7},
+    sharh:{number:94,name:'İnşirah',ayahs:8},
+    tin:{number:95,name:'Tîn',ayahs:8},
+    bayyina:{number:98,name:'Beyyine',ayahs:8},
+    zilzal:{number:99,name:'Zilzâl',ayahs:8},
+    ikhlas:{number:112,name:'İhlâs',ayahs:4},
+    falaq:{number:113,name:'Felak',ayahs:5},
+    nas:{number:114,name:'Nâs',ayahs:6}
+  };
+
+  const store={};
+  const isObj=v=>!!v&&typeof v==='object'&&!Array.isArray(v);
+  const clone=v=>JSON.parse(JSON.stringify(v));
+  const trim=v=>typeof v==='string'?v.trim():'';
+  const iso=v=>{
+    if(typeof v!=='string'||!v)return null;
+    const t=Date.parse(v);
+    return Number.isFinite(t)?new Date(t).toISOString():null;
+  };
+  const cleanStatus=v=>STATUS.includes(v)?v:'needs_review';
+  const validSurah=id=>Object.prototype.hasOwnProperty.call(SURAH_META,id);
+  const ayahCount=id=>SURAH_META[id]?.ayahs||0;
+  const validAyah=(id,n)=>validSurah(id)&&Number.isInteger(Number(n))&&Number(n)>=1&&Number(n)<=ayahCount(id);
+  const key=(id,n)=>id+':'+Number(n);
+
+  function blankSource(){
+    return {
+      provider:null,
+      edition:null,
+      reference:null,
+      url:null,
+      license:null,
+      rights_reference:null
+    };
+  }
+  function normalizeSource(raw){
+    const s=isObj(raw)?raw:{};
+    return {
       provider:trim(s.provider)||null,
       edition:trim(s.edition)||null,
       reference:trim(s.reference)||null,
@@ -991,68 +1068,3 @@
     const totalWrong=rows.reduce((s,x)=>s+x.wrong,0);
     return '<div class="deen-mem-session">'+
       '<div class="deen-mem-head">'+
-        '<span><b>İhlâs Ezber Motoru</b><small>Ayet '+session.ayah+' / 4 · '+esc(LEVELS[session.targetLevel].title)+'</small></span>'+
-        '<span class="deen-mem-badge">'+mastered+'/4 SAĞLAM</span>'+
-      '</div>'+
-      '<div class="deen-mem-levels">'+levelBars(session.targetLevel)+'</div>'+
-      '<div class="deen-mem-overview">'+
-        rows.map(x=>'<div><strong>'+x.level+'/5</strong><small>AYET '+x.ayah+'</small></div>').join('')+
-      '</div>'+
-      exerciseHtml()+
-      (learned(session.ayah)
-        ?'<div class="deen-mem-actions">'+
-          '<button class="deen-mem-btn secondary" type="button" onclick="DEEN_QURAN_MEM.retry()">TEKRAR ET</button>'+
-          '<button class="deen-mem-btn" type="button" onclick="DEEN_QURAN_MEM.remembered()">HATIRLADIM</button>'+
-        '</div>'
-        :'')+
-      '<div class="deen-quran-note">Self-check toplamı: '+totalCorrect+' başarılı hatırlama · '+totalWrong+' tekrar isteği</div>'+
-    '</div>';
-  }
-  function redraw(){
-    const mount=document.querySelector('.deen-mem-session');
-    if(!mount)return false;
-    const holder=document.createElement('div');
-    holder.innerHTML=sessionHtml();
-    mount.replaceWith(holder.firstElementChild);
-    return true;
-  }
-  function open(ayah){
-    const q=qstate();
-    const requested=Number(ayah);
-    const selected=(requested>=1&&requested<=4)?requested:firstEligible();
-    session={
-      ayah:selected,
-      targetLevel:targetFor(selected),
-      revealed:false
-    };
-    q.profile.currentSurah='ikhlas';
-    q.profile.currentAyah=selected;
-    q.profile.lastMode='memorize';
-    q.progress.surahs.ikhlas.currentAyah=selected;
-    DEEN_QURAN.persistState?.();
-    sheet('İhlâs Ezberi',sessionHtml());
-    document.documentElement.dataset.deenIkhlasMemorization='v10922';
-    return true;
-  }
-  function reveal(){
-    session.revealed=true;
-    redraw();
-    return true;
-  }
-  function nextPending(after){
-    for(let offset=1;offset<=4;offset++){
-      const n=((after-1+offset)%4)+1;
-      if(learned(n)&&currentLevel(n)<MAX_LEVEL)return n;
-    }
-    return null;
-  }
-  function remembered(){
-    if(!learned(session.ayah))return false;
-    const a=ayahState(session.ayah);
-    const target=session.targetLevel;
-    const changes={
-      memorizationLevel:Math.max(Number(a.memorizationLevel)||0,target),
-      correctRecalls:(Number(a.correctRecalls)||0)+1,
-      repetitions:(Number(a.repetitions)||0)+1,
-      wrongRecalls:Number(a.wrongRecalls)||0,
-      state:target>=MAX_LEVEL?'solid':'strengthening',

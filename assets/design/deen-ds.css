@@ -21,25 +21,25 @@ html[data-deen-sky="fajr"]{--ds-sky:var(--ds-pattern),radial-gradient(90% 40% at
 html[data-deen-sky="day"]{--ds-sky:var(--ds-pattern),radial-gradient(60% 34% at 88% 0%,rgba(255,224,150,.22),transparent 70%),radial-gradient(80% 45% at 8% 100%,rgba(90,170,255,.16),transparent 70%),linear-gradient(180deg,#1f4278 0%,#173462 55%,#112850 100%)}
 html[data-deen-sky="maghrib"]{--ds-sky:var(--ds-pattern),radial-gradient(100% 42% at 50% 0%,rgba(255,150,80,.26),transparent 72%),radial-gradient(80% 45% at 90% 100%,rgba(200,80,140,.18),transparent 70%),linear-gradient(180deg,#3a2140 0%,#25203f 50%,#121a33 100%)}
 :root{
- /* Color — derived from the existing DEEN palette (--bg, --teal, --gold …). */
- --ds-bg:#081b25;
- --ds-surface:#0f2630;
- --ds-surface-2:#14313b;
- --ds-surface-3:#1a3a45;
- --ds-border:#24434d;
- --ds-border-strong:#33606a;
- --ds-text:#eef4f3;
- --ds-text-muted:#b3c6ca;          /* ≥ 7:1 on --ds-surface */
- --ds-text-faint:#8aa3a8;          /* ≥ 4.5:1 on --ds-surface, for secondary labels only */
- --ds-primary:#3fd7ad;
- --ds-primary-strong:#20c59c;
- --ds-primary-soft:rgba(63,215,173,.14);
- --ds-on-primary:#04271f;
+ /* Color — Ilnura navy and gold. */
+ --ds-bg:#0b1430;
+ --ds-surface:#111d3d;
+ --ds-surface-2:#16244a;
+ --ds-surface-3:#1c2c57;
+ --ds-border:#2a3a66;
+ --ds-border-strong:#3c4f85;
+ --ds-text:#f3f1ea;
+ --ds-text-muted:#c2c8da;          /* ≥ 7:1 on --ds-surface */
+ --ds-text-faint:#9aa4c0;          /* ≥ 4.5:1 on --ds-surface, for secondary labels only */
+ --ds-primary:#e9c46a;
+ --ds-primary-strong:#d8ad4c;
+ --ds-primary-soft:rgba(233,196,106,.14);
+ --ds-on-primary:#1c1606;
  --ds-accent:#dfc58f;
  --ds-accent-soft:rgba(223,197,143,.14);
  --ds-danger:#f3a3a6;
  --ds-success:#8cddc6;
- --ds-focus:#9ef0d6;
+ --ds-focus:#f6dc9b;
 
  /* Type scale (6 sizes) and weights (3). */
  --ds-font:"Nunito Sans","Noto Sans","Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif;

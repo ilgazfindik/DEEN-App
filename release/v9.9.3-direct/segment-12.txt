@@ -628,3 +628,4 @@ window.DEEN_GAMEPLAY_FEEL_VERSION='5.2.0';
   startSmartReview=function(mode='smart',unit=null){
     if(typeof mode!=='string')mode='smart';
     let p=reviewPool(mode,unit);
+    if(!p.length){
