@@ -32,12 +32,24 @@ const session=()=>({access_token:'h.'+Buffer.from(JSON.stringify({sub:'u1',exp:M
    if(u.pathname.startsWith('/rest/v1/'))return rt.fulfill({status:200,headers:h,body:'null'});
    return rt.fulfill({status:404,headers:h,body:'{}'});
   });
+  // Leaked-password lookup (Have I Been Pwned range API): only 'Password1!' counts as leaked here.
+  const leakedHash=require('crypto').createHash('sha1').update('Password1!').digest('hex').toUpperCase();const pwnedCalls=[];
+  await ctx.route('https://api.pwnedpasswords.com/**',rt=>{pwnedCalls.push(rt.request().url());const pre=rt.request().url().split('/').pop();
+   rt.fulfill({status:200,headers:{'access-control-allow-origin':'*'},body:pre===leakedHash.slice(0,5)?leakedHash.slice(5)+':4321\r\n':'0000000000000000000000000000000000A:0\r\n'})});
   const errs=[];pg.on('pageerror',e=>errs.push(e.message));
   await pg.addInitScript(()=>{if(sessionStorage.getItem('s'))return;sessionStorage.setItem('s','1');localStorage.clear();localStorage.setItem('deen_app_language_v1','tr')});
   await pg.goto(base+'?previewAccount=1',{waitUntil:'load'});
   await pg.waitForFunction(()=>window.DEEN_AUTH_GATE,null,{timeout:60000});
   const gate=async()=>{await pg.evaluate(()=>{window.DEEN_AUTH_GATE.close();localStorage.removeItem('deen-auth-v2');window.DEEN_AUTH_GATE.show({explicit:true})});await pg.waitForSelector('#deenAccountGate .da-email',{timeout:15000})};
   const status=()=>pg.$eval('#deenAccountGate .da-status',e=>e.textContent);
+
+  // 0) a leaked password is refused before anything is sent to Supabase
+  await gate();await pg.click('#deenAccountGate .da-email');
+  await pg.fill('#deenAccountGate [name=email]','a@b.co');await pg.fill('#deenAccountGate [name=password]','Password1!');await pg.click('#deenAccountGate .da-submit');
+  await pg.waitForFunction(()=>/sızıntı/.test(document.querySelector('#deenAccountGate .da-status')?.textContent||''),null,{timeout:10000});
+  assert.ok(!calls.some(c=>c.path==='/auth/v1/signup'),'leaked password never reaches sign-up');
+  assert.ok(pwnedCalls.length&&pwnedCalls.every(u=>/range\/[0-9A-F]{5}$/.test(u)),'only a 5-character hash prefix is sent');
+  console.log('  ok leaked password is refused');
 
   // 1) email sign-up with a code
   await gate();await pg.click('#deenAccountGate .da-email');
