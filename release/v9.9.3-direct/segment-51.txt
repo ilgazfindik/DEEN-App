@@ -1,3 +1,64 @@
+      '<div class="deen-mem-overview">'+
+        rows.map(x=>'<div><strong>'+x.level+'/5</strong><small>AYET '+x.ayah+'</small></div>').join('')+
+      '</div>'+
+      exerciseHtml()+
+      (learned(session.ayah)
+        ?'<div class="deen-mem-actions">'+
+          '<button class="deen-mem-btn secondary" type="button" onclick="DEEN_QURAN_MEM.retry()">TEKRAR ET</button>'+
+          '<button class="deen-mem-btn" type="button" onclick="DEEN_QURAN_MEM.remembered()">HATIRLADIM</button>'+
+        '</div>'
+        :'')+
+      '<div class="deen-quran-note">Self-check toplamı: '+totalCorrect+' başarılı hatırlama · '+totalWrong+' tekrar isteği</div>'+
+    '</div>';
+  }
+  function redraw(){
+    const mount=document.querySelector('.deen-mem-session');
+    if(!mount)return false;
+    const holder=document.createElement('div');
+    holder.innerHTML=sessionHtml();
+    mount.replaceWith(holder.firstElementChild);
+    return true;
+  }
+  function open(ayah){
+    const q=qstate();
+    const requested=Number(ayah);
+    const selected=(requested>=1&&requested<=4)?requested:firstEligible();
+    session={
+      ayah:selected,
+      targetLevel:targetFor(selected),
+      revealed:false
+    };
+    q.profile.currentSurah='ikhlas';
+    q.profile.currentAyah=selected;
+    q.profile.lastMode='memorize';
+    q.progress.surahs.ikhlas.currentAyah=selected;
+    DEEN_QURAN.persistState?.();
+    sheet('İhlâs Ezberi',sessionHtml());
+    document.documentElement.dataset.deenIkhlasMemorization='v10922';
+    return true;
+  }
+  function reveal(){
+    session.revealed=true;
+    redraw();
+    return true;
+  }
+  function nextPending(after){
+    for(let offset=1;offset<=4;offset++){
+      const n=((after-1+offset)%4)+1;
+      if(learned(n)&&currentLevel(n)<MAX_LEVEL)return n;
+    }
+    return null;
+  }
+  function remembered(){
+    if(!learned(session.ayah))return false;
+    const a=ayahState(session.ayah);
+    const target=session.targetLevel;
+    const changes={
+      memorizationLevel:Math.max(Number(a.memorizationLevel)||0,target),
+      correctRecalls:(Number(a.correctRecalls)||0)+1,
+      repetitions:(Number(a.repetitions)||0)+1,
+      wrongRecalls:Number(a.wrongRecalls)||0,
+      state:target>=MAX_LEVEL?'solid':'strengthening',
       lastStudiedAt:new Date().toISOString()
     };
     DEEN_QURAN.updateAyah('ikhlas',session.ayah,changes);
@@ -1064,50 +1125,3 @@
 .deen-srs-btn.good{border-color:rgba(99,209,179,.25);background:#12423e;color:#9ae3ce}
 .deen-srs-empty{
   padding:17px;border:1px solid rgba(84,140,141,.18);border-radius:17px;background:#0a2931;text-align:center
-}
-.deen-srs-empty strong{display:block;color:#e5f5f1;font-size:13px}
-.deen-srs-empty span{display:block;margin-top:6px;color:#75918f;font-size:8.5px;line-height:1.45}
-</style>
-<script id="deen-v10925-quran-srs-js">
-(()=>{
-  if(window.__deenV10925QuranSrs)return;
-  window.__deenV10925QuranSrs=true;
-
-  const HOUR=60*60*1000;
-  const DAY=24*HOUR;
-  const OUTCOMES=['again','hard','good','easy'];
-  const SURAH_NAMES={fatiha:'Fâtiha',ikhlas:'İhlâs',falaq:'Felak',nas:'Nâs',kawthar:'Kevser',asr:'Asr'};
-  let reviewSession=null;
-
-  const qstate=()=>DEEN_QURAN?.ensureState?.()||state.quranJourney;
-  const num=(v,f=0)=>Number.isFinite(Number(v))?Number(v):f;
-  const iso=t=>new Date(t).toISOString();
-  const nowMs=()=>Date.now();
-  const clone=v=>JSON.parse(JSON.stringify(v));
-  const esc=v=>String(v??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
-
-  function ensureMeta(id,n){
-    const q=qstate();
-    const a=q?.progress?.surahs?.[id]?.ayahs?.[n];
-    if(!a)return null;
-    a.srs=a.srs&&typeof a.srs==='object'?a.srs:{};
-    const s=a.srs;
-    s.reviewCount=Math.max(0,Math.floor(num(s.reviewCount,0)));
-    s.successStreak=Math.max(0,Math.floor(num(s.successStreak,0)));
-    s.lapseCount=Math.max(0,Math.floor(num(s.lapseCount,0)));
-    s.stabilityDays=Math.max(0,num(s.stabilityDays,0));
-    s.lastOutcome=OUTCOMES.includes(s.lastOutcome)?s.lastOutcome:null;
-    s.lastReviewAt=typeof s.lastReviewAt==='string'?s.lastReviewAt:null;
-    return {ayah:a,srs:s};
-  }
-  function stateLabel(v){
-    return ({new:'New',learning:'Learning',strengthening:'Strengthening',solid:'Solid'})[v]||'New';
-  }
-  function intervalFor(a,s,outcome){
-    const current=a.state||'new';
-    const streak=s.successStreak;
-    const memory=Math.max(0,Math.min(5,num(a.memorizationLevel,0)));
-
-    if(outcome==='again')return {ms:10*60*1000,nextState:current==='new'?'learning':(current==='solid'?'strengthening':'learning'),stability:.01};
-    if(outcome==='hard'){
-      const base=current==='solid'?2*DAY:6*HOUR;

@@ -1,3 +1,13 @@
+</style>
+<script id="deen-v10928-quran-goals-progress-js">
+(()=>{
+if(window.__deenV10928QuranGoalsProgress)return;window.__deenV10928QuranGoalsProgress=true;
+const DAY=86400000,SCORE={new:15,learning:35,strengthening:65,solid:95};let lastTick=null,timer=null;
+const q=()=>DEEN_QURAN?.ensureState?.()||state.quranJourney,n=(v,d=0)=>Number.isFinite(Number(v))?Number(v):d,c=(v,a,b)=>Math.min(b,Math.max(a,n(v,a)));
+const dk=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'),today=()=>dk(new Date());
+function activity(){const s=q();s.quranActivity=s.quranActivity&&typeof s.quranActivity==='object'?s.quranActivity:{};s.quranActivity.days=s.quranActivity.days&&typeof s.quranActivity.days==='object'?s.quranActivity.days:{};return s.quranActivity}
+function touch(kind='quran',seconds=0,actions=1){const s=q(),a=activity(),k=today(),r=a.days[k]=a.days[k]||{seconds:0,actions:0};r.seconds=Math.max(0,n(r.seconds))+Math.max(0,Math.min(120,n(seconds)));r.actions=Math.max(0,n(r.actions))+Math.max(0,n(actions));r.lastKind=kind;r.lastAt=new Date().toISOString();a.lastActiveAt=r.lastAt;if(s.daily?.date===k)s.daily.minutes=Math.max(n(s.daily.minutes),Math.floor(r.seconds/60));DEEN_QURAN.persistState?.();return r}
+function active(){return !document.hidden&&document.querySelector?.('.screen.active')?.id==='leagueScreen'}
 function tick(now=Date.now()){if(!active()){lastTick=null;return 0}if(lastTick==null){lastTick=now;return 0}const d=Math.max(0,Math.min(35000,now-lastTick));lastTick=now;if(d>=1000)touch('active_time',d/1000,0);return d}
 function ayahs(){const out=[];for(const [sid,s] of Object.entries(q().progress?.surahs||{}))for(const [i,a] of Object.entries(s.ayahs||{}))out.push({sid,ayah:Number(i),...a});return out}
 function due(){const seen=new Set(),now=Date.now();for(const x of q().review?.queue||[]){const t=Date.parse(x?.dueAt);if(Number.isFinite(t)&&t<=now)seen.add(x.surahId+':'+x.ayah)}return seen.size}
@@ -226,29 +236,3 @@ document.documentElement.dataset.deenQuranSixSurah='v10929';
   .deen-qprog-head
 )>*{min-width:0}
 #v5Sheet button{touch-action:manipulation}
-@media(max-width:360px){
-  #v5Sheet{padding-left:16px!important;padding-right:16px!important}
-  .deen-qprog-grid{grid-template-columns:1fr!important}
-  .deen-wbw-tabs{grid-template-columns:repeat(2,minmax(0,1fr))!important}
-  .deen-srs-actions,
-  .deen-mem-actions,
-  .deen-practice-actions{grid-template-columns:1fr!important}
-  .deen-quran-library-summary{grid-template-columns:repeat(3,minmax(0,1fr))!important}
-}
-@media(max-width:320px){
-  #v5Sheet{padding-left:12px!important;padding-right:12px!important}
-  #v5Sheet :where(.deen-ikhlas-arabic,.deen-mem-arabic,.deen-practice-arabic,.deen-srs-arabic,.deen-dailyverse-arabic){
-    font-size:24px!important;
-    line-height:1.75!important;
-  }
-}
-</style>
-<script id="deen-v10930-quran-final-qa-js">
-(()=>{
-  if(window.__deenV10930QuranFinalQa)return;
-  window.__deenV10930QuranFinalQa=true;
-
-  const IDS=['fatiha','ikhlas','falaq','nas','kafirun','nasr','masad','fil','quraysh','maun','sharh','tin','bayyina','zilzal','kawthar','asr'];
-  const COUNTS={fatiha:7,ikhlas:4,falaq:5,nas:6,kafirun:6,nasr:3,masad:5,fil:5,quraysh:4,maun:7,sharh:8,tin:8,bayyina:8,zilzal:8,kawthar:3,asr:3};
-  const qstate=()=>DEEN_QURAN?.ensureState?.()||state?.quranJourney||null;
-  const validDate=v=>typeof v==='string'&&Number.isFinite(Date.parse(v));

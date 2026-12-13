@@ -1,8 +1,3 @@
-    setTimeout(()=>wrap.remove(), 900);
-  }
-  function fxBanner(title, subtitle, kind='ok'){
-    const layer=ensureFxLayer();
-    const node=document.createElement('div');
     node.className='deen-fx-banner '+kind;
     node.innerHTML='<strong>'+title+'</strong><small>'+subtitle+'</small>';
     layer.appendChild(node);

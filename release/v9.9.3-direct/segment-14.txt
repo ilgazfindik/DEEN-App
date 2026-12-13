@@ -1,5 +1,3 @@
-      saveState();
-      closeSheet();updateUI();toast('İlerleme yedeği güvenli biçimde içe aktarıldı.');
     }catch(e){
       console.warn('Invalid DEEN import',e);
       toast('Yedek okunamadı. Geçerli bir DEEN JSON dosyası seç.');
@@ -576,3 +574,8 @@
       wrap.appendChild(dot);
     }
     layer.appendChild(wrap);
+    setTimeout(()=>wrap.remove(), 900);
+  }
+  function fxBanner(title, subtitle, kind='ok'){
+    const layer=ensureFxLayer();
+    const node=document.createElement('div');

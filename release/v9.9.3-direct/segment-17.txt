@@ -1,3 +1,21 @@
+  }
+  function weakness(q){
+    let w=0;
+    if(state.mistakes?.includes(q.id))w+=3;
+    const r=state.reviewSchedule?.[q.id];
+    if(r){
+      w+=Math.min(2,Number(r.wrongCount||0)*.6);
+      if(dueReview(q))w+=1.4;
+      const recent=Array.isArray(r.recent)?r.recent:[];
+      if(recent.length&&recent.slice(-3).some(x=>!x))w+=1;
+    }
+    return w;
+  }
+  function score(q,p,seen,conceptUsed){
+    let s=Math.random()*.18;
+    const ti=p.types.indexOf(q.activity_type);
+    if(ti>=0)s+=5-(ti*.28);
+    if(p.cog.includes(q.cognitive_level))s+=2.1;
     const di=p.dif.indexOf(q.difficulty);
     if(di>=0)s+=1.55-(di*.18);
     if(!seen.has(q.id))s+=2.25; else s-=1.7;
@@ -559,4 +577,3 @@
 /* DEEN v6.4.1 — Adaptive Review & Mastery Engine.
    Learning-path geometry remains v6.2.5-compatible; this layer only upgrades review/mastery UX. */
 .v640-memory-card{border:1px solid rgba(104,205,188,.28);background:radial-gradient(circle at 92% 12%,rgba(223,197,143,.10),transparent 28%),linear-gradient(180deg,rgba(10,48,55,.94),rgba(7,30,38,.96));border-radius:20px;padding:17px;margin:16px 0}
-.v640-memory-card .top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}.v640-memory-card .eyebrow{font-size:8px;letter-spacing:1.25px;color:#d8c486;font-weight:950}.v640-memory-card h2{font-size:23px;margin:5px 0 7px;line-height:1.15}.v640-memory-card p{font-size:12px;line-height:1.5;color:#b9cfd0;margin:0}

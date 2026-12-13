@@ -511,7 +511,10 @@ window.DEEN_ONBOARDING_INLINE_ATLAS={
 
 <!-- DEEN v10.8.9 — Multilingual Typography V1 -->
 <style id="deen-v1089-multilingual-typography-css">
-@import url('https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;500;600;700;800;900&family=Noto+Sans:wght@400;500;600;700;800;900&family=Noto+Sans+Arabic:wght@400;500;600;700;800;900&display=swap');
+/* Bundled with the app (no request to Google Fonts): Nunito Sans (latin, latin-ext) and Noto Sans Arabic, OFL. */
+@font-face{font-family:'Noto Sans Arabic';font-style:normal;font-weight:400 900;font-display:swap;src:url(assets/fonts/NotoSansArabic-arabic.woff2) format('woff2');unicode-range:U+0600-06FF, U+0750-077F, U+0870-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC, U+102E0-102FB, U+10E60-10E7E, U+10EC2-10EC7, U+10EC9-10EEE, U+10EF0-10EFF, U+1EE00-1EE03, U+1EE05-1EE1F, U+1EE21-1EE22, U+1EE24, U+1EE27, U+1EE29-1EE32, U+1EE34-1EE37, U+1EE39, U+1EE3B, U+1EE42, U+1EE47, U+1EE49, U+1EE4B, U+1EE4D-1EE4F, U+1EE51-1EE52, U+1EE54, U+1EE57, U+1EE59, U+1EE5B, U+1EE5D, U+1EE5F, U+1EE61-1EE62, U+1EE64, U+1EE67-1EE6A, U+1EE6C-1EE72, U+1EE74-1EE77, U+1EE79-1EE7C, U+1EE7E, U+1EE80-1EE89, U+1EE8B-1EE9B, U+1EEA1-1EEA3, U+1EEA5-1EEA9, U+1EEAB-1EEBB, U+1EEF0-1EEF1}
+@font-face{font-family:'Nunito Sans';font-style:normal;font-weight:400 900;font-display:swap;src:url(assets/fonts/NunitoSans-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF}
+@font-face{font-family:'Nunito Sans';font-style:normal;font-weight:400 900;font-display:swap;src:url(assets/fonts/NunitoSans-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
 
 :root{
   --deen-font-ui:"Nunito Sans","Noto Sans","Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif;
@@ -734,6 +737,20 @@ html:lang(ko) *{
       document.documentElement.dataset.deenFontsReady='1';
     }).catch(()=>{});
   }
+
+  // Right-to-left pages: a counter written "3 / 8" is shown as "8 / 3", because the spaces around the slash split it into
+  // separate runs. Isolate every "n / m" left-to-right (LRI … PDI) in text added while the page is right-to-left.
+  (()=>{
+    const RE=/(^|[^⁦\d])(\d+\s*\/\s*\d+)(?!\d|⁩)/g;
+    const fix=n=>{const d=n.data;if(d.indexOf('/')<0)return;RE.lastIndex=0;if(!RE.test(d))return;RE.lastIndex=0;const v=d.replace(RE,(m,p,c)=>p+'⁦'+c+'⁩');if(v!==d)n.data=v};
+    const walk=root=>{if(!root)return;if(root.nodeType===3){fix(root);return}if(root.nodeType!==1||/^(SCRIPT|STYLE|TEXTAREA|INPUT)$/.test(root.nodeName))return;const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);while(w.nextNode())fix(w.currentNode)};
+    let queue=new Set(),raf=0;
+    const flush=()=>{raf=0;if(document.documentElement.dir!=='rtl'){queue.clear();return}const q=queue;queue=new Set();for(const n of q)if(n.isConnected)walk(n)};
+    const mo=new MutationObserver(list=>{if(document.documentElement.dir!=='rtl')return;for(const m of list){if(m.type==='characterData')queue.add(m.target);else for(const n of m.addedNodes)queue.add(n)}if(!raf&&queue.size)raf=requestAnimationFrame(flush)});
+    const start=()=>{if(!document.body)return setTimeout(start,50);mo.observe(document.body,{childList:true,subtree:true,characterData:true});if(document.documentElement.dir==='rtl')walk(document.body)};
+    start();
+    new MutationObserver(()=>{if(document.documentElement.dir==='rtl'&&document.body)walk(document.body)}).observe(document.documentElement,{attributes:true,attributeFilter:['dir']});
+  })();
 
   window.DEEN_TYPOGRAPHY={
     version:'10.8.9',
@@ -1286,88 +1303,3 @@ html:lang(ur){
 #learnScreen .restored-learn{
   background:
     radial-gradient(circle at 50% 13%,rgba(49,239,207,.050),transparent 30%),
-    radial-gradient(circle at 82% 68%,rgba(217,188,121,.018),transparent 21%),
-    linear-gradient(180deg,#031611 0%,#02120e 52%,#010b08 100%)!important;
-}
-
-/* HEADER — quieter shell, clearer hierarchy */
-#learnScreen .restored-header{
-  padding-top:2px!important;
-}
-#learnScreen .restored-header .stats{
-  gap:7px!important;
-}
-#learnScreen .restored-header .stat{
-  min-height:47px!important;
-  border:1px solid rgba(78,183,145,.20)!important;
-  border-radius:15px!important;
-  background:linear-gradient(180deg,rgba(7,35,28,.84),rgba(4,26,21,.90))!important;
-  box-shadow:
-    inset 0 1px 0 rgba(255,255,255,.018),
-    0 8px 20px rgba(0,0,0,.09)!important;
-}
-#learnScreen .restored-header .stat-icon.energy{
-  color:#31efcf!important;
-  filter:drop-shadow(0 0 5px rgba(49,239,207,.20))!important;
-}
-#learnScreen .restored-header .stat-icon.star{
-  color:#d9bc79!important;
-  filter:none!important;
-}
-#learnScreen .restored-header .stat-icon.fire{
-  filter:none!important;
-}
-
-/* DAILY CARD — neon becomes the action, not the whole surface */
-#learnScreen #v5Return .v680-nba.v711-compact{
-  border:1px solid rgba(49,239,207,.24)!important;
-  border-radius:18px!important;
-  background:
-    radial-gradient(circle at 90% 0,rgba(49,239,207,.045),transparent 32%),
-    linear-gradient(180deg,rgba(9,42,33,.95),rgba(5,29,23,.985))!important;
-  box-shadow:
-    inset 0 1px 0 rgba(255,255,255,.018),
-    0 14px 30px rgba(0,0,0,.13)!important;
-}
-#learnScreen #v5Return .v680-nba.v711-compact .v680-badge{
-  border:1px solid rgba(217,188,121,.28)!important;
-  background:rgba(74,59,27,.28)!important;
-  color:#e5cf96!important;
-  box-shadow:none!important;
-}
-#learnScreen #v5Return .v680-nba.v711-compact .v680-kicker{
-  color:#70dbc7!important;
-  text-shadow:none!important;
-}
-#learnScreen #v5Return .v680-nba.v711-compact h1{
-  color:#f2f7f4!important;
-}
-#learnScreen #v5Return .v680-nba.v711-compact>p{
-  color:#aac0c2!important;
-}
-#learnScreen #v5Return .v680-nba.v711-compact .v680-step{
-  border:1px solid rgba(93,143,151,.24)!important;
-  background:#09291f!important;
-  box-shadow:none!important;
-}
-#learnScreen #v5Return .v680-nba.v711-compact .v680-step.current{
-  border-color:rgba(49,239,207,.66)!important;
-  background:#0d3b30!important;
-  box-shadow:0 0 0 2px rgba(49,239,207,.05),0 0 12px rgba(49,239,207,.11)!important;
-}
-#learnScreen #v5Return .v680-nba.v711-compact .v680-step.done{
-  border-color:rgba(96,188,166,.34)!important;
-  background:#11372c!important;
-}
-#learnScreen .v711-progress-copy b{
-  color:#dceae6!important;
-}
-#learnScreen .v711-progress-copy small{
-  color:#859fa1!important;
-}
-
-/* Keep the heritage neon CTA, but remove the plastic/arcade depth. */
-#learnScreen #v5Return .v680-nba.v711-compact .v680-main{
-  min-height:44px!important;
-  border:1px solid rgba(182,255,237,.30)!important;
-  border-radius:13px!important;

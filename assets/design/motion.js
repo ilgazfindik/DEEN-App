@@ -450,6 +450,8 @@
   +'<path fill="url(#dsFlameIn)" d="M61 60c4 14 18 22 20 40 2 20-9 32-21 34-12-2-23-14-21-34 1-9 6-14 9-20 2 6 4 9 8 11-1-12 1-22 5-31z"/></svg>';
  // variant: 'up' (a longer streak, bigger on milestone days), 'freeze' (a freeze kept it) or 'lost'.
  function streakMoment(from,to,variant='up'){
+  // Never over a lesson: a lesson that starts while the moment is on its way keeps it for the next visit home.
+  if(document.getElementById('lesson')?.classList.contains('active')){streakShownFor=null;return}
   const code=uiLang(),say=STREAK_SAY[code],more=STREAK_MORE[code],meta=appState().streakMeta||{},week=meta.weeklyActivity||{};
   const today=new Date(),first=new Date(today);first.setDate(today.getDate()-(today.getDay()+6)%7);
   const yesterday=new Date(today);yesterday.setDate(today.getDate()-1);const freezeDays=new Set(meta.freezeDates||[]);
@@ -477,6 +479,8 @@
   d.addEventListener('close',()=>{d.remove();swallow();scheduleHome()},{once:true});
   cta.addEventListener('click',()=>d.close());
   try{d.showModal()}catch(_){d.remove();return}
+  // A lesson opened underneath (a quick tap before the dialog took focus) closes the moment.
+  {const les=document.getElementById('lesson');if(les){const mo=new MutationObserver(()=>{if(!d.open){mo.disconnect();return}if(les.classList.contains('active')){mo.disconnect();d.close()}});mo.observe(les,{attributes:true,attributeFilter:['class']});d.addEventListener('close',()=>mo.disconnect(),{once:true})}}
   cta.focus({preventScroll:true});
   sfx(variant==='freeze'?'freeze':variant==='lost'?'review':mile?'gold':'streak');
   if(scale()&&variant==='up')setTimeout(()=>{if(!d.open)return;sfx('pop');if(mile)confetti(d)},1400);

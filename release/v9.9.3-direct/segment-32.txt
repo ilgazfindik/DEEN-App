@@ -1,4 +1,3 @@
-.v998-animal{position:relative;border:1px solid #355b66;border-radius:18px;color:#fff;text-align:center;cursor:pointer}
 .v998-animal:before{inset:0;background:radial-gradient(circle at 50% 32%,rgba(122,210,193,.20),transparent 42%);pointer-events:none}
 .v998-animal.selected{border-color:#9af2d9;box-shadow:0 0 0 2px rgba(154,242,217,.15),0 0 28px rgba(91,229,194,.19)}
 .v998-animal .emoji{position:relative;font-size:52px;line-height:1.05;margin-bottom:8px;filter:drop-shadow(0 8px 12px rgba(0,0,0,.28))}

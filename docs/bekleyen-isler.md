@@ -1,6 +1,6 @@
 # Bekleyen işler
 
-Son güncelleme: 11 Aralık 2026 (PR #312 sonrası)
+Son güncelleme: 13 Aralık 2026 (teknik işler turu sonrası)
 
 ## Senin yapman gerekenler
 - Supabase panelinde Authentication → Policies altından sızdırılmış şifre korumasını (leaked password protection) aç.
@@ -24,15 +24,22 @@ Son güncelleme: 11 Aralık 2026 (PR #312 sonrası)
 - 448 Arapça soru uzman listesinde (CSV dosyaları daha önce verildi).
 
 ## Teknik işler
-- Ana soru bankası: U15-S01-010 / U15-S03-007 (oruç) ve U12-S03-009 / U12-S05-003 (abdest ayeti) birden fazla doğru cevaba açık. Düzeltmek 5 dilin çeviri dosyalarındaki kaynak metni de güncellemeyi gerektiriyor.
-- Eşleştirme sorularında aynı sağ değer iki kez (U05-S02-008, U05-S02-005, U05-S04-003/009/013, U04-S04-007).
-- 34 tekrar eden soru; "Challenge" İngilizcesi ve soru metinlerinde eski "DEEN" adı.
-- Almanca, Fransızca ve Arapça ekranlarda kalan Türkçe yazılar (seri paneli, profil başlığı, "Kaydet", sesli okuma ayarı); Arapça Sure Yolu sayaçları ters.
-- Genel tasarım belirteçleri hâlâ teal (`assets/design/deen-ds.css`); Market'te mavi-yeşil butonlar; Arapça panel/ölçüm sayfaları yeşil.
-- Sekme geçişleri yavaş (özellikle Öğren); ders sonu seri kutlaması bazen sonraki dersin ilk sorusunun üstünde açılıyor.
-- Erişilebilirlik: ders ekranında `inert`/`role=dialog` yok, pencerelerde odak tuzağı yok, düşük kontrast, büyük yazıda taşma.
-- Google Fonts dış bağımlılığı (çevrimdışı ve gizlilik).
+13 Aralık 2026'da yapıldı:
+- Birden fazla doğru cevaba açık 4 soru netleştirildi (abdest ayetinde "ilk olarak", oruçta yemek/içmek ayrı); 5 dilin çeviri dosyaları birlikte güncellendi.
+- Soru metinlerindeki eski "DEEN" adı "Ilnura" oldu (tüm diller).
+- Tekrar eden 34 soru zaten emekliye ayrılmıştı (retired.json); oyunda tekrar çıkmıyor.
+- Eşleştirmelerde aynı sağ değer: motor cevabı metne göre kontrol ettiği için doğru çalışıyor; içerik değiştirilmedi.
+- Arapça: "0 / 8" gibi sayaçlar artık ters görünmüyor; Sure Yolu başlığı baykuşun üstüne binmiyor.
+- Türkçe kaçak taraması Kur'an, Arapça yolu, Sure Yolu, ilerleme ve hayvan odasını da kapsıyor; 4 dilde 0 kaçak.
+- Tasarım belirteçleri ve teal/yeşil renkler lacivert-altına çevrildi (Kur'an bölümü, Arapça yolu, Market, profil, tekrar, Premium sayfaları). Doğru cevap yeşili korundu.
+- Seri kutlaması artık bir dersin üstünde açılmıyor.
+- Öğren sekmesine dönüşte yol değişmediyse yeniden çizilmiyor.
+- Erişilebilirlik: ders ekranı açıkken alttaki ekranlar erişilemez (inert), ders "dialog" olarak duyuruluyor; özel pencerelerde Tab odağı içeride kalıyor.
+- Yazı tipleri uygulamanın içinde (Google Fonts isteği yok).
 
+Kalanlar:
+- "Ünite Challenge" Türkçe başlığı (çeviri anahtarı olduğu için 4 dilin sözlükleriyle birlikte değiştirilmeli).
+- Büyük yazı boyutunda taşma kontrolü (cihazda).
 
 ## Arka plan müziği (geçici)
 - Şu an Gemini (Lyria) ile üretilmiş "Morning in the Valley" geçici olarak çalıyor (`assets/audio/music-loop.m4a` / `.mp3`).

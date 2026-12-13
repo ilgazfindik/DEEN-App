@@ -27,6 +27,20 @@
     }).catch(()=>{});
   }
 
+  // Right-to-left pages: a counter written "3 / 8" is shown as "8 / 3", because the spaces around the slash split it into
+  // separate runs. Isolate every "n / m" left-to-right (LRI … PDI) in text added while the page is right-to-left.
+  (()=>{
+    const RE=/(^|[^⁦\d])(\d+\s*\/\s*\d+)(?!\d|⁩)/g;
+    const fix=n=>{const d=n.data;if(d.indexOf('/')<0)return;RE.lastIndex=0;if(!RE.test(d))return;RE.lastIndex=0;const v=d.replace(RE,(m,p,c)=>p+'⁦'+c+'⁩');if(v!==d)n.data=v};
+    const walk=root=>{if(!root)return;if(root.nodeType===3){fix(root);return}if(root.nodeType!==1||/^(SCRIPT|STYLE|TEXTAREA|INPUT)$/.test(root.nodeName))return;const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);while(w.nextNode())fix(w.currentNode)};
+    let queue=new Set(),raf=0;
+    const flush=()=>{raf=0;if(document.documentElement.dir!=='rtl'){queue.clear();return}const q=queue;queue=new Set();for(const n of q)if(n.isConnected)walk(n)};
+    const mo=new MutationObserver(list=>{if(document.documentElement.dir!=='rtl')return;for(const m of list){if(m.type==='characterData')queue.add(m.target);else for(const n of m.addedNodes)queue.add(n)}if(!raf&&queue.size)raf=requestAnimationFrame(flush)});
+    const start=()=>{if(!document.body)return setTimeout(start,50);mo.observe(document.body,{childList:true,subtree:true,characterData:true});if(document.documentElement.dir==='rtl')walk(document.body)};
+    start();
+    new MutationObserver(()=>{if(document.documentElement.dir==='rtl'&&document.body)walk(document.body)}).observe(document.documentElement,{attributes:true,attributeFilter:['dir']});
+  })();
+
   window.DEEN_TYPOGRAPHY={
     version:'10.8.9',
     build:'9190multitype1',

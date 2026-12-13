@@ -9,7 +9,11 @@ const ALLOW=/^(İslam|Kur[’']an|Ilnura|DEEN|P)$|İslam|Kur[’']an|Ilnura|Diya
 const SCREENS=[
  ['learn',pg=>pg.evaluate(()=>navigate('learnScreen'))],
  ['review',pg=>pg.evaluate(()=>navigate('reviewScreen'))],
- ['quran',pg=>pg.evaluate(()=>navigate('quranScreen'))],
+ ['quran',pg=>pg.evaluate(()=>{navigate('leagueScreen');window.DEEN_QURAN_PATHS?.home?.()})],
+ ['arabic path',pg=>pg.evaluate(()=>{navigate('leagueScreen');window.DEEN_QURAN_PATHS?.enterArabic?.()})],
+ ['surah path',pg=>pg.evaluate(()=>{navigate('leagueScreen');window.DEEN_QURAN_PATHS?.openSurahs?.()})],
+ ['quran progress',pg=>pg.evaluate(()=>{navigate('leagueScreen');window.DEEN_QURAN_PATH?.progress?.()})],
+ ['companion room',pg=>pg.evaluate(()=>window.DEEN_COMPANIONS?.open?.())],
  ['profile',pg=>pg.evaluate(()=>navigate('profileScreen'))],
  ['streak sheet',pg=>pg.evaluate(()=>streakPanel())],
  ['store sheet',pg=>pg.evaluate(()=>storePanel())],
@@ -32,7 +36,7 @@ async function leaks(pg){
    while(w.nextNode()){const n=w.currentNode,t=n.data.trim();
     if(!t||t.length<3||seen.has(t))continue;
     const el=n.parentElement;if(!el||el.closest('script,style,[lang="ar"][data-quran],.quran-text,.arabic'))continue;
-    const st=getComputedStyle(el);if(st.display==='none'||st.visibility==='hidden')continue;
+    const st=getComputedStyle(el);if(st.display==='none'||st.visibility==='hidden'||!el.getClientRects().length)continue;
     if((re1.test(t)||re2.test(t))&&!allow.test(t)){seen.add(t);out.push(t.slice(0,120))}}
   }
   return out;
