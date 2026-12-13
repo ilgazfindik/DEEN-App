@@ -244,10 +244,11 @@
   ctx=new A();gain=ctx.createGain();gain.gain.value=0;gain.connect(ctx.destination);return ctx;
  }
  async function begin(){
-  if(started||auto||!wanted())return;started=true;
+  if(started||src||auto||!wanted())return;started=true;
   const c=ensure();if(!c){started=false;return}
-  try{if(c.state==='suspended')await c.resume()}catch(_){}
+  try{if(c.state==='suspended')c.resume()}catch(_){}
   const b=await load();if(!b){started=false;return}
+  if(src)return;
   // Encoders pad the start (AAC priming, MP3 delay): the loop starts at the first real sample.
   const d=b.getChannelData(0);let lead=0;const lim=Math.min(d.length,Math.floor(b.sampleRate*.12));while(lead<lim&&Math.abs(d[lead])<1e-4)lead++;
   const ls=lead/b.sampleRate,le=Math.min(b.duration,ls+LOOP_LEN);
@@ -262,8 +263,20 @@
   else if(v>0&&ctx.state==='suspended')ctx.resume().catch(()=>{});
  }
  function set(on){const s=app();if(!s)return;s.settings=s.settings||{};s.settings.music=!!on;try{saveState()}catch(_){}if(on)begin().then(tick);else tick()}
- // The first touch unlocks audio on iOS; the music starts there if it is on.
- for(const ev of ['pointerdown','keydown','touchend'])document.addEventListener(ev,()=>{if(!started)begin()},{capture:true,passive:true});
+ // iOS only lets audio start inside a finished touch (touchend / click), not on touchstart or pointerdown.
+ // Every such touch makes sure the context is running and the loop has started; a failed first try is retried.
+ function unlock(){
+  if(auto||!wanted())return;
+  const c=ensure();if(!c)return;
+  try{if(navigator.audioSession&&navigator.audioSession.type!=='ambient')navigator.audioSession.type='ambient'}catch(_){}
+  if(c.state!=='running'){
+   try{c.resume()}catch(_){}
+   // A silent one-sample buffer played inside the touch wakes WebKit's audio output.
+   try{const b=c.createBuffer(1,1,22050),s=c.createBufferSource();s.buffer=b;s.connect(c.destination);s.start(0)}catch(_){}
+  }
+  if(!src){started=false;begin()}else{target=-1;tick()}
+ }
+ for(const ev of ['touchend','click','keydown'])document.addEventListener(ev,unlock,{capture:true,passive:true});
  document.addEventListener('visibilitychange',tick);
  document.addEventListener('play',()=>setTimeout(tick,30),true);
  for(const ev of ['pause','ended'])document.addEventListener(ev,()=>setTimeout(tick,60),true);
@@ -282,5 +295,5 @@
  }
  const watch=()=>{const sh=document.getElementById('v5Sheet');if(!sh)return setTimeout(watch,400);new MutationObserver(()=>{try{addSwitch()}catch(_){}}).observe(sh,{childList:true,subtree:true})};
  watch();
- window.DEEN_MUSIC=Object.freeze({version:'music-1',start:begin,set,level,state:()=>({started,ctx:ctx&&ctx.state,gain:gain?+gain.gain.value.toFixed(3):0,target,loaded:!!buf,wanted:wanted()})});
+ window.DEEN_MUSIC=Object.freeze({version:'music-1',start:begin,set,level,state:()=>({started,playing:!!src,ctx:ctx&&ctx.state,gain:gain?+gain.gain.value.toFixed(3):0,target,loaded:!!buf,wanted:wanted()})});
 })();
