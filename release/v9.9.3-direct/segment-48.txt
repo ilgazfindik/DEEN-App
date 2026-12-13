@@ -1,3 +1,10 @@
+    lastResultBadges=[];
+    clearResultArt();
+  },true);
+  document.addEventListener('deen:section-result',()=>{
+    const ids=diff(sectionBefore);
+    sectionBefore=null;
+    if(ids.length)requestAnimationFrame(()=>renderResultBadge(ids));
   },true);
 
   function audit(){
@@ -1010,8 +1017,3 @@ window.DEEN_DOM_WATCH={on,count:()=>fns.length};
         step('4','Hatırla','Kelimeler ve parçalar aşamalı olarak gizlenir.')+
         step('5','Ezberden tamamla','Başlangıç ipucundan sonra devamını zihninden getir.')+
       '</div>'+
-      '<div class="deen-quran-pending">İçerik paketi henüz doğrulama aşamasında. Öğrenme motoru hazır; ayet/meal/ses bağlandığında bu adımlar aktif olacak.</div>'
-    );
-  }
-  function step(n,title,desc){
-    return '<div class="deen-quran-step"><i>'+n+'</i><span><b>'+title+'</b><small>'+desc+'</small></span></div>';

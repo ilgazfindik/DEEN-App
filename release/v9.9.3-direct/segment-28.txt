@@ -1,4 +1,3 @@
-    if(prev){
      const noTwoBack=candidates.filter(x=>x.type!==prev.type);
      if(noTwoBack.length)candidates=noTwoBack;
     }

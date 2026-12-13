@@ -36,9 +36,9 @@ Son güncelleme: 13 Aralık 2026 (teknik işler turu sonrası)
 - Öğren sekmesine dönüşte yol değişmediyse yeniden çizilmiyor.
 - Erişilebilirlik: ders ekranı açıkken alttaki ekranlar erişilemez (inert), ders "dialog" olarak duyuruluyor; özel pencerelerde Tab odağı içeride kalıyor.
 - Yazı tipleri uygulamanın içinde (Google Fonts isteği yok).
+- "Ünite Challenge" Türkçe ekranda "Ünite Meydan Okuması" olarak gösteriliyor (kaynak anahtar aynı kaldı).
 
 Kalanlar:
-- "Ünite Challenge" Türkçe başlığı (çeviri anahtarı olduğu için 4 dilin sözlükleriyle birlikte değiştirilmeli).
 - Büyük yazı boyutunda taşma kontrolü (cihazda).
 
 ## Arka plan müziği (geçici)

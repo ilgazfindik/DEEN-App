@@ -1,3 +1,11 @@
+    );
+    document.documentElement.dataset.deenQuranLibrary='v10919';
+    try{window.DEEN_ARABIC_UI?.localize?.(document.getElementById('v5Sheet'))}catch(_){}
+    return true;
+  }
+
+  window.DEEN_QURAN=window.DEEN_QURAN||{};
+  window.DEEN_QURAN.surahList=render;
   window.DEEN_QURAN.libraryRows=rows;
   window.DEEN_QURAN.checkLibrary=()=>{
     const r=rows();
@@ -1060,7 +1068,3 @@
     const totalWrong=rows.reduce((s,x)=>s+x.wrong,0);
     return '<div class="deen-mem-session">'+
       '<div class="deen-mem-head">'+
-        '<span><b>İhlâs Ezber Motoru</b><small>Ayet '+session.ayah+' / 4 · '+esc(LEVELS[session.targetLevel].title)+'</small></span>'+
-        '<span class="deen-mem-badge">'+mastered+'/4 SAĞLAM</span>'+
-      '</div>'+
-      '<div class="deen-mem-levels">'+levelBars(session.targetLevel)+'</div>'+

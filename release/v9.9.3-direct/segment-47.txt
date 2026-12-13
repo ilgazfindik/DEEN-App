@@ -1,3 +1,8 @@
+/* Main-screen-only polish.
+   Typography freeze, lesson engine, onboarding, profile and mascots stay untouched. */
+#learnScreen .restored-learn{
+  background:
+    radial-gradient(circle at 50% 13%,rgba(49,239,207,.050),transparent 30%),
     radial-gradient(circle at 82% 68%,rgba(217,188,121,.018),transparent 21%),
     linear-gradient(180deg,#031611 0%,#02120e 52%,#010b08 100%)!important;
 }
@@ -1307,10 +1312,3 @@ window.DEEN_REWARD_BADGE_ART={
 
   document.addEventListener('deen:section-result-before',()=>{
     sectionBefore=snapshot();
-    lastResultBadges=[];
-    clearResultArt();
-  },true);
-  document.addEventListener('deen:section-result',()=>{
-    const ids=diff(sectionBefore);
-    sectionBefore=null;
-    if(ids.length)requestAnimationFrame(()=>renderResultBadge(ids));
