@@ -5,6 +5,8 @@ A pixel is cleaned when it is light, lies within 8px (16px for hd/) of the trans
 around it are mostly not light (so white robes, cheeks and feathers are kept). It takes the colour of the nearest
 solid, non-light pixel. Usage: python3 scripts/clean-companion-specks.py [--write|--check] FILE ...
 """
+import sys
+import numpy as np
 from PIL import Image
 from scipy import ndimage
 def fix(p,write,scale=1):
