@@ -41,6 +41,5 @@ Son güncelleme: 13 Aralık 2026 (teknik işler turu sonrası)
 Kalanlar:
 - Büyük yazı boyutunda taşma kontrolü (cihazda).
 
-## Arka plan müziği (geçici)
-- Şu an Gemini (Lyria) ile üretilmiş "Morning in the Valley" geçici olarak çalıyor (`assets/audio/music-loop.m4a` / `.mp3`).
-- Yayından önce: Gemini şartlarında ticari kullanım iznini kontrol et, ya da kendi yaptığın / lisanslı bir müzikle değiştir. Değiştirmek için iki dosyayı ve `assets/design/sound.js` içindeki `LOOP_LEN` değerini güncellemek yeterli.
+## Arka plan müziği
+- "Morning in the Valley" (`assets/audio/music-loop.m4a` / `.mp3`) çalıyor; lisans konusu kullanıcı tarafından halledildi. Değiştirmek için iki dosyayı ve `assets/design/sound.js` içindeki `LOOP_LEN` değerini güncellemek yeterli.
