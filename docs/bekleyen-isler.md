@@ -4,7 +4,7 @@ Son güncelleme: 13 Aralık 2026 (teknik işler turu sonrası)
 
 ## Senin yapman gerekenler
 - Supabase panelinde Authentication → Policies altından sızdırılmış şifre korumasını (leaked password protection) aç.
-- 22 kıyafet görselini `claude/festive-feynman-2q27ww` dalına yükle: 15 kaplumbağa, 5 kurt (robe_brown_tasbih, robe_white_crescent, thobe_mosque_scarf, robe_green_vest_dark, cloak_green), baykuş robe_black_gold, kartal robe_navy_crescent.
+- 2 kıyafet görseli kaldı: baykuş robe_black_gold (siyah-altın cübbe) ve kartal robe_navy_crescent (lacivert hilalli cübbe). 14 Aralık'ta gelen 22 görselin 20'si eklendi; bu ikisinin yerine kurt için iki görsel gelmişti (lacivert hilalli cübbe, kahverengi yelekli takkesiz cübbe), kurdun bunları zaten netleştirilmiş olduğu için kullanılmadı.
 - 13 eksik Arapça harf sesi ve 2 dinleme dersinin ses kayıtları.
 
 ## Ürün kararı gerekenler
