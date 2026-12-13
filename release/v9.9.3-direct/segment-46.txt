@@ -746,7 +746,7 @@ html:lang(ko) *{
     const tr=()=>/^tr/.test(document.documentElement.lang||'tr'),rtl=()=>document.documentElement.dir==='rtl',on=()=>rtl()||tr();
     const fix=n=>{const d=n.data;let v=d;
       if(tr()&&v.indexOf('Challenge')>=0)v=v.replace(/Ünite Challenge/g,'Ünite Meydan Okuması');
-      if(rtl()&&v.indexOf('/')>=0){RE.lastIndex=0;v=v.replace(RE,(m,p,c)=>p+'\u2066'+c+'\u2069')}
+      if(rtl()&&v.indexOf('/')>=0&&!/[A-Za-zÇĞİÖŞÜçğıöşü]{2}/.test(v)){RE.lastIndex=0;v=v.replace(RE,(m,p,c)=>p+'\u2066'+c+'\u2069')}
       if(v!==d)n.data=v};
     const walk=root=>{if(!root)return;if(root.nodeType===3){fix(root);return}if(root.nodeType!==1||/^(SCRIPT|STYLE|TEXTAREA|INPUT)$/.test(root.nodeName))return;const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);while(w.nextNode())fix(w.currentNode)};
     let queue=new Set(),raf=0;
