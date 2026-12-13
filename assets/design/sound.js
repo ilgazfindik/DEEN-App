@@ -196,7 +196,7 @@
   }).observe(lesson,{subtree:true,attributes:true,attributeFilter:['class'],attributeOldValue:true});
  };
  watchMatches();
- window.DEEN_DS_SOUND=Object.freeze({version:'ds-sound-1',play,kinds:Object.keys(SOUNDS)});
+ window.DEEN_DS_SOUND=Object.freeze({version:'ds-sound-1',play,kinds:Object.keys(SOUNDS),context:()=>{try{return ensure()}catch(_){return null}}});
 })();
 
 /* Background music: one seamless loop, quiet under everything else.
@@ -214,13 +214,13 @@
  const auto=(()=>{try{return navigator.webdriver===true&&localStorage.getItem('deen_music_test')!=='1'}catch(_){return false}})();
  const app=()=>{try{return state}catch(_){return null}};
  const wanted=()=>{const s=app();return !!s&&!!s.settings&&s.settings.music!==false};
- let ctx=null,gain=null,src=null,buf=null,loading=null,started=false,target=-1;
+ let ctx=null,gain=null,src=null,buf=null,loading=null,started=false,target=-1,el=null,err='',shared=false;
  const vis=el=>!!el&&el.getClientRects().length>0&&getComputedStyle(el).visibility!=='hidden';
  function quranOpen(){return !!document.getElementById('leagueScreen')?.classList.contains('active')}
  function lessonOpen(){const l=document.getElementById('lesson');return !!l&&(l.classList.contains('active')||vis(l))}
  function otherAudio(){
   try{if(window.speechSynthesis&&speechSynthesis.speaking)return true}catch(_){}
-  for(const m of document.querySelectorAll('audio,video'))if(!m.paused&&!m.ended&&!m.muted&&m.volume>0)return true;
+  for(const m of document.querySelectorAll('audio,video'))if(m!==el&&!m.paused&&!m.ended&&!m.muted&&m.volume>0)return true;
   return false;
  }
  function level(){
@@ -231,24 +231,33 @@
   if(buf)return buf;if(loading)return loading;
   loading=(async()=>{
    for(const f of ['assets/audio/music-loop.m4a','assets/audio/music-loop.mp3']){
-    try{const r=await fetch(f);if(!r.ok)continue;const ab=await r.arrayBuffer();buf=await new Promise((ok,no)=>ctx.decodeAudioData(ab,ok,no));if(buf)return buf}catch(_){}
+    try{const r=await fetch(f);if(!r.ok){err='fetch '+r.status;continue}const ab=await r.arrayBuffer();buf=await new Promise((ok,no)=>ctx.decodeAudioData(ab,ok,no));if(buf)return buf}catch(e){err='decode '+(e&&(e.name||e.message)||e)}
    }
    return null;
   })();
   return loading;
  }
  function ensure(){
-  if(ctx)return ctx;let A=window.AudioContext||window.webkitAudioContext;if(!A)return null;
-  // The sound layer above mutes every later AudioContext class; the music needs the real one.
-  if(A.__dsMuted)A=Object.getPrototypeOf(A);
-  ctx=new A();gain=ctx.createGain();gain.gain.value=0;gain.connect(ctx.destination);return ctx;
+  if(ctx)return ctx;
+  // Share the interface sounds' context: it is the one iOS already lets play. A second context is only a fallback.
+  try{const c=window.DEEN_DS_SOUND&&window.DEEN_DS_SOUND.context&&window.DEEN_DS_SOUND.context();if(c){ctx=c;shared=true}}catch(_){}
+  if(!ctx){let A=window.AudioContext||window.webkitAudioContext;if(!A){err='no AudioContext';return null}
+   // The sound layer above mutes every later AudioContext class; the music needs the real one.
+   if(A.__dsMuted)A=Object.getPrototypeOf(A);
+   try{ctx=new A()}catch(e){err='ctx '+(e&&e.name);return null}}
+  gain=ctx.createGain();gain.gain.value=0;gain.connect(ctx.destination);return ctx;
  }
  async function begin(){
   if(started||src||auto||!wanted())return;started=true;
   const c=ensure();if(!c){started=false;return}
   try{if(c.state==='suspended')c.resume()}catch(_){}
-  const b=await load();if(!b){started=false;return}
+  const b=await load();
   if(src)return;
+  if(!b){
+   // Decoding failed: stream the file through an <audio> element into the same gain node.
+   try{if(!el){el=new Audio('assets/audio/music-loop.mp3');el.loop=true;el.preload='auto';el.setAttribute('playsinline','');c.createMediaElementSource(el).connect(gain)}
+    await el.play();src=el;target=-1;tick();return}catch(e){err+=' · audio '+(e&&e.name);started=false;return}
+  }
   // Encoders pad the start (AAC priming, MP3 delay): the loop starts at the first real sample.
   const d=b.getChannelData(0);let lead=0;const lim=Math.min(d.length,Math.floor(b.sampleRate*.12));while(lead<lim&&Math.abs(d[lead])<1e-4)lead++;
   const ls=lead/b.sampleRate,le=Math.min(b.duration,ls+LOOP_LEN);
@@ -268,12 +277,12 @@
  function unlock(){
   if(auto||!wanted())return;
   const c=ensure();if(!c)return;
-  try{if(navigator.audioSession&&navigator.audioSession.type!=='ambient')navigator.audioSession.type='ambient'}catch(_){}
   if(c.state!=='running'){
    try{c.resume()}catch(_){}
    // A silent one-sample buffer played inside the touch wakes WebKit's audio output.
    try{const b=c.createBuffer(1,1,22050),s=c.createBufferSource();s.buffer=b;s.connect(c.destination);s.start(0)}catch(_){}
   }
+  if(el&&src===el&&el.paused)el.play().catch(()=>{});
   if(!src){started=false;begin()}else{target=-1;tick()}
  }
  for(const ev of ['touchend','click','keydown'])document.addEventListener(ev,unlock,{capture:true,passive:true});
@@ -295,5 +304,5 @@
  }
  const watch=()=>{const sh=document.getElementById('v5Sheet');if(!sh)return setTimeout(watch,400);new MutationObserver(()=>{try{addSwitch()}catch(_){}}).observe(sh,{childList:true,subtree:true})};
  watch();
- window.DEEN_MUSIC=Object.freeze({version:'music-1',start:begin,set,level,state:()=>({started,playing:!!src,ctx:ctx&&ctx.state,gain:gain?+gain.gain.value.toFixed(3):0,target,loaded:!!buf,wanted:wanted()})});
+ window.DEEN_MUSIC=Object.freeze({version:'music-1',start:begin,set,level,state:()=>({started,playing:!!src,shared,err,mode:src?(src===el?'audio':'webaudio'):'',ctx:ctx&&ctx.state,gain:gain?+gain.gain.value.toFixed(3):0,target,loaded:!!buf,wanted:wanted()})});
 })();

@@ -181,7 +181,7 @@
   else if(b.dataset.adm2==='units')setUnits(!unitsOn());
   else if(b.dataset.adm2==='premoff')setPremOff(!premOff());
   else if(b.dataset.adm2==='perf')setPerf(!perfOn());
-  else if(b.dataset.adm2==='music'){try{window.DEEN_MUSIC&&window.DEEN_MUSIC.start()}catch(_){}setTimeout(()=>{let m={};try{m=window.DEEN_MUSIC?window.DEEN_MUSIC.state():{}}catch(_){}const msg='Müzik · açık:'+(m.wanted?'evet':'hayır')+' · yüklendi:'+(m.loaded?'evet':'hayır')+' · çalıyor:'+(m.playing?'evet':'hayır')+' · ses motoru:'+(m.ctx||'-')+' · seviye:'+(m.gain??'-');try{toast(msg)}catch(_){alert(msg)}},1500)}else if(b.dataset.adm2==='tour'){document.querySelectorAll('dialog[open]').forEach(d=>{try{d.close()}catch(_){}});try{closeSheet()}catch(_){}go('learn');setTimeout(()=>window.DEEN_TOUR&&window.DEEN_TOUR.start(),400)}
+  else if(b.dataset.adm2==='music'){try{window.DEEN_MUSIC&&window.DEEN_MUSIC.start()}catch(_){}setTimeout(()=>{let m={};try{m=window.DEEN_MUSIC?window.DEEN_MUSIC.state():{}}catch(_){}const msg='Müzik · açık:'+(m.wanted?'evet':'hayır')+' · yüklendi:'+(m.loaded?'evet':'hayır')+' · çalıyor:'+(m.playing?'evet':'hayır')+' · ses motoru:'+(m.ctx||'-')+' · seviye:'+(m.gain??'-')+' · yol:'+(m.mode||'-')+(m.shared?' (ortak)':'')+(m.err?' · hata:'+m.err:'');alert(msg)},2000)}else if(b.dataset.adm2==='tour'){document.querySelectorAll('dialog[open]').forEach(d=>{try{d.close()}catch(_){}});try{closeSheet()}catch(_){}go('learn');setTimeout(()=>window.DEEN_TOUR&&window.DEEN_TOUR.start(),400)}
   else if(b.dataset.adm2==='manage'){try{window.DEEN_SUBSCRIBE?.manage?.()}catch(_){}}
  },true);
  // The panel draws itself again after most actions; put the section back each time.
