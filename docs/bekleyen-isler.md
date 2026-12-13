@@ -3,7 +3,7 @@
 Son güncelleme: 13 Aralık 2026 (teknik işler turu sonrası)
 
 ## Senin yapman gerekenler
-- Supabase panelinde Authentication → Policies altından sızdırılmış şifre korumasını (leaked password protection) aç.
+- **Supabase şifre ayarları (senin yapacağın, ücretsiz):** Authentication → Sign In / Providers → Email: Minimum password length 8, Password requirements en az "harf ve rakam", Confirm email açık. (Sızdırılmış şifre kontrolü Supabase Pro istediği için uygulamanın içine eklendi: kayıt ve şifre yenilemede Have I Been Pwned ile kontrol ediliyor.)
 - 2 kıyafet görseli kaldı: baykuş robe_black_gold (siyah-altın cübbe) ve kartal robe_navy_crescent (lacivert hilalli cübbe). 14 Aralık'ta gelen 22 görselin 20'si eklendi; bu ikisinin yerine kurt için iki görsel gelmişti (lacivert hilalli cübbe, kahverengi yelekli takkesiz cübbe), kurdun bunları zaten netleştirilmiş olduğu için kullanılmadı.
 - 13 eksik Arapça harf sesi ve 2 dinleme dersinin ses kayıtları.
 
