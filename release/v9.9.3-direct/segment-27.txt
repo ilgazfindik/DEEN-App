@@ -1,13 +1,3 @@
-  // v8.9.0 is the newer session planner. Keep v8.7.3 as a fallback/public planner only.
-  if(typeof window.DEEN_TODDLER_DOPAMINE_ENGINE?.prepareSession==='function')return false;
-  return prepareSession();
- }
- function install(){
-  const o=orch();if(!o)return false;o.plan=balancedPlan;
-  if(!lifecycleInstalled){
-   document.addEventListener('deen:question-rendering',onQuestionRendering);
-   lifecycleInstalled=true;
-  }
   document.documentElement.dataset.deenFlowBalance='ready';return true;
  }
  function audit(){
@@ -728,3 +718,15 @@
 
     // KURAL 2: 2 adım önceki tipten kaçın
     if(prev){
+     const noTwoBack=candidates.filter(x=>x.type!==prev.type);
+     if(noTwoBack.length)candidates=noTwoBack;
+    }
+
+    // KURAL 3: Aynı aileden kaçın (eğer alternatif varsa)
+    if(last){
+     const noSameFamily=candidates.filter(x=>x.family!==last.family||x.family==='other');
+     if(noSameFamily.length)candidates=noSameFamily;
+    }
+
+    // KURAL 4: Son 5 soruda kullanılan tiplerden kaçın
+    if(recentTypes.length>=3){

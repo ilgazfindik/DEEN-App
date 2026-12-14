@@ -1,4 +1,3 @@
-    if(!stageId) return;
     ['.stage-node[data-stage="'+stageId+'"]','.stage-card[data-stage="'+stageId+'"]'].forEach(sel=>{
       const el=document.querySelector(sel); if(!el) return;
       const cls=mode==='next'?'gf-stage-next':'gf-stage-complete';
