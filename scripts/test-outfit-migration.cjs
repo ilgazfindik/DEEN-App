@@ -45,10 +45,12 @@ for(const it of cat.items)assert.deepEqual(Object.keys(it.art).sort(),[...A].sor
  // Once only: a later outfit with an old id is not touched again.
  await page.evaluate(()=>{state.companionMeta.items.push('ot_jacket_1');window.DEEN_OUTFIT_MIGRATE(state.companionMeta)});
  assert.ok(await page.evaluate(()=>state.companionMeta.items.includes('ot_jacket_1')),'migration runs once');
- // The shop lists the new outfits for the owl, with their rarity.
+ // Outfits are not sold in the shop; the catalogue still has the new outfits for the owl.
  await page.evaluate(()=>navigate('marketScreen'));await page.waitForTimeout(1500);
  const shop=await page.evaluate(()=>document.querySelector('#marketScreen').innerHTML);
- for(const id of ['ot_robe_black_gold','ot_cloak_green','ot_robe_brown_tasbih'])assert.ok(shop.includes('owl/'+id+'.webp'),'shop shows '+id);
+ assert.ok(!/outfits\/owl\/ot_(?!thobe\.webp)/.test(shop),'outfits are not sold in the shop');
+ const owlIds=await page.evaluate(async()=>(await (await fetch('assets/companions/outfits.json')).json()).items.filter(o=>o.art&&o.art.owl).map(o=>o.id));
+ for(const id of ['ot_robe_black_gold','ot_cloak_green','ot_robe_brown_tasbih'])assert.ok(owlIds.includes(id),'catalogue has '+id);
  assert.ok(!/ot_jacket_1\.webp|ot_thobe_kufi_bow\.webp/.test(shop),'old outfits not in the shop');
  assert.ok(!/ot_robe_ramadan_lanterns|ot_eid_blue_vest/.test(shop),'seasonal outfits are not in the shop or chests');
  // Full-body outfits already hold the companion: no bare body is drawn under them (it showed at their edges).
