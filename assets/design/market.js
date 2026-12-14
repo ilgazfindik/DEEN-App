@@ -453,7 +453,7 @@
  }
  const weekLeft=()=>{const n=new Date(),m=new Date(n);m.setHours(0,0,0,0);m.setDate(m.getDate()+((8-m.getDay())%7||7));const h=Math.max(0,Math.floor((m-n)/36e5));return x().left(Math.floor(h/24),h%24)};
  // Pieces are shown on the player's own companion: the animal stands on a background, wears a frame, or holds the badge.
- const petBody=()=>'<img class="mk-cos-body" src="assets/companions/'+curAnimal()+'/'+curAnimal()+'_body.webp" alt="" loading="lazy" decoding="async">';
+ const petBody=()=>'<img class="mk-cos-body" src="assets/companions/outfits/'+curAnimal()+'/ot_thobe.webp" alt="" loading="lazy" decoding="async">';
  const cosArt=i=>i.kind==='bg'?'<span class="mk-cos mk-cos-bg" style="background:'+esc(i.css)+'">'+petBody()+'</span>':
   i.kind==='fr'?'<span class="mk-cos mk-cos-fr"><span class="mk-cos-ring" style="box-shadow:'+esc(i.css)+'"><img src="assets/companions/'+curAnimal()+'/'+curAnimal()+'_avatar.png" alt="" loading="lazy" decoding="async"></span></span>':
   '<span class="mk-cos mk-cos-ac">'+petBody()+'<span class="mk-cos-badge">'+i.icon+'</span></span>';
