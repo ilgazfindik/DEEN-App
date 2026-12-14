@@ -25,13 +25,14 @@ const LABEL={tr:'Market',en:'Shop',ar:'المتجر'};
   await tab.click();await page.waitForTimeout(1500);
   const info=await page.evaluate(()=>{const s=document.getElementById('marketScreen');return {active:s.classList.contains('active'),dir:s.getAttribute('dir'),
    deals:s.querySelectorAll('.mk-sec:nth-of-type(1) .mk-card').length,gift:s.querySelectorAll('.mk-gift').length,chests:[...s.querySelectorAll('.mk-chest')].map(c=>c.dataset.r),
-   animals:s.querySelectorAll('.mk-row .mk-card').length,outfits:s.querySelectorAll('.mk-pet,.mk-sale').length,priced:[...s.querySelectorAll('.mk-card')].filter(c=>!c.classList.contains('mk-gift')&&!c.closest('.mk-row')).length,guide:s.querySelectorAll('.mk-guide-row').length,
+   animals:s.querySelectorAll('.mk-row .mk-card').length,outfits:s.querySelectorAll('.mk-pet,.mk-sale:not(.mk-cosc .mk-sale)').length,priced:[...s.querySelectorAll('.mk-card')].filter(c=>!c.classList.contains('mk-gift')&&!c.closest('.mk-row')&&!c.classList.contains('mk-cosc')).length,show:s.querySelectorAll('.mk-show .mk-cosc').length,boosts:[...s.querySelectorAll('.mk-boost')].map(b=>b.dataset.boost).join(','),earn:s.querySelectorAll('.mk-earnrow').length,showOutfit:[...s.querySelectorAll('.mk-cosc')].filter(c=>/^ot_/.test(c.dataset.show)).length,guide:s.querySelectorAll('.mk-guide-row').length,
    balance:s.querySelector('.mk-bal b').textContent,overflow:document.documentElement.scrollWidth>innerWidth+1,
    brokenImgs:[...s.querySelectorAll('img')].filter(i=>i.complete&&i.naturalWidth===0).map(i=>i.getAttribute('src'))}});
   assert.equal(info.active,true,lang+': the market screen opens');assert.equal(info.dir,lang==='ar'?'rtl':'ltr',lang+': direction');
   assert.equal(info.deals,1,lang+': the daily gift only (no outfits for sale)');assert.equal(info.gift,1);
   assert.deepEqual(info.chests,['common','rare','epic','legendary'],lang+': four chests by rarity');
   assert.equal(info.animals,6,lang+': six companions');assert.equal(info.outfits,0,lang+': no outfit shop');assert.equal(info.priced,0,lang+': nothing but chests has a price');
+  assert.equal(info.show,3,lang+': three showcase pieces');assert.equal(info.showOutfit,0,lang+': no animal outfit in the showcase');assert.equal(info.boosts,'freeze,energy,xp',lang+': three boosts');assert.equal(info.earn,3,lang+': three pieces earned by learning');
   assert.equal(info.guide,4,lang+': rarity guide');assert.equal(info.balance,'245',lang+': Sparkles balance');
   assert.equal(info.overflow,false,lang+': no sideways scroll');assert.deepEqual(info.brokenImgs,[],lang+': every picture loads');
   // Preview of the legendary chest with its chances; buying is "soon" and spends nothing.

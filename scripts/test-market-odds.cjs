@@ -50,7 +50,7 @@ const server=http.createServer((req,res)=>{let p=path.join(root,decodeURICompone
  // 3. The shop shows the protection counters; the epic chest's preview shows its guarantee.
  await page.locator('nav.bottomnav .navbtn[data-screen="marketScreen"]').click();await page.waitForTimeout(1200);
  assert.equal(await page.locator('#marketScreen .mk-pity').count(),0,'no bad-luck counters in the shop');
- assert.equal(await page.evaluate(()=>[...document.querySelectorAll('#marketScreen .mk-card')].filter(c=>/◇|mk-sale/.test(c.innerHTML)&&!c.classList.contains('mk-gift')).length),0,'no outfits for sale');
+ assert.equal(await page.evaluate(()=>[...document.querySelectorAll('#marketScreen .mk-card')].filter(c=>/◇|mk-sale/.test(c.innerHTML)&&!c.classList.contains('mk-gift')&&!(c.classList.contains('mk-cosc')&&!/^ot_/.test(c.dataset.show||''))).length),0,'no outfits for sale');
  await page.locator('#marketScreen .mk-chest[data-r="epic"]').click();await page.waitForTimeout(700);
  assert.match(await page.locator('.mk-sheet .mk-guar').textContent(),/En az 1 Ender eşya garanti/);
  assert.equal(await page.locator('.mk-sheet .mk-odd b').first().textContent(),'%40');
