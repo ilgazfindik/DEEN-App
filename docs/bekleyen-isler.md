@@ -1,19 +1,19 @@
 # Bekleyen işler
 
-Son güncelleme: 13 Aralık 2026 (teknik işler turu sonrası)
+Son güncelleme: 14 Aralık 2026 (ürün kararları alındı)
 
 ## Senin yapman gerekenler
-- Supabase panelinde Authentication → Policies altından sızdırılmış şifre korumasını (leaked password protection) aç.
-- 2 kıyafet görseli kaldı: baykuş robe_black_gold (siyah-altın cübbe) ve kartal robe_navy_crescent (lacivert hilalli cübbe). 14 Aralık'ta gelen 22 görselin 20'si eklendi; bu ikisinin yerine kurt için iki görsel gelmişti (lacivert hilalli cübbe, kahverengi yelekli takkesiz cübbe), kurdun bunları zaten netleştirilmiş olduğu için kullanılmadı.
+- ~~Supabase şifre ayarları~~ yapıldı (14 Aralık). Sızdırılmış şifre kontrolü uygulamanın içinde.
 - 13 eksik Arapça harf sesi ve 2 dinleme dersinin ses kayıtları.
 
-## Ürün kararı gerekenler
-- Ders %70'in altında (hatta %0) bitse de tamamlandı sayılıyor, ödül veriliyor ve yol ilerliyor. Eşik uygulansın mı?
-- Ders ortasında uygulama kapanınca harcanan 3 enerji geri verilmiyor, ders baştan başlıyor.
-- Arapça ve sure dersleri XP ve seri vermiyor; oyuncuya söylenmiyor.
-- Ücretsiz "Hızlı tekrar" her seferinde +5 Pırıltı veriyor (günlük sınır 30).
-- Kıyafetler Market'te fiyatlı ve indirimli görünüyor ama satın alınamıyor ("YAKINDA").
-- Hayvanların açılma kuralı ekranlar arasında çelişiyor (Market: sandıktan; Hayvan Odası: seviyeyle).
+## Ürün kararları (14 Aralık) — yapıldı
+- [x] Ders geçme eşiği %50 (önce %70'ti ve yanlışlar düzeltilince her ders geçiyordu). Bölüm finalleri %80'de kaldı.
+- [x] Yarıda kalan derste harcanan enerji geri verilmez (karar: böyle kalsın).
+- [x] Arapça ve sure dersleri bitince XP (ilk seferde 20, tekrarda 5), seri ve günlük hedef sayılıyor.
+- [x] Tekrar dersleri (Hızlı tekrar dahil) günde ilk 3 kez Pırıltı veriyor; sonrası XP ve seri veriyor. Günlük üst sınır 30.
+- [x] Kıyafet satışı kapandı: Market'te kıyafet bölümü ve fiyatlı/indirimli günlük teklifler kalktı; günlük hediye ve sandıklar duruyor. Kıyafetler sandıklardan çıkıyor.
+- [x] Hayvanların açılma kuralı her yerde aynı: seviyeyle açılır, Ender ve üstü sandıklardan daha erken de çıkabilir.
+- [x] "Şanssızlık koruması" (8/30 sandık sayacı) kaldırıldı; sandıklar tamamen şansa bağlı. Nadir ve Efsanevi sandığın "en az 1 Ender/Nadir eşya" garantisi duruyor.
 
 ## Uzman kontrolü (içerik değiştirilmedi)
 - Kâfirûn, İnşirah ve Tîn surelerinde Diyanet meali "Elmalılı meali" diye gösteriliyor (lisans).
@@ -41,6 +41,5 @@ Son güncelleme: 13 Aralık 2026 (teknik işler turu sonrası)
 Kalanlar:
 - Büyük yazı boyutunda taşma kontrolü (cihazda).
 
-## Arka plan müziği (geçici)
-- Şu an Gemini (Lyria) ile üretilmiş "Morning in the Valley" geçici olarak çalıyor (`assets/audio/music-loop.m4a` / `.mp3`).
-- Yayından önce: Gemini şartlarında ticari kullanım iznini kontrol et, ya da kendi yaptığın / lisanslı bir müzikle değiştir. Değiştirmek için iki dosyayı ve `assets/design/sound.js` içindeki `LOOP_LEN` değerini güncellemek yeterli.
+## Arka plan müziği
+- "Morning in the Valley" (`assets/audio/music-loop.m4a` / `.mp3`) çalıyor; lisans konusu kullanıcı tarafından halledildi. Değiştirmek için iki dosyayı ve `assets/design/sound.js` içindeki `LOOP_LEN` değerini güncellemek yeterli.

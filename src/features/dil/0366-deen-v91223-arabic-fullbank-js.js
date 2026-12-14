@@ -794,7 +794,7 @@
   'Yolculuğa devam et':'واصل الرحلة',
   'Bu dersi başarıyla tamamladın. Öğrenme yolunda bir sonraki adıma geçebilirsin.':'أكملت هذا الدرس بنجاح. يمكنك الانتقال إلى الخطوة التالية في رحلة التعلّم.',
   'Bu dersi tekrar et':'أعد هذا الدرس',
-  'Yanlış yaptığın sorular tekrar sistemine eklendi. %70 ve üzeriyle geçtiğinde ilerleme açılır.':'أُضيفت الأسئلة التي أخطأت فيها إلى نظام المراجعة. يُفتح التقدم عند تحقيق 70٪ أو أكثر.',
+  'Yanlış yaptığın sorular tekrar sistemine eklendi. %50 ve üzeriyle geçtiğinde ilerleme açılır.':'أُضيفت الأسئلة التي أخطأت فيها إلى نظام المراجعة. يُفتح التقدم عند تحقيق 50٪ أو أكثر.',
   'Büyük ödül seremonisi hazır':'مراسم المكافأة الكبرى جاهزة',
   'Smart Review ile güçlendir':'عزّز بالمراجعة الذكية',
   'Devam ettiğinde final ödül sandığı ve yeni kısım geçişi açılacak.':'عند المتابعة سيفتح صندوق المكافأة النهائية والانتقال إلى القسم الجديد.',
@@ -978,14 +978,14 @@
   'Bir tur daha':'جولة أخرى',
   'Bu düğümün tüm mini dersleri tamamlandı.':'اكتملت جميع الدروس المصغّرة في هذه المحطة.',
   'Aynı aşama içinde bir sonraki mini derse geçebilirsin.':'يمكنك الانتقال إلى الدرس المصغّر التالي ضمن المرحلة نفسها.',
-  'Geçmek için %70 veya üzeri gerekiyor.':'يلزم تحقيق 70٪ أو أكثر للنجاح.',
+  'Geçmek için %50 veya üzeri gerekiyor.':'يلزم تحقيق 50٪ أو أكثر للنجاح.',
   'MİNİ DERSİ TEKRARLA':'أعد الدرس المصغّر',
   'ÜNİTE ÖDÜLÜNE GEÇ':'انتقل إلى مكافأة الوحدة',
   'Kusursuz ders':'درس مثالي',
   'Ders geçildi':'تم اجتياز الدرس',
   'Bu mini derste hepsini doğru yaptın.':'أجبت عن جميع أسئلة هذا الدرس المصغّر بشكل صحيح.',
   'Sonraki mini derse geçebilirsin.':'يمكنك الانتقال إلى الدرس المصغّر التالي.',
-  'Bu mini dersi %70 ve üzeri ile geçmen gerekiyor.':'يجب أن تحقق 70٪ أو أكثر لاجتياز هذا الدرس المصغّر.',
+  'Bu mini dersi %50 ve üzeri ile geçmen gerekiyor.':'يجب أن تحقق 50٪ أو أكثر لاجتياز هذا الدرس المصغّر.',
   'Sıradaki ders':'الدرس التالي',
   'Yeni ders açıldı':'تم فتح درس جديد',
   'Kusursuz ders ödülü hazır':'مكافأة الدرس المثالي جاهزة',
@@ -1067,7 +1067,7 @@
   'Harika! Bu aşamadaki tüm dersler tamamlandı. Sıradaki aşama şimdi açıldı.':'رائع! اكتملت جميع دروس هذه المرحلة، وفُتحت المرحلة التالية الآن.',
   'Çok iyi. Şimdi bu aşamadaki sonraki derse geçebilirsin.':'جيد جدًا. يمكنك الآن الانتقال إلى الدرس التالي في هذه المرحلة.',
   'Çok iyi. Şimdi bu aşamadaki son adıma geçebilirsin.':'جيد جدًا. يمكنك الآن الانتقال إلى الخطوة الأخيرة في هذه المرحلة.',
-  'Bu aşamayı açmak için bu dersi %70 veya üzeriyle tamamla.':'لإكمال هذه المرحلة، حقّق 70٪ أو أكثر في هذا الدرس.',
+  'Bu aşamayı açmak için bu dersi %50 veya üzeriyle tamamla.':'لإكمال هذه المرحلة، حقّق 50٪ أو أكثر في هذا الدرس.',
   'KUSURSUZ PEKİŞTİRME':'تعزيز مثالي',
   'Bilgini pekiştirdin.':'عزّزت معرفتك.',
   'KUSURSUZ DERS':'درس مثالي',
@@ -1075,7 +1075,7 @@
   'Birlikte pekiştirelim.':'لنعزّزها معًا.',
   'Pekiştirme tamamlandı.':'اكتمل التعزيز.',
   'Bilgin, küçük adımlarla güçleniyor.':'تزداد معرفتك رسوخًا بخطوات صغيرة.',
-  'Aşamayı tamamlamak için en az %70 gerekiyor.':'يلزم 70٪ على الأقل لإكمال المرحلة.',
+  'Aşamayı tamamlamak için en az %50 gerekiyor.':'يلزم 50٪ على الأقل لإكمال المرحلة.',
   'Temeller Ustalığı için ilerliyorsun.':'أنت تتقدّم نحو إتقان الأساسيات.',
   'Hızlı ilerleme':'تقدّم سريع',
   'Bilgini güçlendir':'عزّز معرفتك',
@@ -1361,7 +1361,7 @@
   "Challenge: Kapsayıcı Senaryo":"التحدّي: موقف شامل",
   "CEVABINI YAZ":"اكتب إجابتك",
   "Eksik kelimeyi yaz…":"اكتب الكلمة الناقصة…",
-  "Bu aşamayı açmak için bu dersi %70 veya üzeriyle tamamlaman gerekiyor.":"لفتح هذه المرحلة، يجب أن تُكمل هذا الدرس بنسبة 70٪ أو أكثر."
+  "Bu aşamayı açmak için bu dersi %50 veya üzeriyle tamamlaman gerekiyor.":"لفتح هذه المرحلة، يجب أن تُكمل هذا الدرس بنسبة 50٪ أو أكثر."
  };
  Object.assign(chromeMap,u04ChromeMap);
 

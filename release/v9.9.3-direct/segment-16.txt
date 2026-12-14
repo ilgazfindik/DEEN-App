@@ -1,4 +1,3 @@
-#resultView.v624-premium-result .result-grid{gap:8px;margin-top:4px}#resultView.v624-premium-result .result-grid>div{border-radius:15px;border:1px solid #294951;background:linear-gradient(180deg,#0b2932,#092129);padding:11px 6px}#resultView.v624-premium-result .result-grid strong{font-size:16px;color:#eef8f5}#resultView.v624-premium-result .result-grid span{font-size:8px;letter-spacing:.75px;color:#829da2}.v624-next-card{margin:12px 0 2px;padding:13px;border-radius:18px;border:1px solid rgba(114,226,209,.18);background:radial-gradient(circle at 86% 15%,rgba(94,231,211,.09),transparent 26%),linear-gradient(180deg,#0c2a33,#092129)}.v624-next-card.gold{border-color:rgba(240,213,132,.25);background:radial-gradient(circle at 86% 15%,rgba(240,213,132,.10),transparent 26%),linear-gradient(180deg,#2b2718,#0b2229)}.v624-next-kicker{font-size:9px;letter-spacing:.85px;color:#82a5aa;margin-bottom:4px}.v624-next-title{font-size:13px;color:#f0f8f6;font-weight:850}.v624-next-copy{font-size:10px;color:#9eb3b7;line-height:1.42;margin-top:4px}.v624-progress-line{height:8px;border-radius:999px;background:#17323a;border:1px solid #2b4b54;overflow:hidden;margin-top:9px}.v624-progress-line i{display:block;height:100%;border-radius:inherit;background:linear-gradient(90deg,#44dcc5,#9df1df);width:0}.v624-next-card.gold .v624-progress-line i{background:linear-gradient(90deg,#c99c3f,#f3db96)}#resultContinueBtn.v624-main-cta{margin-top:12px;background:linear-gradient(180deg,#47eed1,#1ec1ac);box-shadow:0 5px 0 #0d7f72;color:#032126;font-weight:950;letter-spacing:.35px}.v624-secondary-result{margin-top:8px;width:100%;height:40px;border-radius:13px;border:1px solid #2e4d55;background:#0b2831;color:#9db7ba;font-size:10px;font-weight:800;letter-spacing:.35px}
 </style>
 <script id="deen-v624-energy-result-script">
 (function(){
@@ -65,7 +64,7 @@
     else if(snapshot.completedNow){const n=nextStage(snapshot.stageId);title=n?`Sıradaki aşama · ${n.title}`:'Ünite kapısı hazır';copy='Bu aşamadaki tüm mini dersleri tamamladın. Yol üzerindeki bir sonraki düğüm açıldı.';progress=100}
     else if(passed&&snapshot.multi){const nextNo=Math.min(snapshot.lessonTotal,snapshot.lessonNo+1);title=snapshot.lessonNo<snapshot.lessonTotal?`Sonraki mini ders · ${LOOP[Math.min(4,nextNo-1)]}`:'Aşamayı tamamla';copy=`${snapshot.lessonTotal} derslik bu aşamada ${Math.max(snapshot.lessonNo,stageMeta(snapshot.stageId)?.completedLessons||0)}/${snapshot.lessonTotal} ilerlemedesin.`;progress=(Math.max(snapshot.lessonNo,stageMeta(snapshot.stageId)?.completedLessons||0)/snapshot.lessonTotal)*100}
     else if(passed){title='Yolculuğa devam et';copy='Bu dersi başarıyla tamamladın. Öğrenme yolunda bir sonraki adıma geçebilirsin.';progress=100}
-    else{title='Bu dersi tekrar et';copy='Yanlış yaptığın sorular tekrar sistemine eklendi. %70 ve üzeriyle geçtiğinde ilerleme açılır.';progress=pct}
+    else{title='Bu dersi tekrar et';copy='Yanlış yaptığın sorular tekrar sistemine eklendi. %50 ve üzeriyle geçtiğinde ilerleme açılır.';progress=pct}
     next.innerHTML=`<div class="v624-next-kicker">SIRADAKİ EN İYİ ADIM</div><div class="v624-next-title">${esc(title)}</div><div class="v624-next-copy">${esc(copy)}</div><div class="v624-progress-line"><i style="width:${Math.max(0,Math.min(100,progress))}%"></i></div>`;
     const extra=document.getElementById('v5ResultExtra');if(extra)extra.append(next);else document.getElementById('resultContinueBtn')?.before(next);
     const btn=document.getElementById('resultContinueBtn');if(btn){btn.classList.add('v624-main-cta');if(snapshot.final)btn.textContent=passed?'BÜYÜK ÖDÜLÜ TOPLA':'TEKRARA DÖN';else if(snapshot.completedNow)btn.textContent='YENİ AŞAMAYI AÇ';else if(passed&&snapshot.multi)btn.textContent=snapshot.lessonNo<snapshot.lessonTotal?'SONRAKİ MİNİ DERS':'AŞAMAYI TAMAMLA';else if(!passed)btn.textContent='DERSİ TEKRARLA'}
@@ -330,9 +329,9 @@
  window.preview=function(id){const d=String(id).includes('-M')?allDefs().find(x=>x.id===id):macroForLegacy(id);return d?previewMacro(d.id):oldPreview.apply(this,arguments)};
  function lessonProgress(){$('v630LessonProgress')?.remove(); if($('qStage')) $('qStage').textContent=session?.stage?.title||'DEEN'}
  document.addEventListener('deen:question-rendered',()=>{try{lessonProgress()}catch(e){}});
- function result(d,pct,earned,passed,completedNow){paintResult(pct,earned,false);$('resultTitle').textContent=completedNow?'AŞAMA TAMAMLANDI':passed?(pct===100?'KUSURSUZ MİNİ DERS':'Mini ders tamamlandı'):'Bir tur daha';$('resultSubtitle').textContent=completedNow?'Bu düğümün tüm mini dersleri tamamlandı.':passed?'Aynı aşama içinde bir sonraki mini derse geçebilirsin.':'Geçmek için %70 veya üzeri gerekiyor.';const ex=document.createElement('div');ex.id='v5ResultExtra';ex.className='v5-result-extra';const m=meta(d),next=nextMacro(d);ex.innerHTML=`<div class="v630-result-card"><div class="eyebrow">${d.role} · AŞAMA ${d.index+1}/5</div><div class="row"><b>${m.completedLessons}/${d.lessons} mini ders</b><span>${completedNow?(next?'Sıradaki: '+esc(next.title):'Ünite tamamlandı'):'Bu aşamada ilerliyorsun'}</span></div><div class="bar"><i style="width:${Math.round(m.completedLessons/d.lessons*100)}%"></i></div></div><div class="v5-row"><span>Günlük hedef</span><b>${Math.min(daily().lessons,state.dailyGoal)}/${state.dailyGoal}</b></div>${bar(daily().lessons/state.dailyGoal*100)}<p class="v5-muted">Aynı aşama tamamlanmadan sonraki düğüm açılmaz.</p>`;$('resultContinueBtn').before(ex);if(!passed){$('resultContinueBtn').textContent='MİNİ DERSİ TEKRARLA';$('resultContinueBtn').onclick=()=>startMacroStage(d.id,session.lessonNo)}else if(!completedNow){$('resultContinueBtn').textContent='SONRAKİ MİNİ DERS';$('resultContinueBtn').onclick=()=>startMacroStage(d.id,Math.min(d.lessons,session.lessonNo+1))}else{$('resultContinueBtn').textContent=next?'YENİ AŞAMAYI AÇ':'ÜNİTE ÖDÜLÜNE GEÇ';$('resultContinueBtn').onclick=continueJourney}}
+ function result(d,pct,earned,passed,completedNow){paintResult(pct,earned,false);$('resultTitle').textContent=completedNow?'AŞAMA TAMAMLANDI':passed?(pct===100?'KUSURSUZ MİNİ DERS':'Mini ders tamamlandı'):'Bir tur daha';$('resultSubtitle').textContent=completedNow?'Bu düğümün tüm mini dersleri tamamlandı.':passed?'Aynı aşama içinde bir sonraki mini derse geçebilirsin.':'Geçmek için %50 veya üzeri gerekiyor.';const ex=document.createElement('div');ex.id='v5ResultExtra';ex.className='v5-result-extra';const m=meta(d),next=nextMacro(d);ex.innerHTML=`<div class="v630-result-card"><div class="eyebrow">${d.role} · AŞAMA ${d.index+1}/5</div><div class="row"><b>${m.completedLessons}/${d.lessons} mini ders</b><span>${completedNow?(next?'Sıradaki: '+esc(next.title):'Ünite tamamlandı'):'Bu aşamada ilerliyorsun'}</span></div><div class="bar"><i style="width:${Math.round(m.completedLessons/d.lessons*100)}%"></i></div></div><div class="v5-row"><span>Günlük hedef</span><b>${Math.min(daily().lessons,state.dailyGoal)}/${state.dailyGoal}</b></div>${bar(daily().lessons/state.dailyGoal*100)}<p class="v5-muted">Aynı aşama tamamlanmadan sonraki düğüm açılmaz.</p>`;$('resultContinueBtn').before(ex);if(!passed){$('resultContinueBtn').textContent='MİNİ DERSİ TEKRARLA';$('resultContinueBtn').onclick=()=>startMacroStage(d.id,session.lessonNo)}else if(!completedNow){$('resultContinueBtn').textContent='SONRAKİ MİNİ DERS';$('resultContinueBtn').onclick=()=>startMacroStage(d.id,Math.min(d.lessons,session.lessonNo+1))}else{$('resultContinueBtn').textContent=next?'YENİ AŞAMAYI AÇ':'ÜNİTE ÖDÜLÜNE GEÇ';$('resultContinueBtn').onclick=continueJourney}}
  const oldShowResult=window.showResult;
- window.showResult=function(...args){if(!session?.macroStage)return oldShowResult.apply(this,args);if(session.committed)return;const s=session,d=s.macroDef,total=s.questions.length,pct=Math.round(s.correct/total*100),passed=pct>=70||s.reviewMastery===100,m=meta(d);m.lastPct=pct;m.lessonScores[String(s.lessonNo)]=pct;if(passed&&m.completedLessons<s.lessonNo)m.completedLessons=s.lessonNo;const completedNow=passed&&m.completedLessons>=d.lessons;if(completedNow)completeLegacy(d,macroScore(d));const originalId=s.stage.id;s.stage.id=d.legacyIds[0];const earned=commit(Math.max(8,Math.round(d.xp*(.48+.52*s.correct/total))));s.stage.id=originalId;const hist=state.history.at(-1);if(hist){hist.macroStage=d.id;hist.macroLesson=s.lessonNo}if(completedNow){const next=nextMacro(d);prepareStageCelebrations(s,pct,next?{id:next.id}:null,earned)}saveState();result(d,pct,earned,passed,completedNow)};
+ window.showResult=function(...args){if(!session?.macroStage)return oldShowResult.apply(this,args);if(session.committed)return;const s=session,d=s.macroDef,total=s.questions.length,pct=Math.round(s.correct/total*100),passed=pct>=50,m=meta(d);m.lastPct=pct;m.lessonScores[String(s.lessonNo)]=pct;if(passed&&m.completedLessons<s.lessonNo)m.completedLessons=s.lessonNo;const completedNow=passed&&m.completedLessons>=d.lessons;if(completedNow)completeLegacy(d,macroScore(d));const originalId=s.stage.id;s.stage.id=d.legacyIds[0];const earned=commit(Math.max(8,Math.round(d.xp*(.48+.52*s.correct/total))));s.stage.id=originalId;const hist=state.history.at(-1);if(hist){hist.macroStage=d.id;hist.macroLesson=s.lessonNo}if(completedNow){const next=nextMacro(d);prepareStageCelebrations(s,pct,next?{id:next.id}:null,earned)}saveState();result(d,pct,earned,passed,completedNow)};
  document.addEventListener('deen:lesson-finishing',()=>{$('v630LessonProgress')?.remove()});
  document.addEventListener('deen:lesson-finished',()=>{setTimeout(()=>{try{renderFiveStagePaths()}catch(e){}},80)});
  document.addEventListener('deen:ui-updating',()=>{try{syncFromLegacy()}catch(e){}});
@@ -435,3 +434,48 @@
   function dueReview(q){
     const r=state.reviewSchedule?.[q.id];
     return !!(r&&Number(r.nextReview||0)<=Date.now());
+  }
+  function weakness(q){
+    let w=0;
+    if(state.mistakes?.includes(q.id))w+=3;
+    const r=state.reviewSchedule?.[q.id];
+    if(r){
+      w+=Math.min(2,Number(r.wrongCount||0)*.6);
+      if(dueReview(q))w+=1.4;
+      const recent=Array.isArray(r.recent)?r.recent:[];
+      if(recent.length&&recent.slice(-3).some(x=>!x))w+=1;
+    }
+    return w;
+  }
+  function score(q,p,seen,conceptUsed){
+    let s=Math.random()*.18;
+    const ti=p.types.indexOf(q.activity_type);
+    if(ti>=0)s+=5-(ti*.28);
+    if(p.cog.includes(q.cognitive_level))s+=2.1;
+    const di=p.dif.indexOf(q.difficulty);
+    if(di>=0)s+=1.55-(di*.18);
+    if(!seen.has(q.id))s+=2.25; else s-=1.7;
+    if(q.concept_id&&!conceptUsed.has(q.concept_id))s+=1.35;
+    if(p.adaptive)s+=weakness(q)*1.25;
+    else if(weakness(q)>0)s+=.55;
+    return s;
+  }
+  function difficultyRank(q){
+    const d={easy:0,medium:1,hard:2}[q.difficulty]??1;
+    const c={recognition:0,recall:1,application:2}[q.cognitive_level]??1;
+    return d*2+c;
+  }
+  function orderQuestions(items,p){
+    const copy=[...items];
+    if(p.key==='error') return copy.sort((a,b)=>{
+      const ax=a.activity_type==='error_spotting'?0:a.activity_type==='scenario'?1:2;
+      const bx=b.activity_type==='error_spotting'?0:b.activity_type==='scenario'?1:2;
+      return ax-bx||difficultyRank(a)-difficultyRank(b);
+    });
+    if(p.challenge||p.key==='mastery_rehearsal'||p.key==='mixed_apply'){
+      // Accessible opening, harder ending.
+      return copy.sort((a,b)=>difficultyRank(a)-difficultyRank(b));
+    }
+    if(p.key==='active_recall'||p.key==='retrieve'||p.key==='listen_retrieve'){
+      return copy.sort((a,b)=>{
+        const ar=a.cognitive_level==='recall'?0:1,br=b.cognitive_level==='recall'?0:1;

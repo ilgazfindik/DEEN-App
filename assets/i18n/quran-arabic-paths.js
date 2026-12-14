@@ -2271,7 +2271,7 @@
    onAnswer:(id,ok)=>{if(ok&&!correctSeen){correctSeen=true;first10Record('correct')}if(id&&(PHRASE_LESSONS.includes(lesson)||PATTERN_LESSONS.includes(lesson)))recordReview(id,ok)},
    onDone:result=>{
     state.lessonIndex=index;state.v2Session=null;state.lessonMissed=(result.missedIds||[]).slice(0,20);state.complete=true;
-    saveCompleted();saveLessonOutcome();dailyMark('lesson',lesson.id);first10Record('finished');
+    try{window.DEEN_SIDE_REWARD&&DEEN_SIDE_REWARD('arabic',group().id)}catch(_){}saveCompleted();saveLessonOutcome();dailyMark('lesson',lesson.id);first10Record('finished');
    },
    // Back on the path, bring the next lesson into view (the path is redrawn first).
    onClose:()=>{show('arabic');setTimeout(()=>(root()?.querySelector('.dsq-cur')||root()?.querySelector('.deen-path-course-item:not(:disabled):not(.is-completed)'))?.scrollIntoView({block:'center',behavior:'instant'}),180)},
@@ -2301,14 +2301,14 @@
     state.question++;state.correct=false;state.v2Choice=null;state.v2Wrong=false;state.v2Checked=false;state.v2FirstMiss=null;v2ResetMode();show('lesson');
    }else{
     v2SavePractice();v2RecordRecent(state.v2Session);state.complete=true;
-    saveCompleted();saveLessonOutcome();dailyMark('lesson',group().id);first10Record('finished');show('complete');
+    try{window.DEEN_SIDE_REWARD&&DEEN_SIDE_REWARD('arabic',group().id)}catch(_){}saveCompleted();saveLessonOutcome();dailyMark('lesson',group().id);first10Record('finished');show('complete');
    }
    return;
   }
   if(state.question<groupLetters().length-1){
    state.question++;state.correct=false;state.feedback='';state.audioStatus='';state.selectedLetterId=null;state.pieces=[];state.listenHeard=false;state.listeningBusy=false;show('lesson');
   }else{
-   state.complete=true;saveCompleted();saveLessonOutcome();dailyMark('lesson',group().id);first10Record('finished');show('complete');
+   state.complete=true;try{window.DEEN_SIDE_REWARD&&DEEN_SIDE_REWARD('arabic',group().id)}catch(_){}saveCompleted();saveLessonOutcome();dailyMark('lesson',group().id);first10Record('finished');show('complete');
   }
  }
  function gradeAnswer(id){

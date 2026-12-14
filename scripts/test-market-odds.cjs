@@ -23,13 +23,13 @@ const server=http.createServer((req,res)=>{let p=path.join(root,decodeURICompone
   const realRandom=Math.random;let seed=0x9e3779b9;Math.random=()=>{seed|=0;seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
   const out={};const R=['common','rare','epic','legendary'];
   for(const c of DEEN_MARKET.chests){const n={common:0,rare:0,epic:0,legendary:0};let items=0,guarOk=true;
-   for(let k=0;k<20000;k++){state.marketMeta.pity={epic:0,legendary:0};const rw=DEEN_MARKET.roll(c).filter(x=>x.kind==='outfit');items+=rw.length;rw.forEach(x=>n[x.r]++);
+   for(let k=0;k<20000;k++){const rw=DEEN_MARKET.roll(c).filter(x=>x.kind==='outfit');items+=rw.length;rw.forEach(x=>n[x.r]++);
     if(c.guarantee&&!rw.some(x=>R.indexOf(x.r)>=R.indexOf(c.guarantee))&&rw.length===c.items)guarOk=false}
    out[c.r]={share:R.map(r=>+(n[r]/items*100).toFixed(2)),odds:c.odds,guarOk}}
-  state.marketMeta.pity={epic:7,legendary:0};const pe=DEEN_MARKET.roll(DEEN_MARKET.chests[0]).filter(x=>x.kind==='outfit').map(x=>x.r);
-  state.marketMeta.pity={epic:0,legendary:29};const pl=DEEN_MARKET.roll(DEEN_MARKET.chests[0]).filter(x=>x.kind==='outfit').map(x=>x.r);
-  state.marketMeta.pity={epic:0,legendary:0};Math.random=realRandom;
-  return {out,pe,pl,rule:DEEN_MARKET.pityRule}});
+  // No bad-luck counter: 2000 common chests in a row stay pure luck (a legendary about 1 in 1000 items, never forced).
+  state.marketMeta.pity={epic:99,legendary:99};let forced=0;for(let k=0;k<2000;k++){if(DEEN_MARKET.roll(DEEN_MARKET.chests[0]).some(x=>x.r==='legendary'))forced++}
+  Math.random=realRandom;
+  return {out,forced,noApi:!('pity' in DEEN_MARKET)&&!('pityRule' in DEEN_MARKET)}});
  for(const [r,v] of Object.entries(sim.out)){
   if(!v.guarOk)assert.fail(r+': guarantee broken');
   // Without a guarantee the shares match the published chances (within 0.6 points over 40k+ items).
@@ -39,25 +39,23 @@ const server=http.createServer((req,res)=>{let p=path.join(root,decodeURICompone
  // The legendary chest does not promise a legendary item: about 2% per item, about one chest in ten; it promises an epic one.
  assert.ok(sim.out.legendary.share[3]>1.5&&sim.out.legendary.share[3]<2.6,'legendary chest: about 2% legendary per item ('+sim.out.legendary.share[3]+'%)');
  assert.ok(sim.out.legendary.share[2]+sim.out.legendary.share[3]>=20,'legendary chest: an epic-or-better item in every chest');
- assert.ok(sim.pe.some(r=>r==='epic'||r==='legendary'),'bad-luck protection: epic after 7 empty chests '+sim.pe);
- assert.ok(sim.pl.includes('legendary'),'bad-luck protection: legendary after 29 '+sim.pl);
- assert.deepEqual(sim.rule,{epic:8,legendary:30});
+ assert.ok(sim.forced<20,'no bad-luck counter: legendaries stay rare from common chests ('+sim.forced+'/2000)');
+ assert.ok(sim.noApi,'no bad-luck counter in the market API');
  console.log('  ok chances',JSON.stringify(Object.fromEntries(Object.entries(sim.out).map(([k,v])=>[k,v.share]))));
  // 2. Every legendary outfit owned: a legendary roll stays legendary and turns into Sparkles.
  const dup=await page.evaluate(async()=>{const j=await (await fetch('assets/companions/outfits.json')).json();
-  const leg=j.items.filter(i=>i.cost>=170).map(i=>i.id);state.companionMeta=state.companionMeta||{};state.companionMeta.items=leg.slice();state.marketMeta.pity={epic:0,legendary:29};
-  const rw=DEEN_MARKET.roll({...DEEN_MARKET.chests[3],animal:0}).filter(x=>x.kind==='outfit'&&x.r==='legendary');state.companionMeta.items=[];state.marketMeta.pity={epic:0,legendary:0};return rw.map(x=>({fresh:x.fresh,dupe:x.dupe}))});
+  const leg=j.items.filter(i=>i.cost>=170).map(i=>i.id);state.companionMeta=state.companionMeta||{};state.companionMeta.items=leg.slice();
+  const rw=DEEN_MARKET.roll({...DEEN_MARKET.chests[3],odds:[0,0,0,100],animal:0}).filter(x=>x.kind==='outfit'&&x.r==='legendary');state.companionMeta.items=[];return rw.map(x=>({fresh:x.fresh,dupe:x.dupe}))});
  assert.ok(dup.length>=1&&dup.every(x=>x.fresh===false&&x.dupe===80),'owned legendary comes again as 80 Sparkles '+JSON.stringify(dup));
  // 3. The shop shows the protection counters; the epic chest's preview shows its guarantee.
  await page.locator('nav.bottomnav .navbtn[data-screen="marketScreen"]').click();await page.waitForTimeout(1200);
- const pity=await page.evaluate(()=>[...document.querySelectorAll('#marketScreen .mk-pity-row small')].map(e=>e.textContent));
- assert.deepEqual(pity,['8 sandık kaldı','30 sandık kaldı'],'protection counters');
+ assert.equal(await page.locator('#marketScreen .mk-pity').count(),0,'no bad-luck counters in the shop');
+ assert.equal(await page.evaluate(()=>[...document.querySelectorAll('#marketScreen .mk-card')].filter(c=>/◇|mk-sale/.test(c.innerHTML)&&!c.classList.contains('mk-gift')).length),0,'no outfits for sale');
  await page.locator('#marketScreen .mk-chest[data-r="epic"]').click();await page.waitForTimeout(700);
  assert.match(await page.locator('.mk-sheet .mk-guar').textContent(),/En az 1 Ender eşya garanti/);
  assert.equal(await page.locator('.mk-sheet .mk-odd b').first().textContent(),'%40');
  if(process.env.SHOT){await page.screenshot({path:process.env.SHOT+'-sheet.png'});}
  await page.locator('.mk-sheet-x').click();await page.waitForTimeout(400);
- if(process.env.SHOT){await page.evaluate(()=>{document.querySelector('#marketScreen .mk-pity').scrollIntoView({block:'center'})});await page.waitForTimeout(400);await page.screenshot({path:process.env.SHOT+'-pity.png'})}
  // 4. A real lesson finished without mistakes pays 5 Sparkles, shown on the result screen; older lessons are not paid.
  const c0=await page.evaluate(()=>state.currency);
  await page.locator('nav.bottomnav .navbtn[data-screen="learnScreen"]').click();await page.waitForTimeout(800);

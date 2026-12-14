@@ -122,7 +122,7 @@
       const nowCompleted = ctx.stageId ? state.completed.includes(ctx.stageId) : false;
       const completedNow = !ctx.wasCompleted && nowCompleted;
       const perfect = ctx.score===100;
-      const passed = ctx.score>=70;
+      const passed = ctx.score>=50;
       window.__deenV621LastResult = {stageId:ctx.stageId, completedNow, passed, perfect, nextStageId:completedNow?nextStageId(ctx.stageId):null, title:ctx.title};
       if(completedNow){
         rv.classList.add(perfect?'gf-perfect':'gf-pass');
@@ -136,7 +136,7 @@
         perfect ? sfxPerfect() : sfxCorrect();
       }else{
         rv.classList.add('gf-retry');
-        fxBanner('Bir tur daha', 'Bu mini dersi %70 ve üzeri ile geçmen gerekiyor.', 'bad');
+        fxBanner('Bir tur daha', 'Bu mini dersi %50 ve üzeri ile geçmen gerekiyor.', 'bad');
         fxBurst(document.getElementById('resultPct')||rv,'bad',10);
         sfxWrong();
       }

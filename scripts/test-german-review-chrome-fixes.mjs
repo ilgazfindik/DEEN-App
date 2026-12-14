@@ -11,7 +11,7 @@ const cases=[
  ['ÇALIŞMAYA DEVAM ET','WEITERLERNEN'],
  ['Ayet 1 / 7 · Son çalışma: Bugün','Vers 1 / 7 · Zuletzt geübt: Heute'],
  ['Ayet 2 / 7 · Son çalışma: Henüz çalışma yok','Vers 2 / 7 · Zuletzt geübt: Noch nicht gelernt'],
- ['Geçmek için %70 veya üzeri gerekiyor.','Zum Bestehen sind mindestens 70 % erforderlich.'],
+ ['Geçmek için %50 veya üzeri gerekiyor.','Zum Bestehen sind mindestens 50 % erforderlich.'],
  ['Bir adım daha — Kartal yanında.','Noch ein Schritt – dein Adler begleitet dich.'],
  ['Tekrar ettikçe güçlenir · Odak','Mit jeder Wiederholung wirst du besser · Fokus'],
  ['ÖĞREN · AŞAMA 1/5','LERNEN · ETAPPE 1/5'],

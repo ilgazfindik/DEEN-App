@@ -250,7 +250,7 @@
   const before=badgeList(overview()).filter(b=>b.on).map(b=>b.id);let last=null;
   return window.DEEN_ARABIC_CARDS.open({lessonIndex:null,items,lessonIds:l.ayahs.map(n=>sid+':'+n),steps:list,lang:code,ask:'mean',
    title:(s?.name||'')+' · '+l.title,subtitle:l.sub,tip:l.kind==='mem'?{title:t.memTip[0],text:t.memTip[1],examples:[]}:null,
-   onDone:result=>{last=result;markDone(l.id);record(sid,l,result)},
+   onDone:result=>{last=result;markDone(l.id);record(sid,l,result);try{window.DEEN_SIDE_REWARD&&DEEN_SIDE_REWARD('surah',l.id)}catch(_){}},
    onClose:()=>{remount();setTimeout(()=>document.querySelector('#leagueScreenBody .dsr-node.is-cur')?.scrollIntoView({block:'center',behavior:'instant'}),200);if(last)reward(sid,l,before)}});
  }
  const ICON={
