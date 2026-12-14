@@ -1,18 +1,19 @@
 # Bekleyen işler
 
-Son güncelleme: 13 Aralık 2026 (teknik işler turu sonrası)
+Son güncelleme: 14 Aralık 2026 (ürün kararları alındı)
 
 ## Senin yapman gerekenler
-- **Supabase şifre ayarları (senin yapacağın, ücretsiz):** Authentication → Sign In / Providers → Email: Minimum password length 8, Password requirements en az "harf ve rakam", Confirm email açık. (Sızdırılmış şifre kontrolü Supabase Pro istediği için uygulamanın içine eklendi: kayıt ve şifre yenilemede Have I Been Pwned ile kontrol ediliyor.)
+- ~~Supabase şifre ayarları~~ yapıldı (14 Aralık). Sızdırılmış şifre kontrolü uygulamanın içinde.
 - 13 eksik Arapça harf sesi ve 2 dinleme dersinin ses kayıtları.
 
-## Ürün kararı gerekenler
-- Ders %70'in altında (hatta %0) bitse de tamamlandı sayılıyor, ödül veriliyor ve yol ilerliyor. Eşik uygulansın mı?
-- Ders ortasında uygulama kapanınca harcanan 3 enerji geri verilmiyor, ders baştan başlıyor.
-- Arapça ve sure dersleri XP ve seri vermiyor; oyuncuya söylenmiyor.
-- Ücretsiz "Hızlı tekrar" her seferinde +5 Pırıltı veriyor (günlük sınır 30).
-- Kıyafetler Market'te fiyatlı ve indirimli görünüyor ama satın alınamıyor ("YAKINDA").
-- Hayvanların açılma kuralı ekranlar arasında çelişiyor (Market: sandıktan; Hayvan Odası: seviyeyle).
+## Ürün kararları (14 Aralık) — yapılacaklar
+- [ ] Ders geçme eşiği %50: altında biten ders tamamlanmış sayılmaz, ödül vermez, yol ilerlemez.
+- [x] Yarıda kalan derste harcanan enerji geri verilmez (karar: böyle kalsın).
+- [ ] Arapça ve sure dersleri kazanılınca XP ve seri versin.
+- [ ] "Hızlı tekrar" Pırıltısı oyunun mantığına göre düzenlensin (öneri: ilk 3 tekrar +5, günde en fazla 15; tekrar ödülü seri ve XP'den gelir).
+- [ ] Kıyafet satışı kapatılsın: Market'te fiyat, indirim ve "YAKINDA" kalksın (yerine ileride başka bir sistem düşünülecek).
+- [ ] Hayvanların açılma kuralı tek olsun ve her ekranda aynı yazsın.
+- [ ] Sandıklardaki "5 sandık sonra efsanevi" garanti sayacı tamamen kalksın; sandıklar tamamen şansa bağlı olsun.
 
 ## Uzman kontrolü (içerik değiştirilmedi)
 - Kâfirûn, İnşirah ve Tîn surelerinde Diyanet meali "Elmalılı meali" diye gösteriliyor (lisans).
