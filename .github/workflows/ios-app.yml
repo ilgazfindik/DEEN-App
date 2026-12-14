@@ -59,7 +59,8 @@ jobs:
   simulator-build:
     # An upload archives the app anyway, so it skips this extra Mac job (and its queue).
     if: ${{ !(github.event_name == 'workflow_dispatch' && inputs.upload) }}
-    runs-on: macos-latest
+    # Intel: Apple-silicon runners were often unavailable for hours (Dec 2026).
+    runs-on: macos-15-intel
     timeout-minutes: 40
     steps:
       - uses: actions/checkout@v5
