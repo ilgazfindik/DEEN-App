@@ -36,7 +36,10 @@
 
    const wanted=ASSETS[id];
    const existing=avatar.querySelector('.v1077-profile-mascot');
-   if(existing&&existing.dataset.animal===id&&existing.getAttribute('src')?.includes(wanted)){
+   // The wardrobe (companions.js) swaps this image for the dressed avatar and
+   // keeps the original in data-dcz-orig. Accept that, or the two keep
+   // rebuilding each other's image forever (Profile froze on iPhone).
+   if(existing&&existing.dataset.animal===id&&(existing.getAttribute('src')?.includes(wanted)||(existing.dataset.dczAv&&String(existing.dataset.dczOrig||'').includes(wanted)))){
      return true;
    }
 

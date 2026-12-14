@@ -1,3 +1,7 @@
+          '</button>'
+        ).join('')+
+      '</div>'+
+      '<div class="deen-quran-library-note">Arapça metin, meal ve ses kaynakları ayrı izlenir; uzman release onayı admin doğrulama hattında yönetilir.</div>'
     );
     document.documentElement.dataset.deenQuranLibrary='v10919';
     try{window.DEEN_ARABIC_UI?.localize?.(document.getElementById('v5Sheet'))}catch(_){}
@@ -1065,6 +1069,3 @@
     const rows=overview();
     const mastered=rows.filter(x=>x.level>=MAX_LEVEL&&x.solid).length;
     const totalCorrect=rows.reduce((s,x)=>s+x.correct,0);
-    const totalWrong=rows.reduce((s,x)=>s+x.wrong,0);
-    return '<div class="deen-mem-session">'+
-      '<div class="deen-mem-head">'+

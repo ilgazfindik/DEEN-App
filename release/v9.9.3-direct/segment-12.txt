@@ -636,3 +636,4 @@ window.DEEN_GAMEPLAY_FEEL_VERSION='5.2.0';
     if(!state.premium&&state.energy<cost){showEnergy();return}
     if(!state.premium)state.energy-=cost;
     const target=mode==='quick'?5:7;
+    const qs=V530.reviewCompose(p,target);

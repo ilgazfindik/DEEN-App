@@ -1,3 +1,6 @@
+    const totalWrong=rows.reduce((s,x)=>s+x.wrong,0);
+    return '<div class="deen-mem-session">'+
+      '<div class="deen-mem-head">'+
         '<span><b>İhlâs Ezber Motoru</b><small>Ayet '+session.ayah+' / 4 · '+esc(LEVELS[session.targetLevel].title)+'</small></span>'+
         '<span class="deen-mem-badge">'+mastered+'/4 SAĞLAM</span>'+
       '</div>'+
@@ -1123,5 +1126,3 @@
 .deen-srs-btn{
   min-height:44px;border-radius:13px;border:1px solid rgba(90,146,146,.2);
   background:#0a2931;color:#91afab;font:850 8.5px/1.2 var(--deen-font-ui,Inter,system-ui,sans-serif)
-}
-.deen-srs-btn.again{border-color:rgba(216,137,105,.22);background:rgba(112,58,41,.18);color:#e1a28a}

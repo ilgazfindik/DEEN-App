@@ -1,3 +1,14 @@
+      freeze:!!document.getElementById('deen-v1091-typography-freeze-css'),
+      observer:false
+    })
+  };
+})();
+</script>
+
+
+<!-- DEEN v10.9.2 — Luxury Neon Home V1 -->
+<style id="deen-v1092-luxury-neon-home-css">
+/* DEEN v10.9.5 — Luxury Neon Home V1.3: visibly bold phone typography. */
 /* Main-screen-only polish.
    Typography freeze, lesson engine, onboarding, profile and mascots stay untouched. */
 #learnScreen .restored-learn{
@@ -1304,11 +1315,3 @@ window.DEEN_REWARD_BADGE_ART={
     lastResultBadges=[];
     clearResultArt();
   },true);
-  document.addEventListener('deen:lesson-result',()=>{
-    const ids=diff(lessonBefore);
-    lessonBefore=null;
-    if(ids.length)requestAnimationFrame(()=>renderResultBadge(ids));
-  },true);
-
-  document.addEventListener('deen:section-result-before',()=>{
-    sectionBefore=snapshot();

@@ -80,6 +80,7 @@ jobs:
           node scripts/test-result-screen.cjs
           node scripts/test-home-palette.cjs
           node scripts/test-profile-palette.cjs
+          node scripts/test-profile-avatar-loop.cjs
           node scripts/test-review-palette.cjs
           node scripts/test-quran-palette.cjs
           node scripts/test-nothing-vanishes.cjs

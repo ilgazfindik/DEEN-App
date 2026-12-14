@@ -1,4 +1,3 @@
-    const id=event?.detail?.stageId;
     if(id==='U03-S03'&&window.DEEN_VERIFIED_MEDIA&&!DEEN_VERIFIED_MEDIA.isReady()){
       sheet('İnternet bağlantısı gerekiyor',
         '<p>Dinle ve Tanı aşaması resmî DiyanetTV kaynağını kullanır.</p>'+
@@ -576,3 +575,4 @@
   }
   function pulse(el, cls, ms=1000){ if(!el) return; el.classList.remove(cls); void el.offsetWidth; el.classList.add(cls); setTimeout(()=>el.classList.remove(cls), ms); }
   function stageAnimate(stageId, mode){
+    if(!stageId) return;
