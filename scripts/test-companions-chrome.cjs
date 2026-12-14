@@ -137,7 +137,7 @@ const server=http.createServer((req,res)=>{
  assert.equal(await page.locator('.dcz-tile').count(),0,'no frame owned yet');
  assert.equal(await page.locator('.dcz-empty').count(),1,'empty state is explained');
  await ev(()=>{state.currency=100;DEEN_COMPANIONS.close()});await closed();
- assert.equal(await ev(()=>DEEN_COMPANIONS.items.length),26);
+ assert.equal(await ev(()=>DEEN_COMPANIONS.items.length),27,'26 pieces plus the Premium frame');
  await openRoom('wardrobe');
  await cat('fr');await tile('fr_gold');await save();await closed();
  assert.equal(await ev(()=>state.currency),50,'frame costs 50');
