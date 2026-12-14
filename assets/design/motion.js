@@ -877,3 +877,21 @@
  new MutationObserver(check).observe(document.body||document.documentElement,{subtree:true,childList:true,attributes:true,attributeFilter:['open']});
  window.DEEN_UNIT_SCENES=Object.freeze({haptics:HAPTIC_PLAN.map(x=>x.join(':')),count:Object.keys(SCENES).length,svgFor,show:(n,host)=>show(host||document.body,{unit:'U'+n}),close});
 })();
+
+/* Screen/state flags for CSS. iPhone WebKit re-checks every `body:has(...)`
+   rule on each DOM change anywhere in the page, which made long screens
+   (Profile) paint late while scrolling. These attributes replace those rules. */
+(function(){
+ if(window.__deenScreenFlags)return;window.__deenScreenFlags=1;
+ var de=document.documentElement,queued=false;
+ function sync(){queued=false;var b=document.body;if(!b)return;
+  var a=document.querySelectorAll('[id$="Screen"].active'),ids=[];for(var i=0;i<a.length;i++)ids.push(a[i].id);
+  var s=ids.join(' ');if(b.getAttribute('data-screen')!==s)b.setAttribute('data-screen',s);
+  var rv=document.querySelector('#lesson #resultView.show');b.classList.toggle('deen-result-show',!!rv);
+  de.classList.toggle('deen-has-admin',!!document.getElementById('deenMobileAdminButton'));}
+ function q(){if(!queued){queued=true;(window.queueMicrotask||setTimeout)(sync)}}
+ function start(){sync();new MutationObserver(function(ms){for(var i=0;i<ms.length;i++){var m=ms[i];
+   if(m.type==='childList'){q();return}var t=m.target;if(t.id&&(/Screen$/.test(t.id)||t.id==='resultView')){q();return}}})
+  .observe(document.body,{subtree:true,childList:true,attributes:true,attributeFilter:['class']});}
+ if(document.body)start();else document.addEventListener('DOMContentLoaded',start);
+})();

@@ -109,7 +109,7 @@ html.dac-open,html.dac-open body{overflow:hidden!important}
 .dac-leave{height:48px;border-radius:14px;color:#f39b8f!important;font-weight:900!important;letter-spacing:.06em;text-transform:uppercase}
 @media (prefers-reduced-motion:reduce){.dac *,.dac{animation:none!important;transition:none!important}}
 /* The floating admin button sits top-right: keep the progress bar clear of it. */
-html:has(#deenMobileAdminButton) .dac-top{padding-right:74px}
+html.deen-has-admin .dac-top{padding-right:74px}
 .dac-tip.is-lead{font-size:18px;line-height:1.45;color:#eaf6f2;padding:10px 4px}
 /* Words, phrases and verses: sized glyphs, parts, the verse with the word marked, build and find. */
 .dac-big.is-mid{font-size:76px;line-height:1.5}
