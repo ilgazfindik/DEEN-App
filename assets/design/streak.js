@@ -22,6 +22,8 @@
  };
  const lang=()=>window.DEEN_APP_LOCALE?.get?.()||'tr';
  const T=()=>S[lang()]||S.en;
+ const GEM_SVG='<svg class="dsg-gem" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l7.5 6-7.5 13-7.5-13z" fill="#ffd978"/><path d="M12 2.5l7.5 6H4.5z" fill="#fff1bf"/><path d="M12 21.5l-3-13h6z" fill="#f1b844"/><path d="M12 2.5l7.5 6-7.5 13-7.5-13z" fill="none" stroke="#a8711c" stroke-width="1.2" stroke-linejoin="round"/></svg>';
+ const gem=h=>String(h).split('◇').join(GEM_SVG); // Sparkles: the Market's gold gem, not the ◇ glyph
  const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
  const ls={get(k){try{return localStorage.getItem(k)}catch(_){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(_){}}};
  const pad=n=>String(n).padStart(2,'0');
@@ -62,7 +64,7 @@
   const info=lost();if(!info||ls.get(OFFER)===key())return false;
   ls.set(OFFER,key());const t=T(),st=app(),free=freeAvailable(),have=Number(st.currency)||0,can=free||have>=COST;
   const html='<p>'+esc(t.body(info.value,info.gap))+'</p>'+(can?'':'<p class="dsg-need">'+esc(t.need(have,COST))+'</p>')+
-   '<div class="dsg-actions"><button type="button" class="dsg-btn" data-dsg="repair"'+(can?'':' disabled')+'>'+esc(free?t.free:t.fix(COST))+'</button><button type="button" class="dsg-btn dsg-alt" data-dsg="skip">'+esc(t.skip)+'</button></div>';
+   '<div class="dsg-actions"><button type="button" class="dsg-btn" data-dsg="repair"'+(can?'':' disabled')+'>'+gem(esc(free?t.free:t.fix(COST)))+'</button><button type="button" class="dsg-btn dsg-alt" data-dsg="skip">'+esc(t.skip)+'</button></div>';
   try{window.sheet(t.title,html)}catch(_){return false}
   return true;
  }
@@ -73,7 +75,7 @@
   const m=st?.streakMeta,show=!!(st&&scroll&&st.onboarded&&m.currentStreak>0&&m.lastStudyDate!==key());
   if(!show){el?.remove();return}
   const t=T(),fr=Number(m.streakFreeze)||0,can=fr<2&&(Number(st.currency)||0)>=FREEZE_COST;
-  const html='<div class="dsg-line"><b>'+esc(t.wait(m.currentStreak))+'</b><span>'+esc(fr>0?t.have(fr):t.none)+'</span></div>'+(fr<2?'<button type="button" class="dsg-mini" data-dsg="buy"'+(can?'':' disabled')+'>'+esc(t.buy)+'</button>':'');
+  const html='<div class="dsg-line"><b>'+esc(t.wait(m.currentStreak))+'</b><span>'+esc(fr>0?t.have(fr):t.none)+'</span></div>'+(fr<2?'<button type="button" class="dsg-mini" data-dsg="buy"'+(can?'':' disabled')+'>'+gem(esc(t.buy))+'</button>':'');
   if(!el){el=document.createElement('div');el.id='dsStreakGuard';el.setAttribute('role','status');scroll.before(el)}
   else if(el.nextElementSibling!==scroll)scroll.before(el);
   if(el.dataset.sig!==html){el.dataset.sig=html;el.innerHTML=html}
@@ -104,7 +106,7 @@
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start,{once:true});else start();
 
  const st=document.createElement('style');
- st.textContent='#dsStreakGuard{display:grid;gap:10px;margin:10px 14px;padding:12px 14px;border-radius:16px;background:rgba(255,150,0,.14);border:1.5px solid rgba(255,150,0,.45);font-size:.9rem}#dsStreakGuard .dsg-line{display:grid;gap:3px}#dsStreakGuard span{opacity:.8;font-size:.85em}.dsg-mini{justify-self:start;min-height:38px;border-radius:12px;border:0;padding:0 12px;font:inherit;font-weight:800;background:#ff9600;color:#fff;cursor:pointer}.dsg-mini:disabled,.dsg-btn:disabled{opacity:.45;cursor:default}.dsg-actions{display:grid;gap:10px;margin-top:14px}.dsg-btn{min-height:48px;border-radius:14px;border:0;padding:0 16px;font:inherit;font-weight:800;background:#ff9600;color:#fff;cursor:pointer}.dsg-alt{background:transparent;border:2px solid currentColor;color:inherit;opacity:.85}.dsg-need{font-weight:700;opacity:.85}';
+ st.textContent='#dsStreakGuard{display:grid;gap:10px;margin:10px 14px;padding:12px 14px;border-radius:16px;background:rgba(255,150,0,.14);border:1.5px solid rgba(255,150,0,.45);font-size:.9rem}#dsStreakGuard .dsg-line{display:grid;gap:3px}#dsStreakGuard span{opacity:.8;font-size:.85em}.dsg-gem{width:16px;height:16px;vertical-align:-3px;margin-inline-start:2px}.dsg-mini{justify-self:start;min-height:38px;border-radius:12px;border:0;padding:0 12px;font:inherit;font-weight:800;background:#ff9600;color:#fff;cursor:pointer}.dsg-mini:disabled,.dsg-btn:disabled{opacity:.45;cursor:default}.dsg-actions{display:grid;gap:10px;margin-top:14px}.dsg-btn{min-height:48px;border-radius:14px;border:0;padding:0 16px;font:inherit;font-weight:800;background:#ff9600;color:#fff;cursor:pointer}.dsg-alt{background:transparent;border:2px solid currentColor;color:inherit;opacity:.85}.dsg-need{font-weight:700;opacity:.85}';
  document.head.appendChild(st);
  window.DEEN_STREAK=Object.freeze({lost,repair:()=>{const i=lost();return !!i&&repair(i)},card,version:'streak-v1'});
 })();
