@@ -24,14 +24,15 @@ const server=http.createServer((req,res)=>{let p=path.join(root,decodeURICompone
  // Double XP doubles award() while it runs.
  const tap=async(sel)=>{await page.click(sel);await page.waitForTimeout(500);await page.click('.mk-sheet .mk-buy');await page.waitForTimeout(700);if(await page.$('.mk-sheet .mk-sheet-x')){await page.click('.mk-sheet .mk-sheet-x');await page.waitForTimeout(400)}};
  await tap('[data-boost="xp"]');
- assert.equal(await ev(()=>state.currency),110,'double XP costs 40');
+ assert.equal(await ev(()=>state.currency),120,'double XP costs 30');
+ assert.equal(await ev(()=>!!document.querySelector('.mk-xpchip')),true,'double XP chip shows');
  const gain=await ev(()=>{const a=state.xp;award(10);return state.xp-a});assert.equal(gain,20,'double XP doubles lesson XP');
  await ev(()=>{state.marketMeta.xpUntil=Date.now()-1});
  assert.equal(await ev(()=>{const a=state.xp;award(10);return state.xp-a}),10,'XP back to normal after the boost');
- await tap('[data-boost="energy"]');assert.equal(await ev(()=>state.energy),30,'energy refilled');assert.equal(await ev(()=>state.currency),85);
- await tap('[data-boost="energy"]');assert.equal(await ev(()=>state.currency),85,'a full bar buys nothing');
+ await tap('[data-boost="energy"]');assert.equal(await ev(()=>state.energy),30,'energy refilled');assert.equal(await ev(()=>state.currency),95);
+ await tap('[data-boost="energy"]');assert.equal(await ev(()=>state.currency),95,'a full bar buys nothing');
  await tap('[data-boost="freeze"]');await tap('[data-boost="freeze"]');assert.equal(await ev(()=>state.streakMeta.streakFreeze),2);
- await tap('[data-boost="freeze"]');assert.equal(await ev(()=>state.streakMeta.streakFreeze),2,'at most 2 freezes');assert.equal(await ev(()=>state.currency),45);
+ await tap('[data-boost="freeze"]');assert.equal(await ev(()=>state.streakMeta.streakFreeze),2,'at most 2 freezes');assert.equal(await ev(()=>state.currency),55);
  // A showcase piece goes to the wardrobe at the sale price; not enough Sparkles buys nothing.
  await ev(()=>{state.currency=5;saveState();DEEN_MARKET.render()});
  await tap('[data-show="'+show[0].id+'"]');assert.equal(await ev(i=>DEEN_COMPANIONS.catalog().find(x=>x.id===i).owned,show[0].id),false,'5 Sparkles buy nothing');

@@ -149,7 +149,7 @@
   // Daily deals
   h+='<section class="mk-sec">'+banner(L.deals,'<span class="mk-timer">'+CLOCK+'<span>'+esc(L.refresh)+' </span><b id="mkTimer">'+countdown()+'</b></span>')+
    '<div class="mk-grid">'+card({...gift,kind:'gift'},' mk-gift')+'</div></section>';
-  h+=showcaseHtml()+boostsHtml();
+  h+=boostsHtml()+showcaseHtml();
   // Chests
   h+='<section class="mk-sec">'+banner(L.chests)+'<div class="mk-chests">'+CHESTS.map(c=>{const it={kind:'chest',...c};const i=ITEMS.push(it)-1;
    return '<button type="button" class="mk-chest" data-r="'+c.r+'" data-i="'+i+'" aria-label="'+esc(L.chest(c.r))+'"><span class="mk-chest-glow"></span>'+
@@ -359,7 +359,7 @@
  // Boosts help learning: a streak freeze (the engine's own, max 2), a full energy bar (not for Premium: energy is endless)
  // and 15 minutes of double XP. The showcase sells 3 backgrounds, frames or badges a week, 20% off; items earned by
  // learning are shown with their progress and are never sold.
- const FREEZE_PRICE=20,ENERGY_PRICE=25,XP_PRICE=40,XP_MIN=15,SHOW_OFF=20,ENERGY_MAX=30;
+ const FREEZE_PRICE=20,ENERGY_PRICE=25,XP_PRICE=30,XP_MIN=15,SHOW_OFF=20,ENERGY_MAX=30;
  const X={
   tr:{boosts:'Güçlendiriciler',boostsNote:'Pırıltı’nı öğrenmene yardım eden şeylere harca.',freeze:'Seri koruması',freezeD:'Kaçırdığın bir günde serin kopmaz. En fazla 2 tane tutabilirsin.',freezeMax:'En fazla 2',freezeHave:n=>'Sende '+n,
    energy:'Enerji doldur',energyD:'Enerjin hemen 30’a dolar, derse devam edersin.',energyFull:'Enerjin dolu',energyPrem:'Premium: sınırsız',
@@ -421,6 +421,7 @@
   else{const mm=mmeta();mm.xpUntil=Math.max(Date.now(),Number(mm.xpUntil)||0)+XP_MIN*60000}
   const mm=mmeta();mm.history.push({at:Date.now(),boost:k,price:b.price});mm.history=mm.history.slice(-60);
   try{saveState()}catch(_){}try{updateUI()}catch(_){}
+  if(k==='xp')xpChip();
   return{ok:true,msg:k==='freeze'?L.freezeGo:k==='energy'?L.energyGo:L.xpGo};
  }
  // Double XP: lessons' XP goes through the engine's award(); while the boost runs, it counts twice.
@@ -428,6 +429,15 @@
   try{const a=window.award;if(typeof a!=='function'||a.__mkBoost)return!!(a&&a.__mkBoost);
    const w=function(v){const n=Math.max(0,Math.round(Number(v)||0));return a.call(this,(Number(mmeta().xpUntil)||0)>Date.now()?n*2:n)};
    w.__mkBoost=true;window.award=w;return true}catch(_){return false}
+ }
+ // While double XP runs, a small chip on every screen (home, lessons, review) shows it and the minutes left.
+ let xpChipEl=null;
+ function xpChip(){
+  const m=boostLeft();
+  if(!m){if(xpChipEl){xpChipEl.remove();xpChipEl=null}return}
+  if(!xpChipEl||!xpChipEl.isConnected){xpChipEl=document.createElement('div');xpChipEl.className='mk-xpchip';xpChipEl.setAttribute('role','status');document.body.append(xpChipEl)}
+  const L=x(),txt='2× XP · '+L.xpOn(m).split('·').pop().trim();
+  if(xpChipEl.dataset.t!==txt){xpChipEl.dataset.t=txt;xpChipEl.innerHTML=XP2+'<b>'+esc(txt)+'</b>';xpChipEl.setAttribute('aria-label',L.xp+': '+txt);if(lang()==='ar')xpChipEl.dir='rtl'}
  }
  // Showcase: 3 pieces per ISO week, the same for everyone; owned or earn-only pieces are skipped.
  const weekKey=()=>{const d=new Date(),u=Date.UTC(d.getFullYear(),d.getMonth(),d.getDate()),wd=(new Date(u).getUTCDay()+6)%7;return Math.floor((u-wd*864e5)/(7*864e5))};
@@ -442,9 +452,11 @@
   return out.map(i=>({...i,price:Math.max(5,Math.round(i.cost*(1-SHOW_OFF/100)/5)*5)}));
  }
  const weekLeft=()=>{const n=new Date(),m=new Date(n);m.setHours(0,0,0,0);m.setDate(m.getDate()+((8-m.getDay())%7||7));const h=Math.max(0,Math.floor((m-n)/36e5));return x().left(Math.floor(h/24),h%24)};
- const cosArt=i=>i.kind==='bg'?'<span class="mk-cos mk-cos-bg" style="background:'+esc(i.css)+'"></span>':
+ // Pieces are shown on the player's own companion: the animal stands on a background, wears a frame, or holds the badge.
+ const petBody=()=>'<img class="mk-cos-body" src="assets/companions/'+curAnimal()+'/'+curAnimal()+'_body.webp" alt="" loading="lazy" decoding="async">';
+ const cosArt=i=>i.kind==='bg'?'<span class="mk-cos mk-cos-bg" style="background:'+esc(i.css)+'">'+petBody()+'</span>':
   i.kind==='fr'?'<span class="mk-cos mk-cos-fr"><span class="mk-cos-ring" style="box-shadow:'+esc(i.css)+'"><img src="assets/companions/'+curAnimal()+'/'+curAnimal()+'_avatar.png" alt="" loading="lazy" decoding="async"></span></span>':
-  '<span class="mk-cos mk-cos-ac">'+i.icon+'</span>';
+  '<span class="mk-cos mk-cos-ac">'+petBody()+'<span class="mk-cos-badge">'+i.icon+'</span></span>';
  const cosRar=i=>outfitRarity(Number(i.cost)+(i.kind==='fr'?20:0));
  function boostsHtml(){
   const L=x(),T0=t();
@@ -519,7 +531,7 @@
  }
  function install(){
   if(!document.body){setTimeout(install,50);return}
-  tick();loadOutfits();watchResults();wrapAward();setTimeout(wrapAward,1500);
+  tick();loadOutfits();watchResults();wrapAward();setTimeout(wrapAward,1500);xpChip();setInterval(xpChip,5000);
   new MutationObserver(()=>tick()).observe(document.body,{subtree:true,attributes:true,attributeFilter:['class','lang'],childList:true});
   setInterval(()=>{ensure()},1500);
  }

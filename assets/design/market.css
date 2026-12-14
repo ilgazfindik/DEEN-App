@@ -261,7 +261,7 @@ html body #marketScreen .mk-cos{position:relative;display:grid;place-items:cente
 html body :is(#marketScreen,.mk-sheet) .mk-cos-bg{background-size:cover!important}
 html body :is(#marketScreen,.mk-sheet) .mk-cos-ring{display:block;width:64%;aspect-ratio:1;border-radius:50%;overflow:hidden;background:#20366f}
 html body :is(#marketScreen,.mk-sheet) .mk-cos-ring img{width:100%;height:100%;object-fit:cover;display:block}
-html body :is(#marketScreen,.mk-sheet) .mk-cos-ac svg{width:58%;height:auto;filter:drop-shadow(0 4px 6px rgba(0,0,0,.35))}
+
 html body #marketScreen .mk-show .mk-rar{display:block}
 html body #marketScreen .mk-sale{z-index:2}
 html body #marketScreen .mk-cosc.got{filter:saturate(.75)}
@@ -294,3 +294,13 @@ html body .mk-sheet .mk-sheet-boost{display:grid;place-items:center;width:100%;h
 html body .mk-sheet .mk-sheet-boost svg{width:46%;height:auto;filter:drop-shadow(0 8px 10px rgba(0,0,0,.4))}
 html body .mk-sheet .mk-sheet-art-cos .mk-cos{position:absolute;inset:12%;aspect-ratio:auto}
 html body .mk-sheet .mk-buy s{font-size:14px;opacity:.7;margin-inline-end:4px}
+html body .mk-xpchip{position:fixed;z-index:9000;top:calc(env(safe-area-inset-top,0px) + 62px);inset-inline-end:12px;display:flex;align-items:center;gap:5px;padding:4px 10px 4px 5px;border-radius:999px;pointer-events:none;
+ background:linear-gradient(180deg,#8a5cf6,#5a33c4);border:2px solid #ffd978;box-shadow:0 3px 0 #2c1670,0 0 14px rgba(160,120,255,.6);font:900 12px/1 var(--ds-font,system-ui);color:#fff;animation:mkChipIn .35s ease both,mkChipGlow 2s ease-in-out .35s infinite}
+html body .mk-xpchip svg{width:22px;height:22px}
+@keyframes mkChipIn{from{opacity:0;transform:translateY(-8px) scale(.9)}}
+@keyframes mkChipGlow{50%{box-shadow:0 3px 0 #2c1670,0 0 22px rgba(190,150,255,.9)}}
+@media (prefers-reduced-motion:reduce){html body .mk-xpchip{animation:none}}
+html body :is(#marketScreen,.mk-sheet) .mk-cos-body{position:absolute;left:50%;bottom:-4%;width:86%;height:auto;transform:translateX(-50%);filter:drop-shadow(0 4px 6px rgba(0,0,0,.35));pointer-events:none}
+html body :is(#marketScreen,.mk-sheet) .mk-cos-ac{background:radial-gradient(90% 70% at 50% 35%,#36539f,#0d1d52)}
+html body :is(#marketScreen,.mk-sheet) .mk-cos-badge{position:absolute;top:6%;inset-inline-end:6%;width:38%;aspect-ratio:1;display:grid;place-items:center;border-radius:50%;background:rgba(5,16,52,.7);border:2px solid #ffd978}
+html body :is(#marketScreen,.mk-sheet) .mk-cos-badge svg{width:70%!important;height:auto}
