@@ -79,7 +79,7 @@ function renderHome(){
   }
   function resultDecision(){return decide('result')}
   function decorateResult(){
-    const rv=document.getElementById('resultView');if(!rv?.classList.contains('show'))return;const total=Number(session?.questions?.length)||0,pct=total?Math.round((Number(session?.correct)||0)/total*100):0;const macro=!!session?.macroStage,review=!!session?.review,final=!!session?.final;const threshold=final?80:macro?70:0,passed=pct>=threshold;const host=document.getElementById('v5ResultExtra')||rv;rv.querySelectorAll('.v55-next-card,.v624-next-card,.v680-result-next').forEach(x=>x.remove());const btn=document.getElementById('resultContinueBtn');if(!btn)return;
+    const rv=document.getElementById('resultView');if(!rv?.classList.contains('show'))return;const total=Number(session?.questions?.length)||0,pct=total?Math.round((Number(session?.correct)||0)/total*100):0;const macro=!!session?.macroStage,review=!!session?.review,final=!!session?.final;const threshold=final?80:macro?50:0,passed=pct>=threshold;const host=document.getElementById('v5ResultExtra')||rv;rv.querySelectorAll('.v55-next-card,.v624-next-card,.v680-result-next').forEach(x=>x.remove());const btn=document.getElementById('resultContinueBtn');if(!btn)return;
     const completedMacro=macro&&(()=>{try{const m=window.DEEN_FIVE_STAGE?.meta?.(session.macroId);return Number(m?.completedLessons)>=Number(session.lessonTotal||999)}catch(e){return false}})();
     const keepMilestone=final||completedMacro;
     let d=resultDecision(),title=d.title,detail=d.detail,retry=!passed&&threshold>0;
