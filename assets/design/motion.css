@@ -720,7 +720,7 @@ html body #lesson #quizView .question-frame.deen-premium-fill.v9945-feedback-mod
    Mascot, title, big percentage, three stat cards, one progress card, the rhythm line and a single button.
    The long stack of extra cards (task counts, learning summary, journey, reward notes, next-step text) is hidden. */
 html body #lesson #resultView.show{background:radial-gradient(70% 38% at 85% 0%,rgba(255,196,92,.12),transparent 70%),radial-gradient(80% 45% at 8% 100%,rgba(122,108,255,.18),transparent 70%),linear-gradient(180deg,#14213f 0%,#0c1a33 55%,#091426 100%)!important;gap:14px!important;padding:calc(18px + env(safe-area-inset-top,0px)) 20px calc(20px + env(safe-area-inset-bottom,0px))!important}
-body:has(#lesson #resultView.show) #gfCombo{display:none!important}
+html body.deen-result-show #lesson #gfCombo{display:none!important}
 html body #lesson #resultView.show #resultMedal,html body #lesson #resultView.show #resultSubtitle,html body #lesson #resultView.show .gf520-perfect-label,html body #lesson #resultView.show .v680-result-next,
 html body #lesson #resultView.show .v54-result-loop,html body #lesson #resultView.show .v633-debrief,html body #lesson #resultView.show .v650-result-loop,html body #lesson #resultView.show .v622-chest,html body #lesson #resultView.show .v623-result-banner,
 html body #lesson #resultView.show .v5-muted,html body #lesson #resultView.show .v994-result-companion small{display:none!important}

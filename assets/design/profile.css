@@ -220,8 +220,8 @@ html body #profileScreenBody .dsp-anim .dsp-section:nth-child(3){animation-delay
 html body #profileScreenBody.dsp-host>.dsp-prem .dh-status.dsp-dup{display:none!important}
 
 /* ---------- Profile in the game's palette: indigo ground and cards, a colour per statistic, gold call to action ---------- */
-html body:has(#profileScreen.active){--ds-primary:#9db4ff;--ds-primary-strong:#7e9bff;--ds-primary-soft:rgba(157,180,255,.16);--ds-border:rgba(150,175,255,.3);--ds-border-strong:rgba(150,175,255,.5);--ds-surface:#16264d;--ds-surface-2:#1b2c52;--ds-surface-3:#223665;--ds-bg:#0c1a33}
-html body:has(#profileScreen.active) #phone{background:var(--ds-sky)!important}
+html body[data-screen~="profileScreen"]:not(#_){--ds-primary:#9db4ff;--ds-primary-strong:#7e9bff;--ds-primary-soft:rgba(157,180,255,.16);--ds-border:rgba(150,175,255,.3);--ds-border-strong:rgba(150,175,255,.5);--ds-surface:#16264d;--ds-surface-2:#1b2c52;--ds-surface-3:#223665;--ds-bg:#0c1a33}
+html body[data-screen~="profileScreen"]:not(#_) #phone{background:var(--ds-sky)!important}
 html body #profileScreen #profileScreenBody:not(#a):not(#b){background:none!important}
 html body #profileScreen #profileScreenBody .dsp-id:not(#a):not(#b){background:radial-gradient(120% 90% at 0% 0%,rgba(255,196,92,.14),transparent 60%),linear-gradient(170deg,#1f3262,#13203f)!important;border-color:rgba(150,175,255,.4)!important;box-shadow:0 14px 34px rgba(3,6,20,.45)!important}
 html body #profileScreen #profileScreenBody .dsp-gear:not(#a):not(#b){background:rgba(18,28,66,.7)!important;border-color:rgba(150,175,255,.35)!important}
@@ -246,3 +246,5 @@ html body #profileScreen #profileScreenBody .dsp-pref:not(#a):not(#b){border-col
 html body #profileScreen #profileScreenBody .dsp-prem:not(#a):not(#b){background:radial-gradient(70% 50% at 82% 26%,rgba(255,196,92,.16),transparent 60%),linear-gradient(170deg,#1f3262,#101d3d)!important;border-color:rgba(150,175,255,.42)!important}
 html body #profileScreen #profileScreenBody .dh-main:not(#a):not(#b){background:linear-gradient(180deg,#f9e7b4,#e2b95f)!important;border:0!important;color:#16122f!important;box-shadow:0 5px 0 #a8823a!important}
 html body #profileScreen #profileScreenBody .dh-main:not(#a):not(#b) *{color:#16122f!important}
+/* iPhone app: large blurred shadows on tall cards are slow to paint while scrolling. */
+html.native-tabbar #profileScreen .dsp-card,html.native-tabbar #profileScreen .dsp-id,html.native-tabbar #profileScreen .dsp-pre{box-shadow:0 6px 14px rgba(0,0,0,.28)!important}

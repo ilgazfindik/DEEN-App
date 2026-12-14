@@ -283,8 +283,8 @@ html[dir="rtl"] body #leagueScreenBody .dsq-pathed>.deen-path-inner-title{justif
 html[dir="rtl"] body #leagueScreenBody .dsq-pathed>.deen-path-progress-copy{text-align:right}
 html body #leagueScreenBody .dsq-pathed>.deen-path-back{grid-column:1/-1!important;grid-row:1!important}
 /* The floating admin button sits top-right: in Arabic the back button moves inward beside it. */
-html[dir="rtl"]:has(#deenMobileAdminButton) body #leagueScreenBody .dsq-pathed>.deen-path-back{right:58px!important}
-html[dir="rtl"]:has(#deenMobileAdminButton) body #leagueScreenBody .dsq-pathed>.deen-path-inner-title{padding-right:114px!important}
+html[dir="rtl"].deen-has-admin:not(#_) body #leagueScreenBody .dsq-pathed>.deen-path-back{right:58px!important}
+html[dir="rtl"].deen-has-admin:not(#_) body #leagueScreenBody .dsq-pathed>.deen-path-inner-title{padding-right:114px!important}
 
 /* Arabic path, night theme: hero over the mosque art, overall progress, unit cards and a vertical lesson list. */
 html body #leagueScreenBody .dsq-pathed>.dsq-hero{order:0;position:relative;margin:-36px -15px 0!important;padding:16px 15px 26px;min-height:200px;display:flex;align-items:flex-end;overflow:hidden;
@@ -338,7 +338,7 @@ html body #leagueScreenBody .dsq-pathed .dsq-node.dsq-cur::after{top:-14px!impor
 html body #leagueScreenBody .dsq-pathed .dsq-bubble{left:42px!important}
 /* Arabic: the Quran screen keeps a left-to-right box, so mirror by hand. */
 html[dir="rtl"] body #leagueScreenBody .dsq-pathed>.dsq-hero .deen-path-back{left:auto;right:15px}
-html[dir="rtl"]:has(#deenMobileAdminButton) body #leagueScreenBody .dsq-pathed>.dsq-hero .deen-path-back{right:73px}
+html[dir="rtl"].deen-has-admin:not(#_) body #leagueScreenBody .dsq-pathed>.dsq-hero .deen-path-back{right:73px}
 html[dir="rtl"] body #leagueScreenBody .dsq-pathed>.dsq-hero .deen-path-back::before{transform:scaleX(-1)}
 html[dir="rtl"] body #leagueScreenBody .dsq-hero{justify-content:flex-end}
 html[dir="rtl"] body #leagueScreenBody .dsq-hero-copy{text-align:right}
@@ -712,9 +712,9 @@ html body #leagueScreenBody .dsr-sources{display:block;margin:18px auto 8px;padd
 .dsn-src span{font-size:13px;font-weight:600;line-height:1.5;color:#b8d0ca}
 
 /* ---------- Quran tab in the game's palette: indigo ground; blue for learning Arabic, gold for the surahs ---------- */
-html body:has(#leagueScreen.active){--ds-primary:#9db4ff;--ds-primary-strong:#7e9bff;--ds-primary-soft:rgba(157,180,255,.16);--ds-border:rgba(150,175,255,.3);--ds-border-strong:rgba(150,175,255,.5);--ds-surface:#16264d;--ds-surface-2:#1b2c52;--ds-surface-3:#223665;--ds-bg:#0c1a33}
-html body:has(#leagueScreen.active) #leagueScreenBody{--dsq-mint:#6aa5ff;--dsq-sky:#b48cff}
-html body:has(#leagueScreen.active) #phone{background:var(--ds-sky)!important}
+html body[data-screen~="leagueScreen"]:not(#_){--ds-primary:#9db4ff;--ds-primary-strong:#7e9bff;--ds-primary-soft:rgba(157,180,255,.16);--ds-border:rgba(150,175,255,.3);--ds-border-strong:rgba(150,175,255,.5);--ds-surface:#16264d;--ds-surface-2:#1b2c52;--ds-surface-3:#223665;--ds-bg:#0c1a33}
+html body[data-screen~="leagueScreen"]:not(#_) #leagueScreenBody{--dsq-mint:#6aa5ff;--dsq-sky:#b48cff}
+html body[data-screen~="leagueScreen"]:not(#_) #phone{background:var(--ds-sky)!important}
 html body #leagueScreen #leagueScreenBody:not(#a):not(#b){background:none!important}
 html body #leagueScreen #leagueScreenBody .deen-path-home .deen-path-arabic:not(#a):not(#b){background:radial-gradient(120% 90% at 100% 0%,rgba(90,169,255,.24),transparent 60%),linear-gradient(170deg,#1f3262,#13203f)!important;border-color:rgba(90,169,255,.55)!important;box-shadow:0 12px 30px rgba(3,6,20,.4)!important}
 html body #leagueScreen #leagueScreenBody .deen-path-home .deen-path-surah:not(#a):not(#b){background:radial-gradient(120% 90% at 100% 0%,rgba(242,207,132,.22),transparent 60%),linear-gradient(170deg,#2a2d58,#15204a)!important;border-color:rgba(242,207,132,.5)!important;box-shadow:0 12px 30px rgba(3,6,20,.4)!important}
