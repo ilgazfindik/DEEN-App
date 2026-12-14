@@ -25,13 +25,13 @@ const LABEL={tr:'Market',en:'Shop',ar:'المتجر'};
   await tab.click();await page.waitForTimeout(1500);
   const info=await page.evaluate(()=>{const s=document.getElementById('marketScreen');return {active:s.classList.contains('active'),dir:s.getAttribute('dir'),
    deals:s.querySelectorAll('.mk-sec:nth-of-type(1) .mk-card').length,gift:s.querySelectorAll('.mk-gift').length,chests:[...s.querySelectorAll('.mk-chest')].map(c=>c.dataset.r),
-   animals:s.querySelectorAll('.mk-row .mk-card').length,outfits:s.querySelectorAll('.mk-sec:nth-of-type(4) .mk-card').length,guide:s.querySelectorAll('.mk-guide-row').length,
+   animals:s.querySelectorAll('.mk-row .mk-card').length,outfits:s.querySelectorAll('.mk-pet,.mk-sale').length,priced:[...s.querySelectorAll('.mk-card')].filter(c=>!c.classList.contains('mk-gift')&&!c.closest('.mk-row')).length,guide:s.querySelectorAll('.mk-guide-row').length,
    balance:s.querySelector('.mk-bal b').textContent,overflow:document.documentElement.scrollWidth>innerWidth+1,
    brokenImgs:[...s.querySelectorAll('img')].filter(i=>i.complete&&i.naturalWidth===0).map(i=>i.getAttribute('src'))}});
   assert.equal(info.active,true,lang+': the market screen opens');assert.equal(info.dir,lang==='ar'?'rtl':'ltr',lang+': direction');
-  assert.equal(info.deals,6,lang+': a free gift and five deals');assert.equal(info.gift,1);
+  assert.equal(info.deals,1,lang+': the daily gift only (no outfits for sale)');assert.equal(info.gift,1);
   assert.deepEqual(info.chests,['common','rare','epic','legendary'],lang+': four chests by rarity');
-  assert.equal(info.animals,6,lang+': six companions');assert.ok(info.outfits>=20,lang+': outfits for the companion ('+info.outfits+')');
+  assert.equal(info.animals,6,lang+': six companions');assert.equal(info.outfits,0,lang+': no outfit shop');assert.equal(info.priced,0,lang+': nothing but chests has a price');
   assert.equal(info.guide,4,lang+': rarity guide');assert.equal(info.balance,'245',lang+': Sparkles balance');
   assert.equal(info.overflow,false,lang+': no sideways scroll');assert.deepEqual(info.brokenImgs,[],lang+': every picture loads');
   // Preview of the legendary chest with its chances; buying is "soon" and spends nothing.
@@ -41,10 +41,9 @@ const LABEL={tr:'Market',en:'Shop',ar:'المتجر'};
   await page.locator('.mk-sheet .mk-buy').click();await page.waitForTimeout(400);
   assert.equal(await page.evaluate(()=>state.currency),245,lang+': 245 Sparkles cannot pay for a 450 chest: nothing is spent');assert.equal(await page.locator('.mko').count(),0,lang+': nothing opens');
   await page.locator('.mk-sheet-x').click();await page.waitForTimeout(500);assert.equal(await page.locator('.mk-sheet').count(),0,lang+': the preview closes');
-  // Another companion's outfits.
-  await page.locator('#marketScreen .mk-pet[data-pet="wolf"]').click();await page.waitForTimeout(500);
-  const wolf=await page.evaluate(()=>[...document.querySelectorAll('#marketScreen .mk-sec:nth-of-type(4) .mk-skin img:nth-child(2)')].every(i=>/\/wolf\//.test(i.getAttribute('src'))));
-  assert.equal(wolf,true,lang+': outfits switch to the chosen companion');
+  // Companions show how they unlock: by level, or earlier from a chest.
+  const lvl=await page.evaluate(()=>[...document.querySelectorAll('#marketScreen .mk-row .mk-price')].map(e=>e.textContent));
+  assert.ok(lvl.some(t=>/\d/.test(t)),lang+': companion cards show their level '+lvl.join('|'));
   // Leaving and coming back.
   await page.locator('nav.bottomnav .navbtn[data-screen="learnScreen"]').click();await page.waitForTimeout(500);
   assert.equal(await page.evaluate(()=>document.getElementById('learnScreen').classList.contains('active')&&!document.getElementById('marketScreen').classList.contains('active')),true,lang+': back to Learn');

@@ -6,14 +6,14 @@ Son güncelleme: 14 Aralık 2026 (ürün kararları alındı)
 - ~~Supabase şifre ayarları~~ yapıldı (14 Aralık). Sızdırılmış şifre kontrolü uygulamanın içinde.
 - 13 eksik Arapça harf sesi ve 2 dinleme dersinin ses kayıtları.
 
-## Ürün kararları (14 Aralık) — yapılacaklar
-- [ ] Ders geçme eşiği %50: altında biten ders tamamlanmış sayılmaz, ödül vermez, yol ilerlemez.
+## Ürün kararları (14 Aralık) — yapıldı
+- [x] Ders geçme eşiği %50 (önce %70'ti ve yanlışlar düzeltilince her ders geçiyordu). Bölüm finalleri %80'de kaldı.
 - [x] Yarıda kalan derste harcanan enerji geri verilmez (karar: böyle kalsın).
-- [ ] Arapça ve sure dersleri kazanılınca XP ve seri versin.
-- [ ] "Hızlı tekrar" Pırıltısı oyunun mantığına göre düzenlensin (öneri: ilk 3 tekrar +5, günde en fazla 15; tekrar ödülü seri ve XP'den gelir).
-- [ ] Kıyafet satışı kapatılsın: Market'te fiyat, indirim ve "YAKINDA" kalksın (yerine ileride başka bir sistem düşünülecek).
-- [ ] Hayvanların açılma kuralı tek olsun ve her ekranda aynı yazsın.
-- [ ] Sandıklardaki "5 sandık sonra efsanevi" garanti sayacı tamamen kalksın; sandıklar tamamen şansa bağlı olsun.
+- [x] Arapça ve sure dersleri bitince XP (ilk seferde 20, tekrarda 5), seri ve günlük hedef sayılıyor.
+- [x] Tekrar dersleri (Hızlı tekrar dahil) günde ilk 3 kez Pırıltı veriyor; sonrası XP ve seri veriyor. Günlük üst sınır 30.
+- [x] Kıyafet satışı kapandı: Market'te kıyafet bölümü ve fiyatlı/indirimli günlük teklifler kalktı; günlük hediye ve sandıklar duruyor. Kıyafetler sandıklardan çıkıyor.
+- [x] Hayvanların açılma kuralı her yerde aynı: seviyeyle açılır, Ender ve üstü sandıklardan daha erken de çıkabilir.
+- [x] "Şanssızlık koruması" (8/30 sandık sayacı) kaldırıldı; sandıklar tamamen şansa bağlı. Nadir ve Efsanevi sandığın "en az 1 Ender/Nadir eşya" garantisi duruyor.
 
 ## Uzman kontrolü (içerik değiştirilmedi)
 - Kâfirûn, İnşirah ve Tîn surelerinde Diyanet meali "Elmalılı meali" diye gösteriliyor (lisans).

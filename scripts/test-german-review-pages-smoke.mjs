@@ -66,7 +66,7 @@ try{
    'ADAPTİF TEKRARI BAŞLAT · 7 SORU',
    'Ayet 1 / 7 · Son çalışma: Bugün',
    'ÇALIŞMAYA DEVAM ET',
-   'Geçmek için %70 veya üzeri gerekiyor.',
+   'Geçmek için %50 veya üzeri gerekiyor.',
    'ÖĞREN · AŞAMA 1/5',
    '0/3 mini ders',
    'Aynı aşama tamamlanmadan sonraki düğüm açılmaz.',
@@ -119,7 +119,7 @@ try{
  assert.deepEqual(screen.values,[
   'ADAPTIVE WIEDERHOLUNG STARTEN · 7 FRAGEN',
   'Vers 1 / 7 · Zuletzt geübt: Heute','WEITERLERNEN',
-  'Zum Bestehen sind mindestens 70 % erforderlich.',
+  'Zum Bestehen sind mindestens 50 % erforderlich.',
   'LERNEN · ETAPPE 1/5','0/3 Mini-Lektionen',
   'Der nächste Lernschritt wird erst nach Abschluss dieser Etappe freigeschaltet.',
   'Tagesaufgaben 0/3 · Wochenrhythmus 1/5 Tage',

@@ -22,7 +22,7 @@
  // of that rarity or better). Tuned so that a learner doing 3–4 lessons a day opens a common chest about every 2 days,
  // a rare one about every 5, an epic one about every 10 and a legendary one about every 3 weeks. As in collection games,
  // a chest's name says how much it holds, not that it holds an item of that rarity: a legendary item comes from about
- // one legendary chest in ten (2% per item, 5 items), and bad-luck protection makes sure it comes after 30 chests at most.
+ // one legendary chest in ten (2% per item, 5 items). There is no bad-luck counter.
  const CHESTS=[
   {r:'common',price:40,items:2,odds:[82,16,1.8,0.2],sp:[6,12],animal:0},
   {r:'rare',price:100,items:3,odds:[60,34,5.6,0.4],sp:[15,30],animal:.01},
@@ -31,58 +31,57 @@
  ];
  // The daily gift is a small free chest, once a day.
  const GIFT={r:'common',price:0,items:1,odds:[90,9.5,0.5,0],sp:[3,6],animal:0,gift:true};
- // Bad-luck protection (shown in the shop): after PITY.epic chests in a row without an epic-or-better item the next one
- // has one; after PITY.legendary chests without a legendary item the next one has one. The daily gift counts too.
- const PITY={epic:8,legendary:30};
  // A reward the learner already has turns into Sparkles by its rarity (it stays that rarity on the card).
  const DUPE={common:10,rare:20,epic:40,legendary:80},DUPE_ANIMAL=100;
  // Sparkles for learning: each finished lesson (5+ questions) gives LESSON_SP, a lesson without mistakes PERFECT_SP more,
  // up to DAILY_SP_CAP a day.
- const LESSON_SP=3,PERFECT_SP=2,DAILY_SP_CAP=30;
+ // A review session ("Hızlı tekrar" and the other reviews) pays like a lesson only REVIEW_PAID times a day, so Sparkles come
+ // mostly from new lessons; more reviews still give XP and keep the streak.
+ const LESSON_SP=3,PERFECT_SP=2,DAILY_SP_CAP=30,REVIEW_PAID=3;
  const ANIMALS=['lion','cat','wolf','owl','turtle','eagle'];
 
  const T={
-  tr:{pityTitle:'Şanssızlık koruması',pityNote:'Şansın yaver gitmezse garanti ödül gelir. Günlük hediye de sayılır.',pityEpic:'Nadir garantisi',pityLeg:'Efsanevi garantisi',pityLeft:n=>n===1?'Sonraki sandıkta!':n+' sandık kaldı',guaranteeL:r=>'En az 1 '+({rare:'Ender',epic:'Nadir',legendary:'Efsanevi'}[r])+' eşya garanti',earnL:n=>'+'+n+' Pırıltı',earnWhy:'Dersi bitirdin',earnPerfect:'Hatasız!',earnCap:'Bugünkü ders Pırıltı’sının hepsini topladın.',open:'AÇ',need:'Yeterli Pırıltı yok',newL:'YENİ!',dupe:n=>'Zaten sende · +'+n+' Pırıltı',left:n=>n+' kaldı',spName:'Pırıltı',done:'Tamam',got:'Kazandıkların',wardrobeSoon:'Kıyafetler Hayvan Odası’na eklendi; oda açılınca giyebilirsin.',wardrobeAdded:'Kıyafetler gardırobuna eklendi.',newAnimal:'Yeni yol arkadaşı!',animalChance:'Yol arkadaşı şansı',giftDone:'Bugünkü hediyeni aldın. Yarın yine gel!',tomorrow:'YARIN',tapNext:'Devam etmek için dokun',tab:'Market',title:'Market',deals:'Günün Teklifleri',refresh:'Yenilenme',chests:'Sandıklar',animals:'Yol Arkadaşları',outfits:'Kıyafetler',guide:'Nadirlik',
+  tr:{guaranteeL:r=>'En az 1 '+({rare:'Ender',epic:'Nadir',legendary:'Efsanevi'}[r])+' eşya garanti',earnL:n=>'+'+n+' Pırıltı',earnWhy:'Dersi bitirdin',earnPerfect:'Hatasız!',earnCap:'Bugünkü ders Pırıltı’sının hepsini topladın.',open:'AÇ',need:'Yeterli Pırıltı yok',newL:'YENİ!',dupe:n=>'Zaten sende · +'+n+' Pırıltı',left:n=>n+' kaldı',spName:'Pırıltı',done:'Tamam',got:'Kazandıkların',wardrobeSoon:'Kıyafetler Hayvan Odası’na eklendi; oda açılınca giyebilirsin.',wardrobeAdded:'Kıyafetler gardırobuna eklendi.',newAnimal:'Yeni yol arkadaşı!',animalChance:'Yol arkadaşı şansı',giftDone:'Bugünkü hediyeni aldın. Yarın yine gel!',tomorrow:'YARIN',tapNext:'Devam etmek için dokun',tab:'Market',title:'Market',deals:'Günlük Hediye',refresh:'Yenilenme',chests:'Sandıklar',animals:'Yol Arkadaşları',outfits:'Kıyafetler',guide:'Nadirlik',
    free:'ÜCRETSİZ',gift:'Günlük hediye',chest:r=>({common:'Sıradan',rare:'Ender',epic:'Nadir',legendary:'Efsanevi'}[r])+' Sandık',
    rar:{common:'Sıradan',rare:'Ender',epic:'Nadir',legendary:'Efsanevi'},items:n=>n+' eşya',fromChest:'Sandıktan',soon:'Yakında',
    soonToast:'Market çok yakında açılıyor. Pırıltılarını biriktirmeye devam et!',owned:'Sende',
-   animalsNote:'Yol arkadaşları Ender, Nadir ve Efsanevi sandıklardan çıkabilir.',chances:'Bir eşyanın nadirlik olasılığı',inside:'İçinden önce Pırıltı, sonra kıyafetler çıkar; Ender ve üstü sandıklarda yol arkadaşı da çıkabilir.',
+   animalsNote:'Yol arkadaşları seviye atlayınca açılır. Ender ve üstü sandıklardan daha erken de çıkabilir.',lvl:n=>'Seviye '+n,chances:'Bir eşyanın nadirlik olasılığı',inside:'İçinden önce Pırıltı, sonra kıyafetler çıkar; Ender ve üstü sandıklarda yol arkadaşı da çıkabilir.',
    outfitFor:'Kimin için?',outfitDesc:'Yol arkadaşının giyebileceği kıyafet.',animalDesc:'Yeni bir yol arkadaşı.',giftDesc:'Her gün bir küçük hediye.',
    guideTx:{common:'Kolayca bulunur.',rare:'Daha az çıkar.',epic:'Az bulunur, özel parçalar.',legendary:'En değerli ve en zor bulunan.'},
    honest:'Pırıltı yalnızca öğrenerek kazanılır; gerçek parayla satılmaz. Sandıkların olasılıkları açıkça gösterilir.',
    balance:'Pırıltın',close:'Kapat',buy:'Satın al',discount:'İNDİRİM',animal:{lion:'Aslan',cat:'Kedi',wolf:'Kurt',owl:'Baykuş',turtle:'Kaplumbağa',eagle:'Kartal'}},
-  en:{pityTitle:'Bad-luck protection',pityNote:'If luck is not on your side, a reward is guaranteed. The daily gift counts too.',pityEpic:'Epic guarantee',pityLeg:'Legendary guarantee',pityLeft:n=>n===1?'Next chest!':n+' chests to go',guaranteeL:r=>'At least 1 '+({rare:'Rare',epic:'Epic',legendary:'Legendary'}[r])+' item guaranteed',earnL:n=>'+'+n+' Sparkles',earnWhy:'Lesson finished',earnPerfect:'No mistakes!',earnCap:'You collected all of today’s lesson Sparkles.',open:'OPEN',need:'Not enough Sparkles',newL:'NEW!',dupe:n=>'Already yours · +'+n+' Sparkles',left:n=>n+' left',spName:'Sparkles',done:'Done',got:'Your rewards',wardrobeSoon:'Outfits were added to the Animal Room; wear them once it opens.',wardrobeAdded:'Outfits were added to your wardrobe.',newAnimal:'New companion!',animalChance:'Companion chance',giftDone:'You took today’s gift. Come back tomorrow!',tomorrow:'TOMORROW',tapNext:'Tap to continue',tab:'Shop',title:'Shop',deals:'Daily Deals',refresh:'Refreshes in',chests:'Chests',animals:'Companions',outfits:'Outfits',guide:'Rarity',
+  en:{guaranteeL:r=>'At least 1 '+({rare:'Rare',epic:'Epic',legendary:'Legendary'}[r])+' item guaranteed',earnL:n=>'+'+n+' Sparkles',earnWhy:'Lesson finished',earnPerfect:'No mistakes!',earnCap:'You collected all of today’s lesson Sparkles.',open:'OPEN',need:'Not enough Sparkles',newL:'NEW!',dupe:n=>'Already yours · +'+n+' Sparkles',left:n=>n+' left',spName:'Sparkles',done:'Done',got:'Your rewards',wardrobeSoon:'Outfits were added to the Animal Room; wear them once it opens.',wardrobeAdded:'Outfits were added to your wardrobe.',newAnimal:'New companion!',animalChance:'Companion chance',giftDone:'You took today’s gift. Come back tomorrow!',tomorrow:'TOMORROW',tapNext:'Tap to continue',tab:'Shop',title:'Shop',deals:'Daily Gift',refresh:'Refreshes in',chests:'Chests',animals:'Companions',outfits:'Outfits',guide:'Rarity',
    free:'FREE',gift:'Daily gift',chest:r=>({common:'Common',rare:'Rare',epic:'Epic',legendary:'Legendary'}[r])+' Chest',
    rar:{common:'Common',rare:'Rare',epic:'Epic',legendary:'Legendary'},items:n=>n+' items',fromChest:'From chests',soon:'Soon',
    soonToast:'The shop opens very soon. Keep collecting Sparkles!',owned:'Owned',
-   animalsNote:'Companions can come out of Rare, Epic and Legendary chests.',chances:'Rarity chance per item',inside:'Sparkles come first, then outfits; from Rare chests up, a companion can come out too.',
+   animalsNote:'Companions unlock as you level up. They can also come out of Rare chests and up, sooner.',lvl:n=>'Level '+n,chances:'Rarity chance per item',inside:'Sparkles come first, then outfits; from Rare chests up, a companion can come out too.',
    outfitFor:'For whom?',outfitDesc:'An outfit your companion can wear.',animalDesc:'A new companion.',giftDesc:'A small gift every day.',
    guideTx:{common:'Easy to find.',rare:'Turns up less often.',epic:'Hard to find, special pieces.',legendary:'The rarest and most precious.'},
    honest:'Sparkles are earned by learning only and are never sold for real money. Chest chances are shown openly.',
    balance:'Your Sparkles',close:'Close',buy:'Buy',discount:'SALE',animal:{lion:'Lion',cat:'Cat',wolf:'Wolf',owl:'Owl',turtle:'Turtle',eagle:'Eagle'}},
-  de:{pityTitle:'Pech-Schutz',pityNote:'Wenn das Glück fehlt, ist eine Belohnung garantiert. Das Tagesgeschenk zählt mit.',pityEpic:'Episch-Garantie',pityLeg:'Legendär-Garantie',pityLeft:n=>n===1?'Nächste Truhe!':'noch '+n+' Truhen',guaranteeL:r=>'Mindestens 1 '+({rare:'seltenes',epic:'episches',legendary:'legendäres'}[r])+' Teil garantiert',earnL:n=>'+'+n+' Funkeln',earnWhy:'Lektion geschafft',earnPerfect:'Fehlerfrei!',earnCap:'Du hast alle Lektions-Funkeln für heute.',open:'ÖFFNEN',need:'Nicht genug Funkeln',newL:'NEU!',dupe:n=>'Schon deins · +'+n+' Funkeln',left:n=>'noch '+n,spName:'Funkeln',done:'Fertig',got:'Deine Belohnungen',wardrobeSoon:'Die Outfits liegen im Tierzimmer; sobald es öffnet, kannst du sie tragen.',wardrobeAdded:'Die Outfits sind in deiner Garderobe.',newAnimal:'Neuer Begleiter!',animalChance:'Begleiter-Chance',giftDone:'Dein Geschenk für heute hast du. Komm morgen wieder!',tomorrow:'MORGEN',tapNext:'Tippen zum Weitermachen',tab:'Shop',title:'Shop',deals:'Tagesangebote',refresh:'Neu in',chests:'Truhen',animals:'Begleiter',outfits:'Outfits',guide:'Seltenheit',
+  de:{guaranteeL:r=>'Mindestens 1 '+({rare:'seltenes',epic:'episches',legendary:'legendäres'}[r])+' Teil garantiert',earnL:n=>'+'+n+' Funkeln',earnWhy:'Lektion geschafft',earnPerfect:'Fehlerfrei!',earnCap:'Du hast alle Lektions-Funkeln für heute.',open:'ÖFFNEN',need:'Nicht genug Funkeln',newL:'NEU!',dupe:n=>'Schon deins · +'+n+' Funkeln',left:n=>'noch '+n,spName:'Funkeln',done:'Fertig',got:'Deine Belohnungen',wardrobeSoon:'Die Outfits liegen im Tierzimmer; sobald es öffnet, kannst du sie tragen.',wardrobeAdded:'Die Outfits sind in deiner Garderobe.',newAnimal:'Neuer Begleiter!',animalChance:'Begleiter-Chance',giftDone:'Dein Geschenk für heute hast du. Komm morgen wieder!',tomorrow:'MORGEN',tapNext:'Tippen zum Weitermachen',tab:'Shop',title:'Shop',deals:'Tagesgeschenk',refresh:'Neu in',chests:'Truhen',animals:'Begleiter',outfits:'Outfits',guide:'Seltenheit',
    free:'GRATIS',gift:'Tagesgeschenk',chest:r=>({common:'Gewöhnliche',rare:'Seltene',epic:'Epische',legendary:'Legendäre'}[r])+' Truhe',
    rar:{common:'Gewöhnlich',rare:'Selten',epic:'Episch',legendary:'Legendär'},items:n=>n+' Teile',fromChest:'Aus Truhen',soon:'Bald',
    soonToast:'Der Shop öffnet sehr bald. Sammle weiter Funkeln!',owned:'Im Besitz',
-   animalsNote:'Begleiter können aus seltenen, epischen und legendären Truhen kommen.',chances:'Seltenheit pro Teil',inside:'Zuerst Funkeln, dann Outfits; ab seltenen Truhen kann auch ein Begleiter kommen.',
+   animalsNote:'Begleiter werden mit neuen Stufen freigeschaltet. Aus seltenen Truhen und besser können sie auch früher kommen.',lvl:n=>'Stufe '+n,chances:'Seltenheit pro Teil',inside:'Zuerst Funkeln, dann Outfits; ab seltenen Truhen kann auch ein Begleiter kommen.',
    outfitFor:'Für wen?',outfitDesc:'Ein Outfit für deinen Begleiter.',animalDesc:'Ein neuer Begleiter.',giftDesc:'Jeden Tag ein kleines Geschenk.',
    guideTx:{common:'Leicht zu finden.',rare:'Seltener zu finden.',epic:'Schwer zu finden, besondere Teile.',legendary:'Das Seltenste und Wertvollste.'},
    honest:'Funkeln gibt es nur fürs Lernen, nie für echtes Geld. Die Chancen der Truhen werden offen gezeigt.',
    balance:'Deine Funkeln',close:'Schließen',buy:'Kaufen',discount:'RABATT',animal:{lion:'Löwe',cat:'Katze',wolf:'Wolf',owl:'Eule',turtle:'Schildkröte',eagle:'Adler'}},
-  fr:{pityTitle:'Protection malchance',pityNote:'Si la chance n’est pas là, une récompense est garantie. Le cadeau du jour compte aussi.',pityEpic:'Garantie épique',pityLeg:'Garantie légendaire',pityLeft:n=>n===1?'Au prochain coffre !':'encore '+n+' coffres',guaranteeL:r=>'Au moins 1 objet '+({rare:'rare',epic:'épique',legendary:'légendaire'}[r])+' garanti',earnL:n=>'+'+n+' Éclats',earnWhy:'Leçon terminée',earnPerfect:'Sans faute !',earnCap:'Tu as pris tous les Éclats de leçon du jour.',open:'OUVRIR',need:'Pas assez d’Éclats',newL:'NOUVEAU !',dupe:n=>'Déjà à toi · +'+n+' Éclats',left:n=>'encore '+n,spName:'Éclats',done:'OK',got:'Tes récompenses',wardrobeSoon:'Les tenues sont dans la salle des animaux ; tu pourras les porter à son ouverture.',wardrobeAdded:'Les tenues sont dans ta garde-robe.',newAnimal:'Nouveau compagnon !',animalChance:'Chance de compagnon',giftDone:'Tu as pris le cadeau du jour. Reviens demain !',tomorrow:'DEMAIN',tapNext:'Touche pour continuer',tab:'Boutique',title:'Boutique',deals:'Offres du jour',refresh:'Nouveau dans',chests:'Coffres',animals:'Compagnons',outfits:'Tenues',guide:'Rareté',
+  fr:{guaranteeL:r=>'Au moins 1 objet '+({rare:'rare',epic:'épique',legendary:'légendaire'}[r])+' garanti',earnL:n=>'+'+n+' Éclats',earnWhy:'Leçon terminée',earnPerfect:'Sans faute !',earnCap:'Tu as pris tous les Éclats de leçon du jour.',open:'OUVRIR',need:'Pas assez d’Éclats',newL:'NOUVEAU !',dupe:n=>'Déjà à toi · +'+n+' Éclats',left:n=>'encore '+n,spName:'Éclats',done:'OK',got:'Tes récompenses',wardrobeSoon:'Les tenues sont dans la salle des animaux ; tu pourras les porter à son ouverture.',wardrobeAdded:'Les tenues sont dans ta garde-robe.',newAnimal:'Nouveau compagnon !',animalChance:'Chance de compagnon',giftDone:'Tu as pris le cadeau du jour. Reviens demain !',tomorrow:'DEMAIN',tapNext:'Touche pour continuer',tab:'Boutique',title:'Boutique',deals:'Cadeau du jour',refresh:'Nouveau dans',chests:'Coffres',animals:'Compagnons',outfits:'Tenues',guide:'Rareté',
    free:'GRATUIT',gift:'Cadeau du jour',chest:r=>'Coffre '+({common:'commun',rare:'rare',epic:'épique',legendary:'légendaire'}[r]),
    rar:{common:'Commun',rare:'Rare',epic:'Épique',legendary:'Légendaire'},items:n=>n+' objets',fromChest:'Dans les coffres',soon:'Bientôt',
    soonToast:'La boutique ouvre très bientôt. Continue à gagner des Éclats !',owned:'Possédé',
-   animalsNote:'Les compagnons peuvent sortir des coffres rares, épiques et légendaires.',chances:'Chance de rareté par objet',inside:'D’abord des Éclats, puis des tenues ; dès les coffres rares, un compagnon peut aussi sortir.',
+   animalsNote:'Les compagnons se débloquent en montant de niveau. Ils peuvent aussi sortir plus tôt des coffres rares et au-dessus.',lvl:n=>'Niveau '+n,chances:'Chance de rareté par objet',inside:'D’abord des Éclats, puis des tenues ; dès les coffres rares, un compagnon peut aussi sortir.',
    outfitFor:'Pour qui ?',outfitDesc:'Une tenue pour ton compagnon.',animalDesc:'Un nouveau compagnon.',giftDesc:'Un petit cadeau chaque jour.',
    guideTx:{common:'Facile à trouver.',rare:'Plus rare.',epic:'Difficile à trouver, pièces spéciales.',legendary:'Le plus rare et le plus précieux.'},
    honest:'Les Éclats se gagnent uniquement en apprenant et ne sont jamais vendus contre de l’argent. Les chances des coffres sont affichées.',
    balance:'Tes Éclats',close:'Fermer',buy:'Acheter',discount:'PROMO',animal:{lion:'Lion',cat:'Chat',wolf:'Loup',owl:'Hibou',turtle:'Tortue',eagle:'Aigle'}},
-  ar:{pityTitle:'حماية سوء الحظ',pityNote:'إن لم يحالفك الحظ تأتيك مكافأة مضمونة. وتُحتسب هدية اليوم أيضًا.',pityEpic:'ضمان الملحمي',pityLeg:'ضمان الأسطوري',pityLeft:n=>n===1?'في الصندوق التالي!':'باقٍ '+n+' صناديق',guaranteeL:r=>'قطعة '+({rare:'نادرة',epic:'ملحمية',legendary:'أسطورية'}[r])+' واحدة على الأقل مضمونة',earnL:n=>'+'+n+' لمعة',earnWhy:'أنهيت الدرس',earnPerfect:'بلا أخطاء!',earnCap:'جمعت كل لمعات الدروس لهذا اليوم.',open:'افتح',need:'لا تكفي اللمعات',newL:'جديد!',dupe:n=>'لديك بالفعل · +'+n+' لمعة',left:n=>'باقٍ '+n,spName:'لمعات',done:'تم',got:'مكافآتك',wardrobeSoon:'أُضيفت الملابس إلى غرفة الحيوانات؛ يمكنك ارتداؤها عند افتتاحها.',wardrobeAdded:'أُضيفت الملابس إلى خزانتك.',newAnimal:'رفيق جديد!',animalChance:'فرصة الرفيق',giftDone:'أخذت هدية اليوم. عد غدًا!',tomorrow:'غدًا',tapNext:'اضغط للمتابعة',tab:'المتجر',title:'المتجر',deals:'عروض اليوم',refresh:'يتجدد بعد',chests:'الصناديق',animals:'الرفاق',outfits:'الملابس',guide:'الندرة',
+  ar:{guaranteeL:r=>'قطعة '+({rare:'نادرة',epic:'ملحمية',legendary:'أسطورية'}[r])+' واحدة على الأقل مضمونة',earnL:n=>'+'+n+' لمعة',earnWhy:'أنهيت الدرس',earnPerfect:'بلا أخطاء!',earnCap:'جمعت كل لمعات الدروس لهذا اليوم.',open:'افتح',need:'لا تكفي اللمعات',newL:'جديد!',dupe:n=>'لديك بالفعل · +'+n+' لمعة',left:n=>'باقٍ '+n,spName:'لمعات',done:'تم',got:'مكافآتك',wardrobeSoon:'أُضيفت الملابس إلى غرفة الحيوانات؛ يمكنك ارتداؤها عند افتتاحها.',wardrobeAdded:'أُضيفت الملابس إلى خزانتك.',newAnimal:'رفيق جديد!',animalChance:'فرصة الرفيق',giftDone:'أخذت هدية اليوم. عد غدًا!',tomorrow:'غدًا',tapNext:'اضغط للمتابعة',tab:'المتجر',title:'المتجر',deals:'هدية اليوم',refresh:'يتجدد بعد',chests:'الصناديق',animals:'الرفاق',outfits:'الملابس',guide:'الندرة',
    free:'مجاني',gift:'هدية اليوم',chest:r=>'صندوق '+({common:'عادي',rare:'نادر',epic:'ملحمي',legendary:'أسطوري'}[r]),
    rar:{common:'عادي',rare:'نادر',epic:'ملحمي',legendary:'أسطوري'},items:n=>n+' قطع',fromChest:'من الصناديق',soon:'قريبًا',
    soonToast:'المتجر يفتح قريبًا جدًا. واصل جمع اللمعات!',owned:'لديك',
-   animalsNote:'قد يخرج الرفاق من الصناديق النادرة والملحمية والأسطورية.',chances:'احتمال الندرة لكل قطعة',inside:'أولًا لمعات ثم ملابس؛ ومن الصناديق النادرة فأعلى قد يخرج رفيق أيضًا.',
+   animalsNote:'يُفتح الرفاق مع ارتفاع المستوى، وقد يخرجون أبكر من الصناديق النادرة وما فوقها.',lvl:n=>'المستوى '+n,chances:'احتمال الندرة لكل قطعة',inside:'أولًا لمعات ثم ملابس؛ ومن الصناديق النادرة فأعلى قد يخرج رفيق أيضًا.',
    outfitFor:'لمن؟',outfitDesc:'ملابس يرتديها رفيقك.',animalDesc:'رفيق جديد.',giftDesc:'هدية صغيرة كل يوم.',
    guideTx:{common:'سهل الإيجاد.',rare:'يظهر أقل.',epic:'صعب الإيجاد، قطع مميزة.',legendary:'الأندر والأثمن.'},
    honest:'تُكسب اللمعات بالتعلّم فقط ولا تُباع بمال حقيقي. احتمالات الصناديق معروضة بوضوح.',
@@ -106,16 +105,9 @@
  const body=a=>'assets/companions/'+a+'/'+a+'_body.webp';
  const curAnimal=()=>{const c=String(app().profile?.companion||'');return ANIMALS.includes(c)?c:'lion'};
  let outfitAnimal=null;
+ const LVL=a=>{try{return (window.DEEN_COMPANIONS&&DEEN_COMPANIONS.levels&&DEEN_COMPANIONS.levels[a])||1}catch(_){return 1}};
  const unlocked=a=>{try{return !!(window.DEEN_COMPANIONS&&DEEN_COMPANIONS.isUnlocked&&DEEN_COMPANIONS.isUnlocked(a))}catch(_){return false}};
 
- // Daily deals: a free gift and five outfits for the current companion, chosen by the date (the same all day).
- const dayKey=()=>{const d=new Date();return d.getFullYear()*10000+(d.getMonth()+1)*100+d.getDate()};
- function seeded(n){let x=n;return()=>{x=(x*1103515245+12345)%2147483648;return x/2147483648}}
- function deals(){
-  const a=curAnimal(),pool=OUTFITS.filter(o=>o.art[a]);const rnd=seeded(dayKey()+ANIMALS.indexOf(a)*7919);
-  const picked=[];const copy=pool.slice();while(copy.length&&picked.length<5)picked.push(copy.splice(Math.floor(rnd()*copy.length),1)[0]);
-  return picked.map((o,i)=>({kind:'outfit',o,a,sale:i===1?20:0}));
- }
  function countdown(){const n=new Date(),m=new Date(n);m.setHours(24,0,0,0);let s=Math.max(0,Math.floor((m-n)/1000));const h=Math.floor(s/3600);s-=h*3600;const mm=Math.floor(s/60);s-=mm*60;return [h,mm,s].map(x=>String(x).padStart(2,'0')).join(':')}
 
  // ---- Markup ----
@@ -129,7 +121,7 @@
  const priceBtn=(it)=>{
   const L=t();
   if(it.kind==='gift')return '<span class="mk-price free'+(giftClaimed()?' done':'')+'">'+esc(giftClaimed()?L.tomorrow:L.free)+'</span>';
-  if(it.kind==='animal')return '<span class="mk-price chestonly">'+esc(L.fromChest)+'</span>';
+  if(it.kind==='animal')return '<span class="mk-price chestonly">'+esc(unlocked(it.a)?L.owned:L.lvl(LVL(it.a)))+'</span>';
   const p=priceOf(it),old=it.sale?Math.round(p/(1-it.sale/100)/5)*5:0;
   return '<span class="mk-price">'+(old?'<s>'+old+'</s>':'')+GEM+'<b>'+p+'</b></span>';
  };
@@ -145,11 +137,6 @@
    '<span class="mk-name">'+esc(nameOf(it))+'</span>'+priceBtn(it)+'</button>'};
  const banner=(title,side)=>'<div class="mk-banner"><h2>'+esc(title)+'</h2>'+(side||'')+'</div>';
 
- function pityHtml(){
-  const L=t();let p={epic:0,legendary:0};try{p=pity()}catch(_){}
-  const row=(k,label)=>{const n=Math.min(PITY[k],p[k]+1),left=PITY[k]-p[k];return '<div class="mk-pity-row" data-r="'+k+'"><span class="mk-dia"></span><b>'+esc(label)+'</b><i><em style="width:'+Math.round(n/PITY[k]*100)+'%"></em></i><small>'+esc(L.pityLeft(Math.max(1,left)))+'</small></div>'};
-  return '<div class="mk-pity"><div class="mk-pity-head"><b>'+esc(L.pityTitle)+'</b><small>'+esc(L.pityNote)+'</small></div>'+row('epic',L.pityEpic)+row('legendary',L.pityLeg)+'</div>';
- }
  function render(){
   const host=document.getElementById('marketScreen');if(!host)return;
   const L=t(),l=lang();ITEMS=[];
@@ -161,19 +148,14 @@
    '<div class="mk-bal" aria-label="'+esc(L.balance+': '+bal)+'">'+GEM+'<b>'+bal+'</b></div></header>';
   // Daily deals
   h+='<section class="mk-sec">'+banner(L.deals,'<span class="mk-timer">'+CLOCK+'<span>'+esc(L.refresh)+' </span><b id="mkTimer">'+countdown()+'</b></span>')+
-   '<div class="mk-grid">'+card({...gift,kind:'gift'},' mk-gift')+deals().map(d=>card(d)).join('')+'</div></section>';
+   '<div class="mk-grid">'+card({...gift,kind:'gift'},' mk-gift')+'</div></section>';
   // Chests
   h+='<section class="mk-sec">'+banner(L.chests)+'<div class="mk-chests">'+CHESTS.map(c=>{const it={kind:'chest',...c};const i=ITEMS.push(it)-1;
    return '<button type="button" class="mk-chest" data-r="'+c.r+'" data-i="'+i+'" aria-label="'+esc(L.chest(c.r))+'"><span class="mk-chest-glow"></span>'+
     '<img src="assets/design/market/chest-'+c.r+'.webp" alt="" loading="lazy" decoding="async"><span class="mk-chest-name">'+esc(L.chest(c.r))+'</span>'+
-    '<span class="mk-chest-items">'+esc(L.items(c.items))+'</span><span class="mk-price">'+GEM+'<b>'+c.price+'</b></span></button>'}).join('')+'</div>'+pityHtml()+'</section>';
+    '<span class="mk-chest-items">'+esc(L.items(c.items))+'</span><span class="mk-price">'+GEM+'<b>'+c.price+'</b></span></button>'}).join('')+'</div></section>';
   // Companions
   h+='<section class="mk-sec">'+banner(L.animals)+'<p class="mk-note">'+esc(L.animalsNote)+'</p><div class="mk-row">'+ANIMALS.map(a=>card({kind:'animal',a},' mk-tall')).join('')+'</div></section>';
-  // Outfits
-  const list=OUTFITS.filter(o=>o.art[outfitAnimal]).sort((x,y)=>x.cost-y.cost);
-  h+='<section class="mk-sec">'+banner(L.outfits)+'<div class="mk-pick" role="tablist" aria-label="'+esc(L.outfitFor)+'">'+ANIMALS.map(a=>
-   '<button type="button" role="tab" class="mk-pet'+(a===outfitAnimal?' on':'')+'" data-pet="'+a+'" aria-selected="'+(a===outfitAnimal)+'" aria-label="'+esc(L.animal[a])+'"><img src="assets/companions/'+a+'/'+a+'_avatar.png" alt="" loading="lazy"></button>').join('')+
-   '</div><div class="mk-grid">'+list.map(o=>card({kind:'outfit',o,a:outfitAnimal})).join('')+'</div></section>';
   // Rarity guide
   h+='<section class="mk-sec">'+banner(L.guide)+'<div class="mk-guide">'+RARITY.map(r=>'<div class="mk-guide-row" data-r="'+r+'"><span class="mk-dia"></span><b>'+esc(L.rar[r])+'</b><small>'+esc(L.guideTx[r])+'</small></div>').join('')+'</div>'+
    '<p class="mk-honest">'+esc(L.honest)+'</p></section></div>';
@@ -190,7 +172,7 @@
   const desc=it.kind==='outfit'?L.outfitDesc:it.kind==='animal'?L.animalDesc:it.kind==='gift'?L.giftDesc:L.inside;
   const odds=it.kind==='chest'?'<div class="mk-odds"><small>'+esc(L.chances)+'</small>'+RARITY.map((k,i)=>'<div class="mk-odd" data-r="'+k+'"><span>'+esc(L.rar[k])+'</span><i><em style="width:'+it.odds[i]+'%"></em></i><b>'+pct(it.odds[i])+'</b></div>').join('')+'@@PET@@</div>'+'@@GUAR@@':'';
   const opens=it.kind==='chest'||it.kind==='gift',giftTaken=it.kind==='gift'&&giftClaimed();
-  const price=it.kind==='gift'?esc(giftTaken?L.tomorrow:L.free):it.kind==='animal'?esc(L.fromChest):GEM+'<b>'+priceOf(it)+'</b>';
+  const price=it.kind==='gift'?esc(giftTaken?L.tomorrow:L.free):it.kind==='animal'?esc(unlocked(it.a)?L.owned:L.lvl(LVL(it.a))):GEM+'<b>'+priceOf(it)+'</b>';
   const guar=it.kind==='chest'&&it.guarantee?'<div class="mk-guar" data-r="'+it.guarantee+'">★ '+esc(L.guaranteeL(it.guarantee))+'</div>':'';
   const animalOdds=it.kind==='chest'&&it.animal?'<div class="mk-odd mk-odd-pet"><span>'+esc(L.animalChance)+'</span><i><em style="width:'+Math.round(it.animal*100)+'%"></em></i><b>'+pct(Math.round(it.animal*100))+'</b></div>':'';
   s.innerHTML=('<div class="mk-sheet-back"></div><div class="mk-sheet-card" data-r="'+r+'"><button type="button" class="mk-sheet-x" aria-label="'+esc(L.close)+'">×</button>'+
@@ -218,15 +200,13 @@
  function pickRarity(odds){let x=Math.random()*odds.reduce((a,b)=>a+b,0);for(let i=0;i<RARITY.length;i++){x-=odds[i];if(x<0)return RARITY[i]}return RARITY[0]}
  // The animal shown wearing an outfit: the learner's companion when the outfit is drawn for it, else the first one it is.
  const artAnimal=o=>o.art[curAnimal()]?curAnimal():ANIMALS.find(a=>o.art[a])||'lion';
- function pity(){const p=mmeta().pity=mmeta().pity&&typeof mmeta().pity==='object'?mmeta().pity:{};p.epic=Number(p.epic)||0;p.legendary=Number(p.legendary)||0;return p}
  const tierOf=r=>RARITY.indexOf(r);
  function roll(c){
-  const owned=new Set(cmeta().items),out=[{kind:'sp',n:rand(c.sp[0],c.sp[1]),r:c.r}],p=pity();
-  // Rarities first, then the guarantees: the chest's own, and bad-luck protection. A guarantee lifts the lowest item.
+  const owned=new Set(cmeta().items),out=[{kind:'sp',n:rand(c.sp[0],c.sp[1]),r:c.r}];
+  // Rarities first, then the chest's own guarantee, which lifts the lowest item. No bad-luck counter: chests are pure luck.
   const rs=Array.from({length:c.items},()=>pickRarity(c.odds));
   const need=[];
   if(c.guarantee)need.push(c.guarantee);
-  if(p.legendary>=PITY.legendary-1)need.push('legendary');else if(p.epic>=PITY.epic-1)need.push('epic');
   for(const g of need){if(rs.some(r=>tierOf(r)>=tierOf(g)))continue;let lo=0;rs.forEach((r,k)=>{if(tierOf(r)<tierOf(rs[lo]))lo=k});rs[lo]=g}
   const petSlot=Math.random()<(c.animal||0)?Math.floor(Math.random()*c.items):-1;
   rs.forEach((r,k)=>{
@@ -254,8 +234,7 @@
   }
   st.currency=Math.max(0,Math.round((Number(st.currency)||0)-(c.gift?0:c.price)+gain));
   const mm=mmeta();if(c.gift)mm.gift=today();
-  const best=Math.max(...rewards.filter(x=>x.kind!=='sp').map(x=>tierOf(x.r)));const p=pity();
-  p.epic=best>=tierOf('epic')?0:p.epic+1;p.legendary=best>=tierOf('legendary')?0:p.legendary+1;
+  delete mm.pity;
   mm.history.push({at:Date.now(),chest:c.gift?'gift':c.r,price:c.gift?0:c.price,got:rewards.map(x=>x.kind==='sp'?'sp:'+x.n:x.kind==='animal'?'animal:'+x.a+(x.fresh?'':':dupe'):'outfit:'+x.o.id+(x.fresh?'':':dupe'))});mm.history=mm.history.slice(-60);
   try{saveState()}catch(_){}try{updateUI()}catch(_){}
   return {chest:c,rewards};
@@ -348,7 +327,8 @@
   mm.paidAt=Math.max(...fresh.map(h=>Number(h.at)||0));
   const e=mm.earn=mm.earn&&mm.earn.date===today()?mm.earn:{date:today(),n:0};
   let gain=0,perfect=false;
-  for(const h of fresh){if((Number(h.total)||0)<5)continue;let g=LESSON_SP;if(h.perfect){g+=PERFECT_SP;perfect=true}g=Math.min(g,DAILY_SP_CAP-e.n-gain);if(g>0)gain+=g}
+  e.r=Number(e.r)||0;
+  for(const h of fresh){if((Number(h.total)||0)<5)continue;const rev=!!h.review||h.stage==='SMART';if(rev&&e.r>=REVIEW_PAID)continue;let g=LESSON_SP;if(h.perfect){g+=PERFECT_SP;perfect=true}g=Math.min(g,DAILY_SP_CAP-e.n-gain);if(g>0){gain+=g;if(rev)e.r++}}
   const capped=e.n+gain>=DAILY_SP_CAP;
   if(gain>0){e.n+=gain;st.currency=Math.max(0,(Number(st.currency)||0)+gain)}
   try{saveState()}catch(_){}try{updateUI()}catch(_){}
@@ -407,5 +387,5 @@
  // bar is first drawn, so it is drawn once with all five tabs.
  try{ensure()}catch(_){}
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',install,{once:true});else install();
- window.DEEN_MARKET=Object.freeze({version:'market-3',pity:()=>({...pity()}),pityRule:{...PITY},payLessons,earning:{lesson:LESSON_SP,perfect:PERFECT_SP,cap:DAILY_SP_CAP},gift:Object.assign({},GIFT),roll:c=>roll(c),buyChest,openChest,isOpening:()=>!!opening,rarities:RARITY.slice(),animalRarity:Object.assign({},ANIMAL_RARITY),chests:CHESTS.map(c=>({...c,odds:c.odds.slice()})),outfitRarity,render,open:()=>{try{navigate('marketScreen')}catch(_){}}});
+ window.DEEN_MARKET=Object.freeze({version:'market-3',payLessons,earning:{lesson:LESSON_SP,perfect:PERFECT_SP,cap:DAILY_SP_CAP},gift:Object.assign({},GIFT),roll:c=>roll(c),buyChest,openChest,isOpening:()=>!!opening,rarities:RARITY.slice(),animalRarity:Object.assign({},ANIMAL_RARITY),chests:CHESTS.map(c=>({...c,odds:c.odds.slice()})),outfitRarity,render,open:()=>{try{navigate('marketScreen')}catch(_){}}});
 })();

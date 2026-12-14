@@ -1,4 +1,3 @@
- function combo(value){const box=$('gfCombo');if(!box)return;if(value<3){box.classList.add('gf-combo-out');later('question',()=>{box.hidden=true;box.className='gf-combo'},130);return}box.hidden=false;box.className='gf-combo'+(value>=7?' gf-premium':value>=5?' gf-gold':'');box.textContent=value+'× SERİ';box.setAttribute('aria-label',value+' doğru seri');classes(box,'gf-combo-pop','question',300)}
  function answer(correct,q){
   const area=$('answerArea'),frameEl=document.querySelector('.question-frame');let target=area?.querySelector('.option.selected')||area?.querySelector('.fill-choice.selected')||area?.querySelector('input')||area?.querySelector('.sequence-zone')||area?.querySelector('.match-grid');
   if(!target)target=frameEl;
@@ -629,3 +628,11 @@ window.DEEN_GAMEPLAY_FEEL_VERSION='5.2.0';
     if(typeof mode!=='string')mode='smart';
     let p=reviewPool(mode,unit);
     if(!p.length){
+      sheet('Tekrar listen hazır değil','<p>Bu listede henüz soru yok. Yeni bir ders tamamladığında tekrar planın oluşur.</p>'+primary('Öğrenmeye dön',"closeSheet();navigate('learnScreen')"));
+      return;
+    }
+    refillEnergy();
+    const cost=mode==='quick'?0:3;
+    if(!state.premium&&state.energy<cost){showEnergy();return}
+    if(!state.premium)state.energy-=cost;
+    const target=mode==='quick'?5:7;

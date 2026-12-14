@@ -179,7 +179,7 @@
     rv.classList.remove('final-mode');
     const total = session.questions.length;
     const pct = Math.round(session.correct / total * 100);
-    const passed = pct >= 70 || session.reviewMastery === 100;
+    const passed = pct >= 50;
     const stageId = session.stage.id;
     const meta = getStageMeta(stageId);
     meta.lastPct = pct;
@@ -217,7 +217,7 @@
     if(resultText){
       if(stageCompletedNow) resultText.textContent = 'Harika! Bu aşamadaki tüm dersler tamamlandı. Sıradaki aşama şimdi açıldı.';
       else if(passed) resultText.textContent = `Çok iyi. Şimdi bu aşamadaki ${session.lessonNo < session.lessonTotal ? 'sonraki derse' : 'son adıma'} geçebilirsin.`;
-      else resultText.textContent = 'Bu aşamayı açmak için bu dersi %70 veya üzeriyle tamamlaman gerekiyor.';
+      else resultText.textContent = 'Bu aşamayı açmak için bu dersi %50 veya üzeriyle tamamlaman gerekiyor.';
     }
 
     const btn = document.getElementById('resultContinueBtn');

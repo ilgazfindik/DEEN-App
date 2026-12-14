@@ -60,7 +60,7 @@ const sleep=ms=>new Promise(r=>setTimeout(r,ms));
   "1 soru tekrar bekliyor.": "1 question is due for review.",
   "5 soru tekrar bekliyor.": "5 questions are due for review.",
   "AŞAMA ÖĞRENME DÖNGÜSÜ": "STAGE LEARNING CYCLE",
-  "Bu mini dersi %70 ve üzeri ile geçmen gerekiyor.": "You need at least 70% to pass this mini lesson.",
+  "Bu mini dersi %50 ve üzeri ile geçmen gerekiyor.": "You need at least 50% to pass this mini lesson.",
   "Bir tur daha": "Try again",
   "Yeni ders açıldı": "New stage unlocked",
   "Altın performans": "Gold performance",
@@ -90,7 +90,7 @@ const sleep=ms=>new Promise(r=>setTimeout(r,ms));
    'Tekrarlarla tamamlanan':'Correct by lesson end',
    'Önce bu adımı sağlamlaştır.':'Strengthen this step before moving on.',
    'Aşama tamamlandı. Yeni düğüm açıldı.':'Stage complete. A new stage has unlocked.',
-   'Geçiş için %70 gerekiyor. Aynı atanmış soru seti korunacak; yeni first-pass içerik tüketilmeyecek.':'You need at least 70% to advance. The same question set will be reused without consuming new first-pass content.'
+   'Geçiş için %50 gerekiyor. Aynı atanmış soru seti korunacak; yeni first-pass içerik tüketilmeyecek.':'You need at least 50% to advance. The same question set will be reused without consuming new first-pass content.'
  })){
    assert.equal(await page.evaluate(v=>DEEN_ENGLISH_UI.t(v),source),expected,'Next-action English: '+source);
  }

@@ -108,3 +108,26 @@
  document.head.appendChild(st);
  window.DEEN_STREAK=Object.freeze({lost,repair:()=>{const i=lost();return !!i&&repair(i)},card,version:'streak-v1'});
 })();
+
+// Arabic and surah lessons (Quran tab) count as learning too: finishing one keeps the streak, counts for the daily goal and
+// gives XP (full the first time a lesson is finished, a little on a repeat). Called by quran-arabic-paths.js and quran-path.js.
+(()=>{
+ 'use strict';
+ if(window.DEEN_SIDE_REWARD)return;
+ const KEY='deen_side_lessons_done_v1',FIRST=20,AGAIN=5;
+ const LANGS={tr:n=>'+'+n+' XP · Serin devam ediyor',en:n=>'+'+n+' XP · Your streak goes on',de:n=>'+'+n+' XP · Deine Serie läuft weiter',fr:n=>'+'+n+' XP · Ta série continue',ar:n=>'+'+n+' XP · سلسلتك مستمرة'};
+ const lang=()=>{try{const l=localStorage.getItem('deen_app_language_v1');return LANGS[l]?l:'tr'}catch(_){return'tr'}};
+ const seen=()=>{try{const v=JSON.parse(localStorage.getItem(KEY)||'[]');return Array.isArray(v)?v:[]}catch(_){return[]}};
+ window.DEEN_SIDE_REWARD=function(kind,id){
+  try{
+   const key=String(kind)+':'+String(id),done=seen(),first=!done.includes(key);
+   if(first){done.push(key);try{localStorage.setItem(KEY,JSON.stringify(done.slice(-600)))}catch(_){}}
+   const xp=award(first?FIRST:AGAIN);
+   try{study()}catch(_){}
+   try{daily().lessons=(Number(daily().lessons)||0)+1}catch(_){}
+   try{saveState()}catch(_){}try{updateUI()}catch(_){}
+   try{toast(LANGS[lang()](xp))}catch(_){}
+   return xp;
+  }catch(_){return 0}
+ };
+})();
