@@ -146,10 +146,11 @@
   const gift={kind:'gift',r:'common'};
   let h='<div class="scroll mk-scroll"><header class="mk-top"><div class="mk-title">'+BAG+'<span>'+esc(L.title)+'</span></div>'+
    '<div class="mk-bal" aria-label="'+esc(L.balance+': '+bal)+'">'+GEM+'<b>'+bal+'</b></div></header>';
+  h+=offerHtml()+earnBarHtml()+questsHtml()+calHtml();
   // Daily deals
   h+='<section class="mk-sec">'+banner(L.deals,'<span class="mk-timer">'+CLOCK+'<span>'+esc(L.refresh)+' </span><b id="mkTimer">'+countdown()+'</b></span>')+
    '<div class="mk-grid">'+card({...gift,kind:'gift'},' mk-gift')+'</div></section>';
-  h+=boostsHtml()+showcaseHtml();
+  h+=boostsHtml()+showcaseHtml()+slotsHtml()+premHtml();
   // Chests
   h+='<section class="mk-sec">'+banner(L.chests)+'<div class="mk-chests">'+CHESTS.map(c=>{const it={kind:'chest',...c};const i=ITEMS.push(it)-1;
    return '<button type="button" class="mk-chest" data-r="'+c.r+'" data-i="'+i+'" aria-label="'+esc(L.chest(c.r))+'"><span class="mk-chest-glow"></span>'+
@@ -229,17 +230,17 @@
   const L=t(),st=app();
   if(!OUTFITS.length){await loadOutfits();if(!OUTFITS.length)return {error:L.soonToast}}
   if(c.gift){if(giftClaimed())return {error:L.giftDone}}
-  else if((Number(st.currency)||0)<c.price)return {error:L.need};
+  else if(!c.free&&(Number(st.currency)||0)<c.price)return {error:L.need};
   const rewards=roll(c),cm=cmeta();let gain=0;
   for(const x of rewards){
    if(x.kind==='sp')gain+=x.n;
    else if(x.kind==='animal'){if(!cm.owned.includes(x.a))cm.owned.push(x.a);else{x.fresh=false;x.dupe=DUPE_ANIMAL;gain+=DUPE_ANIMAL}}
    else if(x.fresh)cm.items.push(x.o.id);else gain+=x.dupe;
   }
-  st.currency=Math.max(0,Math.round((Number(st.currency)||0)-(c.gift?0:c.price)+gain));
+  st.currency=Math.max(0,Math.round((Number(st.currency)||0)-(c.gift||c.free?0:c.price)+gain));
   const mm=mmeta();if(c.gift)mm.gift=today();
   delete mm.pity;
-  mm.history.push({at:Date.now(),chest:c.gift?'gift':c.r,price:c.gift?0:c.price,got:rewards.map(x=>x.kind==='sp'?'sp:'+x.n:x.kind==='animal'?'animal:'+x.a+(x.fresh?'':':dupe'):'outfit:'+x.o.id+(x.fresh?'':':dupe'))});mm.history=mm.history.slice(-60);
+  mm.history.push({at:Date.now(),chest:c.gift?'gift':c.r+(c.free?':free':''),price:c.gift||c.free?0:c.price,got:rewards.map(x=>x.kind==='sp'?'sp:'+x.n:x.kind==='animal'?'animal:'+x.a+(x.fresh?'':':dupe'):'outfit:'+x.o.id+(x.fresh?'':':dupe'))});mm.history=mm.history.slice(-60);
   try{saveState()}catch(_){}try{updateUI()}catch(_){}
   return {chest:c,rewards};
  }
@@ -329,6 +330,7 @@
   if(!mm.paidAt){mm.paidAt=Number(hist[hist.length-1].at)||Date.now();return} // first run: older lessons are not paid
   const fresh=hist.filter(h=>Number(h.at)>mm.paidAt);if(!fresh.length)return;
   mm.paidAt=Math.max(...fresh.map(h=>Number(h.at)||0));
+  try{countLessons(fresh)}catch(_){}
   const e=mm.earn=mm.earn&&mm.earn.date===today()?mm.earn:{date:today(),n:0};
   let gain=0,perfect=false;
   e.r=Number(e.r)||0;
@@ -350,7 +352,8 @@
   const rv=document.getElementById('resultView');if(!rv){setTimeout(watchResults,800);return}
   let was=rv.classList.contains('show');
   new MutationObserver(()=>{const on=rv.classList.contains('show');if(on&&!was)setTimeout(payLessons,250);was=on}).observe(rv,{attributes:true,attributeFilter:['class']});
-  try{const mm=mmeta();const h=app().history;if(!mm.paidAt&&Array.isArray(h)&&h.length)mm.paidAt=Number(h[h.length-1].at)||0}catch(_){}
+  // A new player (no lessons yet) has every coming lesson counted.
+  try{const mm=mmeta();const h=app().history;if(!mm.paidAt)mm.paidAt=Array.isArray(h)&&h.length?Number(h[h.length-1].at)||Date.now():Date.now()}catch(_){}
  }
  function toast(msg){try{if(typeof window.toast==='function'){window.toast(msg);return}}catch(_){}
   const el=document.createElement('div');el.className='mk-toast';el.textContent=msg;(document.getElementById('phone')||document.body).append(el);setTimeout(()=>el.remove(),2600)}
@@ -449,7 +452,7 @@
   const out=[],kinds=new Set();
   for(const i of pick){if(out.length>=3)break;if(kinds.has(i.kind)&&pick.some(j=>!kinds.has(j.kind)&&!out.includes(j)))continue;out.push(i);kinds.add(i.kind)}
   while(out.length<3&&out.length<pick.length){const n=pick.find(j=>!out.includes(j));if(!n)break;out.push(n)}
-  return out.map(i=>({...i,price:Math.max(5,Math.round(i.cost*(1-SHOW_OFF/100)/5)*5)}));
+  return out.map(i=>({...i,price:Math.max(5,Math.round(i.cost*(1-(SHOW_OFF+(isPrem()?10:0))/100)/5)*5)}));
  }
  const weekLeft=()=>{const n=new Date(),m=new Date(n);m.setHours(0,0,0,0);m.setDate(m.getDate()+((8-m.getDay())%7||7));const h=Math.max(0,Math.floor((m-n)/36e5));return x().left(Math.floor(h/24),h%24)};
  // Pieces are shown on the player's own companion: the animal stands on a background, wears a frame, or holds the badge.
@@ -474,7 +477,7 @@
     (i.owned?'<span class="mk-price chestonly">'+esc(L.got)+'</span>':'<span class="mk-price"><s>'+i.cost+'</s>'+GEM+'<b>'+i.price+'</b></span>')+'</button>'}).join('')+'</div></section>';
  }
  function earnHtml(){
-  const L=x(),items=cat().filter(i=>i.reward);if(!items.length)return'';
+  const L=x(),items=cat().filter(i=>i.reward&&i.id!=='fr_premium');if(!items.length)return'';
   return '<section class="mk-sec">'+banner(L.earn)+'<p class="mk-note">'+esc(L.earnNote)+'</p><div class="mk-earnlist">'+items.map(i=>{const done=i.earned||i.owned,p=Math.max(0,Math.min(100,Math.round(100*i.now/Math.max(1,i.need))));
    return '<div class="mk-earnrow'+(done?' done':'')+'"><span class="mk-earnart">'+cosArt(i)+'</span><span class="mk-earntx"><b>'+esc(i.name)+'</b><small>'+esc(i.req)+'</small>'+
     '<i class="mk-bar"><em style="width:'+(done?100:p)+'%"></em></i></span><span class="mk-earnst">'+(done?'✓ '+esc(L.earned):esc(Math.min(i.now,i.need)+'/'+i.need))+'</span></div>'}).join('')+'</div></section>';
@@ -501,6 +504,140 @@
   openBuy({kind:'cos',r:cosRar(i),name:i.name,desc:L[i.kind],art:cosArt(i),badge:'-'+pct(SHOW_OFF),price:i.price,old:i.cost,off:i.owned,offText:L.got,
    buy:()=>{if((Number(app().currency)||0)<i.price)return{error:L.need};let ok=false;try{ok=DEEN_COMPANIONS.buyItem(i.id,i.price)}catch(_){}return ok?{ok:true,msg:L.bought}:{error:L.need}}})}
 
+ // ---- market-5: weekly pack, today's earnings, daily quests, 7-day calendar, chest slots and the Premium shelf ----
+ // Everything is paid with Sparkles earned in the game or by finishing lessons; nothing here is sold for real money.
+ // Chest slots fill from quests, the calendar, levels and the Premium shelf; a chest opens after a few more lessons.
+ const SLOT_MAX=4,SLOT_NEED={common:1,rare:2,epic:3,legendary:4},PACK_PRICE=120,PACK_XP_MIN=30;
+ const CAL=[{k:'sp',n:5},{k:'sp',n:5},{k:'freeze'},{k:'sp',n:10},{k:'xp',n:PACK_XP_MIN},{k:'sp',n:15},{k:'chest',r:'epic'}];
+ const QUESTS=[{id:'l1',need:1,by:'lessons',rw:{k:'sp',n:5}},{id:'pf',need:1,by:'perfect',rw:{k:'sp',n:10}},{id:'l3',need:3,by:'lessons',rw:{k:'chest',r:'common'}}];
+ const Y={
+  tr:{pack:'Haftalık Paket',packD:'Ender sandık, 1 seri koruması ve '+PACK_XP_MIN+' dk Çift XP',packVal:n=>n+' Pırıltı değerinde',packOnce:'Haftada 1 kez',packGot:'Bu haftanın paketini aldın',packGo:'Paket açıldı!',
+   earnT:'Bugünkü kazanç',earnLeft:n=>n>0?n+' Pırıltı daha kazanabilirsin':'Bugünkü ders Pırıltı’sının hepsini topladın',noSp:'Pırıltı’n yetmiyor. Bir ders bitir, Pırıltı kazan.',goLesson:'Derse git',
+   quests:'Günlük görevler',q:{l1:'1 ders bitir',pf:'Bir dersi hatasız bitir',l3:'3 ders bitir'},claim:'AL',claimed:'Alındı',
+   cal:'7 günlük takvim',calDay:n=>n+'. gün',calToday:'Bugünün ödülü hazır',calDone:'Yarın yine gel',calNote:'Bir gün kaçırırsan takvim sıfırlanmaz, kaldığın yerden devam eder.',
+   slots:'Sandık yuvaları',slotLeft:n=>n+' ders kaldı',slotOpen:'AÇ!',slotEmpty:'Görevle dolar',slotFull:'Yuvalar dolu; bu sandık Pırıltı olarak verildi.',slotAdded:'Sandık yuvana eklendi.',
+   prem:'Premium rafı',premChest:'Aylık Nadir sandık',premOff:'Vitrinde ek %10',premFrame:'Premium çerçevesi',premGo:'Premium’a geç',premTaken:'Bu ayın sandığını aldın',
+   rwSp:n=>'+'+n+' Pırıltı',rwFreeze:'Seri koruması',rwXp:n=>n+' dk Çift XP',rwChest:r=>({common:'Sıradan',rare:'Ender',epic:'Nadir',legendary:'Efsanevi'}[r])+' sandık'},
+  en:{pack:'Weekly Pack',packD:'Rare chest, 1 streak freeze and '+PACK_XP_MIN+' min of double XP',packVal:n=>'Worth '+n+' Sparkles',packOnce:'Once a week',packGot:'You got this week’s pack',packGo:'Pack opened!',
+   earnT:'Today’s earnings',earnLeft:n=>n>0?'You can earn '+n+' more Sparkles':'You collected all of today’s lesson Sparkles',noSp:'Not enough Sparkles. Finish a lesson to earn some.',goLesson:'Go to lesson',
+   quests:'Daily quests',q:{l1:'Finish 1 lesson',pf:'Finish a lesson with no mistakes',l3:'Finish 3 lessons'},claim:'CLAIM',claimed:'Claimed',
+   cal:'7-day calendar',calDay:n=>'Day '+n,calToday:'Today’s reward is ready',calDone:'Come back tomorrow',calNote:'Miss a day and the calendar doesn’t reset; you carry on where you left off.',
+   slots:'Chest slots',slotLeft:n=>n+(n===1?' lesson left':' lessons left'),slotOpen:'OPEN!',slotEmpty:'Filled by quests',slotFull:'Slots are full; this chest was given as Sparkles.',slotAdded:'Added to your chest slots.',
+   prem:'Premium shelf',premChest:'Monthly Epic chest',premOff:'Extra 10% in the showcase',premFrame:'Premium frame',premGo:'Go Premium',premTaken:'You took this month’s chest',
+   rwSp:n=>'+'+n+' Sparkles',rwFreeze:'Streak freeze',rwXp:n=>n+' min double XP',rwChest:r=>({common:'Common',rare:'Rare',epic:'Epic',legendary:'Legendary'}[r])+' chest'},
+  de:{pack:'Wochenpaket',packD:'Seltene Truhe, 1 Serienschutz und '+PACK_XP_MIN+' Min. Doppel-XP',packVal:n=>n+' Funkeln wert',packOnce:'Einmal pro Woche',packGot:'Du hast das Paket dieser Woche',packGo:'Paket geöffnet!',
+   earnT:'Heutige Funkeln',earnLeft:n=>n>0?'Du kannst noch '+n+' Funkeln verdienen':'Du hast alle Lektions-Funkeln von heute',noSp:'Nicht genug Funkeln. Schließe eine Lektion ab.',goLesson:'Zur Lektion',
+   quests:'Tagesaufgaben',q:{l1:'1 Lektion abschließen',pf:'Eine Lektion fehlerfrei abschließen',l3:'3 Lektionen abschließen'},claim:'HOLEN',claimed:'Abgeholt',
+   cal:'7-Tage-Kalender',calDay:n=>'Tag '+n,calToday:'Die Belohnung von heute ist bereit',calDone:'Komm morgen wieder',calNote:'Verpasst du einen Tag, beginnt der Kalender nicht von vorn.',
+   slots:'Truhenplätze',slotLeft:n=>'Noch '+n+(n===1?' Lektion':' Lektionen'),slotOpen:'ÖFFNEN!',slotEmpty:'Füllt sich durch Aufgaben',slotFull:'Alle Plätze belegt; die Truhe wurde als Funkeln gegeben.',slotAdded:'Zu deinen Truhenplätzen hinzugefügt.',
+   prem:'Premium-Regal',premChest:'Monatliche epische Truhe',premOff:'Extra 10 % in der Auslage',premFrame:'Premium-Rahmen',premGo:'Premium holen',premTaken:'Truhe dieses Monats abgeholt',
+   rwSp:n=>'+'+n+' Funkeln',rwFreeze:'Serienschutz',rwXp:n=>n+' Min. Doppel-XP',rwChest:r=>({common:'Gewöhnliche',rare:'Seltene',epic:'Epische',legendary:'Legendäre'}[r])+' Truhe'},
+  fr:{pack:'Pack de la semaine',packD:'Coffre rare, 1 protection de série et '+PACK_XP_MIN+' min d’XP double',packVal:n=>'Vaut '+n+' Éclats',packOnce:'Une fois par semaine',packGot:'Tu as pris le pack de la semaine',packGo:'Pack ouvert !',
+   earnT:'Gains du jour',earnLeft:n=>n>0?'Tu peux encore gagner '+n+' Éclats':'Tu as tous les Éclats de leçon du jour',noSp:'Pas assez d’Éclats. Termine une leçon pour en gagner.',goLesson:'Aller à la leçon',
+   quests:'Quêtes du jour',q:{l1:'Termine 1 leçon',pf:'Termine une leçon sans faute',l3:'Termine 3 leçons'},claim:'PRENDRE',claimed:'Pris',
+   cal:'Calendrier de 7 jours',calDay:n=>'Jour '+n,calToday:'La récompense du jour est prête',calDone:'Reviens demain',calNote:'Un jour manqué ne remet pas le calendrier à zéro.',
+   slots:'Emplacements de coffre',slotLeft:n=>'Encore '+n+(n===1?' leçon':' leçons'),slotOpen:'OUVRIR !',slotEmpty:'Rempli par les quêtes',slotFull:'Emplacements pleins ; ce coffre est donné en Éclats.',slotAdded:'Ajouté à tes emplacements.',
+   prem:'Rayon Premium',premChest:'Coffre épique du mois',premOff:'−10 % de plus en vitrine',premFrame:'Cadre Premium',premGo:'Passer à Premium',premTaken:'Coffre du mois déjà pris',
+   rwSp:n=>'+'+n+' Éclats',rwFreeze:'Protection de série',rwXp:n=>n+' min d’XP double',rwChest:r=>'Coffre '+({common:'commun',rare:'rare',epic:'épique',legendary:'légendaire'}[r])},
+  ar:{pack:'حزمة الأسبوع',packD:'صندوق نادر وحماية سلسلة و'+PACK_XP_MIN+' دقيقة نقاط مضاعفة',packVal:n=>'بقيمة '+n+' لمعة',packOnce:'مرة في الأسبوع',packGot:'حصلت على حزمة هذا الأسبوع',packGo:'فُتحت الحزمة!',
+   earnT:'مكاسب اليوم',earnLeft:n=>n>0?'يمكنك كسب '+n+' لمعة أخرى':'جمعت كل لمعات دروس اليوم',noSp:'لمعاتك لا تكفي. أنهِ درسًا لتكسب.',goLesson:'إلى الدرس',
+   quests:'مهام اليوم',q:{l1:'أنهِ درسًا واحدًا',pf:'أنهِ درسًا بلا أخطاء',l3:'أنهِ 3 دروس'},claim:'خذ',claimed:'أُخذت',
+   cal:'تقويم 7 أيام',calDay:n=>'اليوم '+n,calToday:'مكافأة اليوم جاهزة',calDone:'عُد غدًا',calNote:'إذا فاتك يوم لا يبدأ التقويم من جديد.',
+   slots:'خانات الصناديق',slotLeft:n=>'بقي '+n+' درس',slotOpen:'افتح!',slotEmpty:'تمتلئ بالمهام',slotFull:'الخانات ممتلئة؛ أُعطي الصندوق لمعات.',slotAdded:'أُضيف إلى خاناتك.',
+   prem:'رف بريميوم',premChest:'صندوق ملحمي شهري',premOff:'خصم إضافي 10٪ في الواجهة',premFrame:'إطار بريميوم',premGo:'اشترك في بريميوم',premTaken:'أخذت صندوق هذا الشهر',
+   rwSp:n=>'+'+n+' لمعة',rwFreeze:'حماية السلسلة',rwXp:n=>n+' دقيقة نقاط مضاعفة',rwChest:r=>'صندوق '+({common:'عادي',rare:'نادر',epic:'ملحمي',legendary:'أسطوري'}[r])}
+ };
+ const y=()=>Y[lang()]||Y.tr;
+ const chestOf=r=>CHESTS.find(c=>c.r===r)||CHESTS[0];
+ const chestImg=r=>'<img src="assets/design/market/chest-'+r+'.webp" alt="" loading="lazy" decoding="async">';
+ const month=()=>today().slice(0,7);
+ function dayStats(){const mm=mmeta();return mm.day&&mm.day.date===today()?mm.day:(mm.day={date:today(),n:0,perfect:0,q:{}})}
+ const lessonsDone=()=>Number(mmeta().lessonsDone)||0;
+ // Counts finished lessons (5+ questions) for quests and chest slots; called with the lessons payLessons just found.
+ function countLessons(fresh){const mm=mmeta(),d=dayStats();for(const h of fresh){if((Number(h.total)||0)<5)continue;mm.lessonsDone=lessonsDone()+1;d.n++;if(h.perfect)d.perfect++}}
+ // A reward from quests, the calendar, levels or the Premium shelf.
+ function give(rw,src){
+  const st=app(),L=y(),mm=mmeta();
+  if(rw.k==='sp'){st.currency=Math.max(0,(Number(st.currency)||0)+rw.n);return L.rwSp(rw.n)}
+  if(rw.k==='freeze'){st.streakMeta=st.streakMeta||{};const n=Number(st.streakMeta.streakFreeze)||0;if(n>=2){st.currency=(Number(st.currency)||0)+FREEZE_PRICE;return L.rwSp(FREEZE_PRICE)}st.streakMeta.streakFreeze=n+1;return L.rwFreeze}
+  if(rw.k==='xp'){mm.xpUntil=Math.max(Date.now(),Number(mm.xpUntil)||0)+rw.n*60000;try{xpChip()}catch(_){}return L.rwXp(rw.n)}
+  if(rw.k==='chest'){
+   const sl=mm.slots=Array.isArray(mm.slots)?mm.slots:[];
+   if(sl.length>=SLOT_MAX){const n=Math.round(chestOf(rw.r).price/2);st.currency=(Number(st.currency)||0)+n;return L.slotFull}
+   sl.push({r:rw.r,base:lessonsDone(),at:Date.now(),src:src||''});return L.rwChest(rw.r)+' · '+L.slotAdded}
+  return '';
+ }
+ const rwLabel=rw=>{const L=y();return rw.k==='sp'?L.rwSp(rw.n):rw.k==='freeze'?L.rwFreeze:rw.k==='xp'?L.rwXp(rw.n):L.rwChest(rw.r)};
+ const rwArt=rw=>rw.k==='chest'?chestImg(rw.r):rw.k==='sp'?GEM+'<b>'+rw.n+'</b>':rw.k==='freeze'?SHIELD:XP2;
+ const saveAll=()=>{try{saveState()}catch(_){}try{updateUI()}catch(_){}};
+ // Weekly pack: once per ISO week.
+ const packValue=()=>chestOf('rare').price+FREEZE_PRICE+XP_PRICE*2;
+ function buyPack(){
+  const st=app(),L=y(),mm=mmeta(),w=weekKey();
+  if(mm.packWeek===w)return{error:L.packGot};
+  if((Number(st.currency)||0)<PACK_PRICE)return{error:x().need};
+  st.currency=Math.max(0,(Number(st.currency)||0)-PACK_PRICE);mm.packWeek=w;
+  give({k:'freeze'});give({k:'xp',n:PACK_XP_MIN});
+  mm.history.push({at:Date.now(),pack:w,price:PACK_PRICE});mm.history=mm.history.slice(-60);
+  saveAll();return{ok:true,msg:L.packGo,chest:'rare'};
+ }
+ function claimQuest(id){
+  const q=QUESTS.find(z=>z.id===id),d=dayStats();if(!q||d.q[id])return null;
+  const have=q.by==='perfect'?d.perfect:d.n;if(have<q.need)return null;
+  d.q[id]=1;const msg=give(q.rw,'quest');saveAll();return msg;
+ }
+ function calState(){const mm=mmeta(),c=mm.cal=mm.cal&&typeof mm.cal==='object'?mm.cal:{n:0,last:''};return{n:Number(c.n)||0,ready:c.last!==today(),c}}
+ function claimCal(){const s=calState();if(!s.ready)return null;const rw=CAL[s.n%7];s.c.n=s.n+1;s.c.last=today();const msg=give(rw,'calendar');saveAll();return msg}
+ function premChestTaken(){return mmeta().premMonth===month()}
+ function claimPrem(){if(!isPrem()||premChestTaken())return null;mmeta().premMonth=month();const msg=give({k:'chest',r:'epic'},'premium');saveAll();return msg}
+ const slotLeft=s=>Math.max(0,(SLOT_NEED[s.r]||1)-(lessonsDone()-(Number(s.base)||0)));
+ async function openSlot(i){
+  const mm=mmeta(),s=(mm.slots||[])[i];if(!s||slotLeft(s)>0||opening)return;
+  const res=await buyChest({...chestOf(s.r),free:true});if(!res||res.error){toast(res&&res.error||'');return}
+  mm.slots.splice(i,1);saveAll();openChest(res);
+ }
+ async function openFreeChest(r){const res=await buyChest({...chestOf(r),free:true});if(res&&!res.error)openChest(res)}
+ function earnToday(){const mm=mmeta();return mm.earn&&mm.earn.date===today()?Number(mm.earn.n)||0:0}
+ function offerHtml(){
+  const L=y(),got=mmeta().packWeek===weekKey();
+  return '<section class="mk-sec"><div class="mk-offer'+(got?' got':'')+'"><span class="mk-offer-rays"></span><span class="mk-offer-rib">'+esc(L.packOnce)+'</span>'+
+   '<b class="mk-offer-t">'+esc(L.pack)+'</b><div class="mk-offer-c">'+chestImg('rare')+'<ul><li>'+chestImg('rare')+esc(L.rwChest('rare'))+'</li><li>'+SHIELD+esc(L.rwFreeze)+'</li><li>'+XP2+esc(L.rwXp(PACK_XP_MIN))+'</li></ul></div>'+
+   '<div class="mk-offer-f"><span class="mk-offer-val">'+esc(L.packVal(packValue()))+'</span><span class="mk-timer">'+CLOCK+'<b>'+esc(weekLeft())+'</b></span>'+
+   '<button type="button" class="mk-price" data-pack="1"'+(got?' disabled':'')+'>'+(got?esc(L.packGot):'<s>'+packValue()+'</s>'+GEM+'<b>'+PACK_PRICE+'</b>')+'</button></div></div></section>';
+ }
+ function earnBarHtml(){
+  const L=y(),n=earnToday(),p=Math.round(100*n/DAILY_SP_CAP),bal=Number(app().currency)||0;
+  return '<section class="mk-sec mk-earnbar"><div class="mk-eb-top"><b>'+esc(L.earnT)+'</b><span>'+GEM+'<b>'+n+' / '+DAILY_SP_CAP+'</b></span></div><i class="mk-bar"><em style="width:'+p+'%"></em></i><small>'+esc(L.earnLeft(DAILY_SP_CAP-n))+'</small>'+
+   (bal<FREEZE_PRICE?'<div class="mk-nosp"><span>'+esc(L.noSp)+'</span><button type="button" data-golesson="1">'+esc(L.goLesson)+'</button></div>':'')+'</section>';
+ }
+ function questsHtml(){
+  const L=y(),d=dayStats();
+  return '<section class="mk-sec">'+banner(L.quests,'<span class="mk-timer">'+CLOCK+'<b id="mkTimer2">'+countdown()+'</b></span>')+'<div class="mk-quests">'+QUESTS.map(q=>{
+   const have=Math.min(q.need,q.by==='perfect'?d.perfect:d.n),done=!!d.q[q.id],ready=!done&&have>=q.need;
+   return '<div class="mk-quest'+(done?' done':ready?' ready':'')+'"><span class="mk-q-tx"><b>'+esc(L.q[q.id])+'</b><i class="mk-bar"><em style="width:'+Math.round(100*have/q.need)+'%"></em></i></span>'+
+    '<span class="mk-q-rw">'+rwArt(q.rw)+'</span>'+(ready?'<button type="button" class="mk-q-btn" data-quest="'+q.id+'">'+esc(L.claim)+'</button>':'<span class="mk-q-n">'+(done?'✓':have+'/'+q.need)+'</span>')+'</div>'}).join('')+'</div></section>';
+ }
+ function calHtml(){
+  const L=y(),s=calState(),cur=s.n%7;
+  return '<section class="mk-sec">'+banner(L.cal,'<span class="mk-timer"><b>'+esc(L.calDay(cur+1))+'</b></span>')+'<div class="mk-cal">'+CAL.map((rw,i)=>{
+   const st=i<cur?'got':i===cur?(s.ready?'today':'wait'):'';
+   return '<button type="button" class="mk-day '+st+(rw.k==='chest'?' big':'')+'" data-cal="'+i+'" aria-label="'+esc(L.calDay(i+1)+': '+rwLabel(rw))+'"><span>'+esc(L.calDay(i+1))+'</span><span class="mk-day-art">'+rwArt(rw)+'</span></button>'}).join('')+
+   '</div><p class="mk-note">'+esc(s.ready?L.calToday:L.calDone)+' · '+esc(L.calNote)+'</p></section>';
+ }
+ function slotsHtml(){
+  const L=y(),sl=mmeta().slots||[];
+  return '<section class="mk-sec">'+banner(L.slots)+'<div class="mk-slots">'+Array.from({length:SLOT_MAX},(_,i)=>{const s=sl[i];if(!s)return '<div class="mk-slot empty">'+esc(L.slotEmpty)+'</div>';
+   const left=slotLeft(s);return '<button type="button" class="mk-slot'+(left?'':' ready')+'" data-slot="'+i+'" data-r="'+s.r+'"><span>'+esc(left?L.slotLeft(left):L.slotOpen)+'</span>'+chestImg(s.r)+'<small>'+esc(t().rar[s.r])+'</small></button>'}).join('')+'</div></section>';
+ }
+ function premHtml(){
+  const L=y(),on=isPrem(),taken=premChestTaken();
+  return '<section class="mk-sec"><div class="mk-prem'+(on?'':' locked')+'"><b class="mk-prem-t">👑 '+esc(L.prem)+'</b><div class="mk-prem-row">'+
+   '<button type="button" class="mk-prem-c" data-prem="chest"'+(on&&!taken?'':' disabled')+'>'+chestImg('epic')+'<span>'+esc(L.premChest)+'</span>'+(on?'<em>'+esc(taken?L.premTaken:L.claim)+'</em>':'')+'</button>'+
+   '<div class="mk-prem-c"><b class="mk-prem-pct">%10</b><span>'+esc(L.premOff)+'</span></div>'+
+   '<div class="mk-prem-c"><span class="mk-cos mk-cos-fr"><span class="mk-cos-ring" style="box-shadow:0 0 0 3px #fff1b8,0 0 0 6px #e0981f,0 0 20px rgba(255,200,80,.75)"><img src="assets/companions/'+curAnimal()+'/'+curAnimal()+'_avatar.png" alt="" loading="lazy" decoding="async"></span></span><span>'+esc(L.premFrame)+'</span></div></div>'+
+   (on?'':'<button type="button" class="mk-prem-go" data-prem="go">👑 '+esc(L.premGo)+'</button>')+'</div></section>';
+ }
+
  // ---- Screen, tab and events ----
  const isActive=()=>!!document.getElementById('marketScreen')?.classList.contains('active');
  function ensure(){
@@ -509,6 +646,12 @@
    const sec=document.createElement('section');sec.className='screen';sec.id='marketScreen';nav.before(sec);
    sec.addEventListener('click',e=>{
     const pet=e.target.closest('.mk-pet');if(pet){outfitAnimal=pet.dataset.pet;haptic('select');render();return}
+    const pk=e.target.closest('[data-pack]');if(pk){haptic('tap');if(pk.disabled)return;const r=buyPack();if(r.error){toast(r.error);return}haptic('success');toast(r.msg);render();openFreeChest(r.chest);return}
+    if(e.target.closest('[data-golesson]')){haptic('tap');try{navigate('learnScreen')}catch(_){}return}
+    const qu=e.target.closest('[data-quest]');if(qu){const m=claimQuest(qu.dataset.quest);if(m){haptic('success');snd('success');toast(m);render()}return}
+    const ca=e.target.closest('[data-cal]');if(ca){const s=calState();if(+ca.dataset.cal===s.n%7&&s.ready){const m=claimCal();if(m){haptic('success');snd('success');toast(m);render()}}else{haptic('select');toast(y().calDay(+ca.dataset.cal+1)+': '+rwLabel(CAL[+ca.dataset.cal]))}return}
+    const so=e.target.closest('[data-slot]');if(so){const i=+so.dataset.slot,sl=(mmeta().slots||[])[i];if(!sl)return;const left=slotLeft(sl);if(left){haptic('select');toast(y().slotLeft(left))}else{haptic('tap');openSlot(i).then(()=>render())}return}
+    const pr=e.target.closest('[data-prem]');if(pr){haptic('tap');if(pr.dataset.prem==='go'){try{window.DEEN_SUBSCRIBE&&DEEN_SUBSCRIBE.open&&DEEN_SUBSCRIBE.open()}catch(_){}return}if(pr.disabled)return;const m=claimPrem();if(m){const sl=mmeta().slots||[];toast(m);render()}return}
     const bo=e.target.closest('[data-boost]');if(bo){haptic('tap');openBoost(bo.dataset.boost);return}
     const sh=e.target.closest('[data-show]');if(sh){haptic('tap');openShow(sh.dataset.show);return}
     const c=e.target.closest('[data-i]');if(c){haptic('tap');openSheet(ITEMS[+c.dataset.i])}
@@ -527,7 +670,7 @@
   if(!ensure())return;
   const on=isActive();
   if(on&&!timer){loadOutfits();render();lastLang=lang();timer=setInterval(()=>{if(!isActive()){clearInterval(timer);timer=0;closeSheet();return}
-   const el=document.getElementById('mkTimer');if(el)el.textContent=countdown();if(!sheet){const xb=document.querySelector('.mk-boost.on');if(xb&&!boostLeft())render()}if(lang()!==lastLang){lastLang=lang();render()}},1000)}
+   const el=document.getElementById('mkTimer');if(el)el.textContent=countdown();const e2=document.getElementById('mkTimer2');if(e2)e2.textContent=countdown();if(!sheet){const xb=document.querySelector('.mk-boost.on');if(xb&&!boostLeft())render()}if(lang()!==lastLang){lastLang=lang();render()}},1000)}
  }
  function install(){
   if(!document.body){setTimeout(install,50);return}
@@ -539,5 +682,5 @@
  // bar is first drawn, so it is drawn once with all five tabs.
  try{ensure()}catch(_){}
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',install,{once:true});else install();
- window.DEEN_MARKET=Object.freeze({version:'market-4',boosts:BOOSTS.map(b=>({k:b.k,price:b.price})),buyBoost,boostLeft,showcase:()=>showcase(),payLessons,earning:{lesson:LESSON_SP,perfect:PERFECT_SP,cap:DAILY_SP_CAP},gift:Object.assign({},GIFT),roll:c=>roll(c),buyChest,openChest,isOpening:()=>!!opening,rarities:RARITY.slice(),animalRarity:Object.assign({},ANIMAL_RARITY),chests:CHESTS.map(c=>({...c,odds:c.odds.slice()})),outfitRarity,render,open:()=>{try{navigate('marketScreen')}catch(_){}}});
+ window.DEEN_MARKET=Object.freeze({version:'market-5',quests:QUESTS.map(q=>q.id),claimQuest,calendar:CAL.slice(),claimCal,calState:()=>{const c=calState();return{n:c.n,ready:c.ready}},slots:()=>(mmeta().slots||[]).map(s=>({r:s.r,left:slotLeft(s)})),openSlot,giveReward:(rw,src)=>{const m=give(rw,src);saveAll();return m},buyPack,packPrice:PACK_PRICE,claimPrem,lessonsDone,dayStats:()=>Object.assign({},dayStats()),boosts:BOOSTS.map(b=>({k:b.k,price:b.price})),buyBoost,boostLeft,showcase:()=>showcase(),payLessons,earning:{lesson:LESSON_SP,perfect:PERFECT_SP,cap:DAILY_SP_CAP},gift:Object.assign({},GIFT),roll:c=>roll(c),buyChest,openChest,isOpening:()=>!!opening,rarities:RARITY.slice(),animalRarity:Object.assign({},ANIMAL_RARITY),chests:CHESTS.map(c=>({...c,odds:c.odds.slice()})),outfitRarity,render,open:()=>{try{navigate('marketScreen')}catch(_){}}});
 })();

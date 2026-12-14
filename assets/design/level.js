@@ -1,0 +1,141 @@
+/* Level and XP (level-1). The engine already counts XP and levels (level(): 300 XP for level 1, then +100 per level).
+   This shows them together: a gold ring badge with the level in the header's XP pill ("420 / 900"), a level path sheet
+   (tap the pill) with each level's reward, and a full-screen level-up instead of the small modal. Level rewards: an
+   animal at its level (already unlocked by level), the Nur frame at 10, a Rare chest on even levels, +15 Sparkles on odd
+   levels and an Epic chest every 5 levels; chests go to the Market's chest slots. Rewards are paid once per level, and a
+   player who already has levels when this ships starts from the current one (nothing is paid twice or back-dated). */
+(()=>{
+ const LANGS=['tr','en','de','fr','ar'];
+ const lang=()=>{try{const l=localStorage.getItem('deen_app_language_v1');return LANGS.includes(l)?l:'tr'}catch(_){return'tr'}};
+ const app=()=>{try{return state}catch(_){return {}}};
+ const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ const ODD_SP=15;
+ const T={
+  tr:{level:'Seviye',lv:n=>'Seviye '+n,toNext:(n,x)=>(n)+'. seviyeye '+x+' XP',path:'Seviye yolu',how:'XP nasıl kazanılır?',
+   ways:['Ders bitir: 10–20 XP','Hatasız ders: ek XP','Tekrar yap: 5–10 XP','Günlük hedefini tamamla: ek XP'],note:'XP yalnızca öğrenmeyi ölçer. İbadetlere puan verilmez.',
+   up:'SEVİYE ATLADIN',cont:'Devam et',next:(n,r)=>n+'. seviyede: '+r,now:'Şimdi',got:'Alındı',sp:n=>'+'+n+' Pırıltı',chest:r=>({rare:'Ender',epic:'Nadir'}[r])+' sandık',
+   animal:a=>({lion:'Aslan',cat:'Kedi',wolf:'Kurt',owl:'Baykuş',turtle:'Kaplumbağa',eagle:'Kartal'}[a])+' açıldı',frame:'Nur çerçevesi',close:'Kapat'},
+  en:{level:'Level',lv:n=>'Level '+n,toNext:(n,x)=>x+' XP to level '+n,path:'Level path',how:'How to earn XP',
+   ways:['Finish a lesson: 10–20 XP','No mistakes: bonus XP','Review: 5–10 XP','Reach your daily goal: bonus XP'],note:'XP only measures learning. Worship is never scored.',
+   up:'LEVEL UP',cont:'Continue',next:(n,r)=>'Level '+n+': '+r,now:'Now',got:'Claimed',sp:n=>'+'+n+' Sparkles',chest:r=>({rare:'Rare',epic:'Epic'}[r])+' chest',
+   animal:a=>({lion:'Lion',cat:'Cat',wolf:'Wolf',owl:'Owl',turtle:'Turtle',eagle:'Eagle'}[a])+' unlocked',frame:'Nur frame',close:'Close'},
+  de:{level:'Level',lv:n=>'Level '+n,toNext:(n,x)=>'Noch '+x+' XP bis Level '+n,path:'Level-Weg',how:'So verdienst du XP',
+   ways:['Lektion abschließen: 10–20 XP','Fehlerfrei: Extra-XP','Wiederholen: 5–10 XP','Tagesziel erreichen: Extra-XP'],note:'XP misst nur das Lernen. Gebete werden nie bewertet.',
+   up:'NEUES LEVEL',cont:'Weiter',next:(n,r)=>'Level '+n+': '+r,now:'Jetzt',got:'Erhalten',sp:n=>'+'+n+' Funkeln',chest:r=>({rare:'Seltene',epic:'Epische'}[r])+' Truhe',
+   animal:a=>({lion:'Löwe',cat:'Katze',wolf:'Wolf',owl:'Eule',turtle:'Schildkröte',eagle:'Adler'}[a])+' freigeschaltet',frame:'Nur-Rahmen',close:'Schließen'},
+  fr:{level:'Niveau',lv:n=>'Niveau '+n,toNext:(n,x)=>'Encore '+x+' XP jusqu’au niveau '+n,path:'Chemin des niveaux',how:'Comment gagner de l’XP',
+   ways:['Termine une leçon : 10–20 XP','Sans faute : XP bonus','Révision : 5–10 XP','Objectif du jour atteint : XP bonus'],note:'L’XP mesure seulement l’apprentissage. Les actes d’adoration ne sont jamais notés.',
+   up:'NIVEAU SUPÉRIEUR',cont:'Continuer',next:(n,r)=>'Niveau '+n+' : '+r,now:'Maintenant',got:'Reçu',sp:n=>'+'+n+' Éclats',chest:r=>'Coffre '+({rare:'rare',epic:'épique'}[r]),
+   animal:a=>({lion:'Lion',cat:'Chat',wolf:'Loup',owl:'Hibou',turtle:'Tortue',eagle:'Aigle'}[a])+' débloqué',frame:'Cadre Nur',close:'Fermer'},
+  ar:{level:'المستوى',lv:n=>'المستوى '+n,toNext:(n,x)=>x+' نقطة للمستوى '+n,path:'طريق المستويات',how:'كيف تكسب النقاط؟',
+   ways:['أنهِ درسًا: 10–20 نقطة','بلا أخطاء: نقاط إضافية','المراجعة: 5–10 نقاط','حقق هدفك اليومي: نقاط إضافية'],note:'النقاط تقيس التعلّم فقط. لا تُحتسب العبادات بالنقاط.',
+   up:'ارتقيت مستوى',cont:'متابعة',next:(n,r)=>'المستوى '+n+': '+r,now:'الآن',got:'أُخذت',sp:n=>'+'+n+' لمعة',chest:r=>'صندوق '+({rare:'نادر',epic:'ملحمي'}[r]),
+   animal:a=>({lion:'الأسد',cat:'القطة',wolf:'الذئب',owl:'البومة',turtle:'السلحفاة',eagle:'النسر'}[a])+' متاح',frame:'إطار النور',close:'إغلاق'}
+ };
+ const t=()=>T[lang()];
+ const lvl=xp=>{try{return level(xp)}catch(_){let n=1,base=0,span=300;xp=Number(xp)||0;while(xp>=base+span){base+=span;n++;span=300+(n-1)*100}return{n,base,span,progress:(xp-base)/span*100,left:base+span-xp}}};
+ const animalsAt=n=>{try{const L=DEEN_COMPANIONS.levels;return Object.keys(L).filter(a=>L[a]===n&&n>1)}catch(_){return[]}};
+ // What a level gives (level 1 gives nothing; the player starts there).
+ function rewards(n){
+  const out=[];if(n<2)return out;
+  for(const a of animalsAt(n))out.push({k:'animal',a});
+  if(n===10)out.push({k:'frame'});
+  if(n%5===0)out.push({k:'chest',r:'epic'});else if(n%2===0)out.push({k:'chest',r:'rare'});else out.push({k:'sp',n:ODD_SP});
+  return out;
+ }
+ const label=rw=>{const L=t();return rw.k==='sp'?L.sp(rw.n):rw.k==='chest'?L.chest(rw.r):rw.k==='animal'?L.animal(rw.a):L.frame};
+ const GEM='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l7.5 6-7.5 13-7.5-13z" fill="#ffd978"/><path d="M12 2.5l7.5 6H4.5z" fill="#fff1bf"/><path d="M12 21.5l-3-13h6z" fill="#f1b844"/><path d="M12 2.5l7.5 6-7.5 13-7.5-13z" fill="none" stroke="#a8711c" stroke-width="1.2" stroke-linejoin="round"/></svg>';
+ const artOf=rw=>rw.k==='sp'?GEM:rw.k==='chest'?'<img src="assets/design/market/chest-'+rw.r+'.webp" alt="">':rw.k==='animal'?'<img src="assets/companions/'+rw.a+'/'+rw.a+'_avatar.png" alt="">':'<span class="lv-frame"></span>';
+ const meta=()=>{const st=app();const m=st.levelMeta=st.levelMeta&&typeof st.levelMeta==='object'?st.levelMeta:{};return m};
+ // Pays every level above the last paid one. The first time, the current level counts as paid.
+ function pay(){
+  const st=app();if(typeof st.xp!=='number')return[];const m=meta(),n=lvl(st.xp).n;
+  // A jump of several levels at once is a restored or synced account, not play: nothing is paid for it.
+  if(!m.claimed||n-m.claimed>3){m.claimed=n;try{saveState()}catch(_){}return[]}
+  const got=[];
+  while(m.claimed<n){m.claimed++;for(const rw of rewards(m.claimed)){
+   if(rw.k==='sp')st.currency=Math.max(0,(Number(st.currency)||0)+rw.n);
+   else if(rw.k==='chest'){try{window.DEEN_MARKET&&DEEN_MARKET.giveReward&&DEEN_MARKET.giveReward({k:'chest',r:rw.r},'level')}catch(_){}}
+   got.push({n:m.claimed,rw})}}
+  if(got.length){try{saveState()}catch(_){}try{updateUI()}catch(_){}}
+  return got;
+ }
+ // ---- Header pill: a ring with the level, then "XP in this level / span" ----
+ const R=15,C=2*Math.PI*R;
+ function pill(){
+  const xpEl=document.getElementById('xpTop');if(!xpEl)return;const btn=xpEl.closest('.stat');if(!btn)return;
+  const st=app(),l=lvl(st.xp),L=t();
+  btn.classList.add('lv-pill');
+  let ring=btn.querySelector('.lv-ring');
+  if(!ring){ring=document.createElement('span');ring.className='lv-ring';ring.innerHTML='<svg viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="'+R+'" class="lv-ring-bg"/><circle cx="18" cy="18" r="'+R+'" class="lv-ring-fg" stroke-dasharray="'+C.toFixed(2)+'"/></svg><b></b>';
+   const ic=btn.querySelector('.stat-icon');ic?ic.replaceWith(ring):btn.prepend(ring)}
+  let tx=btn.querySelector('.lv-tx');if(!tx){tx=document.createElement('span');tx.className='lv-tx';xpEl.after(tx)}
+  const into=Math.max(0,Math.round((Number(st.xp)||0)-l.base)),txt=into+' / '+l.span;
+  ring.querySelector('b').textContent=String(l.n);
+  ring.querySelector('.lv-ring-fg').setAttribute('stroke-dashoffset',(C*(1-Math.min(1,into/l.span))).toFixed(2));
+  if(tx.textContent!==txt)tx.textContent=txt;
+  const al=L.lv(l.n)+' · '+into+' / '+l.span+' XP';if(btn.getAttribute('aria-label')!==al)btn.setAttribute('aria-label',al);
+ }
+ // ---- Level path sheet ----
+ let sheetEl=null;
+ function closeSheet(){if(!sheetEl)return;const s=sheetEl;sheetEl=null;s.classList.remove('in');setTimeout(()=>s.remove(),260)}
+ function openPath(){
+  closeSheet();const st=app(),l=lvl(st.xp),L=t(),into=Math.max(0,Math.round((Number(st.xp)||0)-l.base));
+  const from=Math.max(1,l.n-2),road=[];for(let n=from;n<=l.n+5;n++)road.push(n);
+  const s=document.createElement('div');s.className='lv-sheet';s.setAttribute('role','dialog');s.setAttribute('aria-modal','true');s.setAttribute('aria-label',L.path);if(lang()==='ar')s.dir='rtl';
+  s.innerHTML='<div class="lv-back"></div><div class="lv-card"><button type="button" class="lv-x" aria-label="'+esc(L.close)+'">×</button>'+
+   '<div class="lv-head"><span class="lv-big">'+bigRing(l.n,into/l.span)+'</span><div><b>'+esc(L.lv(l.n))+'</b><span>'+into+' / '+l.span+' XP</span><small>'+esc(L.toNext(l.n+1,l.left))+'</small></div></div>'+
+   '<i class="lv-bar"><em style="width:'+Math.round(100*into/l.span)+'%"></em></i><h3>'+esc(L.path)+'</h3><ol class="lv-road">'+road.map(n=>{
+    const cls=n<l.n?'done':n===l.n?'now':n===l.n+1?'next':'';const rw=rewards(n);
+    return '<li class="'+cls+'"><span class="lv-node">'+(n<=l.n?'✓':n)+'</span><span class="lv-rw">'+rw.map(r=>'<span class="lv-chip">'+artOf(r)+'<em>'+esc(label(r))+'</em></span>').join('')+'</span><span class="lv-st">'+esc(n<l.n?L.got:n===l.n?L.now:L.lv(n))+'</span></li>'}).join('')+'</ol>'+
+   '<h3>'+esc(L.how)+'</h3><ul class="lv-ways">'+L.ways.map(w=>'<li>'+esc(w)+'</li>').join('')+'</ul><p class="lv-note">'+esc(L.note)+'</p></div>';
+  (document.getElementById('phone')||document.body).append(s);sheetEl=s;
+  requestAnimationFrame(()=>requestAnimationFrame(()=>s.classList.add('in')));
+  s.querySelector('.lv-back').addEventListener('click',closeSheet);s.querySelector('.lv-x').addEventListener('click',closeSheet);
+  s.addEventListener('keydown',e=>{if(e.key==='Escape')closeSheet()});
+  setTimeout(()=>{const now=s.querySelector('.lv-road .now');now&&now.scrollIntoView({block:'center'})},60);
+ }
+ const bigRing=(n,p)=>{const r=42,c=2*Math.PI*r;return '<svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="'+r+'" class="lv-ring-bg"/><circle cx="50" cy="50" r="'+r+'" class="lv-ring-fg" stroke-dasharray="'+c.toFixed(1)+'" stroke-dashoffset="'+(c*(1-Math.min(1,p))).toFixed(1)+'"/></svg><b>'+n+'</b>'};
+ // ---- Full-screen level up ----
+ const pet=()=>{const c=String(app().profile&&app().profile.companion||'');return ['lion','cat','wolf','owl','turtle','eagle'].includes(c)?c:'lion'};
+ const reduced=()=>document.documentElement.classList.contains('v5-reduce')||matchMedia('(prefers-reduced-motion: reduce)').matches;
+ function showUp(e,done){
+  const L=t(),to=Number(e&&e.to)||lvl(app().xp).n,from=Number(e&&e.from)||to-1;
+  pay();
+  const got=[];for(let n=from+1;n<=to;n++)got.push(...rewards(n));
+  const eng=Number(e&&e.amount)||0;if(eng)got.unshift({k:'sp',n:eng});
+  const nx=rewards(to+1);
+  const o=document.createElement('div');o.className='lv-up';o.setAttribute('role','dialog');o.setAttribute('aria-modal','true');o.setAttribute('aria-label',L.up+' · '+L.lv(to));if(lang()==='ar')o.dir='rtl';
+  o.innerHTML='<span class="lv-up-rays"></span><div class="lv-up-in"><span class="lv-up-k">'+esc(L.up)+'</span><span class="lv-up-medal"><b>'+to+'</b></span>'+
+   '<img class="lv-up-pet" src="assets/companions/outfits/'+pet()+'/ot_thobe.webp" alt="">'+
+   '<div class="lv-up-rw">'+got.map((r,i)=>'<span class="lv-up-card" style="--d:'+(600+i*220)+'ms">'+artOf(r)+'<em>'+esc(label(r))+'</em></span>').join('')+'</div>'+
+   (nx.length?'<p class="lv-up-next">'+esc(L.next(to+1,nx.map(label).join(' · ')))+'</p>':'')+
+   '<button type="button" class="lv-up-go">'+esc(L.cont)+'</button></div>';
+  (document.getElementById('phone')||document.body).append(o);
+  try{typeof sound==='function'&&sound('level')}catch(_){}
+  try{navigator.vibrate&&navigator.vibrate([30,60,30])}catch(_){}
+  requestAnimationFrame(()=>o.classList.add('in'));
+  let closed=false;const close=()=>{if(closed)return;closed=true;o.classList.remove('in');setTimeout(()=>{o.remove();pill();try{done&&done()}catch(_){}},reduced()?0:300)};
+  o.querySelector('.lv-up-go').addEventListener('click',close);
+  o.addEventListener('keydown',ev=>{if(ev.key==='Escape')close()});
+  setTimeout(()=>{try{o.querySelector('.lv-up-go').focus({preventScroll:true})}catch(_){}},400);
+ }
+ // The engine shows a level up through showReward(e, finish); a level up gets the full screen instead.
+ function hook(){
+  try{
+   const sr=window.showReward;
+   if(typeof sr==='function'&&!sr.__lv){const w=function(e,finish){if(e&&e.type==='level_up')return showUp(e,finish);return sr.apply(this,arguments)};w.__lv=true;window.showReward=w}
+   const xp=window.xpPanel;
+   if(typeof xp==='function'&&!xp.__lv){const w=function(){openPath()};w.__lv=true;window.xpPanel=w}
+  }catch(_){}
+ }
+ function install(){
+  if(!document.body){setTimeout(install,50);return}
+  hook();setTimeout(hook,1500);pill();pay();
+  const xpEl=()=>document.getElementById('xpTop');
+  let obs=null;const watch=()=>{const el=xpEl();if(!el||obs&&obs.__el===el)return;obs&&obs.disconnect();obs=new MutationObserver(()=>{pill();pay()});obs.__el=el;obs.observe(el,{childList:true,characterData:true,subtree:true})};
+  watch();setInterval(()=>{watch();pill()},2000);
+ }
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',install,{once:true});else install();
+ window.DEEN_LEVEL=Object.freeze({version:'level-1',rewards,pay,openPath,close:closeSheet,showUp:(e)=>showUp(e||{},null),level:xp=>lvl(xp==null?app().xp:xp)});
+})();

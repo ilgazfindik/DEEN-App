@@ -17,9 +17,11 @@ const server=http.createServer((req,res)=>{let p=path.join(root,decodeURICompone
   await page.goto(url);await page.waitForSelector('.navbtn',{timeout:90000});await page.waitForTimeout(2500);
   // XP
   await page.locator('.app-header .stat[onclick*="xpPanel"]').first().click();await page.waitForTimeout(800);
-  const xp=await page.evaluate(()=>{const d=document.getElementById('v5Sheet'),h=d.querySelector('.ds-xp-hero');return {cls:d.classList.contains('ds-xpsheet'),lvl:h&&h.querySelector('b').textContent,first:d.querySelector('#v5SheetBody').firstElementChild===h,offset:h&&+h.querySelector('.val').getAttribute('stroke-dashoffset'),bg:getComputedStyle(d).backgroundImage}});
-  assert.equal(xp.cls,true,lang+': XP sheet recognised');assert.equal(xp.lvl,'1',lang+': level in the ring');assert.equal(xp.first,true);
-  assert.ok(xp.offset>0&&xp.offset<339,lang+': the ring shows the share to the next level ('+xp.offset+')');assert.match(xp.bg,/gradient/,lang+': indigo sheet');
+  // The XP chip opens the level path (level.js): a ring with the level and the share to the next level.
+  const xp=await page.evaluate(()=>{const d=document.querySelector('.lv-sheet');const r=d&&d.querySelector('.lv-big');return {open:!!d,lvl:r&&r.querySelector('b').textContent,offset:r&&+r.querySelector('.lv-ring-fg').getAttribute('stroke-dashoffset'),now:!!(d&&d.querySelector('.lv-road li.now')),bg:d?getComputedStyle(d.querySelector('.lv-card')).backgroundImage:''}});
+  assert.equal(xp.open,true,lang+': level path opens');assert.equal(xp.lvl,'1',lang+': level in the ring');assert.equal(xp.now,true,lang+': current level marked');
+  assert.ok(xp.offset>0&&xp.offset<264,lang+': the ring shows the share to the next level ('+xp.offset+')');assert.match(xp.bg,/gradient/,lang+': indigo sheet');
+  await page.click('.lv-sheet .lv-x');await page.waitForTimeout(400);
   await page.evaluate(()=>closeSheet());await page.waitForTimeout(400);
   // Streak
   await page.locator('.app-header .stat[onclick*="streakPanel"]').first().click();await page.waitForTimeout(900);

@@ -24,7 +24,7 @@ const LABEL={tr:'Market',en:'Shop',ar:'المتجر'};
   assert.equal(cols,5,lang+': the bar has five columns');
   await tab.click();await page.waitForTimeout(1500);
   const info=await page.evaluate(()=>{const s=document.getElementById('marketScreen');return {active:s.classList.contains('active'),dir:s.getAttribute('dir'),
-   deals:s.querySelectorAll('.mk-sec:nth-of-type(1) .mk-card').length,gift:s.querySelectorAll('.mk-gift').length,chests:[...s.querySelectorAll('.mk-chest')].map(c=>c.dataset.r),
+   deals:s.querySelectorAll('.mk-grid:has(.mk-gift) .mk-card').length,gift:s.querySelectorAll('.mk-gift').length,chests:[...s.querySelectorAll('.mk-chest')].map(c=>c.dataset.r),
    animals:s.querySelectorAll('.mk-row .mk-card').length,outfits:s.querySelectorAll('.mk-pet,.mk-sale:not(.mk-cosc .mk-sale)').length,priced:[...s.querySelectorAll('.mk-card')].filter(c=>!c.classList.contains('mk-gift')&&!c.closest('.mk-row')&&!c.classList.contains('mk-cosc')).length,show:s.querySelectorAll('.mk-show .mk-cosc').length,boosts:[...s.querySelectorAll('.mk-boost')].map(b=>b.dataset.boost).join(','),earn:s.querySelectorAll('.mk-earnrow').length,showOutfit:[...s.querySelectorAll('.mk-cosc')].filter(c=>/^ot_/.test(c.dataset.show)).length,guide:s.querySelectorAll('.mk-guide-row').length,
    balance:s.querySelector('.mk-bal b').textContent,overflow:document.documentElement.scrollWidth>innerWidth+1,
    brokenImgs:[...s.querySelectorAll('img')].filter(i=>i.complete&&i.naturalWidth===0).map(i=>i.getAttribute('src'))}});
