@@ -256,3 +256,41 @@ html body .mko.leg-burst .mko-show .mko-card.big{margin-top:64px}
 html body .mko-legbanner{position:absolute;left:50%;top:0;transform:translateX(-50%);padding:8px 22px;border-radius:14px;background:linear-gradient(180deg,#ffe28a,#e7a83a);color:#5a2a00;font:900 26px/1 var(--ds-font,inherit);letter-spacing:.08em;text-transform:uppercase;text-shadow:0 1px 0 rgba(255,255,255,.6);box-shadow:0 5px 0 #a8641a,0 0 30px rgba(255,200,90,.8);white-space:nowrap;animation:mkoBanner .8s cubic-bezier(.34,1.56,.64,1) .35s both}
 @keyframes mkoBanner{0%{opacity:0;transform:translateX(-50%) scale(.3) translateY(-30px)}100%{opacity:1;transform:translateX(-50%) scale(1)}}
 @media (prefers-reduced-motion:reduce){html body .mko-confetti,html body .mko-legsparks,html body .mko-legring{display:none}}
+/* market-4: weekly showcase, boosts and items earned by learning */
+html body #marketScreen .mk-cos{position:relative;display:grid;place-items:center;overflow:hidden;border-radius:8px;aspect-ratio:4/5;background:radial-gradient(90% 70% at 50% 35%,#36539f,#0d1d52)}
+html body :is(#marketScreen,.mk-sheet) .mk-cos-bg{background-size:cover!important}
+html body :is(#marketScreen,.mk-sheet) .mk-cos-ring{display:block;width:64%;aspect-ratio:1;border-radius:50%;overflow:hidden;background:#20366f}
+html body :is(#marketScreen,.mk-sheet) .mk-cos-ring img{width:100%;height:100%;object-fit:cover;display:block}
+html body :is(#marketScreen,.mk-sheet) .mk-cos-ac svg{width:58%;height:auto;filter:drop-shadow(0 4px 6px rgba(0,0,0,.35))}
+html body #marketScreen .mk-show .mk-rar{display:block}
+html body #marketScreen .mk-sale{z-index:2}
+html body #marketScreen .mk-cosc.got{filter:saturate(.75)}
+html body #marketScreen .mk-boosts{display:grid;gap:10px}
+html body #marketScreen .mk-boost{display:flex;align-items:center;gap:12px;width:100%;padding:10px 12px;border-radius:16px;cursor:pointer;-webkit-tap-highlight-color:transparent;text-align:start;color:#fff;font:inherit;
+ background:linear-gradient(180deg,#2a4fae,#1a3787);border:2px solid #0b1f5c;box-shadow:0 4px 0 #08174a,inset 0 2px 0 rgba(255,255,255,.18);transition:transform .12s ease}
+html body #marketScreen .mk-boost:active{transform:translateY(2px) scale(.99)}
+html body #marketScreen .mk-boost-ic{flex:none;display:grid;place-items:center;width:54px;height:54px;border-radius:14px;background:radial-gradient(80% 80% at 50% 30%,#3d63c4,#12296b);box-shadow:inset 0 0 0 2px rgba(255,217,120,.35)}
+html body #marketScreen .mk-boost-ic svg{width:42px;height:42px}
+html body #marketScreen .mk-boost.on .mk-boost-ic{animation:mkGlow 1.6s ease-in-out infinite}
+@keyframes mkGlow{50%{box-shadow:inset 0 0 0 2px #ffd978,0 0 16px rgba(190,150,255,.8)}}
+html body #marketScreen .mk-boost-tx{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
+html body #marketScreen .mk-boost-tx b{font:900 15px/1.15 var(--ds-font,inherit);text-shadow:0 1px 0 #08174a}
+html body #marketScreen .mk-boost-tx small{font:600 12px/1.3 var(--ds-font,inherit);color:#c3d4ff}
+html body #marketScreen .mk-boost-tx em{align-self:flex-start;font:800 11px/1 var(--ds-font,inherit);font-style:normal;padding:3px 8px;border-radius:999px;background:rgba(5,16,52,.6);color:#ffe08a}
+html body #marketScreen .mk-boost .mk-price{flex:none;width:auto;min-width:70px;margin:0;align-self:center}
+html body #marketScreen .mk-boost.off .mk-price{filter:grayscale(.9) brightness(.8)}
+html body #marketScreen .mk-earnlist{display:grid;gap:10px}
+html body #marketScreen .mk-earnrow{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:16px;background:linear-gradient(180deg,#22428f,#172f73);border:2px solid #0b1f5c;box-shadow:0 3px 0 #08174a}
+html body #marketScreen .mk-earnart{flex:none;width:56px}
+html body #marketScreen .mk-earnart .mk-cos{aspect-ratio:1;border-radius:12px}
+html body #marketScreen .mk-earntx{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px}
+html body #marketScreen .mk-earntx b{font:900 14px/1.15 var(--ds-font,inherit)}
+html body #marketScreen .mk-earntx small{font:600 12px/1.3 var(--ds-font,inherit);color:#c3d4ff}
+html body #marketScreen .mk-bar{display:block;height:8px;border-radius:999px;background:rgba(5,16,52,.6);overflow:hidden}
+html body #marketScreen .mk-bar em{display:block;height:100%;border-radius:inherit;background:linear-gradient(90deg,#ffd76a,#f2a92c)}
+html body #marketScreen .mk-earnst{flex:none;font:900 13px/1 var(--ds-font,inherit);color:#ffe08a;font-variant-numeric:tabular-nums}
+html body #marketScreen .mk-earnrow.done .mk-earnst{color:#9fffb0}
+html body .mk-sheet .mk-sheet-boost{display:grid;place-items:center;width:100%;height:100%}
+html body .mk-sheet .mk-sheet-boost svg{width:46%;height:auto;filter:drop-shadow(0 8px 10px rgba(0,0,0,.4))}
+html body .mk-sheet .mk-sheet-art-cos .mk-cos{position:absolute;inset:12%;aspect-ratio:auto}
+html body .mk-sheet .mk-buy s{font-size:14px;opacity:.7;margin-inline-end:4px}

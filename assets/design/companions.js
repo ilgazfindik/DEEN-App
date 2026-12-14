@@ -235,11 +235,13 @@
  }
  /* Wardrobe */
  function item(id){return ITEMS.find(i=>i.id===id)||outItem(id)}
- function buyItem(id){
+ // price: an optional lower price (the Market's weekly showcase); never more than the item's own cost.
+ function buyItem(id,price){
   const st=app(),m=meta(),it=item(id);if(!st||!m||!it||m.items.includes(id)||it.default===true||(it.reward&&!earned(it)&&!adminAll())||!seasonOpen(it))return false;
   if(adminAll()){if(it.slot)toggleItem(id);else m.eq[it.kind]=id;save();return true} // admin test: free; worn but never saved as bought, so it disappears when the switch is turned off
-  if((Number(st.currency)||0)<it.cost)return false;
-  st.currency-=it.cost;m.items.push(id);
+  const cost=Math.max(0,Math.min(Number(it.cost)||0,price==null?Infinity:Math.round(Number(price))));
+  if((Number(st.currency)||0)<cost)return false;
+  st.currency-=cost;m.items.push(id);
   if(it.slot)toggleItem(id);else m.eq[it.kind]=id;
   save();try{updateUI()}catch(_){}
   return true;
@@ -779,7 +781,10 @@
  const stageRules=ITEMS.filter(i=>i.kind==='fr').map(i=>'.dcz .dcz-st[data-dcz-fr="'+i.id+'"]{box-shadow:'+insetShadow(i.css)+'!important}').join('\n');
  css.textContent+=rules+'\n'+stageRules;
  document.head.appendChild(css);
- window.DEEN_COMPANIONS=Object.freeze({version:'companions-v15',order:ORDER.slice(),levels:Object.assign({},LEVELS),items:ITEMS.map(i=>i.id),bodyArt:BODY.slice(),outfits:()=>OUT.list.map(o=>o.id),unlocked,select,open,soon:soonOn,closeSoon:()=>closeSoon(true),isSoonOpen:()=>!!soonEl,season,seasonFor,close:()=>closeRoom(true),isOpen:()=>!!room,save:saveDraft,buyItem,toggleItem,isUnlocked:unlocked});
+ window.DEEN_COMPANIONS=Object.freeze({version:'companions-v15',order:ORDER.slice(),levels:Object.assign({},LEVELS),items:ITEMS.map(i=>i.id),bodyArt:BODY.slice(),outfits:()=>OUT.list.map(o=>o.id),unlocked,select,open,soon:soonOn,closeSoon:()=>closeSoon(true),isSoonOpen:()=>!!soonEl,season,seasonFor,close:()=>closeRoom(true),isOpen:()=>!!room,save:saveDraft,buyItem,toggleItem,isUnlocked:unlocked,
+ // For the Market: backgrounds, frames and badges (not the seasonal ones) with names, looks, price and how a reward one is earned.
+ catalog:()=>ITEMS.filter(i=>!i.season).map(i=>({id:i.id,kind:i.kind,cost:i.cost,css:i.css||'',icon:i.svg?ICON[i.svg]:'',name:itName(i.id),
+  owned:has(i.id),reward:!!i.reward,earned:earned(i),need:i.reward?Number(i.reward.n):0,now:i.reward?rewardValue(i.reward):0,req:i.reward?reqText(i):''}))});
  // Wrap the engine's own chooser so a locked animal can never be selected programmatically.
  function wrap(){
   const c=window.DEEN_COMPANION;

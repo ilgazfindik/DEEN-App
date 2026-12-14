@@ -149,17 +149,21 @@
   // Daily deals
   h+='<section class="mk-sec">'+banner(L.deals,'<span class="mk-timer">'+CLOCK+'<span>'+esc(L.refresh)+' </span><b id="mkTimer">'+countdown()+'</b></span>')+
    '<div class="mk-grid">'+card({...gift,kind:'gift'},' mk-gift')+'</div></section>';
+  h+=showcaseHtml()+boostsHtml();
   // Chests
   h+='<section class="mk-sec">'+banner(L.chests)+'<div class="mk-chests">'+CHESTS.map(c=>{const it={kind:'chest',...c};const i=ITEMS.push(it)-1;
    return '<button type="button" class="mk-chest" data-r="'+c.r+'" data-i="'+i+'" aria-label="'+esc(L.chest(c.r))+'"><span class="mk-chest-glow"></span>'+
     '<img src="assets/design/market/chest-'+c.r+'.webp" alt="" loading="lazy" decoding="async"><span class="mk-chest-name">'+esc(L.chest(c.r))+'</span>'+
     '<span class="mk-chest-items">'+esc(L.items(c.items))+'</span><span class="mk-price">'+GEM+'<b>'+c.price+'</b></span></button>'}).join('')+'</div></section>';
+  h+=earnHtml();
   // Companions
   h+='<section class="mk-sec">'+banner(L.animals)+'<p class="mk-note">'+esc(L.animalsNote)+'</p><div class="mk-row">'+ANIMALS.map(a=>card({kind:'animal',a},' mk-tall')).join('')+'</div></section>';
   // Rarity guide
   h+='<section class="mk-sec">'+banner(L.guide)+'<div class="mk-guide">'+RARITY.map(r=>'<div class="mk-guide-row" data-r="'+r+'"><span class="mk-dia"></span><b>'+esc(L.rar[r])+'</b><small>'+esc(L.guideTx[r])+'</small></div>').join('')+'</div>'+
    '<p class="mk-honest">'+esc(L.honest)+'</p></section></div>';
+  const prev=host.querySelector('.mk-scroll'),y=prev?prev.scrollTop:0;
   host.innerHTML=h;
+  if(y){const sc=host.querySelector('.mk-scroll');if(sc)sc.scrollTop=y}
  }
 
  // ---- Preview sheet ----
@@ -351,6 +355,140 @@
  function toast(msg){try{if(typeof window.toast==='function'){window.toast(msg);return}}catch(_){}
   const el=document.createElement('div');el.className='mk-toast';el.textContent=msg;(document.getElementById('phone')||document.body).append(el);setTimeout(()=>el.remove(),2600)}
 
+ // ---- Boosts, the weekly showcase and items earned by learning (market-4) ----
+ // Boosts help learning: a streak freeze (the engine's own, max 2), a full energy bar (not for Premium: energy is endless)
+ // and 15 minutes of double XP. The showcase sells 3 backgrounds, frames or badges a week, 20% off; items earned by
+ // learning are shown with their progress and are never sold.
+ const FREEZE_PRICE=20,ENERGY_PRICE=25,XP_PRICE=40,XP_MIN=15,SHOW_OFF=20,ENERGY_MAX=30;
+ const X={
+  tr:{boosts:'Güçlendiriciler',boostsNote:'Pırıltı’nı öğrenmene yardım eden şeylere harca.',freeze:'Seri koruması',freezeD:'Kaçırdığın bir günde serin kopmaz. En fazla 2 tane tutabilirsin.',freezeMax:'En fazla 2',freezeHave:n=>'Sende '+n,
+   energy:'Enerji doldur',energyD:'Enerjin hemen 30’a dolar, derse devam edersin.',energyFull:'Enerjin dolu',energyPrem:'Premium: sınırsız',
+   xp:'Çift XP',xpD:XP_MIN+' dakika boyunca derslerden iki kat XP kazanırsın.',xpOn:m=>'Açık · '+m+' dk',xpGo:'Çift XP açıldı! '+XP_MIN+' dakika boyunca iki kat XP.',
+   showcase:'Haftalık Vitrin',showcaseNote:'Her hafta 3 yeni parça, %'+SHOW_OFF+' indirimli.',left:(d,h)=>(d?d+'g ':'')+h+'s',bg:'Arka plan',fr:'Çerçeve',ac:'Rozet',
+   ownedAll:'Vitrindeki her şey sende. Gelecek hafta yenileri geliyor.',bought:'Kıyafet dolabına eklendi.',wear:'Dolapta aç',
+   earn:'Öğrenerek kazan',earnNote:'Bunlar satılmaz; ancak öğrenerek kazanılır.',earned:'Kazandın',got:'Alındı',
+   freezeGo:'Seri koruması hazır.',energyGo:'Enerjin doldu.',need:'Biraz daha Pırıltı gerekiyor. Ders bitirerek kazanabilirsin.',
+   lockedHow:'Nasıl kazanılır?'},
+  en:{boosts:'Boosts',boostsNote:'Spend Sparkles on things that help you learn.',freeze:'Streak freeze',freezeD:'A missed day won’t break your streak. You can hold up to 2.',freezeMax:'Max 2',freezeHave:n=>'You have '+n,
+   energy:'Refill energy',energyD:'Your energy fills up to 30 at once, so you can keep learning.',energyFull:'Energy is full',energyPrem:'Premium: unlimited',
+   xp:'Double XP',xpD:'Earn twice the XP from lessons for '+XP_MIN+' minutes.',xpOn:m=>'On · '+m+' min',xpGo:'Double XP is on! Twice the XP for '+XP_MIN+' minutes.',
+   showcase:'Weekly Showcase',showcaseNote:'3 new pieces every week, '+SHOW_OFF+'% off.',left:(d,h)=>(d?d+'d ':'')+h+'h',bg:'Background',fr:'Frame',ac:'Badge',
+   ownedAll:'You own everything in the showcase. New pieces arrive next week.',bought:'Added to your wardrobe.',wear:'Open wardrobe',
+   earn:'Earn by learning',earnNote:'These are never sold; you earn them by learning.',earned:'Earned',got:'Owned',
+   freezeGo:'Streak freeze ready.',energyGo:'Energy refilled.',need:'You need a few more Sparkles. Finish lessons to earn them.',lockedHow:'How to earn'},
+  de:{boosts:'Booster',boostsNote:'Gib Funkeln für Dinge aus, die dir beim Lernen helfen.',freeze:'Serienschutz',freezeD:'Ein verpasster Tag bricht deine Serie nicht. Du kannst bis zu 2 haben.',freezeMax:'Max. 2',freezeHave:n=>'Du hast '+n,
+   energy:'Energie auffüllen',energyD:'Deine Energie füllt sich sofort auf 30, du lernst weiter.',energyFull:'Energie ist voll',energyPrem:'Premium: unbegrenzt',
+   xp:'Doppel-XP',xpD:XP_MIN+' Minuten lang doppelte XP aus Lektionen.',xpOn:m=>'Aktiv · '+m+' Min.',xpGo:'Doppel-XP ist an! '+XP_MIN+' Minuten doppelte XP.',
+   showcase:'Wochenauslage',showcaseNote:'Jede Woche 3 neue Teile, '+SHOW_OFF+' % günstiger.',left:(d,h)=>(d?d+' T ':'')+h+' Std',bg:'Hintergrund',fr:'Rahmen',ac:'Abzeichen',
+   ownedAll:'Du hast alles aus der Auslage. Nächste Woche kommt Neues.',bought:'Zur Garderobe hinzugefügt.',wear:'Garderobe öffnen',
+   earn:'Durch Lernen verdienen',earnNote:'Diese werden nie verkauft; du verdienst sie durchs Lernen.',earned:'Verdient',got:'Im Besitz',
+   freezeGo:'Serienschutz bereit.',energyGo:'Energie aufgefüllt.',need:'Dir fehlen noch Funkeln. Schließe Lektionen ab, um sie zu verdienen.',lockedHow:'So verdienst du es'},
+  fr:{boosts:'Boosts',boostsNote:'Dépense tes Éclats pour ce qui t’aide à apprendre.',freeze:'Protection de série',freezeD:'Un jour manqué ne casse pas ta série. Tu peux en garder 2.',freezeMax:'Max 2',freezeHave:n=>'Tu en as '+n,
+   energy:'Recharger l’énergie',energyD:'Ton énergie remonte à 30 tout de suite pour continuer.',energyFull:'Énergie pleine',energyPrem:'Premium : illimitée',
+   xp:'XP double',xpD:'Deux fois plus d’XP en leçon pendant '+XP_MIN+' minutes.',xpOn:m=>'Actif · '+m+' min',xpGo:'XP double activé ! '+XP_MIN+' minutes d’XP double.',
+   showcase:'Vitrine de la semaine',showcaseNote:'3 nouvelles pièces chaque semaine, −'+SHOW_OFF+' %.',left:(d,h)=>(d?d+' j ':'')+h+' h',bg:'Fond',fr:'Cadre',ac:'Badge',
+   ownedAll:'Tu as tout ce qui est en vitrine. Du nouveau arrive la semaine prochaine.',bought:'Ajouté à ta garde-robe.',wear:'Ouvrir la garde-robe',
+   earn:'À gagner en apprenant',earnNote:'Jamais en vente : ils se gagnent en apprenant.',earned:'Gagné',got:'Possédé',
+   freezeGo:'Protection de série prête.',energyGo:'Énergie rechargée.',need:'Il te manque quelques Éclats. Termine des leçons pour en gagner.',lockedHow:'Comment le gagner'},
+  ar:{boosts:'المعزِّزات',boostsNote:'أنفق لمعاتك على ما يساعدك على التعلّم.',freeze:'حماية السلسلة',freezeD:'لن ينقطع تتابعك إذا فاتك يوم. يمكنك الاحتفاظ باثنتين.',freezeMax:'الحد 2',freezeHave:n=>'لديك '+n,
+   energy:'ملء الطاقة',energyD:'تمتلئ طاقتك إلى 30 فورًا لتواصل التعلّم.',energyFull:'الطاقة ممتلئة',energyPrem:'بريميوم: بلا حدود',
+   xp:'نقاط خبرة مضاعفة',xpD:'ضعف نقاط الخبرة من الدروس لمدة '+XP_MIN+' دقيقة.',xpOn:m=>'مفعّل · '+m+' د',xpGo:'تم تفعيل المضاعفة! ضعف النقاط لمدة '+XP_MIN+' دقيقة.',
+   showcase:'واجهة الأسبوع',showcaseNote:'3 قطع جديدة كل أسبوع بخصم '+SHOW_OFF+'٪.',left:(d,h)=>(d?d+' ي ':'')+h+' س',bg:'خلفية',fr:'إطار',ac:'شارة',
+   ownedAll:'لديك كل ما في الواجهة. قطع جديدة الأسبوع القادم.',bought:'أُضيف إلى خزانتك.',wear:'افتح الخزانة',
+   earn:'اكسبها بالتعلّم',earnNote:'هذه لا تُباع؛ تُكسب بالتعلّم فقط.',earned:'مكتسبة',got:'لديك',
+   freezeGo:'حماية السلسلة جاهزة.',energyGo:'امتلأت طاقتك.',need:'تحتاج إلى بعض اللمعات. أنهِ دروسًا لتكسبها.',lockedHow:'كيف تُكسب'}
+ };
+ const x=()=>X[lang()]||X.tr;
+ const SHIELD='<svg viewBox="0 0 48 48" aria-hidden="true"><defs><linearGradient id="mkSh" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#bfe8ff"/><stop offset="1" stop-color="#4aa3e8"/></linearGradient></defs><path d="M24 4l16 6v12c0 11-7 19-16 22C15 41 8 33 8 22V10z" fill="url(#mkSh)" stroke="#1d5f9c" stroke-width="2" stroke-linejoin="round"/><path d="M24 14v20M15.5 19l17 10M32.5 19l-17 10" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/><circle cx="24" cy="24" r="2.6" fill="#fff"/></svg>';
+ const BOLT='<svg viewBox="0 0 48 48" aria-hidden="true"><defs><linearGradient id="mkBo" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff1a6"/><stop offset="1" stop-color="#f5a623"/></linearGradient></defs><circle cx="24" cy="24" r="19" fill="#2a3f8f" stroke="#ffd978" stroke-width="2"/><path d="M27 7L13 27h10l-3 14 15-21H25z" fill="url(#mkBo)" stroke="#9a5a0c" stroke-width="1.6" stroke-linejoin="round"/></svg>';
+ const XP2='<svg viewBox="0 0 48 48" aria-hidden="true"><defs><linearGradient id="mkXp" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d9c2ff"/><stop offset="1" stop-color="#8a5cf6"/></linearGradient></defs><path d="M24 3l5.6 11.6 12.6 1.8-9.1 8.9 2.2 12.6L24 32l-11.3 5.9 2.2-12.6-9.1-8.9 12.6-1.8z" fill="url(#mkXp)" stroke="#4b2a9c" stroke-width="1.8" stroke-linejoin="round"/><text x="24" y="27.5" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="900" font-size="11" fill="#fff">2×</text></svg>';
+ const boostLeft=()=>{const u=Number(mmeta().xpUntil)||0;return Math.max(0,Math.ceil((u-Date.now())/60000))};
+ const isPrem=()=>{try{return !!(window.DEEN_SUBSCRIBE&&DEEN_SUBSCRIBE.isActive&&DEEN_SUBSCRIBE.isActive())||!!app().premium}catch(_){return !!app().premium}};
+ function boostState(k){
+  const st=app(),L=x();
+  if(k==='freeze'){const n=Number(st.streakMeta&&st.streakMeta.streakFreeze)||0;return{off:n>=2,tag:n?L.freezeHave(n):'',why:L.freezeMax}}
+  if(k==='energy'){if(isPrem())return{off:true,tag:L.energyPrem,why:L.energyPrem};const full=(Number(st.energy)||0)>=ENERGY_MAX;return{off:full,tag:Math.round(Number(st.energy)||0)+'/'+ENERGY_MAX,why:L.energyFull}}
+  const m=boostLeft();return{off:m>0,tag:m?L.xpOn(m):'',why:L.xpOn(m),on:m>0};
+ }
+ const BOOSTS=[{k:'freeze',icon:SHIELD,price:FREEZE_PRICE,r:'rare'},{k:'energy',icon:BOLT,price:ENERGY_PRICE,r:'common'},{k:'xp',icon:XP2,price:XP_PRICE,r:'epic'}];
+ function buyBoost(k){
+  const st=app(),L=x(),b=BOOSTS.find(z=>z.k===k),s=boostState(k);
+  if(!b)return{error:'?'};if(s.off)return{error:s.why};
+  if((Number(st.currency)||0)<b.price)return{error:L.need};
+  st.currency=Math.max(0,(Number(st.currency)||0)-b.price);
+  if(k==='freeze'){st.streakMeta=st.streakMeta||{};st.streakMeta.streakFreeze=(Number(st.streakMeta.streakFreeze)||0)+1}
+  else if(k==='energy')st.energy=ENERGY_MAX;
+  else{const mm=mmeta();mm.xpUntil=Math.max(Date.now(),Number(mm.xpUntil)||0)+XP_MIN*60000}
+  const mm=mmeta();mm.history.push({at:Date.now(),boost:k,price:b.price});mm.history=mm.history.slice(-60);
+  try{saveState()}catch(_){}try{updateUI()}catch(_){}
+  return{ok:true,msg:k==='freeze'?L.freezeGo:k==='energy'?L.energyGo:L.xpGo};
+ }
+ // Double XP: lessons' XP goes through the engine's award(); while the boost runs, it counts twice.
+ function wrapAward(){
+  try{const a=window.award;if(typeof a!=='function'||a.__mkBoost)return!!(a&&a.__mkBoost);
+   const w=function(v){const n=Math.max(0,Math.round(Number(v)||0));return a.call(this,(Number(mmeta().xpUntil)||0)>Date.now()?n*2:n)};
+   w.__mkBoost=true;window.award=w;return true}catch(_){return false}
+ }
+ // Showcase: 3 pieces per ISO week, the same for everyone; owned or earn-only pieces are skipped.
+ const weekKey=()=>{const d=new Date(),u=Date.UTC(d.getFullYear(),d.getMonth(),d.getDate()),wd=(new Date(u).getUTCDay()+6)%7;return Math.floor((u-wd*864e5)/(7*864e5))};
+ const hash=s=>{let h=2166136261;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}return h>>>0};
+ const cat=()=>{try{return (window.DEEN_COMPANIONS&&DEEN_COMPANIONS.catalog)?DEEN_COMPANIONS.catalog():[]}catch(_){return[]}};
+ function showcase(){
+  const w=weekKey(),all=cat().filter(i=>!i.reward&&Number(i.cost)>0);
+  const pick=all.slice().sort((p,q)=>hash(p.id+':'+w)-hash(q.id+':'+w));
+  const out=[],kinds=new Set();
+  for(const i of pick){if(out.length>=3)break;if(kinds.has(i.kind)&&pick.some(j=>!kinds.has(j.kind)&&!out.includes(j)))continue;out.push(i);kinds.add(i.kind)}
+  while(out.length<3&&out.length<pick.length){const n=pick.find(j=>!out.includes(j));if(!n)break;out.push(n)}
+  return out.map(i=>({...i,price:Math.max(5,Math.round(i.cost*(1-SHOW_OFF/100)/5)*5)}));
+ }
+ const weekLeft=()=>{const n=new Date(),m=new Date(n);m.setHours(0,0,0,0);m.setDate(m.getDate()+((8-m.getDay())%7||7));const h=Math.max(0,Math.floor((m-n)/36e5));return x().left(Math.floor(h/24),h%24)};
+ const cosArt=i=>i.kind==='bg'?'<span class="mk-cos mk-cos-bg" style="background:'+esc(i.css)+'"></span>':
+  i.kind==='fr'?'<span class="mk-cos mk-cos-fr"><span class="mk-cos-ring" style="box-shadow:'+esc(i.css)+'"><img src="assets/companions/'+curAnimal()+'/'+curAnimal()+'_avatar.png" alt="" loading="lazy" decoding="async"></span></span>':
+  '<span class="mk-cos mk-cos-ac">'+i.icon+'</span>';
+ const cosRar=i=>outfitRarity(Number(i.cost)+(i.kind==='fr'?20:0));
+ function boostsHtml(){
+  const L=x(),T0=t();
+  return '<section class="mk-sec">'+banner(L.boosts)+'<p class="mk-note">'+esc(L.boostsNote)+'</p><div class="mk-boosts">'+BOOSTS.map(b=>{const s=boostState(b.k);
+   return '<button type="button" class="mk-boost'+(s.off?' off':'')+(s.on?' on':'')+'" data-boost="'+b.k+'" data-r="'+b.r+'"><span class="mk-boost-ic">'+b.icon+'</span>'+
+    '<span class="mk-boost-tx"><b>'+esc(L[b.k])+'</b><small>'+esc(L[b.k+'D'])+'</small>'+(s.tag?'<em>'+esc(s.tag)+'</em>':'')+'</span>'+
+    '<span class="mk-price">'+GEM+'<b>'+b.price+'</b></span></button>'}).join('')+'</div></section>';
+ }
+ function showcaseHtml(){
+  const L=x(),T0=t(),items=showcase();if(!items.length)return'';
+  return '<section class="mk-sec">'+banner(L.showcase,'<span class="mk-timer">'+CLOCK+'<b>'+esc(weekLeft())+'</b></span>')+'<p class="mk-note">'+esc(L.showcaseNote)+'</p><div class="mk-grid mk-show">'+
+   items.map(i=>{const r=cosRar(i);return '<button type="button" class="mk-card mk-cosc'+(i.owned?' got':'')+'" data-show="'+esc(i.id)+'" data-r="'+r+'" aria-label="'+esc(i.name)+'">'+
+    (i.owned?'<span class="mk-owned">✓ '+esc(L.got)+'</span>':'<span class="mk-sale">-'+pct(SHOW_OFF)+'</span>')+
+    '<span class="mk-card-in">'+cosArt(i)+'<span class="mk-rar">'+esc(L[i.kind])+'</span></span><span class="mk-name">'+esc(i.name)+'</span>'+
+    (i.owned?'<span class="mk-price chestonly">'+esc(L.got)+'</span>':'<span class="mk-price"><s>'+i.cost+'</s>'+GEM+'<b>'+i.price+'</b></span>')+'</button>'}).join('')+'</div></section>';
+ }
+ function earnHtml(){
+  const L=x(),items=cat().filter(i=>i.reward);if(!items.length)return'';
+  return '<section class="mk-sec">'+banner(L.earn)+'<p class="mk-note">'+esc(L.earnNote)+'</p><div class="mk-earnlist">'+items.map(i=>{const done=i.earned||i.owned,p=Math.max(0,Math.min(100,Math.round(100*i.now/Math.max(1,i.need))));
+   return '<div class="mk-earnrow'+(done?' done':'')+'"><span class="mk-earnart">'+cosArt(i)+'</span><span class="mk-earntx"><b>'+esc(i.name)+'</b><small>'+esc(i.req)+'</small>'+
+    '<i class="mk-bar"><em style="width:'+(done?100:p)+'%"></em></i></span><span class="mk-earnst">'+(done?'✓ '+esc(L.earned):esc(Math.min(i.now,i.need)+'/'+i.need))+'</span></div>'}).join('')+'</div></section>';
+ }
+ // A small buy sheet for a boost or a showcase piece (the chest sheet stays as it is).
+ function openBuy(o){
+  closeSheet();const L=x(),T0=t();
+  const s=document.createElement('div');s.className='mk-sheet';s.setAttribute('role','dialog');s.setAttribute('aria-modal','true');s.setAttribute('aria-label',o.name);if(lang()==='ar')s.dir='rtl';
+  s.innerHTML='<div class="mk-sheet-back"></div><div class="mk-sheet-card" data-r="'+o.r+'"><button type="button" class="mk-sheet-x" aria-label="'+esc(T0.close)+'">×</button>'+
+   '<div class="mk-sheet-art mk-sheet-art-'+o.kind+'" data-r="'+o.r+'"><span class="mk-sheet-rays"></span>'+o.art+'</div>'+
+   (o.badge?'<span class="mk-rar big" data-r="'+o.r+'">'+esc(o.badge)+'</span>':'')+'<h3>'+esc(o.name)+'</h3><p>'+esc(o.desc)+'</p>'+
+   '<button type="button" class="mk-buy live'+(o.off?' done':'')+'"><span class="mk-buy-in">'+(o.off?esc(o.offText):(o.old?'<s>'+o.old+'</s>':'')+GEM+'<b>'+o.price+'</b>')+'</span></button></div>';
+  (document.getElementById('phone')||document.body).append(s);sheet=s;
+  requestAnimationFrame(()=>requestAnimationFrame(()=>s.classList.add('in')));
+  s.querySelector('.mk-sheet-back').addEventListener('click',closeSheet);s.querySelector('.mk-sheet-x').addEventListener('click',closeSheet);
+  s.querySelector('.mk-buy').addEventListener('click',()=>{haptic('tap');const b=s.querySelector('.mk-buy');const nope=msg=>{b.classList.remove('nope');void b.offsetWidth;b.classList.add('nope');toast(msg)};
+   if(o.off)return nope(o.offText);const res=o.buy();if(!res||res.error)return nope(res&&res.error||L.need);
+   haptic('success');snd('success');closeSheet();toast(res.msg);setTimeout(()=>{if(isActive())render()},200)});
+  s.addEventListener('keydown',e=>{if(e.key==='Escape')closeSheet()});
+ }
+ function openBoost(k){const L=x(),b=BOOSTS.find(z=>z.k===k),s=boostState(k);if(!b)return;
+  openBuy({kind:'boost',r:b.r,name:L[k],desc:L[k+'D'],art:'<span class="mk-sheet-boost">'+b.icon+'</span>',badge:s.tag,price:b.price,off:s.off,offText:s.why,buy:()=>buyBoost(k)})}
+ function openShow(id){const L=x(),i=showcase().find(z=>z.id===id);if(!i)return;
+  openBuy({kind:'cos',r:cosRar(i),name:i.name,desc:L[i.kind],art:cosArt(i),badge:'-'+pct(SHOW_OFF),price:i.price,old:i.cost,off:i.owned,offText:L.got,
+   buy:()=>{if((Number(app().currency)||0)<i.price)return{error:L.need};let ok=false;try{ok=DEEN_COMPANIONS.buyItem(i.id,i.price)}catch(_){}return ok?{ok:true,msg:L.bought}:{error:L.need}}})}
+
  // ---- Screen, tab and events ----
  const isActive=()=>!!document.getElementById('marketScreen')?.classList.contains('active');
  function ensure(){
@@ -359,6 +497,8 @@
    const sec=document.createElement('section');sec.className='screen';sec.id='marketScreen';nav.before(sec);
    sec.addEventListener('click',e=>{
     const pet=e.target.closest('.mk-pet');if(pet){outfitAnimal=pet.dataset.pet;haptic('select');render();return}
+    const bo=e.target.closest('[data-boost]');if(bo){haptic('tap');openBoost(bo.dataset.boost);return}
+    const sh=e.target.closest('[data-show]');if(sh){haptic('tap');openShow(sh.dataset.show);return}
     const c=e.target.closest('[data-i]');if(c){haptic('tap');openSheet(ITEMS[+c.dataset.i])}
    });
   }
@@ -375,11 +515,11 @@
   if(!ensure())return;
   const on=isActive();
   if(on&&!timer){loadOutfits();render();lastLang=lang();timer=setInterval(()=>{if(!isActive()){clearInterval(timer);timer=0;closeSheet();return}
-   const el=document.getElementById('mkTimer');if(el)el.textContent=countdown();if(lang()!==lastLang){lastLang=lang();render()}},1000)}
+   const el=document.getElementById('mkTimer');if(el)el.textContent=countdown();if(!sheet){const xb=document.querySelector('.mk-boost.on');if(xb&&!boostLeft())render()}if(lang()!==lastLang){lastLang=lang();render()}},1000)}
  }
  function install(){
   if(!document.body){setTimeout(install,50);return}
-  tick();loadOutfits();watchResults();
+  tick();loadOutfits();watchResults();wrapAward();setTimeout(wrapAward,1500);
   new MutationObserver(()=>tick()).observe(document.body,{subtree:true,attributes:true,attributeFilter:['class','lang'],childList:true});
   setInterval(()=>{ensure()},1500);
  }
@@ -387,5 +527,5 @@
  // bar is first drawn, so it is drawn once with all five tabs.
  try{ensure()}catch(_){}
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',install,{once:true});else install();
- window.DEEN_MARKET=Object.freeze({version:'market-3',payLessons,earning:{lesson:LESSON_SP,perfect:PERFECT_SP,cap:DAILY_SP_CAP},gift:Object.assign({},GIFT),roll:c=>roll(c),buyChest,openChest,isOpening:()=>!!opening,rarities:RARITY.slice(),animalRarity:Object.assign({},ANIMAL_RARITY),chests:CHESTS.map(c=>({...c,odds:c.odds.slice()})),outfitRarity,render,open:()=>{try{navigate('marketScreen')}catch(_){}}});
+ window.DEEN_MARKET=Object.freeze({version:'market-4',boosts:BOOSTS.map(b=>({k:b.k,price:b.price})),buyBoost,boostLeft,showcase:()=>showcase(),payLessons,earning:{lesson:LESSON_SP,perfect:PERFECT_SP,cap:DAILY_SP_CAP},gift:Object.assign({},GIFT),roll:c=>roll(c),buyChest,openChest,isOpening:()=>!!opening,rarities:RARITY.slice(),animalRarity:Object.assign({},ANIMAL_RARITY),chests:CHESTS.map(c=>({...c,odds:c.odds.slice()})),outfitRarity,render,open:()=>{try{navigate('marketScreen')}catch(_){}}});
 })();
