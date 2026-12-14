@@ -26,6 +26,11 @@ on:
         description: 'Sign, archive and upload to TestFlight (needs the App Store Connect secrets)'
         type: boolean
         default: false
+      runner:
+        description: 'Mac runner for the upload (Intel queues are often shorter when Apple-silicon runners are busy)'
+        type: choice
+        options: [macos-latest, macos-15-intel]
+        default: macos-latest
 
 permissions:
   contents: read
@@ -52,7 +57,10 @@ jobs:
         run: node scripts/test-ios-signing.mjs
 
   simulator-build:
-    runs-on: macos-latest
+    # An upload archives the app anyway, so it skips this extra Mac job (and its queue).
+    if: ${{ !(github.event_name == 'workflow_dispatch' && inputs.upload) }}
+    # Intel: Apple-silicon runners were often unavailable for hours (Dec 2026).
+    runs-on: macos-15-intel
     timeout-minutes: 40
     steps:
       - uses: actions/checkout@v5
@@ -95,9 +103,9 @@ jobs:
           plutil -extract NSExtension.NSExtensionPointIdentifier raw "$APP/PlugIns/IlnuraWidgetExtension.appex/Info.plist" | grep -q com.apple.widgetkit-extension
 
   testflight:
-    if: github.event_name == 'workflow_dispatch' && inputs.upload
+    if: ${{ !cancelled() && github.event_name == 'workflow_dispatch' && inputs.upload && needs.signing-test.result == 'success' && needs.simulator-build.result != 'failure' }}
     needs: [signing-test, simulator-build]
-    runs-on: macos-latest
+    runs-on: ${{ inputs.runner || 'macos-latest' }}
     timeout-minutes: 60
     env:
       # the repository secret names are unchanged

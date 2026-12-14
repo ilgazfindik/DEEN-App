@@ -151,6 +151,7 @@
   m.outfitMig=1;return m;
  }
  window.DEEN_OUTFIT_MIGRATE=migrateOutfits;
+ const GEM='<svg class="dcz-gem" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l7.5 6-7.5 13-7.5-13z" fill="#ffd978"/><path d="M12 2.5l7.5 6H4.5z" fill="#fff1bf"/><path d="M12 21.5l-3-13h6z" fill="#f1b844"/><path d="M12 2.5l7.5 6-7.5 13-7.5-13z" fill="none" stroke="#a8711c" stroke-width="1.2" stroke-linejoin="round"/></svg>';
  function meta(){
   const st=app();if(!st)return null;
   const m=st.companionMeta=st.companionMeta&&typeof st.companionMeta==='object'?st.companionMeta:{};
@@ -309,7 +310,7 @@
  function tileHtml(it,a,m,t){
   const key=slotKey(it),sel=effId(key,a,m)===it.id,saved=wornId(key,a,m)===it.id,own=has(it.id);
   const th=it.slot?'<img src="'+esc(it.art[a])+'" alt="">':it.kind==='ac'?'<span class="dcz-ico">'+ICON[it.svg]+'</span>':it.kind==='bg'?'<span class="dcz-sw" data-dcz-bg="'+it.id+'"></span>':'<span class="dcz-ring" data-dcz-fr="'+it.id+'"></span>';
-  return '<button type="button" class="dcz-tile'+(sel?' sel':'')+(saved?' saved':'')+(own?'':' lock')+((it.reward||!seasonOpen(it))&&!own?' rw':'')+'" data-dcz="tile" data-id="'+esc(it.id)+'" aria-pressed="'+sel+'"><span class="dcz-th">'+th+(sel?'<i class="dcz-ck">✓</i>':'')+(own?'':it.reward?'<i class="dcz-pr dcz-rq">🔒 '+esc(reqText(it))+'</i>':!seasonOpen(it)?'<i class="dcz-pr dcz-rq">'+(it.season==='eid'?'🎉 ':'🌙 ')+esc(t.sl[it.season])+'</i>':(chestOnly(it)?'<i class="dcz-pr dcz-chest">🎁 '+esc(T().fromChest)+'</i>':'<i class="dcz-pr">◇ '+Number(it.cost)+'</i>'))+(it.season?'<i class="dcz-sz" aria-hidden="true">'+(it.season==='eid'?'🎉':'🌙')+'</i>':'')+'</span><b>'+esc(itemName(it))+'</b></button>';
+  return '<button type="button" class="dcz-tile'+(sel?' sel':'')+(saved?' saved':'')+(own?'':' lock')+((it.reward||!seasonOpen(it))&&!own?' rw':'')+'" data-dcz="tile" data-id="'+esc(it.id)+'" aria-pressed="'+sel+'"><span class="dcz-th">'+th+(sel?'<i class="dcz-ck">✓</i>':'')+(own?'':it.reward?'<i class="dcz-pr dcz-rq">🔒 '+esc(reqText(it))+'</i>':!seasonOpen(it)?'<i class="dcz-pr dcz-rq">'+(it.season==='eid'?'🎉 ':'🌙 ')+esc(t.sl[it.season])+'</i>':(chestOnly(it)?'<i class="dcz-pr dcz-chest">🎁 '+esc(T().fromChest)+'</i>':'<i class="dcz-pr">'+GEM+'<b>'+Number(it.cost)+'</b></i>'))+(it.season?'<i class="dcz-sz" aria-hidden="true">'+(it.season==='eid'?'🎉':'🌙')+'</i>':'')+'</span><b>'+esc(itemName(it))+'</b></button>';
  }
  function animalTile(id,t,cur){
   const ok=unlocked(id),on=cur===id;
@@ -356,8 +357,8 @@
   // top bar
   setHtml($('.dcz-top'),[bal,lvl(),dirty,cost,lang()].join('|'),
    '<button type="button" class="dcz-x" data-dcz="close" aria-label="'+esc(t.closeL)+'">'+IC.close+'</button>'+
-   '<span class="dcz-pill">◇ '+bal+' · '+esc(t.lv(lvl()))+'</span>'+
-   '<button type="button" class="dcz-save'+(dirty?'':' off')+'" data-dcz="save"'+(dirty?'':' disabled')+'>'+esc(t.save)+(cost>0?' ◇'+cost:'')+'</button>');
+   '<span class="dcz-pill">'+GEM+bal+' · '+esc(t.lv(lvl()))+'</span>'+
+   '<button type="button" class="dcz-save'+(dirty?'':' off')+'" data-dcz="save"'+(dirty?'':' disabled')+'>'+esc(t.save)+(cost>0?' '+GEM+cost:'')+'</button>');
   // stage
   const bg=effId('bg',a,m),fr=effId('fr',a,m),stageSig=JSON.stringify([a,draft,wornId('bg',a,m),wornId('fr',a,m),wornId('ac',a,m),wornId('o:body',a,m),wornId('o:head',a,m),wornId('o:neck',a,m),hist.length,fut.length,OUT.list.length,admin()]);
   const stEl=$('.dcz-st');
@@ -735,7 +736,10 @@
 .dcz-ico{left:24%;right:24%;top:50%;aspect-ratio:1/1;transform:translateY(-50%);display:block}
 .dcz-ico svg{display:block;width:100%;height:100%}
 .dcz-ck{position:absolute;top:6px;right:6px;width:22px;height:22px;border-radius:50%;background:#f2cf84;color:#16122f;display:grid;place-items:center;font:800 13px/1 inherit;font-style:normal}
-.dcz-pr{position:absolute;right:6px;bottom:6px;padding:3px 7px;border-radius:999px;background:rgba(12,22,48,.9);border:1px solid rgba(255,212,94,.55);color:#ffd45e;font:700 11px/1.2 inherit;font-style:normal}
+.dcz-pr{position:absolute;right:6px;bottom:6px;display:inline-flex;align-items:center;gap:3px;padding:2px 8px 2px 4px;border-radius:999px;background:linear-gradient(180deg,#ffe08a,#f5b83a 58%,#dc901c);border:1.5px solid #7a4a08;box-shadow:inset 0 1.5px 0 rgba(255,255,255,.55),0 2px 0 #5f3906,0 3px 6px rgba(0,0,0,.35);color:#4a2a04;font:900 12px/1.1 inherit;font-style:normal;letter-spacing:.01em}
+.dcz-pr .dcz-gem{width:15px;height:15px;flex:none;filter:drop-shadow(0 1px 0 rgba(255,255,255,.5))}
+.dcz-pr b{font-weight:900}
+.dcz-pill .dcz-gem,.dcz-save .dcz-gem{width:15px;height:15px;vertical-align:-3px;margin-inline-end:4px}
 [dir=rtl] .dcz-ck{right:auto;left:6px}
 [dir=rtl] .dcz-pr{right:auto;left:6px}
 .dcz-new{position:absolute;top:8px;right:8px;padding:2px 8px;border-radius:999px;background:#f2cf84;color:#16122f;font:700 11px/1.4 inherit;font-style:normal}
@@ -744,7 +748,8 @@
 
 .dcz-tabs3{grid-template-columns:repeat(4,1fr)}
 .dcz-tab{font-size:11.5px;padding:11px 2px 8px}
-.dcz-pr.dcz-rq{left:6px;right:6px;bottom:6px;text-align:center;white-space:normal;font-size:10.5px;line-height:1.15;padding:4px 4px;border-color:rgba(255,255,255,.3);color:#e7eef0}
+.dcz-pr.dcz-rq,.dcz-pr.dcz-chest{justify-content:center;box-shadow:0 2px 6px rgba(0,0,0,.3)}
+.dcz-pr.dcz-rq{background:rgba(12,22,48,.9);border-width:1px;font-weight:700;left:6px;right:6px;bottom:6px;text-align:center;white-space:normal;font-size:10.5px;line-height:1.15;padding:4px 4px;border-color:rgba(255,255,255,.3);color:#e7eef0}
 [dir=rtl] .dcz-pr.dcz-rq{left:6px;right:6px}
 .dcz-pr.dcz-chest{left:6px;right:6px;text-align:center;font-size:10.5px;padding:3px 4px;background:linear-gradient(180deg,rgba(120,60,180,.92),rgba(70,30,120,.92));border-color:rgba(230,190,255,.6);color:#fff}
 [dir=rtl] .dcz-pr.dcz-chest{left:6px;right:6px}
