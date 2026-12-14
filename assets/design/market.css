@@ -11,7 +11,7 @@ html body #marketScreen [data-r="legendary"],html body .mk-sheet [data-r="legend
 html body .mk-sheet{--mk-common:#b9c6d8;--mk-common-2:#6d7c93;--mk-rare:#5cb2ff;--mk-rare-2:#2361c9;--mk-epic:#c47bff;--mk-epic-2:#6b2bc0;--mk-leg:#ffd36b;--mk-leg-2:#e0485a}
 html body .mk-sheet [data-r="common"]{--rc:var(--mk-common);--rc2:var(--mk-common-2)}
 /* Top bar */
-html.deen-has-admin body #marketScreen .mk-top{padding-inline-end:52px}
+html.deen-has-admin:not(#_) body #marketScreen .mk-top{padding-inline-end:52px}
 html body #marketScreen .mk-top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:2px 0 14px}
 html body #marketScreen .mk-title{display:flex;align-items:center;gap:8px;font:900 26px/1 var(--ds-font,inherit);letter-spacing:.02em;text-transform:uppercase;color:#fff;text-shadow:0 2px 0 #0a1b4a,0 0 18px rgba(120,170,255,.45)}
 html body #marketScreen .mk-title svg{width:28px;height:28px;color:#ffd978;filter:drop-shadow(0 2px 0 #0a1b4a)}
