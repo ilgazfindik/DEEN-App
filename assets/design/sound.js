@@ -216,7 +216,6 @@
  const wanted=()=>{const s=app();return !!s&&!!s.settings&&s.settings.music!==false};
  let ctx=null,gain=null,src=null,buf=null,loading=null,started=false,target=-1,el=null,err='',shared=false;
  const vis=el=>!!el&&el.getClientRects().length>0&&getComputedStyle(el).visibility!=='hidden';
- function quranOpen(){return !!document.getElementById('leagueScreen')?.classList.contains('active')}
  function lessonOpen(){const l=document.getElementById('lesson');return !!l&&(l.classList.contains('active')||vis(l))}
  function otherAudio(){
   try{if(window.speechSynthesis&&speechSynthesis.speaking)return true}catch(_){}
@@ -224,7 +223,8 @@
   return false;
  }
  function level(){
-  if(!wanted()||document.hidden||quranOpen()||otherAudio())return 0;
+  // The Qur'an section keeps the music; it still stops while a recitation or any other audio plays.
+  if(!wanted()||document.hidden||otherAudio())return 0;
   return lessonOpen()?BASE*DUCK:BASE;
  }
  async function load(){

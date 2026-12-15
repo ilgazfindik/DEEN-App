@@ -105,15 +105,15 @@
  };
  const T2={
   tr:{sandal:'Sandal ağacı',rosewood:'Gül ağacı',kuka:'Kuka',meer:'Lületaşı',turq:'Firuze',tiger:'Kaplan gözü',oltu:'Oltu taşı',coral:'Mercan',amethyst:'Ametist',crystal:'Kristal',obsidian:'Obsidyen',telkari:'Gümüş telkari',ramazan:'Ramazan',bayram:'Bayram',
-   _:{event:'Etkinlik',earnLs:n=>n+' dersle açılır',earnEv:'Etkinlik döneminde gelir',view:'Görünüm',ring:'Halka',col:'Dikey',row:'Yatay',pullV:'Tesbihi aşağı çek ya da dokun · basılı tut: sıfırla',pullH:'Tesbihi yana kaydır ya da dokun · basılı tut: sıfırla',tabBeads:'Tesbih',tabBg:'Arka plan',bgOnly:'Arka plan zikir ilerledikçe değişir. Sayaç ve zikir her arka planda aynıdır.'}},
+   _:{event:'Etkinlik',earnLs:n=>n+' dersle açılır',earnEv:'Etkinlik döneminde gelir',view:'Görünüm',ring:'Halka',col:'Dikey',row:'Yatay',pullV:'Tesbihi aşağı çek ya da dokun · basılı tut: sıfırla',pullH:'Tesbihi yana kaydır ya da dokun · basılı tut: sıfırla',tabBeads:'Tesbih',tabBg:'Arka plan',tabFlag:'Bayrak',noFlag:'Bayraksız',flagOnly:'Bayrak sadece imamede ve sayacın yanında görünür; ücretsizdir.',bgOnly:'Arka plan zikir ilerledikçe değişir. Sayaç ve zikir her arka planda aynıdır.'}},
   en:{sandal:'Sandalwood',rosewood:'Rosewood',kuka:'Kuka',meer:'Meerschaum',turq:'Turquoise',tiger:'Tiger’s eye',oltu:'Oltu stone',coral:'Coral',amethyst:'Amethyst',crystal:'Crystal',obsidian:'Obsidian',telkari:'Silver filigree',ramazan:'Ramadan',bayram:'Eid',
-   _:{event:'Event',earnLs:n=>'Unlocks after '+n+' lessons',earnEv:'Comes with a special event',view:'View',ring:'Ring',col:'Vertical',row:'Horizontal',pullV:'Pull the beads down or tap · hold to reset',pullH:'Slide the beads sideways or tap · hold to reset',tabBeads:'Beads',tabBg:'Background',bgOnly:'The background changes as your dhikr goes on. The counter and the dhikr are the same with every background.'}},
+   _:{event:'Event',earnLs:n=>'Unlocks after '+n+' lessons',earnEv:'Comes with a special event',view:'View',ring:'Ring',col:'Vertical',row:'Horizontal',pullV:'Pull the beads down or tap · hold to reset',pullH:'Slide the beads sideways or tap · hold to reset',tabBeads:'Beads',tabBg:'Background',tabFlag:'Flag',noFlag:'No flag',flagOnly:'The flag only shows on the imame and next to the counter; it is free.',bgOnly:'The background changes as your dhikr goes on. The counter and the dhikr are the same with every background.'}},
   de:{sandal:'Sandelholz',rosewood:'Rosenholz',kuka:'Kuka',meer:'Meerschaum',turq:'Türkis',tiger:'Tigerauge',oltu:'Oltu-Stein',coral:'Koralle',amethyst:'Amethyst',crystal:'Kristall',obsidian:'Obsidian',telkari:'Silberfiligran',ramazan:'Ramadan',bayram:'Bayram',
-   _:{event:'Ereignis',earnLs:n=>'Nach '+n+' Lektionen',earnEv:'Kommt zu einem besonderen Anlass',view:'Ansicht',ring:'Ring',col:'Senkrecht',row:'Waagerecht',pullV:'Kette nach unten ziehen oder tippen · halten zum Zurücksetzen',pullH:'Kette zur Seite schieben oder tippen · halten zum Zurücksetzen',tabBeads:'Kette',tabBg:'Hintergrund',bgOnly:'Der Hintergrund verändert sich mit deinem Dhikr. Zähler und Dhikr bleiben bei jedem Hintergrund gleich.'}},
+   _:{event:'Ereignis',earnLs:n=>'Nach '+n+' Lektionen',earnEv:'Kommt zu einem besonderen Anlass',view:'Ansicht',ring:'Ring',col:'Senkrecht',row:'Waagerecht',pullV:'Kette nach unten ziehen oder tippen · halten zum Zurücksetzen',pullH:'Kette zur Seite schieben oder tippen · halten zum Zurücksetzen',tabBeads:'Kette',tabBg:'Hintergrund',tabFlag:'Flagge',noFlag:'Keine Flagge',flagOnly:'Die Flagge erscheint nur an der Imame und neben dem Zähler; sie ist kostenlos.',bgOnly:'Der Hintergrund verändert sich mit deinem Dhikr. Zähler und Dhikr bleiben bei jedem Hintergrund gleich.'}},
   fr:{sandal:'Santal',rosewood:'Bois de rose',kuka:'Kuka',meer:'Écume de mer',turq:'Turquoise',tiger:'Œil-de-tigre',oltu:'Pierre d’Oltu',coral:'Corail',amethyst:'Améthyste',crystal:'Cristal',obsidian:'Obsidienne',telkari:'Filigrane d’argent',ramazan:'Ramadan',bayram:'Aïd',
-   _:{event:'Événement',earnLs:n=>'Débloqué après '+n+' leçons',earnEv:'Arrive avec un événement spécial',view:'Vue',ring:'Anneau',col:'Vertical',row:'Horizontal',pullV:'Tire le chapelet vers le bas ou touche · maintiens pour remettre à zéro',pullH:'Fais glisser le chapelet sur le côté ou touche · maintiens pour remettre à zéro',tabBeads:'Chapelet',tabBg:'Fond',bgOnly:'Le fond change au fil de ton dhikr. Le compteur et le dhikr sont les mêmes avec chaque fond.'}},
+   _:{event:'Événement',earnLs:n=>'Débloqué après '+n+' leçons',earnEv:'Arrive avec un événement spécial',view:'Vue',ring:'Anneau',col:'Vertical',row:'Horizontal',pullV:'Tire le chapelet vers le bas ou touche · maintiens pour remettre à zéro',pullH:'Fais glisser le chapelet sur le côté ou touche · maintiens pour remettre à zéro',tabBeads:'Chapelet',tabBg:'Fond',tabFlag:'Drapeau',noFlag:'Sans drapeau',flagOnly:'Le drapeau n’apparaît que sur l’imame et près du compteur ; il est gratuit.',bgOnly:'Le fond change au fil de ton dhikr. Le compteur et le dhikr sont les mêmes avec chaque fond.'}},
   ar:{sandal:'صندل',rosewood:'خشب الورد',kuka:'كوكا',meer:'حجر المرشوم',turq:'فيروز',tiger:'عين النمر',oltu:'حجر أولتو',coral:'مرجان',amethyst:'جمشت',crystal:'كريستال',obsidian:'سبج',telkari:'تخريم فضي',ramazan:'رمضان',bayram:'العيد',
-   _:{event:'مناسبة',earnLs:n=>'تُفتح بعد '+n+' درسًا',earnEv:'تأتي مع مناسبة خاصة',view:'العرض',ring:'حلقة',col:'عمودي',row:'أفقي',pullV:'اسحب المسبحة إلى الأسفل أو انقر · اضغط مطولًا للتصفير',pullH:'حرّك المسبحة إلى الجانب أو انقر · اضغط مطولًا للتصفير',tabBeads:'المسبحة',tabBg:'الخلفية',bgOnly:'تتغير الخلفية مع تقدّم ذكرك. العدّاد والذكر واحد مع كل خلفية.'}}
+   _:{event:'مناسبة',earnLs:n=>'تُفتح بعد '+n+' درسًا',earnEv:'تأتي مع مناسبة خاصة',view:'العرض',ring:'حلقة',col:'عمودي',row:'أفقي',pullV:'اسحب المسبحة إلى الأسفل أو انقر · اضغط مطولًا للتصفير',pullH:'حرّك المسبحة إلى الجانب أو انقر · اضغط مطولًا للتصفير',tabBeads:'المسبحة',tabBg:'الخلفية',tabFlag:'العلم',noFlag:'بدون علم',flagOnly:'يظهر العلم على الإمامة وبجانب العدّاد فقط، وهو مجاني.',bgOnly:'تتغير الخلفية مع تقدّم ذكرك. العدّاد والذكر واحد مع كل خلفية.'}}
  };
  for(const k in T2){const x=T2[k];Object.assign(T[k],x._);delete x._;Object.assign(T[k].names,x);T[k].rar.event=T[k].event}
  const t=()=>T[lang()];
@@ -185,7 +185,7 @@ const SC0=function(kind,W,H,p,n){
   b=`<rect width="${W}" height="${H}" fill="url(#a)"/>`;
   // arches
   for(let i=0;i<4;i++){const x=W*(i/4),w=W/4;b+=`<path d="M${x+6} ${H} V${H*.62} Q${x+w/2} ${H*.48} ${x+w-6} ${H*.62} V${H}" fill="none" stroke="#5a3d73" stroke-width="5"/>`}
-  for(let i=0;i<12;i++){const x=W*(.08+(i%6)*.168),y=H*(.12+Math.floor(i/6)*.16),on=i<Math.round(p*12);b+=`<line x1="${x}" y1="0" x2="${x}" y2="${y-14}" stroke="#7a5c8f" stroke-width="1"/>`;
+  for(let i=0;i<12;i++){const x=W*(.08+(i%6)*.168),y=H*(.36+Math.floor(i/6)*.09),on=i<Math.round(p*12);b+=`<line x1="${x}" y1="0" x2="${x}" y2="${y-14}" stroke="#7a5c8f" stroke-width="1"/>`;
    if(on)b+=`<circle cx="${x}" cy="${y}" r="34" fill="url(#lg)"/>`;
    b+=`<path d="M${x-9} ${y-10} H${x+9} L${x+12} ${y+8} Q${x} ${y+20} ${x-12} ${y+8}Z" fill="${on?'#ffcf5a':'#4a3560'}" stroke="#c9a04a" stroke-width="1.5"/>`}break}
  case 'kar':{
@@ -331,7 +331,7 @@ return function(kind,W,H,p,n){
   if(!Number.isFinite(m.n))m.n=0;if(!Number.isFinite(m.step))m.step=0;if(!Number.isFinite(m.round))m.round=1;
   if(!Array.isArray(m.owned))m.owned=['wood'];if(!m.owned.includes('wood'))m.owned.unshift('wood');
   if(!SKINS.some(s=>s.id===m.skin))m.skin='wood';if(typeof m.vib!=='boolean')m.vib=true;if(m.view==='line')m.view='col';if(!['col','row','ring'].includes(m.view))m.view='col';
-  if(!Array.isArray(m.bgs))m.bgs=[];if(!BGS.some(b=>b.id===m.bg))m.bg='plain';
+  if(!Array.isArray(m.bgs))m.bgs=[];if(typeof m.flag!=='string'||(m.flag&&!FLAGS[m.flag]))m.flag='';if(!BGS.some(b=>b.id===m.bg))m.bg='plain';
   if(!m.day||m.day.date!==today())m.day={date:today(),n:0};return m}
  function custom(m){const x=(m||app().tesbihMeta||{}).custom;return Array.isArray(x)?x:[]}
  let saveT=0;const save=(now)=>{clearTimeout(saveT);const f=()=>{try{saveState()}catch(_){}};if(now)f();else saveT=setTimeout(f,700)};
@@ -353,6 +353,51 @@ return function(kind,W,H,p,n){
   save(true);try{updateUI()}catch(_){}refresh();return{ok:true,msg:L.bought}}
  function earnLabel(s){const L=t();return !s.earn?'':s.earn.k==='level'?L.earnLv(s.earn.n):s.earn.k==='lessons'?L.earnLs(s.earn.n):s.earn.k==='event'?L.earnEv:L.earnSt(s.earn.n)}
  function use(id){if(!owned(id))return false;meta().skin=id;sprite(id);save(true);refresh();return true}
+// Country flags for the imame (free). Simplified 30x30 drawings, clipped to a circle.
+const STAR=(cx,cy,r,f)=>{let p='';for(let i=0;i<10;i++){const a=-Math.PI/2+i*Math.PI/5,q=i%2?r*.4:r;p+=(i?'L':'M')+(cx+q*Math.cos(a)).toFixed(2)+' '+(cy+q*Math.sin(a)).toFixed(2)}return '<path d="'+p+'Z" fill="'+f+'"/>'};
+const CRES=(cx,cy,r,f,bg,dx)=>'<circle cx="'+cx+'" cy="'+cy+'" r="'+r+'" fill="'+f+'"/><circle cx="'+(cx+dx)+'" cy="'+cy+'" r="'+(r*.8)+'" fill="'+bg+'"/>';
+const FLAGS={
+ tr:'<rect width="30" height="30" fill="#e30a17"/>'+CRES(12,15,6.5,'#fff','#e30a17',1.7)+STAR(19.6,15,3,'#fff'),
+ az:'<rect width="30" height="10" fill="#00b5e2"/><rect y="10" width="30" height="10" fill="#ef3340"/><rect y="20" width="30" height="10" fill="#509e2f"/>'+CRES(14,15,3.6,'#fff','#ef3340',1)+STAR(18.2,15,1.6,'#fff'),
+ ba:'<rect width="30" height="30" fill="#002395"/><path d="M8 0H25V30Z" fill="#fecb00"/>'+[0,1,2,3,4,5,6].map(i=>STAR(6+i*2.9,-1+i*4.6,1.3,'#fff')).join(''),
+ pk:'<rect width="30" height="30" fill="#01411c"/><rect width="8" height="30" fill="#fff"/>'+CRES(19.5,15,6,'#fff','#01411c',2)+STAR(22,11.5,2.2,'#fff'),
+ id:'<rect width="30" height="15" fill="#ce1126"/><rect y="15" width="30" height="15" fill="#fff"/>',
+ my:Array.from({length:14},(_,i)=>'<rect y="'+(i*30/14).toFixed(2)+'" width="30" height="2.2" fill="'+(i%2?'#fff':'#cc0001')+'"/>').join('')+'<rect width="16" height="17" fill="#010066"/>'+CRES(7,8.5,4.4,'#fc0','#010066',1.4)+STAR(12,8.5,2.4,'#fc0'),
+ kz:'<rect width="30" height="30" fill="#00afca"/><circle cx="15" cy="13" r="4.2" fill="#fec50c"/>'+Array.from({length:16},(_,i)=>{const a=i*Math.PI/8;return '<line x1="'+(15+5.2*Math.cos(a)).toFixed(2)+'" y1="'+(13+5.2*Math.sin(a)).toFixed(2)+'" x2="'+(15+7*Math.cos(a)).toFixed(2)+'" y2="'+(13+7*Math.sin(a)).toFixed(2)+'" stroke="#fec50c" stroke-width="1.1"/>'}).join('')+'<path d="M7 22Q15 18 23 22Q15 20.5 7 22Z" fill="#fec50c"/><rect x="2" width="2.2" height="30" fill="#fec50c" opacity=".85"/>',
+ uz:'<rect width="30" height="10" fill="#0099b5"/><rect y="10" width="30" height="10" fill="#fff"/><rect y="20" width="30" height="10" fill="#1eb53a"/><rect y="9.4" width="30" height="1.2" fill="#ce1126"/><rect y="19.4" width="30" height="1.2" fill="#ce1126"/>'+CRES(7,5,3,'#fff','#0099b5',1)+[0,1,2].map(i=>STAR(11+i*2.4,3,.8,'#fff')+STAR(11+i*2.4,6.4,.8,'#fff')).join(''),
+ eg:'<rect width="30" height="10" fill="#ce1126"/><rect y="10" width="30" height="10" fill="#fff"/><rect y="20" width="30" height="10" fill="#000"/><path d="M15 11.2L17.6 13.2V17.4L15 18.8L12.4 17.4V13.2Z" fill="#c09300"/><circle cx="15" cy="12" r="1.1" fill="#c09300"/>',
+ ma:'<rect width="30" height="30" fill="#c1272d"/>'+(()=>{let p='';for(let i=0;i<5;i++){const a=-Math.PI/2+i*4*Math.PI/5;p+=(i?'L':'M')+(15+7*Math.cos(a)).toFixed(2)+' '+(15+7*Math.sin(a)).toFixed(2)}return '<path d="'+p+'Z" fill="none" stroke="#006233" stroke-width="1.4" stroke-linejoin="round"/>'})(),
+ dz:'<rect width="15" height="30" fill="#006233"/><rect x="15" width="15" height="30" fill="#fff"/>'+CRES(15,15,6.4,'#d21034','#fff',1.8)+STAR(18.4,15,2.6,'#d21034'),
+ tn:'<rect width="30" height="30" fill="#e70013"/><circle cx="15" cy="15" r="7.4" fill="#fff"/>'+CRES(14,15,5,'#e70013','#fff',1.4)+STAR(16.6,15,2.6,'#e70013'),
+ ps:'<rect width="30" height="10" fill="#000"/><rect y="10" width="30" height="10" fill="#fff"/><rect y="20" width="30" height="10" fill="#007a3d"/><path d="M0 0L13 15L0 30Z" fill="#ce1126"/>',
+ bd:'<rect width="30" height="30" fill="#006a4e"/><circle cx="13.5" cy="15" r="7.2" fill="#f42a41"/>'
+};
+const FLAG_IDS=['tr','az','ba','pk','id','my','kz','uz','eg','ma','dz','tn','ps','bd'];
+const FLAGN={
+ tr:{tr:'Türkiye',en:'Türkiye',de:'Türkei',fr:'Turquie',ar:'تركيا'},
+ az:{tr:'Azerbaycan',en:'Azerbaijan',de:'Aserbaidschan',fr:'Azerbaïdjan',ar:'أذربيجان'},
+ ba:{tr:'Bosna-Hersek',en:'Bosnia and Herzegovina',de:'Bosnien und Herzegowina',fr:'Bosnie-Herzégovine',ar:'البوسنة والهرسك'},
+ pk:{tr:'Pakistan',en:'Pakistan',de:'Pakistan',fr:'Pakistan',ar:'باكستان'},
+ id:{tr:'Endonezya',en:'Indonesia',de:'Indonesien',fr:'Indonésie',ar:'إندونيسيا'},
+ my:{tr:'Malezya',en:'Malaysia',de:'Malaysia',fr:'Malaisie',ar:'ماليزيا'},
+ kz:{tr:'Kazakistan',en:'Kazakhstan',de:'Kasachstan',fr:'Kazakhstan',ar:'كازاخستان'},
+ uz:{tr:'Özbekistan',en:'Uzbekistan',de:'Usbekistan',fr:'Ouzbékistan',ar:'أوزبكستان'},
+ eg:{tr:'Mısır',en:'Egypt',de:'Ägypten',fr:'Égypte',ar:'مصر'},
+ ma:{tr:'Fas',en:'Morocco',de:'Marokko',fr:'Maroc',ar:'المغرب'},
+ dz:{tr:'Cezayir',en:'Algeria',de:'Algerien',fr:'Algérie',ar:'الجزائر'},
+ tn:{tr:'Tunus',en:'Tunisia',de:'Tunesien',fr:'Tunisie',ar:'تونس'},
+ ps:{tr:'Filistin',en:'Palestine',de:'Palästina',fr:'Palestine',ar:'فلسطين'},
+ bd:{tr:'Bangladeş',en:'Bangladesh',de:'Bangladesch',fr:'Bangladesh',ar:'بنغلاديش'}
+};
+const flagName=id=>{const n=FLAGN[id];return n?(n[lang()]||n.en):''};
+let _flagUid=0;
+const flagSvg=id=>{if(!FLAGS[id])return '';const u='tfc'+(++_flagUid);return '<svg class="tes-flag" viewBox="0 0 30 30" aria-hidden="true"><defs><clipPath id="'+u+'"><circle cx="15" cy="15" r="15"/></clipPath></defs><g clip-path="url(#'+u+')">'+FLAGS[id]+'</g></svg>'};
+const _flagImgs={};
+const flagImg=id=>{if(!FLAGS[id])return null;if(_flagImgs[id])return _flagImgs[id].ok?_flagImgs[id].c:null;
+ const c=document.createElement('canvas');c.width=c.height=96;const rec={c,ok:false};_flagImgs[id]=rec;
+ const im=new Image();im.onload=()=>{try{c.getContext('2d').drawImage(im,0,0,96,96);rec.ok=true}catch(_){}};
+ im.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="96" height="96" viewBox="0 0 30 30">'+FLAGS[id]+'</svg>');return null};
+function useFlag(id){id=String(id||'');if(id&&!FLAGS[id])return false;const m=meta();m.flag=id;if(id)flagImg(id);save(true);refresh();return true}
 const bgOf=id=>BGS.find(b=>b.id===id)||BGS[0];
 const bgOwned=id=>bgOf(id).free||meta().bgs.includes(id);
 function buyBg(id){const b=bgOf(id),L=t(),st=app();if(!b||bgOwned(id))return{error:L.owned};
@@ -446,7 +491,10 @@ function hex(h){const n=parseInt(h.slice(1),16);return[((n>>16)&255)/255,((n>>8)
   if(o.tex){g.save();g.translate(x,y);g.rotate(rot||0);g.drawImage(o.tex,-r,-r,r*2,r*2);g.restore()}else{g.fillStyle=sk.c[1];g.beginPath();g.arc(x,y,r,0,7);g.fill()}
   if(o.light)g.drawImage(o.light,x-r,y-r,r*2,r*2)}
  function glowAt(g,x,y,R,a){if(a<=0)return;const gr=g.createRadialGradient(x,y,0,x,y,R);gr.addColorStop(0,`rgba(255,217,120,${.55*a})`);gr.addColorStop(1,'rgba(255,217,120,0)');g.fillStyle=gr;g.beginPath();g.arc(x,y,R,0,7);g.fill()}
- function imame(g,sk,x,y,r,ang,t){g.save();g.translate(x,y);g.rotate(ang);drawBead(g,sk,0,0,r*.82,0);drawBead(g,sk,0,r*1.25,r*.66,0);
+ function imame(g,sk,x,y,r,ang,t){g.save();g.translate(x,y);g.rotate(ang);drawBead(g,sk,0,0,r*.82,0);
+  {const fi=meta().flag&&flagImg(meta().flag);if(fi){const fr=r*.62;g.save();g.beginPath();g.arc(0,0,fr,0,7);g.clip();g.drawImage(fi,-fr,-fr,fr*2,fr*2);
+   const sh=g.createRadialGradient(-fr*.35,-fr*.4,0,0,0,fr);sh.addColorStop(0,'rgba(255,255,255,.45)');sh.addColorStop(.45,'rgba(255,255,255,0)');sh.addColorStop(1,'rgba(0,0,0,.3)');g.fillStyle=sh;g.fillRect(-fr,-fr,fr*2,fr*2);g.restore();
+   g.strokeStyle='#e6b84a';g.lineWidth=Math.max(1.2,r*.09);g.beginPath();g.arc(0,0,fr,0,7);g.stroke()}}drawBead(g,sk,0,r*1.25,r*.66,0);
   g.strokeStyle=sk.tas;g.lineWidth=Math.max(1.5,r*.08);g.lineCap='round';
   for(let i=-6;i<=6;i++){const lag=ang*(.4+.08*Math.abs(i))+Math.sin(t*1.7+i)*.02;g.beginPath();g.moveTo(0,r*1.9);g.quadraticCurveTo(i*r*.045+lag*r,r*3.1,i*r*.11+lag*r*2.2,r*4.6);g.stroke()}
   g.fillStyle=sk.tas;g.beginPath();g.ellipse(0,r*1.9,r*.5,r*.32,0,0,7);g.fill();g.restore()}
@@ -468,7 +516,8 @@ function StrandView(cv,onHit,axis){let g=cv.getContext('2d');const V=axis==='v';
  return{size,
   anchor(){const a=arrowTail(),d=Math.min(2,window.devicePixelRatio||1);return{x:a.x/d,y:a.y/d,axis}},
   pull(){T+=1},
-  canDrag:()=>true,
+  // Counting is by tap only; pulling the strand with a finger is turned off.
+  canDrag:()=>false,
   dragStart(x,y){mv=null;drag={p0:V?y:x,o0:o,moved:false,lp:V?y:x,lt:performance.now(),vel:0};v=0},
   dragMove(x,y){if(!drag)return;const p=V?y:x,now=performance.now(),dt=Math.max(1,now-drag.lt);drag.vel=.7*drag.vel+.3*((p-drag.lp)/GAP)/(dt/1000);drag.lp=p;drag.lt=now;
    if(Math.abs(p-drag.p0)>8)drag.moved=true;o=Math.max(T-.35,drag.o0+(p-drag.p0)/GAP)},
@@ -531,7 +580,8 @@ function StrandView(cv,onHit,axis){let g=cv.getContext('2d');const V=axis==='v';
   setHtml('.tes-seg',c.seg);setText('.tes-round',c.round);
   setText('.tes-today',L.today(m.day.n));
   el.querySelector('.tes-vib').setAttribute('aria-pressed',String(m.vib));el.querySelector('.tes-vib').classList.toggle('off',!m.vib);
-  setText('.tes-hint',m.view==='col'?L.pullV:m.view==='row'?L.pullH:L.tap);
+  setText('.tes-hint',L.tap);
+  {const fc=el.querySelector('.tes-flagchip');if(fc){const on=!!m.flag&&m.view!=='ring';if(fc.hidden===on)fc.hidden=!on;setHtml('.tes-flagchip',on?flagSvg(m.flag)+'<span>'+esc(flagName(m.flag))+'</span>':'')}}
   const pr=progress();const on=el.querySelector('.tes-prog-on');if(on)on.style.strokeDashoffset=String(276.5*(1-pr));
   paintBg(pr)}
  // Rewriting unchanged markup costs a layout on every tap; only touch what changed.
@@ -590,7 +640,7 @@ function paintBgNow(pr){if(!el)return;const m=meta(),box=el.querySelector('.tes-
    '<button type="button" class="tes-ic tes-list" aria-label="'+esc(L.list)+'"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7h14M5 12h14M5 17h9" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button></span></div>'+
    '<div class="tes-zkw"></div>'+
    '<div class="tes-pad" role="button" tabindex="0" aria-label="'+esc(L.tap)+'"><span class="tes-flash"></span><canvas class="tes-cv" aria-hidden="true"></canvas>'+
-   '<div class="tes-cnt"><svg class="tes-prog" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="44"/><circle class="tes-prog-on" cx="50" cy="50" r="44"/></svg><b class="tes-n"></b><span class="tes-t"></span><em class="tes-round"></em></div></div>'+
+   '<div class="tes-cnt"><svg class="tes-prog" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="44"/><circle class="tes-prog-on" cx="50" cy="50" r="44"/></svg><b class="tes-n"></b><span class="tes-t"></span><em class="tes-round"></em><span class="tes-flagchip" hidden></span></div></div>'+
    '<div class="tes-seg"></div><p class="tes-hint">'+esc(L.tap)+'</p><p class="tes-today" title="'+esc(L.privateNote)+'"></p>'+
    '<div class="tes-done" hidden><span class="tes-done-glow"></span><span class="tes-done-ring"><b class="tes-done-n"></b></span><h3></h3><p></p><div class="tes-steps"></div><button type="button" class="tes-go"></button></div>';
   (document.getElementById('phone')||document.body).append(el);
@@ -662,14 +712,18 @@ function makeView(){if(!el)return;const cv=el.querySelector('.tes-cv'),m=meta();
   return '<button type="button" class="tes-sk'+(inUse?' sel':'')+(own?'':' locked')+'" data-sk="'+s.id+'" data-r="'+s.r+'">'+art(s.id)+'<b>'+esc(L.names[s.id])+'</b><small class="tes-rar" data-r="'+s.r+'">'+esc(L.rar[s.r])+'</small>'+
    (own||s.earn||!s.p?'<em>'+esc(st)+'</em>':'<em class="tes-price"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l7.5 6-7.5 13-7.5-13z" fill="#ffd978" stroke="#a8711c" stroke-width="1.2"/></svg>'+s.p+'</em>')+'</button>'}
  function bgCard(b,L){const m=meta(),own=bgOwned(b.id),inUse=m.bg===b.id;
- return '<button type="button" class="tes-sk tes-bgc'+(inUse?' sel':'')+(own?'':' locked')+'" data-bgid="'+b.id+'" data-r="'+b.r+'">'+bgArt(b.id)+'<b>'+esc(bgName(b.id))+'</b><small class="tes-rar" data-r="'+b.r+'">'+esc(L.rar[b.r])+'</small>'+
-  (own?'<em>'+esc(inUse?L.inUse:b.free?L.free:L.use)+'</em>':'<em class="tes-price"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l7.5 6-7.5 13-7.5-13z" fill="#ffd978" stroke="#a8711c" stroke-width="1.2"/></svg>'+b.p+'</em>')+'</button>'}
-function openSkins(tab){const L=t();tab=tab==='bg'?'bg':'beads';
- const tabs='<div class="tes-tabs" role="tablist"><button type="button" role="tab" data-tab="beads" aria-selected="'+(tab==='beads')+'">'+esc(L.tabBeads)+'</button><button type="button" role="tab" data-tab="bg" aria-selected="'+(tab==='bg')+'">'+esc(L.tabBg)+'</button></div>';
- const body=tab==='bg'?'<p class="tes-only">'+esc(L.bgOnly)+'</p><div class="tes-skins tes-bgs">'+BGS.map(x=>bgCard(x,L)).join('')+'</div>'
+ return '<button type="button" class="tes-sk tes-bgc'+(inUse?' sel':'')+(own?'':' locked')+'" data-bgid="'+b.id+'" data-r="'+b.r+'">'+bgArt(b.id)+'<b>'+esc(bgName(b.id))+'</b>'+(b.free?'<small class="tes-rar" data-r="free">'+esc(L.free)+'</small>':'<small class="tes-rar" data-r="'+b.r+'">'+esc(L.rar[b.r])+'</small>')+
+  (own?'<em>'+esc(inUse?L.inUse:L.use)+'</em>':'<em class="tes-price"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l7.5 6-7.5 13-7.5-13z" fill="#ffd978" stroke="#a8711c" stroke-width="1.2"/></svg>'+b.p+'</em>')+'</button>'}
+function openSkins(tab){const L=t();tab=tab==='bg'||tab==='flag'?tab:'beads';
+ const tabs='<div class="tes-tabs" role="tablist"><button type="button" role="tab" data-tab="beads" aria-selected="'+(tab==='beads')+'">'+esc(L.tabBeads)+'</button><button type="button" role="tab" data-tab="bg" aria-selected="'+(tab==='bg')+'">'+esc(L.tabBg)+'</button><button type="button" role="tab" data-tab="flag" aria-selected="'+(tab==='flag')+'">'+esc(L.tabFlag)+'</button></div>';
+ const fm=meta().flag;
+ const flagBody='<p class="tes-only">'+esc(L.flagOnly)+'</p><div class="tes-skins tes-flags"><button type="button" class="tes-sk tes-flc'+(fm?'':' sel')+'" data-flag=""><span class="tes-flag tes-flag-none" aria-hidden="true"></span><b>'+esc(L.noFlag)+'</b></button>'+
+  FLAG_IDS.map(id=>'<button type="button" class="tes-sk tes-flc'+(fm===id?' sel':'')+'" data-flag="'+id+'" aria-pressed="'+(fm===id)+'">'+flagSvg(id)+'<b>'+esc(flagName(id))+'</b></button>').join('')+'</div>';
+ const body=tab==='flag'?flagBody:tab==='bg'?'<p class="tes-only">'+esc(L.bgOnly)+'</p><div class="tes-skins tes-bgs">'+BGS.map(x=>bgCard(x,L)).join('')+'</div>'
   :'<p class="tes-only">'+esc(L.only)+'</p><div class="tes-skins">'+SKINS.map(x=>skinCard(x,L)).join('')+'</div>';
  const s=mkSheet(L.skins,tabs+body);
  s.addEventListener('click',e=>{const tb=e.target.closest('[data-tab]');if(tb){if(tb.dataset.tab!==tab)openSkins(tb.dataset.tab);return}
+  const fl=e.target.closest('[data-flag]');if(fl){useFlag(fl.dataset.flag);openSkins('flag');try{DEEN_DS_HAPTIC.select()}catch(_){}return}
   const g=e.target.closest('[data-bgid]');if(g){const id=g.dataset.bgid;
    if(bgOwned(id)){useBg(id);openSkins('bg');try{DEEN_DS_HAPTIC.select()}catch(_){}return}
    const r=buyBg(id);toast(r.ok?r.msg:r.error);if(r.ok){hap('done');openSkins('bg')}return}
@@ -677,21 +731,22 @@ function openSkins(tab){const L=t();tab=tab==='bg'?'bg':'beads';
   if(owned(id)){use(id);openSkins();try{DEEN_DS_HAPTIC.select()}catch(_){}return}
   if(x.earn){toast(earnLabel(x));return}
   const r=buy(id);toast(r.ok?r.msg:r.error);if(r.ok){hap('done');openSkins()}})}
-// ---- Entry cards: in the Qur'an hub and on the home screen ----
+// ---- Entry card: in the Qur'an hub ----
  function entryHtml(cls){const m=meta(),L=t(),c=cur();
   return '<button type="button" class="tes-entry '+cls+'" data-tes-open="1"><span class="tes-entry-art">'+art(m.skin)+'</span><span class="tes-entry-tx"><b>'+esc(L.entry)+'</b><small>'+esc(m.n?L.where(zName(c.id),m.n,c.target):L.entryD)+'</small></span><span class="tes-entry-go" aria-hidden="true">›</span></button>'}
  function refreshEntries(){
   try{const q=document.querySelector('#deenQuranPathView .deen-path-home');if(q){let e=q.querySelector('.tes-entry');const h=entryHtml('tes-entry-quran');if(!e){q.insertAdjacentHTML('beforeend',h)}else if(e.outerHTML!==h)e.outerHTML=h}}catch(_){}
-  try{const ls=document.getElementById('learnScroll'),p=document.getElementById('v5Paths');if(ls&&p){let e=ls.querySelector(':scope>.tes-entry');const h=entryHtml('tes-entry-home');if(!e)p.insertAdjacentHTML('beforebegin',h);else if(e.outerHTML!==h)e.outerHTML=h}}catch(_){}}
+  // Only in the Qur'an section; an older home-screen card is removed.
+  try{document.querySelectorAll('.tes-entry-home').forEach(e=>e.remove())}catch(_){}}
  document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-tes-open]');if(!b)return;try{DEEN_DS_HAPTIC.tap()}catch(_){}open()});
  function install(){
   if(!document.body){setTimeout(install,50);return}
   refreshEntries();let q=0;
-  new MutationObserver(()=>{if(q)return;q=requestAnimationFrame(()=>{q=0;if(!document.querySelector('.tes-entry-quran')&&document.querySelector('#deenQuranPathView .deen-path-home')||!document.querySelector('.tes-entry-home')&&document.getElementById('v5Paths'))refreshEntries()})}).observe(document.body,{childList:true,subtree:true});
+  new MutationObserver(()=>{if(q)return;q=requestAnimationFrame(()=>{q=0;if(!document.querySelector('.tes-entry-quran')&&document.querySelector('#deenQuranPathView .deen-path-home')||document.querySelector('.tes-entry-home'))refreshEntries()})}).observe(document.body,{childList:true,subtree:true});
   document.addEventListener('visibilitychange',()=>{if(document.hidden)save(true)});
  }
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',install,{once:true});else install();
- window.DEEN_TESBIH=Object.freeze({version:'tesbih-3',open,close,count:()=>count(),state:()=>{const m=meta(),c=cur();return{z:m.z,n:m.n,step:m.step,round:m.round,target:c.target,skin:m.skin,owned:m.owned.slice(),today:m.day.n,view:m.view,bg:m.bg,bgs:m.bgs.slice()}},
+ window.DEEN_TESBIH=Object.freeze({version:'tesbih-3',open,close,count:()=>count(),state:()=>{const m=meta(),c=cur();return{flag:m.flag,z:m.z,n:m.n,step:m.step,round:m.round,target:c.target,skin:m.skin,owned:m.owned.slice(),today:m.day.n,view:m.view,bg:m.bg,bgs:m.bgs.slice()}},
   earnText:id=>earnLabel(skin(id)),skins:()=>SKINS.map(s=>({id:s.id,r:s.r,price:s.p,earn:s.earn?Object.assign({},s.earn):null,name:t().names[s.id],owned:owned(s.id),inUse:meta().skin===s.id})),buy,use,art,only:()=>t().only,presets:PRESETS.slice(),
-  bgs:()=>BGS.map(b=>({id:b.id,r:b.r,price:b.p,free:b.free,name:bgName(b.id),owned:bgOwned(b.id),inUse:meta().bg===b.id})),buyBg,useBg,bgArt,bgOnly:()=>t().bgOnly,openLooks:tab=>{open();openSkins(tab)}});
+  bgs:()=>BGS.map(b=>({id:b.id,r:b.r,price:b.p,free:b.free,name:bgName(b.id),owned:bgOwned(b.id),inUse:meta().bg===b.id})),buyBg,useBg,bgArt,bgOnly:()=>t().bgOnly,flags:()=>FLAG_IDS.map(id=>({id,name:flagName(id),inUse:meta().flag===id})),useFlag,openLooks:tab=>{open();openSkins(tab)}});
 })();

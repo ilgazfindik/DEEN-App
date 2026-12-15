@@ -1,4 +1,4 @@
-/* Background music: starts on the first touch, quiet in lessons, silent in the Qur'an section and while
+/* Background music: starts on the first touch, quiet in lessons, keeps playing in the Qur'an section, silent while
    other audio plays, switch in Settings that sticks. */
 const {chromium}=require('playwright');const fs=require('fs'),http=require('http'),path=require('path');
 const root=path.resolve(__dirname,'..');
@@ -20,7 +20,7 @@ const fail=m=>{console.error('FAIL: background music · '+m);process.exitCode=1}
   await pg.waitForTimeout(2500);
   const home=await pg.evaluate(()=>DEEN_MUSIC.state());if(!(home.gain>0.3))fail('not playing on home: '+JSON.stringify(home));
   await pg.evaluate(()=>navigate('leagueScreen'));await pg.waitForTimeout(1800);
-  const q=await pg.evaluate(()=>DEEN_MUSIC.state());if(q.gain>0.01)fail('plays in the Qur’an section: '+JSON.stringify(q));
+  const q=await pg.evaluate(()=>DEEN_MUSIC.state());if(!(q.gain>0.3))fail('stops in the Qur’an section: '+JSON.stringify(q));
   await pg.evaluate(()=>navigate('learnScreen'));await pg.waitForTimeout(2500);
   await pg.evaluate(()=>{const l=document.getElementById('lesson');l.classList.add('active');l.style.display='block'});await pg.waitForTimeout(1800);
   const ls=await pg.evaluate(()=>DEEN_MUSIC.state());if(!(ls.gain>0.05&&ls.gain<0.25))fail('not ducked in a lesson: '+JSON.stringify(ls));
@@ -33,6 +33,6 @@ const fail=m=>{console.error('FAIL: background music · '+m);process.exitCode=1}
   if(off[0]>0.01||off[1]!==false||off[2]!==false)fail('switching off did not silence or save: '+JSON.stringify(off));
   if(errs.length)fail('page errors: '+errs.join(' | '));
   await ctx.close();
-  if(!process.exitCode)console.log('PASS: background music (starts on touch, ducked in lessons, silent in the Qur’an section, Settings switch saved)');
+  if(!process.exitCode)console.log('PASS: background music (starts on touch, ducked in lessons, plays in the Qur’an section, Settings switch saved)');
  }catch(e){fail(e.message)}finally{await b.close();server.close()}
 })();

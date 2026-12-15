@@ -15,9 +15,10 @@ const server=http.createServer((req,res)=>{let p=path.join(root,decodeURICompone
  const ev=(f,a)=>page.evaluate(f,a);
  assert.equal(await ev(()=>DEEN_TESBIH.version),'tesbih-3');
  const xp0=await ev(()=>[state.xp,state.currency]);
- // Entry card on home opens the full screen.
- assert.ok(await ev(()=>!!document.querySelector('.tes-entry-home')),'home entry card');
- await ev(()=>document.querySelector('.tes-entry-home').click());await page.waitForTimeout(600);
+ // No card on the home screen; the entry card lives in the Qur'an section and opens the full screen.
+ assert.ok(await ev(()=>!document.querySelector('.tes-entry-home')),'no home entry card');
+ await ev(()=>navigate('leagueScreen'));await page.waitForFunction(()=>!!document.querySelector('.tes-entry-quran'),null,{timeout:15000});
+ await ev(()=>document.querySelector('.tes-entry-quran').click());await page.waitForTimeout(600);
  assert.ok(await ev(()=>!!document.querySelector('.tes.in')),'screen opens');
  // Tesbihat: 33 taps finish Subhanallah and show the step panel; taps there do not count.
  for(let i=0;i<33;i++)await ev(()=>DEEN_TESBIH.count());
@@ -49,10 +50,10 @@ const server=http.createServer((req,res)=>{let p=path.join(root,decodeURICompone
  assert.equal(await ev(()=>document.querySelector('.tes').dataset.view),'row','view switches');assert.equal((await ev(()=>DEEN_TESBIH.state())).n,n0,'count kept');
  await page.click('.tes-view');await page.waitForTimeout(500);assert.equal(await ev(()=>document.querySelector('.tes').dataset.view),'ring');
  await page.click('.tes-view');await page.waitForTimeout(500);assert.equal(await ev(()=>document.querySelector('.tes').dataset.view),'col','default vertical strand');
- // Dragging the vertical strand counts the beads that cross the arrow.
+ // Counting is by tap only: a swipe down the strand counts once, like a tap.
  {const n1=(await ev(()=>DEEN_TESBIH.state())).n;const bx=await page.locator('.tes-pad').boundingBox();
-  await page.mouse.move(bx.x+bx.width/2,bx.y+bx.height*.3);await page.mouse.down();await page.mouse.move(bx.x+bx.width/2,bx.y+bx.height*.3+90,{steps:8});await page.mouse.up();await page.waitForTimeout(700);
-  assert.ok((await ev(()=>DEEN_TESBIH.state())).n>n1,'drag counts')}
+  await page.mouse.move(bx.x+bx.width/2,bx.y+bx.height*.3);await page.mouse.down();await page.mouse.move(bx.x+bx.width/2,bx.y+bx.height*.3+200,{steps:8});await page.mouse.up();await page.waitForTimeout(700);
+  assert.equal((await ev(()=>DEEN_TESBIH.state())).n,n1+1,'a swipe counts one bead, no pulling')}
  // Backgrounds: three free, the rest cost Sparkles; picking one paints the scene.
  {const bg=await ev(()=>DEEN_TESBIH.bgs());assert.equal(bg.length,31,'30 scenes + plain');assert.deepEqual(bg.filter(b=>b.free).map(b=>b.id).sort(),['bahce','hilal','plain','safak']);
   assert.ok((await ev(()=>DEEN_TESBIH.useBg('bahce'))).ok!==false);await page.waitForTimeout(400);
@@ -61,6 +62,21 @@ const server=http.createServer((req,res)=>{let p=path.join(root,decodeURICompone
   await ev(()=>{state.currency=300});assert.ok((await ev(()=>DEEN_TESBIH.buyBg('kandil'))).ok);assert.equal(await ev(()=>state.currency),50);
   assert.equal((await ev(()=>DEEN_TESBIH.state())).bg,'kandil');assert.ok((await ev(()=>DEEN_TESBIH.buyBg('kandil'))).error,'bought once')}
  assert.ok(await ev(()=>{const c=document.querySelector('.tes-cv');return c.width>50&&c.height>50}),'canvas sized');
+ // Flags: free, 14 countries, chip in strand views only, cleared by "No flag".
+ {assert.equal((await ev(()=>DEEN_TESBIH.flags())).length,14,'14 flags');
+  const cur0=await ev(()=>state.currency);
+  assert.ok(await ev(()=>DEEN_TESBIH.useFlag('tr')));assert.equal((await ev(()=>DEEN_TESBIH.state())).flag,'tr');assert.equal(await ev(()=>state.currency),cur0,'flags are free');
+  assert.equal(await ev(()=>DEEN_TESBIH.useFlag('xx')),false,'unknown flag refused');
+  await page.waitForTimeout(300);
+  assert.ok(await ev(()=>{const c=document.querySelector('.tes-flagchip');return c&&!c.hidden&&!!c.querySelector('svg.tes-flag')}),'chip shown in strand view');
+  await ev(()=>DEEN_TESBIH.openSkins&&0);
+  await page.click('.tes-skin');await page.waitForTimeout(400);await page.click('[data-tab="flag"]');await page.waitForTimeout(400);
+  assert.equal(await ev(()=>document.querySelectorAll('.tes-flags [data-flag]').length),15,'14 flags + none');
+  await page.click('.tes-flags [data-flag="az"]');await page.waitForTimeout(400);assert.equal((await ev(()=>DEEN_TESBIH.state())).flag,'az');
+  await page.click('.tes-flags [data-flag=""]');await page.waitForTimeout(400);assert.equal((await ev(()=>DEEN_TESBIH.state())).flag,'');
+  await ev(()=>document.querySelector('.tes-sheet-x,.tes-sheet .tes-x,[data-close]')?.click());await page.waitForTimeout(300);
+  await ev(()=>DEEN_TESBIH.useFlag('tr'));await page.waitForTimeout(200);
+  assert.ok(await ev(()=>!!document.querySelector('.tes-flagchip')&&!document.querySelector('.tes-flagchip').hidden),'chip back');}
  // The look never changes the counter.
  assert.equal((await ev(()=>DEEN_TESBIH.state())).target,33);
  // Market shows the row; tapping an owned look puts it on and opens the beads.
