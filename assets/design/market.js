@@ -150,7 +150,7 @@
   // Daily deals
   h+='<section class="mk-sec">'+banner(L.deals,'<span class="mk-timer">'+CLOCK+'<span>'+esc(L.refresh)+' </span><b id="mkTimer">'+countdown()+'</b></span>')+
    '<div class="mk-grid">'+card({...gift,kind:'gift'},' mk-gift')+'</div></section>';
-  h+=boostsHtml()+showcaseHtml()+tesbihHtml()+slotsHtml()+premHtml();
+  h+=boostsHtml()+showcaseHtml()+tesbihHtml()+tesbihBgHtml()+slotsHtml()+premHtml();
   // Chests
   h+='<section class="mk-sec">'+banner(L.chests)+'<div class="mk-chests">'+CHESTS.map(c=>{const it={kind:'chest',...c};const i=ITEMS.push(it)-1;
    return '<button type="button" class="mk-chest" data-r="'+c.r+'" data-i="'+i+'" aria-label="'+esc(L.chest(c.r))+'"><span class="mk-chest-glow"></span>'+
@@ -489,6 +489,19 @@
  function openTes(id){const B=window.DEEN_TESBIH,L=x();if(!B)return;const k=B.skins().find(z=>z.id===id);if(!k)return;
   if(k.owned){B.use(id);B.open();return}
   openBuy({kind:'tes',r:k.r,name:k.name,desc:B.only(),art:B.art(id),badge:t().rar[k.r]||'',price:k.price,off:!!k.earn,offText:B.earnText?B.earnText(id):'',buy:()=>{const r=B.buy(id);return r.ok?{ok:true,msg:r.msg}:{error:r.error}}})}
+ // Tesbih backgrounds (tesbih-3): scenes that grow as the dhikr goes on; three are free, the rest cost Sparkles.
+ const TBG_T={tr:['Tesbih arka planları','Zikir ilerledikçe manzara değişir.','Arka planı seç'],en:['Tesbih backgrounds','The scene changes as your dhikr goes on.','Choose a background'],
+  de:['Tesbih-Hintergründe','Die Szene verändert sich mit deinem Dhikr.','Hintergrund wählen'],fr:['Fonds du chapelet','La scène change au fil de ton dhikr.','Choisir un fond'],
+  ar:['خلفيات المسبحة','يتغير المشهد مع تقدّم ذكرك.','اختر خلفية']};
+ function tesbihBgHtml(){const B=window.DEEN_TESBIH;if(!B||!B.bgs)return'';const L=x(),Tt=TBG_T[lang()]||TBG_T.tr;let list=[];try{list=B.bgs().filter(k=>k.id!=='plain')}catch(_){return''}
+  return '<section class="mk-sec">'+banner(Tt[0],'<button type="button" class="mk-tes-open" data-tesbgopen="1">'+esc(Tt[2])+'</button>')+'<p class="mk-note">'+esc(Tt[1])+'</p><div class="mk-tes-row">'+
+   list.map(k=>{const st=k.inUse?'✓':'';
+    return '<button type="button" class="mk-card mk-tes mk-tesbg'+(k.owned?' got':'')+'" data-tesbg="'+esc(k.id)+'" data-r="'+k.r+'" aria-label="'+esc(k.name)+'">'+(st?'<span class="mk-owned">'+st+'</span>':'')+
+     '<span class="mk-card-in">'+B.bgArt(k.id)+'<span class="mk-rar">'+esc(t().rar[k.r]||k.r)+'</span></span><span class="mk-name">'+esc(k.name)+'</span>'+
+     (k.owned?'<span class="mk-price chestonly">'+esc(k.free&&!k.inUse?(t().free||L.got):L.got)+'</span>':'<span class="mk-price">'+GEM+'<b>'+k.price+'</b></span>')+'</button>'}).join('')+'</div></section>'}
+ function openTesBg(id){const B=window.DEEN_TESBIH;if(!B)return;const k=B.bgs().find(z=>z.id===id);if(!k)return;
+  if(k.owned){B.useBg(id);B.open();return}
+  openBuy({kind:'tes',r:k.r,name:k.name,desc:B.bgOnly(),art:B.bgArt(id),badge:t().rar[k.r]||'',price:k.price,off:false,offText:'',buy:()=>{const r=B.buyBg(id);return r.ok?{ok:true,msg:r.msg}:{error:r.error}}})}
  function earnHtml(){
   const L=x(),items=cat().filter(i=>i.reward&&i.id!=='fr_premium');if(!items.length)return'';
   return '<section class="mk-sec">'+banner(L.earn)+'<p class="mk-note">'+esc(L.earnNote)+'</p><div class="mk-earnlist">'+items.map(i=>{const done=i.earned||i.owned,p=Math.max(0,Math.min(100,Math.round(100*i.now/Math.max(1,i.need))));
@@ -666,6 +679,8 @@
     const so=e.target.closest('[data-slot]');if(so){const i=+so.dataset.slot,sl=(mmeta().slots||[])[i];if(!sl)return;const left=slotLeft(sl);if(left){haptic('select');toast(y().slotLeft(left))}else{haptic('tap');openSlot(i).then(()=>render())}return}
     const pr=e.target.closest('[data-prem]');if(pr){haptic('tap');if(pr.dataset.prem==='go'){try{window.DEEN_SUBSCRIBE&&DEEN_SUBSCRIBE.open&&DEEN_SUBSCRIBE.open()}catch(_){}return}if(pr.disabled)return;const m=claimPrem();if(m){const sl=mmeta().slots||[];toast(m);render()}return}
     const bo=e.target.closest('[data-boost]');if(bo){haptic('tap');openBoost(bo.dataset.boost);return}
+    const tg=e.target.closest('[data-tesbg]');if(tg){haptic('tap');openTesBg(tg.dataset.tesbg);return}
+    if(e.target.closest('[data-tesbgopen]')){haptic('tap');try{DEEN_TESBIH.openLooks('bg')}catch(_){}return}
     const te=e.target.closest('[data-tes]');if(te){haptic('tap');openTes(te.dataset.tes);return}
     if(e.target.closest('[data-tesopen]')){haptic('tap');try{DEEN_TESBIH.open()}catch(_){}return}
     const sh=e.target.closest('[data-show]');if(sh){haptic('tap');openShow(sh.dataset.show);return}
