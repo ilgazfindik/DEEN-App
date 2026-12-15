@@ -59,6 +59,10 @@ const server=http.createServer((req,res)=>{let p=path.join(root,decodeURICompone
  // Custom dhikr.
  await page.click('.tes-list');await page.waitForTimeout(500);await page.fill('#tesAddName','Hasbunallah');await page.selectOption('#tesAddCount','99');await page.click('.tes-add button');await page.waitForTimeout(400);
  st=await ev(()=>DEEN_TESBIH.state());assert.deepEqual([st.target,st.n],[99,0],'custom dhikr');
+ // iOS leaves the page scrolled after the keyboard closes; the screen must snap back.
+ await ev(()=>{const ph=document.getElementById('phone')||document.body;ph.style.overflow='auto';const sp=document.createElement('div');sp.id='tesSpacer';sp.style.height='2000px';ph.append(sp);ph.scrollTop=300;const i=document.createElement('input');document.querySelector('.tes').append(i);i.focus();i.blur();i.remove()});
+ await page.waitForTimeout(1100);
+ assert.equal(await ev(()=>{const ph=document.getElementById('phone')||document.body;const v=ph.scrollTop;document.getElementById('tesSpacer').remove();ph.style.overflow='';return v}),0,'screen snaps back after the keyboard');
  assert.deepEqual(errors,[],'no page errors');
  await browser.close();server.close();console.log('PASS: tesbih counter, tesbihat steps, kept place, no scoring, looks and Market row');
 })().catch(e=>{console.error(e);process.exit(1)});

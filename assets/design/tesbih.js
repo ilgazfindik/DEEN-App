@@ -327,6 +327,18 @@ function hex(h){const n=parseInt(h.slice(1),16);return[((n>>16)&255)/255,((n>>8)
   (document.getElementById('phone')||document.body).append(el);
   requestAnimationFrame(()=>el&&el.classList.add('in'));
   paint();
+  // iOS scrolls the page (and #phone) to show the keyboard and does not always scroll it back,
+  // which left the whole tesbih screen shifted up after typing a custom dhikr. Snap every
+  // scrolled ancestor back once no field is focused any more.
+  const unshift=()=>{const f=document.activeElement;if(f&&/^(INPUT|TEXTAREA|SELECT)$/.test(f.tagName))return;
+   try{window.scrollTo(0,0)}catch(_){}
+   for(let n=el;n;n=n.parentElement){if(n.scrollTop)n.scrollTop=0;if(n.scrollLeft)n.scrollLeft=0}
+   const se=document.scrollingElement;if(se&&se.scrollTop)se.scrollTop=0};
+  const settle=()=>[0,80,250,500,900].forEach(ms=>setTimeout(()=>{if(el)unshift()},ms));
+  el.addEventListener('focusout',settle);
+  const vv=window.visualViewport,onVV=()=>{if(el)settle()};
+  if(vv)vv.addEventListener('resize',onVV);
+  el._unshift=()=>{if(vv)vv.removeEventListener('resize',onVV)};
   const pad=el.querySelector('.tes-pad');let hold=0,held=false,sx=0,sy=0;
   makeView();
   const at=e=>{const cv=el.querySelector('.tes-cv'),r=cv.getBoundingClientRect();return[(e.clientX-r.left)*cv.width/r.width,(e.clientY-r.top)*cv.height/r.height]};
@@ -345,7 +357,7 @@ function hex(h){const n=parseInt(h.slice(1),16);return[((n>>16)&255)/255,((n>>8)
   el.querySelector('.tes-skin').addEventListener('click',openSkins);
   el.addEventListener('keydown',e=>{if(e.key==='Escape'){if(sheet)closeSheet();else close()}});
  }
- function close(){if(!el)return;closeSheet();save(true);cancelAnimationFrame(raf);view=null;window.removeEventListener('resize',fit);const e=el;el=null;e.classList.remove('in');setTimeout(()=>e.remove(),reduced()?0:240);refreshEntries()}
+ function close(){if(!el)return;closeSheet();save(true);cancelAnimationFrame(raf);view=null;window.removeEventListener('resize',fit);try{el._unshift&&el._unshift()}catch(_){}const e=el;el=null;e.classList.remove('in');setTimeout(()=>e.remove(),reduced()?0:240);refreshEntries()}
  // The canvas follows the pad's size; the view runs only while the screen is open and visible.
  function fit(){if(!el||!view)return;const cv=el.querySelector('.tes-cv'),r=cv.getBoundingClientRect(),d=Math.min(2,window.devicePixelRatio||1);const w=Math.max(10,Math.round(r.width*d)),h=Math.max(10,Math.round(r.height*d));if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h;view.size()}}
  function makeView(){if(!el)return;const cv=el.querySelector('.tes-cv'),m=meta();const hit=s=>hap('tick');view=m.view==='ring'?RingView(cv,hit):LineView(cv,hit);sprite(m.skin);fit();
@@ -368,7 +380,7 @@ function hex(h){const n=parseInt(h.slice(1),16);return[((n>>16)&255)/255,((n>>8)
   const s=mkSheet(L.list,b);
   s.addEventListener('click',e=>{const d=e.target.closest('[data-del]');if(d){e.stopPropagation();const m=meta();m.custom=custom().filter(c=>c.id!==d.dataset.del);if(m.z===d.dataset.del){m.z='tesbihat';m.n=0;m.step=0}save(true);openList();refresh();return}
    const z=e.target.closest('[data-z]');if(!z)return;const m=meta();if(m.z!==z.dataset.z){m.z=z.dataset.z;m.n=0;m.step=0;m.round=1;save(true)}closeSheet();refresh();try{DEEN_DS_HAPTIC.select()}catch(_){}});
-  s.querySelector('.tes-add').addEventListener('submit',e=>{e.preventDefault();const name=String(s.querySelector('#tesAddName').value||'').trim().slice(0,40);if(!name)return;
+  s.querySelector('.tes-add').addEventListener('submit',e=>{e.preventDefault();try{const f=document.activeElement;if(f&&f.blur)f.blur()}catch(_){}const name=String(s.querySelector('#tesAddName').value||'').trim().slice(0,40);if(!name)return;
    const m=meta();m.custom=custom().slice(-19);const id='c'+Date.now().toString(36);m.custom.push({id,name,target:Number(s.querySelector('#tesAddCount').value)||100});m.z=id;m.n=0;m.round=1;save(true);closeSheet();refresh()})}
  function skinCard(s,L){const m=meta(),own=owned(s.id),inUse=m.skin===s.id;
   const st=inUse?L.inUse:own?L.use:s.earn?earnLabel(s):s.p?'':L.free;
