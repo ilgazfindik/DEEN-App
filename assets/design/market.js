@@ -497,8 +497,8 @@
   return '<section class="mk-sec">'+banner(Tt[0],'<button type="button" class="mk-tes-open" data-tesbgopen="1">'+esc(Tt[2])+'</button>')+'<p class="mk-note">'+esc(Tt[1])+'</p><div class="mk-tes-row">'+
    list.map(k=>{const st=k.inUse?'✓':'';
     return '<button type="button" class="mk-card mk-tes mk-tesbg'+(k.owned?' got':'')+'" data-tesbg="'+esc(k.id)+'" data-r="'+k.r+'" aria-label="'+esc(k.name)+'">'+(st?'<span class="mk-owned">'+st+'</span>':'')+
-     '<span class="mk-card-in">'+B.bgArt(k.id)+'<span class="mk-rar">'+esc(t().rar[k.r]||k.r)+'</span></span><span class="mk-name">'+esc(k.name)+'</span>'+
-     (k.owned?'<span class="mk-price chestonly">'+esc(k.free&&!k.inUse?(t().free||L.got):L.got)+'</span>':'<span class="mk-price">'+GEM+'<b>'+k.price+'</b></span>')+'</button>'}).join('')+'</div></section>'}
+     '<span class="mk-card-in">'+B.bgArt(k.id)+'<span class="mk-rar"'+(k.free?' data-free="1"':'')+'>'+esc(k.free?t().free:(t().rar[k.r]||k.r))+'</span></span><span class="mk-name">'+esc(k.name)+'</span>'+
+     (k.owned?'<span class="mk-price chestonly">'+esc(L.got)+'</span>':'<span class="mk-price">'+GEM+'<b>'+k.price+'</b></span>')+'</button>'}).join('')+'</div></section>'}
  function openTesBg(id){const B=window.DEEN_TESBIH;if(!B)return;const k=B.bgs().find(z=>z.id===id);if(!k)return;
   if(k.owned){B.useBg(id);B.open();return}
   openBuy({kind:'tes',r:k.r,name:k.name,desc:B.bgOnly(),art:B.bgArt(id),badge:t().rar[k.r]||'',price:k.price,off:false,offText:'',buy:()=>{const r=B.buyBg(id);return r.ok?{ok:true,msg:r.msg}:{error:r.error}}})}

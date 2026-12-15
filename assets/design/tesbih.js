@@ -185,7 +185,7 @@ const SC0=function(kind,W,H,p,n){
   b=`<rect width="${W}" height="${H}" fill="url(#a)"/>`;
   // arches
   for(let i=0;i<4;i++){const x=W*(i/4),w=W/4;b+=`<path d="M${x+6} ${H} V${H*.62} Q${x+w/2} ${H*.48} ${x+w-6} ${H*.62} V${H}" fill="none" stroke="#5a3d73" stroke-width="5"/>`}
-  for(let i=0;i<12;i++){const x=W*(.08+(i%6)*.168),y=H*(.12+Math.floor(i/6)*.16),on=i<Math.round(p*12);b+=`<line x1="${x}" y1="0" x2="${x}" y2="${y-14}" stroke="#7a5c8f" stroke-width="1"/>`;
+  for(let i=0;i<12;i++){const x=W*(.08+(i%6)*.168),y=H*(.36+Math.floor(i/6)*.09),on=i<Math.round(p*12);b+=`<line x1="${x}" y1="0" x2="${x}" y2="${y-14}" stroke="#7a5c8f" stroke-width="1"/>`;
    if(on)b+=`<circle cx="${x}" cy="${y}" r="34" fill="url(#lg)"/>`;
    b+=`<path d="M${x-9} ${y-10} H${x+9} L${x+12} ${y+8} Q${x} ${y+20} ${x-12} ${y+8}Z" fill="${on?'#ffcf5a':'#4a3560'}" stroke="#c9a04a" stroke-width="1.5"/>`}break}
  case 'kar':{
@@ -663,8 +663,8 @@ function makeView(){if(!el)return;const cv=el.querySelector('.tes-cv'),m=meta();
   return '<button type="button" class="tes-sk'+(inUse?' sel':'')+(own?'':' locked')+'" data-sk="'+s.id+'" data-r="'+s.r+'">'+art(s.id)+'<b>'+esc(L.names[s.id])+'</b><small class="tes-rar" data-r="'+s.r+'">'+esc(L.rar[s.r])+'</small>'+
    (own||s.earn||!s.p?'<em>'+esc(st)+'</em>':'<em class="tes-price"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l7.5 6-7.5 13-7.5-13z" fill="#ffd978" stroke="#a8711c" stroke-width="1.2"/></svg>'+s.p+'</em>')+'</button>'}
  function bgCard(b,L){const m=meta(),own=bgOwned(b.id),inUse=m.bg===b.id;
- return '<button type="button" class="tes-sk tes-bgc'+(inUse?' sel':'')+(own?'':' locked')+'" data-bgid="'+b.id+'" data-r="'+b.r+'">'+bgArt(b.id)+'<b>'+esc(bgName(b.id))+'</b><small class="tes-rar" data-r="'+b.r+'">'+esc(L.rar[b.r])+'</small>'+
-  (own?'<em>'+esc(inUse?L.inUse:b.free?L.free:L.use)+'</em>':'<em class="tes-price"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l7.5 6-7.5 13-7.5-13z" fill="#ffd978" stroke="#a8711c" stroke-width="1.2"/></svg>'+b.p+'</em>')+'</button>'}
+ return '<button type="button" class="tes-sk tes-bgc'+(inUse?' sel':'')+(own?'':' locked')+'" data-bgid="'+b.id+'" data-r="'+b.r+'">'+bgArt(b.id)+'<b>'+esc(bgName(b.id))+'</b>'+(b.free?'<small class="tes-rar" data-r="free">'+esc(L.free)+'</small>':'<small class="tes-rar" data-r="'+b.r+'">'+esc(L.rar[b.r])+'</small>')+
+  (own?'<em>'+esc(inUse?L.inUse:L.use)+'</em>':'<em class="tes-price"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l7.5 6-7.5 13-7.5-13z" fill="#ffd978" stroke="#a8711c" stroke-width="1.2"/></svg>'+b.p+'</em>')+'</button>'}
 function openSkins(tab){const L=t();tab=tab==='bg'?'bg':'beads';
  const tabs='<div class="tes-tabs" role="tablist"><button type="button" role="tab" data-tab="beads" aria-selected="'+(tab==='beads')+'">'+esc(L.tabBeads)+'</button><button type="button" role="tab" data-tab="bg" aria-selected="'+(tab==='bg')+'">'+esc(L.tabBg)+'</button></div>';
  const body=tab==='bg'?'<p class="tes-only">'+esc(L.bgOnly)+'</p><div class="tes-skins tes-bgs">'+BGS.map(x=>bgCard(x,L)).join('')+'</div>'
