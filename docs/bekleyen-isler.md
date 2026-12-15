@@ -22,6 +22,7 @@ Son güncelleme: 14 Aralık 2026 (ürün kararları alındı)
 - U13-S05-X005 ile U18-S04-X007 kaza namazı zamanında çelişiyor.
 - U09-S02-X004 sûra üfürülme sayısı; U16-S01-X005 / U22-S02-X005 zekâtın farz kılındığı yıl; U18-S04-X001 seferîlik mesafesinde "yaklaşık".
 - 448 Arapça soru uzman listesinde (CSV dosyaları daha önce verildi).
+- Tesbih zikirleri (`assets/design/tesbih.js`): Arapça yazılışlar, Türkçe okunuşlar, 5 dildeki anlamlar ve sayılar (33/100). Yayından önce bir uzmana kontrol ettirilmeli.
 
 ## Teknik işler
 13 Aralık 2026'da yapıldı:

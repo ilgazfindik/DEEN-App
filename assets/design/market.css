@@ -368,3 +368,9 @@ button.mk-prem-c{cursor:pointer}button.mk-prem-c[disabled]{cursor:default}
 .mk-prem-go{display:block;width:100%;margin-top:12px;background:linear-gradient(180deg,#ffe08a,#e0a12b);color:#3a2200;box-shadow:0 3px 0 #8a5a10;font-size:15px;padding:12px}
 @media (prefers-reduced-motion:reduce){.mk-offer-rays,.mk-offer-c>img,.mk-q-btn,.mk-day.today,.mk-slot.ready{animation:none}}
 .v5-reduce .mk-offer-rays,.v5-reduce .mk-offer-c>img,.v5-reduce .mk-q-btn,.v5-reduce .mk-day.today,.v5-reduce .mk-slot.ready{animation:none}
+/* tesbih-1: prayer-bead looks row */
+.mk-tes-row{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(104px,30%);gap:10px;overflow-x:auto;padding:2px 2px 8px;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch}
+.mk-tes-row .mk-card{scroll-snap-align:start}
+.mk-tes .tes-art{width:100%;height:auto;max-width:96px}
+.mk-tes-open{border:1px solid rgba(255,217,120,.45);background:rgba(255,217,120,.12);color:#ffd978;border-radius:12px;padding:6px 10px;font:800 12px/1 Nunito,system-ui,sans-serif;cursor:pointer}
+.mk-sheet-art-tes .tes-art{width:170px;height:auto;position:relative}

@@ -93,6 +93,7 @@ jobs:
           node scripts/test-market.cjs
           node scripts/test-market-boosts.cjs
           node scripts/test-market-level.cjs
+          node scripts/test-tesbih.cjs
           node scripts/test-market-chests.cjs
           node scripts/test-market-odds.cjs
           node scripts/test-listening-audio.cjs
