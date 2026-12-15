@@ -13,7 +13,7 @@ const server=http.createServer((req,res)=>{let p=path.join(root,decodeURICompone
  const page=await ctx.newPage();const errors=[];page.on('pageerror',e=>errors.push(e.message));
  await page.goto(url);await page.waitForFunction(()=>window.DEEN_MARKET&&window.DEEN_TESBIH,null,{timeout:90000});await page.waitForTimeout(2000);
  const ev=(f,a)=>page.evaluate(f,a);
- assert.equal(await ev(()=>DEEN_TESBIH.version),'tesbih-2');
+ assert.equal(await ev(()=>DEEN_TESBIH.version),'tesbih-3');
  const xp0=await ev(()=>[state.xp,state.currency]);
  // Entry card on home opens the full screen.
  assert.ok(await ev(()=>!!document.querySelector('.tes-entry-home')),'home entry card');
@@ -46,19 +46,38 @@ const server=http.createServer((req,res)=>{let p=path.join(root,decodeURICompone
  assert.ok((await ev(()=>DEEN_TESBIH.buy('ramazan'))).error,'event look is not sold');
  await ev(()=>DEEN_TESBIH.open());await page.waitForTimeout(900);
  const n0=(await ev(()=>DEEN_TESBIH.state())).n;await page.click('.tes-view');await page.waitForTimeout(500);
- assert.equal(await ev(()=>document.querySelector('.tes').dataset.view),'ring','view switches');assert.equal((await ev(()=>DEEN_TESBIH.state())).n,n0,'count kept');
- await page.click('.tes-view');await page.waitForTimeout(500);assert.equal(await ev(()=>document.querySelector('.tes').dataset.view),'line');
+ assert.equal(await ev(()=>document.querySelector('.tes').dataset.view),'row','view switches');assert.equal((await ev(()=>DEEN_TESBIH.state())).n,n0,'count kept');
+ await page.click('.tes-view');await page.waitForTimeout(500);assert.equal(await ev(()=>document.querySelector('.tes').dataset.view),'ring');
+ await page.click('.tes-view');await page.waitForTimeout(500);assert.equal(await ev(()=>document.querySelector('.tes').dataset.view),'col','default vertical strand');
+ // Dragging the vertical strand counts the beads that cross the arrow.
+ {const n1=(await ev(()=>DEEN_TESBIH.state())).n;const bx=await page.locator('.tes-pad').boundingBox();
+  await page.mouse.move(bx.x+bx.width/2,bx.y+bx.height*.3);await page.mouse.down();await page.mouse.move(bx.x+bx.width/2,bx.y+bx.height*.3+90,{steps:8});await page.mouse.up();await page.waitForTimeout(700);
+  assert.ok((await ev(()=>DEEN_TESBIH.state())).n>n1,'drag counts')}
+ // Backgrounds: three free, the rest cost Sparkles; picking one paints the scene.
+ {const bg=await ev(()=>DEEN_TESBIH.bgs());assert.equal(bg.length,31,'30 scenes + plain');assert.deepEqual(bg.filter(b=>b.free).map(b=>b.id).sort(),['bahce','hilal','plain','safak']);
+  assert.ok((await ev(()=>DEEN_TESBIH.useBg('bahce'))).ok!==false);await page.waitForTimeout(400);
+  assert.equal(await ev(()=>document.querySelector('.tes').dataset.bg),'bahce');assert.ok(await ev(()=>!!document.querySelector('.tes-bg svg')),'scene drawn');
+  await ev(()=>{state.currency=10});assert.ok((await ev(()=>DEEN_TESBIH.buyBg('kandil'))).error,'too few Sparkles');
+  await ev(()=>{state.currency=300});assert.ok((await ev(()=>DEEN_TESBIH.buyBg('kandil'))).ok);assert.equal(await ev(()=>state.currency),50);
+  assert.equal((await ev(()=>DEEN_TESBIH.state())).bg,'kandil');assert.ok((await ev(()=>DEEN_TESBIH.buyBg('kandil'))).error,'bought once')}
  assert.ok(await ev(()=>{const c=document.querySelector('.tes-cv');return c.width>50&&c.height>50}),'canvas sized');
  // The look never changes the counter.
  assert.equal((await ev(()=>DEEN_TESBIH.state())).target,33);
  // Market shows the row; tapping an owned look puts it on and opens the beads.
  await ev(()=>{DEEN_TESBIH.close();DEEN_MARKET.open()});await page.waitForTimeout(1200);
- assert.equal(await ev(()=>document.querySelectorAll('#marketScreen .mk-tes').length),26,'market row');
+ assert.equal(await ev(()=>document.querySelectorAll('#marketScreen .mk-tes:not(.mk-tesbg)').length),26,'market row');
+ assert.equal(await ev(()=>document.querySelectorAll('#marketScreen .mk-tesbg').length),30,'background row');
  await ev(()=>document.querySelector('#marketScreen .mk-tes[data-tes="wood"]').click());await page.waitForTimeout(600);
  assert.equal((await ev(()=>DEEN_TESBIH.state())).skin,'wood');assert.ok(await ev(()=>!!document.querySelector('.tes.in')));
  // Custom dhikr.
- await page.click('.tes-list');await page.waitForTimeout(500);await page.fill('#tesAddName','Hasbunallah');await page.selectOption('#tesAddCount','99');await page.click('.tes-add button');await page.waitForTimeout(400);
+ await page.click('.tes-list');await page.waitForTimeout(500);await page.fill('#tesAddName','Hasbunallah');await page.fill('#tesAddCount','99');await page.click('.tes-add button[type=submit]');await page.waitForTimeout(400);
  st=await ev(()=>DEEN_TESBIH.state());assert.deepEqual([st.target,st.n],[99,0],'custom dhikr');
+ await page.click('.tes-list');await page.waitForTimeout(500);await page.fill('#tesAddName','Lâ havle');await page.fill('#tesAddCount','250');await page.click('.tes-add button[type=submit]');await page.waitForTimeout(400);
+ assert.equal((await ev(()=>DEEN_TESBIH.state())).target,250,'own count typed in');
+ // iOS leaves the page scrolled after the keyboard closes; the screen must snap back.
+ await ev(()=>{const ph=document.getElementById('phone')||document.body;ph.style.overflow='auto';const sp=document.createElement('div');sp.id='tesSpacer';sp.style.height='2000px';ph.append(sp);ph.scrollTop=300;const i=document.createElement('input');document.querySelector('.tes').append(i);i.focus();i.blur();i.remove()});
+ await page.waitForTimeout(1100);
+ assert.equal(await ev(()=>{const ph=document.getElementById('phone')||document.body;const v=ph.scrollTop;document.getElementById('tesSpacer').remove();ph.style.overflow='';return v}),0,'screen snaps back after the keyboard');
  assert.deepEqual(errors,[],'no page errors');
  await browser.close();server.close();console.log('PASS: tesbih counter, tesbihat steps, kept place, no scoring, looks and Market row');
 })().catch(e=>{console.error(e);process.exit(1)});

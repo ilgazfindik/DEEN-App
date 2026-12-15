@@ -3,6 +3,7 @@
 Son güncelleme: 14 Aralık 2026 (ürün kararları alındı)
 
 ## Senin yapman gerekenler
+- **Xcode 27 / iOS 27 SDK (Nisan 2027'ye kadar):** Apple, Nisan 2027'den itibaren yüklemelerin iOS 27 SDK ile derlenmesini istiyor (ITMS-90725 uyarısı). GitHub'ın Mac sunucularında Xcode 27 çıkınca iOS derleme ayarı güncellenmeli.
 - ~~Supabase şifre ayarları~~ yapıldı (14 Aralık). Sızdırılmış şifre kontrolü uygulamanın içinde.
 - 13 eksik Arapça harf sesi ve 2 dinleme dersinin ses kayıtları.
 
