@@ -678,17 +678,18 @@ function openSkins(tab){const L=t();tab=tab==='bg'?'bg':'beads';
   if(owned(id)){use(id);openSkins();try{DEEN_DS_HAPTIC.select()}catch(_){}return}
   if(x.earn){toast(earnLabel(x));return}
   const r=buy(id);toast(r.ok?r.msg:r.error);if(r.ok){hap('done');openSkins()}})}
-// ---- Entry cards: in the Qur'an hub and on the home screen ----
+// ---- Entry card: in the Qur'an hub ----
  function entryHtml(cls){const m=meta(),L=t(),c=cur();
   return '<button type="button" class="tes-entry '+cls+'" data-tes-open="1"><span class="tes-entry-art">'+art(m.skin)+'</span><span class="tes-entry-tx"><b>'+esc(L.entry)+'</b><small>'+esc(m.n?L.where(zName(c.id),m.n,c.target):L.entryD)+'</small></span><span class="tes-entry-go" aria-hidden="true">›</span></button>'}
  function refreshEntries(){
   try{const q=document.querySelector('#deenQuranPathView .deen-path-home');if(q){let e=q.querySelector('.tes-entry');const h=entryHtml('tes-entry-quran');if(!e){q.insertAdjacentHTML('beforeend',h)}else if(e.outerHTML!==h)e.outerHTML=h}}catch(_){}
-  try{const ls=document.getElementById('learnScroll'),p=document.getElementById('v5Paths');if(ls&&p){let e=ls.querySelector(':scope>.tes-entry');const h=entryHtml('tes-entry-home');if(!e)p.insertAdjacentHTML('beforebegin',h);else if(e.outerHTML!==h)e.outerHTML=h}}catch(_){}}
+  // Only in the Qur'an section; an older home-screen card is removed.
+  try{document.querySelectorAll('.tes-entry-home').forEach(e=>e.remove())}catch(_){}}
  document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-tes-open]');if(!b)return;try{DEEN_DS_HAPTIC.tap()}catch(_){}open()});
  function install(){
   if(!document.body){setTimeout(install,50);return}
   refreshEntries();let q=0;
-  new MutationObserver(()=>{if(q)return;q=requestAnimationFrame(()=>{q=0;if(!document.querySelector('.tes-entry-quran')&&document.querySelector('#deenQuranPathView .deen-path-home')||!document.querySelector('.tes-entry-home')&&document.getElementById('v5Paths'))refreshEntries()})}).observe(document.body,{childList:true,subtree:true});
+  new MutationObserver(()=>{if(q)return;q=requestAnimationFrame(()=>{q=0;if(!document.querySelector('.tes-entry-quran')&&document.querySelector('#deenQuranPathView .deen-path-home')||document.querySelector('.tes-entry-home'))refreshEntries()})}).observe(document.body,{childList:true,subtree:true});
   document.addEventListener('visibilitychange',()=>{if(document.hidden)save(true)});
  }
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',install,{once:true});else install();

@@ -15,9 +15,10 @@ const server=http.createServer((req,res)=>{let p=path.join(root,decodeURICompone
  const ev=(f,a)=>page.evaluate(f,a);
  assert.equal(await ev(()=>DEEN_TESBIH.version),'tesbih-3');
  const xp0=await ev(()=>[state.xp,state.currency]);
- // Entry card on home opens the full screen.
- assert.ok(await ev(()=>!!document.querySelector('.tes-entry-home')),'home entry card');
- await ev(()=>document.querySelector('.tes-entry-home').click());await page.waitForTimeout(600);
+ // No card on the home screen; the entry card lives in the Qur'an section and opens the full screen.
+ assert.ok(await ev(()=>!document.querySelector('.tes-entry-home')),'no home entry card');
+ await ev(()=>navigate('leagueScreen'));await page.waitForFunction(()=>!!document.querySelector('.tes-entry-quran'),null,{timeout:15000});
+ await ev(()=>document.querySelector('.tes-entry-quran').click());await page.waitForTimeout(600);
  assert.ok(await ev(()=>!!document.querySelector('.tes.in')),'screen opens');
  // Tesbihat: 33 taps finish Subhanallah and show the step panel; taps there do not count.
  for(let i=0;i<33;i++)await ev(()=>DEEN_TESBIH.count());
