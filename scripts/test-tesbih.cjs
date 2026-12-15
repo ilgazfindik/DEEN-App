@@ -62,6 +62,21 @@ const server=http.createServer((req,res)=>{let p=path.join(root,decodeURICompone
   await ev(()=>{state.currency=300});assert.ok((await ev(()=>DEEN_TESBIH.buyBg('kandil'))).ok);assert.equal(await ev(()=>state.currency),50);
   assert.equal((await ev(()=>DEEN_TESBIH.state())).bg,'kandil');assert.ok((await ev(()=>DEEN_TESBIH.buyBg('kandil'))).error,'bought once')}
  assert.ok(await ev(()=>{const c=document.querySelector('.tes-cv');return c.width>50&&c.height>50}),'canvas sized');
+ // Flags: free, 14 countries, chip in strand views only, cleared by "No flag".
+ {assert.equal((await ev(()=>DEEN_TESBIH.flags())).length,14,'14 flags');
+  const cur0=await ev(()=>state.currency);
+  assert.ok(await ev(()=>DEEN_TESBIH.useFlag('tr')));assert.equal((await ev(()=>DEEN_TESBIH.state())).flag,'tr');assert.equal(await ev(()=>state.currency),cur0,'flags are free');
+  assert.equal(await ev(()=>DEEN_TESBIH.useFlag('xx')),false,'unknown flag refused');
+  await page.waitForTimeout(300);
+  assert.ok(await ev(()=>{const c=document.querySelector('.tes-flagchip');return c&&!c.hidden&&!!c.querySelector('svg.tes-flag')}),'chip shown in strand view');
+  await ev(()=>DEEN_TESBIH.openSkins&&0);
+  await page.click('.tes-skin');await page.waitForTimeout(400);await page.click('[data-tab="flag"]');await page.waitForTimeout(400);
+  assert.equal(await ev(()=>document.querySelectorAll('.tes-flags [data-flag]').length),15,'14 flags + none');
+  await page.click('.tes-flags [data-flag="az"]');await page.waitForTimeout(400);assert.equal((await ev(()=>DEEN_TESBIH.state())).flag,'az');
+  await page.click('.tes-flags [data-flag=""]');await page.waitForTimeout(400);assert.equal((await ev(()=>DEEN_TESBIH.state())).flag,'');
+  await ev(()=>document.querySelector('.tes-sheet-x,.tes-sheet .tes-x,[data-close]')?.click());await page.waitForTimeout(300);
+  await ev(()=>DEEN_TESBIH.useFlag('tr'));await page.waitForTimeout(200);
+  assert.ok(await ev(()=>!!document.querySelector('.tes-flagchip')&&!document.querySelector('.tes-flagchip').hidden),'chip back');}
  // The look never changes the counter.
  assert.equal((await ev(()=>DEEN_TESBIH.state())).target,33);
  // Market shows the row; tapping an owned look puts it on and opens the beads.
