@@ -13,7 +13,7 @@ const server=http.createServer((req,res)=>{let p=path.join(root,decodeURICompone
  const page=await ctx.newPage();const errors=[];page.on('pageerror',e=>errors.push(e.message));
  await page.goto(url);await page.waitForFunction(()=>window.DEEN_MARKET&&window.DEEN_TESBIH,null,{timeout:90000});await page.waitForTimeout(2000);
  const ev=(f,a)=>page.evaluate(f,a);
- assert.equal(await ev(()=>DEEN_TESBIH.version),'tesbih-1');
+ assert.equal(await ev(()=>DEEN_TESBIH.version),'tesbih-2');
  const xp0=await ev(()=>[state.xp,state.currency]);
  // Entry card on home opens the full screen.
  assert.ok(await ev(()=>!!document.querySelector('.tes-entry-home')),'home entry card');
@@ -36,17 +36,24 @@ const server=http.createServer((req,res)=>{let p=path.join(root,decodeURICompone
  // Dhikr never scores.
  assert.deepEqual(await ev(()=>[state.xp,state.currency]),xp0,'no XP or Sparkles from dhikr');
  // Looks: wood is free, earn-only looks cannot be bought, too few Sparkles is refused, a purchase pays once.
- const sk=await ev(()=>DEEN_TESBIH.skins());assert.ok(sk.find(k=>k.id==='wood').owned);assert.equal(sk.length,12);
+ const sk=await ev(()=>DEEN_TESBIH.skins());assert.ok(sk.find(k=>k.id==='wood').owned);assert.equal(sk.length,26);
  assert.ok((await ev(()=>DEEN_TESBIH.buy('gold'))).error,'earn-only look is not sold');
  await ev(()=>{state.currency=50});assert.ok((await ev(()=>DEEN_TESBIH.buy('amber'))).error,'too few Sparkles');
  await ev(()=>{state.currency=130});assert.ok((await ev(()=>DEEN_TESBIH.buy('amber'))).ok);
  assert.equal(await ev(()=>state.currency),30);assert.equal((await ev(()=>DEEN_TESBIH.state())).skin,'amber');
  assert.ok((await ev(()=>DEEN_TESBIH.buy('amber'))).error,'bought only once');
+ // Event looks are not sold; the view switch keeps the count; the canvas draws.
+ assert.ok((await ev(()=>DEEN_TESBIH.buy('ramazan'))).error,'event look is not sold');
+ await ev(()=>DEEN_TESBIH.open());await page.waitForTimeout(900);
+ const n0=(await ev(()=>DEEN_TESBIH.state())).n;await page.click('.tes-view');await page.waitForTimeout(500);
+ assert.equal(await ev(()=>document.querySelector('.tes').dataset.view),'ring','view switches');assert.equal((await ev(()=>DEEN_TESBIH.state())).n,n0,'count kept');
+ await page.click('.tes-view');await page.waitForTimeout(500);assert.equal(await ev(()=>document.querySelector('.tes').dataset.view),'line');
+ assert.ok(await ev(()=>{const c=document.querySelector('.tes-cv');return c.width>50&&c.height>50}),'canvas sized');
  // The look never changes the counter.
  assert.equal((await ev(()=>DEEN_TESBIH.state())).target,33);
  // Market shows the row; tapping an owned look puts it on and opens the beads.
  await ev(()=>{DEEN_TESBIH.close();DEEN_MARKET.open()});await page.waitForTimeout(1200);
- assert.equal(await ev(()=>document.querySelectorAll('#marketScreen .mk-tes').length),12,'market row');
+ assert.equal(await ev(()=>document.querySelectorAll('#marketScreen .mk-tes').length),26,'market row');
  await ev(()=>document.querySelector('#marketScreen .mk-tes[data-tes="wood"]').click());await page.waitForTimeout(600);
  assert.equal((await ev(()=>DEEN_TESBIH.state())).skin,'wood');assert.ok(await ev(()=>!!document.querySelector('.tes.in')));
  // Custom dhikr.
