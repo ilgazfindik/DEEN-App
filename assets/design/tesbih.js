@@ -451,8 +451,8 @@ function hex(h){const n=parseInt(h.slice(1),16);return[((n>>16)&255)/255,((n>>8)
  // ---- Views drawn on a canvas. onHit(strength) fires as a bead reaches its place (haptics follow it). ----
  // Full strand: the whole tesbih runs through the screen (top to bottom, or left to right). An arrow marks the
 // middle bead; a pull or a tap moves the strand one bead on, and the tick comes as the next bead reaches the arrow.
-function StrandView(cv,onHit,axis){const g=cv.getContext('2d'),V=axis==='v';let W,H,R,GAP,CX,CY,t=0,fl=0,o=0,v=0,T=0,last=0,drag=null;
- function size(){W=cv.width;H=cv.height;CX=W/2;CY=V?H*.5:H*.4;R=V?Math.min(W*.068,H*.034):Math.min(W*.068,H*.052);GAP=2*R*.95}
+function StrandView(cv,onHit,axis){const g=cv.getContext('2d'),V=axis==='v';let W,H,R,GAP,CX,CY,t=0,fl=0,o=0,v=0,T=0,last=0,drag=null,mv=null,pl=0;
+ function size(){W=cv.width;H=cv.height;CX=W/2;CY=V?H*.5:H*.4;R=V?Math.min(W*.06,H*.03):Math.min(W*.058,H*.046);GAP=2*R*1.22}
  size();
  const arrowTail=()=>V?{x:CX+R*1.3+6+R*1.9,y:CY}:{x:CX,y:CY+R*1.3+6+R*1.9};
  function arrow(){const d=Math.max(1,R*.06);g.save();g.fillStyle='#ffd978';g.strokeStyle='#7a4f10';g.lineWidth=d*1.4;g.lineJoin='round';
@@ -464,7 +464,7 @@ function StrandView(cv,onHit,axis){const g=cv.getContext('2d'),V=axis==='v';let 
   anchor(){const a=arrowTail(),d=Math.min(2,window.devicePixelRatio||1);return{x:a.x/d,y:a.y/d,axis}},
   pull(){T+=1},
   canDrag:()=>true,
-  dragStart(x,y){drag={p0:V?y:x,o0:o,moved:false,lp:V?y:x,lt:performance.now(),vel:0};v=0},
+  dragStart(x,y){mv=null;drag={p0:V?y:x,o0:o,moved:false,lp:V?y:x,lt:performance.now(),vel:0};v=0},
   dragMove(x,y){if(!drag)return;const p=V?y:x,now=performance.now(),dt=Math.max(1,now-drag.lt);drag.vel=.7*drag.vel+.3*((p-drag.lp)/GAP)/(dt/1000);drag.lp=p;drag.lt=now;
    if(Math.abs(p-drag.p0)>8)drag.moved=true;o=Math.max(T-.35,drag.o0+(p-drag.p0)/GAP)},
   dragEnd(){if(!drag)return 0;const d=drag;drag=null;if(!d.moved){o=d.o0;return 'tap'}
@@ -472,10 +472,18 @@ function StrandView(cv,onHit,axis){const g=cv.getContext('2d'),V=axis==='v';let 
   dragging:()=>!!drag,
   reset(){},celebrate(){fl=1},
   step(dt){t+=dt;fl=Math.max(0,fl-dt);const rm=reduced();
-   if(!drag){if(rm){o=T;v=0}else{const a=-170*(o-T)-18*v;v+=a*dt;o+=v*dt}}
+   // One bead at a time: each pull moves exactly one bead; a backlog of fast taps only shortens each step.
+   pl=Math.max(0,pl-dt*2.2);
+   if(!drag){if(rm){if(o!==T)pl=1;o=T;mv=null}
+    else{if(!mv&&o<T-1e-4){const b=Math.min(T,Math.floor(o+1e-4)+1);mv={a:o,b,p:0}}
+     if(mv){const back=T-mv.b,dur=Math.max(.075,.2/(1+back*.6));mv.p=Math.min(1,mv.p+dt/dur);const e=1-Math.pow(1-mv.p,3);o=mv.a+(mv.b-mv.a)*e;
+      if(mv.p>=1){o=mv.b;mv=null;pl=1}}
+     else if(o>T)o=T}}
    const c=Math.floor(o+.5);if(c!==last){if(c>last)onHit(.6);last=c}
    const sk=skin(meta().skin),k=Math.floor(o),f=o-k,M=Math.ceil((V?H:W)/GAP/2)+2,idle=rm?0:Math.sin(t*1.1)*R*.05;
    g.clearRect(0,0,W,H);glowAt(g,CX,CY,R*4,fl);
+   // Warm light behind the counting bead; it brightens each time a bead lands there.
+   {const rr=R*(3+pl*.6),pu=rm?0:Math.sin(t*2.2)*.06;const gr=g.createRadialGradient(CX,CY,R*.3,CX,CY,rr);gr.addColorStop(0,'rgba(255,224,130,'+(.85+.15*pl)+')');gr.addColorStop(.35,'rgba(255,196,80,'+(.45+pu+.25*pl)+')');gr.addColorStop(1,'rgba(255,180,60,0)');g.fillStyle=gr;g.beginPath();g.arc(CX,CY,rr,0,7);g.fill()}
    g.strokeStyle=sk.cord;g.globalAlpha=.7;g.lineWidth=Math.max(1.5,R*.07);g.beginPath();
    if(V){g.moveTo(CX+idle,0);g.lineTo(CX+idle,H)}else{g.moveTo(0,CY+idle);g.lineTo(W,CY+idle)}g.stroke();g.globalAlpha=1;
    const list=[];for(let i=-M;i<=M;i++){const u=i+f,dd=Math.abs(u),sc=1+.12*Math.max(0,1-dd);list.push({u,sc,id:i-k})}
@@ -487,12 +495,13 @@ function StrandView(cv,onHit,axis){const g=cv.getContext('2d'),V=axis==='v';let 
    g.strokeStyle='rgba(255,217,120,.6)';g.lineWidth=Math.max(1.5,R*.07);g.beginPath();g.arc(CX,CY,R*1.3,0,7);g.stroke();
    arrow()}}}
 // Ring: the bead under the thumb moves first and the pull reaches the others a moment later.
- function RingView(cv,onHit){const g=cv.getContext('2d'),N=17,G=.34;let W,H,CX,CY,RX,RY,R,t=0,T=0,fl=0;const pend={a:0,v:0};
+ function RingView(cv,onHit){const g=cv.getContext('2d'),N=17,G=.34;let W,H,CX,CY,RX,RY,R,t=0,T=0,fl=0;const pend={a:0,v:0};let q=0,qt=0;
   const O=[...Array(N)].map((_,i)=>({o:0,v:0,rot:i*1.3}));
   function size(){W=cv.width;H=cv.height;CX=W/2;CY=H*.44;RY=Math.min(H*.36,W*.52);RX=RY*.74;R=RX*.14}size();
   const stepRot=()=>(Math.PI*2-2*G)/(N-1)*((RX+RY)/2)/R;
-  return{size,pull(){T+=1;pend.v+=1.1;setTimeout(()=>onHit(.6),reduced()?0:130)},canDrag:()=>false,dragging:()=>false,reset(){},celebrate(){fl=1;pend.v+=1.5},
+  return{size,pull(){if(reduced()){T+=1;onHit(.6);return}q+=1},canDrag:()=>false,dragging:()=>false,reset(){},celebrate(){fl=1;pend.v+=1.5},
    step(dt){t+=dt;fl=Math.max(0,fl-dt);const rm=reduced(),sr=stepRot();
+    qt-=dt;if(q>0&&qt<=0){q-=1;T+=1;pend.v+=1.1;qt=Math.max(.08,.2/(1+q*.6));setTimeout(()=>onHit(.6),110)}
     for(let i=0;i<N;i++){const b=O[i];if(rm){b.o=T;b.v=0;continue}const u=((i+b.o)%N+N)%N/N,d=Math.abs(u-.5)*2,k=360-d*250,c=26-d*12;b.v+=(-k*(b.o-T)-c*b.v)*dt;const dO=b.v*dt;b.o+=dO;b.rot+=dO*sr}
     pend.v+=(-26*pend.a-2.4*pend.v)*dt;pend.a=Math.max(-2,Math.min(2,pend.a+pend.v*dt));if(rm)pend.a=0;
     const idle=rm?0:Math.sin(t*1.1)*.012,sk=skin(meta().skin);
