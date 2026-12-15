@@ -20,7 +20,9 @@
 .tes-pad:focus-visible{box-shadow:0 0 0 3px rgba(255,217,120,.5)}
 .tes-cv{position:absolute;inset:0;width:100%;height:100%;display:block}
 .tes-bg{position:absolute;inset:0;z-index:0;pointer-events:none;overflow:hidden}
-.tes-bg svg{display:block}
+.tes-bg svg,.tes-bg img{display:block}
+.tes-bg{transform:translateZ(0)}
+.tes-bgimg{width:100%;height:100%;object-fit:cover}
 .tes>.tes-top,.tes>.tes-zkw,.tes>.tes-pad,.tes>.tes-seg,.tes>.tes-hint,.tes>.tes-today{position:relative;z-index:1}
 .tes[data-view=col] .tes-cnt{transform:translateY(-50%);text-align:left}
 .tes[data-view=col] .tes-n{font-size:46px}

@@ -439,8 +439,10 @@ function hex(h){const n=parseInt(h.slice(1),16);return[((n>>16)&255)/255,((n>>8)
   const load=(g,k)=>{const im=new Image();im.onload=()=>{try{const c=document.createElement('canvas');c.width=c.height=192;c.getContext('2d').drawImage(im,0,0,192,192);o[k]=c}catch(_){}};im.src=svgUrl(wrap(g))};
   load(b.g.slice(0,i),'tex');load(b.g.slice(i),'light');return o}
  const RM=window.matchMedia?matchMedia('(prefers-reduced-motion: reduce)'):null;const reduced=()=>document.documentElement.classList.contains('v5-reduce')||!!(RM&&RM.matches);
+ let SHD=null;function shadowSprite(){if(SHD)return SHD;const c=document.createElement('canvas');c.width=128;c.height=64;const q=c.getContext('2d');
+  const gr=q.createRadialGradient(64,32,0,64,32,60);gr.addColorStop(0,'rgba(0,0,0,.35)');gr.addColorStop(1,'rgba(0,0,0,0)');q.fillStyle=gr;q.beginPath();q.ellipse(64,32,62,30,0,0,7);q.fill();return SHD=c}
  function drawBead(g,sk,x,y,r,rot){const o=sprite(sk.id);
-  const sh=g.createRadialGradient(x+r*.15,y+r*.9,0,x+r*.15,y+r*.9,r*1.1);sh.addColorStop(0,'rgba(0,0,0,.35)');sh.addColorStop(1,'rgba(0,0,0,0)');g.fillStyle=sh;g.beginPath();g.ellipse(x+r*.15,y+r*.85,r*1.05,r*.5,0,0,7);g.fill();
+  g.drawImage(shadowSprite(),x+r*.15-r*1.05,y+r*.85-r*.5,r*2.1,r);
   if(o.tex){g.save();g.translate(x,y);g.rotate(rot||0);g.drawImage(o.tex,-r,-r,r*2,r*2);g.restore()}else{g.fillStyle=sk.c[1];g.beginPath();g.arc(x,y,r,0,7);g.fill()}
   if(o.light)g.drawImage(o.light,x-r,y-r,r*2,r*2)}
  function glowAt(g,x,y,R,a){if(a<=0)return;const gr=g.createRadialGradient(x,y,0,x,y,R);gr.addColorStop(0,`rgba(255,217,120,${.55*a})`);gr.addColorStop(1,'rgba(255,217,120,0)');g.fillStyle=gr;g.beginPath();g.arc(x,y,R,0,7);g.fill()}
@@ -474,7 +476,7 @@ function StrandView(cv,onHit,axis){let g=cv.getContext('2d');const V=axis==='v';
    const to=Math.max(T,Math.min(T+12,Math.round(o+Math.max(0,Math.min(4,d.vel*.12)))));const n=to-T;T=to;v=d.vel*.2;return n},
   dragging:()=>!!drag,
   reset(){},celebrate(){fl=1},
-  step(dt){t+=dt;fl=Math.max(0,fl-dt);const rm=reduced();
+  step(dt,draw){t+=dt;fl=Math.max(0,fl-dt);const rm=reduced();
    // One bead at a time: each pull moves exactly one bead; a backlog of fast taps only shortens each step.
    pl=Math.max(0,pl-dt*2.2);
    if(!drag){if(rm){if(o!==T)pl=1;o=T;mv=null}
@@ -483,6 +485,7 @@ function StrandView(cv,onHit,axis){let g=cv.getContext('2d');const V=axis==='v';
       if(mv.p>=1){o=mv.b;mv=null;pl=1}}
      else if(o>T)o=T}}
    const c=Math.floor(o+.5);if(c!==last){if(c>last)onHit(.6);last=c}
+   if(draw===false)return;
    const sk=skin(meta().skin),k=Math.floor(o),f=o-k,M=Math.ceil((V?H:W)/GAP/2)+2,idle=rm?0:Math.sin(t*1.1)*R*.05;
    g.clearRect(0,0,W,H);glowAt(g,CX,CY,R*4,fl);
    // Warm light behind the counting bead; it brightens each time a bead lands there.
@@ -502,10 +505,11 @@ function StrandView(cv,onHit,axis){let g=cv.getContext('2d');const V=axis==='v';
   function size(){W=cv.width;H=cv.height;CX=W/2;CY=H*.44;RY=Math.min(H*.36,W*.52);RX=RY*.74;R=RX*.14}size();
   const stepRot=()=>(Math.PI*2-2*G)/(N-1)*((RX+RY)/2)/R;
   return{size,pull(){if(reduced()){T+=1;onHit(.6);return}q+=1},canDrag:()=>false,dragging:()=>false,reset(){},celebrate(){fl=1;pend.v+=1.5},
-   step(dt){t+=dt;fl=Math.max(0,fl-dt);const rm=reduced(),sr=stepRot();
+   step(dt,draw){t+=dt;fl=Math.max(0,fl-dt);const rm=reduced(),sr=stepRot();
     qt-=dt;if(q>0&&qt<=0){q-=1;T+=1;pend.v+=1.1;qt=Math.max(.08,.2/(1+q*.6));setTimeout(()=>onHit(.6),110)}
     for(let i=0;i<N;i++){const b=O[i];if(rm){b.o=T;b.v=0;continue}const u=((i+b.o)%N+N)%N/N,d=Math.abs(u-.5)*2,k=360-d*250,c=26-d*12;b.v+=(-k*(b.o-T)-c*b.v)*dt;const dO=b.v*dt;b.o+=dO;b.rot+=dO*sr}
     pend.v+=(-26*pend.a-2.4*pend.v)*dt;pend.a=Math.max(-2,Math.min(2,pend.a+pend.v*dt));if(rm)pend.a=0;
+    if(draw===false)return;
     const idle=rm?0:Math.sin(t*1.1)*.012,sk=skin(meta().skin);
     g.clearRect(0,0,W,H);glowAt(g,CX,CY,W*.62,fl);
     g.strokeStyle=sk.cord;g.globalAlpha=.55;g.lineWidth=Math.max(1.5,W*.005);g.beginPath();g.ellipse(CX,CY,RX,RY,idle,0,7);g.stroke();g.globalAlpha=1;
@@ -544,10 +548,15 @@ function paintBg(pr,now){clearTimeout(bgT);if(!el)return;const t0=performance.no
  bgLast=t0;paintBgNow(pr)}
 function paintBgNow(pr){if(!el)return;const m=meta(),box=el.querySelector('.tes-bg');if(!box)return;
  if(el.dataset.bg!==m.bg)el.dataset.bg=m.bg;const lt=BG_LIGHT.has(m.bg);if(el.hasAttribute('data-light')!==lt)el.toggleAttribute('data-light',lt);
- if(m.bg==='plain'){if(box._h){box._h='';box.innerHTML=''}bgKey='plain';return}
+ if(m.bg==='plain'){if(box._h){box._h='';box.replaceChildren();if(box._url){URL.revokeObjectURL(box._url);box._url=''}}bgKey='plain';return}
  // Size comes from the last fit(); reading clientWidth here forced a layout on every tap.
  if(!el._w){el._w=el.clientWidth||390;el._h=el.clientHeight||760}const W=el._w,H=el._h,key=m.bg+'|'+Math.round(pr*100)+'|'+W+'x'+H;if(key===bgKey)return;bgKey=key;
- const h=m.bg==='plain'?'':sceneSvg(m.bg,W,H,pr,false);if(box._h!==h){box._h=h;box.innerHTML=h}}
+ const h=sceneSvg(m.bg,W,H,pr,false);if(box._h===h)return;box._h=h;
+ // An image, not live SVG nodes: the scene is rasterised once off the tap path and swapped in when decoded.
+ let url='';try{url=URL.createObjectURL(new Blob([h],{type:'image/svg+xml'}))}catch(_){box.innerHTML=h;return}
+ const im=new Image();im.alt='';im.decoding='async';im.className='tes-bgimg';im.width=W;im.height=H;
+ const swap=()=>{if(!el||box._h!==h){URL.revokeObjectURL(url);return}const old=box._url;box.replaceChildren(im);box._url=url;if(old)setTimeout(()=>URL.revokeObjectURL(old),0)};
+ im.src=url;(im.decode?im.decode():Promise.reject()).then(swap,()=>{im.onload=swap;if(im.complete)swap()})}
  const blocked=()=>!!(el&&el.querySelector('.tes-done:not([hidden])'));
  // A count: the view drops a bead (unless the finger already pulled it) and the light tick comes when it lands.
  function count(o){
@@ -627,7 +636,7 @@ function place(){const c=el&&el.querySelector('.tes-cnt');if(!c||!view)return;co
  const L=a?(a.axis==='v'?a.x+10:a.x)+'px':'',Tp=a?(a.axis==='v'?a.y:a.y+8)+'px':'';if(c.style.left!==L)c.style.left=L;if(c.style.top!==Tp)c.style.top=Tp}
 function makeView(){if(!el)return;const cv=el.querySelector('.tes-cv'),m=meta();const hit=s=>hap('tick');view=m.view==='ring'?RingView(cv,hit):StrandView(cv,hit,m.view==='row'?'h':'v');sprite(m.skin);fit();place();
   window.removeEventListener('resize',fit);window.addEventListener('resize',fit);cancelAnimationFrame(raf);lastT=performance.now();
-  let fitAt=0;const loop=now=>{if(!view||!el)return;const dt=Math.min(.033,(now-lastT)/1000);lastT=now;if(!document.hidden){if(now-fitAt>700){fitAt=now;fit()}for(let k=0;k<3;k++)view.step(dt/3)}raf=requestAnimationFrame(loop)};raf=requestAnimationFrame(loop)}
+  let fitAt=0;const loop=now=>{if(!view||!el)return;const dt=Math.min(.033,(now-lastT)/1000);lastT=now;if(!document.hidden){if(now-fitAt>700){fitAt=now;fit()}for(let k=0;k<3;k++)view.step(dt/3,k===2)}raf=requestAnimationFrame(loop)};raf=requestAnimationFrame(loop)}
  function refresh(){if(el)paint();refreshEntries()}
  // ---- Sheets: dhikr list, looks ----
  let sheet=null;

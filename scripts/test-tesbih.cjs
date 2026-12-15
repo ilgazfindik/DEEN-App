@@ -56,7 +56,7 @@ const server=http.createServer((req,res)=>{let p=path.join(root,decodeURICompone
  // Backgrounds: three free, the rest cost Sparkles; picking one paints the scene.
  {const bg=await ev(()=>DEEN_TESBIH.bgs());assert.equal(bg.length,31,'30 scenes + plain');assert.deepEqual(bg.filter(b=>b.free).map(b=>b.id).sort(),['bahce','hilal','plain','safak']);
   assert.ok((await ev(()=>DEEN_TESBIH.useBg('bahce'))).ok!==false);await page.waitForTimeout(400);
-  assert.equal(await ev(()=>document.querySelector('.tes').dataset.bg),'bahce');assert.ok(await ev(()=>!!document.querySelector('.tes-bg svg')),'scene drawn');
+  assert.equal(await ev(()=>document.querySelector('.tes').dataset.bg),'bahce');await page.waitForTimeout(600);assert.ok(await ev(()=>!!document.querySelector('.tes-bg img.tes-bgimg,.tes-bg svg')),'scene drawn');
   await ev(()=>{state.currency=10});assert.ok((await ev(()=>DEEN_TESBIH.buyBg('kandil'))).error,'too few Sparkles');
   await ev(()=>{state.currency=300});assert.ok((await ev(()=>DEEN_TESBIH.buyBg('kandil'))).ok);assert.equal(await ev(()=>state.currency),50);
   assert.equal((await ev(()=>DEEN_TESBIH.state())).bg,'kandil');assert.ok((await ev(()=>DEEN_TESBIH.buyBg('kandil'))).error,'bought once')}
