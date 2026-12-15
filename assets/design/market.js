@@ -150,7 +150,7 @@
   // Daily deals
   h+='<section class="mk-sec">'+banner(L.deals,'<span class="mk-timer">'+CLOCK+'<span>'+esc(L.refresh)+' </span><b id="mkTimer">'+countdown()+'</b></span>')+
    '<div class="mk-grid">'+card({...gift,kind:'gift'},' mk-gift')+'</div></section>';
-  h+=boostsHtml()+showcaseHtml()+slotsHtml()+premHtml();
+  h+=boostsHtml()+showcaseHtml()+tesbihHtml()+slotsHtml()+premHtml();
   // Chests
   h+='<section class="mk-sec">'+banner(L.chests)+'<div class="mk-chests">'+CHESTS.map(c=>{const it={kind:'chest',...c};const i=ITEMS.push(it)-1;
    return '<button type="button" class="mk-chest" data-r="'+c.r+'" data-i="'+i+'" aria-label="'+esc(L.chest(c.r))+'"><span class="mk-chest-glow"></span>'+
@@ -476,6 +476,19 @@
     '<span class="mk-card-in">'+cosArt(i)+'<span class="mk-rar">'+esc(L[i.kind])+'</span></span><span class="mk-name">'+esc(i.name)+'</span>'+
     (i.owned?'<span class="mk-price chestonly">'+esc(L.got)+'</span>':'<span class="mk-price"><s>'+i.cost+'</s>'+GEM+'<b>'+i.price+'</b></span>')+'</button>'}).join('')+'</div></section>';
  }
+ // Prayer-bead looks (tesbih-1): colour and material only; the counter and the dhikr are the same with every set.
+ const TES_T={tr:['Tesbihler','Sadece görünüm: zikir her tesbihte aynıdır.','Tesbihi aç'],en:['Prayer beads','Looks only: the dhikr is the same with every set.','Open the beads'],
+  de:['Gebetsketten','Nur das Aussehen: der Dhikr ist bei jeder Kette gleich.','Kette öffnen'],fr:['Chapelets','Apparence seulement : le dhikr est le même avec chaque chapelet.','Ouvrir le chapelet'],
+  ar:['المسابح','المظهر فقط: الذكر واحد مع كل مسبحة.','افتح المسبحة']};
+ function tesbihHtml(){const B=window.DEEN_TESBIH;if(!B)return'';const L=x(),Tt=TES_T[lang()]||TES_T.tr;let list=[];try{list=B.skins()}catch(_){return''}
+  return '<section class="mk-sec">'+banner(Tt[0],'<button type="button" class="mk-tes-open" data-tesopen="1">'+esc(Tt[2])+'</button>')+'<p class="mk-note">'+esc(Tt[1])+'</p><div class="mk-tes-row">'+
+   list.map(k=>{const st=k.inUse?'✓':k.owned?'':k.earn?'🔒':'';
+    return '<button type="button" class="mk-card mk-tes'+(k.owned?' got':'')+'" data-tes="'+esc(k.id)+'" data-r="'+k.r+'" aria-label="'+esc(k.name)+'">'+(st?'<span class="mk-owned">'+st+'</span>':'')+
+     '<span class="mk-card-in">'+B.art(k.id)+'<span class="mk-rar">'+esc(t().rar[k.r]||k.r)+'</span></span><span class="mk-name">'+esc(k.name)+'</span>'+
+     (k.owned?'<span class="mk-price chestonly">'+esc(L.got)+'</span>':k.earn?'<span class="mk-price chestonly">'+esc(B.earnText?B.earnText(k.id):'')+'</span>':'<span class="mk-price">'+GEM+'<b>'+k.price+'</b></span>')+'</button>'}).join('')+'</div></section>'}
+ function openTes(id){const B=window.DEEN_TESBIH,L=x();if(!B)return;const k=B.skins().find(z=>z.id===id);if(!k)return;
+  if(k.owned){B.use(id);B.open();return}
+  openBuy({kind:'tes',r:k.r,name:k.name,desc:B.only(),art:B.art(id),badge:t().rar[k.r]||'',price:k.price,off:!!k.earn,offText:B.earnText?B.earnText(id):'',buy:()=>{const r=B.buy(id);return r.ok?{ok:true,msg:r.msg}:{error:r.error}}})}
  function earnHtml(){
   const L=x(),items=cat().filter(i=>i.reward&&i.id!=='fr_premium');if(!items.length)return'';
   return '<section class="mk-sec">'+banner(L.earn)+'<p class="mk-note">'+esc(L.earnNote)+'</p><div class="mk-earnlist">'+items.map(i=>{const done=i.earned||i.owned,p=Math.max(0,Math.min(100,Math.round(100*i.now/Math.max(1,i.need))));
@@ -653,6 +666,8 @@
     const so=e.target.closest('[data-slot]');if(so){const i=+so.dataset.slot,sl=(mmeta().slots||[])[i];if(!sl)return;const left=slotLeft(sl);if(left){haptic('select');toast(y().slotLeft(left))}else{haptic('tap');openSlot(i).then(()=>render())}return}
     const pr=e.target.closest('[data-prem]');if(pr){haptic('tap');if(pr.dataset.prem==='go'){try{window.DEEN_SUBSCRIBE&&DEEN_SUBSCRIBE.open&&DEEN_SUBSCRIBE.open()}catch(_){}return}if(pr.disabled)return;const m=claimPrem();if(m){const sl=mmeta().slots||[];toast(m);render()}return}
     const bo=e.target.closest('[data-boost]');if(bo){haptic('tap');openBoost(bo.dataset.boost);return}
+    const te=e.target.closest('[data-tes]');if(te){haptic('tap');openTes(te.dataset.tes);return}
+    if(e.target.closest('[data-tesopen]')){haptic('tap');try{DEEN_TESBIH.open()}catch(_){}return}
     const sh=e.target.closest('[data-show]');if(sh){haptic('tap');openShow(sh.dataset.show);return}
     const c=e.target.closest('[data-i]');if(c){haptic('tap');openSheet(ITEMS[+c.dataset.i])}
    });

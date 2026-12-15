@@ -1,0 +1,101 @@
+/* Tesbih (tesbih-1): full-screen counter, dhikr list and looks sheets, entry cards. */
+.tes{position:absolute;inset:0;z-index:2600;display:flex;flex-direction:column;align-items:center;padding:calc(env(safe-area-inset-top,0px) + 10px) 16px calc(env(safe-area-inset-bottom,0px) + 14px);
+ background:radial-gradient(120% 70% at 50% 38%,#1d2d63 0%,#0d1638 55%,#070c22 100%);color:#f5ecd2;opacity:0;transform:translateY(14px);transition:opacity .24s ease,transform .24s ease;overflow:hidden;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.tes.in{opacity:1;transform:none}
+.tes[data-skin="nur"]{background:radial-gradient(120% 70% at 50% 38%,#33407a 0%,#141c48 55%,#080d26 100%)}
+.tes-top{width:100%;display:flex;align-items:center;gap:8px;min-height:44px}
+.tes-title{flex:1;font:800 17px/1.2 Nunito,system-ui,sans-serif;letter-spacing:.2px;color:#ffe9a8;text-align:center}
+.tes-acts{display:flex;gap:6px}
+.tes-ic{width:40px;height:40px;border-radius:14px;border:1px solid rgba(255,217,120,.28);background:rgba(255,255,255,.06);color:#ffd978;display:grid;place-items:center;font:700 26px/1 system-ui;cursor:pointer;padding:0}
+.tes-ic svg{width:21px;height:21px}
+.tes-vib.off{color:#7f88a8;border-color:rgba(255,255,255,.12)}
+.tes-vib.off svg{opacity:.55}
+.tes-zkw{width:100%;min-height:92px;display:flex;justify-content:center;margin-top:6px}
+.tes-zk{text-align:center;max-width:340px}
+.tes-ar{font:600 30px/1.5 "Amiri","Scheherazade New","Noto Naskh Arabic",serif;color:#fff6d8;text-shadow:0 2px 12px rgba(255,200,90,.25)}
+.tes-ok{font:800 16px/1.3 Nunito,system-ui,sans-serif;color:#ffd978;margin-top:2px}
+.tes-ok.big{font-size:22px;margin-top:20px}
+.tes-mn{font:600 13px/1.4 Nunito,system-ui,sans-serif;color:#b9c2e0;margin-top:3px}
+.tes-pad{position:relative;flex:1;width:100%;max-width:360px;min-height:260px;display:grid;place-items:center;cursor:pointer;touch-action:manipulation;outline:none;border-radius:28px}
+.tes-pad:focus-visible{box-shadow:0 0 0 3px rgba(255,217,120,.5)}
+.tes-svg{width:min(78vw,300px);height:auto;max-height:100%;filter:drop-shadow(0 10px 22px rgba(0,0,0,.45))}
+.tes-cnt{position:absolute;left:50%;top:47%;transform:translate(-50%,-50%);text-align:center;pointer-events:none}
+.tes-n{display:block;font:900 62px/1 Nunito,system-ui,sans-serif;color:#fff;font-variant-numeric:tabular-nums;text-shadow:0 3px 16px rgba(0,0,0,.5)}
+.tes-n.pop{animation:tesPop .18s ease-out}
+.tes-t{display:block;font:800 16px/1.2 Nunito,system-ui,sans-serif;color:#ffd978;margin-top:4px}
+.tes-round{display:block;font:700 12px/1.2 Nunito,system-ui,sans-serif;color:#9aa5cc;font-style:normal;margin-top:4px}
+.tes-flash{position:absolute;inset:8%;border-radius:50%;background:radial-gradient(circle,rgba(255,217,120,.55),rgba(255,217,120,0) 65%);opacity:0;pointer-events:none}
+.tes-flash.go{animation:tesFlash .9s ease-out}
+.tes-seg{display:flex;gap:6px;min-height:8px;margin:6px 0 2px}
+.tes-seg i{width:38px;height:6px;border-radius:4px;background:rgba(255,255,255,.14)}
+.tes-seg i.on{background:#ffd978}
+.tes-seg i.now{background:linear-gradient(90deg,#ffd978,rgba(255,217,120,.3))}
+.tes-hint{margin:6px 0 0;font:700 12px/1.3 Nunito,system-ui,sans-serif;color:#8f99bf}
+.tes-today{margin:3px 0 0;font:700 12px/1.3 Nunito,system-ui,sans-serif;color:#6f7aa3}
+.tes-done{position:absolute;inset:0;z-index:3;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:24px;background:rgba(7,12,34,.86);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);text-align:center;animation:tesIn .3s ease}
+.tes-done[hidden]{display:none}
+.tes-done-glow{position:absolute;width:320px;height:320px;border-radius:50%;background:radial-gradient(circle,rgba(255,217,120,.35),transparent 65%);top:calc(50% - 230px)}
+.tes-done-ring{position:relative;width:108px;height:108px;border-radius:50%;display:grid;place-items:center;border:5px solid #ffd978;box-shadow:0 0 30px rgba(255,217,120,.45);animation:tesRing .5s cubic-bezier(.3,1.5,.5,1)}
+.tes-done-n{font:900 40px/1 Nunito,system-ui,sans-serif;color:#fff}
+.tes-done h3{position:relative;margin:6px 0 0;font:900 22px/1.2 Nunito,system-ui,sans-serif;color:#ffe9a8}
+.tes-done p{position:relative;margin:0;font:700 14px/1.3 Nunito,system-ui,sans-serif;color:#c3cbe6}
+.tes-steps{position:relative;display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin-top:4px}
+.tes-steps span{padding:6px 10px;border-radius:999px;background:rgba(255,255,255,.07);font:800 12px/1 Nunito,system-ui,sans-serif;color:#8f99bf}
+.tes-steps span.ok{background:rgba(255,217,120,.16);color:#ffd978}
+.tes-steps span.now{border:1px solid rgba(255,217,120,.5);color:#fff}
+.tes-go{position:relative;margin-top:10px;min-width:200px;min-height:50px;border-radius:16px;border:0;background:linear-gradient(180deg,#ffe08a,#f0b43a);color:#3a2306;font:900 16px/1 Nunito,system-ui,sans-serif;box-shadow:0 4px 0 #a8711c;cursor:pointer}
+.tes-go:active{transform:translateY(3px);box-shadow:0 1px 0 #a8711c}
+.tes-sheet{position:absolute;inset:0;z-index:2700;display:flex;align-items:flex-end}
+.tes-sheet-back{position:absolute;inset:0;background:rgba(4,8,24,.55);opacity:0;transition:opacity .2s}
+.tes-sheet-card{position:relative;width:100%;max-height:82%;display:flex;flex-direction:column;border-radius:24px 24px 0 0;background:#111b45;border-top:1px solid rgba(255,217,120,.3);padding:12px 16px calc(env(safe-area-inset-bottom,0px) + 16px);transform:translateY(100%);transition:transform .24s ease;color:#f5ecd2}
+.tes-sheet.in .tes-sheet-back{opacity:1}
+.tes-sheet.in .tes-sheet-card{transform:none}
+.tes-sheet-h{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
+.tes-sheet-h b{font:900 18px/1.2 Nunito,system-ui,sans-serif;color:#ffe9a8}
+.tes-sheet-body{overflow:auto;-webkit-overflow-scrolling:touch}
+.tes-sheet-body h4{margin:14px 2px 6px;font:800 12px/1 Nunito,system-ui,sans-serif;color:#8f99bf;text-transform:uppercase;letter-spacing:.5px}
+.tes-it{position:relative;width:100%;display:flex;align-items:center;gap:12px;padding:12px;margin-bottom:8px;border-radius:16px;border:1px solid rgba(255,255,255,.08);background:rgba(255,255,255,.04);color:inherit;text-align:start;cursor:pointer}
+.tes-it.sel{border-color:#ffd978;background:rgba(255,217,120,.1)}
+.tes-it-ar{flex:0 0 74px;font:600 17px/1.3 "Amiri","Noto Naskh Arabic",serif;color:#fff1c4;text-align:center}
+.tes-it-tx{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.tes-it-tx b{font:800 15px/1.25 Nunito,system-ui,sans-serif}
+.tes-it-tx small{font:600 12px/1.3 Nunito,system-ui,sans-serif;color:#9aa5cc}
+.tes-it em{font:900 14px/1 Nunito,system-ui,sans-serif;font-style:normal;color:#ffd978;padding:6px 9px;border-radius:10px;background:rgba(255,217,120,.12)}
+.tes-del{width:28px;height:28px;border-radius:9px;display:grid;place-items:center;background:rgba(255,90,90,.15);color:#ff9a9a;font:800 18px/1 system-ui}
+.tes-add{display:grid;gap:8px;margin-top:14px;padding:12px;border-radius:16px;border:1px dashed rgba(255,217,120,.35)}
+.tes-add b{font:800 14px/1.2 Nunito,system-ui,sans-serif;color:#ffd978}
+.tes-add input,.tes-add select{min-height:44px;border-radius:12px;border:1px solid rgba(255,255,255,.16);background:#0a1236;color:#fff;padding:0 12px;font:700 15px/1 Nunito,system-ui,sans-serif}
+.tes-add label{display:flex;align-items:center;justify-content:space-between;gap:10px;font:700 13px/1.2 Nunito,system-ui,sans-serif;color:#c3cbe6}
+.tes-add button{min-height:46px;border:0;border-radius:14px;background:linear-gradient(180deg,#ffe08a,#f0b43a);color:#3a2306;font:900 15px/1 Nunito,system-ui,sans-serif;box-shadow:0 3px 0 #a8711c;cursor:pointer}
+.tes-only{margin:0 2px 10px;font:600 12px/1.4 Nunito,system-ui,sans-serif;color:#9aa5cc}
+.tes-skins{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.tes-sk{display:flex;flex-direction:column;align-items:center;gap:3px;padding:8px 4px 10px;border-radius:16px;border:2px solid rgba(255,255,255,.08);background:rgba(255,255,255,.04);color:inherit;cursor:pointer;min-width:0}
+.tes-sk[data-r="rare"]{border-color:rgba(255,160,60,.35)}
+.tes-sk[data-r="epic"]{border-color:rgba(176,120,255,.45)}
+.tes-sk[data-r="legendary"]{border-color:rgba(120,220,255,.5);background:linear-gradient(160deg,rgba(255,217,120,.1),rgba(140,120,255,.1))}
+.tes-sk.sel{border-color:#ffd978;box-shadow:0 0 0 2px rgba(255,217,120,.35) inset}
+.tes-sk .tes-art{width:100%;max-width:96px;height:auto}
+.tes-sk.locked .tes-art{opacity:.85}
+.tes-sk b{font:800 12px/1.2 Nunito,system-ui,sans-serif;text-align:center}
+.tes-rar{font:800 10px/1 Nunito,system-ui,sans-serif;color:#9aa5cc}
+.tes-rar[data-r="rare"]{color:#ffb060}.tes-rar[data-r="epic"]{color:#c9a2ff}.tes-rar[data-r="legendary"]{color:#8fe6ff}
+.tes-sk em{margin-top:3px;font:800 11px/1.2 Nunito,system-ui,sans-serif;font-style:normal;color:#c3cbe6;text-align:center}
+.tes-sk.sel em{color:#ffd978}
+.tes-price{display:inline-flex;align-items:center;gap:3px;padding:5px 9px;border-radius:10px;background:linear-gradient(180deg,#ffe08a,#f0b43a);color:#3a2306!important;font-weight:900!important;box-shadow:0 2px 0 #a8711c}
+.tes-price svg{width:13px;height:13px}
+.tes-entry{display:flex;align-items:center;gap:12px;width:100%;margin:12px 0;padding:12px 14px;border-radius:20px;border:1px solid rgba(255,217,120,.35);background:linear-gradient(135deg,#16245a,#0e1740);color:#f5ecd2;text-align:start;cursor:pointer;box-shadow:0 4px 0 rgba(0,0,0,.25)}
+.tes-entry-art{flex:0 0 66px;display:grid;place-items:center}
+.tes-entry-art .tes-art{width:66px;height:auto}
+.tes-entry-tx{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
+.tes-entry-tx b{font:900 16px/1.2 Nunito,system-ui,sans-serif;color:#ffe9a8}
+.tes-entry-tx small{font:700 12px/1.35 Nunito,system-ui,sans-serif;color:#b9c2e0}
+.tes-entry-go{font:900 26px/1 system-ui;color:#ffd978}
+[dir="rtl"] .tes-entry-go{transform:scaleX(-1)}
+#learnScroll>.tes-entry{width:auto;margin:10px 16px}
+@keyframes tesPop{0%{transform:scale(1)}45%{transform:scale(1.12)}100%{transform:scale(1)}}
+@keyframes tesFlash{0%{opacity:0;transform:scale(.8)}25%{opacity:1}100%{opacity:0;transform:scale(1.25)}}
+@keyframes tesIn{from{opacity:0}to{opacity:1}}
+@keyframes tesRing{from{transform:scale(.4);opacity:0}to{transform:scale(1);opacity:1}}
+@media (prefers-reduced-motion:reduce){.tes,.tes-sheet-card,.tes-sheet-back{transition:none}.tes-n.pop,.tes-flash.go,.tes-done,.tes-done-ring{animation:none}}
+.v5-reduce .tes,.v5-reduce .tes-sheet-card{transition:none}
+.v5-reduce .tes-n.pop,.v5-reduce .tes-flash.go,.v5-reduce .tes-done-ring{animation:none}

@@ -1,0 +1,57 @@
+/* Tesbih (tesbih-1): the counter, the after-prayer tesbihat steps, the place kept after a reload, no XP or Sparkles from
+   dhikr, prayer-bead looks (free wood, earn-only looks not sold, bought once) and the Market row. */
+const {chromium}=require('playwright'),http=require('node:http'),fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict');
+const root=path.resolve(__dirname,'..');
+const mime={'.html':'text/html','.js':'text/javascript','.json':'application/json','.webp':'image/webp','.png':'image/png','.css':'text/css','.svg':'image/svg+xml','.woff2':'font/woff2','.txt':'text/plain','.mp3':'audio/mpeg'};
+const server=http.createServer((req,res)=>{let p=path.join(root,decodeURIComponent(req.url.split('?')[0]));if(p.endsWith('/'))p+='index.html';
+ fs.readFile(p,(e,b)=>{if(e){res.writeHead(404);return res.end()}res.writeHead(200,{'content-type':mime[path.extname(p)]||'application/octet-stream'});res.end(b)})});
+(async()=>{
+ await new Promise(r=>server.listen(0,'127.0.0.1',r));const url='http://127.0.0.1:'+server.address().port+'/index.html';
+ let browser;try{browser=await chromium.launch({channel:'chrome',headless:true,args:['--no-sandbox','--disable-dev-shm-usage']})}catch(_){browser=await chromium.launch({headless:true,args:['--no-sandbox']})}
+ const ctx=await browser.newContext({viewport:{width:393,height:852},serviceWorkers:'block',isMobile:true,hasTouch:true});
+ await ctx.addInitScript(()=>{if(sessionStorage.getItem('qa-seeded'))return;sessionStorage.setItem('qa-seeded','1');localStorage.setItem('deen_app_language_v1','tr');localStorage.setItem('deen_v4_1_state',JSON.stringify({onboarded:true,energy:12,xp:3720,currency:200,history:[],profile:{name:'QA',companion:'cat'},settings:{language:'tr',onboardingLanguageConfirmed:true},completed:['U01-S01']}))});
+ const page=await ctx.newPage();const errors=[];page.on('pageerror',e=>errors.push(e.message));
+ await page.goto(url);await page.waitForFunction(()=>window.DEEN_MARKET&&window.DEEN_TESBIH,null,{timeout:90000});await page.waitForTimeout(2000);
+ const ev=(f,a)=>page.evaluate(f,a);
+ assert.equal(await ev(()=>DEEN_TESBIH.version),'tesbih-1');
+ const xp0=await ev(()=>[state.xp,state.currency]);
+ // Entry card on home opens the full screen.
+ assert.ok(await ev(()=>!!document.querySelector('.tes-entry-home')),'home entry card');
+ await ev(()=>document.querySelector('.tes-entry-home').click());await page.waitForTimeout(600);
+ assert.ok(await ev(()=>!!document.querySelector('.tes.in')),'screen opens');
+ // Tesbihat: 33 taps finish Subhanallah and show the step panel; taps there do not count.
+ for(let i=0;i<33;i++)await ev(()=>DEEN_TESBIH.count());
+ let st=await ev(()=>DEEN_TESBIH.state());assert.equal(st.n,33);assert.equal(st.step,0);
+ assert.ok(await ev(()=>!document.querySelector('.tes-done').hidden),'step panel shows');
+ await ev(()=>DEEN_TESBIH.count());assert.equal((await ev(()=>DEEN_TESBIH.state())).n,33,'no count behind the panel');
+ await page.click('.tes-go');await page.waitForTimeout(300);
+ st=await ev(()=>DEEN_TESBIH.state());assert.deepEqual([st.n,st.step],[0,1],'moves on to Elhamdulillah');
+ // Tapping the pad counts.
+ await page.click('.tes-pad');await page.click('.tes-pad');await page.waitForTimeout(300);
+ assert.equal((await ev(()=>DEEN_TESBIH.state())).n,2,'pad taps count');
+ // The place is kept after a reload.
+ await ev(()=>saveState());await page.reload();await page.waitForFunction(()=>window.DEEN_TESBIH,null,{timeout:90000});await page.waitForTimeout(1500);
+ st=await ev(()=>DEEN_TESBIH.state());assert.deepEqual([st.z,st.n,st.step],['tesbihat',2,1],'place kept after reload');
+ assert.equal(st.today,35,'private count of today');
+ // Dhikr never scores.
+ assert.deepEqual(await ev(()=>[state.xp,state.currency]),xp0,'no XP or Sparkles from dhikr');
+ // Looks: wood is free, earn-only looks cannot be bought, too few Sparkles is refused, a purchase pays once.
+ const sk=await ev(()=>DEEN_TESBIH.skins());assert.ok(sk.find(k=>k.id==='wood').owned);assert.equal(sk.length,12);
+ assert.ok((await ev(()=>DEEN_TESBIH.buy('gold'))).error,'earn-only look is not sold');
+ await ev(()=>{state.currency=50});assert.ok((await ev(()=>DEEN_TESBIH.buy('amber'))).error,'too few Sparkles');
+ await ev(()=>{state.currency=130});assert.ok((await ev(()=>DEEN_TESBIH.buy('amber'))).ok);
+ assert.equal(await ev(()=>state.currency),30);assert.equal((await ev(()=>DEEN_TESBIH.state())).skin,'amber');
+ assert.ok((await ev(()=>DEEN_TESBIH.buy('amber'))).error,'bought only once');
+ // The look never changes the counter.
+ assert.equal((await ev(()=>DEEN_TESBIH.state())).target,33);
+ // Market shows the row; tapping an owned look puts it on and opens the beads.
+ await ev(()=>{DEEN_TESBIH.close();DEEN_MARKET.open()});await page.waitForTimeout(1200);
+ assert.equal(await ev(()=>document.querySelectorAll('#marketScreen .mk-tes').length),12,'market row');
+ await ev(()=>document.querySelector('#marketScreen .mk-tes[data-tes="wood"]').click());await page.waitForTimeout(600);
+ assert.equal((await ev(()=>DEEN_TESBIH.state())).skin,'wood');assert.ok(await ev(()=>!!document.querySelector('.tes.in')));
+ // Custom dhikr.
+ await page.click('.tes-list');await page.waitForTimeout(500);await page.fill('#tesAddName','Hasbunallah');await page.selectOption('#tesAddCount','99');await page.click('.tes-add button');await page.waitForTimeout(400);
+ st=await ev(()=>DEEN_TESBIH.state());assert.deepEqual([st.target,st.n],[99,0],'custom dhikr');
+ assert.deepEqual(errors,[],'no page errors');
+ await browser.close();server.close();console.log('PASS: tesbih counter, tesbihat steps, kept place, no scoring, looks and Market row');
+})().catch(e=>{console.error(e);process.exit(1)});
