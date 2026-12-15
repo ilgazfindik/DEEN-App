@@ -376,12 +376,13 @@ function hex(h){const n=parseInt(h.slice(1),16);return[((n>>16)&255)/255,((n>>8)
   let b=row('tesbihat','تسبيحات',L.tesbihat,L.tesbihatD,99);
   for(const id of PRESETS.slice(1)){const z=Z[id];b+=row(id,z.ar.replace(/[ً-ٰٟ]/g,''),zName(id),zMean(id),z.t)}
   const cs=custom();if(cs.length){b+='<h4>'+esc(L.mine)+'</h4>'+cs.map(c=>row(c.id,'ذكر',c.name,'',c.target,true)).join('')}
-  b+='<form class="tes-add"><b>'+esc(L.add)+'</b><input id="tesAddName" maxlength="40" placeholder="'+esc(L.addName)+'" required><label>'+esc(L.addCount)+' <select id="tesAddCount"><option>33</option><option>99</option><option selected>100</option><option>1000</option></select></label><button type="submit">'+esc(L.save)+'</button></form>';
+  b+='<form class="tes-add"><b>'+esc(L.add)+'</b><input id="tesAddName" maxlength="40" placeholder="'+esc(L.addName)+'" required><label>'+esc(L.addCount)+' <input id="tesAddCount" type="number" inputmode="numeric" pattern="[0-9]*" min="1" max="9999" value="33" required></label><span class="tes-add-q">'+[33,99,100,500,1000].map(n=>'<button type="button" data-n="'+n+'">'+n+'</button>').join('')+'</span><button type="submit">'+esc(L.save)+'</button></form>';
   const s=mkSheet(L.list,b);
   s.addEventListener('click',e=>{const d=e.target.closest('[data-del]');if(d){e.stopPropagation();const m=meta();m.custom=custom().filter(c=>c.id!==d.dataset.del);if(m.z===d.dataset.del){m.z='tesbihat';m.n=0;m.step=0}save(true);openList();refresh();return}
    const z=e.target.closest('[data-z]');if(!z)return;const m=meta();if(m.z!==z.dataset.z){m.z=z.dataset.z;m.n=0;m.step=0;m.round=1;save(true)}closeSheet();refresh();try{DEEN_DS_HAPTIC.select()}catch(_){}});
+  s.querySelectorAll('.tes-add-q button').forEach(q=>q.addEventListener('click',()=>{const i=s.querySelector('#tesAddCount');i.value=q.dataset.n;s.querySelectorAll('.tes-add-q button').forEach(x=>x.classList.toggle('on',x===q))}));
   s.querySelector('.tes-add').addEventListener('submit',e=>{e.preventDefault();try{const f=document.activeElement;if(f&&f.blur)f.blur()}catch(_){}const name=String(s.querySelector('#tesAddName').value||'').trim().slice(0,40);if(!name)return;
-   const m=meta();m.custom=custom().slice(-19);const id='c'+Date.now().toString(36);m.custom.push({id,name,target:Number(s.querySelector('#tesAddCount').value)||100});m.z=id;m.n=0;m.round=1;save(true);closeSheet();refresh()})}
+   const m=meta();m.custom=custom().slice(-19);const id='c'+Date.now().toString(36);m.custom.push({id,name,target:Math.max(1,Math.min(9999,Math.round(Number(s.querySelector('#tesAddCount').value)||33)))});m.z=id;m.n=0;m.round=1;save(true);closeSheet();refresh()})}
  function skinCard(s,L){const m=meta(),own=owned(s.id),inUse=m.skin===s.id;
   const st=inUse?L.inUse:own?L.use:s.earn?earnLabel(s):s.p?'':L.free;
   return '<button type="button" class="tes-sk'+(inUse?' sel':'')+(own?'':' locked')+'" data-sk="'+s.id+'" data-r="'+s.r+'">'+art(s.id)+'<b>'+esc(L.names[s.id])+'</b><small class="tes-rar" data-r="'+s.r+'">'+esc(L.rar[s.r])+'</small>'+

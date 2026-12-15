@@ -57,8 +57,10 @@ const server=http.createServer((req,res)=>{let p=path.join(root,decodeURICompone
  await ev(()=>document.querySelector('#marketScreen .mk-tes[data-tes="wood"]').click());await page.waitForTimeout(600);
  assert.equal((await ev(()=>DEEN_TESBIH.state())).skin,'wood');assert.ok(await ev(()=>!!document.querySelector('.tes.in')));
  // Custom dhikr.
- await page.click('.tes-list');await page.waitForTimeout(500);await page.fill('#tesAddName','Hasbunallah');await page.selectOption('#tesAddCount','99');await page.click('.tes-add button');await page.waitForTimeout(400);
+ await page.click('.tes-list');await page.waitForTimeout(500);await page.fill('#tesAddName','Hasbunallah');await page.fill('#tesAddCount','99');await page.click('.tes-add button[type=submit]');await page.waitForTimeout(400);
  st=await ev(()=>DEEN_TESBIH.state());assert.deepEqual([st.target,st.n],[99,0],'custom dhikr');
+ await page.click('.tes-list');await page.waitForTimeout(500);await page.fill('#tesAddName','Lâ havle');await page.fill('#tesAddCount','250');await page.click('.tes-add button[type=submit]');await page.waitForTimeout(400);
+ assert.equal((await ev(()=>DEEN_TESBIH.state())).target,250,'own count typed in');
  // iOS leaves the page scrolled after the keyboard closes; the screen must snap back.
  await ev(()=>{const ph=document.getElementById('phone')||document.body;ph.style.overflow='auto';const sp=document.createElement('div');sp.id='tesSpacer';sp.style.height='2000px';ph.append(sp);ph.scrollTop=300;const i=document.createElement('input');document.querySelector('.tes').append(i);i.focus();i.blur();i.remove()});
  await page.waitForTimeout(1100);
