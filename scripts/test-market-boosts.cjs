@@ -16,7 +16,7 @@ const server=http.createServer((req,res)=>{let p=path.join(root,decodeURICompone
  await page.goto(url);await page.waitForFunction(()=>window.DEEN_MARKET&&window.DEEN_COMPANIONS,null,{timeout:90000});await page.waitForTimeout(2000);
  await page.evaluate(()=>DEEN_MARKET.open());await page.waitForTimeout(1200);
  const ev=(f,a)=>page.evaluate(f,a);
- assert.equal(await ev(()=>DEEN_MARKET.version),'market-4');
+ assert.equal(await ev(()=>DEEN_MARKET.version),'market-5');
  const show=await ev(()=>DEEN_MARKET.showcase());
  assert.equal(show.length,3,'three showcase pieces');
  for(const i of show){assert.ok(/^(bg|fr|ac)_/.test(i.id),'no outfit in the showcase: '+i.id);assert.ok(!i.reward,'no earn-only piece for sale');assert.ok(i.price<i.cost&&i.price>0,'showcase discount '+i.id)}
