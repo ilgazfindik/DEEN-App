@@ -438,7 +438,7 @@ function hex(h){const n=parseInt(h.slice(1),16);return[((n>>16)&255)/255,((n>>8)
   const wrap=g=>`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="192" height="192"><defs>${b.d}</defs>${g}</svg>`;
   const load=(g,k)=>{const im=new Image();im.onload=()=>{try{const c=document.createElement('canvas');c.width=c.height=192;c.getContext('2d').drawImage(im,0,0,192,192);o[k]=c}catch(_){}};im.src=svgUrl(wrap(g))};
   load(b.g.slice(0,i),'tex');load(b.g.slice(i),'light');return o}
- const reduced=()=>document.documentElement.classList.contains('v5-reduce')||matchMedia('(prefers-reduced-motion: reduce)').matches;
+ const RM=window.matchMedia?matchMedia('(prefers-reduced-motion: reduce)'):null;const reduced=()=>document.documentElement.classList.contains('v5-reduce')||!!(RM&&RM.matches);
  function drawBead(g,sk,x,y,r,rot){const o=sprite(sk.id);
   const sh=g.createRadialGradient(x+r*.15,y+r*.9,0,x+r*.15,y+r*.9,r*1.1);sh.addColorStop(0,'rgba(0,0,0,.35)');sh.addColorStop(1,'rgba(0,0,0,0)');g.fillStyle=sh;g.beginPath();g.ellipse(x+r*.15,y+r*.85,r*1.05,r*.5,0,0,7);g.fill();
   if(o.tex){g.save();g.translate(x,y);g.rotate(rot||0);g.drawImage(o.tex,-r,-r,r*2,r*2);g.restore()}else{g.fillStyle=sk.c[1];g.beginPath();g.arc(x,y,r,0,7);g.fill()}
@@ -451,11 +451,14 @@ function hex(h){const n=parseInt(h.slice(1),16);return[((n>>16)&255)/255,((n>>8)
  // ---- Views drawn on a canvas. onHit(strength) fires as a bead reaches its place (haptics follow it). ----
  // Full strand: the whole tesbih runs through the screen (top to bottom, or left to right). An arrow marks the
 // middle bead; a pull or a tap moves the strand one bead on, and the tick comes as the next bead reaches the arrow.
-function StrandView(cv,onHit,axis){const g=cv.getContext('2d'),V=axis==='v';let W,H,R,GAP,CX,CY,t=0,fl=0,o=0,v=0,T=0,last=0,drag=null,mv=null,pl=0;
+function StrandView(cv,onHit,axis){let g=cv.getContext('2d');const V=axis==='v';let W,H,R,GAP,CX,CY,t=0,fl=0,o=0,v=0,T=0,last=0,drag=null,mv=null,pl=0;
  function size(){W=cv.width;H=cv.height;CX=W/2;CY=V?H*.5:H*.4;R=V?Math.min(W*.06,H*.03):Math.min(W*.058,H*.046);GAP=2*R*1.22}
  size();
  const arrowTail=()=>V?{x:CX+R*1.3+6+R*1.9,y:CY}:{x:CX,y:CY+R*1.3+6+R*1.9};
- function arrow(){const d=Math.max(1,R*.06);g.save();g.fillStyle='#ffd978';g.strokeStyle='#7a4f10';g.lineWidth=d*1.4;g.lineJoin='round';
+ // The arrow has a blurred shadow; drawn once per size and then copied, since canvas blur is slow on iPhone.
+ let arC=null,arK='';
+ function arrow(){const k=W+'x'+H;if(arK!==k||!arC){arK=k;arC=document.createElement('canvas');arC.width=W;arC.height=H;const keep=g;g=arC.getContext('2d');arrowDraw();g=keep}g.drawImage(arC,0,0)}
+ function arrowDraw(){const d=Math.max(1,R*.06);g.save();g.fillStyle='#ffd978';g.strokeStyle='#7a4f10';g.lineWidth=d*1.4;g.lineJoin='round';
   const L=R*1.9,h=R*.62,w=R*.2;g.beginPath();
   if(V){const x0=CX+R*1.3+6;g.moveTo(x0,CY);g.lineTo(x0+h*1.2,CY-h);g.lineTo(x0+h*1.2,CY-w);g.lineTo(x0+L,CY-w);g.lineTo(x0+L,CY+w);g.lineTo(x0+h*1.2,CY+w);g.lineTo(x0+h*1.2,CY+h)}
   else{const y0=CY+R*1.3+6;g.moveTo(CX,y0);g.lineTo(CX-h,y0+h*1.2);g.lineTo(CX-w,y0+h*1.2);g.lineTo(CX-w,y0+L);g.lineTo(CX+w,y0+L);g.lineTo(CX+w,y0+h*1.2);g.lineTo(CX+h,y0+h*1.2)}
@@ -490,8 +493,7 @@ function StrandView(cv,onHit,axis){const g=cv.getContext('2d'),V=axis==='v';let 
    list.sort((p,q)=>p.sc-q.sc);
    for(const b of list){const pos=b.u*GAP,r=R*b.sc,wob=Math.sin(b.id*.9)*R*.04+idle;drawBead(g,sk,V?CX+wob:CX+pos,V?CY+pos:CY+wob,r,b.id*1.7+o*.6)}
    // soft fade at both ends so the strand runs on beyond the screen
-   g.save();g.globalCompositeOperation='destination-in';const gr=V?g.createLinearGradient(0,0,0,H):g.createLinearGradient(0,0,W,0);
-   gr.addColorStop(0,'rgba(0,0,0,0)');gr.addColorStop(.1,'rgba(0,0,0,1)');gr.addColorStop(.9,'rgba(0,0,0,1)');gr.addColorStop(1,'rgba(0,0,0,0)');g.fillStyle=gr;g.fillRect(0,0,W,H);g.restore();
+   // The soft fade at both ends is a CSS mask on the canvas (tesbih.css), not a full-canvas pass per frame.
    g.strokeStyle='rgba(255,217,120,.6)';g.lineWidth=Math.max(1.5,R*.07);g.beginPath();g.arc(CX,CY,R*1.3,0,7);g.stroke();
    arrow()}}}
 // Ring: the bead under the thumb moves first and the pull reaches the others a moment later.
@@ -518,29 +520,40 @@ function StrandView(cv,onHit,axis){const g=cv.getContext('2d'),V=axis==='v';let 
   if(!z)return '<div class="tes-zk"><div class="tes-ok big">'+esc(zName(c.id))+'</div></div>';
   return '<div class="tes-zk"><div class="tes-ar" lang="ar" dir="rtl">'+z.ar+'</div>'+(lg==='ar'?'':'<div class="tes-ok">'+esc(zName(c.id))+'</div><div class="tes-mn">'+esc(zMean(c.id))+'</div>')+'</div>'}
  function paint(){if(!el)return;const m=meta(),L=t(),c=counterHtml();
-  el.dataset.skin=m.skin;el.dataset.view=m.view;
-  el.querySelector('.tes-title').textContent=m.z==='tesbihat'?L.tesbihat:L.title;
-  el.querySelector('.tes-zkw').innerHTML=zkHtml();
-  el.querySelector('.tes-n').textContent=String(c.n);el.querySelector('.tes-t').textContent='/ '+c.target;
-  el.querySelector('.tes-seg').innerHTML=c.seg;el.querySelector('.tes-round').textContent=c.round;
-  el.querySelector('.tes-today').textContent=L.today(m.day.n);
+  setData('skin',m.skin);setData('view',m.view);
+  setText('.tes-title',m.z==='tesbihat'?L.tesbihat:L.title);
+  setHtml('.tes-zkw',zkHtml());
+  setText('.tes-n',String(c.n));setText('.tes-t','/ '+c.target);
+  setHtml('.tes-seg',c.seg);setText('.tes-round',c.round);
+  setText('.tes-today',L.today(m.day.n));
   el.querySelector('.tes-vib').setAttribute('aria-pressed',String(m.vib));el.querySelector('.tes-vib').classList.toggle('off',!m.vib);
-  el.querySelector('.tes-hint').textContent=m.view==='col'?L.pullV:m.view==='row'?L.pullH:L.tap;
+  setText('.tes-hint',m.view==='col'?L.pullV:m.view==='row'?L.pullH:L.tap);
   const pr=progress();const on=el.querySelector('.tes-prog-on');if(on)on.style.strokeDashoffset=String(276.5*(1-pr));
   paintBg(pr)}
+ // Rewriting unchanged markup costs a layout on every tap; only touch what changed.
+ function setText(sel,v){const n=el.querySelector(sel);if(n&&n.textContent!==v)n.textContent=v}
+ function setData(k,v){if(el&&el.dataset[k]!==v)el.dataset[k]=v}
+ function setHtml(sel,h){const n=el.querySelector(sel);if(n&&n._h!==h){n._h=h;n.innerHTML=h}}
 // Share of the current target done; the tesbihat counts its three steps together.
 function progress(){const m=meta(),c=cur();if(m.z==='tesbihat')return Math.min(1,(Math.min(m.step,2)*33+m.n)/99);return Math.min(1,m.n/Math.max(1,c.target))}
-let bgKey='';
-function paintBg(pr){if(!el)return;const m=meta(),box=el.querySelector('.tes-bg');if(!box)return;
- el.dataset.bg=m.bg;el.toggleAttribute('data-light',BG_LIGHT.has(m.bg));
- const W=el.clientWidth||390,H=el.clientHeight||760,key=m.bg+'|'+Math.round(pr*100)+'|'+W+'x'+H;if(key===bgKey)return;bgKey=key;
- box.innerHTML=m.bg==='plain'?'':sceneSvg(m.bg,W,H,pr,false)}
+let bgKey='',bgT=0,bgLast=0;
+// The scene is a large SVG; rebuilding it on every fast tap made the beads stutter on iPhone.
+// It now follows the count once the taps pause, or about every 3 s while they go on.
+function paintBg(pr,now){clearTimeout(bgT);if(!el)return;const t0=performance.now();
+ if(!now&&bgKey&&meta().bg!=='plain'&&bgKey.split('|')[0]===meta().bg){const wait=t0-bgLast>3000?120:380;bgT=setTimeout(()=>paintBg(progress(),true),wait);return}
+ bgLast=t0;paintBgNow(pr)}
+function paintBgNow(pr){if(!el)return;const m=meta(),box=el.querySelector('.tes-bg');if(!box)return;
+ if(el.dataset.bg!==m.bg)el.dataset.bg=m.bg;const lt=BG_LIGHT.has(m.bg);if(el.hasAttribute('data-light')!==lt)el.toggleAttribute('data-light',lt);
+ if(m.bg==='plain'){if(box._h){box._h='';box.innerHTML=''}bgKey='plain';return}
+ // Size comes from the last fit(); reading clientWidth here forced a layout on every tap.
+ if(!el._w){el._w=el.clientWidth||390;el._h=el.clientHeight||760}const W=el._w,H=el._h,key=m.bg+'|'+Math.round(pr*100)+'|'+W+'x'+H;if(key===bgKey)return;bgKey=key;
+ const h=m.bg==='plain'?'':sceneSvg(m.bg,W,H,pr,false);if(box._h!==h){box._h=h;box.innerHTML=h}}
  const blocked=()=>!!(el&&el.querySelector('.tes-done:not([hidden])'));
  // A count: the view drops a bead (unless the finger already pulled it) and the light tick comes when it lands.
  function count(o){
   const m=meta(),c=cur(),L=t();if(blocked())return;
   m.n++;m.day.n++;if(view){if(!(o&&o.dragged))view.pull()}
-  const nEl=el&&el.querySelector('.tes-n');if(nEl){nEl.classList.remove('pop');void nEl.offsetWidth;nEl.classList.add('pop')}
+  const nEl=el&&el.querySelector('.tes-n');if(nEl&&nEl.animate&&!reduced()){try{nEl.animate([{transform:'scale(1.14)'},{transform:'scale(1)'}],{duration:180,easing:'ease-out'})}catch(_){}}
   if(m.n>=c.target){
    if(m.z==='tesbihat'){hap(m.step>=2?'done':'round');m.n=c.target;paint();showDone();save(true);return}
    hap('round');m.n=0;m.round++;flash()}
@@ -607,13 +620,14 @@ function paintBg(pr){if(!el)return;const m=meta(),box=el.querySelector('.tes-bg'
  }
  function close(){if(!el)return;closeSheet();save(true);cancelAnimationFrame(raf);view=null;window.removeEventListener('resize',fit);try{el._unshift&&el._unshift()}catch(_){}const e=el;el=null;e.classList.remove('in');setTimeout(()=>e.remove(),reduced()?0:240);refreshEntries()}
  // The canvas follows the pad's size; the view runs only while the screen is open and visible.
- function fit(){if(!el||!view)return;const cv=el.querySelector('.tes-cv'),r=cv.getBoundingClientRect(),d=Math.min(2,window.devicePixelRatio||1);const w=Math.max(10,Math.round(r.width*d)),h=Math.max(10,Math.round(r.height*d));if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h;view.size();place();paintBg(progress())}}
+ function fit(){if(!el||!view)return;const cv=el.querySelector('.tes-cv'),r=cv.getBoundingClientRect(),d=Math.min(2,window.devicePixelRatio||1);const w=Math.max(10,Math.round(r.width*d)),h=Math.max(10,Math.round(r.height*d));const ew=el.clientWidth,eh=el.clientHeight;if(ew&&(ew!==el._w||eh!==el._h)){el._w=ew;el._h=eh;bgKey='';paintBg(progress(),true)}
+  if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h;view.size();place();paintBg(progress(),true)}}
  // The counter sits at the tail of the arrow (strand views) or in the middle of the ring.
 function place(){const c=el&&el.querySelector('.tes-cnt');if(!c||!view)return;const a=view.anchor&&view.anchor();
  const L=a?(a.axis==='v'?a.x+10:a.x)+'px':'',Tp=a?(a.axis==='v'?a.y:a.y+8)+'px':'';if(c.style.left!==L)c.style.left=L;if(c.style.top!==Tp)c.style.top=Tp}
 function makeView(){if(!el)return;const cv=el.querySelector('.tes-cv'),m=meta();const hit=s=>hap('tick');view=m.view==='ring'?RingView(cv,hit):StrandView(cv,hit,m.view==='row'?'h':'v');sprite(m.skin);fit();place();
   window.removeEventListener('resize',fit);window.addEventListener('resize',fit);cancelAnimationFrame(raf);lastT=performance.now();
-  const loop=now=>{if(!view||!el)return;const dt=Math.min(.033,(now-lastT)/1000);lastT=now;if(!document.hidden){fit();for(let k=0;k<3;k++)view.step(dt/3)}raf=requestAnimationFrame(loop)};raf=requestAnimationFrame(loop)}
+  let fitAt=0;const loop=now=>{if(!view||!el)return;const dt=Math.min(.033,(now-lastT)/1000);lastT=now;if(!document.hidden){if(now-fitAt>700){fitAt=now;fit()}for(let k=0;k<3;k++)view.step(dt/3)}raf=requestAnimationFrame(loop)};raf=requestAnimationFrame(loop)}
  function refresh(){if(el)paint();refreshEntries()}
  // ---- Sheets: dhikr list, looks ----
  let sheet=null;
