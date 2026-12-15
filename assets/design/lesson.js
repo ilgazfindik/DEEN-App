@@ -682,3 +682,65 @@
  },true);
  window.DEEN_A11Y_MODAL=Object.freeze({version:'a11y-modal-1',sync});
 })();
+
+/* "Bu soruda hata var": a small link under the answer feedback opens a sheet with reasons and an optional note.
+   Reports go to the Supabase table public.question_reports (insert-only for players); unsent reports wait in
+   localStorage and are retried. Question ids listed in public.retired_questions are taken out of play at start
+   (added to window.DEEN_RETIRED_IDS, which the lesson engine already skips), cached for offline use. */
+(()=>{
+ 'use strict';
+ if(window.DEEN_QREPORT)return;
+ const QKEY='deen_qreport_queue_v1',RKEY='deen_retired_remote_v1',SENT='deen_qreport_sent_v1';
+ const T={
+  tr:{link:'Bu soruda hata var',title:'Hatayı bildir',sub:'Ne yanlış? Kontrol edip düzelteceğiz.',r:{wrong_answer:'Doğru cevap yanlış',two_correct:'Birden fazla şık doğru',typo:'Yazım hatası',translation:'Çeviri hatası',other:'Başka bir sorun'},note:'Not (isteğe bağlı)',send:'Gönder',cancel:'Vazgeç',thanks:'Teşekkürler, bildirimin alındı.',already:'Bu soruyu zaten bildirdin.'},
+  en:{link:'Report a problem',title:'Report a problem',sub:'What is wrong? We will check and fix it.',r:{wrong_answer:'The answer is wrong',two_correct:'More than one option is right',typo:'Typo',translation:'Translation error',other:'Something else'},note:'Note (optional)',send:'Send',cancel:'Cancel',thanks:'Thank you, your report was received.',already:'You already reported this question.'},
+  de:{link:'Fehler melden',title:'Fehler melden',sub:'Was stimmt nicht? Wir prüfen und korrigieren es.',r:{wrong_answer:'Die Antwort ist falsch',two_correct:'Mehr als eine Option ist richtig',typo:'Tippfehler',translation:'Übersetzungsfehler',other:'Etwas anderes'},note:'Notiz (optional)',send:'Senden',cancel:'Abbrechen',thanks:'Danke, deine Meldung ist angekommen.',already:'Du hast diese Frage schon gemeldet.'},
+  fr:{link:'Signaler une erreur',title:'Signaler une erreur',sub:'Qu’est-ce qui ne va pas ? Nous allons vérifier et corriger.',r:{wrong_answer:'La réponse est fausse',two_correct:'Plusieurs options sont justes',typo:'Faute de frappe',translation:'Erreur de traduction',other:'Autre chose'},note:'Note (facultatif)',send:'Envoyer',cancel:'Annuler',thanks:'Merci, ton signalement a été reçu.',already:'Tu as déjà signalé cette question.'},
+  ar:{link:'الإبلاغ عن خطأ',title:'الإبلاغ عن خطأ',sub:'ما الخطأ؟ سنراجعه ونصحّحه.',r:{wrong_answer:'الإجابة الصحيحة خاطئة',two_correct:'أكثر من خيار صحيح',typo:'خطأ إملائي',translation:'خطأ في الترجمة',other:'مشكلة أخرى'},note:'ملاحظة (اختيارية)',send:'إرسال',cancel:'إلغاء',thanks:'شكرًا، تم استلام بلاغك.',already:'سبق أن أبلغت عن هذا السؤال.'}
+ };
+ const lang=()=>{const l=String(document.documentElement.lang||'tr').slice(0,2).toLowerCase();return T[l]?l:'tr'};
+ const t=()=>T[lang()];
+ const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ const read=(k,d)=>{try{const v=JSON.parse(localStorage.getItem(k));return v==null?d:v}catch(_){return d}};
+ const write=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(_){}};
+ const say=m=>{try{if(typeof toast==='function')return toast(m)}catch(_){}};
+ const curQ=()=>{try{return session?.questions?.[session?.index]||null}catch(_){return null}};
+ const build=()=>{try{return String(window.DEEN_BUILD||document.documentElement.dataset.build||'').slice(0,40)}catch(_){return ''}};
+ let client=null;
+ async function sb(){if(client)return client;const g=window.DEEN_AUTH_GATE;if(!g||!g.configured||!g.configured())return null;try{client=await g.sdk()}catch(_){client=null}return client}
+ async function flush(){const q=read(QKEY,[]);if(!q.length||!navigator.onLine)return;const c=await sb();if(!c)return;
+  const left=[];for(const r of q){try{const {error}=await c.from('question_reports').insert(r);if(error&&!/violates|check constraint/i.test(error.message||''))left.push(r)}catch(_){left.push(r)}}
+  write(QKEY,left.slice(-50))}
+ async function report(qid,reason,note,text){
+  const sent=read(SENT,[]);if(sent.includes(qid))return {already:true};
+  const row={question_id:String(qid).slice(0,80),reason,note:note?String(note).slice(0,500):null,question_text:text?String(text).slice(0,600):null,lang:lang(),app_build:build()||null};
+  const q=read(QKEY,[]);q.push(row);write(QKEY,q.slice(-50));write(SENT,sent.concat(qid).slice(-500));
+  flush();return {ok:true}}
+ function applyRetired(ids){const set=window.DEEN_RETIRED_IDS;if(!set||!ids)return;ids.forEach(id=>{if(typeof id==='string')set.add(id)})}
+ async function loadRetired(){applyRetired(read(RKEY,[]));const c=await sb();if(!c)return;
+  try{const {data,error}=await c.from('retired_questions').select('question_id').limit(5000);if(!error&&Array.isArray(data)){const ids=data.map(r=>r.question_id);write(RKEY,ids);applyRetired(ids)}}catch(_){}}
+
+ function openSheet(){
+  const q=curQ();if(!q||!q.id)return;const L=t();
+  if(read(SENT,[]).includes(q.id)){say(L.already);return}
+  document.querySelector('.qr-sheet')?.remove();
+  const s=document.createElement('div');s.className='qr-sheet';s.setAttribute('role','dialog');s.setAttribute('aria-modal','true');s.setAttribute('aria-label',L.title);
+  s.innerHTML='<div class="qr-back"></div><form class="qr-card"><h3>'+esc(L.title)+'</h3><p>'+esc(L.sub)+'</p><div class="qr-reasons">'+
+   Object.entries(L.r).map(([k,v],i)=>'<label class="qr-r"><input type="radio" name="qr" value="'+k+'"'+(i===0?' checked':'')+'><span>'+esc(v)+'</span></label>').join('')+
+   '</div><textarea class="qr-note" maxlength="500" rows="2" placeholder="'+esc(L.note)+'"></textarea><div class="qr-btns"><button type="button" class="qr-cancel">'+esc(L.cancel)+'</button><button type="submit" class="qr-send">'+esc(L.send)+'</button></div></form>';
+  document.body.append(s);
+  const close=()=>{document.activeElement?.blur?.();s.remove()};
+  s.querySelector('.qr-back').onclick=close;s.querySelector('.qr-cancel').onclick=close;
+  s.querySelector('form').onsubmit=async e=>{e.preventDefault();const reason=s.querySelector('input[name=qr]:checked')?.value||'other';
+   const r=await report(q.id,reason,s.querySelector('.qr-note').value.trim(),q.question_tr||q.question||'');close();say(r.already?L.already:L.thanks);
+   document.querySelectorAll('#feedback .qr-link').forEach(b=>{b.disabled=true})};
+ }
+ function addLink(){const fb=document.getElementById('feedback');if(!fb||!fb.classList.contains('show'))return;const q=curQ();if(!q||!q.id)return;
+  let b=fb.querySelector('.qr-link');if(!b){b=document.createElement('button');b.type='button';b.className='qr-link';b.addEventListener('click',e=>{e.stopPropagation();openSheet()});fb.querySelector('#continueBtn')?.after(b)}
+  b.textContent='⚑ '+t().link;b.disabled=read(SENT,[]).includes(q.id)}
+ function watch(){const fb=document.getElementById('feedback');if(!fb){setTimeout(watch,800);return}
+  new MutationObserver(()=>addLink()).observe(fb,{attributes:true,attributeFilter:['class']});addLink()}
+ window.addEventListener('online',flush);
+ setTimeout(()=>{loadRetired();flush();watch()},1500);
+ window.DEEN_QREPORT=Object.freeze({open:openSheet,report,flush,queue:()=>read(QKEY,[]),loadRetired,_T:T});
+})();

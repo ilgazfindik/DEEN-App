@@ -246,3 +246,20 @@ html body #v5Sheet.deen-intro-dialog .deen-stage-intro.ds-unit-intro .deen-intro
 @keyframes dsUiRise{from{opacity:0;transform:translateY(8px) scale(.94)}to{opacity:1;transform:none}}
 /* True/false statement uses the app font like every other question (legacy 0170 forced Georgia) */
 html body #lesson .question-frame.deen-premium-boolean .deen-character-question-text:not(#a){font-family:var(--ds-font)!important;letter-spacing:0!important}
+
+/* Question problem report */
+#feedback .qr-link{display:block;margin:8px auto 0;padding:6px 10px;border:0;background:none;color:inherit;opacity:.72;font:700 12.5px/1.2 Nunito,system-ui,sans-serif;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+#feedback .qr-link:disabled{opacity:.35;text-decoration:none}
+.qr-sheet{position:fixed;inset:0;z-index:9000;display:flex;align-items:flex-end;justify-content:center}
+.qr-back{position:absolute;inset:0;background:rgba(5,9,25,.55)}
+.qr-card{position:relative;width:min(100%,460px);margin:0;padding:18px 18px calc(18px + env(safe-area-inset-bottom));border-radius:22px 22px 0 0;background:#141c3a;color:#f3ecd6;box-shadow:0 -10px 30px rgba(0,0,0,.35);font-family:Nunito,system-ui,sans-serif}
+.qr-card h3{margin:0 0 4px;font-size:18px;color:#ffd978}
+.qr-card p{margin:0 0 12px;font-size:13px;opacity:.8}
+.qr-reasons{display:grid;gap:8px}
+.qr-r{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:12px;background:rgba(255,255,255,.06);font-weight:700;font-size:14px;cursor:pointer}
+.qr-r input{accent-color:#e6b84a;width:18px;height:18px}
+.qr-note{width:100%;box-sizing:border-box;margin-top:10px;padding:10px 12px;border-radius:12px;border:1px solid rgba(255,217,120,.3);background:rgba(0,0,0,.25);color:inherit;font:600 16px/1.3 Nunito,system-ui,sans-serif;resize:none}
+.qr-btns{display:flex;gap:10px;margin-top:12px}
+.qr-btns button{flex:1;padding:12px;border-radius:14px;border:0;font:800 15px/1 Nunito,system-ui,sans-serif;cursor:pointer}
+.qr-cancel{background:rgba(255,255,255,.1);color:inherit}
+.qr-send{background:#e6b84a;color:#2a1a00}
