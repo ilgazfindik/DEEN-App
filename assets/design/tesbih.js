@@ -468,7 +468,8 @@ function StrandView(cv,onHit,axis){let g=cv.getContext('2d');const V=axis==='v';
  return{size,
   anchor(){const a=arrowTail(),d=Math.min(2,window.devicePixelRatio||1);return{x:a.x/d,y:a.y/d,axis}},
   pull(){T+=1},
-  canDrag:()=>true,
+  // Counting is by tap only; pulling the strand with a finger is turned off.
+  canDrag:()=>false,
   dragStart(x,y){mv=null;drag={p0:V?y:x,o0:o,moved:false,lp:V?y:x,lt:performance.now(),vel:0};v=0},
   dragMove(x,y){if(!drag)return;const p=V?y:x,now=performance.now(),dt=Math.max(1,now-drag.lt);drag.vel=.7*drag.vel+.3*((p-drag.lp)/GAP)/(dt/1000);drag.lp=p;drag.lt=now;
    if(Math.abs(p-drag.p0)>8)drag.moved=true;o=Math.max(T-.35,drag.o0+(p-drag.p0)/GAP)},
@@ -531,7 +532,7 @@ function StrandView(cv,onHit,axis){let g=cv.getContext('2d');const V=axis==='v';
   setHtml('.tes-seg',c.seg);setText('.tes-round',c.round);
   setText('.tes-today',L.today(m.day.n));
   el.querySelector('.tes-vib').setAttribute('aria-pressed',String(m.vib));el.querySelector('.tes-vib').classList.toggle('off',!m.vib);
-  setText('.tes-hint',m.view==='col'?L.pullV:m.view==='row'?L.pullH:L.tap);
+  setText('.tes-hint',L.tap);
   const pr=progress();const on=el.querySelector('.tes-prog-on');if(on)on.style.strokeDashoffset=String(276.5*(1-pr));
   paintBg(pr)}
  // Rewriting unchanged markup costs a layout on every tap; only touch what changed.

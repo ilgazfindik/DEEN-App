@@ -49,10 +49,10 @@ const server=http.createServer((req,res)=>{let p=path.join(root,decodeURICompone
  assert.equal(await ev(()=>document.querySelector('.tes').dataset.view),'row','view switches');assert.equal((await ev(()=>DEEN_TESBIH.state())).n,n0,'count kept');
  await page.click('.tes-view');await page.waitForTimeout(500);assert.equal(await ev(()=>document.querySelector('.tes').dataset.view),'ring');
  await page.click('.tes-view');await page.waitForTimeout(500);assert.equal(await ev(()=>document.querySelector('.tes').dataset.view),'col','default vertical strand');
- // Dragging the vertical strand counts the beads that cross the arrow.
+ // Counting is by tap only: a swipe down the strand counts once, like a tap.
  {const n1=(await ev(()=>DEEN_TESBIH.state())).n;const bx=await page.locator('.tes-pad').boundingBox();
-  await page.mouse.move(bx.x+bx.width/2,bx.y+bx.height*.3);await page.mouse.down();await page.mouse.move(bx.x+bx.width/2,bx.y+bx.height*.3+90,{steps:8});await page.mouse.up();await page.waitForTimeout(700);
-  assert.ok((await ev(()=>DEEN_TESBIH.state())).n>n1,'drag counts')}
+  await page.mouse.move(bx.x+bx.width/2,bx.y+bx.height*.3);await page.mouse.down();await page.mouse.move(bx.x+bx.width/2,bx.y+bx.height*.3+200,{steps:8});await page.mouse.up();await page.waitForTimeout(700);
+  assert.equal((await ev(()=>DEEN_TESBIH.state())).n,n1+1,'a swipe counts one bead, no pulling')}
  // Backgrounds: three free, the rest cost Sparkles; picking one paints the scene.
  {const bg=await ev(()=>DEEN_TESBIH.bgs());assert.equal(bg.length,31,'30 scenes + plain');assert.deepEqual(bg.filter(b=>b.free).map(b=>b.id).sort(),['bahce','hilal','plain','safak']);
   assert.ok((await ev(()=>DEEN_TESBIH.useBg('bahce'))).ok!==false);await page.waitForTimeout(400);
