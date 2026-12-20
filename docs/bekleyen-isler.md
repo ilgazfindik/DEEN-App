@@ -45,3 +45,12 @@ Kalanlar:
 
 ## Arka plan müziği
 - "Morning in the Valley" (`assets/audio/music-loop.m4a` / `.mp3`) çalıyor; lisans konusu kullanıcı tarafından halledildi. Değiştirmek için iki dosyayı ve `assets/design/sound.js` içindeki `LOOP_LEN` değerini güncellemek yeterli.
+
+## Satış kapalı (Bağ-Kur netleşene kadar)
+- `assets/design/subscribe.js` içinde `SALES=false`: Premium ekranı "Yakında" gösterir, fiyat ve satın alma düğmesi yok; "Gelince haber ver" Supabase `premium_interest` tablosuna yazar.
+- Satış kapalıyken her gün ilk 3 mini ders enerji harcamaz (`FREE_PER_DAY`).
+- Satışı açmak: `SALES=true` yap. Test cihazında gerçek satış ekranını görmek için localStorage `deen_sales_preview` = `1`.
+- Mali müşavire sorulacaklar: GVK 20/B mobil uygulama istisnası Bağ-Kur'u tetikliyor mu, genç girişimci desteği, mevcut sigortalılık durumu.
+
+## Yeni sorular (yarım kaldı)
+- 9 ünitede ajanların yazdığı sorular çalışma dalında (commit d834e244), içerik kontrolü yapılmadı, `build.py` çalıştırılmadı; oyunda yok.

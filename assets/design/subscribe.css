@@ -79,3 +79,8 @@ header.app-header .stats .sub-crown.on{background:linear-gradient(180deg,#ffe28a
 .deen-premium .dsp-id-text h1::after{content:var(--sub-prem-label,"Premium");display:inline-block;margin-inline-start:8px;vertical-align:4px;font:800 11px/1 Nunito,system-ui,sans-serif;letter-spacing:.04em;color:#3a2805;background:linear-gradient(135deg,#fbe5ae,#d9a94a);border-radius:7px;padding:4px 7px}
 .deen-premium .dsp-avatar-slot{box-shadow:0 0 0 3px #f2cf84,0 0 14px rgba(242,207,132,.45)}
 .deen-premium .dsp-avatar::before{content:"";position:absolute;z-index:2;left:50%;top:-14px;width:30px;height:30px;margin-left:-15px;transform:rotate(-10deg);background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M3.5 8.5 8 12l4-6.5 4 6.5 4.5-3.5-1.8 9.5H5.3L3.5 8.5Z' fill='%23f2cf84' stroke='%238a5d12' stroke-width='.8'/%3E%3Crect x='5.3' y='19' width='13.4' height='2.2' rx='1.1' fill='%23f2cf84'/%3E%3C/svg%3E") center/contain no-repeat;filter:drop-shadow(0 2px 3px rgba(0,0,0,.4))}
+
+/* Sales off: "coming soon" sheet */
+.sub-soon-badge{display:inline-block;margin:6px auto 2px;padding:4px 12px;border-radius:99px;background:linear-gradient(180deg,#ffe08a,#e6b84a);color:#3a2500;font-weight:900;font-size:12px;letter-spacing:.08em}
+.sub-soon-note{line-height:1.45}
+.sub-soon-done{margin:12px 0 4px;text-align:center;font-weight:800;color:#7fe0a6}

@@ -542,35 +542,35 @@
    quests:'Günlük görevler',q:{l1:'1 ders bitir',pf:'Bir dersi hatasız bitir',l3:'3 ders bitir'},claim:'AL',claimed:'Alındı',
    cal:'7 günlük takvim',calDay:n=>n+'. gün',calToday:'Bugünün ödülü hazır',calDone:'Yarın yine gel',calNote:'Bir gün kaçırırsan takvim sıfırlanmaz, kaldığın yerden devam eder.',
    slots:'Sandık yuvaları',slotLeft:n=>n+' ders kaldı',slotOpen:'AÇ!',slotEmpty:'Görevle dolar',slotFull:'Yuvalar dolu; bu sandık Pırıltı olarak verildi.',slotAdded:'Sandık yuvana eklendi.',
-   prem:'Premium rafı',premChest:'Aylık Nadir sandık',premOff:'Vitrinde ek %10',premFrame:'Premium çerçevesi',premGo:'Premium’a geç',premTaken:'Bu ayın sandığını aldın',
+   prem:'Premium rafı',premChest:'Aylık Nadir sandık',premOff:'Vitrinde ek %10',premFrame:'Premium çerçevesi',premGo:'Premium’a geç',premSoon:'Premium yakında',premTaken:'Bu ayın sandığını aldın',
    rwSp:n=>'+'+n+' Pırıltı',rwFreeze:'Seri koruması',rwXp:n=>n+' dk Çift XP',rwChest:r=>({common:'Sıradan',rare:'Ender',epic:'Nadir',legendary:'Efsanevi'}[r])+' sandık'},
   en:{pack:'Weekly Pack',packD:'Rare chest, 1 streak freeze and '+PACK_XP_MIN+' min of double XP',packVal:n=>'Worth '+n+' Sparkles',packOnce:'Once a week',packGot:'You got this week’s pack',packGo:'Pack opened!',
    earnT:'Today’s earnings',earnLeft:n=>n>0?'You can earn '+n+' more Sparkles':'You collected all of today’s lesson Sparkles',noSp:'Not enough Sparkles. Finish a lesson to earn some.',goLesson:'Go to lesson',
    quests:'Daily quests',q:{l1:'Finish 1 lesson',pf:'Finish a lesson with no mistakes',l3:'Finish 3 lessons'},claim:'CLAIM',claimed:'Claimed',
    cal:'7-day calendar',calDay:n=>'Day '+n,calToday:'Today’s reward is ready',calDone:'Come back tomorrow',calNote:'Miss a day and the calendar doesn’t reset; you carry on where you left off.',
    slots:'Chest slots',slotLeft:n=>n+(n===1?' lesson left':' lessons left'),slotOpen:'OPEN!',slotEmpty:'Filled by quests',slotFull:'Slots are full; this chest was given as Sparkles.',slotAdded:'Added to your chest slots.',
-   prem:'Premium shelf',premChest:'Monthly Epic chest',premOff:'Extra 10% in the showcase',premFrame:'Premium frame',premGo:'Go Premium',premTaken:'You took this month’s chest',
+   prem:'Premium shelf',premChest:'Monthly Epic chest',premOff:'Extra 10% in the showcase',premFrame:'Premium frame',premGo:'Go Premium',premSoon:'Premium coming soon',premTaken:'You took this month’s chest',
    rwSp:n=>'+'+n+' Sparkles',rwFreeze:'Streak freeze',rwXp:n=>n+' min double XP',rwChest:r=>({common:'Common',rare:'Rare',epic:'Epic',legendary:'Legendary'}[r])+' chest'},
   de:{pack:'Wochenpaket',packD:'Seltene Truhe, 1 Serienschutz und '+PACK_XP_MIN+' Min. Doppel-XP',packVal:n=>n+' Funkeln wert',packOnce:'Einmal pro Woche',packGot:'Du hast das Paket dieser Woche',packGo:'Paket geöffnet!',
    earnT:'Heutige Funkeln',earnLeft:n=>n>0?'Du kannst noch '+n+' Funkeln verdienen':'Du hast alle Lektions-Funkeln von heute',noSp:'Nicht genug Funkeln. Schließe eine Lektion ab.',goLesson:'Zur Lektion',
    quests:'Tagesaufgaben',q:{l1:'1 Lektion abschließen',pf:'Eine Lektion fehlerfrei abschließen',l3:'3 Lektionen abschließen'},claim:'HOLEN',claimed:'Abgeholt',
    cal:'7-Tage-Kalender',calDay:n=>'Tag '+n,calToday:'Die Belohnung von heute ist bereit',calDone:'Komm morgen wieder',calNote:'Verpasst du einen Tag, beginnt der Kalender nicht von vorn.',
    slots:'Truhenplätze',slotLeft:n=>'Noch '+n+(n===1?' Lektion':' Lektionen'),slotOpen:'ÖFFNEN!',slotEmpty:'Füllt sich durch Aufgaben',slotFull:'Alle Plätze belegt; die Truhe wurde als Funkeln gegeben.',slotAdded:'Zu deinen Truhenplätzen hinzugefügt.',
-   prem:'Premium-Regal',premChest:'Monatliche epische Truhe',premOff:'Extra 10 % in der Auslage',premFrame:'Premium-Rahmen',premGo:'Premium holen',premTaken:'Truhe dieses Monats abgeholt',
+   prem:'Premium-Regal',premChest:'Monatliche epische Truhe',premOff:'Extra 10 % in der Auslage',premFrame:'Premium-Rahmen',premGo:'Premium holen',premSoon:'Premium kommt bald',premTaken:'Truhe dieses Monats abgeholt',
    rwSp:n=>'+'+n+' Funkeln',rwFreeze:'Serienschutz',rwXp:n=>n+' Min. Doppel-XP',rwChest:r=>({common:'Gewöhnliche',rare:'Seltene',epic:'Epische',legendary:'Legendäre'}[r])+' Truhe'},
   fr:{pack:'Pack de la semaine',packD:'Coffre rare, 1 protection de série et '+PACK_XP_MIN+' min d’XP double',packVal:n=>'Vaut '+n+' Éclats',packOnce:'Une fois par semaine',packGot:'Tu as pris le pack de la semaine',packGo:'Pack ouvert !',
    earnT:'Gains du jour',earnLeft:n=>n>0?'Tu peux encore gagner '+n+' Éclats':'Tu as tous les Éclats de leçon du jour',noSp:'Pas assez d’Éclats. Termine une leçon pour en gagner.',goLesson:'Aller à la leçon',
    quests:'Quêtes du jour',q:{l1:'Termine 1 leçon',pf:'Termine une leçon sans faute',l3:'Termine 3 leçons'},claim:'PRENDRE',claimed:'Pris',
    cal:'Calendrier de 7 jours',calDay:n=>'Jour '+n,calToday:'La récompense du jour est prête',calDone:'Reviens demain',calNote:'Un jour manqué ne remet pas le calendrier à zéro.',
    slots:'Emplacements de coffre',slotLeft:n=>'Encore '+n+(n===1?' leçon':' leçons'),slotOpen:'OUVRIR !',slotEmpty:'Rempli par les quêtes',slotFull:'Emplacements pleins ; ce coffre est donné en Éclats.',slotAdded:'Ajouté à tes emplacements.',
-   prem:'Rayon Premium',premChest:'Coffre épique du mois',premOff:'−10 % de plus en vitrine',premFrame:'Cadre Premium',premGo:'Passer à Premium',premTaken:'Coffre du mois déjà pris',
+   prem:'Rayon Premium',premChest:'Coffre épique du mois',premOff:'−10 % de plus en vitrine',premFrame:'Cadre Premium',premGo:'Passer à Premium',premSoon:'Premium bientôt',premTaken:'Coffre du mois déjà pris',
    rwSp:n=>'+'+n+' Éclats',rwFreeze:'Protection de série',rwXp:n=>n+' min d’XP double',rwChest:r=>'Coffre '+({common:'commun',rare:'rare',epic:'épique',legendary:'légendaire'}[r])},
   ar:{pack:'حزمة الأسبوع',packD:'صندوق نادر وحماية سلسلة و'+PACK_XP_MIN+' دقيقة نقاط مضاعفة',packVal:n=>'بقيمة '+n+' لمعة',packOnce:'مرة في الأسبوع',packGot:'حصلت على حزمة هذا الأسبوع',packGo:'فُتحت الحزمة!',
    earnT:'مكاسب اليوم',earnLeft:n=>n>0?'يمكنك كسب '+n+' لمعة أخرى':'جمعت كل لمعات دروس اليوم',noSp:'لمعاتك لا تكفي. أنهِ درسًا لتكسب.',goLesson:'إلى الدرس',
    quests:'مهام اليوم',q:{l1:'أنهِ درسًا واحدًا',pf:'أنهِ درسًا بلا أخطاء',l3:'أنهِ 3 دروس'},claim:'خذ',claimed:'أُخذت',
    cal:'تقويم 7 أيام',calDay:n=>'اليوم '+n,calToday:'مكافأة اليوم جاهزة',calDone:'عُد غدًا',calNote:'إذا فاتك يوم لا يبدأ التقويم من جديد.',
    slots:'خانات الصناديق',slotLeft:n=>'بقي '+n+' درس',slotOpen:'افتح!',slotEmpty:'تمتلئ بالمهام',slotFull:'الخانات ممتلئة؛ أُعطي الصندوق لمعات.',slotAdded:'أُضيف إلى خاناتك.',
-   prem:'رف بريميوم',premChest:'صندوق ملحمي شهري',premOff:'خصم إضافي 10٪ في الواجهة',premFrame:'إطار بريميوم',premGo:'اشترك في بريميوم',premTaken:'أخذت صندوق هذا الشهر',
+   prem:'رف بريميوم',premChest:'صندوق ملحمي شهري',premOff:'خصم إضافي 10٪ في الواجهة',premFrame:'إطار بريميوم',premGo:'اشترك في بريميوم',premSoon:'بريميوم قريبًا',premTaken:'أخذت صندوق هذا الشهر',
    rwSp:n=>'+'+n+' لمعة',rwFreeze:'حماية السلسلة',rwXp:n=>n+' دقيقة نقاط مضاعفة',rwChest:r=>'صندوق '+({common:'عادي',rare:'نادر',epic:'ملحمي',legendary:'أسطوري'}[r])}
  };
  const y=()=>Y[lang()]||Y.tr;
@@ -661,7 +661,7 @@
    '<button type="button" class="mk-prem-c" data-prem="chest"'+(on&&!taken?'':' disabled')+'>'+chestImg('epic')+'<span>'+esc(L.premChest)+'</span>'+(on?'<em>'+esc(taken?L.premTaken:L.claim)+'</em>':'')+'</button>'+
    '<div class="mk-prem-c"><b class="mk-prem-pct">%10</b><span>'+esc(L.premOff)+'</span></div>'+
    '<div class="mk-prem-c"><span class="mk-cos mk-cos-fr"><span class="mk-cos-ring" style="box-shadow:0 0 0 3px #fff1b8,0 0 0 6px #e0981f,0 0 20px rgba(255,200,80,.75)"><img src="assets/companions/'+curAnimal()+'/'+curAnimal()+'_avatar.png" alt="" loading="lazy" decoding="async"></span></span><span>'+esc(L.premFrame)+'</span></div></div>'+
-   (on?'':'<button type="button" class="mk-prem-go" data-prem="go">👑 '+esc(L.premGo)+'</button>')+'</div></section>';
+   (on?'':'<button type="button" class="mk-prem-go" data-prem="go">👑 '+esc((window.DEEN_SUBSCRIBE&&DEEN_SUBSCRIBE.salesOn&&!DEEN_SUBSCRIBE.salesOn())?L.premSoon:L.premGo)+'</button>')+'</div></section>';
  }
 
  // ---- Screen, tab and events ----

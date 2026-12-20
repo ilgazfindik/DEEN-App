@@ -72,7 +72,8 @@ const DAY=86400000,T0=new Date('2026-06-15T09:00:00+03:00').getTime();
  // 3) No energy: the energy sheet opens, and its Premium button opens the Premium offer.
  ctx=await newCtx({...fresh,energy:0,lastEnergyAt:T0});
  p=await open(ctx,T0);
- await p.evaluate(()=>{state.energy=0;state.lastEnergyAt=Date.now();try{saveState()}catch(_){}startStage(STAGES[0].id)});await p.waitForTimeout(1200);
+ // The day's free lessons (sales off) are used up first, so the energy limit applies.
+ await p.evaluate(()=>{const d=new Date();localStorage.setItem('deen_free_lessons_v1',JSON.stringify({day:d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate(),n:99}));state.energy=0;state.lastEnergyAt=Date.now();try{saveState()}catch(_){}startStage(STAGES[0].id)});await p.waitForTimeout(1200);
  const sheet=await p.evaluate(()=>({energyOpen:document.getElementById('energyModal')?.classList.contains('show')||false,lesson:document.getElementById('lesson')?.classList.contains('active')||false}));
  assert.equal(sheet.energyOpen,true,'with no energy the energy sheet opens');assert.equal(sheet.lesson,false,'and the lesson does not start');
  await p.locator('#energyModal [data-act="prem"]').click();await p.waitForTimeout(1000);
