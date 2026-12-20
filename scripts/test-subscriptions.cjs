@@ -16,7 +16,7 @@ const IPHONE='Mozilla/5.0 (iPhone; CPU iPhone OS 18_6 like Mac OS X) AppleWebKit
  await new Promise(r=>server.listen(0,'127.0.0.1',r));const url='http://127.0.0.1:'+server.address().port+'/index.html';
  let browser;try{browser=await chromium.launch({channel:'chrome',headless:true,args:['--no-sandbox','--disable-dev-shm-usage']})}catch(_){browser=await chromium.launch({headless:true,args:['--no-sandbox']})}
  const open=async(native,lang)=>{const ctx=await browser.newContext({viewport:{width:393,height:852},serviceWorkers:'block',userAgent:IPHONE,deviceScaleFactor:SHOT?2:1});
-  await ctx.addInitScript(([native,lang])=>{if(!sessionStorage.getItem('s')){sessionStorage.setItem('s','1');localStorage.setItem('deen_app_language_v1',lang);localStorage.setItem('deen_v4_1_state',JSON.stringify({onboarded:true,energy:12,xp:420,profile:{name:'QA',companion:'owl'},settings:{language:lang,onboardingLanguageConfirmed:true},completed:[],mistakes:[]}))}
+  await ctx.addInitScript(([native,lang])=>{if(!sessionStorage.getItem('s')){sessionStorage.setItem('s','1');localStorage.setItem('deen_app_language_v1',lang);localStorage.setItem('deen_sales_preview','1');localStorage.setItem('deen_v4_1_state',JSON.stringify({onboarded:true,energy:12,xp:420,profile:{name:'QA',companion:'owl'},settings:{language:lang,onboardingLanguageConfirmed:true},completed:[],mistakes:[]}))}
    if(!native)return;
    window.__st={calls:[],ent:JSON.parse(sessionStorage.getItem('ent')||'{"active":false}'),listeners:{}};
    const P={'com.ilgazfindik.ilnura.premium.yearly':{id:'com.ilgazfindik.ilnura.premium.yearly',displayPrice:'49,99 €',price:49.99,currency:'EUR',period:'P1Y',trial:{period:'P1W'},eligibleForTrial:true},

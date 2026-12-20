@@ -58,6 +58,50 @@
  const app=()=>{try{return typeof state==='object'&&state?state:null}catch(_){return null}};
  const native=()=>{try{const C=window.Capacitor;return !!(C&&C.isNativePlatform&&C.isNativePlatform())}catch(_){return false}};
  const store=()=>{try{return native()&&window.DEEN_NATIVE_PLUGIN?window.DEEN_NATIVE_PLUGIN('DeenStore'):null}catch(_){return null}};
+ // ---- Sales switch ----
+ // SALES=false: Premium cannot be bought yet. The paywall becomes a "coming soon" sheet (what Premium will bring, no price,
+ // no purchase button) with a "Tell me when it opens" button, the first sign-up offer is not shown, and the first
+ // FREE_PER_DAY lessons of each day cost no energy. People who already have Premium keep it. Flip SALES to true to sell;
+ // on a test device the admin preview (localStorage deen_sales_preview = '1') shows the real paywall.
+ const SALES=false,FREE_PER_DAY=3,FREEKEY='deen_free_lessons_v1',NOTIFYKEY='deen_premium_notify_v1';
+ const salesOn=()=>{if(SALES)return true;try{return localStorage.getItem('deen_sales_preview')==='1'}catch(_){return false}};
+ const SOON={
+  tr:{badge:'YAKINDA',title:'Premium çok yakında',note:'Premium henüz açılmadı. Açıldığında ilk sen haberdar ol. Bu arada her gün ilk 3 dersin enerji harcamaz.',notify:'Gelince haber ver',notified:'✓ Açılınca haber vereceğiz',thanks:'Teşekkürler! Premium açılınca haber vereceğiz.',ok:'Tamam',card:'Premium yakında',free:n=>'Ücretsiz ders · bugün '+n+' hakkın kaldı',freeLast:'Bugünkü son ücretsiz dersin'},
+  en:{badge:'COMING SOON',title:'Premium is coming soon',note:'Premium is not open yet. Be the first to know when it opens. Until then, your first 3 lessons each day cost no energy.',notify:'Tell me when it opens',notified:'✓ We will let you know',thanks:'Thank you! We will let you know when Premium opens.',ok:'OK',card:'Premium coming soon',free:n=>'Free lesson · '+n+' left today',freeLast:'Your last free lesson today'},
+  de:{badge:'BALD',title:'Premium kommt bald',note:'Premium ist noch nicht verfügbar. Erfahre als Erste·r, wenn es startet. Bis dahin kosten deine ersten 3 Lektionen am Tag keine Energie.',notify:'Benachrichtige mich',notified:'✓ Wir sagen dir Bescheid',thanks:'Danke! Wir sagen dir Bescheid, wenn Premium startet.',ok:'OK',card:'Premium kommt bald',free:n=>'Gratis-Lektion · heute noch '+n,freeLast:'Deine letzte Gratis-Lektion heute'},
+  fr:{badge:'BIENTÔT',title:'Premium arrive bientôt',note:'Premium n’est pas encore ouvert. Sois le premier informé de son lancement. En attendant, tes 3 premières leçons de chaque jour ne coûtent pas d’énergie.',notify:'Préviens-moi',notified:'✓ Nous te préviendrons',thanks:'Merci ! Nous te préviendrons à l’ouverture de Premium.',ok:'OK',card:'Premium bientôt',free:n=>'Leçon gratuite · encore '+n+' aujourd’hui',freeLast:'Ta dernière leçon gratuite du jour'},
+  ar:{badge:'قريبًا',title:'بريميوم قادم قريبًا',note:'لم يُفتح بريميوم بعد. كن أول من يعرف عند إطلاقه. وحتى ذلك الحين، أول 3 دروس كل يوم لا تستهلك طاقة.',notify:'أخبرني عند الإطلاق',notified:'✓ سنخبرك عند الإطلاق',thanks:'شكرًا! سنخبرك عند إطلاق بريميوم.',ok:'حسنًا',card:'بريميوم قريبًا',free:n=>'درس مجاني · بقي '+n+' اليوم',freeLast:'آخر درس مجاني لك اليوم'}
+ };
+ const S=()=>SOON[lang()]||SOON.tr;
+ const notified=()=>{try{return !!localStorage.getItem(NOTIFYKEY)}catch(_){return false}};
+ async function askNotify(){
+  if(notified())return;try{localStorage.setItem(NOTIFYKEY,String(Date.now()))}catch(_){}
+  try{const g=window.DEEN_AUTH_GATE;if(g&&g.configured&&g.configured()){const c=await g.sdk();await c.from('premium_interest').insert({lang:lang(),app_build:String(window.DEEN_BUILD||'').slice(0,40)||null})}}catch(_){}
+ }
+ // Free lessons: counted per local day.
+ const today=()=>{const d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()};
+ const freeUsed=()=>{try{const v=JSON.parse(localStorage.getItem(FREEKEY)||'null');return v&&v.day===today()?Number(v.n)||0:0}catch(_){return 0}};
+ const freeLeft=()=>salesOn()?0:Math.max(0,FREE_PER_DAY-freeUsed());
+ function wrapStart(){
+  const orig=window.startStage;if(typeof orig!=='function'||orig.__deenFree)return;
+  const w=function(id,...rest){
+   const st=app();if(!st||st.premium||freeLeft()<=0)return orig.call(this,id,...rest);
+   try{refillEnergy()}catch(_){}
+   const e0=st.energy,t0=st.lastEnergyAt;let before=null;try{before=session}catch(_){}
+   st.energy=30;let started=false;
+   try{return orig.call(this,id,...rest)}
+   finally{
+    let now=null;try{now=session}catch(_){}
+    started=!!now&&now!==before&&st.energy<30;
+    st.energy=e0;st.lastEnergyAt=t0;
+    if(started){const n=freeUsed()+1;try{localStorage.setItem(FREEKEY,JSON.stringify({day:today(),n}))}catch(_){}
+     try{saveState()}catch(_){}try{updateUI()}catch(_){}
+     const left=FREE_PER_DAY-n;setTimeout(()=>toastMsg(left>0?S().free(left):S().freeLast),400)}
+    else{try{saveState()}catch(_){}}
+   }
+  };
+  w.__deenFree=true;w.__deenFreeOriginal=orig;window.startStage=w;
+ }
  const toastMsg=m=>{try{const t=document.getElementById('v5Toast');if(t&&t.parentElement!==document.body){document.body.appendChild(t);t.style.position='fixed'}toast(m)}catch(_){}};
 
  // ---- Entitlement ----
@@ -106,6 +150,11 @@
  function paint(){
   if(!sheet)return;const t=L(),body=sheet.querySelector('.sub-body'),info=readCache(),on=native()&&cacheActive();
   sheet.dir=lang()==='ar'?'rtl':'ltr';
+  if(!salesOn()&&!on){const z=S();sheet.classList.add('sub-soon');const lt=sheet.querySelector('.sub-later');if(lt)lt.textContent=z.ok;
+   body.innerHTML='<div class="sub-hero"><span class="sub-brand">'+esc(t.brand)+'</span><span class="sub-soon-badge">'+esc(z.badge)+'</span><h2>'+esc(z.title)+'</h2></div><ul class="sub-perks">'+t.perks.map(x=>'<li><i aria-hidden="true">✦</i>'+esc(x)+'</li>').join('')+'</ul><p class="sub-note sub-soon-note">'+esc(z.note)+'</p>'+
+    (notified()?'<p class="sub-soon-done">'+esc(z.notified)+'</p>':'<button type="button" class="sub-cta" data-sub="notify">🔔 '+esc(z.notify)+'</button>')+
+    '<p class="sub-legal"><a href="'+TERMS+'" target="_blank" rel="noopener">'+esc(t.terms)+'</a> · <a href="'+PRIVACY+'" target="_blank" rel="noopener">'+esc(t.privacy)+'</a></p>';return}
+  sheet.classList.remove('sub-soon');
   let h='<div class="sub-hero"><span class="sub-brand">'+esc(t.brand)+'</span><h2>'+esc(t.title)+'</h2></div><ul class="sub-perks">'+t.perks.map(x=>'<li><i aria-hidden="true">✦</i>'+esc(x)+'</li>').join('')+'</ul>';
   if(!native()){h+='<p class="sub-note">'+esc(t.web)+'</p>'}
   else if(on){
@@ -135,7 +184,7 @@
   sheet.innerHTML='<div class="sub-card"><button type="button" class="sub-x" data-sub="close" aria-label="'+esc(t.close)+'">×</button><div class="sub-body"></div><button type="button" class="sub-later" data-sub="close">'+esc(t.later)+'</button></div>';
   (document.getElementById('phone')||document.body).append(sheet);requestAnimationFrame(()=>sheet&&sheet.classList.add('in'));
   paint();
-  if(native()){refresh();if(!products){loadProducts().then(()=>paint());paint()}}
+  if(native()){refresh();if(salesOn()&&!products){loadProducts().then(()=>paint());paint()}}
  }
  // The parent gate's number field brings up the iPhone keyboard, and the web view can stay scrolled after it goes
  // down: the page then sits too high and the tab bar is left out of place. Put the page back once the field is gone.
@@ -211,7 +260,7 @@
  document.addEventListener('click',e=>{
   const b=e.target.closest&&e.target.closest('.sub-sheet [data-sub]');if(!b)return;
   const a=b.dataset.sub;
-  if(a==='close')close();else if(a==='plan'){plan=b.dataset.id;paint()}else if(a==='buy')buy();else if(a==='restore')restore();else if(a==='manage')manage();
+  if(a==='close')close();else if(a==='plan'){plan=b.dataset.id;paint()}else if(a==='buy')buy();else if(a==='restore')restore();else if(a==='manage')manage();else if(a==='notify'){askNotify();paint();toastMsg(S().thanks)}
  });
  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&sheet&&!document.querySelector('.sub-gate'))close()});
 
@@ -220,7 +269,7 @@
  // Profile: a Premium card right under the learner's identity (the profile design places and styles .deen-hub-profile).
  function profileCard(){
   const body=document.getElementById('profileScreenBody');if(!body||!body.querySelector(':scope>.v5-profilehead'))return;
-  const c=L().card,on=cacheActive(),noTrial=!!(products&&products[IDS.yearly]&&!(products[IDS.yearly].trial&&products[IDS.yearly].eligibleForTrial)),sig=lang()+'|'+on+'|'+noTrial;
+  const c=L().card,on=cacheActive(),soon=salesOn()?'':'s',noTrial=!!(products&&products[IDS.yearly]&&!(products[IDS.yearly].trial&&products[IDS.yearly].eligibleForTrial)),sig=lang()+'|'+on+'|'+noTrial+soon;
   let card=body.querySelector(':scope>.deen-hub-profile');
   if(card&&card.dataset.sub===sig)return;
   if(card)card.remove();
@@ -228,7 +277,7 @@
   card.innerHTML='<div class="dh-topline"><span class="dh-crown" aria-hidden="true"></span><span class="dh-brand"></span><span class="dh-status"></span></div><h2 class="dh-headline"></h2><p class="dh-summary"></p><p class="dh-perks"></p><div class="dh-profile-actions"><button type="button" class="dh-main" data-sub-open="1"><span class="dh-main-label"></span><span aria-hidden="true">→</span></button>'+(on?'':'<button type="button" class="dh-compare" data-sub-open="1"></button>')+'</div>';
   card.querySelector('.dh-brand').textContent='ILNURA PREMIUM';card.querySelector('.dh-status').textContent=on?c.on:'ILNURA PREMIUM';
   card.querySelector('.dh-headline').textContent=c.head;card.querySelector('.dh-summary').textContent=c.sum;card.querySelector('.dh-perks').textContent=c.perks;
-  card.querySelector('.dh-main-label').textContent=on?c.onMain:c.main;const tr=card.querySelector('.dh-compare');if(tr){if(noTrial)tr.remove();else tr.textContent=c.trial}
+  card.querySelector('.dh-main-label').textContent=on?c.onMain:(salesOn()?c.main:S().card);const tr=card.querySelector('.dh-compare');if(tr){if(noTrial||!salesOn())tr.remove();else tr.textContent=c.trial}
   const head=body.querySelector(':scope>.v5-profilehead');head.after(card);
  }
  // Top bar: a crown next to the stats; gold when Premium is on.
@@ -242,6 +291,7 @@
  // Right after sign-up (a learner who has not finished a lesson yet), the paywall is offered once.
  const ONBOARD='deen_paywall_onboard_v1';
  function onboardOffer(){
+  if(!salesOn())return;
   const s=app();let seen=null;try{seen=localStorage.getItem(ONBOARD)}catch(_){}
   if(seen||!s||!s.onboarded||cacheActive()||(Array.isArray(s.history)&&s.history.length)||document.getElementById('v998Onboarding'))return;
   if(sheet||document.querySelector('dialog[open],.mko,.ds-ntf-ask,.sub-sheet,#deenLanguageGate,#deenAccountGate,#lesson.active,.v998-onboarding'))return;
@@ -261,6 +311,8 @@
  function install(){
   // Every Premium entry point opens the real paywall.
   window.premiumPanel=open;try{premiumPanel=open}catch(_){}
+  // Free lessons wrap the final lesson starter (installed after every older layer).
+  wrapStart();setTimeout(wrapStart,1500);setTimeout(wrapStart,4000);
   if(!native())return;
   applyPremium();
   new MutationObserver(entries).observe(document.getElementById('phone')||document.body,{childList:true,subtree:true});entries();
@@ -278,5 +330,5 @@
   applyPremium();if(sheet)paint();try{entries()}catch(_){}
   if(!v)refresh();
  }
- window.DEEN_SUBSCRIBE=Object.freeze({version:'subscribe-1',ids:Object.assign({},IDS),open,close,refresh,manage,isActive:()=>native()&&cacheActive(),entitlement:()=>readCache(),forcedOff,setForcedOff,welcome});
+ window.DEEN_SUBSCRIBE=Object.freeze({version:'subscribe-2',salesOn,freeLeft,freePerDay:FREE_PER_DAY,notified,askNotify,ids:Object.assign({},IDS),open,close,refresh,manage,isActive:()=>native()&&cacheActive(),entitlement:()=>readCache(),forcedOff,setForcedOff,welcome});
 })();
