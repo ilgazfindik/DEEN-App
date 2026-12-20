@@ -100,6 +100,7 @@
     else{try{saveState()}catch(_){}}
    }
   };
+  try{for(const k of Object.keys(orig))if(!(k in w))w[k]=orig[k]}catch(_){}
   w.__deenFree=true;w.__deenFreeOriginal=orig;window.startStage=w;
  }
  const toastMsg=m=>{try{const t=document.getElementById('v5Toast');if(t&&t.parentElement!==document.body){document.body.appendChild(t);t.style.position='fixed'}toast(m)}catch(_){}};
