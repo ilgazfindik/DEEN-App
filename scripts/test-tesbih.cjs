@@ -34,6 +34,13 @@ const server=http.createServer((req,res)=>{let p=path.join(root,decodeURICompone
  await ev(()=>saveState());await page.reload();await page.waitForFunction(()=>window.DEEN_TESBIH,null,{timeout:90000});await page.waitForTimeout(1500);
  st=await ev(()=>DEEN_TESBIH.state());assert.deepEqual([st.z,st.n,st.step],['tesbihat',2,1],'place kept after reload');
  assert.equal(st.today,35,'private count of today');
+ // The fourth step completes the hundred: one tap, then the tesbihat is over and starts again.
+ await ev(()=>{const m=state.tesbihMeta;m.z='tesbihat';m.step=2;m.n=32});await ev(()=>DEEN_TESBIH.open());await page.waitForTimeout(500);await ev(()=>DEEN_TESBIH.count());await page.click('.tes-go');await page.waitForTimeout(300);
+ st=await ev(()=>DEEN_TESBIH.state());assert.deepEqual([st.n,st.step,st.target],[0,3,1],'the hundredth step asks for one');
+ assert.match(await ev(()=>document.querySelector('.tes-zk').textContent),/vahdehû lâ şerîke leh.*kadîr/);
+ await ev(()=>DEEN_TESBIH.count());assert.equal(await ev(()=>document.querySelectorAll('.tes-steps .ok').length),4);
+ await page.click('.tes-go');await page.waitForTimeout(300);st=await ev(()=>DEEN_TESBIH.state());assert.deepEqual([st.n,st.step],[0,0],'starts again');
+ await ev(()=>{DEEN_TESBIH.close();const m=state.tesbihMeta;m.step=1;m.n=2;m.day.n=35});
  // Dhikr never scores.
  assert.deepEqual(await ev(()=>[state.xp,state.currency]),xp0,'no XP or Sparkles from dhikr');
  // Looks: wood is free, earn-only looks cannot be bought, too few Sparkles is refused, a purchase pays once.

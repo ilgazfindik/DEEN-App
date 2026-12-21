@@ -23,7 +23,7 @@ Son güncelleme: 21 Aralık 2026
 - U13-S05-X005 ile U18-S04-X007 kaza namazı zamanında çelişiyor.
 - U09-S02-X004 sûra üfürülme sayısı; U16-S01-X005 / U22-S02-X005 zekâtın farz kılındığı yıl; U18-S04-X001 seferîlik mesafesinde "yaklaşık".
 - 448 Arapça soru 21 Aralık 2026'da kaynaklarla karşılaştırıldı (hoca onayı değildir). Cevap anahtarında yanlış yok. Düzeltilenler: üstün/ötre Türkçede e/ü (kalın harflerde a/u) oldu (Diyanet Elif-Bâ), kelime okunuşları Türkçe (kul, hüve, lem), «هُوَ» karşılığı "O (erkek)" yerine "O", الْإِنسَانَ sorusunda ikinci doğru sayılabilecek ال şıkkı, "Kaf (ق)" adının cevabı göstermesi.
-- Tesbih zikirleri de karşılaştırıldı: yazılış, okunuş ve anlamlarda hata yok; 33/33/33 Müslim 597'de geçiyor. Aynı hadiste 100'ü tamamlayan "Lâ ilâhe illallâhü vahdehû…" uygulamada yok (istenirse eklenir).
+- Tesbih zikirleri de karşılaştırıldı: yazılış, okunuş ve anlamlarda hata yok; 33/33/33 Müslim 597'de geçiyor. Aynı hadiste 100'ü tamamlayan "Lâ ilâhe illallâhü vahdehû…" tesbihatın 4. adımı olarak eklendi (21 Aralık).
 
 ## Teknik işler
 13 Aralık 2026'da yapıldı:
