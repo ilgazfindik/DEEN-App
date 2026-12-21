@@ -14,7 +14,7 @@
  const localized=(tr,en,ar,de,fr)=>Object.freeze({tr,en,ar,de,fr});
  const markName=(m,lang)=>m.names[lang];
  const markDetails=m=>localized(
-  m.names.tr+' işareti kısa '+m.vowel+' sesini gösterir.',
+  m.names.tr+' işareti kısa '+m.trSound+' sesini gösterir.',
   m.names.en+' indicates the short '+m.vowel+' vowel.',
   'علامة '+m.names.ar+' تدل على الحركة القصيرة '+m.vowel+'.',
   m.names.de+' steht für den kurzen Vokal '+m.vowel+'.',

@@ -10,14 +10,14 @@
   damma:{tr:'Ötre',en:'Ḍamma',ar:'ضَمَّة',de:'Damma',fr:'Ḍamma'}
  };
  const marks=Object.freeze([
-  Object.freeze({id:'fatha',glyph:'◌َ',mark:'\u064E',vowel:'a',names:Object.freeze(names.fatha)}),
-  Object.freeze({id:'kasra',glyph:'◌ِ',mark:'\u0650',vowel:'i',names:Object.freeze(names.kasra)}),
-  Object.freeze({id:'damma',glyph:'◌ُ',mark:'\u064F',vowel:'u',names:Object.freeze(names.damma)})
+  Object.freeze({id:'fatha',glyph:'◌َ',mark:'\u064E',vowel:'a',trVowel:'e',trSound:'e (kalın harflerde a)',names:Object.freeze(names.fatha)}),
+  Object.freeze({id:'kasra',glyph:'◌ِ',mark:'\u0650',vowel:'i',trVowel:'i',trSound:'i (kalın harflerde ı’ya yakın)',names:Object.freeze(names.kasra)}),
+  Object.freeze({id:'damma',glyph:'◌ُ',mark:'\u064F',vowel:'u',trVowel:'ü',trSound:'ü (kalın harflerde u)',names:Object.freeze(names.damma)})
  ]);
  const syllableSet=(letter,glyph)=>Object.freeze(marks.map(mark=>Object.freeze({
   id:letter+'-'+mark.id,
   letter,markId:mark.id,glyph:glyph+mark.mark,
-  names:Object.freeze({tr:letter==='ba'?'b'+mark.vowel:'t'+mark.vowel,
+  names:Object.freeze({tr:(letter==='ba'?'b':'t')+mark.trVowel,
    en:letter==='ba'?'b'+mark.vowel:'t'+mark.vowel,
    de:letter==='ba'?'b'+mark.vowel:'t'+mark.vowel,
    fr:letter==='ba'?'b'+mark.vowel:'t'+mark.vowel,

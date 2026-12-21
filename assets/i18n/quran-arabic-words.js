@@ -3,8 +3,10 @@
 (()=>{
  'use strict';
  if(window.DEEN_ARABIC_WORDS)return;
+ // Turkish readers learn the Diyanet reading (kul, hüve), not the scholarly transliteration.
+ const trRead={huwa:'hüve',khalaqa:'haleka',qāla:'kâle',qul:'kul',lam:'lem',bismi:'bismi'};
  const item=(id,glyph,roman,parts,reference,excerpt)=>Object.freeze({
-  id,glyph,names:Object.freeze({tr:roman,en:roman,ar:roman,de:roman,fr:roman}),
+  id,glyph,names:Object.freeze({tr:trRead[roman]||roman,en:roman,ar:roman,de:roman,fr:roman}),
   parts:Object.freeze([...parts]),reference,excerpt
  });
  const syllabus=[

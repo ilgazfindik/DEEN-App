@@ -10,9 +10,9 @@
  });
  const ayah='قُلْ هُوَ ٱللَّهُ أَحَدٌ';
  const words=freeze([
-  word('qul','قُلْ',{tr:'De!',en:'Say!',de:'Sag!',fr:'Dis !',ar:'اطلب منه أن يقول'},
+  word('qul','قُلْ',{tr:'De!',en:'Say!',de:'Sag!',fr:'Dis !',ar:'أمرٌ بالقول'},
    {tr:'Emir fiili',en:'Imperative verb',de:'Verb im Imperativ',fr:'Verbe à l’impératif',ar:'فعل أمر'},'112:1',ayah),
-  word('huwa','هُوَ',{tr:'O (erkek)',en:'He',de:'Er',fr:'Il',ar:'ضمير الغائب المفرد'},
+  word('huwa','هُوَ',{tr:'O',en:'He',de:'Er',fr:'Il',ar:'ضمير الغائب المفرد'},
    {tr:'Şahıs zamiri',en:'Personal pronoun',de:'Personalpronomen',fr:'Pronom personnel',ar:'ضمير منفصل'},'112:1',ayah),
   word('allahu','ٱللَّهُ',{tr:'Allah',en:'Allah',de:'Allah',fr:'Allah',ar:'اسم الله تعالى'},
    {tr:'Özel isim',en:'Proper name',de:'Eigenname',fr:'Nom propre',ar:'اسم عَلَم'},'112:1',ayah),
