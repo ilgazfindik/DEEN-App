@@ -566,14 +566,13 @@
     wrong, celebrate) are different poses and stay as they are. */
  const AV={cache:new Map(),busy:new Set()};
  const customised=a=>Object.values(wornOutfit(a)).some(id=>{const o=outItem(id);return !!o&&o.default!==true});
- const avKey=a=>{const w=wornOutfit(a);return a+'|'+(customised(a)?'':stageArt(a))+'|'+Object.keys(w).sort().map(k=>w[k]).join(',')};
- const redrawn=a=>customised(a)||!!stageArt(a);
+ const avKey=a=>{const w=wornOutfit(a);return a+'|'+Object.keys(w).sort().map(k=>w[k]).join(',')};
  const loadImg=src=>new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=no;i.src=src});
  async function buildAvatar(a,key){
   const worn=Object.values(wornOutfit(a)).map(outItem).filter(o=>o&&o.art&&o.art[a]);
   const fullO=worn.find(o=>o.slot==='body'&&o.full===true);
   const layers=worn.filter(o=>o!==fullO).sort((x,y)=>(Number(x.z)||0)-(Number(y.z)||0));
-  const imgs=await Promise.all([fullO?(fullO.default===true&&stageArt(a))||fullO.art[a]:bodySrc(a)].concat(layers.map(o=>o.art[a])).map(loadImg));
+  const imgs=await Promise.all([fullO?fullO.art[a]:bodySrc(a)].concat(layers.map(o=>o.art[a])).map(loadImg));
   const W=512,H=768,c=document.createElement('canvas');c.width=W;c.height=H;
   const x=c.getContext('2d');imgs.forEach(i=>x.drawImage(i,0,0,W,H));
   const d=x.getImageData(0,0,W,H).data;let top=H,bot=0;
@@ -589,15 +588,39 @@
   if(url)AV.cache.set(key,url);
   return url;
  }
+ /* ---- Grown poses ----
+    From the Genç stage on, every pose picture of the player's own animal (greeting, thinking, right, try again, celebrate,
+    combo) is replaced by the grown one, wherever a screen puts it. A worn outfit keeps its own avatar (see below). */
+ const POSE_RE=/^(?:.*\/)?assets\/companions\/([a-z]+)\/\1(?:_(?:genc|bilge))?_(avatar|lesson_idle|correct|try_again|celebrate|combo_3|combo_5)\.(?:png|webp|avif)(?:\?.*)?$/;
+ const POSE_WAIT=['turtle_bilge']; // drawings still to come: the stage before is shown
+ const growN=new WeakMap();
+ function growPose(img){
+  const st=app(),a=String(st?.profile?.companion||''),src=img.getAttribute('src')||'';
+  if(!st?.onboarded||!BODY.includes(a)||!src.includes('companions/'+a+'/'))return;
+  const m=POSE_RE.exec(src);if(!m||m[1]!==a)return;
+  let stage=(/_(genc|bilge)\.webp$/.exec(stageArt(a))||[])[1]||'';
+  if(POSE_WAIT.includes(a+'_'+stage))stage='genc';
+  if(m[2]==='avatar'&&customised(a))stage='';
+  const grown=/_(?:genc|bilge)_/.test(src);if(!stage&&!grown)return;
+  const pose=m[2]==='combo_3'?'correct':m[2];
+  const next=stage?'assets/companions/'+a+'/'+a+'_'+stage+'_'+pose+'.webp':img.dataset.dczPose||'assets/companions/'+a+'/'+a+'_'+pose+'.png';
+  if(next===src)return;
+  const now=Date.now(),g=growN.get(img)||{t:now,n:0};if(now-g.t>2000){g.t=now;g.n=0} // never fight another script over one picture
+  if(++g.n>6){growN.set(img,g);return}growN.set(img,g);
+  if(!grown)img.dataset.dczPose=src;
+  img.setAttribute('src',next);
+ }
+ function growPoses(){document.querySelectorAll('img[src*="assets/companions/"]').forEach(growPose)}
  function swapAvatars(){
+  growPoses();
   const st=app();
   document.querySelectorAll('img[data-dcz-av]').forEach(img=>{ // put the original back when nothing is customised any more
    const a=String(st?.profile?.companion||'');
-   if(!st||!BODY.includes(a)||!OUT.list.length||!redrawn(a)){const o=img.dataset.dczOrig;if(o)img.setAttribute('src',o);delete img.dataset.dczAv;delete img.dataset.dczOrig}
+   if(!st||!BODY.includes(a)||!OUT.list.length||!customised(a)){const o=img.dataset.dczOrig;if(o)img.setAttribute('src',o);delete img.dataset.dczAv;delete img.dataset.dczOrig}
   });
   if(!st||!st.onboarded)return;
   const a=String(st.profile?.companion||'');
-  if(!BODY.includes(a)||!OUT.list.length||!redrawn(a))return;
+  if(!BODY.includes(a)||!OUT.list.length||!customised(a))return;
   const key=avKey(a),url=AV.cache.get(key);
   if(!url){
    if(!AV.busy.has(key)&&document.querySelector('img[src*="/'+a+'_avatar.png"],img[data-dcz-av]')){AV.busy.add(key);buildAvatar(a,key).catch(()=>{}).then(()=>{AV.busy.delete(key);try{swapAvatars()}catch(_){}})}
@@ -798,6 +821,6 @@
   if(o&&!o.__dcz&&typeof o.animal==='function'){const orig=o.animal;o.animal=function(id){if(LEVELS[id]&&!unlocked(id))return false;return orig.apply(this,arguments)};o.__dcz=1}
  }
  function tick(){try{wrap();announce();loadOutfits();announceRewards();decorate()}catch(_){}}
- const start=()=>{setInterval(tick,1000);new MutationObserver(()=>{try{decorate()}catch(_){}}).observe(document.body,{childList:true,subtree:true})};
+ const start=()=>{setInterval(tick,1000);new MutationObserver(()=>{try{decorate()}catch(_){}}).observe(document.body,{childList:true,subtree:true});new MutationObserver(l=>{try{l.forEach(r=>{if(r.target.tagName==='IMG')growPose(r.target)})}catch(_){}}).observe(document.body,{attributes:true,attributeFilter:['src'],subtree:true})};
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start,{once:true});else start();
 })();
