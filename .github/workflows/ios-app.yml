@@ -27,10 +27,10 @@ on:
         type: boolean
         default: false
       runner:
-        description: 'Mac runner for the upload (Intel queues are often shorter when Apple-silicon runners are busy)'
+        description: 'Mac runner (xcode-27 builds with the iOS 27 SDK; Intel queues are often shorter when Apple-silicon runners are busy)'
         type: choice
-        options: [macos-latest, macos-15-intel]
-        default: macos-latest
+        options: [macos-15-intel, macos-latest, xcode-27]
+        default: macos-15-intel
 
 permissions:
   contents: read
@@ -60,7 +60,8 @@ jobs:
     # An upload archives the app anyway, so it skips this extra Mac job (and its queue).
     if: ${{ !(github.event_name == 'workflow_dispatch' && inputs.upload) }}
     # Intel: Apple-silicon runners were often unavailable for hours (Dec 2026).
-    runs-on: macos-15-intel
+    # A manual run without upload tries the chosen runner (e.g. xcode-27) before it is used for a real upload.
+    runs-on: ${{ github.event_name == 'workflow_dispatch' && inputs.runner || 'macos-15-intel' }}
     timeout-minutes: 40
     steps:
       - uses: actions/checkout@v5
