@@ -96,6 +96,7 @@ jobs:
           node scripts/test-tesbih.cjs
           node scripts/test-question-report.cjs
           node scripts/test-sales-off.cjs
+          node scripts/test-social.cjs
           node scripts/test-market-chests.cjs
           node scripts/test-market-odds.cjs
           node scripts/test-listening-audio.cjs

@@ -1,0 +1,424 @@
+/* Social and daily layer: Daily Question (same 5 questions for everyone, shareable grid), weekly League (Supabase),
+   Halka (small group with a shared weekly goal), monthly Season path (Hijri month), companion growth stages and the
+   companion's end-of-lesson note. Everything works offline except the League and Halka, which only sync one number
+   (this week's XP) when the player is signed in. Uses only the engine's public globals. */
+(()=>{
+ 'use strict';
+ if(window.DEEN_SOCIAL)return;
+
+ const L={
+  tr:{today:'Bugün',dq:'Günün Sorusu',dqSub:'5 soru · herkese aynı',dqDone:n=>n+'/5 · Paylaş',league:'Lig',season:'Sezon',
+   start:'Başla',next:'Devam',finish:'Bitir',correct:'Doğru!',wrong:'Doğru cevap:',share:'Paylaş',copied:'Kopyalandı',close:'Kapat',
+   dqTitle:'Günün Sorusu',dqEnd:n=>n+'/5 doğru',dqStreak:n=>'☀ '+n+' gündür günün sorusunu çözüyorsun',dqXp:n=>'+'+n+' XP',dqTomorrow:'Yarın yeni sorular gelecek.',
+   tiers:['Fidan','Gonca','Gül','Çınar','Nur'],week:'Bu hafta',endsIn:d=>'Lig '+d+' gün sonra kapanıyor',endsToday:'Lig bu gece kapanıyor',
+   up:'İlk 5 üst lige çıkar',down:'Son 5 bir alt lige iner',you:'Sen',signIn:'Lige katılmak için hesabınla giriş yap. Sadece takma adın ve haftalık XP’n görünür.',signBtn:'Giriş yap',
+   nick:'Takma adın',nickHint:'Gerçek adını yazma. 2-20 harf.',join:'Lige katıl',save:'Kaydet',offline:'Bağlanınca güncellenecek',loading:'Yükleniyor…',
+   alone:'Bu hafta grubunda henüz kimse yok. Ders çözdükçe yeni yolcular katılacak.',badNick:'Bu takma ad kullanılamaz, başka bir ad seç.',
+   promo:t=>t+' ligine yükseldin!',stay:t=>t+' liginde kaldın',demo:t=>t+' ligine indin. Bu hafta yeniden yüksel!',rank:(r,n)=>n+' kişi içinde '+r+'. oldun',
+   halka:'Halka',halkaSub:'Ailen ya da arkadaşlarınla ortak haftalık hedef. Sohbet yok, sadece birlikte ilerleme.',halkaNew:'Halka kur',halkaName:'Halkanın adı',
+   halkaJoin:'Koda katıl',halkaCode:'6 haneli kod',halkaGoal:(a,b)=>a+' / '+b+' XP',halkaDone:'Hedef tamam! Herkese +30 Pırıltı',halkaClaim:'Ödülü al',
+   halkaShare:c=>'Ilnura’da halkama katıl! Kod: '+c,halkaLeave:'Halkadan ayrıl',halkaInvite:'Davet et',notFound:'Bu kodla halka bulunamadı.',full:'Bu halka dolu (20 kişi).',
+   sTitle:m=>m+' Sezonu',sSub:(d)=>'Sezon '+d+' gün sonra bitiyor',sStep:n=>n+'. basamak',sClaim:'Al',sGot:'Alındı',sNeed:n=>n+' XP kaldı',
+   sFree:'Ücretsiz yol',sPrem:'Premium yol · Yakında',freeze:'Seri koruma',spark:n=>n+' Pırıltı',sBadge:'Sezon rozeti',
+   stages:['Yavru','Genç','Bilge'],grew:(a,s)=>a+' büyüdü: artık '+s+'!',stageNext:(n,s)=>s+' olmasına '+n+' XP kaldı',
+   notes:[s=>'Bugün “'+s+'” çalıştık. Yarın da birlikte devam edelim!',s=>'“'+s+'” güzeldi. Öğrendiğini bugün bir kişiye anlat.',s=>'Bir adım daha attık: “'+s+'”. Seninle gurur duyuyorum!',s=>'“'+s+'” bitti. Az ama düzenli, en güzeli bu.'],
+   repairQuest:'Ücretsiz: bugün 2 ders çöz',repairQuestOn:(d,n)=>'Serini geri getirmek için bugün '+(n-d)+' ders daha çöz',repairQuestDone:v=>v+' günlük serin geri geldi!'},
+  en:{today:'Today',dq:'Daily Question',dqSub:'5 questions · same for all',dqDone:n=>n+'/5 · Share',league:'League',season:'Season',
+   start:'Start',next:'Next',finish:'Finish',correct:'Correct!',wrong:'Right answer:',share:'Share',copied:'Copied',close:'Close',
+   dqTitle:'Daily Question',dqEnd:n=>n+'/5 correct',dqStreak:n=>'☀ '+n+' days of daily questions in a row',dqXp:n=>'+'+n+' XP',dqTomorrow:'New questions tomorrow.',
+   tiers:['Sapling','Bud','Rose','Plane Tree','Light'],week:'This week',endsIn:d=>'League closes in '+d+' days',endsToday:'League closes tonight',
+   up:'Top 5 move up',down:'Bottom 5 move down',you:'You',signIn:'Sign in to join the league. Only your nickname and weekly XP are shown.',signBtn:'Sign in',
+   nick:'Your nickname',nickHint:'Not your real name. 2-20 letters.',join:'Join the league',save:'Save',offline:'Updates when you are online',loading:'Loading…',
+   alone:'Nobody else in your group yet this week. New learners join as they study.',badNick:'This nickname cannot be used, pick another.',
+   promo:t=>'You moved up to '+t+'!',stay:t=>'You stayed in '+t,demo:t=>'You moved down to '+t+'. Climb back this week!',rank:(r,n)=>'You finished '+r+' of '+n,
+   halka:'Circle',halkaSub:'A shared weekly goal with family or friends. No chat, just progress together.',halkaNew:'Create a circle',halkaName:'Circle name',
+   halkaJoin:'Join with code',halkaCode:'6-character code',halkaGoal:(a,b)=>a+' / '+b+' XP',halkaDone:'Goal reached! +30 Sparkles for everyone',halkaClaim:'Claim',
+   halkaShare:c=>'Join my circle on Ilnura! Code: '+c,halkaLeave:'Leave circle',halkaInvite:'Invite',notFound:'No circle with this code.',full:'This circle is full (20).',
+   sTitle:m=>m+' Season',sSub:d=>'Season ends in '+d+' days',sStep:n=>'Step '+n,sClaim:'Claim',sGot:'Claimed',sNeed:n=>n+' XP to go',
+   sFree:'Free path',sPrem:'Premium path · Coming soon',freeze:'Streak freeze',spark:n=>n+' Sparkles',sBadge:'Season badge',
+   stages:['Cub','Young','Wise'],grew:(a,s)=>a+' grew: now '+s+'!',stageNext:(n,s)=>n+' XP until '+s,
+   notes:[s=>'Today we studied “'+s+'”. Let’s keep going tomorrow!',s=>'“'+s+'” was lovely. Tell one person what you learned today.',s=>'One more step: “'+s+'”. I’m proud of you!',s=>'“'+s+'” done. Little and steady is best.'],
+   repairQuest:'Free: do 2 lessons today',repairQuestOn:(d,n)=>'Do '+(n-d)+' more lesson(s) today to restore your streak',repairQuestDone:v=>'Your '+v+'-day streak is back!'},
+  de:{today:'Heute',dq:'Tagesfrage',dqSub:'5 Fragen · für alle gleich',dqDone:n=>n+'/5 · Teilen',league:'Liga',season:'Saison',
+   start:'Start',next:'Weiter',finish:'Fertig',correct:'Richtig!',wrong:'Richtige Antwort:',share:'Teilen',copied:'Kopiert',close:'Schließen',
+   dqTitle:'Tagesfrage',dqEnd:n=>n+'/5 richtig',dqStreak:n=>'☀ '+n+' Tage Tagesfrage in Folge',dqXp:n=>'+'+n+' XP',dqTomorrow:'Morgen gibt es neue Fragen.',
+   tiers:['Setzling','Knospe','Rose','Platane','Licht'],week:'Diese Woche',endsIn:d=>'Liga endet in '+d+' Tagen',endsToday:'Liga endet heute Nacht',
+   up:'Top 5 steigen auf',down:'Letzte 5 steigen ab',you:'Du',signIn:'Melde dich an, um der Liga beizutreten. Nur Spitzname und Wochen-XP sind sichtbar.',signBtn:'Anmelden',
+   nick:'Dein Spitzname',nickHint:'Nicht dein echter Name. 2-20 Zeichen.',join:'Liga beitreten',save:'Speichern',offline:'Wird aktualisiert, sobald du online bist',loading:'Lädt…',
+   alone:'Diese Woche ist noch niemand in deiner Gruppe. Neue Lernende kommen dazu.',badNick:'Dieser Spitzname geht nicht, wähle einen anderen.',
+   promo:t=>'Aufgestiegen in '+t+'!',stay:t=>'Du bleibst in '+t,demo:t=>'Abgestiegen in '+t+'. Steig diese Woche wieder auf!',rank:(r,n)=>'Platz '+r+' von '+n,
+   halka:'Kreis',halkaSub:'Ein gemeinsames Wochenziel mit Familie oder Freunden. Kein Chat, nur gemeinsamer Fortschritt.',halkaNew:'Kreis gründen',halkaName:'Name des Kreises',
+   halkaJoin:'Mit Code beitreten',halkaCode:'6-stelliger Code',halkaGoal:(a,b)=>a+' / '+b+' XP',halkaDone:'Ziel erreicht! +30 Funken für alle',halkaClaim:'Abholen',
+   halkaShare:c=>'Tritt meinem Kreis in Ilnura bei! Code: '+c,halkaLeave:'Kreis verlassen',halkaInvite:'Einladen',notFound:'Kein Kreis mit diesem Code.',full:'Dieser Kreis ist voll (20).',
+   sTitle:m=>'Saison '+m,sSub:d=>'Saison endet in '+d+' Tagen',sStep:n=>'Stufe '+n,sClaim:'Holen',sGot:'Erhalten',sNeed:n=>'noch '+n+' XP',
+   sFree:'Freier Weg',sPrem:'Premium-Weg · Bald',freeze:'Serienschutz',spark:n=>n+' Funken',sBadge:'Saison-Abzeichen',
+   stages:['Junges','Jugend','Weise'],grew:(a,s)=>a+' ist gewachsen: jetzt '+s+'!',stageNext:(n,s)=>'noch '+n+' XP bis '+s,
+   notes:[s=>'Heute haben wir „'+s+'“ gelernt. Morgen geht’s weiter!',s=>'„'+s+'“ war schön. Erzähl heute jemandem davon.',s=>'Ein Schritt mehr: „'+s+'“. Ich bin stolz auf dich!',s=>'„'+s+'“ geschafft. Wenig, aber regelmäßig ist das Beste.'],
+   repairQuest:'Gratis: heute 2 Lektionen',repairQuestOn:(d,n)=>'Noch '+(n-d)+' Lektion(en) heute, um die Serie zurückzuholen',repairQuestDone:v=>'Deine '+v+'-Tage-Serie ist zurück!'},
+  fr:{today:'Aujourd’hui',dq:'Question du jour',dqSub:'5 questions · les mêmes pour tous',dqDone:n=>n+'/5 · Partager',league:'Ligue',season:'Saison',
+   start:'Commencer',next:'Suivant',finish:'Terminer',correct:'Correct !',wrong:'Bonne réponse :',share:'Partager',copied:'Copié',close:'Fermer',
+   dqTitle:'Question du jour',dqEnd:n=>n+'/5 correctes',dqStreak:n=>'☀ '+n+' jours de question du jour d’affilée',dqXp:n=>'+'+n+' XP',dqTomorrow:'De nouvelles questions demain.',
+   tiers:['Pousse','Bouton','Rose','Platane','Lumière'],week:'Cette semaine',endsIn:d=>'La ligue se termine dans '+d+' jours',endsToday:'La ligue se termine ce soir',
+   up:'Les 5 premiers montent',down:'Les 5 derniers descendent',you:'Toi',signIn:'Connecte-toi pour rejoindre la ligue. Seuls ton pseudo et tes XP de la semaine sont visibles.',signBtn:'Se connecter',
+   nick:'Ton pseudo',nickHint:'Pas ton vrai nom. 2 à 20 lettres.',join:'Rejoindre la ligue',save:'Enregistrer',offline:'Mise à jour dès que tu es en ligne',loading:'Chargement…',
+   alone:'Personne d’autre dans ton groupe cette semaine. De nouveaux joueurs arrivent.',badNick:'Ce pseudo n’est pas possible, choisis-en un autre.',
+   promo:t=>'Tu montes en '+t+' !',stay:t=>'Tu restes en '+t,demo:t=>'Tu descends en '+t+'. Remonte cette semaine !',rank:(r,n)=>'Tu finis '+r+'e sur '+n,
+   halka:'Cercle',halkaSub:'Un objectif hebdo commun avec ta famille ou tes amis. Pas de chat, juste avancer ensemble.',halkaNew:'Créer un cercle',halkaName:'Nom du cercle',
+   halkaJoin:'Rejoindre avec un code',halkaCode:'Code à 6 caractères',halkaGoal:(a,b)=>a+' / '+b+' XP',halkaDone:'Objectif atteint ! +30 étincelles pour tous',halkaClaim:'Récupérer',
+   halkaShare:c=>'Rejoins mon cercle sur Ilnura ! Code : '+c,halkaLeave:'Quitter le cercle',halkaInvite:'Inviter',notFound:'Aucun cercle avec ce code.',full:'Ce cercle est complet (20).',
+   sTitle:m=>'Saison '+m,sSub:d=>'La saison se termine dans '+d+' jours',sStep:n=>'Étape '+n,sClaim:'Prendre',sGot:'Reçu',sNeed:n=>'encore '+n+' XP',
+   sFree:'Voie gratuite',sPrem:'Voie Premium · Bientôt',freeze:'Protection de série',spark:n=>n+' étincelles',sBadge:'Badge de saison',
+   stages:['Petit','Jeune','Sage'],grew:(a,s)=>a+' a grandi : maintenant '+s+' !',stageNext:(n,s)=>'encore '+n+' XP avant '+s,
+   notes:[s=>'Aujourd’hui on a étudié « '+s+' ». On continue demain !',s=>'« '+s+' » était beau. Raconte-le à quelqu’un aujourd’hui.',s=>'Un pas de plus : « '+s+' ». Je suis fier de toi !',s=>'« '+s+' » terminé. Peu mais régulier, c’est le mieux.'],
+   repairQuest:'Gratuit : 2 leçons aujourd’hui',repairQuestOn:(d,n)=>'Encore '+(n-d)+' leçon(s) aujourd’hui pour rétablir ta série',repairQuestDone:v=>'Ta série de '+v+' jours est de retour !'},
+  ar:{today:'اليوم',dq:'سؤال اليوم',dqSub:'5 أسئلة · نفسها للجميع',dqDone:n=>n+'/5 · مشاركة',league:'الدوري',season:'الموسم',
+   start:'ابدأ',next:'التالي',finish:'إنهاء',correct:'صحيح!',wrong:'الإجابة الصحيحة:',share:'مشاركة',copied:'تم النسخ',close:'إغلاق',
+   dqTitle:'سؤال اليوم',dqEnd:n=>n+'/5 صحيحة',dqStreak:n=>'☀ '+n+' أيام متتالية من سؤال اليوم',dqXp:n=>'+'+n+' XP',dqTomorrow:'أسئلة جديدة غدًا.',
+   tiers:['غرسة','برعم','وردة','دلب','نور'],week:'هذا الأسبوع',endsIn:d=>'ينتهي الدوري بعد '+d+' أيام',endsToday:'ينتهي الدوري الليلة',
+   up:'أول 5 يصعدون',down:'آخر 5 ينزلون',you:'أنت',signIn:'سجّل الدخول للانضمام إلى الدوري. يظهر لقبك ونقاط الأسبوع فقط.',signBtn:'تسجيل الدخول',
+   nick:'لقبك',nickHint:'لا تكتب اسمك الحقيقي. من 2 إلى 20 حرفًا.',join:'انضم إلى الدوري',save:'حفظ',offline:'يتحدّث عند الاتصال',loading:'جارٍ التحميل…',
+   alone:'لا أحد غيرك في مجموعتك هذا الأسبوع بعد. سينضم متعلمون جدد.',badNick:'لا يمكن استخدام هذا اللقب، اختر غيره.',
+   promo:t=>'صعدت إلى دوري '+t+'!',stay:t=>'بقيت في دوري '+t,demo:t=>'نزلت إلى دوري '+t+'. اصعد من جديد هذا الأسبوع!',rank:(r,n)=>'المركز '+r+' من '+n,
+   halka:'الحلقة',halkaSub:'هدف أسبوعي مشترك مع العائلة أو الأصدقاء. بلا دردشة، تقدّم معًا فقط.',halkaNew:'أنشئ حلقة',halkaName:'اسم الحلقة',
+   halkaJoin:'انضم برمز',halkaCode:'رمز من 6 خانات',halkaGoal:(a,b)=>a+' / '+b+' XP',halkaDone:'تحقق الهدف! +30 شرارة للجميع',halkaClaim:'استلم',
+   halkaShare:c=>'انضم إلى حلقتي في Ilnura! الرمز: '+c,halkaLeave:'غادر الحلقة',halkaInvite:'ادعُ',notFound:'لا توجد حلقة بهذا الرمز.',full:'هذه الحلقة ممتلئة (20).',
+   sTitle:m=>'موسم '+m,sSub:d=>'ينتهي الموسم بعد '+d+' أيام',sStep:n=>'الدرجة '+n,sClaim:'استلم',sGot:'تم',sNeed:n=>'بقي '+n+' XP',
+   sFree:'المسار المجاني',sPrem:'مسار بريميوم · قريبًا',freeze:'حماية السلسلة',spark:n=>n+' شرارة',sBadge:'شارة الموسم',
+   stages:['صغير','يافع','حكيم'],grew:(a,s)=>a+' كبر: أصبح '+s+'!',stageNext:(n,s)=>'بقي '+n+' XP ليصبح '+s,
+   notes:[s=>'درسنا اليوم «'+s+'». لنكمل غدًا معًا!',s=>'«'+s+'» كان جميلًا. أخبر شخصًا بما تعلمته اليوم.',s=>'خطوة أخرى: «'+s+'». أنا فخور بك!',s=>'انتهى «'+s+'». القليل الدائم هو الأفضل.'],
+   repairQuest:'مجانًا: حُلّ درسين اليوم',repairQuestOn:(d,n)=>'حُلّ '+(n-d)+' درسًا آخر اليوم لاستعادة سلسلتك',repairQuestDone:v=>'عادت سلسلتك من '+v+' يومًا!'}
+ };
+ const ANIMAL={tr:{lion:'Aslan',cat:'Kedi',wolf:'Kurt',owl:'Baykuş',turtle:'Kaplumbağa',eagle:'Kartal'},en:{lion:'Lion',cat:'Cat',wolf:'Wolf',owl:'Owl',turtle:'Turtle',eagle:'Eagle'},
+  de:{lion:'Löwe',cat:'Katze',wolf:'Wolf',owl:'Eule',turtle:'Schildkröte',eagle:'Adler'},fr:{lion:'Lion',cat:'Chat',wolf:'Loup',owl:'Hibou',turtle:'Tortue',eagle:'Aigle'},
+  ar:{lion:'الأسد',cat:'القطة',wolf:'الذئب',owl:'البومة',turtle:'السلحفاة',eagle:'النسر'}};
+ const lang=()=>{const l=window.DEEN_APP_LOCALE?.get?.()||String(document.documentElement.lang||'tr').slice(0,2);return L[l]?l:'tr'};
+ const T=()=>L[lang()];
+ const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ const read=(k,d)=>{try{const v=JSON.parse(localStorage.getItem(k));return v==null?d:v}catch(_){return d}};
+ const write=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(_){}};
+ const pad=n=>String(n).padStart(2,'0');
+ const dayKey=(d=new Date())=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+ const dn=s=>Math.floor(Date.parse(s+'T12:00:00Z')/864e5);
+ const app=()=>{try{return typeof state!=='undefined'&&state&&state.profile?state:null}catch(_){return null}};
+ const say=m=>{try{toast(m)}catch(_){}};
+ const save=()=>{try{saveState()}catch(_){}try{updateUI()}catch(_){}};
+ const haptic=k=>{try{const h=window.DEEN_DS_HAPTIC;(k==='error'?h?.select:h?.tap)?.()}catch(_){}};
+ const sound=k=>{try{window.DEEN_DS_SOUND?.play?.(k)}catch(_){}};
+ const pet=()=>{const a=app()?.profile?.companion;return ANIMAL.tr[a]?a:'owl'};
+ const petName=a=>(ANIMAL[lang()]||ANIMAL.tr)[a||pet()];
+ const avatar=a=>'assets/companions/'+(a||pet())+'/'+(a||pet())+'_avatar.png';
+ const SITE='ilgazfindik.github.io/DEEN-App';
+ const inLesson=()=>!!document.querySelector('#lesson.active');
+ const blocked=()=>inLesson()||!!document.getElementById('v998Onboarding')||!!document.getElementById('deenAccountGate');
+ const share=async text=>{try{if(navigator.share){await navigator.share({text});return}}catch(e){if(e&&e.name==='AbortError')return}
+  try{await navigator.clipboard.writeText(text);say(T().copied)}catch(_){say(text)}};
+
+ /* ---------- Overlay shell ---------- */
+ let ov=null;
+ function overlay(cls,html){
+  closeOv();ov=document.createElement('div');ov.className='soc-ov '+cls;ov.dir=lang()==='ar'?'rtl':'ltr';
+  ov.innerHTML='<div class="soc-panel" role="dialog" aria-modal="true"><button type="button" class="soc-x" data-soc="close" aria-label="'+esc(T().close)+'">×</button><div class="soc-body">'+html+'</div></div>';
+  document.body.appendChild(ov);requestAnimationFrame(()=>ov&&ov.classList.add('on'));return ov;
+ }
+ function body(html){if(ov){const b=ov.querySelector('.soc-body');b.innerHTML=html;b.scrollTop=0}}
+ function closeOv(){if(!ov)return;const o=ov;ov=null;o.classList.remove('on');setTimeout(()=>o.remove(),220)}
+
+ /* ---------- Daily Question ---------- */
+ const DQ='deen_daily_q_v1';
+ const hash=s=>{let h=2166136261;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}return h>>>0};
+ const retired=id=>{try{return !!window.deenRetired?.(id)}catch(_){return false}};
+ function pool(){
+  let src=[];try{src=window.DEEN_BASE_QUESTIONS||(typeof QUESTIONS!=='undefined'?QUESTIONS:[])}catch(_){}
+  return src.filter(q=>q&&(q.activity_type==='multiple_choice'||q.activity_type==='true_false')&&Array.isArray(q.options_tr)&&q.options_tr.includes(q.correct_answer)&&!retired(q.id))
+   .sort((a,b)=>a.id<b.id?-1:1);
+ }
+ async function todays(){
+  const p=pool(),l=lang(),day=dayKey();if(!p.length)return [];
+  if(l!=='tr'){try{await window.DEEN_CONTENT_LOCALE?.preload?.(l)}catch(_){}}
+  let seed=hash('ilnura:'+day);const out=[],used=new Set(),units=new Set();
+  for(let tries=0;out.length<5&&tries<400;tries++){
+   seed=(Math.imul(seed,1664525)+1013904223)>>>0;const q=p[seed%p.length];
+   if(used.has(q.id))continue;used.add(q.id);
+   const u=String(q.stage_id||'').slice(0,3);if(units.has(u)&&tries<200)continue;
+   let v={id:q.id,text:q.question_tr,options:q.options_tr.slice(),answer:q.correct_answer,note:q.explanation_tr||'',tf:q.activity_type==='true_false'};
+   if(l!=='tr'){let tq=null;try{tq=window.DEEN_CONTENT_LOCALE?.translateQuestion?.(q)}catch(_){}
+    if(!tq||!Array.isArray(tq.options_tr)||!tq.options_tr.includes(tq.correct_answer)||tq.question_tr===q.question_tr)continue;
+    v={id:q.id,text:tq.question_tr,options:tq.options_tr.slice(),answer:tq.correct_answer,note:(tq.explanation_tr&&tq.explanation_tr!==q.explanation_tr)?tq.explanation_tr:'',tf:v.tf}}
+   if(!v.tf){let s=hash(day+q.id);v.options=v.options.map(o=>[o,(s=(Math.imul(s,1103515245)+12345)>>>0)]).sort((a,b)=>a[1]-b[1]).map(x=>x[0])}
+   units.add(u);out.push(v);
+  }
+  return out;
+ }
+ const dqState=()=>{const s=read(DQ,{});return s&&typeof s==='object'?s:{}};
+ const dqToday=()=>{const s=dqState();return s.day===dayKey()?s:null};
+ const dqStreak=()=>{const s=dqState();if(!s.day)return 0;const gap=dn(dayKey())-dn(s.day);return gap<=1?(s.streak||0):0};
+ const grid=marks=>marks.map(m=>m?'🟩':'🟥').join('');
+ const shareText=s=>{const d=new Date();const date=d.toLocaleDateString(lang()==='ar'?'ar':lang(),{day:'numeric',month:'long'});
+  return 'Ilnura · '+T().dq+' · '+date+'\n'+grid(s.marks)+'  '+s.score+'/5\n'+SITE};
+ let run=null;
+ async function openDaily(){
+  const done=dqToday();if(done&&done.complete)return showDailyEnd(done);
+  overlay('soc-dq','<p class="soc-load">'+esc(T().loading)+'</p>');
+  const qs=await todays();if(!qs.length){closeOv();return}
+  run={qs,i:0,marks:[],answered:false};paintQ();
+ }
+ function paintQ(){
+  const t=T(),q=run.qs[run.i];
+  body('<div class="soc-dq-top"><span class="soc-dq-tag">☀ '+esc(t.dqTitle)+'</span><span class="soc-dq-dots">'+run.qs.map((_,k)=>'<i class="'+(k<run.marks.length?(run.marks[k]?'ok':'no'):k===run.i?'cur':'')+'"></i>').join('')+'</span></div>'+
+   '<h2 class="soc-dq-q">'+esc(q.text)+'</h2><div class="soc-dq-opts">'+q.options.map((o,k)=>'<button type="button" class="soc-opt" data-soc="pick" data-k="'+k+'">'+esc(o)+'</button>').join('')+'</div><div class="soc-dq-fb"></div>');
+ }
+ function pick(k){
+  if(!run||run.answered)return;run.answered=true;const t=T(),q=run.qs[run.i],ok=q.options[k]===q.answer;run.marks.push(ok);
+  ov.querySelectorAll('.soc-opt').forEach((b,j)=>{b.disabled=true;if(q.options[j]===q.answer)b.classList.add('ok');else if(j===k)b.classList.add('no')});
+  haptic(ok?'success':'error');sound(ok?'correct':'wrong');
+  const last=run.i===run.qs.length-1;
+  ov.querySelector('.soc-dq-fb').innerHTML='<div class="soc-fb '+(ok?'ok':'no')+'"><b>'+esc(ok?t.correct:t.wrong+' '+q.answer)+'</b>'+(q.note?'<p>'+esc(q.note)+'</p>':'')+'</div><button type="button" class="soc-btn" data-soc="'+(last?'dqend':'dqnext')+'">'+esc(last?t.finish:t.next)+'</button>';
+  const fb=ov.querySelector('.soc-dq-fb');fb.scrollIntoView({block:'nearest',behavior:'smooth'});
+ }
+ function dqNext(){run.i++;run.answered=false;paintQ()}
+ function dqEnd(){
+  const prev=dqState(),day=dayKey(),score=run.marks.filter(Boolean).length;
+  const streak=prev.day&&dn(day)-dn(prev.day)===1?(prev.streak||0)+1:(prev.day===day?(prev.streak||1):1);
+  const xp=score*4+2;let got=xp;try{got=award(xp)}catch(_){}
+  const s={day,complete:true,marks:run.marks,score,streak,xp:got};write(DQ,s);save();run=null;
+  if(score>=4){haptic('success');sound('complete')}
+  showDailyEnd(s,true);renderRow();
+ }
+ function showDailyEnd(s,fresh){
+  const t=T();const html='<div class="soc-dq-end"><div class="soc-dq-sun">☀</div><h2>'+esc(t.dqEnd(s.score))+'</h2><div class="soc-grid">'+grid(s.marks)+'</div>'+
+   (fresh?'<p class="soc-xp">'+esc(t.dqXp(s.xp||0))+'</p>':'')+'<p class="soc-muted">'+esc(t.dqStreak(s.streak||1))+'</p>'+
+   '<button type="button" class="soc-btn" data-soc="dqshare">'+esc(t.share)+'</button><p class="soc-muted small">'+esc(t.dqTomorrow)+'</p></div>';
+  if(ov&&ov.classList.contains('soc-dq'))body(html);else overlay('soc-dq',html);
+ }
+
+ /* ---------- Companion growth ---------- */
+ const STAGE_XP=[0,1500,5000];
+ const stageOf=xp=>xp>=STAGE_XP[2]?2:xp>=STAGE_XP[1]?1:0;
+ const STAGEKEY='deen_pet_stage_v1';
+ function stageInfo(){const xp=Number(app()?.xp)||0,s=stageOf(xp);return {stage:s,name:T().stages[s],next:s<2?STAGE_XP[s+1]-xp:0,nextName:s<2?T().stages[s+1]:''}}
+ function checkGrowth(){
+  const st=app();if(!st||!st.onboarded||blocked())return;const s=stageOf(Number(st.xp)||0),mem=read(STAGEKEY,null);
+  if(mem==null){write(STAGEKEY,s);return}
+  if(s>mem){write(STAGEKEY,s);const t=T();bubble(t.grew(petName(),t.stages[s]),true)}
+ }
+
+ /* ---------- Companion note after a lesson ---------- */
+ let bubbleEl=null,lastLessons=null,lastStage='';
+ function bubble(text,big){
+  bubbleEl?.remove();const st=stageInfo();
+  bubbleEl=document.createElement('div');bubbleEl.className='soc-bubble'+(big?' big':'');bubbleEl.dir=lang()==='ar'?'rtl':'ltr';
+  bubbleEl.innerHTML='<img class="soc-pet s'+st.stage+'" src="'+avatar()+'" alt=""><div class="soc-say"><b>'+esc(petName())+' · '+esc(st.name)+'</b><span>'+esc(text)+'</span></div>';
+  bubbleEl.addEventListener('click',()=>{bubbleEl?.remove();bubbleEl=null});
+  document.body.appendChild(bubbleEl);requestAnimationFrame(()=>bubbleEl&&bubbleEl.classList.add('on'));
+  const el=bubbleEl;setTimeout(()=>{el.classList.remove('on');setTimeout(()=>el.remove(),300)},big?6500:5200);
+ }
+ function watchLessons(){
+  try{if(typeof session!=='undefined'&&session?.stage?.title)lastStage=String(session.stage.title)}catch(_){}
+  let n=null;try{n=daily().lessons}catch(_){return}
+  if(lastLessons==null||n<lastLessons){lastLessons=n;return}
+  if(n>lastLessons&&!inLesson()){
+   lastLessons=n;questProgress();
+   if(lastStage&&!document.getElementById('v5Result')){const t=T(),notes=t.notes;bubble(notes[(n+dayKey().length)%notes.length](lastStage))}
+   lastStage='';sync();
+  }
+ }
+
+ /* ---------- Streak repair quest (free: do 2 lessons today) ---------- */
+ const QUEST='deen_streak_quest_v1';
+ function startQuest(){
+  const info=window.DEEN_STREAK?.lost?.();if(!info)return false;
+  let base=0;try{base=daily().lessons||0}catch(_){}
+  write(QUEST,{value:info.value,last:info.last,day:dayKey(),base,need:2});try{closeSheet()}catch(_){}
+  say(T().repairQuestOn(0,2));renderQuest();return true;
+ }
+ function questProgress(){
+  const q=read(QUEST,null),st=app();if(!q||!st)return;
+  if(q.day!==dayKey()){localStorage.removeItem(QUEST);renderQuest();return}
+  let n=0;try{n=(daily().lessons||0)-q.base}catch(_){}
+  if(n<q.need){renderQuest();return}
+  const m=st.streakMeta;if(!m)return;const today=dayKey();
+  const shift=(s,k)=>{const d=new Date(s+'T12:00:00');d.setDate(d.getDate()+k);return dayKey(d)};
+  for(let d=shift(q.last,1);dn(d)<dn(today);d=shift(d,1))if(!m.freezeDates.includes(d))m.freezeDates.push(d);
+  m.freezeDates=m.freezeDates.slice(-30);m.currentStreak=q.value+1;m.lastStudyDate=today;st.streak=m.currentStreak;
+  try{localStorage.setItem('deen_streak_guard',JSON.stringify({v:m.currentStreak,last:today}))}catch(_){}
+  localStorage.removeItem(QUEST);save();haptic('success');say(T().repairQuestDone(m.currentStreak));renderQuest();
+ }
+ function renderQuest(){
+  const q=read(QUEST,null);let el=document.getElementById('socQuest');
+  if(!q||q.day!==dayKey()||blocked()){el?.remove();return}
+  let d=0;try{d=Math.max(0,(daily().lessons||0)-q.base)}catch(_){}
+  const row=document.getElementById('socRow');if(!row)return;
+  if(!el){el=document.createElement('div');el.id='socQuest';row.before(el)}
+  el.innerHTML='<b>🔥 '+esc(T().repairQuestOn(d,q.need))+'</b><span class="soc-qbar"><i style="width:'+Math.round(d/q.need*100)+'%"></i></span>';
+ }
+ // Add the free option to the existing streak-repair sheet.
+ new MutationObserver(()=>{
+  const fix=document.querySelector('[data-dsg="repair"]');if(!fix||fix.parentElement.querySelector('[data-soc="quest"]'))return;
+  const b=document.createElement('button');b.type='button';b.className='dsg-btn';b.dataset.soc='quest';b.textContent='🔥 '+T().repairQuest;fix.after(b);
+ }).observe(document.documentElement,{childList:true,subtree:true});
+
+ /* ---------- Season (Hijri month) ---------- */
+ const SEASON='deen_season_v1',STEPS=30,PER=60;
+ function hijri(d=new Date()){
+  try{const f=new Intl.DateTimeFormat('en-u-ca-islamic-umalqura-nu-latn',{year:'numeric',month:'numeric',day:'numeric'}).formatToParts(d);
+   const g=k=>Number(f.find(p=>p.type===k)?.value);const y=g('year'),m=g('month');if(!y||!m)throw 0;
+   const nm=new Intl.DateTimeFormat((lang()==='ar'?'ar':lang())+'-u-ca-islamic-umalqura',{month:'long'}).format(d);
+   let left=0;for(let k=1;k<32;k++){const x=new Date(d);x.setDate(x.getDate()+k);const mm=Number(new Intl.DateTimeFormat('en-u-ca-islamic-umalqura-nu-latn',{month:'numeric'}).format(x));if(mm!==m){left=k;break}}
+   return {key:y+'-'+m,name:nm,left:left||1};
+  }catch(_){const n=new Date(d.getFullYear(),d.getMonth()+1,1);return {key:'g'+d.getFullYear()+'-'+(d.getMonth()+1),name:d.toLocaleDateString(lang(),{month:'long'}),left:Math.max(1,Math.round((n-d)/864e5))}}
+ }
+ function season(){
+  const h=hijri(),st=app(),xp=Number(st?.xp)||0;let s=read(SEASON,null);
+  if(!s||s.key!==h.key){s={key:h.key,base:xp,claimed:[]};write(SEASON,s)}
+  const got=Math.max(0,xp-s.base);return {...h,xp:got,step:Math.min(STEPS,Math.floor(got/PER)),claimed:s.claimed||[]};
+ }
+ const reward=n=>n===STEPS?{t:'spark',v:100,badge:true}:n%10===0?{t:'freeze',v:1}:n%5===0?{t:'spark',v:20}:{t:'spark',v:5};
+ function claim(n){
+  const s=season(),st=app();if(!st||n>s.step||s.claimed.includes(n))return;
+  const r=reward(n),m=st.streakMeta;
+  if(r.t==='freeze'&&m&&(Number(m.streakFreeze)||0)<2)m.streakFreeze=(Number(m.streakFreeze)||0)+1;
+  else st.currency=(Number(st.currency)||0)+(r.t==='freeze'?20:r.v);
+  const raw=read(SEASON,{});raw.claimed=[...(raw.claimed||[]),n];write(SEASON,raw);save();haptic('success');sound('reward');openSeason(true);renderRow();
+ }
+ function openSeason(keep){
+  const t=T(),s=season(),sp=ov&&keep?ov.querySelector('.soc-body').scrollTop:0;
+  const steps=[];for(let n=1;n<=STEPS;n++){const r=reward(n),can=n<=s.step,got=s.claimed.includes(n);
+   const label=r.badge?t.sBadge+' + '+t.spark(r.v):r.t==='freeze'?t.freeze:t.spark(r.v);
+   steps.push('<div class="soc-step'+(can?' can':'')+(got?' got':'')+(n%5===0?' big':'')+'"><span class="soc-sn">'+n+'</span><span class="soc-sr">'+(r.badge?'🏅':r.t==='freeze'?'❄':'◆')+' '+esc(label)+'</span>'+
+    (got?'<span class="soc-sg">✓ '+esc(t.sGot)+'</span>':can?'<button type="button" class="soc-mini" data-soc="claim" data-n="'+n+'">'+esc(t.sClaim)+'</button>':'<span class="soc-lock">🔒</span>')+'<span class="soc-prem">✦</span></div>')}
+  const toNext=s.step<STEPS?PER-(s.xp%PER):0;
+  const html='<div class="soc-season"><div class="soc-sh"><span class="soc-moon">☾</span><div><h2>'+esc(t.sTitle(s.name))+'</h2><p class="soc-muted">'+esc(t.sSub(s.left))+'</p></div></div>'+
+   '<div class="soc-sbar"><i style="width:'+Math.round(s.step/STEPS*100)+'%"></i><span>'+s.step+' / '+STEPS+(toNext?' · '+esc(t.sNeed(toNext)):'')+'</span></div>'+
+   '<div class="soc-cols"><span>'+esc(t.sFree)+'</span><span class="soc-pcol">'+esc(t.sPrem)+'</span></div><div class="soc-steps">'+steps.join('')+'</div></div>';
+  if(ov&&keep){body(html);ov.querySelector('.soc-body').scrollTop=sp}else overlay('soc-sea',html);
+ }
+
+ /* ---------- League + Halka (Supabase) ---------- */
+ const LG='deen_league_v1',HK='deen_halka_claim_v1';
+ let client=null,lastSync=0,board=null,hboard=null,lgTab='league';
+ async function sb(){if(client)return client;const g=window.DEEN_AUTH_GATE;if(!g||!g.configured||!g.configured())return null;try{client=await g.sdk()}catch(_){client=null}return client}
+ async function signedIn(){const c=await sb();if(!c)return null;try{const {data}=await c.auth.getSession();return data?.session?c:null}catch(_){return null}}
+ const weekXp=()=>{try{rollWeek()}catch(_){}return Math.max(0,Math.round(Number(app()?.league?.xp)||0))};
+ async function sync(force){
+  const me=read(LG,null);if(!me||!me.nick||!navigator.onLine)return false;
+  if(!force&&Date.now()-lastSync<60000)return false;lastSync=Date.now();
+  const c=await signedIn();if(!c)return false;
+  try{const {data,error}=await c.rpc('league_submit',{p_xp:weekXp(),p_nickname:me.nick,p_companion:pet()});if(error)return false;
+   if(data&&data.nickname_ok===false){me.bad=true;write(LG,me)}else if(me.bad){delete me.bad;write(LG,me)}return true}catch(_){return false}
+ }
+ async function fetchBoards(){const c=await signedIn();if(!c)return false;
+  try{const a=await c.rpc('league_board');if(!a.error)board=a.data;const b=await c.rpc('halka_board');if(!b.error)hboard=b.data;return true}catch(_){return false}}
+ const tierName=i=>T().tiers[Math.max(0,Math.min(4,i|0))];
+ const TIER_ICON=['🌱','🌷','🌹','🌳','✨'];
+ function weekLeft(){const d=new Date(),dow=(d.getUTCDay()+6)%7;return 6-dow}
+ async function openLeague(tab){
+  lgTab=tab||lgTab;const t=T();overlay('soc-lg','<p class="soc-load">'+esc(t.loading)+'</p>');
+  const c=await signedIn();
+  if(!c){body('<div class="soc-lg-in"><div class="soc-trophy">🏆</div><h2>'+esc(t.league)+'</h2><p>'+esc(t.signIn)+'</p><button type="button" class="soc-btn" data-soc="signin">'+esc(t.signBtn)+'</button></div>');return}
+  const me=read(LG,null);
+  if(!me||!me.nick){paintNick();return}
+  if(!navigator.onLine){body('<p class="soc-load">'+esc(t.offline)+'</p>');return}
+  await sync(true);await fetchBoards();paintLeague();
+ }
+ function paintNick(err){
+  const t=T(),me=read(LG,{}),nm=me.nick||'';
+  body('<div class="soc-lg-in"><div class="soc-trophy">🏆</div><h2>'+esc(t.league)+'</h2><p class="soc-muted">'+esc(t.up)+' · '+esc(t.down)+'</p>'+
+   '<label class="soc-lbl">'+esc(t.nick)+'<input id="socNick" maxlength="20" autocomplete="off" value="'+esc(nm)+'"></label><p class="soc-muted small">'+esc(t.nickHint)+'</p>'+
+   (err?'<p class="soc-err">'+esc(err)+'</p>':'')+'<button type="button" class="soc-btn" data-soc="nick">'+esc(me.nick?t.save:t.join)+'</button></div>');
+ }
+ async function saveNick(){
+  const t=T(),v=String(document.getElementById('socNick')?.value||'').trim().replace(/\s+/g,' ');
+  if(v.length<2||v.length>20)return paintNick(t.badNick);
+  write(LG,{nick:v});const ok=await sync(true);const me=read(LG,{});
+  if(me.bad){write(LG,{});return paintNick(t.badNick)}
+  if(!ok)return paintNick(t.offline);
+  await fetchBoards();paintLeague();
+ }
+ function lastResult(){
+  const r=board?.last;if(!r||r.seen)return '';const t=T(),nt=tierName(r.new_tier);
+  const msg=r.new_tier>r.old_tier?t.promo(nt):r.new_tier<r.old_tier?t.demo(nt):t.stay(nt);
+  if(r.new_tier>r.old_tier){setTimeout(()=>{haptic('success');sound('complete')},300)}
+  signedIn().then(c=>c&&c.rpc('league_seen',{p_week:r.week})).catch(()=>{});r.seen=true;
+  return '<div class="soc-res'+(r.new_tier>r.old_tier?' up':'')+'"><span class="soc-res-i">'+TIER_ICON[r.new_tier]+'</span><div><b>'+esc(msg)+'</b><span>'+esc(t.rank(r.rank,r.group_size))+'</span></div></div>';
+ }
+ function paintLeague(){
+  const t=T(),b=board||{rows:[],tier:0},rows=b.rows||[],n=rows.length,wl=weekLeft();
+  const tabs='<div class="soc-tabs"><button type="button" class="'+(lgTab==='league'?'on':'')+'" data-soc="tab" data-t="league">🏆 '+esc(t.league)+'</button><button type="button" class="'+(lgTab==='halka'?'on':'')+'" data-soc="tab" data-t="halka">◎ '+esc(t.halka)+'</button></div>';
+  if(lgTab==='halka')return paintHalka(tabs);
+  const list=rows.map((r,i)=>{const k=i+1,zone=n>=2&&k<=5&&r.xp>0?' up':n>=10&&k>n-5?' down':'';
+   return '<li class="soc-li'+zone+(r.me?' me':'')+'"><span class="soc-rk">'+k+'</span><img src="'+avatar(ANIMAL.tr[r.companion]?r.companion:'owl')+'" alt=""><span class="soc-nm">'+esc(r.me?r.nickname+' ('+t.you+')':r.nickname)+'</span><span class="soc-xpv">'+r.xp+' XP</span></li>'+(k===5&&n>5?'<li class="soc-cut up">▲ '+esc(t.up)+'</li>':'')+(n>=10&&k===n-5?'<li class="soc-cut down">▼ '+esc(t.down)+'</li>':'')}).join('');
+  body(tabs+lastResult()+'<div class="soc-lg-head"><div class="soc-tiers">'+t.tiers.map((x,i)=>'<span class="'+(i===b.tier?'on':i<b.tier?'past':'')+'" title="'+esc(x)+'">'+TIER_ICON[i]+'</span>').join('')+'</div>'+
+   '<h2>'+esc(tierName(b.tier))+'</h2><p class="soc-muted">'+esc(wl>0?t.endsIn(wl):t.endsToday)+'</p></div>'+
+   (n<=1?'<p class="soc-muted soc-alone">'+esc(t.alone)+'</p>':'')+'<ol class="soc-list">'+list+'</ol>'+
+   '<button type="button" class="soc-link" data-soc="editnick">✎ '+esc(t.nick)+': '+esc(read(LG,{}).nick||'')+'</button>');
+ }
+ function paintHalka(tabs){
+  const t=T(),h=hboard;
+  if(!h||!h.halka){body(tabs+'<div class="soc-hk-in"><div class="soc-trophy">◎</div><p>'+esc(t.halkaSub)+'</p>'+
+   '<label class="soc-lbl">'+esc(t.halkaName)+'<input id="socHkName" maxlength="24" autocomplete="off"></label><button type="button" class="soc-btn" data-soc="hknew">'+esc(t.halkaNew)+'</button>'+
+   '<div class="soc-or"></div><label class="soc-lbl">'+esc(t.halkaCode)+'<input id="socHkCode" maxlength="6" autocomplete="off" autocapitalize="characters" class="soc-code"></label><button type="button" class="soc-btn alt" data-soc="hkjoin">'+esc(t.halkaJoin)+'</button><p class="soc-err" id="socHkErr"></p></div>');return}
+  const pct=Math.min(100,Math.round(h.total/h.goal*100)),done=h.total>=h.goal,claimed=read(HK,'')===h.week+':'+h.halka.code;
+  body(tabs+'<div class="soc-hk"><h2>◎ '+esc(h.halka.name)+'</h2><p class="soc-muted">'+esc(t.week)+'</p><div class="soc-hbar'+(done?' done':'')+'"><i style="width:'+pct+'%"></i><span>'+esc(t.halkaGoal(h.total,h.goal))+'</span></div>'+
+   (done?'<div class="soc-res up"><span class="soc-res-i">🎁</span><div><b>'+esc(t.halkaDone)+'</b></div>'+(claimed?'':'<button type="button" class="soc-mini" data-soc="hkclaim">'+esc(t.halkaClaim)+'</button>')+'</div>':'')+
+   '<ol class="soc-list">'+(h.rows||[]).map(r=>'<li class="soc-li'+(r.me?' me':'')+'"><img src="'+avatar(ANIMAL.tr[r.companion]?r.companion:'owl')+'" alt=""><span class="soc-nm">'+esc(r.nickname)+'</span><span class="soc-xpv">'+r.xp+' XP</span></li>').join('')+'</ol>'+
+   '<div class="soc-hk-code">'+esc(t.halkaCode)+': <b>'+esc(h.halka.code)+'</b></div><button type="button" class="soc-btn" data-soc="hkinvite">'+esc(t.halkaInvite)+'</button><button type="button" class="soc-link" data-soc="hkleave">'+esc(t.halkaLeave)+'</button></div>');
+ }
+ async function halka(fn,args){
+  const c=await signedIn();if(!c)return;const t=T(),err=document.getElementById('socHkErr');
+  const {error}=await c.rpc(fn,args||{});
+  if(error){const m=String(error.message||'');if(err)err.textContent=/not_found/.test(m)?t.notFound:/full/.test(m)?t.full:/bad_name/.test(m)?t.badNick:t.offline;return}
+  await fetchBoards();paintLeague();
+ }
+
+ /* ---------- Home row ---------- */
+ function renderRow(){
+  const st=app(),anchor=document.getElementById('v5Return');let row=document.getElementById('socRow');
+  if(!st||!st.onboarded||!anchor){row?.remove();return}
+  const t=T(),d=dqToday(),s=season(),b=board,tier=b?b.tier:(read(LG,null)?.tier||0);
+  const html='<button type="button" class="soc-tile dq'+(d&&d.complete?' done':'')+'" data-soc="daily"><span class="soc-ti">☀</span><b>'+esc(t.dq)+'</b><small>'+esc(d&&d.complete?grid(d.marks):t.dqSub)+'</small></button>'+
+   '<button type="button" class="soc-tile lg" data-soc="league"><span class="soc-ti">🏆</span><b>'+esc(t.league)+'</b><small>'+esc(TIER_ICON[tier]+' '+tierName(tier))+'</small></button>'+
+   '<button type="button" class="soc-tile se" data-soc="season"><span class="soc-ti">☾</span><b>'+esc(t.season)+'</b><small>'+s.step+'/'+STEPS+(s.step>s.claimed.length?' · 🎁':'')+'</small></button>';
+  if(!row){row=document.createElement('div');row.id='socRow';row.className='soc-row'}
+  const after=document.getElementById('v622StreakPanel')||anchor;if(row.previousElementSibling!==after)after.after(row);
+  if(row.dataset.sig!==html){row.dataset.sig=html;row.innerHTML=html}
+  row.dir=lang()==='ar'?'rtl':'ltr';renderQuest();
+ }
+
+ document.addEventListener('click',ev=>{
+  const b=ev.target.closest?.('[data-soc]');if(!b||b.disabled)return;const a=b.dataset.soc;
+  if(a==='close'){closeOv();run=null;renderRow()}
+  else if(a==='daily')openDaily();
+  else if(a==='pick')pick(Number(b.dataset.k));
+  else if(a==='dqnext')dqNext();
+  else if(a==='dqend')dqEnd();
+  else if(a==='dqshare'){const s=dqToday();if(s)share(shareText(s))}
+  else if(a==='season')openSeason();
+  else if(a==='claim')claim(Number(b.dataset.n));
+  else if(a==='league')openLeague('league');
+  else if(a==='signin'){closeOv();try{window.DEEN_AUTH_GATE?.show?.()}catch(_){}}
+  else if(a==='nick')saveNick();
+  else if(a==='editnick')paintNick();
+  else if(a==='tab'){lgTab=b.dataset.t;paintLeague()}
+  else if(a==='hknew')halka('halka_create',{p_name:document.getElementById('socHkName')?.value||''});
+  else if(a==='hkjoin')halka('halka_join',{p_code:document.getElementById('socHkCode')?.value||''});
+  else if(a==='hkleave')halka('halka_leave');
+  else if(a==='hkinvite'){const c=hboard?.halka?.code;if(c)share(T().halkaShare(c)+'\n'+SITE)}
+  else if(a==='hkclaim'){const h=hboard,st=app();if(!h||!st)return;const k=h.week+':'+h.halka.code;if(read(HK,'')===k)return;write(HK,k);st.currency=(Number(st.currency)||0)+30;save();haptic('success');sound('reward');paintLeague()}
+  else if(a==='quest')startQuest();
+ });
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&ov){closeOv();run=null}});
+ document.addEventListener('deen:return-card-rendered',()=>setTimeout(renderRow,0));
+
+ // The engine's old offline league ranks the player against generated names. The real League replaces it, so its weekly
+ // "you moved up" celebration (which would contradict the real result) is no longer shown.
+ function muteOldLeague(){try{const c=window.celebrate;if(typeof c!=='function'||c.__socMute)return;const w=function(e){if(e&&e.type==='league_promotion')return false;return c.apply(this,arguments)};
+  for(const k of Object.keys(c))w[k]=c[k];w.__socMute=true;window.celebrate=w}catch(_){}}
+ muteOldLeague();
+ function tick(){try{renderRow()}catch(_){}try{watchLessons()}catch(_){}try{checkGrowth()}catch(_){}}
+ const start=()=>{muteOldLeague();setInterval(tick,1500);tick();setTimeout(()=>sync(),4000);window.addEventListener('online',()=>sync(true));
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden){tick();sync()}})};
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start,{once:true});else start();
+
+ window.DEEN_SOCIAL=Object.freeze({version:'social-v1',openDaily,openLeague,openSeason,todays,season,stageInfo,sync,shareText:()=>{const s=dqToday();return s?shareText(s):''},
+  bubble,startQuest,questProgress,close:closeOv,_setBoards:(a,b)=>{board=a;hboard=b},_paintLeague:paintLeague});
+})();

@@ -54,3 +54,11 @@ Kalanlar:
 
 ## Yeni sorular (yarım kaldı)
 - 9 ünitede ajanların yazdığı sorular çalışma dalında (commit d834e244), içerik kontrolü yapılmadı, `build.py` çalıştırılmadı; oyunda yok.
+
+## Sosyal katman (Build 145)
+- Günün Sorusu, Lig, Halka, Sezon yolu, ücretsiz seri onarma (2 ders), yol arkadaşının ders sonu notu eklendi (`assets/design/social.js`).
+- Lig Supabase'te: `league_players`, `league_scores`, `league_results`, `halkas` tabloları ve `league_*` / `halka_*` fonksiyonları.
+  Hafta kapanışı pg_cron ile Pazartesi 00:10 UTC (`league-weekly-close`). Haftalık XP sınırı: günde 900.
+- **Senin yapman gereken:** Yol arkadaşı büyüme aşamaları (Yavru → Genç → Bilge) şimdilik çerçeve ve boyutla gösteriliyor.
+  Her hayvan için Genç ve Bilge çizimleri gelince gerçek görsel değişim eklenecek.
+- Lig ilk haftalarda az oyunculu olabilir; sahte oyuncu yok, grup küçükse "henüz kimse yok" yazıyor.
