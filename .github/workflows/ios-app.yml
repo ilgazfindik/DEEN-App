@@ -71,7 +71,8 @@ jobs:
           cache: npm
       - name: Select the newest stable Xcode
         run: |
-          X=$(ls -d /Applications/Xcode_*.app | grep -iv 'beta\|_rc\|release_candidate' | sort -V | tail -1)
+          # realpath: a plain Xcode_27.3.app can be a link to a release candidate
+          X=$(for a in /Applications/Xcode_*.app; do realpath "$a"; done | grep -iv 'beta\|_rc\|release_candidate' | sort -uV | tail -1)
           sudo xcode-select -s "$X/Contents/Developer"
           xcodebuild -version
       - run: npm ci
@@ -135,7 +136,8 @@ jobs:
           cache: npm
       - name: Select the newest stable Xcode
         run: |
-          X=$(ls -d /Applications/Xcode_*.app | grep -iv 'beta\|_rc\|release_candidate' | sort -V | tail -1)
+          # realpath: a plain Xcode_27.3.app can be a link to a release candidate
+          X=$(for a in /Applications/Xcode_*.app; do realpath "$a"; done | grep -iv 'beta\|_rc\|release_candidate' | sort -uV | tail -1)
           sudo xcode-select -s "$X/Contents/Developer"
           xcodebuild -version
       - run: npm ci
