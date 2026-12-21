@@ -294,6 +294,7 @@ const server=http.createServer((req,res)=>{
  assert.match(await ev(()=>document.getElementById('poOther').getAttribute('src')),/lion_correct\.png/);
  await ev(()=>{document.getElementById('poMine').remove();document.getElementById('poOther').remove()});
  for(const a of ['lion','cat','owl','turtle','wolf','eagle'])for(const s of ['genc','bilge'])for(const p of ['avatar','lesson_idle','correct','try_again','celebrate','combo_5'])if(a+s!=='turtlebilge')assert.ok(require('node:fs').existsSync(path.join(root,'assets/companions',a,a+'_'+s+'_'+p+'.webp')),a+s+p);
+ for(const o of JSON.parse(require('node:fs').readFileSync(path.join(root,'assets/companions/outfits.json'),'utf8')).items)if(o.grown)for(const a of ['lion','cat','owl','turtle','wolf','eagle'])for(const s of ['genc','bilge'])assert.ok(require('node:fs').existsSync(path.join(root,'assets/companions/outfits',a,s,o.id+'.webp')),a+s+o.id);
  for(const a of ['lion','cat','owl','turtle','wolf','eagle'])for(const s of ['genc','bilge'])assert.ok(require('node:fs').existsSync(path.join(root,'assets/companions',a,a+'_'+s+'.webp')),a+s);
  await ev(()=>{delete window.DEEN_SOCIAL;state.companionMeta.outfit={}});
  await ev(()=>{document.getElementById('avMine').remove();document.getElementById('avOther').remove()});
