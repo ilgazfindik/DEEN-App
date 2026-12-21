@@ -154,3 +154,5 @@ img.tes-art{display:block;object-fit:contain}
 .tes-flag-none{border-radius:50%;background:repeating-linear-gradient(135deg,rgba(255,255,255,.08) 0 6px,transparent 6px 12px);box-shadow:0 0 0 1.5px rgba(255,217,120,.5)}
 .tes-flags{grid-template-columns:repeat(3,1fr)}
 .tes-flc b{font-size:12px;line-height:1.2}
+
+.tes-zk.long{max-width:360px}.tes-zk.long .tes-ar{font-size:21px;line-height:1.6}.tes-zk.long .tes-ok{font-size:14px;line-height:1.35}.tes-zk.long .tes-mn{font-size:12px}

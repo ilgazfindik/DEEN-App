@@ -21,15 +21,15 @@
   return [answer,...distinct.slice(0,3)].map((glyph,i)=>({id:i?'wrong-'+i:'right',glyph}));
  };
  function explain(item,kind,answer,detail){
-  const ref=item.reference;
+  const ref=item.reference,end=x=>/[.!?…]$/.test(String(x).trim())?String(x).trim():String(x).trim()+'.';
   if(kind==='gloss')return t(
-   '«'+item.glyph+'» için dersin kısa anlam karşılığı: '+item.gloss.tr+'.',
-   'Study gloss of '+item.glyph+': '+item.gloss.en+'.',
-   'شرح الكلمة الدراسي '+item.glyph+': '+item.gloss.ar+'.',
-   'Lernbedeutung von '+item.glyph+': '+item.gloss.de+'.',
-   'Sens étudié de '+item.glyph+' : '+item.gloss.fr+'.');
+   '«'+item.glyph+'» için dersin kısa anlam karşılığı: '+end(item.gloss.tr),
+   'Study gloss of '+item.glyph+': '+end(item.gloss.en),
+   'شرح الكلمة الدراسي '+item.glyph+': '+end(item.gloss.ar),
+   'Lernbedeutung von '+item.glyph+': '+end(item.gloss.de),
+   'Sens étudié de '+item.glyph+' : '+end(item.gloss.fr));
   if(kind==='note'||kind==='role') {
-   const label=kind==='role'?item.role:item.note,end=x=>/[.!?…]$/.test(String(x).trim())?String(x).trim():String(x).trim()+'.';
+   const label=kind==='role'?item.role:item.note;
    return t(
     '«'+item.glyph+'»: '+end(label.tr),
     item.glyph+': '+end(label.en),
@@ -38,11 +38,11 @@
     item.glyph+' : '+end(label.fr));
   }
   if(kind==='find')return t(
-   '«'+item.glyph+'», '+ref+' kaynağındaki doğru ifadedir: '+item.gloss.tr+'.',
-   item.glyph+' is attested in '+ref+': '+item.gloss.en+'.',
-   'وردت '+item.glyph+' في '+ref+'؛ المعنى الدراسي: '+item.gloss.ar+'.',
-   item.glyph+' steht in '+ref+': '+item.gloss.de+'.',
-   item.glyph+' figure dans '+ref+' : '+item.gloss.fr+'.');
+   '«'+item.glyph+'», '+ref+' kaynağındaki doğru ifadedir: '+end(item.gloss.tr),
+   item.glyph+' is attested in '+ref+': '+end(item.gloss.en),
+   'وردت '+item.glyph+' في '+ref+'؛ المعنى الدراسي: '+end(item.gloss.ar),
+   item.glyph+' steht in '+ref+': '+end(item.gloss.de),
+   item.glyph+' figure dans '+ref+' : '+end(item.gloss.fr));
   if(kind==='neighbor')return t(
    ref+' içinde «'+detail.anchor+'» kelimesinin '+(detail.dir==='before'?'öncesinde':'sonrasında')+' «'+answer+'» gelir.',
    'In '+ref+', '+answer+' comes immediately '+(detail.dir==='before'?'before':'after')+' '+detail.anchor+'.',

@@ -14,11 +14,11 @@
  const stageSukun=reading.lessons[0].id,stageShadda=reading.lessons[1].id,
   stageMadd=reading.lessons[2].id;
  const vowels=Object.freeze([
-  {id:'fatha',mark:'\u064e',name:localized('üstün','fatḥa','فَتْحَة','Fatha','fatḥa'),sound:'a',
+  {id:'fatha',mark:'\u064e',name:localized('üstün','fatḥa','فَتْحَة','Fatha','fatḥa'),sound:'a',trSound:'e/a',trLong:'â',
    long:'\u0627',longSound:'ā'},
-  {id:'kasra',mark:'\u0650',name:localized('esre','kasra','كَسْرَة','Kasra','kasra'),sound:'i',
+  {id:'kasra',mark:'\u0650',name:localized('esre','kasra','كَسْرَة','Kasra','kasra'),sound:'i',trSound:'i/ı',trLong:'î',
    long:'\u064a',longSound:'ī'},
-  {id:'damma',mark:'\u064f',name:localized('ötre','ḍamma','ضَمَّة','Damma','ḍamma'),sound:'u',
+  {id:'damma',mark:'\u064f',name:localized('ötre','ḍamma','ضَمَّة','Damma','ḍamma'),sound:'u',trSound:'ü/u',trLong:'û',
    long:'\u0648',longSound:'ū'}
  ]);
  const consonants=letters.all.filter(x=>x.id!=='alif');
@@ -59,7 +59,7 @@
    'Finde die gleiche Schadda-'+mark.name.de+'-Kombination auf '+n.de+'.',
    'Retrouve la même combinaison chadda-'+mark.name.fr+' sur '+n.fr+'.');
   if(kind==='madd')return localized(
-   n.tr+' harfinde kısa '+mark.sound+' sesini uzun '+mark.longSound+' sesine uzatan biçimi seç.',
+   n.tr+' harfinde kısa '+mark.trSound+' sesini uzun '+mark.trLong+' sesine uzatan biçimi seç.',
    'Choose the long '+mark.longSound+' form of '+n.en+', not the short vowel.',
    'اختر صيغة المد الطويل '+mark.longSound+' مع حرف '+n.ar+'، لا الحركة القصيرة.',
    'Wähle die lange '+mark.longSound+'-Form von '+n.de+' statt des kurzen Vokals.',
@@ -85,7 +85,7 @@
    correct+' kombiniert Schadda und '+mark.name.de+'; Schadda verdoppelt den Konsonanten.',
    correct+' combine chadda et '+mark.name.fr+' ; la chadda double la consonne.');
   if(kind==='madd')return localized(
-   correct+' uzun '+mark.longSound+' biçimidir; kısa '+mark.sound+' sesinden farklıdır.',
+   correct+' uzun '+mark.trLong+' biçimidir; kısa '+mark.trSound+' sesinden farklıdır.',
    correct+' indicates long '+mark.longSound+', not the short '+mark.sound+' vowel.',
    correct+' يدل على المد الطويل '+mark.longSound+' لا الصوت القصير '+mark.sound+'.',
    correct+' zeigt langes '+mark.longSound+' statt kurzem '+mark.sound+'.',

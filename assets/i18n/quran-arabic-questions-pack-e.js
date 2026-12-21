@@ -135,7 +135,9 @@
   byKind[kind]++;byStage[stage]=(byStage[stage]||0)+1;
  }
  const onset=words.map(w=>w.parts[0]),ending=words.map(w=>w.parts.at(-1));
- const candidates=(correct,primary,fallback)=>[...new Set([...primary,...fallback])].filter(x=>x!==correct).slice(0,3);
+ // Two pieces that differ only in a missing mark (ال / الْ) are both defensible: never offer them together.
+ const sameSpelling=(a,b)=>{const bare=x=>x.replace(/[\u064b-\u0652\u0670]/g,'');return bare(a)===bare(b)&&(bare(a)===a||bare(b)===b)};
+ const candidates=(correct,primary,fallback)=>[...new Set([...primary,...fallback])].filter(x=>x!==correct&&!sameSpelling(x,correct)).slice(0,3);
  // Lesson 14: 17 first- and 17 last-segment tasks: actual word boundaries.
  words.slice(0,17).forEach((w,i)=>{
   question({id:'first-'+w.id,kind:'first',word:w,stage:stages[0],

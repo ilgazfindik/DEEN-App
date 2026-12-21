@@ -26,7 +26,7 @@
  ['ayn','ع','Ayn','ʿAyn','عين',true],
  ['ghayn','غ','Gayn','Ghayn','غين',true],
  ['fa','ف','Fe','Fāʾ','فاء',true],
- ['qaf','ق','Kaf (ق)','Qāf','قاف',true],
+ ['qaf','ق','Kaf (kalın k)','Qāf','قاف',true],
  ['kaf','ك','Kef','Kāf','كاف',true],
  ['lam','ل','Lam','Lām','لام',true],
  ['mim','م','Mim','Mīm','ميم',true],

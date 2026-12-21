@@ -76,6 +76,8 @@
  const BODY=['cat','lion','wolf','owl','turtle','eagle'];
  const OUT={list:[],groups:{},loaded:false};
  const bodySrc=id=>'assets/companions/'+id+'/'+id+'_body.webp';
+ /* Growth stages (Genç / Bilge): a grown picture of the animal in the default thobe. Shown while the default outfit is worn. */
+ const stageArt=a=>{let n=0;try{n=Number(window.DEEN_SOCIAL?.stageInfo?.().stage)||0}catch(_){}return n>0&&BODY.includes(a)?'assets/companions/'+a+'/'+a+(n>1?'_bilge':'_genc')+'.webp':''};
  const outItem=id=>OUT.list.find(o=>o.id===id);
  const outName=o=>(o.name&&(o.name[lang()]||o.name.en||o.name.tr))||o.id;
  const outFor=id=>OUT.list.filter(o=>o.art&&o.art[id]);
@@ -307,7 +309,7 @@
    const ov={};['head','neck','body','hand'].forEach(sl=>{const o=outItem(eff('o:'+sl));if(o&&o.art&&o.art[a]&&o.slot===sl)ov[sl]=o});
    const fullO=ov.body&&ov.body.full===true?ov.body:null,layers=Object.values(ov).filter(o=>o!==fullO).sort((x,y)=>(Number(x.z)||0)-(Number(y.z)||0));
    const hd=o=>!cls&&o.artHd&&typeof o.artHd[a]==='string'&&/^assets\/companions\/outfits\/[a-z]+\/hd\/ot_[a-z0-9_]+\.webp$/.test(o.artHd[a])?o.artHd[a]:o.art[a];
-   inner='<img class="dcz-base" src="'+esc(fullO?hd(fullO):bodySrc(a))+'" alt="">'+layers.map(o=>'<img class="dcz-layer" data-slot="'+o.slot+'" style="z-index:'+(Number(o.z)||10)+'" src="'+esc(o.art[a])+'" alt="">').join('');
+   inner='<img class="dcz-base" src="'+esc(fullO?(fullO.default===true&&stageArt(a))||hd(fullO):bodySrc(a))+'" alt="">'+layers.map(o=>'<img class="dcz-layer" data-slot="'+o.slot+'" style="z-index:'+(Number(o.z)||10)+'" src="'+esc(o.art[a])+'" alt="">').join('');
   }else inner='<img class="dcz-base dcz-av" src="'+avatarSrc(a)+'" alt="">';
   return '<div class="'+(cls||'dcz-char')+'">'+inner+(ac?'<i class="dcz-badge dcz-bdg" aria-hidden="true">'+ICON[ac.svg]+'</i>':'')+'</div>';
  }
@@ -586,7 +588,31 @@
   if(url)AV.cache.set(key,url);
   return url;
  }
+ /* ---- Grown poses ----
+    From the Genç stage on, every pose picture of the player's own animal (greeting, thinking, right, try again, celebrate,
+    combo) is replaced by the grown one, wherever a screen puts it. A worn outfit keeps its own avatar (see below). */
+ const POSE_RE=/^(?:.*\/)?assets\/companions\/([a-z]+)\/\1(?:_(?:genc|bilge))?_(avatar|lesson_idle|correct|try_again|celebrate|combo_3|combo_5)\.(?:png|webp|avif)(?:\?.*)?$/;
+ const POSE_WAIT=['turtle_bilge']; // drawings still to come: the stage before is shown
+ const growN=new WeakMap();
+ function growPose(img){
+  const st=app(),a=String(st?.profile?.companion||''),src=img.getAttribute('src')||'';
+  if(!st?.onboarded||!BODY.includes(a)||!src.includes('companions/'+a+'/'))return;
+  const m=POSE_RE.exec(src);if(!m||m[1]!==a)return;
+  let stage=(/_(genc|bilge)\.webp$/.exec(stageArt(a))||[])[1]||'';
+  if(POSE_WAIT.includes(a+'_'+stage))stage='genc';
+  if(m[2]==='avatar'&&customised(a))stage='';
+  const grown=/_(?:genc|bilge)_/.test(src);if(!stage&&!grown)return;
+  const pose=m[2]==='combo_3'?'correct':m[2];
+  const next=stage?'assets/companions/'+a+'/'+a+'_'+stage+'_'+pose+'.webp':img.dataset.dczPose||'assets/companions/'+a+'/'+a+'_'+pose+'.png';
+  if(next===src)return;
+  const now=Date.now(),g=growN.get(img)||{t:now,n:0};if(now-g.t>2000){g.t=now;g.n=0} // never fight another script over one picture
+  if(++g.n>6){growN.set(img,g);return}growN.set(img,g);
+  if(!grown)img.dataset.dczPose=src;
+  img.setAttribute('src',next);
+ }
+ function growPoses(){document.querySelectorAll('img[src*="assets/companions/"]').forEach(growPose)}
  function swapAvatars(){
+  growPoses();
   const st=app();
   document.querySelectorAll('img[data-dcz-av]').forEach(img=>{ // put the original back when nothing is customised any more
    const a=String(st?.profile?.companion||'');
@@ -795,6 +821,6 @@
   if(o&&!o.__dcz&&typeof o.animal==='function'){const orig=o.animal;o.animal=function(id){if(LEVELS[id]&&!unlocked(id))return false;return orig.apply(this,arguments)};o.__dcz=1}
  }
  function tick(){try{wrap();announce();loadOutfits();announceRewards();decorate()}catch(_){}}
- const start=()=>{setInterval(tick,1000);new MutationObserver(()=>{try{decorate()}catch(_){}}).observe(document.body,{childList:true,subtree:true})};
+ const start=()=>{setInterval(tick,1000);new MutationObserver(()=>{try{decorate()}catch(_){}}).observe(document.body,{childList:true,subtree:true});new MutationObserver(l=>{try{l.forEach(r=>{if(r.target.tagName==='IMG')growPose(r.target)})}catch(_){}}).observe(document.body,{attributes:true,attributeFilter:['src'],subtree:true})};
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start,{once:true});else start();
 })();

@@ -1,6 +1,6 @@
 /* Tesbih (tesbih-1): a digital prayer-bead counter. Tap anywhere on the beads: one bead slides along the cord, the count
    goes up and the phone gives a light tick; a finished round (33, 99, 100…) gives a strong pulse, so it works without
-   looking. Ready dhikr come with Arabic, reading and meaning; the after-prayer tesbihat runs 33 + 33 + 33 in order; the
+   looking. Ready dhikr come with Arabic, reading and meaning; the after-prayer tesbihat runs 33 + 33 + 33 + 1 in order; the
    learner can add their own. The place is kept when the app closes. Dhikr is never scored: no XP, Sparkles, league or
    profile count. A private count of today is shown only here.
    Looks (skins) change only colour and material, never the counter: wood is free, others are bought in the Market with
@@ -18,12 +18,14 @@
   subhan:{ar:'سُبْحَانَ اللّٰهِ',rd:{tr:'Sübhânallah',x:'Subhanallah'},mn:{tr:'Allah her türlü eksiklikten uzaktır.',en:'Glory be to Allah.',de:'Gepriesen sei Allah.',fr:'Gloire à Allah.'},t:33},
   hamd:{ar:'الْحَمْدُ لِلّٰهِ',rd:{tr:'Elhamdülillâh',x:'Alhamdulillah'},mn:{tr:'Hamd Allah’a mahsustur.',en:'All praise is due to Allah.',de:'Alles Lob gebührt Allah.',fr:'Louange à Allah.'},t:33},
   akbar:{ar:'اللّٰهُ أَكْبَرُ',rd:{tr:'Allâhu ekber',x:'Allahu akbar'},mn:{tr:'Allah en büyüktür.',en:'Allah is the Greatest.',de:'Allah ist der Größte.',fr:'Allah est le plus grand.'},t:33},
+  // Completes the hundred after the three 33s; said once (Muslim 597). Only a step of the tesbihat, not a dhikr of its own.
+  tahlil:{ar:'لَا إِلٰهَ إِلَّا اللّٰهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ',rd:{tr:'Lâ ilâhe illallâhü vahdehû lâ şerîke leh, lehü’l-mülkü ve lehü’l-hamdü ve hüve alâ külli şey’in kadîr',x:'La ilaha illallahu wahdahu la sharika lah, lahul-mulku wa lahul-hamdu wa huwa ala kulli shay’in qadir'},sh:{tr:'Lâ ilâhe illallâhü vahdeh',ar:'لَا إِلٰهَ إِلَّا اللّٰهُ وَحْدَهُ',x:'La ilaha illallahu wahdah'},mn:{tr:'Allah’tan başka ilâh yoktur. O tektir, ortağı yoktur. Mülk O’nundur, hamd O’nadır ve O’nun her şeye gücü yeter.',en:'There is no god but Allah alone, without partner. His is the dominion, His is the praise, and He has power over all things.',de:'Es gibt keinen Gott außer Allah allein, Er hat keinen Partner. Sein ist die Herrschaft, Sein ist das Lob, und Er hat Macht über alle Dinge.',fr:'Il n’y a de dieu qu’Allah, seul, sans associé. À Lui la royauté, à Lui la louange, et Il est capable de toute chose.'},t:1},
   tevhid:{ar:'لَا إِلٰهَ إِلَّا اللّٰهُ',rd:{tr:'Lâ ilâhe illallah',x:'La ilaha illallah'},mn:{tr:'Allah’tan başka ilah yoktur.',en:'There is no god but Allah.',de:'Es gibt keinen Gott außer Allah.',fr:'Il n’y a de dieu qu’Allah.'},t:100},
   istigfar:{ar:'أَسْتَغْفِرُ اللّٰهَ',rd:{tr:'Estağfirullah',x:'Astaghfirullah'},mn:{tr:'Allah’tan bağışlanma dilerim.',en:'I seek Allah’s forgiveness.',de:'Ich bitte Allah um Vergebung.',fr:'Je demande pardon à Allah.'},t:100},
   salavat:{ar:'اللّٰهُمَّ صَلِّ عَلَى مُحَمَّدٍ',rd:{tr:'Allâhümme salli alâ Muhammed',x:'Allahumma salli ala Muhammad'},mn:{tr:'Allah’ım, Muhammed’e salât eyle.',en:'O Allah, send blessings upon Muhammad.',de:'O Allah, segne Muhammad.',fr:'Ô Allah, prie sur Muhammad.'},t:100}
  };
  const PRESETS=['tesbihat','subhan','hamd','akbar','tevhid','istigfar','salavat'];
- const SEQ=['subhan','hamd','akbar'];
+ const SEQ=['subhan','hamd','akbar','tahlil'],LAST=SEQ.length-1;
  // ---- Looks ----
  // r: rarity (as in the Market), p: price in Sparkles (0 = free), earn: how an earn-only look is won.
  // r: rarity, p: price in Sparkles (0 = free or not sold), earn: how an earn-only look is won. c: light, mid, dark colours;
@@ -57,7 +59,7 @@
   {id:'bayram',r:'event',p:0,earn:{k:'event',n:1},c:['#5fd19a','#167a4e','#043a22'],tile:1,gloss:.7,cord:'#ffd76a',tas:'#ffd76a'}
  ];
  const T={
-  tr:{title:'Tesbih',list:'Zikirler',skins:'Tesbihim',tesbihat:'Namaz sonrası tesbihat',tesbihatD:'33 Sübhânallah · 33 Elhamdülillâh · 33 Allâhu ekber',
+  tr:{title:'Tesbih',list:'Zikirler',skins:'Tesbihim',tesbihat:'Namaz sonrası tesbihat',tesbihatD:'33 Sübhânallah · 33 Elhamdülillâh · 33 Allâhu ekber · 1 Lâ ilâhe illallâhü vahdeh…',
    tap:'Dokun · basılı tut: sıfırla',round:n=>'Tur '+n,today:n=>'Bugün '+n,done:n=>n+' tamam',next:z=>'Sıradaki: '+z,allDone:'Tesbihat tamamlandı',again:'Baştan başla',cont:'Devam et',
    reset:'Sayaç sıfırlandı',add:'Kendi zikrini ekle',addName:'Zikrin adı',addCount:'Kaç kez?',save:'Kaydet',cancel:'Vazgeç',del:'Sil',mine:'Benim zikirlerim',
    vib:'Titreşim',on:'Açık',off:'Kapalı',close:'Kapat',back:'Geri',free:'Ücretsiz',owned:'Sende',use:'Kullan',inUse:'Seçili',buy:'Satın al',
@@ -66,7 +68,7 @@
    entry:'Tesbih',entryD:'Zikirlerini dokunarak say. Kaldığın yer saklanır.',entryGo:'Tesbihi aç',where:(z,n,t)=>z+' '+n+' / '+t,
    rar:{common:'Sıradan',rare:'Ender',epic:'Nadir',legendary:'Efsanevi'},
    names:{wood:'Ahşap',walnut:'Ceviz',olive:'Zeytin ağacı',ebony:'Abanoz',amber:'Kehribar',jade:'Yeşim',agate:'Akik',pearl:'Sedef',lapis:'Lacivert taş',silver:'Gümüş püsküllü',gold:'Altın işlemeli',nur:'Nur'}},
-  en:{title:'Prayer beads',list:'Dhikr',skins:'My beads',tesbihat:'After-prayer tasbih',tesbihatD:'33 Subhanallah · 33 Alhamdulillah · 33 Allahu akbar',
+  en:{title:'Prayer beads',list:'Dhikr',skins:'My beads',tesbihat:'After-prayer tasbih',tesbihatD:'33 Subhanallah · 33 Alhamdulillah · 33 Allahu akbar · 1 La ilaha illallahu wahdah…',
    tap:'Tap · hold to reset',round:n=>'Round '+n,today:n=>'Today '+n,done:n=>n+' done',next:z=>'Next: '+z,allDone:'Tasbih complete',again:'Start again',cont:'Continue',
    reset:'Counter reset',add:'Add your own dhikr',addName:'Name of the dhikr',addCount:'How many times?',save:'Save',cancel:'Cancel',del:'Delete',mine:'My dhikr',
    vib:'Vibration',on:'On',off:'Off',close:'Close',back:'Back',free:'Free',owned:'Owned',use:'Use',inUse:'In use',buy:'Buy',
@@ -75,7 +77,7 @@
    entry:'Prayer beads',entryD:'Count your dhikr with a tap. Your place is kept.',entryGo:'Open the beads',where:(z,n,t)=>z+' '+n+' / '+t,
    rar:{common:'Common',rare:'Rare',epic:'Epic',legendary:'Legendary'},
    names:{wood:'Wood',walnut:'Walnut',olive:'Olive wood',ebony:'Ebony',amber:'Amber',jade:'Jade',agate:'Agate',pearl:'Mother-of-pearl',lapis:'Lapis',silver:'Silver tassel',gold:'Gold inlay',nur:'Nur'}},
-  de:{title:'Gebetskette',list:'Dhikr',skins:'Meine Kette',tesbihat:'Tasbih nach dem Gebet',tesbihatD:'33 Subhanallah · 33 Alhamdulillah · 33 Allahu akbar',
+  de:{title:'Gebetskette',list:'Dhikr',skins:'Meine Kette',tesbihat:'Tasbih nach dem Gebet',tesbihatD:'33 Subhanallah · 33 Alhamdulillah · 33 Allahu akbar · 1 La ilaha illallahu wahdah…',
    tap:'Tippen · halten zum Zurücksetzen',round:n=>'Runde '+n,today:n=>'Heute '+n,done:n=>n+' fertig',next:z=>'Als Nächstes: '+z,allDone:'Tasbih fertig',again:'Neu beginnen',cont:'Weiter',
    reset:'Zähler zurückgesetzt',add:'Eigenen Dhikr hinzufügen',addName:'Name des Dhikr',addCount:'Wie oft?',save:'Speichern',cancel:'Abbrechen',del:'Löschen',mine:'Meine Dhikr',
    vib:'Vibration',on:'An',off:'Aus',close:'Schließen',back:'Zurück',free:'Kostenlos',owned:'Im Besitz',use:'Benutzen',inUse:'Aktiv',buy:'Kaufen',
@@ -84,7 +86,7 @@
    entry:'Gebetskette',entryD:'Zähle deinen Dhikr mit einem Tippen. Deine Stelle bleibt gespeichert.',entryGo:'Kette öffnen',where:(z,n,t)=>z+' '+n+' / '+t,
    rar:{common:'Gewöhnlich',rare:'Selten',epic:'Episch',legendary:'Legendär'},
    names:{wood:'Holz',walnut:'Nussbaum',olive:'Olivenholz',ebony:'Ebenholz',amber:'Bernstein',jade:'Jade',agate:'Achat',pearl:'Perlmutt',lapis:'Lapislazuli',silver:'Silberquaste',gold:'Goldintarsie',nur:'Nur'}},
-  fr:{title:'Chapelet',list:'Dhikr',skins:'Mon chapelet',tesbihat:'Tasbih après la prière',tesbihatD:'33 Subhanallah · 33 Alhamdulillah · 33 Allahu akbar',
+  fr:{title:'Chapelet',list:'Dhikr',skins:'Mon chapelet',tesbihat:'Tasbih après la prière',tesbihatD:'33 Subhanallah · 33 Alhamdulillah · 33 Allahu akbar · 1 La ilaha illallahu wahdah…',
    tap:'Touche · maintiens pour remettre à zéro',round:n=>'Tour '+n,today:n=>'Aujourd’hui '+n,done:n=>n+' terminé',next:z=>'Ensuite : '+z,allDone:'Tasbih terminé',again:'Recommencer',cont:'Continuer',
    reset:'Compteur remis à zéro',add:'Ajouter ton dhikr',addName:'Nom du dhikr',addCount:'Combien de fois ?',save:'Enregistrer',cancel:'Annuler',del:'Supprimer',mine:'Mes dhikr',
    vib:'Vibration',on:'Activée',off:'Désactivée',close:'Fermer',back:'Retour',free:'Gratuit',owned:'Possédé',use:'Utiliser',inUse:'Utilisé',buy:'Acheter',
@@ -93,7 +95,7 @@
    entry:'Chapelet',entryD:'Compte ton dhikr d’une touche. Ta place est gardée.',entryGo:'Ouvrir le chapelet',where:(z,n,t)=>z+' '+n+' / '+t,
    rar:{common:'Commun',rare:'Rare',epic:'Épique',legendary:'Légendaire'},
    names:{wood:'Bois',walnut:'Noyer',olive:'Olivier',ebony:'Ébène',amber:'Ambre',jade:'Jade',agate:'Agate',pearl:'Nacre',lapis:'Lapis-lazuli',silver:'Gland d’argent',gold:'Incrusté d’or',nur:'Nur'}},
-  ar:{title:'المسبحة',list:'الأذكار',skins:'مسبحتي',tesbihat:'تسبيح ما بعد الصلاة',tesbihatD:'٣٣ سبحان الله · ٣٣ الحمد لله · ٣٣ الله أكبر',
+  ar:{title:'المسبحة',list:'الأذكار',skins:'مسبحتي',tesbihat:'تسبيح ما بعد الصلاة',tesbihatD:'٣٣ سبحان الله · ٣٣ الحمد لله · ٣٣ الله أكبر · ١ لا إله إلا الله وحده…',
    tap:'انقر · اضغط مطولًا للتصفير',round:n=>'الدورة '+n,today:n=>'اليوم '+n,done:n=>'تمّ '+n,next:z=>'التالي: '+z,allDone:'اكتمل التسبيح',again:'ابدأ من جديد',cont:'متابعة',
    reset:'تم تصفير العداد',add:'أضف ذكرك',addName:'اسم الذكر',addCount:'كم مرة؟',save:'حفظ',cancel:'إلغاء',del:'حذف',mine:'أذكاري',
    vib:'الاهتزاز',on:'مفعّل',off:'متوقف',close:'إغلاق',back:'رجوع',free:'مجاني',owned:'لديك',use:'استخدم',inUse:'مستخدمة',buy:'شراء',
@@ -323,7 +325,8 @@ return function(kind,W,H,p,n){
  return `<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg"><defs>${d}</defs>${b}</svg>`;
 };})();
 
- const zName=id=>{const L=lang();if(id==='tesbihat')return t().tesbihat;const c=custom().find(x=>x.id===id);if(c)return c.name;const z=Z[id];return !z?id:L==='ar'?z.ar:L==='tr'?z.rd.tr:z.rd.x};
+ const zName=id=>{const L=lang();if(id==='tesbihat')return t().tesbihat;const c=custom().find(x=>x.id===id);if(c)return c.name;const z=Z[id];if(!z)return id;if(z.sh)return z.sh[L]||z.sh.x;return L==='ar'?z.ar:L==='tr'?z.rd.tr:z.rd.x};
+ const zRead=id=>{const z=Z[id];return lang()==='tr'?z.rd.tr:z.rd.x}; // the whole reading, also where the name is shortened
  const zMean=id=>{const z=Z[id];if(!z||lang()==='ar')return'';return z.mn[lang()]||z.mn.en};
  // ---- State ----
  function meta(){const st=app();const m=st.tesbihMeta=st.tesbihMeta&&typeof st.tesbihMeta==='object'?st.tesbihMeta:{};
@@ -336,7 +339,7 @@ return function(kind,W,H,p,n){
  function custom(m){const x=(m||app().tesbihMeta||{}).custom;return Array.isArray(x)?x:[]}
  let saveT=0;const save=(now)=>{clearTimeout(saveT);const f=()=>{try{saveState()}catch(_){}};if(now)f();else saveT=setTimeout(f,700)};
  // The current step: its dhikr id and target.
- function cur(){const m=meta();if(m.z==='tesbihat'){const s=SEQ[Math.min(m.step,2)];return{id:s,target:33}}
+ function cur(){const m=meta();if(m.z==='tesbihat'){const s=SEQ[Math.min(m.step,LAST)];return{id:s,target:Z[s].t}}
   const c=custom().find(x=>x.id===m.z);if(c)return{id:c.id,target:Math.max(1,Number(c.target)||33)};return{id:m.z,target:Z[m.z].t}}
  // ---- Looks: owned, earned, bought ----
  const skin=id=>SKINS.find(s=>s.id===id)||SKINS[0];
@@ -571,7 +574,7 @@ function StrandView(cv,onHit,axis){let g=cv.getContext('2d');const V=axis==='v';
   return {n:m.n,target:c.target,seg,round:m.z==='tesbihat'?'':L.round(m.round)}}
  function zkHtml(){const c=cur(),z=Z[c.id],L=t(),lg=lang();
   if(!z)return '<div class="tes-zk"><div class="tes-ok big">'+esc(zName(c.id))+'</div></div>';
-  return '<div class="tes-zk"><div class="tes-ar" lang="ar" dir="rtl">'+z.ar+'</div>'+(lg==='ar'?'':'<div class="tes-ok">'+esc(zName(c.id))+'</div><div class="tes-mn">'+esc(zMean(c.id))+'</div>')+'</div>'}
+  return '<div class="tes-zk'+(z.sh?' long':'')+'"><div class="tes-ar" lang="ar" dir="rtl">'+z.ar+'</div>'+(lg==='ar'?'':'<div class="tes-ok">'+esc(zRead(c.id))+'</div><div class="tes-mn">'+esc(zMean(c.id))+'</div>')+'</div>'}
  function paint(){if(!el)return;const m=meta(),L=t(),c=counterHtml();
   setData('skin',m.skin);setData('view',m.view);
   setText('.tes-title',m.z==='tesbihat'?L.tesbihat:L.title);
@@ -588,8 +591,8 @@ function StrandView(cv,onHit,axis){let g=cv.getContext('2d');const V=axis==='v';
  function setText(sel,v){const n=el.querySelector(sel);if(n&&n.textContent!==v)n.textContent=v}
  function setData(k,v){if(el&&el.dataset[k]!==v)el.dataset[k]=v}
  function setHtml(sel,h){const n=el.querySelector(sel);if(n&&n._h!==h){n._h=h;n.innerHTML=h}}
-// Share of the current target done; the tesbihat counts its three steps together.
-function progress(){const m=meta(),c=cur();if(m.z==='tesbihat')return Math.min(1,(Math.min(m.step,2)*33+m.n)/99);return Math.min(1,m.n/Math.max(1,c.target))}
+// Share of the current target done; the tesbihat counts its steps together (100).
+function progress(){const m=meta(),c=cur();if(m.z==='tesbihat')return Math.min(1,(SEQ.slice(0,Math.min(m.step,LAST)).reduce((n,k)=>n+Z[k].t,0)+m.n)/SEQ.reduce((n,k)=>n+Z[k].t,0));return Math.min(1,m.n/Math.max(1,c.target))}
 let bgKey='',bgT=0,bgLast=0;
 // The scene is a large SVG; rebuilding it on every fast tap made the beads stutter on iPhone.
 // It now follows the count once the taps pause, or about every 3 s while they go on.
@@ -614,19 +617,19 @@ function paintBgNow(pr){if(!el)return;const m=meta(),box=el.querySelector('.tes-
   m.n++;m.day.n++;if(view){if(!(o&&o.dragged))view.pull()}
   const nEl=el&&el.querySelector('.tes-n');if(nEl&&nEl.animate&&!reduced()){try{nEl.animate([{transform:'scale(1.14)'},{transform:'scale(1)'}],{duration:180,easing:'ease-out'})}catch(_){}}
   if(m.n>=c.target){
-   if(m.z==='tesbihat'){hap(m.step>=2?'done':'round');m.n=c.target;paint();showDone();save(true);return}
+   if(m.z==='tesbihat'){hap(m.step>=LAST?'done':'round');m.n=c.target;paint();showDone();save(true);return}
    hap('round');m.n=0;m.round++;flash()}
   else if(!view)hap('tick');
   paint();save()}
  function flash(){if(view)view.celebrate();if(!el)return;const f=el.querySelector('.tes-flash');f.classList.remove('go');void f.offsetWidth;f.classList.add('go')}
- function showDone(){const m=meta(),L=t(),d=el.querySelector('.tes-done');const last=m.step>=2;
-  d.querySelector('.tes-done-n').textContent=String(cur().target);
+ function showDone(){const m=meta(),L=t(),d=el.querySelector('.tes-done');const last=m.step>=LAST;
+  d.querySelector('.tes-done-n').textContent=last?'100':String(cur().target);
   d.querySelector('h3').textContent=last?L.allDone:L.done(zName(SEQ[m.step]));
   d.querySelector('p').textContent=last?'':L.next(zName(SEQ[m.step+1]));
   d.querySelector('.tes-steps').innerHTML=SEQ.map((s,i)=>'<span class="'+(i<=m.step?'ok':i===m.step+1?'now':'')+'">'+(i<=m.step?'✓ ':'')+esc(zName(s))+'</span>').join('');
   d.querySelector('.tes-go').textContent=last?L.again:L.cont;d.hidden=false;flash();
   setTimeout(()=>{try{d.querySelector('.tes-go').focus({preventScroll:true})}catch(_){}},300)}
- function nextStep(){const m=meta(),d=el.querySelector('.tes-done');d.hidden=true;if(m.step>=2){m.step=0}else m.step++;m.n=0;paint();save(true)}
+ function nextStep(){const m=meta(),d=el.querySelector('.tes-done');d.hidden=true;if(m.step>=LAST){m.step=0}else m.step++;m.n=0;paint();save(true)}
  function resetCount(){if(view)view.reset();const m=meta();m.n=0;if(m.z==='tesbihat')m.step=0;m.round=1;paint();save(true);hap('round');toast(t().reset)}
  function toast(msg){try{if(typeof window.toast==='function'){window.toast(msg);return}}catch(_){}}
  function open(){
@@ -697,7 +700,7 @@ function makeView(){if(!el)return;const cv=el.querySelector('.tes-cv'),m=meta();
   s.querySelector('.tes-sheet-back').addEventListener('click',closeSheet);s.querySelector('.tes-sheet-x').addEventListener('click',closeSheet);return s}
  function openList(){const L=t(),m=meta();
   const row=(id,ar,name,sub,n,mine)=>'<button type="button" class="tes-it'+(m.z===id?' sel':'')+'" data-z="'+esc(id)+'"><span class="tes-it-ar" lang="ar" dir="rtl">'+ar+'</span><span class="tes-it-tx"><b>'+esc(name)+'</b>'+(sub?'<small>'+esc(sub)+'</small>':'')+'</span><em>'+n+'</em>'+(mine?'<span class="tes-del" data-del="'+esc(id)+'" role="button" aria-label="'+esc(L.del)+'">×</span>':'')+'</button>';
-  let b=row('tesbihat','تسبيحات',L.tesbihat,L.tesbihatD,99);
+  let b=row('tesbihat','تسبيحات',L.tesbihat,L.tesbihatD,100);
   for(const id of PRESETS.slice(1)){const z=Z[id];b+=row(id,z.ar.replace(/[ً-ٰٟ]/g,''),zName(id),zMean(id),z.t)}
   const cs=custom();if(cs.length){b+='<h4>'+esc(L.mine)+'</h4>'+cs.map(c=>row(c.id,'ذكر',c.name,'',c.target,true)).join('')}
   b+='<form class="tes-add"><b>'+esc(L.add)+'</b><input id="tesAddName" maxlength="40" placeholder="'+esc(L.addName)+'" required><label>'+esc(L.addCount)+' <input id="tesAddCount" type="number" inputmode="numeric" pattern="[0-9]*" min="1" max="9999" value="33" required></label><span class="tes-add-q">'+[33,99,100,500,1000].map(n=>'<button type="button" data-n="'+n+'">'+n+'</button>').join('')+'</span><button type="submit">'+esc(L.save)+'</button></form>';

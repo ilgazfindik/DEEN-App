@@ -1,6 +1,6 @@
 # Bekleyen işler
 
-Son güncelleme: 14 Aralık 2026 (ürün kararları alındı)
+Son güncelleme: 21 Aralık 2026
 
 ## Senin yapman gerekenler
 - **Xcode 27 / iOS 27 SDK (Nisan 2027'ye kadar):** Apple, Nisan 2027'den itibaren yüklemelerin iOS 27 SDK ile derlenmesini istiyor (ITMS-90725 uyarısı). GitHub'ın Mac sunucularında Xcode 27 çıkınca iOS derleme ayarı güncellenmeli.
@@ -22,8 +22,8 @@ Son güncelleme: 14 Aralık 2026 (ürün kararları alındı)
 - U13-S01-X005: erkekte avret "göbekten" (Hanefî: göbek altından).
 - U13-S05-X005 ile U18-S04-X007 kaza namazı zamanında çelişiyor.
 - U09-S02-X004 sûra üfürülme sayısı; U16-S01-X005 / U22-S02-X005 zekâtın farz kılındığı yıl; U18-S04-X001 seferîlik mesafesinde "yaklaşık".
-- 448 Arapça soru uzman listesinde (CSV dosyaları daha önce verildi).
-- Tesbih zikirleri (`assets/design/tesbih.js`): Arapça yazılışlar, Türkçe okunuşlar, 5 dildeki anlamlar ve sayılar (33/100). Yayından önce bir uzmana kontrol ettirilmeli.
+- 448 Arapça soru 21 Aralık 2026'da kaynaklarla karşılaştırıldı (hoca onayı değildir). Cevap anahtarında yanlış yok. Düzeltilenler: üstün/ötre Türkçede e/ü (kalın harflerde a/u) oldu (Diyanet Elif-Bâ), kelime okunuşları Türkçe (kul, hüve, lem), «هُوَ» karşılığı "O (erkek)" yerine "O", الْإِنسَانَ sorusunda ikinci doğru sayılabilecek ال şıkkı, "Kaf (ق)" adının cevabı göstermesi.
+- Tesbih zikirleri de karşılaştırıldı: yazılış, okunuş ve anlamlarda hata yok; 33/33/33 Müslim 597'de geçiyor. Aynı hadiste 100'ü tamamlayan "Lâ ilâhe illallâhü vahdehû…" tesbihatın 4. adımı olarak eklendi (21 Aralık).
 
 ## Teknik işler
 13 Aralık 2026'da yapıldı:
@@ -59,6 +59,7 @@ Kalanlar:
 - Günün Sorusu, Lig, Halka, Sezon yolu, ücretsiz seri onarma (2 ders), yol arkadaşının ders sonu notu eklendi (`assets/design/social.js`).
 - Lig Supabase'te: `league_players`, `league_scores`, `league_results`, `halkas` tabloları ve `league_*` / `halka_*` fonksiyonları.
   Hafta kapanışı pg_cron ile Pazartesi 00:10 UTC (`league-weekly-close`). Haftalık XP sınırı: günde 900.
-- **Senin yapman gereken:** Yol arkadaşı büyüme aşamaları (Yavru → Genç → Bilge) şimdilik çerçeve ve boyutla gösteriliyor.
-  Her hayvan için Genç ve Bilge çizimleri gelince gerçek görsel değişim eklenecek.
+- **Yapıldı:** Yol arkadaşı büyüme çizimleri (6 hayvan × Genç ve Bilge) oyunda: Hayvan Odası, avatar, büyüme mesajı ve ders pozları.
+  **Kalan:** Kaplumbağa Bilge pozları (gelene kadar Genç pozları görünür); Hayvan Odası'nda başka kıyafet giyilince hayvan hâlâ yavru.
+  Promptlar: https://claude.ai/artifact/XgtDB4PwrpFPjkQXsvS8Wn
 - Lig ilk haftalarda az oyunculu olabilir; sahte oyuncu yok, grup küçükse "henüz kimse yok" yazıyor.

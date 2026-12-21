@@ -8,9 +8,9 @@ const server=http.createServer((req,res)=>{let p=path.join(root,decodeURICompone
 (async()=>{
  await new Promise(r=>server.listen(0,'127.0.0.1',r));const url='http://127.0.0.1:'+server.address().port+'/index.html';
  let browser;try{browser=await chromium.launch({channel:'chrome',headless:true,args:['--no-sandbox','--disable-dev-shm-usage']})}catch(_){browser=await chromium.launch({headless:true,args:['--no-sandbox']})}
- for(const animal of ['owl','cat','wolf','lion','eagle','turtle']){
+ for(const [animal,xp,grown] of [['owl',420,''],['cat',420,''],['wolf',420,''],['lion',420,''],['eagle',420,''],['turtle',420,''],['lion',2000,'genc'],['owl',6000,'bilge'],['turtle',6000,'genc|bilge']]){
   const ctx=await browser.newContext({viewport:{width:393,height:852},serviceWorkers:'block',isMobile:true,hasTouch:true});
-  await ctx.addInitScript(a=>{localStorage.setItem('deen_app_language_v1','tr');localStorage.setItem('deen_v4_1_state',JSON.stringify({onboarded:true,energy:30,xp:420,streak:3,learningProfile:'adult',profile:{name:'QA',companion:a},settings:{language:'tr',onboardingLanguageConfirmed:true},completed:[],mistakes:[]}))},animal);
+  await ctx.addInitScript(([a,xp])=>{localStorage.setItem('deen_app_language_v1','tr');localStorage.setItem('deen_v4_1_state',JSON.stringify({onboarded:true,energy:30,xp,streak:3,learningProfile:'adult',profile:{name:'QA',companion:a},settings:{language:'tr',onboardingLanguageConfirmed:true},completed:[],mistakes:[]}))},[animal,xp]);
   const page=await ctx.newPage();await page.goto(url);await page.waitForSelector('.navbtn',{timeout:90000});await page.waitForTimeout(3000);
   await page.locator('.v680-main').first().click();await page.waitForSelector('#answerArea .option',{timeout:30000});await page.waitForTimeout(1500);
   let seenCorrect=false;
@@ -24,6 +24,7 @@ const server=http.createServer((req,res)=>{let p=path.join(root,decodeURICompone
    await page.waitForSelector('#feedback.show',{timeout:10000});await page.waitForTimeout(1600);
    const r=await page.evaluate(()=>{const i=document.querySelector('#lesson .deen-character-question-avatar img');return i?{src:i.getAttribute('src'),w:i.naturalWidth,done:i.complete}:null});
    assert.ok(r,animal+': the character is there');assert.ok(r.done&&r.w>0,animal+': the character picture is decoded ('+r.src+')');
+   assert.equal(/_(genc|bilge)_/.test(r.src),!!grown,animal+' '+xp+': the picture fits the growth stage ('+r.src+')');if(grown)assert.match(r.src,new RegExp('_('+grown+')_'));
    if(/_correct\./.test(r.src))seenCorrect=true;
   }
   assert.ok(seenCorrect,animal+': the correct pose appeared after the second right answer');
