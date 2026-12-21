@@ -156,3 +156,4 @@ img.tes-art{display:block;object-fit:contain}
 .tes-flc b{font-size:12px;line-height:1.2}
 
 .tes-zk.long{max-width:360px}.tes-zk.long .tes-ar{font-size:21px;line-height:1.6}.tes-zk.long .tes-ok{font-size:14px;line-height:1.35}.tes-zk.long .tes-mn{font-size:12px}
+@media (max-width:350px){.tes-title{font-size:13px;line-height:1.15}.tes-zk.long .tes-ar{font-size:18px}}

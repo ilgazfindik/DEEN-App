@@ -374,3 +374,8 @@ button.mk-prem-c{cursor:pointer}button.mk-prem-c[disabled]{cursor:default}
 .mk-tes .tes-art{width:100%;height:auto;max-width:96px}
 .mk-tes-open{border:1px solid rgba(255,217,120,.45);background:rgba(255,217,120,.12);color:#ffd978;border-radius:12px;padding:6px 10px;font:800 12px/1 Nunito,system-ui,sans-serif;cursor:pointer}
 .mk-sheet-art-tes .tes-art{width:170px;height:auto;position:relative}
+/* Long names (German) break inside their card, and "Display Zoom" phones (320 pt wide) keep the four slots on screen. */
+.mk-name{overflow-wrap:anywhere;hyphens:auto;-webkit-hyphens:auto}
+.mk-slots{grid-template-columns:repeat(4,minmax(0,1fr))}
+.mk-slot{min-width:0;overflow-wrap:anywhere;hyphens:auto;-webkit-hyphens:auto}
+@media (max-width:350px){.mk-offer-rib{font-size:8px;top:9px;right:-34px}.mk-slot{font-size:10px}}

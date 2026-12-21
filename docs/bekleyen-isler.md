@@ -41,7 +41,7 @@ Son güncelleme: 21 Aralık 2026
 - "Ünite Challenge" Türkçe ekranda "Ünite Meydan Okuması" olarak gösteriliyor (kaynak anahtar aynı kaldı).
 
 Kalanlar:
-- Büyük yazı boyutunda taşma kontrolü (cihazda).
+- Büyük yazı: uygulama yazıları sabit boyutlu, iPhone "Büyük Yazı" ayarı etkilemiyor. "Büyütülmüş Ekran" (320 nokta) beş dilde tarandı, taşan yerler düzeltildi (21 Aralık).
 
 ## Arka plan müziği
 - "Morning in the Valley" (`assets/audio/music-loop.m4a` / `.mp3`) çalıyor; lisans konusu kullanıcı tarafından halledildi. Değiştirmek için iki dosyayı ve `assets/design/sound.js` içindeki `LOOP_LEN` değerini güncellemek yeterli.

@@ -728,6 +728,7 @@
 .dcz-top>*{pointer-events:auto}
 .dcz-x{flex:0 0 auto;width:44px;height:44px;border-radius:50%;border:0;background:rgba(0,0,0,.38);color:#fff;display:grid;place-items:center;cursor:pointer;backdrop-filter:blur(6px)}
 .dcz-pill{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;text-align:center;padding:9px 12px;border-radius:999px;background:rgba(0,0,0,.34);font:600 13px/1 inherit;backdrop-filter:blur(6px);white-space:nowrap}
+@media (max-width:350px){.dcz-pill{padding:9px 6px;font-size:11.5px}}
 .dcz-save{flex:0 0 auto;min-height:44px;padding:0 16px;border-radius:999px;border:0;background:linear-gradient(180deg,#f9e7b4,#e2b95f);box-shadow:0 3px 0 #a8823a;color:#16122f;font:700 15px/1 inherit;cursor:pointer;white-space:nowrap;transition:opacity .2s,transform .15s}
 .dcz-save.off{background:rgba(255,255,255,.16);box-shadow:none;color:rgba(255,255,255,.6);cursor:default}
 .dcz-save:not(.off):active{transform:scale(.96)}
