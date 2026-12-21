@@ -58,13 +58,13 @@ for(const lang of ['en','de','fr','ar']){
   }
  }
 }
-// New units (U16+): path metadata in five languages, seven stages each, following U15 without gaps, and 100 questions per unit.
+// New units (U16+): path metadata in five languages, seven stages each, following U15 without gaps, and 150 questions per unit.
 const M=win.DEEN_UNITS_PLUS_META;assert(M&&Array.isArray(M.units),'units-plus metadata');
 M.units.forEach((m,i)=>{
  assert.equal(m.unit,'U'+String(16+i),'unit order');assert(M.sections[String(m.section)],'section of '+m.unit);
  for(const l of ['tr','en','de','fr','ar'])assert(m.name[l]&&m.desc[l]&&Object.keys(m.titles[l]).length===7,'meta '+l+' '+m.unit);
  assert.equal(JSON.stringify(m.stages.map(s=>s.id)),JSON.stringify([1,2,3,4,5,6,7].map(n=>m.unit+'-S0'+n)),'stages '+m.unit);
  assert.equal(JSON.stringify(m.langs),JSON.stringify(['tr','en','de','fr','ar']),'every language of '+m.unit);
- assert.equal(per[m.unit],100,'100 questions in '+m.unit);
+ assert.equal(per[m.unit],150,'150 questions in '+m.unit);
 });
 console.log('Extra Learn-path questions ok:',Q.length,JSON.stringify(per));

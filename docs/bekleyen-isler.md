@@ -52,14 +52,16 @@ Kalanlar:
 - Satışı açmak: `SALES=true` yap. Test cihazında gerçek satış ekranını görmek için localStorage `deen_sales_preview` = `1`.
 - Mali müşavire sorulacaklar: GVK 20/B mobil uygulama istisnası Bağ-Kur'u tetikliyor mu, genç girişimci desteği, mevcut sigortalılık durumu.
 
-## Yeni sorular (yarım kaldı)
-- 9 ünitede ajanların yazdığı sorular çalışma dalında (commit d834e244), içerik kontrolü yapılmadı, `build.py` çalıştırılmadı; oyunda yok.
+## Yeni sorular (21 Aralık 2026)
+- 1.027 yeni soru eklendi (5 dilde). Ek soru sayısı 2.363'ten 3.390'a çıktı. 16-30. ünitelerin her birinde 150 soru var; 1-15'te ayrıca 100'lük ana banka var.
+- Hepsi tek tek okundu ve standart kaynaklara göre yazıldı; hoca onayı yok (`needs_review`). "Bu soruda hata var" düğmesi açık.
+- Zekât hesap soruları nisabın üstünde kalacak şekilde büyütüldü.
 
 ## Sosyal katman (Build 145)
 - Günün Sorusu, Lig, Halka, Sezon yolu, ücretsiz seri onarma (2 ders), yol arkadaşının ders sonu notu eklendi (`assets/design/social.js`).
 - Lig Supabase'te: `league_players`, `league_scores`, `league_results`, `halkas` tabloları ve `league_*` / `halka_*` fonksiyonları.
   Hafta kapanışı pg_cron ile Pazartesi 00:10 UTC (`league-weekly-close`). Haftalık XP sınırı: günde 900.
 - **Yapıldı:** Yol arkadaşı büyüme çizimleri (6 hayvan × Genç ve Bilge) oyunda: Hayvan Odası, avatar, büyüme mesajı ve ders pozları.
-  **Kalan:** Kaplumbağa Bilge pozları (gelene kadar Genç pozları görünür); Hayvan Odası'nda başka kıyafet giyilince hayvan hâlâ yavru.
+  **Kalan:** Kaplumbağa Bilge pozları (gelene kadar Genç pozları görünür). Başka kıyafetlerde de büyümüş çizim var (37 kıyafet); 4 başörtülü kıyafette yavru çizimi kalıyor.
   Promptlar: https://claude.ai/artifact/XgtDB4PwrpFPjkQXsvS8Wn
 - Lig ilk haftalarda az oyunculu olabilir; sahte oyuncu yok, grup küçükse "henüz kimse yok" yazıyor.
