@@ -275,6 +275,18 @@ const server=http.createServer((req,res)=>{
  assert.match(await ev(()=>document.getElementById('avOther').getAttribute('src')),/lion_avatar\.png/,'only the own animal is replaced');
  await ev(()=>{state.companionMeta.outfit={}});
  await page.waitForFunction(()=>/cat_avatar\.png/.test(document.getElementById('avMine').getAttribute('src')),null,{timeout:6000});
+ // growth stages: with the default outfit the avatar and the room show the grown picture; another outfit keeps its own art
+ await ev(()=>{window.__st=2;window.DEEN_SOCIAL={stageInfo:()=>({stage:window.__st})}});
+ await page.waitForFunction(()=>/cat_bilge\.webp/.test(document.getElementById('avMine').dataset.dczAv||''),null,{timeout:6000});
+ await ev(()=>DEEN_COMPANIONS.open('animals',{force:true}));
+ assert.match(await page.locator('.dcz-char .dcz-base').getAttribute('src'),/cat_bilge\.webp/);
+ await ev(()=>DEEN_COMPANIONS.close());await page.waitForFunction(()=>!document.querySelector('.dcz-room'));
+ await ev(()=>{window.__st=1;state.companionMeta.outfit={cat:{body:'ot_robe_blue'}}});
+ await ev(()=>DEEN_COMPANIONS.open('animals',{force:true}));
+ assert.match(await page.locator('.dcz-char .dcz-base').getAttribute('src'),/ot_robe_blue/);
+ await ev(()=>DEEN_COMPANIONS.close());await page.waitForFunction(()=>!document.querySelector('.dcz-room'));
+ for(const a of ['lion','cat','owl','turtle','wolf','eagle'])for(const s of ['genc','bilge'])assert.ok(require('node:fs').existsSync(path.join(root,'assets/companions',a,a+'_'+s+'.webp')),a+s);
+ await ev(()=>{delete window.DEEN_SOCIAL;state.companionMeta.outfit={}});
  await ev(()=>{document.getElementById('avMine').remove();document.getElementById('avOther').remove()});
  // 6. every language renders without throwing
  for(const l of ['tr','en','de','fr','ar']){

@@ -76,6 +76,8 @@
  const BODY=['cat','lion','wolf','owl','turtle','eagle'];
  const OUT={list:[],groups:{},loaded:false};
  const bodySrc=id=>'assets/companions/'+id+'/'+id+'_body.webp';
+ /* Growth stages (Genç / Bilge): a grown picture of the animal in the default thobe. Shown while the default outfit is worn. */
+ const stageArt=a=>{let n=0;try{n=Number(window.DEEN_SOCIAL?.stageInfo?.().stage)||0}catch(_){}return n>0&&BODY.includes(a)?'assets/companions/'+a+'/'+a+(n>1?'_bilge':'_genc')+'.webp':''};
  const outItem=id=>OUT.list.find(o=>o.id===id);
  const outName=o=>(o.name&&(o.name[lang()]||o.name.en||o.name.tr))||o.id;
  const outFor=id=>OUT.list.filter(o=>o.art&&o.art[id]);
@@ -307,7 +309,7 @@
    const ov={};['head','neck','body','hand'].forEach(sl=>{const o=outItem(eff('o:'+sl));if(o&&o.art&&o.art[a]&&o.slot===sl)ov[sl]=o});
    const fullO=ov.body&&ov.body.full===true?ov.body:null,layers=Object.values(ov).filter(o=>o!==fullO).sort((x,y)=>(Number(x.z)||0)-(Number(y.z)||0));
    const hd=o=>!cls&&o.artHd&&typeof o.artHd[a]==='string'&&/^assets\/companions\/outfits\/[a-z]+\/hd\/ot_[a-z0-9_]+\.webp$/.test(o.artHd[a])?o.artHd[a]:o.art[a];
-   inner='<img class="dcz-base" src="'+esc(fullO?hd(fullO):bodySrc(a))+'" alt="">'+layers.map(o=>'<img class="dcz-layer" data-slot="'+o.slot+'" style="z-index:'+(Number(o.z)||10)+'" src="'+esc(o.art[a])+'" alt="">').join('');
+   inner='<img class="dcz-base" src="'+esc(fullO?(fullO.default===true&&stageArt(a))||hd(fullO):bodySrc(a))+'" alt="">'+layers.map(o=>'<img class="dcz-layer" data-slot="'+o.slot+'" style="z-index:'+(Number(o.z)||10)+'" src="'+esc(o.art[a])+'" alt="">').join('');
   }else inner='<img class="dcz-base dcz-av" src="'+avatarSrc(a)+'" alt="">';
   return '<div class="'+(cls||'dcz-char')+'">'+inner+(ac?'<i class="dcz-badge dcz-bdg" aria-hidden="true">'+ICON[ac.svg]+'</i>':'')+'</div>';
  }
@@ -564,13 +566,14 @@
     wrong, celebrate) are different poses and stay as they are. */
  const AV={cache:new Map(),busy:new Set()};
  const customised=a=>Object.values(wornOutfit(a)).some(id=>{const o=outItem(id);return !!o&&o.default!==true});
- const avKey=a=>{const w=wornOutfit(a);return a+'|'+Object.keys(w).sort().map(k=>w[k]).join(',')};
+ const avKey=a=>{const w=wornOutfit(a);return a+'|'+(customised(a)?'':stageArt(a))+'|'+Object.keys(w).sort().map(k=>w[k]).join(',')};
+ const redrawn=a=>customised(a)||!!stageArt(a);
  const loadImg=src=>new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=no;i.src=src});
  async function buildAvatar(a,key){
   const worn=Object.values(wornOutfit(a)).map(outItem).filter(o=>o&&o.art&&o.art[a]);
   const fullO=worn.find(o=>o.slot==='body'&&o.full===true);
   const layers=worn.filter(o=>o!==fullO).sort((x,y)=>(Number(x.z)||0)-(Number(y.z)||0));
-  const imgs=await Promise.all([fullO?fullO.art[a]:bodySrc(a)].concat(layers.map(o=>o.art[a])).map(loadImg));
+  const imgs=await Promise.all([fullO?(fullO.default===true&&stageArt(a))||fullO.art[a]:bodySrc(a)].concat(layers.map(o=>o.art[a])).map(loadImg));
   const W=512,H=768,c=document.createElement('canvas');c.width=W;c.height=H;
   const x=c.getContext('2d');imgs.forEach(i=>x.drawImage(i,0,0,W,H));
   const d=x.getImageData(0,0,W,H).data;let top=H,bot=0;
@@ -590,11 +593,11 @@
   const st=app();
   document.querySelectorAll('img[data-dcz-av]').forEach(img=>{ // put the original back when nothing is customised any more
    const a=String(st?.profile?.companion||'');
-   if(!st||!BODY.includes(a)||!OUT.list.length||!customised(a)){const o=img.dataset.dczOrig;if(o)img.setAttribute('src',o);delete img.dataset.dczAv;delete img.dataset.dczOrig}
+   if(!st||!BODY.includes(a)||!OUT.list.length||!redrawn(a)){const o=img.dataset.dczOrig;if(o)img.setAttribute('src',o);delete img.dataset.dczAv;delete img.dataset.dczOrig}
   });
   if(!st||!st.onboarded)return;
   const a=String(st.profile?.companion||'');
-  if(!BODY.includes(a)||!OUT.list.length||!customised(a))return;
+  if(!BODY.includes(a)||!OUT.list.length||!redrawn(a))return;
   const key=avKey(a),url=AV.cache.get(key);
   if(!url){
    if(!AV.busy.has(key)&&document.querySelector('img[src*="/'+a+'_avatar.png"],img[data-dcz-av]')){AV.busy.add(key);buildAvatar(a,key).catch(()=>{}).then(()=>{AV.busy.delete(key);try{swapAvatars()}catch(_){}})}

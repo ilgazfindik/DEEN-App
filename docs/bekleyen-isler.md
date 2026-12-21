@@ -59,6 +59,6 @@ Kalanlar:
 - Günün Sorusu, Lig, Halka, Sezon yolu, ücretsiz seri onarma (2 ders), yol arkadaşının ders sonu notu eklendi (`assets/design/social.js`).
 - Lig Supabase'te: `league_players`, `league_scores`, `league_results`, `halkas` tabloları ve `league_*` / `halka_*` fonksiyonları.
   Hafta kapanışı pg_cron ile Pazartesi 00:10 UTC (`league-weekly-close`). Haftalık XP sınırı: günde 900.
-- **Senin yapman gereken:** Yol arkadaşı büyüme aşamaları (Yavru → Genç → Bilge) şimdilik çerçeve ve boyutla gösteriliyor.
-  Her hayvan için Genç ve Bilge çizimleri gelince gerçek görsel değişim eklenecek. Promptlar: https://claude.ai/artifact/EzNC5E5GhnWEki8kZ9xr6p
+- **Yapıldı:** Yol arkadaşı büyüme çizimleri (6 hayvan × Genç ve Bilge) oyunda. Varsayılan cübbeyle, Hayvan Odası'nda,
+  avatarda ve büyüme mesajında görünür. **Kalan:** başka bir kıyafet giyildiğinde ve ders pozlarında hayvan hâlâ yavru görünüyor.
 - Lig ilk haftalarda az oyunculu olabilir; sahte oyuncu yok, grup küçükse "henüz kimse yok" yazıyor.
