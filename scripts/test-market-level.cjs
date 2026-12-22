@@ -28,7 +28,8 @@ const server=http.createServer((req,res)=>{let p=path.join(root,decodeURICompone
  await page.click('.lv-x');await page.waitForTimeout(400);
  // Market
  await ev(()=>DEEN_MARKET.open());await page.waitForTimeout(1200);
- for(const sel of ['.mk-offer','.mk-earnbar','.mk-quests','.mk-cal','.mk-slots','.mk-prem'])assert.ok(await ev(s=>!!document.querySelector('#marketScreen '+s),sel),'section '+sel);
+ for(const sel of ['.mk-offer','.mk-earnbar','.mk-quests','.mk-cal','.mk-slots'])assert.ok(await ev(s=>!!document.querySelector('#marketScreen '+s),sel),'section '+sel);
+ assert.equal(await ev(()=>!!document.querySelector('#marketScreen .mk-prem')),false,'no Premium shelf while nothing is sold');
  // Calendar: day 1 once a day.
  let c=await ev(()=>state.currency);
  await page.click('.mk-tab[data-tab="quests"]');await page.click('.mk-day.today',{force:true});await page.waitForTimeout(500);

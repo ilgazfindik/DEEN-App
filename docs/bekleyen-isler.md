@@ -66,3 +66,9 @@ Son güncelleme: 22 Aralık 2026
 
 ## Market (22 Aralık)
 - Üç sekme: Fırsatlar, Görevler, Koleksiyon (`assets/design/market.js`, market-6). Nadirlik açıklaması sandıkların yanındaki "?" düğmesinde.
+
+## Yayın hazırlığı (22 Aralık)
+- Satış kapalıyken Premium uygulamada hiç görünmez (`deen-no-premium`); sesi olmayan 2 dinleme dersi kayıtlar gelene kadar gizli.
+- Başvuru rehberi `docs/app-store-basvuru.md`, metinler `docs/app-store-metni.md`, görseller `docs/magaza/`.
+- Gizlilik politikası güncellendi: Google Fonts çıktı, hesap yedeği ve soru bildirimi doğru anlatılıyor. Soru bildirimi artık hesaba bağlanmaz.
+- Büyümüş hayvanda (Genç/Bilge) profil sayfasının sürekli yeniden çizilmesi düzeltildi.

@@ -1,4 +1,3 @@
-        return ar-br||difficultyRank(a)-difficultyRank(b);
       });
     }
     return copy.sort((a,b)=>difficultyRank(a)-difficultyRank(b));

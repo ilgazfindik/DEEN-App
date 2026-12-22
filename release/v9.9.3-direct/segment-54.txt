@@ -1,5 +1,3 @@
-  .deen-qprog-grid{grid-template-columns:1fr!important}
-  .deen-wbw-tabs{grid-template-columns:repeat(2,minmax(0,1fr))!important}
   .deen-srs-actions,
   .deen-mem-actions,
   .deen-practice-actions{grid-template-columns:1fr!important}
@@ -451,3 +449,4 @@ window.DEEN_QURAN_MEM_V2={weak,openWeak,openContinuous,openSequence,reveal,grade
 <script id="deen-v10938-quran-personal-plan-js">
 (()=>{if(window.__deenV10938QuranPersonalPlan)return;window.__deenV10938QuranPersonalPlan=true;
 const IDS=['fatiha','ikhlas','falaq','nas','kafirun','nasr','masad','fil','quraysh','maun','sharh','tin','bayyina','zilzal','kawthar','asr'];
+function plan(){const q=DEEN_QURAN.ensureState();q.personalPlan=q.personalPlan&&typeof q.personalPlan==='object'?q.personalPlan:{active:true,dailyMinutes:5,weeklyDays:3,newAyahs:1,targetSurahs:['ikhlas','falaq','nas']};q.personalPlan.targetSurahs=Array.isArray(q.personalPlan.targetSurahs)?q.personalPlan.targetSurahs.filter(x=>IDS.includes(x)):['ikhlas'];return q.personalPlan}

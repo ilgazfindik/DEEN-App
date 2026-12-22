@@ -709,11 +709,11 @@
  let client=null;
  async function sb(){if(client)return client;const g=window.DEEN_AUTH_GATE;if(!g||!g.configured||!g.configured())return null;try{client=await g.sdk()}catch(_){client=null}return client}
  async function flush(){const q=read(QKEY,[]);if(!q.length||!navigator.onLine)return;const c=await sb();if(!c)return;
-  const left=[];for(const r of q){try{const {error}=await c.from('question_reports').insert(r);if(error&&!/violates|check constraint/i.test(error.message||''))left.push(r)}catch(_){left.push(r)}}
+  const left=[];for(const r of q){try{const {error}=await c.from('question_reports').insert({...r,user_id:null});if(error&&!/violates|check constraint/i.test(error.message||''))left.push(r)}catch(_){left.push(r)}}
   write(QKEY,left.slice(-50))}
  async function report(qid,reason,note,text){
   const sent=read(SENT,[]);if(sent.includes(qid))return {already:true};
-  const row={question_id:String(qid).slice(0,80),reason,note:note?String(note).slice(0,500):null,question_text:text?String(text).slice(0,600):null,lang:lang(),app_build:build()||null};
+  const row={question_id:String(qid).slice(0,80),reason,note:note?String(note).slice(0,500):null,question_text:text?String(text).slice(0,600):null,lang:lang(),app_build:build()||null,user_id:null}; // never linked to the account (privacy policy)
   const q=read(QKEY,[]);q.push(row);write(QKEY,q.slice(-50));write(SENT,sent.concat(qid).slice(-500));
   flush();return {ok:true}}
  function applyRetired(ids){const set=window.DEEN_RETIRED_IDS;if(!set||!ids)return;ids.forEach(id=>{if(typeof id==='string')set.add(id)})}

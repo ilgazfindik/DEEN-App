@@ -543,13 +543,13 @@
   const voice=window.DEEN_ARABIC_LETTER_AUDIO;
   const recorded=Object.keys(voice?.records||{}).length;
   if(!recorded)return fallback;
-  const playable=voice.previewCount(),pending=voice.pendingCount(),missing=CURRICULUM.count-recorded;
+  const playable=voice.previewCount(),missing=CURRICULUM.count-recorded;
   const messages=playable?{
-   tr:playable+' harfin sesi dinlenebilir (ses sahibi onaylı önizleme). '+pending+' kayıt bağımsız telaffuz incelemesinden geçmedi; '+missing+' harfin sesi henüz yok.',
-   en:playable+' letter recordings are playable as creator-confirmed previews. '+pending+' await independent pronunciation review; '+missing+' letters are unrecorded.',
-   ar:'يمكن الاستماع إلى '+playable+' تسجيلات أكّدها صاحبها. لم تخضع '+pending+' تسجيلات لمراجعة نطق مستقلة، و'+missing+' حرفًا بلا تسجيل.',
-   de:playable+' Buchstaben sind als vom Urheber bestätigte Vorschau hörbar. '+pending+' warten auf unabhängige Ausspracheprüfung; '+missing+' fehlen.',
-   fr:playable+' lettres sont audibles en aperçu confirmé par leur créateur. '+pending+' attendent une vérification indépendante ; '+missing+' restent sans enregistrement.'
+   tr:playable+' harfin sesini dinleyebilirsin.',
+   en:'You can listen to the sound of '+playable+' letters.',
+   ar:'يمكنك الاستماع إلى نطق '+playable+' حرفًا.',
+   de:'Du kannst dir '+playable+' Buchstaben anhören.',
+   fr:'Tu peux écouter le son de '+playable+' lettres.'
   }:{
    tr:recorded+' ses kaydı eklendi; telaffuz onayı tamamlanmadan dinleme açılmayacak. '+missing+' harfin sesi henüz yok.',
    en:recorded+' recordings are staged. Listening stays disabled until pronunciation review is approved. '+missing+' letters are unrecorded.',
@@ -565,11 +565,11 @@
  }
 
  const letterAudioHelp=Object.freeze({
-  tr:{missing:'Bu cihaz Arapça sesli okumayı desteklemiyor. Kayıtsız şıklar için Arapça ses paketi gerekir.',partial:'🔊 Sesli şıklara dokun. Diğer harfler için cihazda Arapça seslendirme bulunmalı.',open:'🔊 Kayıtlı 8 harfi dinle',close:'Sesleri gizle',heading:'Kayıtlı harf seslerini dene',play:'Dinlemek için bir harfe dokun.',present:'🔊 Her şık doğrudan okunur: kayıtlı 8 harfte MP3, diğerlerinde cihazın Arapça sesi (telaffuz cihaza göre değişebilir).',device:'Cihazın Arapça sesi'},
-  en:{missing:'This device cannot speak Arabic. Install an Arabic speech voice to hear unrecorded letters.',partial:'🔊 Tap audible answers; other letters require an Arabic voice on your device.',open:'🔊 Listen to 8 recorded letters',close:'Hide sounds',heading:'Try the recorded letter sounds',play:'Tap a letter to hear it.',present:'🔊 Tap any answer to hear its own name: original MP3 or device Arabic voice (pronunciation varies).',device:'Device Arabic voice'},
-  ar:{missing:'هذا الجهاز لا يدعم النطق بالعربية. تحتاج الأحرف غير المسجّلة إلى صوت عربي على الجهاز.',partial:'🔊 المس الخيارات المسموعة؛ تحتاج الأحرف الأخرى إلى صوت عربي على الجهاز.',open:'🔊 استمع إلى ٨ أحرف مسجّلة',close:'إخفاء الأصوات',heading:'جرّب أصوات الأحرف المسجّلة',play:'المس حرفًا لسماع صوته.',present:'🔊 اضغط على أي خيار لسماع اسمه: تسجيل أصلي أو نطق الجهاز العربي (قد يختلف النطق).',device:'النطق العربي للجهاز'},
-  de:{missing:'Dieses Gerät unterstützt keine arabische Sprachausgabe. Für die übrigen Buchstaben ist eine arabische Stimme nötig.',partial:'🔊 Tippe auf hörbare Antworten; andere benötigen eine arabische Stimme.',open:'🔊 8 aufgenommene Buchstaben anhören',close:'Töne ausblenden',heading:'Aufgenommene Buchstaben testen',play:'Tippe auf einen Buchstaben, um ihn zu hören.',present:'🔊 Jede Antwort spricht ihren eigenen Buchstaben: Aufnahme oder arabische Gerätestimme (Aussprache kann variieren).',device:'Arabische Gerätestimme'},
-  fr:{missing:'Cet appareil ne propose pas de synthèse vocale arabe. Une voix arabe est nécessaire pour les autres lettres.',partial:'🔊 Touchez les réponses sonores ; les autres exigent une voix arabe sur cet appareil.',open:'🔊 Écouter les 8 lettres enregistrées',close:'Masquer les sons',heading:'Essayer les lettres enregistrées',play:'Touchez une lettre pour l’entendre.',present:'🔊 Chaque réponse prononce sa lettre : MP3 ou voix arabe de l’appareil (prononciation variable).',device:'Voix arabe de l’appareil'}
+  tr:{missing:'Bu cihaz Arapça sesli okumayı desteklemiyor. Kayıtsız şıklar için Arapça ses paketi gerekir.',partial:'🔊 Sesli şıklara dokun. Diğer harfler için cihazda Arapça seslendirme bulunmalı.',open:'🔊 Kayıtlı harfleri dinle',close:'Sesleri gizle',heading:'Kayıtlı harf seslerini dene',play:'Dinlemek için bir harfe dokun.',present:'🔊 Her şık doğrudan okunur: kayıtlı harflerde MP3, diğerlerinde cihazın Arapça sesi (telaffuz cihaza göre değişebilir).',device:'Cihazın Arapça sesi'},
+  en:{missing:'This device cannot speak Arabic. Install an Arabic speech voice to hear unrecorded letters.',partial:'🔊 Tap audible answers; other letters require an Arabic voice on your device.',open:'🔊 Listen to the recorded letters',close:'Hide sounds',heading:'Try the recorded letter sounds',play:'Tap a letter to hear it.',present:'🔊 Tap any answer to hear its own name: original MP3 or device Arabic voice (pronunciation varies).',device:'Device Arabic voice'},
+  ar:{missing:'هذا الجهاز لا يدعم النطق بالعربية. تحتاج الأحرف غير المسجّلة إلى صوت عربي على الجهاز.',partial:'🔊 المس الخيارات المسموعة؛ تحتاج الأحرف الأخرى إلى صوت عربي على الجهاز.',open:'🔊 استمع إلى الأحرف المسجّلة',close:'إخفاء الأصوات',heading:'جرّب أصوات الأحرف المسجّلة',play:'المس حرفًا لسماع صوته.',present:'🔊 اضغط على أي خيار لسماع اسمه: تسجيل أصلي أو نطق الجهاز العربي (قد يختلف النطق).',device:'النطق العربي للجهاز'},
+  de:{missing:'Dieses Gerät unterstützt keine arabische Sprachausgabe. Für die übrigen Buchstaben ist eine arabische Stimme nötig.',partial:'🔊 Tippe auf hörbare Antworten; andere benötigen eine arabische Stimme.',open:'🔊 Aufgenommene Buchstaben anhören',close:'Töne ausblenden',heading:'Aufgenommene Buchstaben testen',play:'Tippe auf einen Buchstaben, um ihn zu hören.',present:'🔊 Jede Antwort spricht ihren eigenen Buchstaben: Aufnahme oder arabische Gerätestimme (Aussprache kann variieren).',device:'Arabische Gerätestimme'},
+  fr:{missing:'Cet appareil ne propose pas de synthèse vocale arabe. Une voix arabe est nécessaire pour les autres lettres.',partial:'🔊 Touchez les réponses sonores ; les autres exigent une voix arabe sur cet appareil.',open:'🔊 Écouter les lettres enregistrées',close:'Masquer les sons',heading:'Essayer les lettres enregistrées',play:'Touchez une lettre pour l’entendre.',present:'🔊 Chaque réponse prononce sa lettre : MP3 ou voix arabe de l’appareil (prononciation variable).',device:'Voix arabe de l’appareil'}
  });
  const audioHelp=()=>letterAudioHelp[lang()]||letterAudioHelp.tr;
  const audioDiagnostics=Object.freeze({
@@ -1069,12 +1069,13 @@
   box.appendChild(phraseRoadmap());
   box.appendChild(patternRoadmap());
   box.appendChild(spacedReviewDashboard());
-  box.appendChild(listeningRoadmap());
+  // The listening lessons appear once their recordings are in the app.
+  if(LISTENING_LESSONS.some(x=>LISTENING.lessonReady(x.id)))box.appendChild(listeningRoadmap());
   if(done===LESSONS.length)box.appendChild(elem('p','deen-path-completed',c.courseComplete+' ✓'));
   const details=elem('details','deen-path-atlas-details');
   const summary=elem('summary','',c.allLetters);details.appendChild(summary);
   details.append(elem('p','deen-path-muted',c.atlasHelp),shapeAtlas(LETTERS));
-  box.append(details,elem('p','deen-path-muted deen-path-warning',c.future));
+  box.append(details);
   return box;
  }
  function vowelRoadmap(){
@@ -1617,7 +1618,7 @@
    box.append(elem('h3','deen-path-shape-subtitle',c.shape),shapeAtlas(items));
    if(items.some(item=>!item.joinsNext))box.appendChild(elem('p','deen-path-muted',c.atlasHelp));
   }
-  box.append(elem('p','deen-path-muted deen-path-warning',pattern?c.patternSub:phrase?c.meaningIntro:meaning?c.meaningIntro:listening?c.listenSub:word?c.wordIntro:reading?c.readIntro:phonics?c.audioMissing:letterAudioCourseInfo(c.courseInfo)));
+  if(!phonics)box.append(elem('p','deen-path-muted deen-path-warning',pattern?c.patternSub:phrase?c.meaningIntro:meaning?c.meaningIntro:listening?c.listenSub:word?c.wordIntro:reading?c.readIntro:letterAudioCourseInfo(c.courseInfo)));
   box.append(makeButton(lessonIsDone()?c.redo:pattern?c.patternCTA:phrase?c.phraseCTA:meaning?c.meaningCTA:listening?c.listenPlay:word?c.wordCTA:reading?c.readCTA:phonics?(group().kind==='harakat'?c.vowelStart:c.syllableStart):c.goLesson,'start','deen-path-primary'));
   return box;
  }

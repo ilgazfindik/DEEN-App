@@ -411,9 +411,6 @@ html body #marketScreen .mk-q{width:28px;height:28px;padding:0;border-radius:50%
 html body #marketScreen .mk-tes-open{height:28px;padding:0 10px}
 html body #marketScreen .mk-slot.empty{min-height:78px;opacity:1}
 html body #marketScreen .mk-slot.empty svg{width:40px;height:40px;color:rgba(190,212,255,.45)}
-html body #marketScreen .mk-prem-line{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;min-height:52px;padding:8px 14px;border-width:2px;border-radius:16px;font:800 14px/1.2 var(--ds-font,inherit);cursor:pointer}
-html body #marketScreen .mk-prem-line b{color:#ffd76a;font-size:16px;font-weight:900}
-html body #marketScreen .mk-prem-line span{padding:5px 12px;border-radius:999px;background:rgba(255,215,106,.18);color:#ffe9b0}
 html body .mk-sheet .mk-guide{display:grid;gap:8px;margin:12px 0 4px;text-align:start}
 html body .mk-sheet .mk-guide-row{display:grid;grid-template-columns:24px auto 1fr;align-items:center;gap:10px;padding:12px;border-radius:12px;background:linear-gradient(90deg,color-mix(in srgb,var(--rc) 22%,#1a3787),#1a3787);border:2px solid #0b1f5c}
 html body .mk-sheet .mk-guide-row b{font:900 15px/1 var(--ds-font,inherit);color:var(--rc)}

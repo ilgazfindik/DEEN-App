@@ -238,3 +238,5 @@ document.documentElement.dataset.deenQuranSixSurah='v10929';
 #v5Sheet button{touch-action:manipulation}
 @media(max-width:360px){
   #v5Sheet{padding-left:16px!important;padding-right:16px!important}
+  .deen-qprog-grid{grid-template-columns:1fr!important}
+  .deen-wbw-tabs{grid-template-columns:repeat(2,minmax(0,1fr))!important}

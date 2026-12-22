@@ -8,7 +8,8 @@ const server=http.createServer((req,res)=>{const p=decodeURIComponent(req.url.sp
  const browser=await chromium.launch({channel:'chrome',headless:true,args:['--no-sandbox','--disable-dev-shm-usage']});
  const report={browser:'Google Chrome',version:browser.version(),languages:{},fullSupport:false};
  for(const lang of ['tr','ar','en','de','fr']){
-  const context=await browser.newContext({viewport:{width:390,height:844}}),page=await context.newPage(),errors=[];
+  const context=await browser.newContext({viewport:{width:390,height:844}}),page=(await context.addInitScript(()=>{try{localStorage.setItem('deen_sales_preview','1')}catch(_){}}),await context.newPage()),errors=[]; // the Premium entry is checked as it will be once it is sold
+ 
   // Deterministic: the sign-in screen asks the project which providers are enabled; answer with all of them.
   await context.route('https://swlipzpxlyzemqxyhdho.supabase.co/**',route=>route.fulfill({status:200,contentType:'application/json',headers:{'access-control-allow-origin':'*','access-control-allow-headers':'*'},body:JSON.stringify({external:{google:true,apple:true,email:true}})}));page.on('pageerror',e=>errors.push(e.message));
   await page.goto(url+'?previewAccount=1');await page.waitForSelector('#deenLanguageGate');assert.equal(await page.locator('.phone').count(),0);assert.equal(await page.locator('.v9912-authbtn').count(),0);

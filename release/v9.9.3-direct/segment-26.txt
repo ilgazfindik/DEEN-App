@@ -1,13 +1,3 @@
-   topic:'Kur’an ve günlük rehberlik',concept_id:'u01-s06-guidance-basics',
-   question_tr:'“Kur’an yalnızca geçmiş olayları anlatan bir tarih kitabıdır.” ifadesindeki eksikliği en iyi hangi seçenek açıklar?',
-   options_tr:[
-    'Kur’an aynı zamanda inanç ve yaşam konusunda rehberlik eder.',
-    'Kur’an sadece belirli bir millete hitap eder.',
-    'Kur’an yalnızca ezberlenmek için vardır.',
-    'Kur’an günlük davranışlarla hiçbir bağ kurmaz.'
-   ],
-   correct_answer:'Kur’an aynı zamanda inanç ve yaşam konusunda rehberlik eder.',
-   explanation_tr:'Bölümde Kur’an yalnızca geçmişe ait bilgi olarak değil, Müslümanlar için rehber olarak ele alınıyor.',
    source_reference:'DEEN U01-S06 mevcut içerik',source_evidence_note:'U01-S06-007 içindeki mevcut kazanımı hızlı seçim formatında yeniden ölçer.',source_urls:[],
    terminology_note:'Mevcut bölüm içeriğini yeniden ölçer; yeni dinî hüküm eklemez.'
   }
@@ -638,3 +628,17 @@
  }
  let lifecycleInstalled=false;
  function onQuestionRendering(){
+  // v8.9.0 is the newer session planner. Keep v8.7.3 as a fallback/public planner only.
+  if(typeof window.DEEN_TODDLER_DOPAMINE_ENGINE?.prepareSession==='function')return false;
+  return prepareSession();
+ }
+ function install(){
+  const o=orch();if(!o)return false;o.plan=balancedPlan;
+  if(!lifecycleInstalled){
+   document.addEventListener('deen:question-rendering',onQuestionRendering);
+   lifecycleInstalled=true;
+  }
+  document.documentElement.dataset.deenFlowBalance='ready';return true;
+ }
+ function audit(){
+  let qs=[];try{if(Array.isArray(QUESTIONS))qs=QUESTIONS}catch(_){}if(!qs.length&&Array.isArray(window.QUESTIONS))qs=window.QUESTIONS;

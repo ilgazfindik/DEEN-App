@@ -699,8 +699,8 @@
  }
  function premHtml(){
   const L=y(),on=isPrem(),taken=premChestTaken();
-  // Until sales open the shelf is one quiet line.
-  if(!on&&window.DEEN_SUBSCRIBE&&DEEN_SUBSCRIBE.salesOn&&!DEEN_SUBSCRIBE.salesOn())return '<section class="mk-sec"><button type="button" class="mk-prem mk-prem-line" data-prem="go"><b>👑 '+esc(L.prem)+'</b><span>'+esc(tabT().soon)+'</span></button></section>';
+  // Until sales open there is no shelf.
+  if(!on&&window.DEEN_SUBSCRIBE&&DEEN_SUBSCRIBE.salesOn&&!DEEN_SUBSCRIBE.salesOn())return '';
   return '<section class="mk-sec"><div class="mk-prem'+(on?'':' locked')+'"><b class="mk-prem-t">👑 '+esc(L.prem)+'</b><div class="mk-prem-row">'+
    '<button type="button" class="mk-prem-c" data-prem="chest"'+(on&&!taken?'':' disabled')+'>'+chestImg('epic')+'<span>'+esc(L.premChest)+'</span>'+(on?'<em>'+esc(taken?L.premTaken:L.claim)+'</em>':'')+'</button>'+
    '<div class="mk-prem-c"><b class="mk-prem-pct">%10</b><span>'+esc(L.premOff)+'</span></div>'+

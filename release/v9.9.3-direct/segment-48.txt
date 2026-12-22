@@ -1,4 +1,3 @@
-  document.addEventListener('deen:lesson-result',()=>{
     const ids=diff(lessonBefore);
     lessonBefore=null;
     if(ids.length)requestAnimationFrame(()=>renderResultBadge(ids));
@@ -1022,3 +1021,5 @@ window.DEEN_DOM_WATCH={on,count:()=>fns.length};
         step('1','Dinle & takip et','Doğrulanmış kıraat kaydı eşliğinde metni takip et.')+
         step('2','Parçalara böl','Ayeti kısa, hatırlanabilir parçalara ayır.')+
         step('3','Anlamını öğren','Doğrulanmış meal ve kısa bağlam notuyla anlamı kur.')+
+        step('4','Hatırla','Kelimeler ve parçalar aşamalı olarak gizlenir.')+
+        step('5','Ezberden tamamla','Başlangıç ipucundan sonra devamını zihninden getir.')+

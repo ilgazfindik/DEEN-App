@@ -65,12 +65,16 @@
  // on a test device the admin preview (localStorage deen_sales_preview = '1') shows the real paywall.
  const SALES=false,FREE_PER_DAY=3,FREEKEY='deen_free_lessons_v1',NOTIFYKEY='deen_premium_notify_v1';
  const salesOn=()=>{if(SALES)return true;try{return localStorage.getItem('deen_sales_preview')==='1'}catch(_){return false}};
+ // While nothing is sold, Premium is not mentioned anywhere (the App Store does not accept unfinished features): the class
+ // deen-no-premium hides every entry point (subscribe.css), and open() does nothing. A learner who has Premium keeps seeing it.
+ const shown=()=>salesOn()||cacheActive()||!!(app()&&app().premium);
+ const markShown=()=>{try{document.documentElement.classList.toggle('deen-no-premium',!shown())}catch(_){}};
  const SOON={
-  tr:{badge:'YAKINDA',title:'Premium çok yakında',note:'Premium henüz açılmadı. Açıldığında ilk sen haberdar ol. Bu arada her gün ilk 3 dersin enerji harcamaz.',notify:'Gelince haber ver',notified:'✓ Açılınca haber vereceğiz',thanks:'Teşekkürler! Premium açılınca haber vereceğiz.',ok:'Tamam',card:'Premium yakında',free:n=>'Ücretsiz ders · bugün '+n+' hakkın kaldı',freeLast:'Bugünkü son ücretsiz dersin'},
-  en:{badge:'COMING SOON',title:'Premium is coming soon',note:'Premium is not open yet. Be the first to know when it opens. Until then, your first 3 lessons each day cost no energy.',notify:'Tell me when it opens',notified:'✓ We will let you know',thanks:'Thank you! We will let you know when Premium opens.',ok:'OK',card:'Premium coming soon',free:n=>'Free lesson · '+n+' left today',freeLast:'Your last free lesson today'},
-  de:{badge:'BALD',title:'Premium kommt bald',note:'Premium ist noch nicht verfügbar. Erfahre als Erste·r, wenn es startet. Bis dahin kosten deine ersten 3 Lektionen am Tag keine Energie.',notify:'Benachrichtige mich',notified:'✓ Wir sagen dir Bescheid',thanks:'Danke! Wir sagen dir Bescheid, wenn Premium startet.',ok:'OK',card:'Premium kommt bald',free:n=>'Gratis-Lektion · heute noch '+n,freeLast:'Deine letzte Gratis-Lektion heute'},
-  fr:{badge:'BIENTÔT',title:'Premium arrive bientôt',note:'Premium n’est pas encore ouvert. Sois le premier informé de son lancement. En attendant, tes 3 premières leçons de chaque jour ne coûtent pas d’énergie.',notify:'Préviens-moi',notified:'✓ Nous te préviendrons',thanks:'Merci ! Nous te préviendrons à l’ouverture de Premium.',ok:'OK',card:'Premium bientôt',free:n=>'Leçon gratuite · encore '+n+' aujourd’hui',freeLast:'Ta dernière leçon gratuite du jour'},
-  ar:{badge:'قريبًا',title:'بريميوم قادم قريبًا',note:'لم يُفتح بريميوم بعد. كن أول من يعرف عند إطلاقه. وحتى ذلك الحين، أول 3 دروس كل يوم لا تستهلك طاقة.',notify:'أخبرني عند الإطلاق',notified:'✓ سنخبرك عند الإطلاق',thanks:'شكرًا! سنخبرك عند إطلاق بريميوم.',ok:'حسنًا',card:'بريميوم قريبًا',free:n=>'درس مجاني · بقي '+n+' اليوم',freeLast:'آخر درس مجاني لك اليوم'}
+  tr:{badge:'YAKINDA',title:'Premium çok yakında',note:'Premium henüz açılmadı. Açıldığında ilk sen haberdar ol. Bu arada her gün ilk 3 dersin enerji harcamaz.',notify:'Gelince haber ver',notified:'✓ Açılınca haber vereceğiz',thanks:'Teşekkürler! Premium açılınca haber vereceğiz.',ok:'Tamam',card:'Premium yakında',free:n=>'Bu ders enerji harcamadı · bugün '+n+' tane daha var',freeLast:'Bu ders de enerji harcamadı'},
+  en:{badge:'COMING SOON',title:'Premium is coming soon',note:'Premium is not open yet. Be the first to know when it opens. Until then, your first 3 lessons each day cost no energy.',notify:'Tell me when it opens',notified:'✓ We will let you know',thanks:'Thank you! We will let you know when Premium opens.',ok:'OK',card:'Premium coming soon',free:n=>'No energy used · '+n+' more today',freeLast:'No energy used for this lesson either'},
+  de:{badge:'BALD',title:'Premium kommt bald',note:'Premium ist noch nicht verfügbar. Erfahre als Erste·r, wenn es startet. Bis dahin kosten deine ersten 3 Lektionen am Tag keine Energie.',notify:'Benachrichtige mich',notified:'✓ Wir sagen dir Bescheid',thanks:'Danke! Wir sagen dir Bescheid, wenn Premium startet.',ok:'OK',card:'Premium kommt bald',free:n=>'Keine Energie verbraucht · heute noch '+n,freeLast:'Auch diese Lektion kostet keine Energie'},
+  fr:{badge:'BIENTÔT',title:'Premium arrive bientôt',note:'Premium n’est pas encore ouvert. Sois le premier informé de son lancement. En attendant, tes 3 premières leçons de chaque jour ne coûtent pas d’énergie.',notify:'Préviens-moi',notified:'✓ Nous te préviendrons',thanks:'Merci ! Nous te préviendrons à l’ouverture de Premium.',ok:'OK',card:'Premium bientôt',free:n=>'Aucune énergie utilisée · encore '+n+' aujourd’hui',freeLast:'Cette leçon non plus n’utilise pas d’énergie'},
+  ar:{badge:'قريبًا',title:'بريميوم قادم قريبًا',note:'لم يُفتح بريميوم بعد. كن أول من يعرف عند إطلاقه. وحتى ذلك الحين، أول 3 دروس كل يوم لا تستهلك طاقة.',notify:'أخبرني عند الإطلاق',notified:'✓ سنخبرك عند الإطلاق',thanks:'شكرًا! سنخبرك عند إطلاق بريميوم.',ok:'حسنًا',card:'بريميوم قريبًا',free:n=>'لم تُستهلك طاقة · بقي '+n+' اليوم',freeLast:'هذا الدرس أيضًا لا يستهلك طاقة'}
  };
  const S=()=>SOON[lang()]||SOON.tr;
  const notified=()=>{try{return !!localStorage.getItem(NOTIFYKEY)}catch(_){return false}};
@@ -180,7 +184,7 @@
   body.innerHTML=h;
  }
  function open(){
-  if(sheet)return;const t=L();
+  if(sheet||!shown())return;const t=L();
   sheet=document.createElement('div');sheet.className='sub-sheet';sheet.setAttribute('role','dialog');sheet.setAttribute('aria-modal','true');sheet.setAttribute('aria-label',t.brand);
   sheet.innerHTML='<div class="sub-card"><button type="button" class="sub-x" data-sub="close" aria-label="'+esc(t.close)+'">×</button><div class="sub-body"></div><button type="button" class="sub-later" data-sub="close">'+esc(t.later)+'</button></div>';
   (document.getElementById('phone')||document.body).append(sheet);requestAnimationFrame(()=>sheet&&sheet.classList.add('in'));
@@ -272,6 +276,7 @@
   const body=document.getElementById('profileScreenBody');if(!body||!body.querySelector(':scope>.v5-profilehead'))return;
   const c=L().card,on=cacheActive(),soon=salesOn()?'':'s',noTrial=!!(products&&products[IDS.yearly]&&!(products[IDS.yearly].trial&&products[IDS.yearly].eligibleForTrial)),sig=lang()+'|'+on+'|'+noTrial+soon;
   let card=body.querySelector(':scope>.deen-hub-profile');
+  if(!shown()){if(card)card.remove();return}
   if(card&&card.dataset.sub===sig)return;
   if(card)card.remove();
   card=document.createElement('section');card.className='deen-hub-profile sub-pcard';card.dataset.sub=sig;card.dir=lang()==='ar'?'rtl':'ltr';
@@ -283,6 +288,7 @@
  }
  // Top bar: a crown next to the stats; gold when Premium is on.
  function crown(){
+  markShown();if(!shown()){document.querySelectorAll('.sub-crown').forEach(b=>b.remove());return}
   for(const stats of document.querySelectorAll('header.app-header .stats')){
    let b=stats.querySelector('.sub-crown');
    if(!b){b=document.createElement('button');b.type='button';b.className='stat sub-crown';b.dataset.subOpen='1';b.innerHTML=CROWN;stats.append(b)}
@@ -313,6 +319,7 @@
   // Every Premium entry point opens the real paywall.
   window.premiumPanel=open;try{premiumPanel=open}catch(_){}
   // Free lessons wrap the final lesson starter (installed after every older layer).
+  markShown();setInterval(markShown,3000);
   wrapStart();setTimeout(wrapStart,1500);setTimeout(wrapStart,4000);
   if(!native())return;
   applyPremium();
@@ -331,5 +338,5 @@
   applyPremium();if(sheet)paint();try{entries()}catch(_){}
   if(!v)refresh();
  }
- window.DEEN_SUBSCRIBE=Object.freeze({version:'subscribe-2',salesOn,freeLeft,freePerDay:FREE_PER_DAY,notified,askNotify,ids:Object.assign({},IDS),open,close,refresh,manage,isActive:()=>native()&&cacheActive(),entitlement:()=>readCache(),forcedOff,setForcedOff,welcome});
+ window.DEEN_SUBSCRIBE=Object.freeze({version:'subscribe-3',salesOn,shown,freeLeft,freePerDay:FREE_PER_DAY,notified,askNotify,ids:Object.assign({},IDS),open,close,refresh,manage,isActive:()=>native()&&cacheActive(),entitlement:()=>readCache(),forcedOff,setForcedOff,welcome});
 })();

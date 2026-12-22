@@ -1,3 +1,4 @@
+      readability:!!document.getElementById('deen-v1090-readability-guard-css'),
       freeze:!!document.getElementById('deen-v1091-typography-freeze-css'),
       observer:false
     })
@@ -1315,3 +1316,4 @@ window.DEEN_REWARD_BADGE_ART={
     lastResultBadges=[];
     clearResultArt();
   },true);
+  document.addEventListener('deen:lesson-result',()=>{

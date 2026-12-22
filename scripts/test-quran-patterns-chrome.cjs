@@ -47,7 +47,7 @@ const server=http.createServer((_,res)=>{res.setHeader('Content-Type','text/html
    DEEN_QURAN_PATHS.enterArabic();
   });
   assert.equal(await page.locator('.deen-path-pattern-item:disabled').count(),2);
-  assert.equal(await page.locator('.deen-path-listening-item:disabled').count(),2);
+  assert.equal(await page.locator('.deen-path-listening-item').count(),0);
   assert.equal(await page.evaluate(()=>DEEN_QURAN_PATHS.status().reviewTracked),7);
   for(let li=0;li<3;li++){
    await page.locator('.deen-path-pattern-item[data-lesson-index="'+(24+li)+'"]').click();
@@ -68,7 +68,7 @@ const server=http.createServer((_,res)=>{res.setHeader('Content-Type','text/html
    await page.locator('[data-qpath-action="arabic"]').click();
   }
   assert.equal(await page.locator('.deen-path-pattern-item:disabled').count(),0);
-  assert.equal(await page.locator('.deen-path-listening-item:disabled').count(),2,'Ungrounded recitation still locked');
+  assert.equal(await page.locator('.deen-path-listening-item').count(),0,'Ungrounded recitation still locked');
   const oldAndNew=await page.evaluate(()=>{
    const cards=JSON.parse(localStorage.getItem('deen_arabic_written_review_v1')).cards;
    return {

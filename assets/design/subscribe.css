@@ -84,3 +84,8 @@ header.app-header .stats .sub-crown.on{background:linear-gradient(180deg,#ffe28a
 .sub-soon-badge{display:inline-block;margin:6px auto 2px;padding:4px 12px;border-radius:99px;background:linear-gradient(180deg,#ffe08a,#e6b84a);color:#3a2500;font-weight:900;font-size:12px;letter-spacing:.08em}
 .sub-soon-note{line-height:1.45}
 .sub-soon-done{margin:12px 0 4px;text-align:center;font-weight:800;color:#7fe0a6}
+
+/* Nothing is sold yet (subscribe.js, deen-no-premium): no trace of Premium in the app. */
+html.deen-no-premium:not(#_):not(#_a) body :is(.sub-crown,.deen-hub-profile,.v5-premium,.ds-en-btn.prem,#v624PremiumEnergy,[onclick*="premiumPanel"],[data-deen-hub-action],.mk-prem,.soc-pcol,.soc-prem,.v690-policy-card.gold){display:none!important}
+html.deen-no-premium:not(#_):not(#_a) body .soc-cols{grid-template-columns:1fr}
+html.deen-no-premium:not(#_):not(#_a) body .soc-step{grid-template-columns:34px 1fr auto}
