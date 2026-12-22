@@ -1226,3 +1226,4 @@ if(typeof LEGACY_RENDER==='function'){
 
    const src=comboCompanionSrc(combo);
    if(!src)return false;
+   source=src;

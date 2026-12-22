@@ -91,7 +91,7 @@ html.dac-open,html.dac-open body{overflow:hidden!important}
 .dac-done h2{font-size:28px;font-weight:900;margin:6px 0 0;color:#e9cf93}
 .dac-sub{color:#97a0bb;font-weight:800;margin:4px 0 0}
 .dac-learned{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:2px 0 12px}
-.dac-learned button{width:62px;height:70px;border-radius:16px;background:#0c142a!important;border:1px solid rgba(247,231,191,.09)!important;font-family:var(--dac-ar);font-size:34px;color:#e9cf93!important}
+.dac-learned :is(button,span){width:62px;height:70px;border-radius:16px;background:#0c142a!important;border:1px solid rgba(247,231,191,.09)!important;font-family:var(--dac-ar);font-size:34px;color:#e9cf93!important}
 .dac-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;width:100%;margin-bottom:16px}
 .dac-stat{border-radius:16px;border:2px solid;overflow:hidden;font-weight:900}
 .dac-stat small{display:block;font-size:10.5px;letter-spacing:.08em;padding:5px 2px;color:#0a1123}
@@ -202,7 +202,7 @@ html body .dac-opt:active{box-shadow:0 2px 0 #1e2035!important}
 html body .dac-cta{background:linear-gradient(180deg,#7eace8,#598ac9)!important;color:#101e33!important;box-shadow:0 5px 0 #375b8a!important}
 html body .dac-cta:active{box-shadow:0 1px 0 #375b8a!important}
 html body .dac-cta:disabled{background:#25273d!important;color:#646c7b!important;box-shadow:0 5px 0 #1a1a2d!important}
-html body .dac-learned button{background:#15162c!important}
+html body .dac-learned>:is(button,span){background:#15162c!important}
 html body .dac-stat small{color:#0f182a!important}
 html body .dac-stat span{background:#0c0c1d!important}
 html body .dac-quit{background:rgba(5,5,14,.7)!important}
@@ -220,7 +220,7 @@ html body .dac{background:radial-gradient(70% 30% at 90% 0%,rgba(242,207,132,.1)
 html body .dac-bar{background:rgba(150,175,255,.16)!important}
 html body .dac-bar i{background:linear-gradient(90deg,#5aa9ff,#b48cff)!important}
 html body .dac-x{color:#aab8e0!important}
-html body .dac-card,html body .dac-learned button,html body .dac-intro-chip,html body .dac-quit-card{background:linear-gradient(170deg,#1b2c52,#13203f)!important;border:1px solid rgba(150,175,255,.3)!important;box-shadow:0 8px 0 #0d1735!important}
+html body .dac-card,html body .dac-learned :is(button,span),html body .dac-intro-chip,html body .dac-quit-card{background:linear-gradient(170deg,#1b2c52,#13203f)!important;border:1px solid rgba(150,175,255,.3)!important;box-shadow:0 8px 0 #0d1735!important}
 html body .dac-opt{background:linear-gradient(170deg,#1b2c52,#13203f)!important;border:2px solid rgba(150,175,255,.3)!important;box-shadow:0 5px 0 #0d1735!important}
 html body .dac-opt:active{box-shadow:0 2px 0 #0d1735!important}
 html body .dac-opt.is-sel{border-color:#f2cf84!important;background:linear-gradient(170deg,#2a3560,#1b2750)!important;box-shadow:0 5px 0 #a8823a!important}
@@ -233,3 +233,5 @@ html body .dac-tip,html body .dac-verse p{color:#c8d4f5!important}
 html body .dac :is(.dac-hint,.dac-sub,.dac-vs div,.dac-rows em,.dac-arrow,.dac-ne,.dac-verse small,.dac-quit-card p){color:#9db0e0!important}
 html body .dac-tag.is-rule,html body .dac-parts,html body .dac-vs b.is-hi{color:#9db4ff!important}
 html body .dac-cta.is-bad{background:linear-gradient(180deg,#f7ada2,#ee8a7d)!important;color:#3a0f0a!important;box-shadow:0 5px 0 #a6564c!important}
+
+.dac-learned>span{display:grid;place-items:center}

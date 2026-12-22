@@ -397,7 +397,7 @@
    const stats=el('div','dac-stats');
    for(const [cls,label,val] of [['a',L.acc,acc+'%'],['b',L.time,Math.floor(sec/60)+':'+String(sec%60).padStart(2,'0')],['c',L.best,String(run.best)]]){const s=el('div','dac-stat is-'+cls);s.append(el('small','',label),el('span','',val));stats.append(s)}
    const learned=el('div','dac-learned');
-   for(const id of lessonIds.slice(0,8)){const b=el('button','');b.type='button';arText(b,shortGlyph(id));b.setAttribute('aria-label',name(id));b.addEventListener('click',()=>play(id));learned.append(b)}
+   for(const id of lessonIds.slice(0,8)){const can=audioOk(id),b=el(can?'button':'span','');arText(b,shortGlyph(id));if(can){b.type='button';b.setAttribute('aria-label',name(id));b.addEventListener('click',()=>play(id))}learned.append(b)}
    const btn=el('button','dac-cta',L.cont);btn.type='button';btn.addEventListener('click',()=>{close();try{opts.onClose?.()}catch(_){}});
    d.append(party,el('h2','',L.done),el('p','dac-sub',ITEMS?L.learnedItems:L.learned),learned,stats,btn);
    try{window.DEEN_DS_MOTION?.confetti?.(host)}catch(_){}

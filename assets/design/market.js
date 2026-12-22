@@ -206,12 +206,17 @@
   (document.getElementById('phone')||document.body).append(s);sheet=s;
   requestAnimationFrame(()=>requestAnimationFrame(()=>s.classList.add('in')));
   s.querySelector('.mk-sheet-back').addEventListener('click',closeSheet);s.querySelector('.mk-sheet-x').addEventListener('click',closeSheet);
-  s.addEventListener('keydown',e=>{if(e.key==='Escape')closeSheet()});
+
  }
 
  // ---- Preview sheet ----
  let sheet=null;
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&sheet){e.stopPropagation();closeSheet()}});
+ // Sparkles spent in the tesbih screen that was opened from here show at once.
+ document.addEventListener('deen:tesbih-closed',()=>{if(isActive())render()});
  function closeSheet(){if(!sheet)return;const s=sheet;sheet=null;s.classList.remove('in');setTimeout(()=>s.remove(),220)}
+ // An animal is not bought: an owned one is chosen in the companion room, another one opens at its level.
+ const PET={tr:['Hayvan Odası’nda seç',n=>'Bu hayvan '+n+'. seviyede açılır. Ders bitirerek seviye atla.'],en:['Choose in the companion room',n=>'This animal unlocks at level '+n+'. Finish lessons to level up.'],de:['Im Tierzimmer auswählen',n=>'Dieses Tier wird auf Level '+n+' frei. Schließe Lektionen ab.'],fr:['Choisir dans la salle des animaux',n=>'Cet animal se débloque au niveau '+n+'. Termine des leçons pour progresser.'],ar:['اختره من غرفة الحيوانات',n=>'يُفتح هذا الحيوان في المستوى '+n+'. أنهِ الدروس لترتقي.']};
  function openSheet(it){
   closeSheet();const L=t(),r=rarOf(it);
   const s=document.createElement('div');s.className='mk-sheet';s.setAttribute('role','dialog');s.setAttribute('aria-modal','true');s.setAttribute('aria-label',nameOf(it));if(lang()==='ar')s.dir='rtl';
@@ -219,23 +224,24 @@
   const desc=it.kind==='outfit'?L.outfitDesc:it.kind==='animal'?L.animalDesc:it.kind==='gift'?L.giftDesc:L.inside;
   const odds=it.kind==='chest'?'<div class="mk-odds"><small>'+esc(L.chances)+'</small>'+RARITY.map((k,i)=>'<div class="mk-odd" data-r="'+k+'"><span>'+esc(L.rar[k])+'</span><i><em style="width:'+it.odds[i]+'%"></em></i><b>'+pct(it.odds[i])+'</b></div>').join('')+'@@PET@@</div>'+'@@GUAR@@':'';
   const opens=it.kind==='chest'||it.kind==='gift',giftTaken=it.kind==='gift'&&giftClaimed();
-  const price=it.kind==='gift'?esc(giftTaken?L.tomorrow:L.free):it.kind==='animal'?esc(unlocked(it.a)?L.owned:L.lvl(LVL(it.a))):GEM+'<b>'+priceOf(it)+'</b>';
+  const price=it.kind==='gift'?esc(giftTaken?L.tomorrow:L.free):it.kind==='animal'?esc(unlocked(it.a)?PET[lang()][0]:L.lvl(LVL(it.a))):GEM+'<b>'+priceOf(it)+'</b>';
   const guar=it.kind==='chest'&&it.guarantee?'<div class="mk-guar" data-r="'+it.guarantee+'">★ '+esc(L.guaranteeL(it.guarantee))+'</div>':'';
   const animalOdds=it.kind==='chest'&&it.animal?'<div class="mk-odd mk-odd-pet"><span>'+esc(L.animalChance)+'</span><i><em style="width:'+Math.round(it.animal*100)+'%"></em></i><b>'+pct(Math.round(it.animal*100))+'</b></div>':'';
   s.innerHTML=('<div class="mk-sheet-back"></div><div class="mk-sheet-card" data-r="'+r+'"><button type="button" class="mk-sheet-x" aria-label="'+esc(L.close)+'">×</button>'+
    '<div class="mk-sheet-art" data-r="'+r+'"><span class="mk-sheet-rays"></span>'+big+'</div><span class="mk-rar big" data-r="'+r+'">'+esc(L.rar[r])+'</span>'+
    '<h3>'+esc(nameOf(it))+'</h3><p>'+esc(desc)+'</p>'+odds+
-   '<button type="button" class="mk-buy'+(opens?' live':'')+(giftTaken?' done':'')+'"><span class="mk-buy-in">'+price+'</span>'+(opens?'':'<span class="mk-soon">'+esc(L.soon)+'</span>')+'</button></div>').replace('@@PET@@',animalOdds).replace('@@GUAR@@',guar);
+   '<button type="button" class="mk-buy'+(opens?' live':'')+(giftTaken?' done':'')+'"><span class="mk-buy-in">'+price+'</span>'+(opens?'':it.kind==='animal'?'':'<span class="mk-soon">'+esc(L.soon)+'</span>')+'</button></div>').replace('@@PET@@',animalOdds).replace('@@GUAR@@',guar);
   (document.getElementById('phone')||document.body).append(s);sheet=s;
   requestAnimationFrame(()=>requestAnimationFrame(()=>s.classList.add('in')));
   s.querySelector('.mk-sheet-back').addEventListener('click',closeSheet);s.querySelector('.mk-sheet-x').addEventListener('click',closeSheet);
   s.querySelector('.mk-buy').addEventListener('click',()=>{
    haptic('tap');const b=s.querySelector('.mk-buy');const nope=msg=>{b.classList.remove('nope');void b.offsetWidth;b.classList.add('nope');toast(msg)};
+   if(it.kind==='animal'){if(!unlocked(it.a))return nope(PET[lang()][1](LVL(it.a)));closeSheet();setTimeout(()=>{try{DEEN_COMPANIONS.open('animals')}catch(_){}},200);return}
    if(!opens)return nope(L.soonToast);
    if(giftTaken)return nope(L.giftDone);
    buyChest(it.kind==='gift'?GIFT:it).then(res=>{if(!res)return;if(res.error)return nope(res.error);closeSheet();setTimeout(()=>openChest(res),180)});
   });
-  s.addEventListener('keydown',e=>{if(e.key==='Escape')closeSheet()});
+
  }
  // ---- Buying and opening chests ----
  const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
@@ -564,7 +570,7 @@
   s.querySelector('.mk-buy').addEventListener('click',()=>{haptic('tap');const b=s.querySelector('.mk-buy');const nope=msg=>{b.classList.remove('nope');void b.offsetWidth;b.classList.add('nope');toast(msg)};
    if(o.off)return nope(o.offText);const res=o.buy();if(!res||res.error)return nope(res&&res.error||L.need);
    haptic('success');snd('success');closeSheet();toast(res.msg);setTimeout(()=>{if(isActive())render()},200)});
-  s.addEventListener('keydown',e=>{if(e.key==='Escape')closeSheet()});
+
  }
  function openBoost(k){const L=x(),b=BOOSTS.find(z=>z.k===k),s=boostState(k);if(!b)return;
   openBuy({kind:'boost',r:b.r,name:L[k],desc:L[k+'D'],art:'<span class="mk-sheet-boost">'+b.icon+'</span>',badge:s.tag,price:b.price,off:s.off,offText:s.why,buy:()=>buyBoost(k)})}
@@ -664,7 +670,9 @@
   const res=await buyChest({...chestOf(s.r),free:true});if(!res||res.error){toast(res&&res.error||'');return}
   mm.slots.splice(i,1);saveAll();openChest(res);
  }
- async function openFreeChest(r){const res=await buyChest({...chestOf(r),free:true});if(res&&!res.error)openChest(res)}
+ async function openFreeChest(r){const res=await buyChest({...chestOf(r),free:true});if(res&&!res.error)return openChest(res);
+  // The chest could not be opened (its contents did not load): its value is given in Sparkles instead of being lost.
+  const st=app();st.currency=(Number(st.currency)||0)+(chestOf(r).price||0);saveAll();render();toast(y().rwSp(chestOf(r).price||0))}
  function earnToday(){const mm=mmeta();return mm.earn&&mm.earn.date===today()?Number(mm.earn.n)||0:0}
  function offerHtml(){
   const L=y(),got=mmeta().packWeek===weekKey();

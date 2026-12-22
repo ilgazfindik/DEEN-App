@@ -108,8 +108,9 @@ function body(){
  const feedback=A.answered?'<div class="deen-qarena-feedback '+(A.choice===q.answer?'good':'bad')+'">'+(A.choice===q.answer?'Doğru. Devam edebilirsin.':'Doğru cevap işaretlendi. Bir sonraki soruda tekrar dene.')+'</div>':'';
  return'<div class="deen-qarena">'+
   '<div class="deen-qarena-top"><span><b>Soru Arenası</b><small>'+q.target.name+' · Ayet '+q.target.ayah+' · '+q.sourceCount+' ayetlik havuz</small></span><span class="deen-qarena-score">✓ '+A.score+' · 🔥 '+A.streak+'</span></div>'+
-  '<div class="deen-qarena-scroll">'+SCOPES.map(x=>'<button class="deen-qarena-pill'+(A.scope===x?' on':'')+'" onclick="DEEN_QURAN_QUESTION_ARENA.setScope(\''+x+'\')">'+SCOPE_LABEL[x]+'</button>').join('')+'</div>'+
-  '<div class="deen-qarena-scroll">'+TYPES.map(x=>'<button class="deen-qarena-pill'+(A.type===x?' on':'')+'" onclick="DEEN_QURAN_QUESTION_ARENA.setType(\''+x+'\')">'+LABEL[x]+'</button>').join('')+'</div>'+
+  // A challenge has its own fixed mix, so the filters are not offered during one.
+  (window.DEEN_QURAN_CHALLENGE?.state?.()?.active?'':'<div class="deen-qarena-scroll">'+SCOPES.map(x=>'<button class="deen-qarena-pill'+(A.scope===x?' on':'')+'" onclick="DEEN_QURAN_QUESTION_ARENA.setScope(\''+x+'\')">'+SCOPE_LABEL[x]+'</button>').join('')+'</div>'+
+  '<div class="deen-qarena-scroll">'+TYPES.map(x=>'<button class="deen-qarena-pill'+(A.type===x?' on':'')+'" onclick="DEEN_QURAN_QUESTION_ARENA.setType(\''+x+'\')">'+LABEL[x]+'</button>').join('')+'</div>')+
   '<div class="deen-qarena-card"><div class="deen-qarena-kicker">'+kickerFor(q)+'</div><h2>'+titleFor(q)+'</h2><p>Kaynaklı Arapça metin ve kayıtlı meal verisinden otomatik oluşturuldu.</p>'+
    promptHtml(q)+optionsHtml(q)+feedback+(A.answered?'<button class="deen-qarena-next" onclick="DEEN_QURAN_QUESTION_ARENA.next()">SONRAKİ SORU →</button>':'')+
   '</div><div class="deen-qarena-build">16 sure · 90 ayet · yorum/tefsir sorusu üretmez; yalnız kayıtlı metin, meal, sıra ve ses eşleşmesini kullanır.</div></div>';
@@ -153,7 +154,8 @@ document.addEventListener('click',event=>{
  if(!button||button.disabled||!button.closest('.deen-qarena')||!A.q||A.answered)return;
  const index=Number(button.dataset.qarenaChoiceIndex);
  if(!Number.isInteger(index)||index<0||index>=A.q.options.length)return;
- choose(A.q.options[index].value);
+ // Through the public function: the challenge counts its answers there.
+ window.DEEN_QURAN_QUESTION_ARENA.choose(A.q.options[index].value);
 });
 document.addEventListener?.('deen:navigated',()=>setTimeout(injectHub,0));
 window.DEEN_QURAN_QUESTION_ARENA={open,choose,next,setType,setScope,play,injectHub,state:()=>JSON.parse(JSON.stringify(A)),weakRows:()=>weakRows().map(x=>({id:x.id,ayah:x.ayah,risk:x.risk})),audit:()=>({build:BUILD,surahs:IDS.length,rows:allRows().length,learned:learnedRows().length,weak:weakRows().length,types:TYPES.length-1,scopes:[...SCOPES],audioReady:!!DEEN_QURAN_AYAH_AUDIO?.play})};

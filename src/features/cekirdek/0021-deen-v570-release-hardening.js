@@ -178,8 +178,8 @@
       const text=await file.text();
       const p=JSON.parse(text),candidate=p?.state||p;
       if(!candidate||typeof candidate!=='object'||Array.isArray(candidate))throw Error('Invalid root');
-      if(p?.app&&p.app!=='DEEN')throw Error('Wrong app');
-      if(candidate.completed!=null&&!Array.isArray(candidate.completed))throw Error('Invalid completed');
+      if(p?.app&&!['DEEN','Ilnura'].includes(p.app))throw Error('Wrong app');
+      if(!Array.isArray(candidate.completed)||!Number.isFinite(Number(candidate.xp??NaN)))throw Error('Invalid completed');
       if(candidate.mistakes!=null&&!Array.isArray(candidate.mistakes))throw Error('Invalid mistakes');
       if(candidate.stageScores!=null&&(typeof candidate.stageScores!=='object'||Array.isArray(candidate.stageScores)))throw Error('Invalid scores');
       if(!confirm('Mevcut ilerleme yedeklenerek içe aktarılan kayıtla değiştirilsin mi?'))return;
@@ -189,7 +189,7 @@
       closeSheet();updateUI();toast('İlerleme yedeği güvenli biçimde içe aktarıldı.');
     }catch(e){
       console.warn('Invalid DEEN import',e);
-      toast('Yedek okunamadı. Geçerli bir DEEN JSON dosyası seç.');
+      toast((window.DEEN_APP_LOCALE?.get?.()||'tr')==='tr'?'Yedek okunamadı. Ilnura’dan aldığın yedek dosyasını seç.':'Yedek okunamadı. Geçerli bir DEEN JSON dosyası seç.');
     }
   };
 

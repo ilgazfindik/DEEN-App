@@ -1,10 +1,12 @@
+      if(candidate.stageScores!=null&&(typeof candidate.stageScores!=='object'||Array.isArray(candidate.stageScores)))throw Error('Invalid scores');
+      if(!confirm('Mevcut ilerleme yedeklenerek içe aktarılan kayıtla değiştirilsin mi?'))return;
       storageSet(BEFORE_IMPORT_KEY,JSON.stringify(state));
       state=migrate({...JSON.parse(JSON.stringify(DEFAULT_STATE)),...candidate},true);
       saveState();
       closeSheet();updateUI();toast('İlerleme yedeği güvenli biçimde içe aktarıldı.');
     }catch(e){
       console.warn('Invalid DEEN import',e);
-      toast('Yedek okunamadı. Geçerli bir DEEN JSON dosyası seç.');
+      toast((window.DEEN_APP_LOCALE?.get?.()||'tr')==='tr'?'Yedek okunamadı. Ilnura’dan aldığın yedek dosyasını seç.':'Yedek okunamadı. Geçerli bir DEEN JSON dosyası seç.');
     }
   };
 
@@ -570,11 +572,3 @@
     wrap.style.left=(r.left+r.width/2)+'px';
     wrap.style.top=(r.top+r.height/2)+'px';
     for(let i=0;i<count;i++){
-      const dot=document.createElement('i');
-      const angle=(Math.PI*2/count)*i + Math.random()*0.35;
-      const dist=28 + Math.random()*46;
-      dot.style.setProperty('--dx', (Math.cos(angle)*dist)+'px');
-      dot.style.setProperty('--dy', (Math.sin(angle)*dist)+'px');
-      wrap.appendChild(dot);
-    }
-    layer.appendChild(wrap);

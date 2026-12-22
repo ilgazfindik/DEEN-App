@@ -820,3 +820,4 @@ function optionsHtml(q){
  }).join('')+'</div>';
 }
 function body(){
+ const q=A.q;if(!q)return'<div class="deen-quran-pending">'+(A.type==='meaning'?'Seçilen dilde doğrulanmış meal henüz hazır değil.':'Soru havuzu hazırlanamadı.')+'</div>';

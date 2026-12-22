@@ -152,7 +152,7 @@
  const undoBlock=()=>{const b=backup();return b?'<div class="dacc-undo"><p class="dacc-small">'+esc(T().undoNote)+' <span dir="ltr">'+esc(xpOf(b.data).xp+' XP')+'</span> · '+esc(fmt(b.at))+'</p><button type="button" class="dacc-btn dacc-alt" data-acc="undo">'+esc(T().undo)+'</button></div>':''};
  async function chooseLocal(){
   const row=window.__deenAccRow;conflictOpen=false;pending=false;if(!row)return;
-  try{ls.set(BACKUP,JSON.stringify({at:Date.now(),data:row.data}));const r=await upload(row);if(r==='conflict')throw Error('conflict');status='ok';lastHash=hashOf(snapshot());try{window.closeSheet?.()}catch(_){}}catch(_){status='err'}
+  try{ls.set(BACKUP,JSON.stringify({at:Date.now(),data:row.data}));const r=await upload(row);if(r==='conflict')throw Error('conflict');status='ok';lastHash=hashOf(snapshot());try{window.closeSheet?.()}catch(_){}}catch(_){status='err';window.__deenAccRow=row;try{toast(T().err)}catch(__){}}
   render();
  }
 

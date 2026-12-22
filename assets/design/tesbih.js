@@ -405,9 +405,9 @@ const bgOf=id=>BGS.find(b=>b.id===id)||BGS[0];
 const bgOwned=id=>bgOf(id).free||meta().bgs.includes(id);
 function buyBg(id){const b=bgOf(id),L=t(),st=app();if(!b||bgOwned(id))return{error:L.owned};
  if((Number(st.currency)||0)<b.p)return{error:L.need};
- st.currency=Math.max(0,(Number(st.currency)||0)-b.p);const m=meta();m.bgs.push(id);m.bg=id;
+ st.currency=Math.max(0,(Number(st.currency)||0)-b.p);const m=meta();m.bgs.push(id);m.bg=id;const said={tr:'Arka plan senin!',en:'The background is yours!',de:'Der Hintergrund gehört dir!',fr:'Le fond est à toi !',ar:'الخلفية لك!'}[lang()]||L.bought;
  try{const mm=st.marketMeta;if(mm&&Array.isArray(mm.history)){mm.history.push({at:Date.now(),tesbihBg:id,price:b.p});mm.history=mm.history.slice(-60)}}catch(_){}
- save(true);try{updateUI()}catch(_){}refresh();return{ok:true,msg:L.bought}}
+ save(true);try{updateUI()}catch(_){}refresh();return{ok:true,msg:said}}
 function useBg(id){if(!bgOwned(id))return false;meta().bg=id;save(true);bgKey='';refresh();return true}
 // Scene SVG with ids made unique, so several scenes can live in one page (thumbnails, Market).
 let bgUid=0;
@@ -678,9 +678,9 @@ function paintBgNow(pr){if(!el)return;const m=meta(),box=el.querySelector('.tes-
   el.querySelector('.tes-view').addEventListener('click',()=>{const m=meta();m.view=m.view==='col'?'row':m.view==='row'?'ring':'col';save(true);makeView();paint();toast(t().view+': '+t()[m.view]);try{DEEN_DS_HAPTIC.select()}catch(_){}});
   el.querySelector('.tes-list').addEventListener('click',openList);
   el.querySelector('.tes-skin').addEventListener('click',openSkins);
-  el.addEventListener('keydown',e=>{if(e.key==='Escape'){if(sheet)closeSheet();else close()}});
+  const mineEl=el;document.addEventListener('keydown',function esc2(e){if(el!==mineEl){document.removeEventListener('keydown',esc2);return}if(e.key==='Escape'){if(sheet)closeSheet();else close()}});
  }
- function close(){if(!el)return;closeSheet();save(true);cancelAnimationFrame(raf);view=null;window.removeEventListener('resize',fit);try{el._unshift&&el._unshift()}catch(_){}const e=el;el=null;e.classList.remove('in');setTimeout(()=>e.remove(),reduced()?0:240);refreshEntries()}
+ function close(){if(!el)return;closeSheet();save(true);cancelAnimationFrame(raf);view=null;window.removeEventListener('resize',fit);try{el._unshift&&el._unshift()}catch(_){}const e=el;el=null;document.dispatchEvent(new CustomEvent('deen:tesbih-closed'));e.classList.remove('in');setTimeout(()=>e.remove(),reduced()?0:240);refreshEntries()}
  // The canvas follows the pad's size; the view runs only while the screen is open and visible.
  function fit(){if(!el||!view)return;const cv=el.querySelector('.tes-cv'),r=cv.getBoundingClientRect(),d=Math.min(2,window.devicePixelRatio||1);const w=Math.max(10,Math.round(r.width*d)),h=Math.max(10,Math.round(r.height*d));const ew=el.clientWidth,eh=el.clientHeight;if(ew&&(ew!==el._w||eh!==el._h)){el._w=ew;el._h=eh;bgKey='';paintBg(progress(),true)}
   if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h;view.size();place();paintBg(progress(),true)}}
