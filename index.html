@@ -249,7 +249,7 @@ html,body{margin:0;height:100%;background:#0b1430;color:#eef1ff;font-family:-app
 <script>
 (async()=>{
  const status=document.getElementById('status');
- const BUILD='9759yazi';try{window.DEEN_BUILD=BUILD}catch(_){}
+ const BUILD='9760yazi';try{window.DEEN_BUILD=BUILD}catch(_){}
  // Keep both locales available for safe in-app language changes.
  let SEGMENT_COUNT=67;
  const CONCURRENCY=6;
@@ -487,7 +487,7 @@ html,body{margin:0;height:100%;background:#0b1430;color:#eef1ff;font-family:-app
     const deCode=await fetchText('./assets/i18n/de/runtime-ui.js?v='+BUILD,15000);
     const sum=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(deCode));
     const actual=Array.from(new Uint8Array(sum),b=>b.toString(16).padStart(2,'0')).join('');
-    if(actual!=='19187db14447df1ba4104acdb25f9a2a327a38389f07a0cb951d25303bad00cb')throw Error('DE_UI_INTEGRITY_FAILED');
+    if(actual!=='393d07168d6855672d03f9e96fdfeb86a21319a184c8e018896043ab311c55b5')throw Error('DE_UI_INTEGRITY_FAILED');
     html+='<script>'+safeScript(deCode)+'<\/script>';
    }
    html+='<script>'+safeScript(englishUiJs)+'<\/script><script>DEEN_BOOT.start()<\/script><script>'+safeScript(premiumOfferJs)+'<\/script><script>'+safeScript(premiumHubJs)+'<\/script><script>'+safeScript(quranLettersJs)+'<\/script><script>'+safeScript(quranLetterAudioJs)+'<\/script><script>'+safeScript(quranV2Js)+'<\/script><script>'+safeScript(quranPackAJs)+'<\/script><script>'+safeScript(quranPackBJs)+'<\/script><script>'+safeScript(quranHarakatJs)+'<\/script><script>'+safeScript(quranPackCJs)+'<\/script><script>'+safeScript(quranReadingJs)+'<\/script><script>'+safeScript(quranPackDJs)+'<\/script><script>'+safeScript(quranWordsJs)+'<\/script><script>'+safeScript(quranPackEJs)+'<\/script><script>'+safeScript(quranListeningJs)+'<\/script><script>'+safeScript(quranMeaningJs)+'<\/script><script>'+safeScript(quranPhrasesJs)+'<\/script><script>'+safeScript(quranPatternsJs)+'<\/script><script>'+safeScript(quranPackFJs)+'<\/script><script>'+safeScript(quranMasteryJs)+'<\/script><script>'+safeScript(quranDailyJs)+'<\/script><script>'+safeScript(quranAdaptiveJs)+'<\/script><script>'+safeScript(quranFoundationJs)+'<\/script><script>'+safeScript(quranCheckpointJs)+'<\/script><script>'+safeScript(quranRemediationJs)+'<\/script><script>'+safeScript(quranWeeklyJs)+'<\/script><script>'+safeScript(quranGoalsJs)+'<\/script><script>'+safeScript(quranArabicJs)+'<\/script>';
