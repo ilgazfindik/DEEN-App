@@ -14,7 +14,7 @@ const server=http.createServer((req,res)=>{let p=path.join(root,decodeURICompone
   localStorage.setItem('deen_v4_1_state',JSON.stringify({onboarded:true,energy:30,xp:400,currency:50,history:[],profile:{name:'QA',companion:'cat'},settings:{language:'tr',onboardingLanguageConfirmed:true},completed:['U01-S01']}))});
  // Supabase stub: a signed-in session and the league/halka functions.
  await ctx.addInitScript(()=>{window.__rpc=[];let halka=null;
-  const fake={auth:{getSession:async()=>({data:{session:{user:{id:'u1'}}}})},from:()=>({insert:async()=>({error:null}),select:()=>({limit:async()=>({data:[],error:null})})}),
+  const fake={auth:{getSession:async()=>({data:{session:window.__out?null:{user:{id:'u1',email:'a@b.c'}}}}),onAuthStateChange(){return {data:{subscription:{unsubscribe(){}}}}}},from:()=>({insert:async()=>({error:null}),select:()=>({limit:async()=>({data:[],error:null})})}),
    rpc:async(fn,args)=>{window.__rpc.push([fn,args]);
     if(fn==='league_submit')return {data:{ok:true,nickname_ok:!/amk/i.test(args.p_nickname)},error:null};
     if(fn==='league_board')return {data:{week:'2026-W52',tier:0,nickname:'Yolcu1',rows:[{nickname:'Yolcu1',companion:'cat',xp:args?0:0,me:true},{nickname:window.__hid?'•••':'Ali',hidden:!!window.__hid,pid:'p-ali',companion:'lion',xp:80,me:false}],last:{week:'2026-W51',rank:2,group_size:12,xp:300,old_tier:0,new_tier:1,seen:false}},error:null};
@@ -63,6 +63,11 @@ const server=http.createServer((req,res)=>{let p=path.join(root,decodeURICompone
 
  // The old offline league no longer celebrates a promotion.
  assert.equal(await ev(()=>celebrate({type:'league_promotion',id:'x',title:'t'})),false,'old league celebration muted');
+
+ // Signed out: the button in the League opens the sign-in screen, and signing in leads back to the League.
+ await ev(()=>{window.__out=true;DEEN_SOCIAL.openLeague()});await page.locator('[data-soc="signin"]').click();await page.waitForSelector('#deenAccountGate',{timeout:5000});
+ assert.ok(await page.locator('#deenAccountGate .da-email').isVisible(),'sign-in choices are shown');
+ await ev(()=>{window.__out=false;DEEN_AUTH_GATE.close();DEEN_ACCOUNT.onSignedIn()});await page.waitForSelector('#socNick',{timeout:8000});await ev(()=>DEEN_SOCIAL.close());await page.waitForTimeout(400);
 
  // League: nickname, board, last week's promotion, halka create/join.
  await ev(()=>DEEN_SOCIAL.openLeague());await page.waitForSelector('#socNick');

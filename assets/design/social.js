@@ -407,6 +407,12 @@
   row.dir=lang()==='ar'?'rtl':'ltr';renderQuest();
  }
 
+ let backAt=0;
+ window.addEventListener('deen-account-changed',()=>{
+  if(!backAt||!window.DEEN_ACCOUNT?.signedIn?.())return;const fresh=Date.now()-backAt<15*60000;backAt=0;if(!fresh)return;
+  // Only from a free screen: not over the "which progress" question, a lesson or the gate itself.
+  setTimeout(()=>{let busy=false;try{busy=!!session}catch(_){}if(!busy&&!ov&&!document.querySelector('dialog[open]')&&!document.getElementById('deenAccountGate'))openLeague('league')},900);
+ });
  document.addEventListener('click',ev=>{
   const b=ev.target.closest?.('[data-soc]');if(!b||b.disabled)return;const a=b.dataset.soc;
   if(a==='close'){closeOv();run=null;renderRow()}
@@ -418,7 +424,8 @@
   else if(a==='season')openSeason();
   else if(a==='claim')claim(Number(b.dataset.n));
   else if(a==='league')openLeague('league');
-  else if(a==='signin'){closeOv();try{window.DEEN_AUTH_GATE?.show?.()}catch(_){}}
+  // The gate opens only when it is asked for explicitly; after signing in the learner comes back to the League.
+  else if(a==='signin'){closeOv();backAt=Date.now();try{window.DEEN_AUTH_GATE?.show?.({explicit:true})}catch(_){}}
   else if(a==='nick')saveNick();
   else if(a==='editnick')paintNick();
   else if(a==='tab'){lgTab=b.dataset.t;paintLeague()}
