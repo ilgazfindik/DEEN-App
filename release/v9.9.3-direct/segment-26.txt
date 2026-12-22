@@ -642,3 +642,4 @@
  }
  function audit(){
   let qs=[];try{if(Array.isArray(QUESTIONS))qs=QUESTIONS}catch(_){}if(!qs.length&&Array.isArray(window.QUESTIONS))qs=window.QUESTIONS;
+  const stages=['U01-S01','U01-S02','U01-S03','U01-S04','U01-S05','U01-S06','U01-S07'];

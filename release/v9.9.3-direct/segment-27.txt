@@ -1,4 +1,3 @@
-  const stages=['U01-S01','U01-S02','U01-S03','U01-S04','U01-S05','U01-S06','U01-S07'];
   const result=stages.map(id=>{const pool=qs.filter(q=>String(q?.stage_id||q?.stageId||'')===id),ordered=balancedPlan(pool),a=orch()?.analyze?.(ordered)||null;return{id,count:pool.length,uniqueTypes:a?.uniqueTypes||0,immediateRepeats:a?.immediateRepeats??null,twoBackRepeats:a?.twoBackRepeats??null}});
   return{version:VERSION,build:BUILD,ready:!!qs.length,pass:result.every(x=>x.immediateRepeats===0||x.immediateRepeats===null),stages:result};
  }
@@ -733,3 +732,5 @@
     // KURAL 5: Kavram spacing (aynı kavram en az 3 soru sonra)
     const spacedConcept=candidates.filter(x=>{
      if(!x.concept)return true;
+     if(!lastConceptPos.has(x.concept))return true;
+     return pos-lastConceptPos.get(x.concept)>=3;

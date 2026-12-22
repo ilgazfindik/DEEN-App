@@ -1,7 +1,3 @@
-  return'<button class="deen-qarena-option'+(o.kind==='ar'?' ar':'')+cls+'" type="button" '+(A.answered?'disabled':'')+' data-qarena-choice-index="'+i+'">'+esc(o.text)+'</button>';
- }).join('')+'</div>';
-}
-function body(){
  const q=A.q;if(!q)return'<div class="deen-quran-pending">'+(A.type==='meaning'?'Seçilen dilde doğrulanmış meal henüz hazır değil.':'Soru havuzu hazırlanamadı.')+'</div>';
  const feedback=A.answered?'<div class="deen-qarena-feedback '+(A.choice===q.answer?'good':'bad')+'">'+(A.choice===q.answer?'Doğru. Devam edebilirsin.':'Doğru cevap işaretlendi. Bir sonraki soruda tekrar dene.')+'</div>':'';
  return'<div class="deen-qarena">'+
@@ -457,3 +453,9 @@ const old=DEEN_QURAN.dashboardRender||DEEN_QURAN.render;
 if(typeof old==='function'&&!old.__deenHubIAWrapped){const w=function(){const r=old.apply(this,arguments);schedule();return r};w.__deenHubIAWrapped=true;DEEN_QURAN.dashboardRender=w;DEEN_QURAN.render=w;window.leagueView=w;try{leagueView=w}catch(_){}}
 document.addEventListener?.('deen:navigated',schedule);
 if(typeof MutationObserver!=='undefined')DEEN_DOM_WATCH.on(schedule);
+window.DEEN_QURAN_HUB_V2={organize,action,stats,audit:()=>({build:BUILD,sections:document.querySelectorAll?.('[data-qia-section]')?.length||0,nav:!!document.querySelector?.('[data-qia-nav]'),stats:stats()})};
+schedule();
+})();
+</script>
+
+<!-- DEEN v10.9.73 — Quran native mobile integration -->

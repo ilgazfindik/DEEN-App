@@ -1,10 +1,3 @@
-    font-size:14px!important;
-  }
-}
-
-@media(max-width:370px){
-  #lesson .question-frame .deen-character-question-row.deen-companion-runtime-row{
-    --deen-companion-slot:88px;
     --deen-companion-height:110px;
     --deen-companion-art-w:88px;
     --deen-companion-art-h:110px;
@@ -1184,3 +1177,6 @@ try{window.DEEN_NO_HUMAN_GUIDE?.apply?.()}catch(_){}
      const out=LEGACY_START_REVIEW.apply(this,args);
      let active=null;
      try{active=session||null}catch(_){}
+     const started=!!active&&active!==before&&active.review===true;
+     if(started)reviewStarts++;
+     dispatch('deen:review-started',{session:active,previousSession:before,args,started,count:reviewStarts,result:out});

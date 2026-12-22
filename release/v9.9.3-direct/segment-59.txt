@@ -1,5 +1,3 @@
- const sentence=unlocks.length?(english?'New milestone unlocked!':'Yeni madalya açıldı!'):good?
-  (english?'Great work! Keep reviewing to grow your mastery.':'Harika ilerliyorsun! Tekrarlarla ustalığını büyüt.'):
   (english?'Review the missed ayahs and try again.':'Zorlandığın ayetleri tekrar edip yeniden dene.');
  return '<div class="deen-qj2-buddy'+(unlocks.length?' deen-qj2-companion-win':'')+'" role="status">'+image+
   '<div class="deen-qj2-buddy-message"><b>'+esc(title)+'</b><span>'+esc(sentence)+'</span>'+
@@ -650,3 +648,7 @@ const SOURCES={
  kawthar:{
    name:'Kevser',file:'Chapter 108, Al-Kawthar (Mujawwad) - Recitation of the Holy Qur\'an.mp3',
    license:'CC BY-SA 4.0',author:'Atcovi',source:'https://commons.wikimedia.org/wiki/File:Chapter_108,_Al-Kawthar_(Mujawwad)_-_Recitation_of_the_Holy_Qur%27an.mp3'
+ },
+ asr:{
+   name:'Asr',file:'Chapter 103, Al-Asr (Murattal) - Recitation of the Holy Qur\'an.mp3',
+   license:'CC0 1.0',author:'Atcovi',source:'https://commons.wikimedia.org/wiki/File:Chapter_103,_Al-Asr_(Murattal)_-_Recitation_of_the_Holy_Qur%27an.mp3'

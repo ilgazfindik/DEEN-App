@@ -280,3 +280,4 @@
    for(const [stageId,entry] of Object.entries(data)){
     if(!TARGETS.includes(stageId)||!entry||typeof entry!=='object'){delete data[stageId];changed=true;continue}
     const learnedAt=Number(entry.learnedAt)||Date.now();entry.learnedAt=learnedAt;entry.stageId=stageId;entry.checkpoints=entry.checkpoints&&typeof entry.checkpoints==='object'?entry.checkpoints:{};
+    for(const key of Object.keys(CHECKPOINTS)){

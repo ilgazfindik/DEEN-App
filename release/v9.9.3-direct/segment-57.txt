@@ -237,3 +237,5 @@
     if(surah&&dict[surah[1]])out='سورة '+dict[surah[1]];
     else if(verse)out='الآية '+verse[1]+' / '+verse[2]+(verse[3]?' · آخر دراسة: '+(dict[verse[3]]||verse[3]):'');
     else if(overdue)out='تتضمن '+overdue[1]+' مراجعات متأخرة';
+    else if(tasks)out='المهام '+tasks[1]+' / '+tasks[2];
+    else if(goal)out=(dict[goal[1]]||goal[1])+' '+goal[2];

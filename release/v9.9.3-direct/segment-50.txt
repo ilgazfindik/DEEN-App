@@ -1,9 +1,3 @@
-    try{window.DEEN_ARABIC_UI?.localize?.(document.getElementById('v5Sheet'))}catch(_){}
-    return true;
-  }
-
-  window.DEEN_QURAN=window.DEEN_QURAN||{};
-  window.DEEN_QURAN.surahList=render;
   window.DEEN_QURAN.libraryRows=rows;
   window.DEEN_QURAN.checkLibrary=()=>{
     const r=rows();
@@ -1068,4 +1062,8 @@
       '<div class="deen-mem-head">'+
         '<span><b>İhlâs Ezber Motoru</b><small>Ayet '+session.ayah+' / 4 · '+esc(LEVELS[session.targetLevel].title)+'</small></span>'+
         '<span class="deen-mem-badge">'+mastered+'/4 SAĞLAM</span>'+
+      '</div>'+
+      '<div class="deen-mem-levels">'+levelBars(session.targetLevel)+'</div>'+
+      '<div class="deen-mem-overview">'+
+        rows.map(x=>'<div><strong>'+x.level+'/5</strong><small>AYET '+x.ayah+'</small></div>').join('')+
       '</div>'+

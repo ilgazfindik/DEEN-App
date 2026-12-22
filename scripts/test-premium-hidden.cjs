@@ -9,9 +9,10 @@ const server=http.createServer((req,res)=>{let p=path.join(root,decodeURICompone
  await new Promise(r=>server.listen(0,'127.0.0.1',r));const port=server.address().port;
  const args=['--no-sandbox','--disable-dev-shm-usage','--host-resolver-rules=MAP app.test 127.0.0.1','--unsafely-treat-insecure-origin-as-secure=http://app.test:'+port];
  let browser;try{browser=await chromium.launch({channel:'chrome',headless:true,args})}catch(_){browser=await chromium.launch({headless:true,args})}
- async function probe(q){
+ async function probe(q,sales){
   const ctx=await browser.newContext({viewport:{width:393,height:852},serviceWorkers:'block'});
   await ctx.addInitScript(()=>{localStorage.setItem('deen_app_language_v1','tr');localStorage.setItem('deen_v4_1_state',JSON.stringify({onboarded:true,energy:30,xp:420,streak:3,learningProfile:'adult',profile:{name:'QA',companion:'owl'},settings:{language:'tr',onboardingLanguageConfirmed:true},completed:[],mistakes:[]}))});
+  if(sales)await ctx.addInitScript(()=>localStorage.setItem('deen_sales_preview','1'));
   const page=await ctx.newPage(),errors=[];page.on('pageerror',e=>errors.push(e.message));
   await page.goto('http://app.test:'+port+'/index.html'+q);await page.waitForSelector('.navbtn',{timeout:90000});await page.waitForTimeout(3000);
   await page.locator('.navbtn').last().click();await page.waitForTimeout(1500);
@@ -22,6 +23,7 @@ const server=http.createServer((req,res)=>{let p=path.join(root,decodeURICompone
  assert.equal(/premium/i.test(reg.text),false,'no Premium text for players');assert.equal(/ücretsiz dene|3 gün ücretsiz/i.test(reg.text),false,'no trial offer');
  assert.equal(reg.offer,'undefined');assert.equal(reg.hub,'undefined');assert.deepEqual(reg.errors,[],'nothing breaks without the premium modules');
  const dev=await probe('?dev=1');
- assert.equal(dev.offer,'object','developer mode keeps the preview');assert.equal(dev.hub,'object');assert.match(dev.text,/premium/i);
+ assert.equal(dev.offer,'object','developer mode keeps the preview');assert.equal(dev.hub,'object');assert.equal(/premium/i.test(dev.text),false,'not shown while nothing is sold (subscribe.js)');
+ const sale=await probe('?dev=1',true);assert.match(sale.text,/premium/i,'and shown again with the sales preview');
  await browser.close();server.close();console.log('PASS: Premium preview hidden from players, kept for developer mode');
 })().catch(e=>{console.error(e);process.exit(1)});
