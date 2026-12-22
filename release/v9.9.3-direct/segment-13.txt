@@ -1,4 +1,3 @@
-      active.lessonComposer={
         version:V530.version,
         profile:V530.profileFor(id),
         roles:V530.slotProfiles(active.questions.length,V530.profileFor(id)).map(x=>x.role)
@@ -961,6 +960,6 @@
       const text=await file.text();
       const p=JSON.parse(text),candidate=p?.state||p;
       if(!candidate||typeof candidate!=='object'||Array.isArray(candidate))throw Error('Invalid root');
-      if(p?.app&&p.app!=='DEEN')throw Error('Wrong app');
-      if(candidate.completed!=null&&!Array.isArray(candidate.completed))throw Error('Invalid completed');
+      if(p?.app&&!['DEEN','Ilnura'].includes(p.app))throw Error('Wrong app');
+      if(!Array.isArray(candidate.completed)||!Number.isFinite(Number(candidate.xp??NaN)))throw Error('Invalid completed');
       if(candidate.mistakes!=null&&!Array.isArray(candidate.mistakes))throw Error('Invalid mistakes');

@@ -185,7 +185,7 @@ html[dir="rtl"] body #quizView .question-frame>.ds-q-lead{align-self:flex-end}
 
 /* No speaker button next to questions: it read the question aloud with the device voice, which listening content
    never uses, so on those questions it did nothing. */
-html body #lesson .deen-character-question-audio{display:none!important}
+html body #lesson .deen-character-question-audio,html body #lesson .question-frame.deen-premium-boolean .deen-boolean-narration:not(#a){display:none!important}
 /* The listening control (only when the approved recording is in the app). */
 html body #lesson .v710-listen-shell .ds-listen-play{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:52px;margin:0 0 8px;border-radius:14px;border:2px solid #f2cf84;background:linear-gradient(180deg,rgba(242,207,132,.2),rgba(242,207,132,.06));color:#fff4d2;font:800 16px/1 var(--ds-font,inherit);cursor:pointer}
 html body #lesson .ds-listen-play .ds-listen-icon{width:0;height:0;border-style:solid;border-width:9px 0 9px 15px;border-color:transparent transparent transparent #f2cf84}
@@ -287,5 +287,8 @@ html body #lesson #answerArea .template-action:not(:disabled){color:#16122f!impo
 html body #lesson #answerArea .template-action:not(:disabled):active{box-shadow:0 1px 0 #a8823a!important}
 html body #v5Sheet.deen-intro-dialog .deen-stage-intro.ds-unit-intro .v5-primary{color:#16122f!important;background:linear-gradient(180deg,#f9e7b4,#e2b95f)!important;box-shadow:0 5px 0 #a8823a!important}
 /* The engine's short message in the app's own colours, above everything */
-html body #v5Toast{top:calc(8px + env(safe-area-inset-top,0px))!important;bottom:auto!important;min-height:0!important;padding:12px 16px!important;background:linear-gradient(180deg,#24397f,#182a63)!important;color:#fff3d0!important;border:1.5px solid rgba(255,217,120,.65)!important;border-radius:16px!important;font-weight:800!important;text-align:center;box-shadow:0 12px 28px rgba(0,0,0,.45)!important}
+html body #v5Toast{z-index:2147483600!important;pointer-events:none;top:calc(8px + env(safe-area-inset-top,0px))!important;bottom:auto!important;min-height:0!important;padding:12px 16px!important;background:linear-gradient(180deg,#24397f,#182a63)!important;color:#fff3d0!important;border:1.5px solid rgba(255,217,120,.65)!important;border-radius:16px!important;font-weight:800!important;text-align:center;box-shadow:0 12px 28px rgba(0,0,0,.45)!important}
 #lesson .ds-intro:focus{outline:none}
+
+/* In the companion room the buttons are at the top, so its messages stay at the bottom */
+html body:has(.dcz-room) #v5Toast{top:auto!important;bottom:calc(110px + env(safe-area-inset-bottom,0px))!important}

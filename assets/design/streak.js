@@ -90,7 +90,7 @@
   const b=ev.target.closest?.('[data-dsg]');if(!b||b.disabled)return;const a=b.dataset.dsg,t=T();
   if(a==='repair'){const info=lost();if(info&&repair(info)){closeSheet();try{toast(t.done(info.value))}catch(_){}card()}}
   else if(a==='skip'){closeSheet()}
-  else if(a==='buy'){try{buy('freeze')}catch(_){}setTimeout(card,50)}
+  else if(a==='buy'){try{buy('freeze',true)}catch(_){}setTimeout(card,50)}
  });
 
  // The engine resets a broken streak when it reconciles; keep our memory fresh around every reconcile and tick.

@@ -927,13 +927,15 @@
  const t=()=>T[(()=>{try{return DEEN_APP_LOCALE.get()}catch(_){return 'tr'}})()]||T.tr;
  function add(){
   const rv=document.getElementById('resultView'),btn=document.getElementById('resultContinueBtn');
-  if(!rv||!btn||!rv.classList.contains('show')||document.getElementById('v624SecondaryResult'))return;
+  if(!rv||!btn||!rv.classList.contains('show'))return;
   document.getElementById('dsResultHome')?.remove();
   let s=null;try{s=session}catch(_){}
   // continueJourney is the button's own way home; only a button that starts the next lesson needs the second one.
-  if(!s||s.final||!btn.classList.contains('v680-next-cta')||btn.dataset.dsNext!=='1')return;
+  const retry=btn.dataset.dsRetry==='1';
+  if(!s||s.final||!btn.classList.contains('v680-next-cta')||(btn.dataset.dsNext!=='1'&&!retry))return;
   // "Collect your reward" would be misleading here: the reward was already given.
-  if(/^(ÖDÜLÜ AL|AÇILMA)/.test(btn.textContent))btn.textContent=t()[1];
+  if(!retry&&/^(ÖDÜLÜ AL|AÇILMA)/.test(btn.textContent))btn.textContent=t()[1];
+  if(document.getElementById('v624SecondaryResult'))return; // a review already has its own way back
   const b=document.createElement('button');b.type='button';b.id='dsResultHome';b.className='ds-result-home';b.textContent=t()[0];
   b.onclick=()=>{b.disabled=true;try{typeof continueJourney==='function'?continueJourney():(finishLesson(),navigate('learnScreen'))}catch(_){try{finishLesson();navigate('learnScreen')}catch(__){}}};
   btn.after(b);

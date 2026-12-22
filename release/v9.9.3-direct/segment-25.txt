@@ -1,4 +1,3 @@
-    if(correct){if(ft)ft.textContent='✓ DOĞRU DUYDUN';advanceTimer=setTimeout(()=>{const btn=document.getElementById('continueBtn');if(btn&&!btn.disabled&&document.getElementById('feedback')?.classList.contains('show')){autoAdvanced++;btn.click()}},1100)}
     else if(ft)ft.textContent='Bir kez daha dinleyelim';
     try{document.dispatchEvent(new CustomEvent('deen:listen:answered',{detail:{version:VERSION,id:q.id||'',correct,choice:value,plays}}))}catch(_){}
    };
@@ -494,3 +493,7 @@
    ],
    correct_answer:'Kur’an aynı zamanda inanç ve yaşam konusunda rehberlik eder.',
    explanation_tr:'Bölümde Kur’an yalnızca geçmişe ait bilgi olarak değil, Müslümanlar için rehber olarak ele alınıyor.',
+   source_reference:'DEEN U01-S06 mevcut içerik',source_evidence_note:'U01-S06-007 içindeki mevcut kazanımı hızlı seçim formatında yeniden ölçer.',source_urls:[],
+   terminology_note:'Mevcut bölüm içeriğini yeniden ölçer; yeni dinî hüküm eklemez.'
+  }
+ ];

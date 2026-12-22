@@ -700,7 +700,7 @@
   if(!chPlayer){chPlayer=new Audio();chPlayer.preload='none';for(const ev of ['play','pause','ended'])chPlayer.addEventListener(ev,()=>{if(ev==='play')chErr=null;chPaint()});chPlayer.addEventListener('error',()=>{chErr=chId;try{chPlayer.pause()}catch(_){}chPaint()})}
   if(chId===sid&&!chPlayer.paused){chPlayer.pause();return}
   if(chId!==sid||chPlayer.error){chPlayer.src=au.chapter;chId=sid}
-  chErr=null;chPlayer.play().catch(()=>{chErr=chId;chPaint()});
+  chErr=null;chPlayer.play().catch(e=>{if(e?.name==='AbortError')return;chErr=chId;chPaint();try{toast(x().audio.fail)}catch(_){}});
  }
  function build(){
   const code=lang(),t=T[code],xt=x(),ov=overview(),done=ov.done,list=ov.list;

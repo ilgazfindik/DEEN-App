@@ -17,6 +17,10 @@ Son güncelleme: 22 Aralık 2026
 - En düşük iOS sürümü 16.4 oldu.
 - Sonraki sürüme kalanlar: tek görev listesi, abdest-namaz rehberi, namaz vakitleri, seviye belirleme, ebeveyn görünümü.
 
+## Düğme denemesi (22 Aralık 2026)
+- Bütün ekranlardaki düğmeler tek tek denendi; bozuk olanlar düzeltildi (`scripts/test-dead-buttons.cjs`, `scripts/test-dead-buttons-2.cjs`).
+- Kalan küçükler: "Vadesi gelenler" sayısı dersteki soru sayısından büyük olabiliyor; Fâtiha ezberinde 1. seviyedeki "TEKRAR ET" görünür bir tepki vermiyor; ayar pencereleri dışarı dokununca kapanmıyor.
+
 ## Ürün kararları (14 Aralık) — yapıldı
 - [x] Ders geçme eşiği %50 (önce %70'ti ve yanlışlar düzeltilince her ders geçiyordu). Bölüm finalleri %80'de kaldı.
 - [x] Yarıda kalan derste harcanan enerji geri verilmez (karar: böyle kalsın).

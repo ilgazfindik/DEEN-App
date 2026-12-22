@@ -617,3 +617,4 @@ window.DEEN_GAMEPLAY_FEEL_VERSION='5.2.0';
     const active=event?.detail?.session;
     if(active&&active.stage?.id===id&&Array.isArray(active.questions)&&active.questions.length){
       V530.remember(id,active.questions.map(q=>q.id));
+      active.lessonComposer={

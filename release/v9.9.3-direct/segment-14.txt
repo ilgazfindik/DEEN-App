@@ -6,7 +6,7 @@
       closeSheet();updateUI();toast('İlerleme yedeği güvenli biçimde içe aktarıldı.');
     }catch(e){
       console.warn('Invalid DEEN import',e);
-      toast('Yedek okunamadı. Geçerli bir DEEN JSON dosyası seç.');
+      toast((window.DEEN_APP_LOCALE?.get?.()||'tr')==='tr'?'Yedek okunamadı. Ilnura’dan aldığın yedek dosyasını seç.':'Yedek okunamadı. Geçerli bir DEEN JSON dosyası seç.');
     }
   };
 
@@ -128,7 +128,7 @@
   const title=n===1?'Temeller Ustalığı':n===2?'İman Ustalığı':'İbadet Temelleri Ustalığı',count=n===1?20:25,rank=f.completed?(f.rank||'USTALIK'):'',orb=f.completed?(rank==='ALTIN USTALIK'?'✦':'🏆'):open?'🏆':'🔒';
   const action=open?(n===1?'startSectionFinal()':n===2?'startSection2Final()':'startSection3Final()'):`sheet('Final henüz kilitli','<p>Önce Ünite ${n===1?5:n===2?10:15} son aşamasını tamamla.${n>1?' Önceki kısım finali de geçilmiş olmalı.':''}</p>')`;
   const copy=n===1?'İlk 5 ünitedeki bilgini tek bir ustalık sınavında bir araya getir.':n===2?'İman bölümündeki 5 ünitenin bilgisini bir araya getir.':'İbadet bölümündeki ortak-temel bilgileri bir araya getir.';
-  return `<article class="section-final-card restored-final-card ${open?'open':'locked'} ${f.completed?'completed':''}" id="gate-${n}"><div class="final-glow"></div><div class="final-orb">${orb}</div><div class="final-eyebrow">${f.completed?'KISIM '+n+' TAMAMLANDI · '+rank:open?'HAZIR · USTALIK SINAVI':'KİLİTLİ · USTALIK SINAVI'}</div><div class="final-title">${title}</div><div class="final-copy">${copy}</div><div class="final-chips"><span>${count} SORU</span><span>0 ENERJİ</span><span>%80 GEÇİŞ</span></div><div class="final-best">En iyi skor · ${f.bestScore?f.bestScore+'%':'—'}</div><button class="final-start" type="button" ${open?'':'disabled'} onclick="${open?action:''}">${open?(f.completed?'FİNALİ TEKRARLA':'USTALIK SINAVINI BAŞLAT'):'ÖNCEKİ AŞAMALARI TAMAMLA'}</button></article>`;
+  return `<article class="section-final-card restored-final-card ${open?'open':'locked'} ${f.completed?'completed':''}" id="gate-${n}" ${open?'':`role="button" tabindex="0" onclick="${action}"`}><div class="final-glow"></div><div class="final-orb">${orb}</div><div class="final-eyebrow">${f.completed?'KISIM '+n+' TAMAMLANDI · '+rank:open?'HAZIR · USTALIK SINAVI':'KİLİTLİ · USTALIK SINAVI'}</div><div class="final-title">${title}</div><div class="final-copy">${copy}</div><div class="final-chips"><span>${count} SORU</span><span>0 ENERJİ</span><span>%80 GEÇİŞ</span></div><div class="final-best">En iyi skor · ${f.bestScore?f.bestScore+'%':'—'}</div><button class="final-start" type="button" ${open?'':'disabled'} onclick="${open?action:''}">${open?(f.completed?'FİNALİ TEKRARLA':'USTALIK SINAVINI BAŞLAT'):'ÖNCEKİ AŞAMALARI TAMAMLA'}</button></article>`;
  };
 
  renderPaths=function(){
@@ -572,6 +572,3 @@
     wrap.style.left=(r.left+r.width/2)+'px';
     wrap.style.top=(r.top+r.height/2)+'px';
     for(let i=0;i<count;i++){
-      const dot=document.createElement('i');
-      const angle=(Math.PI*2/count)*i + Math.random()*0.35;
-      const dist=28 + Math.random()*46;

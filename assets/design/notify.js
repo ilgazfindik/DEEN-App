@@ -155,7 +155,8 @@
   c.on=true;save(c);await reschedule();return {ok:true};
  }
  async function disable(){const c=cfg();c.on=false;save(c);const p=plugin();if(p)await cancelAll(p);lastPlan=[]}
- async function setHour(h){const c=cfg();c.hour=h;save(c);await reschedule()}
+ // An hour chosen by hand wins over the "smart time".
+ async function setHour(h){const c=cfg();c.hour=h;c.smart=false;save(c);await reschedule()}
  function set(k,v){const c=cfg();if(TYPES.includes(k))c.types[k]=!!v;else c[k]=v;save(c);reschedule()}
  // ---- Soft permission question (after the second lesson, twice at most, a week apart) ----
  async function maybeAsk(){

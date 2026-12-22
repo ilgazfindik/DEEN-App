@@ -1,4 +1,3 @@
-  min-height:34px!important;
   padding:0!important;
   border-radius:50%!important;
   display:grid!important;
@@ -1206,3 +1205,4 @@
 @media(max-width:370px){
   #lesson .question-frame .deen-character-question-row.deen-companion-runtime-row{
     --deen-companion-slot:88px;
+    --deen-companion-height:110px;

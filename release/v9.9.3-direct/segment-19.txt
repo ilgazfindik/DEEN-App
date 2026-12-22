@@ -1,3 +1,6 @@
+.v660-quest{position:relative;border:1px solid rgba(65,108,121,.42);border-radius:18px;padding:12px 13px;margin-top:9px;background:linear-gradient(180deg,rgba(7,34,43,.93),rgba(5,25,33,.96))}
+.v660-quest.done{border-color:rgba(77,201,169,.4);background:linear-gradient(180deg,rgba(7,50,47,.92),rgba(5,31,35,.96))}
+.v660-quest .head{display:flex;justify-content:space-between;align-items:center;gap:10px}
 .v660-quest b{font-size:11px}.v660-quest span{font-size:9px;color:#b9c8cb;font-weight:900}
 .v660-quest p{font-size:8px;color:#83a0a8;margin:7px 0 0;line-height:1.4}
 .v660-seal{display:inline-flex;align-items:center;gap:5px;color:#dfc17b!important}
@@ -253,6 +256,3 @@
  linear-gradient(145deg,rgba(12,55,61,.99),rgba(7,31,40,.99))!important}
 .v680-nba .v680-top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
 .v680-nba .v680-kicker{font-size:8px;letter-spacing:1.3px;font-weight:950;color:#a8e8da}
-.v680-nba .v680-badge{flex:0 0 auto;min-width:62px;min-height:32px;padding:0 10px;border-radius:999px;border:1px solid rgba(238,210,143,.27);background:rgba(67,52,26,.48);display:grid;place-items:center;color:#f1dda8;font-size:9px;font-weight:950;letter-spacing:.65px}
-.v680-nba h1{font-size:27px!important;line-height:1.08!important;margin:9px 0 7px!important;letter-spacing:-.45px!important}
-.v680-nba>p{font-size:12px!important;line-height:1.48!important;color:#c5d8d8!important;margin:0 0 11px!important}

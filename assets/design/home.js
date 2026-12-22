@@ -449,7 +449,9 @@ window.DEEN_NATIVE_PLUGIN=window.DEEN_NATIVE_PLUGIN||function(name){
    ev.stopPropagation();const a=b.dataset.act;try{window.DEEN_DS_HAPTIC&&DEEN_DS_HAPTIC.tap()}catch(_){}
    if(a==='ok')return close();
    if(a==='fill'){const x=window.DEEN_MARKET.buyBoost('energy');if(x&&x.ok){close();try{toast(x.msg)}catch(_){}retry()}else paint();return}
-   if(a==='review'||a==='quran'){close();try{if(a==='review')startSmartReview('quick');else navigate('quranScreen')}catch(_){}return}
+   if(a==='review'||a==='quran'){close();try{if(a==='review')startSmartReview('quick');else{
+     // The Quran tab's screen is called leagueScreen in the engine. A lesson or its result lies over the tabs, so it is closed first.
+     if(document.querySelector('#lesson.active'))finishLesson();navigate('leagueScreen')}}catch(_){}return}
    if(a==='ad'&&window.__DEEN_DEV_MODE__===true){const s=app();s.energy=Math.min(MAX,(Number(s.energy)||0)+10);s.lastEnergyAt=Date.now();try{saveState()}catch(_){}try{updateUI()}catch(_){}close();try{toast(L.got)}catch(_){}retry();return}
    if(a==='prem'){close();setTimeout(()=>{try{if(window.DEEN_PREMIUM_OFFER&&DEEN_PREMIUM_OFFER.open)DEEN_PREMIUM_OFFER.open();else premiumPanel()}catch(_){try{premiumPanel()}catch(__){}}},150)}
   });
@@ -621,6 +623,8 @@ window.DEEN_NATIVE_PLUGIN=window.DEEN_NATIVE_PLUGIN||function(name){
   let n=0,seen=0,phase='',fbOn=false,tip=null;
   const t=T[lang()]||T.tr,s=app()||{},pet=String(s.profile&&s.profile.companion||'owl').replace(/[^a-z]/g,'')||'owl';
   const say=(txt,mood)=>{
+   // At the bottom while the question is read; at the top once the answer panel covers the bottom.
+   setTimeout(()=>tip&&tip.classList.toggle('top',!!mood),0);
    if(!tip){tip=document.createElement('div');tip.className='dtour-tip';tip.dir=lang()==='ar'?'rtl':'ltr';tip.innerHTML=`<img alt=""><p></p>`;document.body.appendChild(tip);requestAnimationFrame(()=>tip.classList.add('in'))}
    const img=tip.querySelector('img'),src=`assets/companions/${pet}/${pet}_${mood==='happy'?'celebrate':mood==='oops'?'try_again':'avatar'}.png`;
    if(img.getAttribute('src')!==src){img.onerror=()=>{img.onerror=null;img.src=`assets/companions/${pet}/${pet}_avatar.png`};img.src=src}

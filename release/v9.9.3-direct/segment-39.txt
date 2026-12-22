@@ -1,4 +1,3 @@
-   source=src;
 
    const overlay=document.createElement('div');
    overlay.id='deenDirectComboRise';
@@ -1144,3 +1143,4 @@
 }
 
 /* Old matching classes must not drive layout on this screen. */
+#lesson .question-frame.v1017-match-screen.v853-match-mode{padding-top:72px!important}

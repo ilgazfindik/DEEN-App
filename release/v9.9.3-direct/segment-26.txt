@@ -1,7 +1,3 @@
-   source_reference:'DEEN U01-S06 mevcut içerik',source_evidence_note:'U01-S06-007 içindeki mevcut kazanımı hızlı seçim formatında yeniden ölçer.',source_urls:[],
-   terminology_note:'Mevcut bölüm içeriğini yeniden ölçer; yeni dinî hüküm eklemez.'
-  }
- ];
  let installed=false,added=0,beforeCount=0,afterCount=0,attempts=0;
  function bank(){let q=[];try{if(Array.isArray(QUESTIONS))q=QUESTIONS}catch(_){};if(!q.length&&Array.isArray(window.QUESTIONS))q=window.QUESTIONS;return Array.isArray(q)?q:null}
  function install(){
@@ -643,3 +639,4 @@
  function audit(){
   let qs=[];try{if(Array.isArray(QUESTIONS))qs=QUESTIONS}catch(_){}if(!qs.length&&Array.isArray(window.QUESTIONS))qs=window.QUESTIONS;
   const stages=['U01-S01','U01-S02','U01-S03','U01-S04','U01-S05','U01-S06','U01-S07'];
+  const result=stages.map(id=>{const pool=qs.filter(q=>String(q?.stage_id||q?.stageId||'')===id),ordered=balancedPlan(pool),a=orch()?.analyze?.(ordered)||null;return{id,count:pool.length,uniqueTypes:a?.uniqueTypes||0,immediateRepeats:a?.immediateRepeats??null,twoBackRepeats:a?.twoBackRepeats??null}});

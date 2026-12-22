@@ -1,4 +1,3 @@
-#lesson .question-frame.v1017-match-screen.v853-match-mode{padding-top:72px!important}
 #lesson .question-frame.v1017-match-screen.v1013-match-ref{padding:72px 18px 15px!important}
 #lesson .question-frame.v1017-match-screen .v1013-match-scenery,
 #lesson .question-frame.v1017-match-screen .v1013-match-subtitle,
@@ -1220,3 +1219,6 @@
   position:relative!important;
   backdrop-filter:blur(14px)!important;
 }
+#v998Onboarding[data-step="0"] .v9912-authbtn:after{
+  content:"›"!important;
+  grid-column:3!important;

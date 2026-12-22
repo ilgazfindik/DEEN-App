@@ -32,7 +32,7 @@
   if(!q)return'';
   const frame=document.querySelector('.question-frame');if(!frame)return clean(q.question_tr||q.prompt||'');
   const instruction=visibleText(document.getElementById('qType'));
-  const prompt=visibleText(document.getElementById('questionText')||frame.querySelector('.question')||frame.querySelector('.v856-swipe-text'));
+  const prompt=visibleText(document.getElementById('questionText')||frame.querySelector('.question')||frame.querySelector('.v856-swipe-text'))||clean(q.question_tr||q.prompt||''); // some layouts draw the question elsewhere and hide this one
   const selectors=['#answerArea .option-label','#answerArea .fill-choice','#answerArea .fill-chip','#answerArea .seq-chip','#answerArea .v853-match-card','#answerArea .match-card','#answerArea .v854-seq-card','#answerArea .v856-swipe-choice','#answerArea .v857-choice-card','#answerArea .choice-card'];
   const items=uniqueTexts([...frame.querySelectorAll(selectors.join(','))]);
   let text=[instruction,prompt].filter(Boolean).join('. ');

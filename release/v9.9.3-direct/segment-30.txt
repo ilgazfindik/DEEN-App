@@ -1,14 +1,3 @@
-     const base=checkpointTemplate(key,learnedAt),current=entry.checkpoints[key];
-     entry.checkpoints[key]={...base,...(current&&typeof current==='object'?current:{})};
-     entry.checkpoints[key].dueAt=base.dueAt;entry.checkpoints[key].total=base.total;
-    }
-   }
-   return changed;
-  }
-  function stageQuestionIds(stageId){let questions=[];try{questions=typeof chooseQuestions==='function'?chooseQuestions(stageId):window.chooseQuestions?.(stageId)||[]}catch(_){}return[...new Set(questions.map(q=>String(q?.id||'')).filter(Boolean))]}
-  function syncQuestionSchedule(stageId,nextReview,lastSeen,stability){
-   if(!state.reviewSchedule||typeof state.reviewSchedule!=='object')state.reviewSchedule={};
-   for(const id of stageQuestionIds(stageId)){
     const current=state.reviewSchedule[id]&&typeof state.reviewSchedule[id]==='object'?state.reviewSchedule[id]:{};
     state.reviewSchedule[id]={lastSeen:Number(current.lastSeen)||Number(lastSeen)||0,correctCount:Number(current.correctCount)||0,wrongCount:Number(current.wrongCount)||0,nextReview:Number(nextReview)||0,stability:Number(stability)||0,recent:Array.isArray(current.recent)?current.recent.slice(-5):[],spacedReviewManaged:true,spacedReviewStage:stageId};
    }
@@ -329,7 +318,7 @@
   if(!q)return'';
   const frame=document.querySelector('.question-frame');if(!frame)return clean(q.question_tr||q.prompt||'');
   const instruction=visibleText(document.getElementById('qType'));
-  const prompt=visibleText(document.getElementById('questionText')||frame.querySelector('.question')||frame.querySelector('.v856-swipe-text'));
+  const prompt=visibleText(document.getElementById('questionText')||frame.querySelector('.question')||frame.querySelector('.v856-swipe-text'))||clean(q.question_tr||q.prompt||''); // some layouts draw the question elsewhere and hide this one
   const selectors=['#answerArea .option-label','#answerArea .fill-choice','#answerArea .fill-chip','#answerArea .seq-chip','#answerArea .v853-match-card','#answerArea .match-card','#answerArea .v854-seq-card','#answerArea .v856-swipe-choice','#answerArea .v857-choice-card','#answerArea .choice-card'];
   const items=uniqueTexts([...frame.querySelectorAll(selectors.join(','))]);
   let text=[instruction,prompt].filter(Boolean).join('. ');
@@ -426,3 +415,7 @@
 })();
 </script>
 <!-- deen-v960-release-guard retired: DEEN_BOOT owns build identity. -->
+
+<style id="deen-v970-learning-analytics-css">
+/* DEEN v9.7.0 — Learning Analytics */
+.v970-analytics-card{margin:12px 0;border:1px solid #3c6268;border-radius:18px;background:linear-gradient(145deg,rgba(16,49,57,.96),rgba(8,31,40,.98));padding:14px 15px;color:#eef7f4;text-align:left;width:100%;cursor:pointer;box-shadow:0 10px 24px rgba(0,0,0,.12)}
