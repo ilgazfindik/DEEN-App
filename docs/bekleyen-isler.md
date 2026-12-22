@@ -1,9 +1,9 @@
 # Bekleyen işler
 
-Son güncelleme: 21 Aralık 2026
+Son güncelleme: 22 Aralık 2026
 
 ## Senin yapman gerekenler
-- **Xcode 27 / iOS 27 SDK (Nisan 2027'ye kadar):** Apple, Nisan 2027'den itibaren yüklemelerin iOS 27 SDK ile derlenmesini istiyor (ITMS-90725 uyarısı). GitHub'ın Mac sunucularında Xcode 27 çıkınca iOS derleme ayarı güncellenmeli.
+- **Xcode 27 / iOS 27 SDK (Nisan 2027'ye kadar):** iOS derlemesi `xcode-27` sunucusunu seçebiliyor. `sign_only` seçeneği Apple'a bir şey göndermeden imzalama denemesi yapar.
 - ~~Supabase şifre ayarları~~ yapıldı (14 Aralık). Sızdırılmış şifre kontrolü uygulamanın içinde.
 - 13 eksik Arapça harf sesi ve 2 dinleme dersinin ses kayıtları.
 
@@ -40,8 +40,7 @@ Son güncelleme: 21 Aralık 2026
 - Yazı tipleri uygulamanın içinde (Google Fonts isteği yok).
 - "Ünite Challenge" Türkçe ekranda "Ünite Meydan Okuması" olarak gösteriliyor (kaynak anahtar aynı kaldı).
 
-Kalanlar:
-- Büyük yazı: uygulama yazıları sabit boyutlu, iPhone "Büyük Yazı" ayarı etkilemiyor. "Büyütülmüş Ekran" (320 nokta) beş dilde tarandı, taşan yerler düzeltildi (21 Aralık).
+- Büyük yazı: uygulama artık iPhone "Yazı Puntosu" ayarını izliyor (`assets/design/motion.js`, en çok %130; dar ekranda %115). Zaten büyük başlıklar ve dar etiketler sabit kalıyor. Tarama için localStorage `deen_text_scale` = `1.3`. "Büyütülmüş Ekran" (320 nokta) da beş dilde tarandı.
 
 ## Arka plan müziği
 - "Morning in the Valley" (`assets/audio/music-loop.m4a` / `.mp3`) çalıyor; lisans konusu kullanıcı tarafından halledildi. Değiştirmek için iki dosyayı ve `assets/design/sound.js` içindeki `LOOP_LEN` değerini güncellemek yeterli.
@@ -62,6 +61,9 @@ Kalanlar:
 - Lig Supabase'te: `league_players`, `league_scores`, `league_results`, `halkas` tabloları ve `league_*` / `halka_*` fonksiyonları.
   Hafta kapanışı pg_cron ile Pazartesi 00:10 UTC (`league-weekly-close`). Haftalık XP sınırı: günde 900.
 - **Yapıldı:** Yol arkadaşı büyüme çizimleri (6 hayvan × Genç ve Bilge) oyunda: Hayvan Odası, avatar, büyüme mesajı ve ders pozları.
-  **Kalan:** Kaplumbağa Bilge pozları (gelene kadar Genç pozları görünür). Başka kıyafetlerde de büyümüş çizim var (37 kıyafet); 4 başörtülü kıyafette yavru çizimi kalıyor.
+  **Kalan:** Kaplumbağa Bilge pozları (gelene kadar Genç pozları görünür). Bütün kıyafetlerde büyümüş çizim var (22 Aralık'ta 4 başörtülü kıyafet de eklendi).
   Promptlar: https://claude.ai/artifact/XgtDB4PwrpFPjkQXsvS8Wn
 - Lig ilk haftalarda az oyunculu olabilir; sahte oyuncu yok, grup küçükse "henüz kimse yok" yazıyor.
+
+## Market (22 Aralık)
+- Üç sekme: Fırsatlar, Görevler, Koleksiyon (`assets/design/market.js`, market-6). Nadirlik açıklaması sandıkların yanındaki "?" düğmesinde.
