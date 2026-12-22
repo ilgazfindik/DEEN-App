@@ -407,8 +407,8 @@ export function formatGermanDynamicText(value,{translateLabel=()=>null}={}){
  if((m=n.match(/^(\d+)\/(\d+)\s*·\s*Ders\s+(\d+)$/)))
   return emit(m[1]+'/'+m[2]+' · Lektion '+m[3]);
  if((m=n.match(/^(\d+)\s+ENERJİ$/)))return emit(m[1]+' ENERGIE');
- if((m=n.match(/^Ders\s+(\d+)\/(\d+)\s*·\s*(Aktif Hatırlama|Tanı|Bağ Kur|Duruma Uyarla|Sesi Tanı)$/))){
-  const lessonKinds={'Aktif Hatırlama':'Aktives Abrufen',Tanı:'Erkennen','Bağ Kur':'Verknüpfen',
+ if((m=n.match(/^Ders\s+(\d+)\/(\d+)\s*·\s*(Aktif Hatırlama|İlk Hatırlama|Tanı|Bağ Kur|Duruma Uyarla|Sesi Tanı)$/))){
+  const lessonKinds={'Aktif Hatırlama':'Aktives Abrufen','İlk Hatırlama':'Erstes Erinnern',Tanı:'Erkennen','Bağ Kur':'Verknüpfen',
    'Duruma Uyarla':'Auf Situationen anwenden','Sesi Tanı':'Hören und erkennen'};
   return emit('Lektion '+m[1]+'/'+m[2]+' · '+lessonKinds[m[3]]);
  }
