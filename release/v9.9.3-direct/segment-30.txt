@@ -1,3 +1,7 @@
+  function checkpointTemplate(key,learnedAt){const rule=CHECKPOINTS[key];return{key,label:rule.label,dueAt:learnedAt+rule.days*DAY,completedAt:null,firstCorrect:null,total:rule.positions.length,score:null}}
+  function normalize(){
+   const data=store();let changed=false;
+   for(const [stageId,entry] of Object.entries(data)){
     if(!TARGETS.includes(stageId)||!entry||typeof entry!=='object'){delete data[stageId];changed=true;continue}
     const learnedAt=Number(entry.learnedAt)||Date.now();entry.learnedAt=learnedAt;entry.stageId=stageId;entry.checkpoints=entry.checkpoints&&typeof entry.checkpoints==='object'?entry.checkpoints:{};
     for(const key of Object.keys(CHECKPOINTS)){
@@ -430,4 +434,3 @@
 
 <style id="deen-v970-learning-analytics-css">
 /* DEEN v9.7.0 — Learning Analytics */
-.v970-analytics-card{margin:12px 0;border:1px solid #3c6268;border-radius:18px;background:linear-gradient(145deg,rgba(16,49,57,.96),rgba(8,31,40,.98));padding:14px 15px;color:#eef7f4;text-align:left;width:100%;cursor:pointer;box-shadow:0 10px 24px rgba(0,0,0,.12)}

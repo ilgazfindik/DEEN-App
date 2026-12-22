@@ -16,6 +16,8 @@
   fr:'Pour le fiqh, l’application suit l’école hanafite et, pour le credo, la doctrine maturidite, ainsi que les sources de la Diyanet ; lorsque c’est utile, les avis des autres écoles sont indiqués dans les explications.',
   ar:'يعتمد التطبيق في المسائل الفقهية المذهب الحنفي وفي العقيدة المذهب الماتريدي مع مصادر رئاسة الشؤون الدينية التركية (ديانت)، وتُذكر آراء المذاهب الأخرى في الشروح عند الحاجة.'
  };
+ // Shown after it in the About card only.
+ const NOFATWA={tr:' Uygulama fetva yerine geçmez. Bir hata görürsen sorunun altındaki “Bu soruda hata var” düğmesiyle bildir.',en:' The app does not replace a fatwa. If you see a mistake, report it with the link under the question.',de:' Die App ersetzt keine Fatwa. Wenn du einen Fehler siehst, melde ihn über den Link unter der Frage.',fr:' L’application ne remplace pas une fatwa. Si tu vois une erreur, signale-la avec le lien sous la question.',ar:' التطبيق لا يغني عن الفتوى. إذا رأيت خطأ فأبلغ عنه بالرابط أسفل السؤال.'};
  window.DEEN_MADHHAB_NOTE=Object.freeze(MADHHAB);
  const lang=()=>{let l='tr';try{l=window.DEEN_APP_LOCALE?.get?.()||localStorage.getItem('deen_app_language_v1')||'tr'}catch(_){}return ABOUT[l]?l:'tr'};
  function kind(g){
@@ -42,7 +44,7 @@
     if(head&&head.dataset.dsLang!==lang()){head.dataset.dsLang=lang();head.textContent=ABOUT[lang()]}
     let note=g.querySelector(':scope>.ds-set-madhhab');
     if(!note){note=document.createElement('p');note.className='ds-set-madhhab';(head?head.after(note):g.prepend(note))}
-    if(note.textContent!==MADHHAB[lang()]){note.textContent=MADHHAB[lang()];note.dir=lang()==='ar'?'rtl':'auto'}
+    const said=MADHHAB[lang()]+NOFATWA[lang()];if(note.textContent!==said){note.textContent=said;note.dir=lang()==='ar'?'rtl':'auto'}
    }
   }
   for(const n of body.querySelectorAll(':scope>.v690-state-note'))n.style.order=String(ORDER.note);

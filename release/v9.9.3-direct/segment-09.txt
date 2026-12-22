@@ -473,5 +473,3 @@ function renderFillBlank(q,area){
        }
        pointerGhost.style.left=ev.clientX+'px';
        pointerGhost.style.top=ev.clientY+'px';
-
-       const target=document.elementFromPoint(ev.clientX,ev.clientY)?.closest?.('.v1040-fill-slot');
