@@ -1,7 +1,3 @@
-    else if(verse)out='الآية '+verse[1]+' / '+verse[2]+(verse[3]?' · آخر دراسة: '+(dict[verse[3]]||verse[3]):'');
-    else if(overdue)out='تتضمن '+overdue[1]+' مراجعات متأخرة';
-    else if(tasks)out='المهام '+tasks[1]+' / '+tasks[2];
-    else if(goal)out=(dict[goal[1]]||goal[1])+' '+goal[2];
     else if(learned)out='اكتمل '+learned[1]+' / '+learned[2]+' آيات';
     else {
      const progressGoal=trim.match(/^(Günlük ayet hedefi|Günlük çalışma hedefi|Bugünkü çalışma)\s*·\s*düzenli küçük adımlar yeterli\.$/);
@@ -540,3 +536,9 @@ function selectedCompanion(){
  return COMPANIONS[chosen]||null;
 }
 function mascotMessage(id,good,newBadges=[]){
+ const c=selectedCompanion(),english=locale()==='en';
+ const title=c?(english?c.en:c.tr):(english?'Your DEEN companion':'DEEN yol arkadaşın');
+ const image='<div class="deen-qj2-buddy-avatar">'+(c?'<img alt="" aria-hidden="true" src="'+esc(c.url)+'">':'<span aria-hidden="true">✦</span>')+'</div>';
+ const unlocks=newBadges.map(k=>MILESTONES.find(m=>m.id===k)).filter(Boolean);
+ const sentence=unlocks.length?(english?'New milestone unlocked!':'Yeni madalya açıldı!'):good?
+  (english?'Great work! Keep reviewing to grow your mastery.':'Harika ilerliyorsun! Tekrarlarla ustalığını büyüt.'):

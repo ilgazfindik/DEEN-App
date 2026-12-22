@@ -50,7 +50,7 @@ const server=http.createServer((_,res)=>{res.setHeader('Content-Type','text/html
    DEEN_QURAN_PATHS.enterArabic();
   });
   assert.equal(await page.locator('.deen-path-phrase-item:disabled').count(),2);
-  assert.equal(await page.locator('.deen-path-listening-item:disabled').count(),2,'Audio remains gated');
+  assert.equal(await page.locator('.deen-path-listening-item').count(),0,'Audio remains gated');
   assert.equal(await page.evaluate(()=>DEEN_QURAN_PATHS.selectGroup(22)),false);
   for(let li=0;li<3;li++){
    await page.locator('.deen-path-phrase-item[data-lesson-index="'+(21+li)+'"]').click();
@@ -83,7 +83,7 @@ const server=http.createServer((_,res)=>{res.setHeader('Content-Type','text/html
    await page.locator('[data-qpath-action="arabic"]').click();
   }
   assert.equal(await page.locator('.deen-path-phrase-item:disabled').count(),0);
-  assert.equal(await page.locator('.deen-path-listening-item:disabled').count(),2);
+  assert.equal(await page.locator('.deen-path-listening-item').count(),0);
   const saved=await page.evaluate(()=>({
    phrases:JSON.parse(localStorage.getItem('deen_arabic_phrases_v1')),
    cards:JSON.parse(localStorage.getItem('deen_arabic_written_review_v1')).cards,

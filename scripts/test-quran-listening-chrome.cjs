@@ -46,8 +46,8 @@ const server=http.createServer((_,res)=>{res.setHeader('Content-Type','text/html
   for(const [name,value] of Object.entries(approvalCheck))if(name!=='validShape'&&name!=='playbackBlocked')assert.equal(value,false,name);
   assert.equal(await approvalCheck.playbackBlocked,false);
   await page.locator('[data-qpath-action="arabic"]').click();
-  assert.equal(await page.locator('.deen-path-listening-item').count(),2);
-  assert.equal(await page.locator('.deen-path-listening-item:disabled').count(),2);
+  assert.equal(await page.locator('.deen-path-listening-item').count(),0);
+  assert.equal(await page.locator('.deen-path-listening-item').count(),0);
   assert.equal(await page.evaluate(()=>DEEN_QURAN_PATHS.selectGroup(16)),false);
   await page.evaluate(()=>{
    localStorage.setItem('deen_arabic_foundations_v2',JSON.stringify({schema:2,completed:DEEN_ARABIC_LETTERS.lessons.map(x=>x.id)}));
@@ -56,15 +56,14 @@ const server=http.createServer((_,res)=>{res.setHeader('Content-Type','text/html
    localStorage.setItem('deen_arabic_words_v1',JSON.stringify({schema:1,completed:DEEN_ARABIC_WORDS.lessons.map(x=>x.id)}));
    DEEN_QURAN_PATHS.enterArabic();
   });
-  assert.equal(await page.locator('.deen-path-listening-item:disabled').count(),2,'Even after 16 lessons audio stays locked without review');
+  assert.equal(await page.locator('.deen-path-listening-section').count(),0,'Without reviewed recordings the listening lessons are not shown');
   assert.equal(await page.evaluate(()=>DEEN_QURAN_PATHS.selectGroup(16)),false);
   assert.equal(await page.evaluate(()=>DEEN_QURAN_PATHS.status().listeningCompletedLessons),0);
   assert.equal(await page.evaluate(()=>localStorage.getItem('deen_arabic_listening_v1')),null);
-  assert.match(await page.locator('.deen-path-listening-count').innerText(),/0 \/ 6/);
   assert.deepEqual(audioRequests,[],'No unverified recording fetched');
   for(const lang of ['tr','en','ar','de','fr']){
    await page.evaluate(x=>{document.documentElement.lang=x;DEEN_QURAN_PATHS.enterArabic()},lang);
-   assert.ok((await page.locator('.deen-path-listening-section h3').innerText()).length>5);
+   assert.equal(await page.locator('.deen-path-listening-section').count(),0);
   }
   await page.locator('[data-qpath-action="home"]').click();
   await page.locator('[data-qpath-action="surah"]').click();

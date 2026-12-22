@@ -479,3 +479,4 @@
     if(p.key==='active_recall'||p.key==='retrieve'||p.key==='listen_retrieve'){
       return copy.sort((a,b)=>{
         const ar=a.cognitive_level==='recall'?0:1,br=b.cognitive_level==='recall'?0:1;
+        return ar-br||difficultyRank(a)-difficultyRank(b);

@@ -17,5 +17,12 @@ const server=http.createServer((req,res)=>{let p=path.join(root,decodeURICompone
  console.log(' ',JSON.stringify(r));
  assert.ok(r.n<40,'Profile settles: '+r.n+' DOM changes in 3s (the avatar and the wardrobe used to rebuild each other forever)');
  assert.ok(r.dressed,'the dressed avatar stays on the profile');
- await browser.close();server.close();console.log('PASS: profile avatar with an outfit settles (no rebuild loop)');
+ // The grown animal (Genç, Bilge) must settle too, on every main screen.
+ for(const xp of [3720,9000]){
+  await page.evaluate(x=>{state.xp=x;state.companionMeta.eq={};state.companionMeta.byAnimal={};saveState();updateUI();document.querySelectorAll('.lv-up,.bd-up').forEach(e=>e.remove())},xp);
+  for(const s of ['learnScreen','reviewScreen','leagueScreen','marketScreen','profileScreen']){
+   await page.evaluate(s=>navigate(s),s);await page.waitForTimeout(4500);
+   const n=await page.evaluate(async()=>{let n=0;const mo=new MutationObserver(rs=>{n+=rs.length});mo.observe(document.body,{subtree:true,childList:true,attributes:true});await new Promise(x=>setTimeout(x,2000));mo.disconnect();return n});
+   console.log(' ',xp,s,n);assert.ok(n<60,s+' settles with a grown animal: '+n+' DOM changes in 2s')}}
+ await browser.close();server.close();console.log('PASS: profile avatar with an outfit or a grown animal settles (no rebuild loop)');
 })().catch(e=>{console.error(e);process.exit(1)});

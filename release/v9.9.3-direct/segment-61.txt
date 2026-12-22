@@ -1,16 +1,3 @@
-function kickerFor(q){return({fill_blank:'BOŞLUK DOLDURMA',continuation:'DEVAMINI BUL',meaning:'AYET · MEAL',surah:'SUREYİ BUL',audio:'SESİ BUL',next_ayah:'AYET SIRASI',ayah_number:'AYET NUMARASI'})[q.type]||'KUR’AN PRATİĞİ'}
-function promptHtml(q){
- if(q.type==='audio')return'<button class="deen-qarena-audio" type="button" onclick="DEEN_QURAN_QUESTION_ARENA.play()">🔊 AYETİ DİNLE</button>';
- if(q.type==='fill_blank')return'<div class="deen-qarena-ar" lang="ar">'+q.prompt.map(x=>x==='__BLANK__'?'<span class="blank">_____</span>':esc(x)).join(' ')+'</div>';
- return'<div class="deen-qarena-ar" lang="ar">'+esc(q.prompt)+'</div>';
-}
-function optionsHtml(q){
- return'<div class="deen-qarena-options">'+q.options.map((o,i)=>{
-  const cls=A.answered?(o.value===q.answer?' good':(A.choice===o.value?' bad':'')):'';
-  return'<button class="deen-qarena-option'+(o.kind==='ar'?' ar':'')+cls+'" type="button" '+(A.answered?'disabled':'')+' data-qarena-choice-index="'+i+'">'+esc(o.text)+'</button>';
- }).join('')+'</div>';
-}
-function body(){
  const q=A.q;if(!q)return'<div class="deen-quran-pending">'+(A.type==='meaning'?'Seçilen dilde doğrulanmış meal henüz hazır değil.':'Soru havuzu hazırlanamadı.')+'</div>';
  const feedback=A.answered?'<div class="deen-qarena-feedback '+(A.choice===q.answer?'good':'bad')+'">'+(A.choice===q.answer?'Doğru. Devam edebilirsin.':'Doğru cevap işaretlendi. Bir sonraki soruda tekrar dene.')+'</div>':'';
  return'<div class="deen-qarena">'+
@@ -453,3 +440,22 @@ function organize(){
  move(shell.querySelector('.deen-qdc'),today);
  move(shell.querySelector('.deen-quran-hero'),today);
  move(shell.querySelector('.deen-quran-today-grid'),today);
+ move(shell.querySelector('[data-quran-reward-daily]'),today);
+ move(shell.querySelector('[data-qarena-hub]'),play);
+ move(shell.querySelector('.deen-quran-overview'),progress);
+ move(shell.querySelector('.deen-quran-note'),progress);
+ const quick=shell.querySelector('.deen-quran-quick');if(quick)quick.classList.add('deen-qia-legacy-quick');
+ shell.querySelectorAll(':scope > .deen-quran-section-title').forEach(x=>x.style.display='none');
+ updateBadges(root);document.documentElement.dataset.deenQuranHubIA='v10966';return true
+}
+function schedule(){clearTimeout(timer);timer=setTimeout(organize,35)}
+const old=DEEN_QURAN.dashboardRender||DEEN_QURAN.render;
+if(typeof old==='function'&&!old.__deenHubIAWrapped){const w=function(){const r=old.apply(this,arguments);schedule();return r};w.__deenHubIAWrapped=true;DEEN_QURAN.dashboardRender=w;DEEN_QURAN.render=w;window.leagueView=w;try{leagueView=w}catch(_){}}
+document.addEventListener?.('deen:navigated',schedule);
+if(typeof MutationObserver!=='undefined')DEEN_DOM_WATCH.on(schedule);
+window.DEEN_QURAN_HUB_V2={organize,action,stats,audit:()=>({build:BUILD,sections:document.querySelectorAll?.('[data-qia-section]')?.length||0,nav:!!document.querySelector?.('[data-qia-nav]'),stats:stats()})};
+schedule();
+})();
+</script>
+
+<!-- DEEN v10.9.73 — Quran native mobile integration -->

@@ -58,7 +58,7 @@ const server=http.createServer((_,res)=>{res.setHeader('Content-Type','text/html
    localStorage.setItem('deen_arabic_written_review_v1',JSON.stringify({schema:1,cards:{[card]:{step:1,dueAt:Date.now()-3000,lastResult:'good',mistakes:1,attempts:2}}}));
    DEEN_QURAN_PATHS.enterArabic();
   });
-  assert.equal(await page.locator('.deen-path-listening-item:disabled').count(),2);
+  assert.equal(await page.locator('.deen-path-listening-item').count(),0);
   await page.locator('[data-qpath-action="daily"]').click();
   const suggested=await page.evaluate(()=>DEEN_QURAN_PATHS.status().daily);
   assert.deepEqual([suggested.nextLesson.index,suggested.lessonQuota,suggested.reviewQuota,suggested.completed,suggested.total],[26,1,1,0,2]);

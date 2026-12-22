@@ -1,59 +1,3 @@
-  "✓ TEMELLER USTASI":"✓ متقن الأساسيات",
-  "↻ SMART REVIEW ÖNERİLİYOR":"↻ يُنصح بالمراجعة الذكية",
-  "KISIM 1’İ TAMAMLA":"أكمل القسم الأول",
-  "AKILLI TEKRARA GİT":"انتقل إلى المراجعة الذكية",
-  "BİLGİ":"المعرفة",
-  "HATIRLAMA":"الاحتفاظ",
-  "GÜÇLÜ ALANLAR":"نقاط القوة",
-  "TEKRAR ET":"راجع",
-  "TEMELLER USTALIĞI":"إتقان الأساسيات",
-  "Kısım 2 · İman":"القسم الثاني · الإيمان"
- };
- Object.assign(chromeMap,u05ChromeMap);
-
- const u06ChromeMap={
-  "Melekler Kimdir?":"من هم الملائكة؟",
-  "Meleklerin Özellikleri":"صفات الملائكة",
-  "Cebrâil ve Vahiy":"جبريل والوحي",
-  "Kur'an'da Meleklerin Görevleri":"وظائف الملائكة في القرآن",
-  "Meleklere İmanın Anlamı":"معنى الإيمان بالملائكة",
-  "Yanlış Anlamaları Düzelt":"صحّح المفاهيم الخاطئة",
-  "Melekler Ustalığı":"إتقان الإيمان بالملائكة",
-  "İman Esası":"ركن من أركان الإيمان",
-  "Kaynak Bilinci":"الوعي بالمصدر",
-  "Tevhid Sınırı":"حدود التوحيد",
-  "Temel Ayrımlar":"الفروق الأساسية",
-  "Elçilik":"الرسالة",
-  "Kaynak Sınırı":"حدود المصدر",
-  "Tevhid":"التوحيد",
-  "İmanın Anlamı":"معنى الإيمان",
-  "Kaynak Okuryazarlığı":"الوعي بالمصادر",
-  "Kulluk":"العبودية",
-  "İtaat":"الطاعة",
-  "İbadet":"العبادة",
-  "Ayetlerle Özellikler":"صفات الملائكة في الآيات",
-  "Kanatlar":"الأجنحة",
-  "Tesbih":"التسبيح",
-  "Kulluk Özeti":"ملخّص العبودية",
-  "Cebrâil":"جبريل",
-  "Vahiy":"الوحي",
-  "Mîkâil":"ميكال",
-  "Vahiy Rolleri":"أدوار الوحي",
-  "Meleklere Saygı":"توقير الملائكة",
-  "Vahiy Akışı":"مسار الوحي",
-  "Amellerin Kaydı":"تسجيل الأعمال",
-  "Sorumluluk":"المسؤولية",
-  "Kayıt ve İlahi Bilgi":"التسجيل وعلم الله",
-  "Görevler":"وظائف الملائكة",
-  "Ölüm Meleği":"مَلَك الموت",
-  "Görev Çeşitliliği":"تنوع وظائف الملائكة",
-  "Bilginin Sınırı":"حدود المعرفة",
-  "Müminler İçin Dua":"دعاء الملائكة للمؤمنين",
-  "Tevhid ve Dua":"التوحيد والدعاء",
-  "İman ve Hayat":"الإيمان والحياة",
-  "Gayba İman":"الإيمان بالغيب",
-  "Öğrenme Yöntemi":"منهج التعلّم",
-  "İblîs ve Melekler":"إبليس والملائكة",
   "Yanlış Bilgiyi Düzeltme":"تصحيح المعلومة الخاطئة",
   "Ustalık":"الإتقان",
   "Meleklere iman konusunu adım adım pekiştir.":"عزّز فهمك للإيمان بالملائكة خطوةً خطوةً.",
@@ -856,3 +800,46 @@
      for(const attr of ['aria-label','title','placeholder','alt','data-tooltip']){
       const t=(el.getAttribute(attr)||'').trim();if(!t)continue;
       const hit=forbidden.find(x=>t.includes(x));
+      if(hit)offenders.push({kind:'u13-'+attr,text:t.slice(0,240),matched:hit});
+     }
+    });
+   }
+   return {ok:offenders.length===0,count:offenders.length,offenders:offenders.slice(0,400)};
+  }
+ };
+ window.DEEN_U14_ARABIC_AUDIT={
+  version:'9390cssarabic1',
+  coverage:{questions:100,legacyStages:7,optionQuestions:84,fillBlank:14,matching:9,expertVerified:false},
+  scan(root=document.body){
+   const base=window.DEEN_U13_ARABIC_AUDIT?.scan?.(root)||{ok:false,offenders:[{kind:'audit',text:'u13-audit-unavailable'}]};
+   const offenders=Array.isArray(base.offenders)?[...base.offenders]:[];
+   const forbidden=Object.keys(u14ChromeMap).sort((a,b)=>b.length-a.length);
+   const checks=['Namaz Nedir?','Namazın Şartları','İftitah Tekbiri','Rekât Kavramı','Namazda Sükûnet','Namaz Ustalığı'];
+   for(const key of checks){
+    const translated=arabizeDynamicText(key);
+    if(translated===key||!/[\u0600-\u06FF]/.test(translated))offenders.push({kind:'u14-macro-mapping',text:key});
+   }
+   if(root){
+    const walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);let node;
+    while((node=walker.nextNode())){
+     const t=(node.nodeValue||'').trim();if(!t)continue;
+     const hit=forbidden.find(x=>t.includes(x));
+     if(hit)offenders.push({kind:'u14-text',text:t.slice(0,240),matched:hit});
+    }
+    root.querySelectorAll?.('[aria-label],[title],[placeholder],[alt],[data-tooltip]').forEach(el=>{
+     for(const attr of ['aria-label','title','placeholder','alt','data-tooltip']){
+      const t=(el.getAttribute(attr)||'').trim();if(!t)continue;
+      const hit=forbidden.find(x=>t.includes(x));
+      if(hit)offenders.push({kind:'u14-'+attr,text:t.slice(0,240),matched:hit});
+     }
+    });
+   }
+   return {ok:offenders.length===0,count:offenders.length,offenders:offenders.slice(0,420)};
+  }
+ };
+ window.DEEN_U15_ARABIC_AUDIT={
+  version:'9390cssarabic1',
+  coverage:{questions:100,legacyStages:7,optionQuestions:84,fillBlank:14,matching:9,expertVerified:false},
+  scan(root=document.body){
+   const base=window.DEEN_U14_ARABIC_AUDIT?.scan?.(root)||{ok:false,offenders:[{kind:'audit',text:'u14-audit-unavailable'}]};
+   const offenders=Array.isArray(base.offenders)?[...base.offenders]:[];

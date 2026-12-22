@@ -28,7 +28,8 @@ const server=http.createServer((req,res)=>{let p=path.join(root,decodeURICompone
  await page.click('.lv-x');await page.waitForTimeout(400);
  // Market
  await ev(()=>DEEN_MARKET.open());await page.waitForTimeout(1200);
- for(const sel of ['.mk-offer','.mk-earnbar','.mk-quests','.mk-cal','.mk-slots','.mk-prem'])assert.ok(await ev(s=>!!document.querySelector('#marketScreen '+s),sel),'section '+sel);
+ for(const sel of ['.mk-offer','.mk-earnbar','.mk-quests','.mk-cal','.mk-slots'])assert.ok(await ev(s=>!!document.querySelector('#marketScreen '+s),sel),'section '+sel);
+ assert.equal(await ev(()=>!!document.querySelector('#marketScreen .mk-prem')),false,'no Premium shelf while nothing is sold');
  // Calendar: day 1 once a day.
  let c=await ev(()=>state.currency);
  await page.click('.mk-tab[data-tab="quests"]');await page.click('.mk-day.today',{force:true});await page.waitForTimeout(500);
@@ -72,6 +73,13 @@ const server=http.createServer((req,res)=>{let p=path.join(root,decodeURICompone
  const cur=await ev(()=>state.currency);
  await ev(()=>{state.xp=20000;updateUI();DEEN_LEVEL.pay()});
  assert.equal(await ev(()=>state.currency),cur,'no pay for a restored jump');assert.equal(await ev(()=>state.levelMeta.claimed),await ev(()=>DEEN_LEVEL.level().n));
+ // A new badge opens full screen, after the streak moment and never over it; the streak moment waits for the badge too.
+ await ev(()=>{document.querySelectorAll('.lv-up,.mk-sheet,.lv-sheet').forEach(e=>e.remove());DEEN_DS_MOTION.streakMoment(0,1);showReward({type:'achievement',id:'first',name:'İlk Adım',amount:10,title:'Yeni rozet · İlk Adım',detail:'İlk dersini tamamla · +10 Pırıltı'},()=>{window.__bdDone=1})});await page.waitForTimeout(700);
+ assert.equal(await ev(()=>!!document.querySelector('.bd-up')),false,'the badge waits for the streak moment');
+ await page.click('.ds-streak-cta',{force:true});await page.waitForTimeout(1900);
+ assert.deepEqual(await ev(()=>[document.querySelector('#bdName')?.textContent,document.querySelector('.bd-why span')?.textContent,document.querySelectorAll('.bd-set i').length]),['İlk Adım','İlk dersini tamamla',10],'badge screen');
+ await ev(()=>DEEN_DS_MOTION.streakMoment(1,2));assert.equal(await ev(()=>!!document.querySelector('dialog.ds-streak')),false,'the streak moment waits for the badge');
+ await page.click('.bd-go',{force:true});await page.waitForTimeout(900);assert.equal(await ev(()=>window.__bdDone===1&&!document.querySelector('.bd-up')&&!!document.querySelector('dialog.ds-streak')),true,'then the streak moment follows');
  assert.deepEqual(errors,[],'no page errors');
  await browser.close();server.close();console.log('PASS: market v5 (quests, calendar, chest slots, weekly pack, Premium shelf) and level system');
 })().catch(e=>{console.error(e);process.exit(1)});

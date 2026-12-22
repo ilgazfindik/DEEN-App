@@ -1,7 +1,7 @@
 /* End-to-end core flows with a fake clock (the page's Date starts at a chosen day and is moved to the next days between visits):
    1) a new learner finishes the first lesson: XP goes up and the streak starts at 1 (today is the study day);
    2) the next day the streak is kept and grows to 2 after a lesson; after a day off with no streak freeze it breaks to 0;
-   3) with no energy left, starting a lesson opens the energy sheet, and its Premium button opens the Premium offer
+   3) with no energy left, starting a lesson opens the energy sheet, without a Premium button while nothing is sold
       (Premium itself is not turned on). */
 const shiftClock=require('./lib/shift-clock.cjs');
 const {chromium}=require('playwright'),http=require('node:http'),fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict');
@@ -69,19 +69,17 @@ const DAY=86400000,T0=new Date('2026-06-15T09:00:00+03:00').getTime();
  assert.deepEqual(p.__errs,[],'no page errors');
  await ctx.close();
 
- // 3) No energy: the energy sheet opens, and its Premium button opens the Premium offer.
+ // 3) No energy: the energy sheet opens, without a Premium button while nothing is sold.
  ctx=await newCtx({...fresh,energy:0,lastEnergyAt:T0});
  p=await open(ctx,T0);
  // The day's free lessons (sales off) are used up first, so the energy limit applies.
  await p.evaluate(()=>{const d=new Date();localStorage.setItem('deen_free_lessons_v1',JSON.stringify({day:d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate(),n:99}));state.energy=0;state.lastEnergyAt=Date.now();try{saveState()}catch(_){}startStage(STAGES[0].id)});await p.waitForTimeout(1200);
  const sheet=await p.evaluate(()=>({energyOpen:document.getElementById('energyModal')?.classList.contains('show')||false,lesson:document.getElementById('lesson')?.classList.contains('active')||false}));
  assert.equal(sheet.energyOpen,true,'with no energy the energy sheet opens');assert.equal(sheet.lesson,false,'and the lesson does not start');
- await p.locator('#energyModal [data-act="prem"]').click();await p.waitForTimeout(1000);
- const offer=await p.evaluate(()=>({open:!!document.querySelector('dialog[open],.sub-sheet'),premium:!!state.premium}));
- assert.equal(offer.open,true,'the Premium offer opens');assert.equal(offer.premium,false,'Premium is not turned on by the tap');
+ assert.equal(await p.locator('#energyModal [data-act="prem"]').isVisible(),false,'no Premium button while nothing is sold (test-subscriptions.cjs covers the offer)');
  assert.deepEqual(p.__errs,[],'no page errors');
- console.log('  ok no energy',JSON.stringify({sheet,offer}));
+ console.log('  ok no energy',JSON.stringify({sheet}));
  await ctx.close();
 
- await browser.close();server.close();console.log('PASS: core flows (first lesson, streak kept and broken, energy -> Premium offer)');
+ await browser.close();server.close();console.log('PASS: core flows (first lesson, streak kept and broken, energy sheet)');
 })().catch(e=>{console.error(e);process.exit(1)});

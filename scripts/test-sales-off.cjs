@@ -1,5 +1,5 @@
-/* Sales off (subscribe-2): the Premium sheet says "coming soon" with no price or purchase button, "Tell me when it opens"
-   records interest once, the sign-up offer stays hidden, and the first 3 lessons of a day cost no energy. Supabase is stubbed. */
+/* Sales off (subscribe-3): Premium is not mentioned on any screen and nothing opens the paywall; the first 3 lessons of a day
+   cost no energy. Supabase is stubbed. */
 const {chromium}=require('playwright'),http=require('node:http'),fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict');
 const root=path.resolve(__dirname,'..');
 const mime={'.html':'text/html','.js':'text/javascript','.json':'application/json','.webp':'image/webp','.png':'image/png','.css':'text/css','.svg':'image/svg+xml','.woff2':'font/woff2','.txt':'text/plain','.mp3':'audio/mpeg'};
@@ -16,17 +16,14 @@ const server=http.createServer((req,res)=>{let p=path.join(root,decodeURICompone
  await page.goto(url);await page.waitForFunction(()=>window.DEEN_SUBSCRIBE&&window.DEEN_BOOT?.isReady?.(),null,{timeout:90000});await page.waitForTimeout(5000);
  const ev=(f,a)=>page.evaluate(f,a);
  assert.equal(await ev(()=>DEEN_SUBSCRIBE.salesOn()),false,'sales are off');
- // Coming-soon sheet.
- await ev(()=>{state.premium=false;premiumPanel()});await page.waitForSelector('.sub-sheet.sub-soon');
- assert.equal(await page.locator('.sub-sheet [data-sub="buy"]').count(),0,'no purchase button');
- assert.equal(await page.locator('.sub-sheet .sub-plan').count(),0,'no plans or prices');
- assert.match(await page.locator('.sub-soon-badge').innerText(),/YAKINDA/);
- if(process.env.SO_SHOT)await page.screenshot({path:process.env.SO_SHOT+'-sheet.png'});
- await page.locator('.sub-sheet [data-sub="notify"]').click();await page.waitForTimeout(600);
- assert.deepEqual((await ev(()=>window.__ins)).map(x=>x[0]),['premium_interest'],'interest recorded');
- assert.equal(await page.locator('.sub-sheet [data-sub="notify"]').count(),0,'notify button gone');
- assert.equal(await page.locator('.sub-soon-done').count(),1,'thanks line');
- await ev(()=>DEEN_SUBSCRIBE.close());await page.waitForTimeout(400);
+ // Nothing is sold, so Premium is not mentioned anywhere: no entry point is visible and the old calls open nothing.
+ await ev(()=>{state.premium=false;premiumPanel();DEEN_SUBSCRIBE.open()});await page.waitForTimeout(500);
+ assert.equal(await page.locator('.sub-sheet').count(),0,'no Premium sheet');
+ const seen=()=>ev(()=>{const out=[],w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);while(w.nextNode()){const n=w.currentNode,e=n.parentElement;if(!/premium/i.test(n.data)||!e||e.closest('script,style')||!e.getClientRects().length||getComputedStyle(e).visibility==='hidden')continue;out.push(n.data.trim().slice(0,60))}return out});
+ for(const [name,go] of [['home',()=>navigate('learnScreen')],['profile',()=>navigate('profileScreen')],['market',()=>DEEN_MARKET.open()],['settings',()=>{navigate('learnScreen');settingsPanel()}],['energy',()=>{closeSheet();state.energy=2;showEnergy()}],['season',()=>{document.querySelectorAll('dialog[open]').forEach(d=>d.close());document.querySelector('.ds-en [data-act=ok],.ds-en-btn.ok')?.click();document.querySelector('[data-soc=season]')?.click()}],['legal',()=>{document.querySelector('.soc-x,[data-soc=close]')?.click();DEEN_LEGAL.open('terms')}],['room',()=>{closeSheet();DEEN_COMPANIONS.open('animals')}]]){
+  console.log(' ',name);await ev(go);await page.waitForTimeout(900);assert.deepEqual(await seen(),[],name+': Premium is not mentioned');
+  if(process.env.SO_SHOT)await page.screenshot({path:process.env.SO_SHOT+'-'+name+'.png'})}
+ await ev(()=>{DEEN_COMPANIONS.close&&DEEN_COMPANIONS.close();navigate('learnScreen')});await page.waitForTimeout(500);
  // Free lessons: three starts at zero energy, then the energy limit applies again.
  const start=()=>ev(()=>{try{closeSheet()}catch(_){}try{closeLesson()}catch(_){}const before=session;state.energy=0;state.lastEnergyAt=Date.now();state.premium=false;
    startStage('U01-S01');return {started:!!session&&session!==before,energy:state.energy,left:DEEN_SUBSCRIBE.freeLeft()}});
@@ -37,5 +34,5 @@ const server=http.createServer((req,res)=>{let p=path.join(root,decodeURICompone
  const r5=await ev(()=>{try{closeSheet()}catch(_){}try{closeLesson()}catch(_){}const before=session;state.energy=30;startStage('U01-S01');return {started:!!session&&session!==before,energy:state.energy}});
  assert.ok(r5.started&&r5.energy<30,'paid lesson costs energy');
  assert.deepEqual(errors,[],'no page errors');
- await browser.close();server.close();console.log('PASS: sales off — coming-soon Premium sheet, notify once, 3 free lessons a day');
+ await browser.close();server.close();console.log('PASS: sales off — no trace of Premium, 3 free lessons a day');
 })().catch(e=>{console.error(e);process.exit(1)});

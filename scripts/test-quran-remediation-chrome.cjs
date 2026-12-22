@@ -58,7 +58,7 @@ const server=http.createServer((_,res)=>{res.setHeader('Content-Type','text/html
     'deen_arabic_words_v1','deen_arabic_meaning_v1','deen_arabic_phrases_v1',
     'deen_arabic_patterns_v1','deen_arabic_checkpoint_v1'].map(k=>[k,localStorage.getItem(k)])));
   assert.equal(await page.evaluate(()=>DEEN_QURAN_PATHS.status().remediation.total),10);
-  assert.equal(await page.locator('.deen-path-listening-item:disabled').count(),2);
+  assert.equal(await page.locator('.deen-path-listening-item').count(),0);
   await page.locator('[data-qpath-action="checkpointResults"]').click();
   assert.equal(await page.locator('.deen-path-checkpoint-topic').count(),5);
   assert.equal(await page.locator('.deen-path-remedy-topic').count(),5);

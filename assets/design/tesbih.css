@@ -43,7 +43,7 @@
 .tes-cnt{position:absolute;left:50%;top:47%;transform:translate(-50%,-50%);text-align:center;pointer-events:none}
 .tes-n{display:block;font:900 62px/1 Nunito,system-ui,sans-serif;color:#fff;font-variant-numeric:tabular-nums;text-shadow:0 3px 16px rgba(0,0,0,.5)}
 .tes-n.pop{animation:tesPop .18s ease-out}
-.tes-t{display:block;font:800 16px/1.2 Nunito,system-ui,sans-serif;color:#ffd978;margin-top:4px}
+.tes-t{display:block;direction:ltr;unicode-bidi:isolate;font:800 16px/1.2 Nunito,system-ui,sans-serif;color:#ffd978;margin-top:4px}
 .tes-round{display:block;font:700 12px/1.2 Nunito,system-ui,sans-serif;color:#9aa5cc;font-style:normal;margin-top:4px}
 .tes-flash{position:absolute;inset:8%;border-radius:50%;background:radial-gradient(circle,rgba(255,217,120,.55),rgba(255,217,120,0) 65%);opacity:0;pointer-events:none}
 .tes-flash.go{animation:tesFlash .9s ease-out}

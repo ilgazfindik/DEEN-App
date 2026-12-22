@@ -439,3 +439,4 @@
   const falseBtn=oldButtons.find(b=>falsy((b.querySelector('.option-label')||b).textContent));
   if(!trueBtn||!falseBtn)return false;
   rounds++;frame?.classList.add('v856-tf-mode');
+  const hint=document.getElementById('qType');if(hint)hint.textContent='Sağa kaydır: Doğru · Sola kaydır: Yanlış';

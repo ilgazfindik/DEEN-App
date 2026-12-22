@@ -178,8 +178,9 @@ window.DEEN_ONBOARDING_INLINE_ATLAS={
    const existing=avatar.querySelector('.v1077-profile-mascot');
    // The wardrobe (companions.js) swaps this image for the dressed avatar and
    // keeps the original in data-dcz-orig. Accept that, or the two keep
-   // rebuilding each other's image forever (Profile froze on iPhone).
-   if(existing&&existing.dataset.animal===id&&(existing.getAttribute('src')?.includes(wanted)||(existing.dataset.dczAv&&String(existing.dataset.dczOrig||'').includes(wanted)))){
+   // rebuilding each other's image forever (Profile froze on iPhone). The grown
+   // picture (Genç / Bilge) keeps the original in data-dcz-pose.
+   if(existing&&existing.dataset.animal===id&&(existing.getAttribute('src')?.includes(wanted)||(existing.dataset.dczAv&&String(existing.dataset.dczOrig||'').includes(wanted))||String(existing.dataset.dczPose||'').includes(wanted))){
      return true;
    }
 

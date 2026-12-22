@@ -1,6 +1,9 @@
 # Ilnura — App Store metinleri (5 dil)
 
 App Store Connect › Ilnura › sürüm sayfası › her dil için ilgili kutulara yapıştır.
+İlk sürüm ücretsiz ve satışsız: metinlerde Premium geçmez. Satış açılınca eklenecek bölüm: `docs/app-store-premium-metni.md`.
+Ekran görüntüleri: `docs/magaza/<dil>/1-6.jpg` (1320×2868, 6,9 inç).
+
 Sınırlar: Alt başlık 30, Tanıtım metni 170, Anahtar kelimeler 100 karakter (virgülle, boşluksuz), Açıklama 4000.
 
 ---
@@ -20,7 +23,7 @@ Ilnura ile İslam'ın temellerini kısa, eğlenceli derslerle adım adım öğre
 İMANDAN İBADETE, KUR'AN'DAN AHLAKA
 • 30 ünite: İslam'ın şartları, imanın esasları, abdest ve namaz, oruç, zekât, hac, Kur'an, Peygamberimizin hayatı, sahabeler, mübarek günler, güzel ahlak, dua ve zikir, Esmâ-ül Hüsnâ ve daha fazlası
 • Binlerce soru, birbirinden farklı soru türleriyle: çoktan seçmeli, doğru-yanlış, eşleştirme, sıralama, boşluk doldurma ve günlük hayattan senaryolar
-• Her sorunun kısa ve kaynaklı açıklaması
+• Her cevaptan sonra kısa bir açıklama
 
 KUR'AN'A İLK ADIM
 • Arap harfleri ve okunuşları, kısa sureler ve anlamları
@@ -29,6 +32,7 @@ KUR'AN'A İLK ADIM
 ÖĞRENMEYİ ALIŞKANLIK HÂLİNE GETİR
 • Günlük hedef ve seri: her gün biraz öğren
 • Akıllı tekrar: unuttuğun konular doğru zamanda yeniden karşına çıkar
+• Tesbih: zikirlerini dokunarak say, onlarca görünümden seç
 • Yol arkadaşın: aslan, kedi, kurt, baykuş, kaplumbağa veya kartal seninle birlikte ilerler; her ünitenin sonunda ona özel bir kutlama seni bekler
 • Nazik hatırlatmalar (istersen)
 
@@ -38,12 +42,6 @@ Türkçe, İngilizce, Almanca, Fransızca ve Arapça.
 KAYNAKLAR
 Fıkhî konularda Hanefî mezhebi, itikadî konularda Mâtürîdî görüşü ve Diyanet kaynakları esas alınmıştır; diğer mezheplerin görüşleri gerektiğinde açıklamalarda belirtilmiştir. Ilnura bir fetva kaynağı değildir; kişisel dinî soruların için yetkin bir din görevlisine danış.
 
-ILNURA PREMIUM (İSTEĞE BAĞLI)
-Tüm dinî dersler herkese ücretsizdir. Premium yalnızca konfor ekler:
-• Sınırsız enerji: dersler hiç durmaz
-• Kopan serini haftada bir ücretsiz kurtar
-
-Abonelik seçenekleri: Aylık ve Yıllık (yıllıkta 7 gün ücretsiz deneme). Fiyatlar uygulamada senin para biriminle gösterilir. Ödeme, satın almayı onayladığında Apple hesabından alınır. Abonelik, dönem bitmeden en az 24 saat önce iptal edilmezse aynı fiyattan otomatik yenilenir; yenileme ücreti dönem bitmeden önceki 24 saat içinde alınır. Ücretsiz deneme bitmeden iptal edersen ücret alınmaz; denemenin kullanılmayan kısmı satın alma yapıldığında sona erer. Aboneliğini iPhone Ayarları › Apple hesabın › Abonelikler bölümünden yönetebilir veya iptal edebilirsin.
 
 Kullanım Şartları: https://ilgazfindik.github.io/DEEN-App/legal/terms.html
 Gizlilik Politikası: https://ilgazfindik.github.io/DEEN-App/legal/privacy.html
@@ -65,7 +63,7 @@ Learn the foundations of Islam step by step with short, playful lessons.
 FROM FAITH TO WORSHIP, FROM THE QURAN TO GOOD CHARACTER
 • 30 units: the pillars of Islam and of faith, wudu and prayer, fasting, zakat, hajj, the Quran, the life of the Prophet, the Companions, blessed days, good character, dua and dhikr, the Beautiful Names of Allah and more
 • Thousands of questions in many formats: multiple choice, true or false, matching, ordering, fill in the blank and everyday scenarios
-• A short, sourced explanation for every question
+• A short explanation after every answer
 
 A FIRST STEP INTO THE QURAN
 • Arabic letters and their sounds, short surahs and their meanings
@@ -74,6 +72,7 @@ A FIRST STEP INTO THE QURAN
 MAKE LEARNING A HABIT
 • Daily goal and streak: learn a little every day
 • Smart review: what you forget comes back at the right time
+• Prayer beads: count your dhikr with a tap, with dozens of looks to choose from
 • Your companion: a lion, cat, wolf, owl, turtle or eagle walks the path with you, with a celebration of its own at the end of every unit
 • Gentle reminders (if you want them)
 
@@ -83,12 +82,6 @@ English, Turkish, German, French and Arabic.
 SOURCES
 In matters of fiqh the app follows the Hanafi school and in matters of creed the Maturidi view, together with the sources of Türkiye's Presidency of Religious Affairs (Diyanet); where relevant, the views of the other schools are noted in the explanations. Ilnura is not a source of fatwas; for personal religious questions, please ask a qualified scholar.
 
-ILNURA PREMIUM (OPTIONAL)
-All religious lessons are free for everyone. Premium only adds comfort:
-• Unlimited energy: lessons never stop
-• Repair a broken streak for free once a week
-
-Subscription options: Monthly and Yearly (the yearly plan includes a 7-day free trial). Prices are shown in the app in your local currency. Payment is charged to your Apple Account when you confirm the purchase. The subscription renews automatically at the same price unless it is cancelled at least 24 hours before the end of the current period; your account is charged for renewal within the 24 hours before the period ends. Cancel before the free trial ends and you will not be charged; any unused part of the free trial ends when you purchase a subscription. Manage or cancel your subscription in iPhone Settings › your Apple Account › Subscriptions.
 
 Terms of Use: https://ilgazfindik.github.io/DEEN-App/legal/terms.html
 Privacy Policy: https://ilgazfindik.github.io/DEEN-App/legal/privacy.html
@@ -110,7 +103,7 @@ Lerne die Grundlagen des Islam Schritt für Schritt mit kurzen, spielerischen Le
 VOM GLAUBEN ZUM GEBET, VOM KORAN ZUM GUTEN CHARAKTER
 • 30 Einheiten: die Säulen des Islam und des Glaubens, rituelle Waschung und Gebet, Fasten, Zakat, Hadsch, der Koran, das Leben des Propheten, die Gefährten, gesegnete Tage, guter Charakter, Bittgebet und Gottesgedenken, die Schönsten Namen Allahs und mehr
 • Tausende Fragen in vielen Formen: Multiple Choice, Richtig oder Falsch, Zuordnen, Reihenfolge, Lückentext und Situationen aus dem Alltag
-• Zu jeder Frage eine kurze Erklärung mit Quelle
+• Nach jeder Antwort eine kurze Erklärung
 
 EIN ERSTER SCHRITT ZUM KORAN
 • Arabische Buchstaben und ihre Laute, kurze Suren und ihre Bedeutung
@@ -119,6 +112,7 @@ EIN ERSTER SCHRITT ZUM KORAN
 LERNEN ALS GEWOHNHEIT
 • Tagesziel und Serie: jeden Tag ein wenig lernen
 • Kluge Wiederholung: Vergessenes kommt zur richtigen Zeit zurück
+• Gebetskette: zähle deinen Dhikr mit einem Tippen, mit Dutzenden Designs
 • Dein Begleiter: Löwe, Katze, Wolf, Eule, Schildkröte oder Adler geht den Weg mit dir, mit einer eigenen Feier am Ende jeder Einheit
 • Sanfte Erinnerungen (wenn du möchtest)
 
@@ -128,12 +122,6 @@ Deutsch, Türkisch, Englisch, Französisch und Arabisch.
 QUELLEN
 In Fragen des Fiqh folgt die App der hanafitischen Schule, in Glaubensfragen der maturiditischen Lehre sowie den Quellen des türkischen Präsidiums für Religionsangelegenheiten (Diyanet); wo es nötig ist, werden die Ansichten der anderen Rechtsschulen in den Erklärungen genannt. Ilnura ist keine Quelle für Fatwas; bei persönlichen religiösen Fragen wende dich an eine kundige religiöse Fachperson.
 
-ILNURA PREMIUM (OPTIONAL)
-Alle religiösen Lektionen sind für alle kostenlos. Premium bringt nur Komfort:
-• Unbegrenzte Energie: die Lektionen gehen immer weiter
-• Einmal pro Woche eine gerissene Serie kostenlos retten
-
-Abo-Optionen: Monatlich und Jährlich (im Jahresabo 7 Tage gratis testen). Die Preise werden in der App in deiner Währung angezeigt. Die Zahlung wird bei Bestätigung des Kaufs deinem Apple Account belastet. Das Abo verlängert sich automatisch zum selben Preis, wenn es nicht mindestens 24 Stunden vor Ende des Zeitraums gekündigt wird; die Verlängerung wird innerhalb der letzten 24 Stunden vor Ende des Zeitraums berechnet. Kündigst du vor Ende der Testphase, wird nichts berechnet; ein ungenutzter Teil der Testphase verfällt mit dem Kauf eines Abos. Verwalten oder kündigen kannst du dein Abo in den iPhone-Einstellungen › dein Apple Account › Abonnements.
 
 Nutzungsbedingungen: https://ilgazfindik.github.io/DEEN-App/legal/terms.html
 Datenschutzerklärung: https://ilgazfindik.github.io/DEEN-App/legal/privacy.html
@@ -155,7 +143,7 @@ Apprends les fondements de l’islam pas à pas, avec des leçons courtes et lud
 DE LA FOI À LA PRIÈRE, DU CORAN AU BON CARACTÈRE
 • 30 unités : les piliers de l’islam et de la foi, les ablutions et la prière, le jeûne, la zakat, le hajj, le Coran, la vie du Prophète, les Compagnons, les jours bénis, le bon caractère, l’invocation et le dhikr, les Beaux Noms d’Allah et plus encore
 • Des milliers de questions sous de nombreuses formes : choix multiple, vrai ou faux, associations, mise en ordre, textes à trous et situations de la vie quotidienne
-• Pour chaque question, une explication courte et sourcée
+• Une courte explication après chaque réponse
 
 UN PREMIER PAS VERS LE CORAN
 • Les lettres arabes et leurs sons, des sourates courtes et leur sens
@@ -164,6 +152,7 @@ UN PREMIER PAS VERS LE CORAN
 FAIS DE L’APPRENTISSAGE UNE HABITUDE
 • Objectif du jour et série : apprends un peu chaque jour
 • Révision intelligente : ce que tu oublies revient au bon moment
+• Chapelet : compte ton dhikr d’une touche, avec des dizaines de styles
 • Ton compagnon : lion, chat, loup, hibou, tortue ou aigle t’accompagne, avec une célébration qui lui est propre à la fin de chaque unité
 • Des rappels discrets (si tu le souhaites)
 
@@ -173,12 +162,6 @@ Français, turc, anglais, allemand et arabe.
 SOURCES
 Pour le fiqh, l’application suit l’école hanafite et, pour le credo, la doctrine maturidite, ainsi que les sources de la Présidence turque des affaires religieuses (Diyanet) ; lorsque c’est utile, les avis des autres écoles sont indiqués dans les explications. Ilnura n’est pas une source de fatwas ; pour tes questions religieuses personnelles, consulte un spécialiste compétent.
 
-ILNURA PREMIUM (FACULTATIF)
-Toutes les leçons religieuses sont gratuites pour tous. Premium ajoute seulement du confort :
-• Énergie illimitée : les leçons ne s’arrêtent jamais
-• Répare gratuitement une série interrompue une fois par semaine
-
-Formules d’abonnement : mensuelle et annuelle (essai gratuit de 7 jours avec la formule annuelle). Les prix s’affichent dans l’app dans ta devise. Le paiement est débité de ton compte Apple à la confirmation de l’achat. L’abonnement se renouvelle automatiquement au même prix sauf s’il est annulé au moins 24 heures avant la fin de la période en cours ; le renouvellement est facturé dans les 24 heures précédant la fin de la période. Si tu annules avant la fin de l’essai gratuit, rien n’est facturé ; toute partie non utilisée de l’essai prend fin lors de l’achat d’un abonnement. Gère ou annule ton abonnement dans Réglages de l’iPhone › ton compte Apple › Abonnements.
 
 Conditions d’utilisation : https://ilgazfindik.github.io/DEEN-App/legal/terms.html
 Politique de confidentialité : https://ilgazfindik.github.io/DEEN-App/legal/privacy.html
@@ -200,7 +183,7 @@ Politique de confidentialité : https://ilgazfindik.github.io/DEEN-App/legal/pri
 من الإيمان إلى العبادة، ومن القرآن إلى حسن الخلق
 • ٣٠ وحدة: أركان الإسلام والإيمان، الوضوء والصلاة، الصيام، الزكاة، الحج، القرآن، سيرة النبي صلى الله عليه وسلم، الصحابة، الأيام المباركة، حسن الخلق، الدعاء والذكر، أسماء الله الحسنى وغير ذلك
 • آلاف الأسئلة بأشكال متنوعة: اختيار من متعدد، صواب أو خطأ، توصيل، ترتيب، إكمال الفراغ ومواقف من الحياة اليومية
-• شرح قصير موثّق لكل سؤال
+• شرح قصير بعد كل إجابة
 
 خطوة أولى نحو القرآن
 • الحروف العربية ونطقها، وقصار السور ومعانيها
@@ -209,6 +192,7 @@ Politique de confidentialité : https://ilgazfindik.github.io/DEEN-App/legal/pri
 اجعل التعلّم عادة
 • هدف يومي وسلسلة: تعلّم قليلًا كل يوم
 • مراجعة ذكية: ما تنساه يعود إليك في الوقت المناسب
+• المسبحة: عُدّ أذكارك بنقرة واختر من بين عشرات الأشكال
 • رفيقك: أسد أو قطة أو ذئب أو بومة أو سلحفاة أو نسر يرافقك في الطريق، مع احتفال خاص به في نهاية كل وحدة
 • تذكيرات لطيفة (إن أردت)
 
@@ -218,12 +202,6 @@ Politique de confidentialité : https://ilgazfindik.github.io/DEEN-App/legal/pri
 المصادر
 يعتمد التطبيق في المسائل الفقهية المذهب الحنفي وفي العقيدة المذهب الماتريدي مع مصادر رئاسة الشؤون الدينية التركية (ديانت)، وتُذكر آراء المذاهب الأخرى في الشروح عند الحاجة. Ilnura ليس مصدرًا للفتوى؛ لأسئلتك الدينية الشخصية استشر عالمًا مؤهلًا.
 
-Ilnura Premium (اختياري)
-جميع الدروس الدينية مجانية للجميع. يضيف Premium الراحة فقط:
-• طاقة غير محدودة: الدروس لا تتوقف
-• إصلاح السلسلة المنقطعة مجانًا مرة كل أسبوع
-
-خيارات الاشتراك: شهري وسنوي (مع تجربة مجانية لمدة ٧ أيام في الاشتراك السنوي). تظهر الأسعار في التطبيق بعملتك المحلية. يُخصم المبلغ من حساب Apple عند تأكيد الشراء. يتجدد الاشتراك تلقائيًا بالسعر نفسه ما لم يُلغَ قبل ٢٤ ساعة على الأقل من نهاية الفترة الحالية، ويُخصم رسم التجديد خلال الـ٢٤ ساعة السابقة لنهاية الفترة. إذا ألغيت قبل انتهاء التجربة المجانية فلن يُخصم شيء، وينتهي الجزء غير المستخدم من التجربة عند شراء اشتراك. يمكنك إدارة الاشتراك أو إلغاؤه من إعدادات iPhone › حساب Apple › الاشتراكات.
 
 شروط الاستخدام: https://ilgazfindik.github.io/DEEN-App/legal/terms.html
 سياسة الخصوصية: https://ilgazfindik.github.io/DEEN-App/legal/privacy.html

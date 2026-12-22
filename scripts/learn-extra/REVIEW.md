@@ -3407,10 +3407,10 @@ Kaynak: Diyanet İşleri Başkanlığı ilmihali ve Din İşleri Yüksek Kurulu 
 - Açıklama: Kıyametin vaktini yalnızca Allah bilir (A‘râf 187, Lokman 34).
 
 **DEEN-U09-S02-X004** · Ölüm ve Dünya Hayatının Sonu · multiple_choice
-- Soru: Kur’an’a göre sûra kaç kez üfürülecektir?
+- Soru: Zümer Suresi 68. âyette sûra kaç kez üfürüleceği bildirilir?
 - Seçenekler: Yedi kez | İki kez | Bir kez | Üç kez
 - Doğru cevap: İki kez
-- Açıklama: Zümer 68’de sûra iki kez üfürüleceği anlaşılır: ilkinde herkes ölür, ikincisinde diriltilirler.
+- Açıklama: Âyette iki üfürüş anlatılır: ilkinde Allah’ın diledikleri dışında göklerdekiler ve yerdekiler ölür, ikincisinde insanlar kalkıp bakışır (Zümer 39:68).
 
 **DEEN-U09-S02-X005** · Ölüm ve Dünya Hayatının Sonu · multiple_choice
 - Soru: Hadislerde büyük kıyamet alametlerinden biri olarak bildirilen olay hangisidir?
@@ -5516,10 +5516,10 @@ Kaynak: Diyanet İşleri Başkanlığı ilmihali ve Din İşleri Yüksek Kurulu 
 - Açıklama: Setr-i avret, namazda örtülmesi gereken yerleri örtmektir ve namazın şartlarındandır.
 
 **DEEN-U13-S01-X005** · Namaza Hazırlık · true_false
-- Soru: Doğru mu, yanlış mı? Erkeğin namazdaki avret yeri, göbeğinden diz kapaklarının altına kadar olan kısımdır.
+- Soru: Doğru mu, yanlış mı? Hanefî mezhebine göre erkeğin namazda örtmesi gereken yer, göbeğinin altından diz kapaklarının altına kadar olan kısımdır.
 - Seçenekler: Doğru | Yanlış
 - Doğru cevap: Doğru
-- Açıklama: Diyanet ilmihalinde erkeğin avret yeri göbekten diz kapağının altına kadar (diz kapağı dahil) olarak bildirilir.
+- Açıklama: Hanefîlere göre göbek bu sınıra dahil değildir, diz kapakları ise dahildir (TDV İslâm Ansiklopedisi).
 
 **DEEN-U13-S01-X006** · Namaza Hazırlık · multiple_choice
 - Soru: Necasetten taharet namazda nelerin temiz olmasını ister?
@@ -5669,9 +5669,9 @@ Kaynak: Diyanet İşleri Başkanlığı ilmihali ve Din İşleri Yüksek Kurulu 
 
 **DEEN-U13-S05-X005** · Beş Vakit · scenario
 - Soru: Sabah namazı vaktinde uyuyakaldın ve güneş doğmuş. Ne yapmalısın?
-- Seçenekler: Hiç kılmam, yatsıda bir arada kılarım | Yalnızca sünnetini kılarım | Bir hafta sonra kılarım | Uyanır uyanmaz sabah namazını kaza olarak kılmalıyım
-- Doğru cevap: Uyanır uyanmaz sabah namazını kaza olarak kılmalıyım
-- Açıklama: Vakti kaçırılan farz namaz, mümkün olan en kısa sürede kaza edilir.
+- Seçenekler: Hiç kılmam, yatsıda bir arada kılarım | Yalnızca sünnetini kılarım | Bir hafta sonra kılarım | Kerahat vakti çıkınca sabah namazını kaza etmeliyim
+- Doğru cevap: Kerahat vakti çıkınca sabah namazını kaza etmeliyim
+- Açıklama: Vakti kaçırılan farz namaz geciktirmeden kaza edilir; ancak güneş doğduktan sonraki kerahat vaktinin (yaklaşık 45-50 dakika) çıkması beklenir.
 
 **DEEN-U13-S05-X006** · Beş Vakit · multiple_choice
 - Soru: Günlük farz namazlar sırasıyla hangi sıradadır?
@@ -6850,7 +6850,7 @@ Kaynak: Diyanet İşleri Başkanlığı ilmihali ve Din İşleri Yüksek Kurulu 
 - Soru: Zekât hangi dönemde farz kılınmıştır?
 - Seçenekler: İlk vahiyle aynı gün | Hz. Peygamber’in çocukluğunda | Hicretten sonra, Medine döneminde | Mekke’nin fethinden yıllar sonra
 - Doğru cevap: Hicretten sonra, Medine döneminde
-- Açıklama: Zekât, ayrıntılı hükümleriyle Hicret’in ikinci yılında, Medine’de farz kılınmıştır (Diyanet).
+- Açıklama: Zekât Medine döneminde farz kılınmıştır; genel kabule göre bu, hicretin ikinci yılındadır (TDV İslâm Ansiklopedisi).
 
 **DEEN-U16-S01-X006** · Zekât Nedir? · multiple_choice
 - Soru: Şartlarını taşıyan Müslüman için zekâtın dinî hükmü nedir?
@@ -12241,10 +12241,10 @@ Kaynak: Diyanet İşleri Başkanlığı ilmihali ve Din İşleri Yüksek Kurulu 
 - Açıklama: Kıbleteyn “iki kıble” demektir; cemaat namazın ortasında yönünü Kâbe’ye çevirdi.
 
 **DEEN-U22-S02-X005** · İbadetlerin Kuruluşu · multiple_choice
-- Soru: Ramazan orucu ve zekât hicretin kaçıncı yılında farz kılındı?
+- Soru: Ramazan orucu hicretin kaçıncı yılında farz kılındı?
 - Seçenekler: Onuncu | İkinci | Yedinci | Birinci
 - Doğru cevap: İkinci
-- Açıklama: Ramazan orucu ve zekât hicretin ikinci yılında farz kılındı.
+- Açıklama: Ramazan orucu hicretin ikinci yılında farz kılındı.
 
 **DEEN-U22-S02-X006** · İbadetlerin Kuruluşu · matching
 - Soru: Olayları açıklamalarıyla eşleştir: Ezan, Kıble değişikliği, Ramazan orucu ve Muâhât.

@@ -16,12 +16,11 @@ Son güncelleme: 22 Aralık 2026
 - [x] Hayvanların açılma kuralı her yerde aynı: seviyeyle açılır, Ender ve üstü sandıklardan daha erken de çıkabilir.
 - [x] "Şanssızlık koruması" (8/30 sandık sayacı) kaldırıldı; sandıklar tamamen şansa bağlı. Nadir ve Efsanevi sandığın "en az 1 Ender/Nadir eşya" garantisi duruyor.
 
-## Uzman kontrolü (içerik değiştirilmedi)
-- Kâfirûn, İnşirah ve Tîn surelerinde Diyanet meali "Elmalılı meali" diye gösteriliyor (lisans).
-- İnşirah 2-3 ve Zilzâl 4-5'te aynı meal iki ayete yazılmış; Felak 3 "şerriden" yazımı.
-- U13-S01-X005: erkekte avret "göbekten" (Hanefî: göbek altından).
-- U13-S05-X005 ile U18-S04-X007 kaza namazı zamanında çelişiyor.
-- U09-S02-X004 sûra üfürülme sayısı; U16-S01-X005 / U22-S02-X005 zekâtın farz kılındığı yıl; U18-S04-X001 seferîlik mesafesinde "yaklaşık".
+## İçerik kontrolü (22 Aralık 2026, hoca onayı değildir)
+- Yeni 1.029 sorudan hüküm, sayı, tarih, hadis içeren 732'si tek tek yeniden okundu, çoktan seçmelilerin yanlış şıkları da: cevap anahtarında yanlış yok.
+- Düzeltilenler (5 dil): avret (Hanefîlerde göbek hariç, diz kapağı dahil), kaza namazı sorusu (kerahat vakti beklenir; U18 ile çelişki bitti), sûra üfürülüş (Zümer 68'e bağlandı; TDV'de farklı görüşler var), zekâtın farz kılındığı yıl (TDV'ye göre tartışmalı; soru yalnız oruca indirildi). 90 km ölçüsü olduğu gibi kaldı.
+- Kâfirûn, İnşirah, Tîn: Diyanet meali yerine diğer surelerdeki Elmalılı metni kondu. Felak 3 yazımı düzeltildi. Kaynak satırından "1938 · kamu malı" çıkarıldı, çünkü bu surelerin metni sadeleştirilmiş sürüm (Tanzil).
+- **Kalan:** Sadeleştirilmiş Elmalılı metninin kullanım hakkı belirsiz. Kesin çözüm: 1938 aslı ya da Diyanet'ten yazılı izin. Birlikte çevrilen ayetler (Zilzâl 4-5) aynı metni gösteriyor.
 - 448 Arapça soru 21 Aralık 2026'da kaynaklarla karşılaştırıldı (hoca onayı değildir). Cevap anahtarında yanlış yok. Düzeltilenler: üstün/ötre Türkçede e/ü (kalın harflerde a/u) oldu (Diyanet Elif-Bâ), kelime okunuşları Türkçe (kul, hüve, lem), «هُوَ» karşılığı "O (erkek)" yerine "O", الْإِنسَانَ sorusunda ikinci doğru sayılabilecek ال şıkkı, "Kaf (ق)" adının cevabı göstermesi.
 - Tesbih zikirleri de karşılaştırıldı: yazılış, okunuş ve anlamlarda hata yok; 33/33/33 Müslim 597'de geçiyor. Aynı hadiste 100'ü tamamlayan "Lâ ilâhe illallâhü vahdehû…" tesbihatın 4. adımı olarak eklendi (21 Aralık).
 
@@ -53,7 +52,7 @@ Son güncelleme: 22 Aralık 2026
 
 ## Yeni sorular (21 Aralık 2026)
 - 1.027 yeni soru eklendi (5 dilde). Ek soru sayısı 2.363'ten 3.390'a çıktı. 16-30. ünitelerin her birinde 150 soru var; 1-15'te ayrıca 100'lük ana banka var.
-- Hepsi tek tek okundu ve standart kaynaklara göre yazıldı; hoca onayı yok (`needs_review`). "Bu soruda hata var" düğmesi açık.
+- Hepsi standart kaynaklara göre yazıldı; hoca onayı yok (`needs_review`). "Bu soruda hata var" düğmesi açık.
 - Zekât hesap soruları nisabın üstünde kalacak şekilde büyütüldü.
 
 ## Sosyal katman (Build 145)
@@ -67,3 +66,9 @@ Son güncelleme: 22 Aralık 2026
 
 ## Market (22 Aralık)
 - Üç sekme: Fırsatlar, Görevler, Koleksiyon (`assets/design/market.js`, market-6). Nadirlik açıklaması sandıkların yanındaki "?" düğmesinde.
+
+## Yayın hazırlığı (22 Aralık)
+- Satış kapalıyken Premium uygulamada hiç görünmez (`deen-no-premium`); sesi olmayan 2 dinleme dersi kayıtlar gelene kadar gizli.
+- Başvuru rehberi `docs/app-store-basvuru.md`, metinler `docs/app-store-metni.md`, görseller `docs/magaza/`.
+- Gizlilik politikası güncellendi: Google Fonts çıktı, hesap yedeği ve soru bildirimi doğru anlatılıyor. Soru bildirimi artık hesaba bağlanmaz.
+- Büyümüş hayvanda (Genç/Bilge) profil sayfasının sürekli yeniden çizilmesi düzeltildi.

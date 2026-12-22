@@ -44,11 +44,7 @@ const server=http.createServer((req,res)=>{const n=decodeURIComponent((req.url||
   ['Choose Your Learning Pace','Light','Intensive','1 mini lesson · about 5 minutes','2 mini lessons · about 10 minutes','3 mini lessons · about 15 minutes','Changing your goal will not erase your progress'],
   ['Kendi ritmini','Hedef yalnız','Hafif','Yoğun','yaklaşık','Hedefi değiştirmek']);
  await page.evaluate(()=>closeSheet());
- // Premium sales are off (assets/design/subscribe.js, SALES=false): the Premium sheet says it is coming soon.
- await show('03-premium',"premiumPanel()",'.sub-sheet',
-  ['ILNURA PREMIUM','Premium is coming soon','Unlimited energy','Tell me when it opens','Terms of Use','Privacy'],
-  ['Kendi ritmini','Premium çok yakında','Sınırsız enerji','Kullanım Şartları']);
- await page.evaluate(()=>DEEN_SUBSCRIBE.close());await page.waitForTimeout(300);
+ // Premium sales are off (assets/design/subscribe.js, SALES=false): there is no Premium sheet (test-sales-off.cjs).
  await show('05-home',"navigate('learnScreen')",'#learnScreen',[],[]);
  const samples={
   'Şimdi bilgiyi sabitle.':'Reinforce What You Learned',
