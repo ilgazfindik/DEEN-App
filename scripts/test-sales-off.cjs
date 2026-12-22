@@ -30,6 +30,10 @@ const server=http.createServer((req,res)=>{let p=path.join(root,decodeURICompone
  assert.equal(await ev(()=>DEEN_SUBSCRIBE.freeLeft()),3);
  for(let i=0;i<3;i++){await page.waitForTimeout(300);const r=await start();assert.ok(r.started,'free lesson '+(i+1)+' starts');assert.equal(r.energy,0,'no energy spent');assert.equal(r.left,2-i)}
  await page.waitForTimeout(300);const r4=await start();assert.equal(r4.started,false,'fourth lesson needs energy');assert.equal(r4.left,0);
+ // The home button starts lessons through startMacroStage: the same rule, and one lesson counts once.
+ const m=await ev(()=>{localStorage.removeItem('deen_free_lessons_v1');try{closeLesson()}catch(_){}const before=session;state.energy=0;state.lastEnergyAt=Date.now();startMacroStage('U01-M01');return {started:!!session&&session!==before,energy:state.energy,left:DEEN_SUBSCRIBE.freeLeft()}});
+ assert.deepEqual(m,{started:true,energy:0,left:2},'a lesson from the home button is free too');
+ await ev(()=>{const d=new Date();localStorage.setItem('deen_free_lessons_v1',JSON.stringify({day:d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate(),n:3}))});
  // With energy the normal cost applies.
  const r5=await ev(()=>{try{closeSheet()}catch(_){}try{closeLesson()}catch(_){}const before=session;state.energy=30;startStage('U01-S01');return {started:!!session&&session!==before,energy:state.energy}});
  assert.ok(r5.started&&r5.energy<30,'paid lesson costs energy');

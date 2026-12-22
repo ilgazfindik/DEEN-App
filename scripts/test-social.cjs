@@ -17,10 +17,11 @@ const server=http.createServer((req,res)=>{let p=path.join(root,decodeURICompone
   const fake={auth:{getSession:async()=>({data:{session:{user:{id:'u1'}}}})},from:()=>({insert:async()=>({error:null}),select:()=>({limit:async()=>({data:[],error:null})})}),
    rpc:async(fn,args)=>{window.__rpc.push([fn,args]);
     if(fn==='league_submit')return {data:{ok:true,nickname_ok:!/amk/i.test(args.p_nickname)},error:null};
-    if(fn==='league_board')return {data:{week:'2026-W52',tier:0,nickname:'Yolcu1',rows:[{nickname:'Yolcu1',companion:'cat',xp:args?0:0,me:true},{nickname:'Ali',companion:'lion',xp:80,me:false}],last:{week:'2026-W51',rank:2,group_size:12,xp:300,old_tier:0,new_tier:1,seen:false}},error:null};
+    if(fn==='league_board')return {data:{week:'2026-W52',tier:0,nickname:'Yolcu1',rows:[{nickname:'Yolcu1',companion:'cat',xp:args?0:0,me:true},{nickname:window.__hid?'•••':'Ali',hidden:!!window.__hid,pid:'p-ali',companion:'lion',xp:80,me:false}],last:{week:'2026-W51',rank:2,group_size:12,xp:300,old_tier:0,new_tier:1,seen:false}},error:null};
     if(fn==='halka_create'){halka={code:'ABC123',name:args.p_name,owner:true};return {data:halka,error:null}}
     if(fn==='halka_join')return {data:null,error:{message:'not_found'}};
     if(fn==='halka_board')return {data:halka?{halka,week:'2026-W52',rows:[{nickname:'Yolcu1',companion:'cat',xp:320,me:true}],total:320,goal:300}:{halka:null},error:null};
+    if(fn==='league_report'||fn==='league_hide')window.__hid=fn==='league_report'||args.p_on;
     return {data:null,error:null}}};
   Object.defineProperty(window,'DEEN_AUTH_GATE',{configurable:true,set(v){Object.defineProperty(window,'DEEN_AUTH_GATE',{value:Object.freeze({...v,configured:()=>true,sdk:async()=>fake}),configurable:true})},get(){return undefined}})});
  const page=await ctx.newPage();const errors=[];page.on('pageerror',e=>errors.push(e.message));
@@ -37,7 +38,7 @@ const server=http.createServer((req,res)=>{let p=path.join(root,decodeURICompone
  await page.locator('#socRow [data-soc="daily"]').click();await page.waitForSelector('.soc-opt');
  for(let i=0;i<5;i++){await page.locator('.soc-opt').first().click();await page.waitForSelector('.soc-dq-fb .soc-btn');await page.locator('.soc-dq-fb .soc-btn').click();await page.waitForTimeout(150)}
  await page.waitForSelector('.soc-dq-end');
- const share=await ev(()=>DEEN_SOCIAL.shareText());assert.match(share,/^Ilnura · Günün Sorusu/);assert.match(share,/[🟩🟥]{5}  \d\/5/u);
+ const share=await ev(()=>DEEN_SOCIAL.shareText());assert.match(share,/^Ilnura · Günün Soruları/);assert.match(share,/[🟩🟥]{5}  \d\/5/u);
  assert.ok((await ev(()=>state.xp))>xp0,'daily question gives XP');
  await ev(()=>DEEN_SOCIAL.close());await page.waitForTimeout(300);
  await page.locator('#socRow [data-soc="daily"]').click();await page.waitForTimeout(400);
@@ -70,6 +71,12 @@ const server=http.createServer((req,res)=>{let p=path.join(root,decodeURICompone
  await page.fill('#socNick','Yolcu1');await page.locator('[data-soc="nick"]').click();await page.waitForSelector('.soc-list .soc-li');
  assert.equal(await page.locator('.soc-li.me').count(),1);assert.equal(await page.locator('.soc-res.up').count(),1,'promotion shown');
  const rpc=await ev(()=>window.__rpc.map(x=>x[0]));assert.ok(rpc.includes('league_submit')&&rpc.includes('league_board')&&rpc.includes('league_seen'));
+ assert.match(await ev(()=>window.__rpc.find(x=>x[0]==='league_submit')[1].p_week),/^\d{4}-W\d\d$/,'the week the points belong to is sent');
+ // Someone else's name can be reported and hidden, and shown again; the learner's own row has no such button.
+ assert.equal(await page.locator('.soc-li.me .soc-more').count(),0);
+ await page.locator('.soc-more').first().click();await page.waitForSelector('[data-soc="report"]');await page.locator('[data-soc="report"]').click();
+ await page.waitForFunction(()=>/Gizlenen/.test(document.querySelector('.soc-list')?.textContent||''));assert.ok(!/Ali/.test(await page.locator('.soc-list').innerText()),'reported name is hidden');
+ await page.locator('.soc-more').first().click();await page.locator('[data-soc="unhide"]').click();await page.waitForFunction(()=>/Ali/.test(document.querySelector('.soc-list')?.textContent||''));
  await page.locator('[data-soc="tab"][data-t="halka"]').click();await page.waitForSelector('#socHkCode');
  await page.fill('#socHkCode','ZZZZZZ');await page.locator('[data-soc="hkjoin"]').click();await page.waitForTimeout(400);
  assert.match(await page.locator('#socHkErr').innerText(),/bulunamadı/);

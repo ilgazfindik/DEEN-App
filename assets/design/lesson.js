@@ -46,21 +46,17 @@
  const GRID_MAX=40; // longer answers read better full width than squeezed into half-width cards
  const COMPACT_MAX=24;
  const LETTERS='ABCDEFGH';
- const BOOK='<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A2 2 0 0 1 6 4h5v15H6a2 2 0 0 0-2 1.5v-15Z"/><path d="M20 5.5A2 2 0 0 0 18 4h-5v15h5a2 2 0 0 1 2 1.5v-15Z"/></svg>';
  function lang(){
   let code='';try{code=window.DEEN_APP_LOCALE?.get?.()||''}catch(_){}
   code=String(code||document.documentElement.lang||'tr').slice(0,2).toLowerCase();
   return L[code]?code:'tr';
  }
- const profile=()=>{try{const p=String(state?.learningProfile||'');return /child|kid/.test(p)?'child':/teen|young/.test(p)?'teen':/adult/.test(p)?'adult':''}catch(_){return ''}};
  // classList.add/toggle report a mutation even when nothing changes; write only real changes.
  const setClass=(el,c,on=true)=>{if(el.classList.contains(c)!==on)el.classList.toggle(c,on)};
  const visible=el=>!!el&&el.getClientRects().length>0&&getComputedStyle(el).display!=='none'&&getComputedStyle(el).visibility!=='hidden';
 
  function heading(kind,T){
   const head=document.createElement('div');head.className='ds-mc-head';head.dataset.dsKind=kind;
-  const style=T.style[profile()];
-  if(style){const chip=document.createElement('span');chip.className='ds-mc-chip';chip.innerHTML=BOOK;chip.append(document.createTextNode(style));head.append(chip)}
   const [a,b,c]=T.title[kind]||T.title.choice,title=document.createElement('h3');title.className='ds-mc-title';
   const em=document.createElement('em');em.textContent=b;title.append(document.createTextNode(a),em,document.createTextNode(c));
   const rule=document.createElement('span');rule.className='ds-mc-rule';rule.setAttribute('aria-hidden','true');rule.innerHTML='<i></i><b>✦</b><i></i>';

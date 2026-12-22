@@ -407,8 +407,8 @@ export function formatGermanDynamicText(value,{translateLabel=()=>null}={}){
  if((m=n.match(/^(\d+)\/(\d+)\s*·\s*Ders\s+(\d+)$/)))
   return emit(m[1]+'/'+m[2]+' · Lektion '+m[3]);
  if((m=n.match(/^(\d+)\s+ENERJİ$/)))return emit(m[1]+' ENERGIE');
- if((m=n.match(/^Ders\s+(\d+)\/(\d+)\s*·\s*(Aktif Hatırlama|Tanı|Bağ Kur|Duruma Uyarla|Sesi Tanı)$/))){
-  const lessonKinds={'Aktif Hatırlama':'Aktives Abrufen',Tanı:'Erkennen','Bağ Kur':'Verknüpfen',
+ if((m=n.match(/^Ders\s+(\d+)\/(\d+)\s*·\s*(Aktif Hatırlama|İlk Hatırlama|Tanı|Bağ Kur|Duruma Uyarla|Sesi Tanı)$/))){
+  const lessonKinds={'Aktif Hatırlama':'Aktives Abrufen','İlk Hatırlama':'Erstes Erinnern',Tanı:'Erkennen','Bağ Kur':'Verknüpfen',
    'Duruma Uyarla':'Auf Situationen anwenden','Sesi Tanı':'Hören und erkennen'};
   return emit('Lektion '+m[1]+'/'+m[2]+' · '+lessonKinds[m[3]]);
  }
@@ -562,9 +562,9 @@ export function formatGermanDynamicText(value,{translateLabel=()=>null}={}){
  if((m=n.match(/^Günlük hedef\s*·\s*(\d+)\s+ders$/)))
   return emit('Tagesziel · '+m[1]+' '+(m[1]==='1'?'Lektion':'Lektionen'));
  if((m=n.match(/^Ödül:\s*\+(\d+)\s+XP\s*·\s*\+(\d+)\s+Pırıltı\s*·\s*\+(\d+)\s+seri koruma$/)))
-  return emit('Belohnung: +'+m[1]+' XP · +'+m[2]+' Glanzpunkte · +'+m[3]+' Serienschutz');
+  return emit('Belohnung: +'+m[1]+' XP · +'+m[2]+' Funkeln · +'+m[3]+' Serienschutz');
 
- if((m=n.match(/^([+-]?\d+)\s+Pırıltı$/)))return emit(m[1]+' Glanzpunkte');
+ if((m=n.match(/^([+-]?\d+)\s+Pırıltı$/)))return emit(m[1]+' Funkeln');
  if((m=n.match(/^Günlük hedef\s*·\s*(\d+)\s+mini ders$/)))return emit('Tagesziel · '+m[1]+' '+(m[1]==='1'?'Mini-Lektion':'Mini-Lektionen'));
  if((m=n.match(/^Seviye\s+(\d+)$/)))return emit('Stufe '+m[1]);
  // A numeric energy reward can vary from the literal +10 observed in Chromium.
@@ -581,7 +581,7 @@ export function formatGermanDynamicText(value,{translateLabel=()=>null}={}){
  }
  if((m=n.match(/^(\d+)\s+mini ders\s*·\s*(\d+)\s+dk$/)))return emit(m[1]+' '+(m[1]==='1'?'Mini-Lektion':'Mini-Lektionen')+' · '+m[2]+' Min.');
  if((m=n.match(/^(\d+)\s+güne\s+(\d+)\s+gün(?:\s+kaldı)?\s*·\s*\+(\d+)\s+Pırıltı(?:\s*·\s*\+(\d+)\s+seri koruma)?$/))){
-  return emit('Noch '+m[2]+' '+(m[2]==='1'?'Tag':'Tage')+' bis zur '+m[1]+'-Tage-Serie · +'+m[3]+' Glanzpunkte'+(m[4]?' · +'+m[4]+' Serienschutz':''));
+  return emit('Noch '+m[2]+' '+(m[2]==='1'?'Tag':'Tage')+' bis zur '+m[1]+'-Tage-Serie · +'+m[3]+' Funkeln'+(m[4]?' · +'+m[4]+' Serienschutz':''));
  }
  if((m=n.match(/^(\d+)\s+kaçırılan gün\s*·\s*En fazla\s+(\d+)$/)))return emit(m[1]+' '+(m[1]==='1'?'verpasster Tag':'verpasste Tage')+' · maximal '+m[2]);
  if((m=n.match(/^(\d+)\s+derslik bu aşamada (\d+)\/(\d+) ilerlemedesin\.$/)))return emit('Du hast '+m[2]+' von '+m[3]+' Mini-Lektionen in dieser Etappe abgeschlossen.');

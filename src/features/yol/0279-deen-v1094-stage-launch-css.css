@@ -24,7 +24,7 @@
   100%{transform:translateY(-7px) scale(1.04);opacity:.52}
 }
 
-/* DEEN liquid wipe — Safari-safe DOM transition, single color #31EFCF. */
+/* DEEN liquid wipe — Safari-safe DOM transition, single color #1c2f74. */
 #deenStageLaunchCurtain{
   position:fixed;
   left:var(--deen-liquid-left,0px);
@@ -46,7 +46,7 @@
   top:-135%;
   width:124%;
   height:140%;
-  background:#31EFCF;
+  background:#1c2f74;
   will-change:transform;
   backface-visibility:hidden;
   -webkit-backface-visibility:hidden;
@@ -58,7 +58,7 @@
 }
 #deenStageLaunchCurtain .deen-liquid-main{
   border-radius:0 0 43% 57% / 0 0 8% 12%;
-  box-shadow:0 20px 42px rgba(49,239,207,.16);
+  box-shadow:0 20px 42px rgba(10,18,52,.4);
   animation:deenLiquidWipeMain .90s cubic-bezier(.58,.02,.22,.98) both;
 }
 #deenStageLaunchCurtain .deen-liquid-main::before,
@@ -67,7 +67,7 @@
   position:absolute;
   bottom:-6.5%;
   height:13%;
-  background:#31EFCF;
+  background:#1c2f74;
   border-radius:50%;
 }
 #deenStageLaunchCurtain .deen-liquid-main::before{

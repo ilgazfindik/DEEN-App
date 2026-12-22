@@ -1,3 +1,44 @@
+    if(r){
+      w+=Math.min(2,Number(r.wrongCount||0)*.6);
+      if(dueReview(q))w+=1.4;
+      const recent=Array.isArray(r.recent)?r.recent:[];
+      if(recent.length&&recent.slice(-3).some(x=>!x))w+=1;
+    }
+    return w;
+  }
+  function score(q,p,seen,conceptUsed){
+    let s=Math.random()*.18;
+    const ti=p.types.indexOf(q.activity_type);
+    if(ti>=0)s+=5-(ti*.28);
+    if(p.cog.includes(q.cognitive_level))s+=2.1;
+    const di=p.dif.indexOf(q.difficulty);
+    if(di>=0)s+=1.55-(di*.18);
+    if(!seen.has(q.id))s+=2.25; else s-=1.7;
+    if(q.concept_id&&!conceptUsed.has(q.concept_id))s+=1.35;
+    if(p.adaptive)s+=weakness(q)*1.25;
+    else if(weakness(q)>0)s+=.55;
+    return s;
+  }
+  function difficultyRank(q){
+    const d={easy:0,medium:1,hard:2}[q.difficulty]??1;
+    const c={recognition:0,recall:1,application:2}[q.cognitive_level]??1;
+    return d*2+c;
+  }
+  function orderQuestions(items,p){
+    const copy=[...items];
+    if(p.key==='error') return copy.sort((a,b)=>{
+      const ax=a.activity_type==='error_spotting'?0:a.activity_type==='scenario'?1:2;
+      const bx=b.activity_type==='error_spotting'?0:b.activity_type==='scenario'?1:2;
+      return ax-bx||difficultyRank(a)-difficultyRank(b);
+    });
+    if(p.challenge||p.key==='mastery_rehearsal'||p.key==='mixed_apply'){
+      // Accessible opening, harder ending.
+      return copy.sort((a,b)=>difficultyRank(a)-difficultyRank(b));
+    }
+    if(p.key==='active_recall'||p.key==='retrieve'||p.key==='listen_retrieve'){
+      return copy.sort((a,b)=>{
+        const ar=a.cognitive_level==='recall'?0:1,br=b.cognitive_level==='recall'?0:1;
+        return ar-br||difficultyRank(a)-difficultyRank(b);
       });
     }
     return copy.sort((a,b)=>difficultyRank(a)-difficultyRank(b));
@@ -130,7 +171,7 @@
   const U03_UNIQUE_CAPS=[14,14,14,13,5];
   const PROFILES={
     learn:[
-      {key:'easy_intro',title:'Çok Kolay Tanışma',goal:'Konuyla güvenli ve düşük eforlu bir ilk temas kur.',types:['multiple_choice','true_false','card_grid'],cog:['recognition'],dif:['easy'],target:5,accent:'#65e0ca'},
+      {key:'easy_intro',title:'Çok Kolay Tanışma',get goal(){return (window.DEEN_APP_LOCALE?.get?.()||'tr')==='tr'?'Konunun temel kavramlarıyla tanış.':'Konuyla güvenli ve düşük eforlu bir ilk temas kur.'},types:['multiple_choice','true_false','card_grid'],cog:['recognition'],dif:['easy'],target:5,accent:'#65e0ca'},
       {key:'core_recognition',title:'Temel Kavram Tanıma',goal:'Ana kavramları örnekler ve karşıtları üzerinden tanı.',types:['multiple_choice','matching','true_false','missing_item'],cog:['recognition','recall'],dif:['easy','medium'],target:5,accent:'#76dfcd'},
       {key:'controlled_recall',title:'Kontrollü Recall',goal:'İpuçları azalırken temel bilgiyi kontrollü biçimde geri çağır.',types:['fill_blank','progressive_recall','missing_item','multiple_choice'],cog:['recall','recognition'],dif:['easy','medium'],target:5,accent:'#d8c77e'}
     ],
@@ -531,7 +572,3 @@
 /* DEEN v6.4.1 — Adaptive Review & Mastery Engine.
    Learning-path geometry remains v6.2.5-compatible; this layer only upgrades review/mastery UX. */
 .v640-memory-card{border:1px solid rgba(104,205,188,.28);background:radial-gradient(circle at 92% 12%,rgba(223,197,143,.10),transparent 28%),linear-gradient(180deg,rgba(10,48,55,.94),rgba(7,30,38,.96));border-radius:20px;padding:17px;margin:16px 0}
-.v640-memory-card .top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}.v640-memory-card .eyebrow{font-size:8px;letter-spacing:1.25px;color:#d8c486;font-weight:950}.v640-memory-card h2{font-size:23px;margin:5px 0 7px;line-height:1.15}.v640-memory-card p{font-size:12px;line-height:1.5;color:#b9cfd0;margin:0}
-.v640-plan-count{min-width:66px;height:66px;border-radius:20px;border:1px solid rgba(111,226,203,.27);background:rgba(8,43,49,.78);display:grid;place-items:center;text-align:center}.v640-plan-count b{display:block;font-size:24px;line-height:1;color:#83e6d0}.v640-plan-count small{display:block;font-size:7px;color:#9eb4b8;letter-spacing:.7px;margin-top:4px}
-.v640-plan-metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin:13px 0}.v640-plan-metrics>div{border:1px solid rgba(78,115,125,.4);border-radius:12px;background:rgba(5,25,33,.72);padding:9px 6px;text-align:center}.v640-plan-metrics b{display:block;font-size:14px}.v640-plan-metrics small{display:block;font-size:7px;color:#8fa7ad;margin-top:3px;letter-spacing:.4px}
-.v640-concepts{display:flex;gap:6px;overflow:auto;padding:2px 0 4px;scrollbar-width:none}.v640-concepts::-webkit-scrollbar{display:none}.v640-concept-chip{flex:0 0 auto;border:1px solid rgba(82,123,133,.42);background:rgba(7,29,37,.78);border-radius:999px;padding:7px 9px;font-size:8px;color:#bdcdcf;white-space:nowrap}.v640-concept-chip.weak{border-color:rgba(235,174,115,.4);color:#edc88f}.v640-concept-chip.due{border-color:rgba(112,214,206,.38);color:#9ce1d6}

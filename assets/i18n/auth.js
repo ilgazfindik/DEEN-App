@@ -16,8 +16,10 @@
  // Consent line with links to the public pages (they open in a new tab, so they also work over this full-screen gate).
  function legalNote(){
   const L=window.DEEN_LEGAL;if(!L)return '';
-  const l=lang(),u=L.ui[l]||L.ui.tr,q='?lang='+encodeURIComponent(l);
-  return '<p class="da-note">'+escape(u.consent)+'<br><a href="./legal/terms.html'+q+'" target="_blank" rel="noopener">'+escape(u.terms)+'</a> · <a href="./legal/privacy.html'+q+'" target="_blank" rel="noopener">'+escape(u.privacy)+'</a></p>';
+  const l=lang(),u=L.ui[l]||L.ui.tr,q='?lang='+encodeURIComponent(l),
+   // The iPhone app hands new-tab links to Safari, which cannot open the app's own files.
+   base=inApp()?'https://ilgazfindik.github.io/DEEN-App/legal/':'./legal/';
+  return '<p class="da-note">'+escape(u.consent)+'<br><a href="'+base+'terms.html'+q+'" target="_blank" rel="noopener">'+escape(u.terms)+'</a> · <a href="'+base+'privacy.html'+q+'" target="_blank" rel="noopener">'+escape(u.privacy)+'</a></p>';
  }
  const T=i=>(strings[lang()]||strings.en)[i];
  // Leaked-password check (Have I Been Pwned range API, k-anonymity): only the first 5 hex characters of the

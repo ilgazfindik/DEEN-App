@@ -587,7 +587,7 @@
   'TEKRAR DENE':['TRY AGAIN','حاول مجددًا','ERNEUT VERSUCHEN','RÉESSAYER'],
   'HAFTALIK SANDIĞA GEÇ':['GO TO WEEKLY CHEST','انتقل إلى الصندوق الأسبوعي','ZUR WOCHENTRUHE','VERS LE COFFRE HEBDO'],
   'YOLCULUĞA DÖN':['BACK TO THE JOURNEY','العودة إلى الرحلة','ZURÜCK ZUR REISE','RETOUR AU PARCOURS'],
-  'PIRILTI':['SPARKLES','بريق','FUNKEN','ÉTINCELLES'],
+  'PIRILTI':['SPARKLES','بريق','FUNKELN','ÉCLATS'],
   'BONUS XP':['BONUS XP','نقاط خبرة إضافية','BONUS-XP','XP BONUS'],
   'SERİ KORUMA':['STREAK PROTECTION','حماية السلسلة','SERIENSCHUTZ','PROTECTION DE SÉRIE'],
   'Haftalık sandığın hazır':['Your weekly chest is ready','صندوقك الأسبوعي جاهز','Deine Wochentruhe ist bereit','Ton coffre de la semaine est prêt'],
@@ -916,4 +916,28 @@
    if(m.type==='childList'){q();return}var t=m.target;if(t.id&&(/Screen$/.test(t.id)||t.id==='resultView')){q();return}}})
   .observe(document.body,{subtree:true,childList:true,attributes:true,attributeFilter:['class']});}
  if(document.body)start();else document.addEventListener('DOMContentLoaded',start);
+})();
+
+/* Lesson result: next to the big "go on" button there is always a quiet way out, so nobody is pulled into the next lesson.
+   Finishing a stage or a final keeps its single button: it already leads home, through the celebration. */
+(()=>{
+ 'use strict';
+ if(window.DEEN_RESULT_HOME)return;window.DEEN_RESULT_HOME=true;
+ const T={tr:['Bugünlük yeter, ana sayfaya dön','SIRADAKİ DERSE GEÇ'],en:['That’s enough for now, go home','NEXT LESSON'],de:['Für heute genug, zur Startseite','NÄCHSTE LEKTION'],fr:['Ça suffit pour l’instant, accueil','LEÇON SUIVANTE'],ar:['يكفي الآن، إلى الصفحة الرئيسية','الدرس التالي']};
+ const t=()=>T[(()=>{try{return DEEN_APP_LOCALE.get()}catch(_){return 'tr'}})()]||T.tr;
+ function add(){
+  const rv=document.getElementById('resultView'),btn=document.getElementById('resultContinueBtn');
+  if(!rv||!btn||!rv.classList.contains('show')||document.getElementById('v624SecondaryResult'))return;
+  document.getElementById('dsResultHome')?.remove();
+  let s=null;try{s=session}catch(_){}
+  // continueJourney is the button's own way home; only a button that starts the next lesson needs the second one.
+  if(!s||s.final||!btn.classList.contains('v680-next-cta')||btn.dataset.dsNext!=='1')return;
+  // "Collect your reward" would be misleading here: the reward was already given.
+  if(/^(ÖDÜLÜ AL|AÇILMA)/.test(btn.textContent))btn.textContent=t()[1];
+  const b=document.createElement('button');b.type='button';b.id='dsResultHome';b.className='ds-result-home';b.textContent=t()[0];
+  b.onclick=()=>{b.disabled=true;try{typeof continueJourney==='function'?continueJourney():(finishLesson(),navigate('learnScreen'))}catch(_){try{finishLesson();navigate('learnScreen')}catch(__){}}};
+  btn.after(b);
+ }
+ document.addEventListener('deen:lesson-result',()=>{document.getElementById('dsResultHome')?.remove();setTimeout(add,160)});
+ document.addEventListener('deen:question-rendered',()=>document.getElementById('dsResultHome')?.remove());
 })();

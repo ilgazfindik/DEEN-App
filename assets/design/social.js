@@ -7,9 +7,9 @@
  if(window.DEEN_SOCIAL)return;
 
  const L={
-  tr:{today:'Bugün',dq:'Günün Sorusu',dqSub:'5 soru · herkese aynı',dqDone:n=>n+'/5 · Paylaş',league:'Lig',season:'Sezon',
+  tr:{rep:'Adı bildir',hide:'Bu kişiyi gizle',show:'Yeniden göster',kick:'Halkadan çıkar',repHk:'Halka adını bildir',repOk:'Teşekkürler, bildirimin alındı.',anon:'Gizlenen kişi',opts:'Seçenekler',back:'Geri',badName:'Bu ad kullanılamıyor. Lütfen başka bir ad seç.',today:'Bugün',dq:'Günün Soruları',dqSub:'5 soru · herkese aynı',dqDone:n=>n+'/5 · Paylaş',league:'Lig',season:'Sezon',
    start:'Başla',next:'Devam',finish:'Bitir',correct:'Doğru!',wrong:'Doğru cevap:',share:'Paylaş',copied:'Kopyalandı',close:'Kapat',
-   dqTitle:'Günün Sorusu',dqEnd:n=>n+'/5 doğru',dqStreak:n=>'☀ '+n+' gündür günün sorusunu çözüyorsun',dqXp:n=>'+'+n+' XP',dqTomorrow:'Yarın yeni sorular gelecek.',
+   dqTitle:'Günün Soruları',dqEnd:n=>n+'/5 doğru',dqStreak:n=>'☀ '+n+' gündür günün sorusunu çözüyorsun',dqXp:n=>'+'+n+' XP',dqTomorrow:'Yarın yeni sorular gelecek.',
    tiers:['Fidan','Gonca','Gül','Çınar','Nur'],week:'Bu hafta',endsIn:d=>'Lig '+d+' gün sonra kapanıyor',endsToday:'Lig bu gece kapanıyor',
    up:'İlk 5 üst lige çıkar',down:'Son 5 bir alt lige iner',you:'Sen',signIn:'Lige katılmak için hesabınla giriş yap. Sadece takma adın ve haftalık XP’n görünür.',signBtn:'Giriş yap',
    nick:'Takma adın',nickHint:'Gerçek adını yazma. 2-20 harf.',join:'Lige katıl',save:'Kaydet',offline:'Bağlanınca güncellenecek',loading:'Yükleniyor…',
@@ -23,9 +23,9 @@
    stages:['Yavru','Genç','Bilge'],grew:(a,s)=>a+' büyüdü: artık '+s+'!',stageNext:(n,s)=>s+' olmasına '+n+' XP kaldı',
    notes:[s=>'Bugün “'+s+'” çalıştık. Yarın da birlikte devam edelim!',s=>'“'+s+'” güzeldi. Öğrendiğini bugün bir kişiye anlat.',s=>'Bir adım daha attık: “'+s+'”. Seninle gurur duyuyorum!',s=>'“'+s+'” bitti. Az ama düzenli, en güzeli bu.'],
    repairQuest:'Ücretsiz: bugün 2 ders çöz',repairQuestOn:(d,n)=>'Serini geri getirmek için bugün '+(n-d)+' ders daha çöz',repairQuestDone:v=>v+' günlük serin geri geldi!'},
-  en:{today:'Today',dq:'Daily Question',dqSub:'5 questions · same for all',dqDone:n=>n+'/5 · Share',league:'League',season:'Season',
+  en:{rep:'Report name',hide:'Hide this person',show:'Show again',kick:'Remove from circle',repHk:'Report circle name',repOk:'Thank you, we received your report.',anon:'Hidden person',opts:'Options',back:'Back',badName:'This name cannot be used. Please choose another one.',today:'Today',dq:'Daily Questions',dqSub:'5 questions · same for all',dqDone:n=>n+'/5 · Share',league:'League',season:'Season',
    start:'Start',next:'Next',finish:'Finish',correct:'Correct!',wrong:'Right answer:',share:'Share',copied:'Copied',close:'Close',
-   dqTitle:'Daily Question',dqEnd:n=>n+'/5 correct',dqStreak:n=>'☀ '+n+' days of daily questions in a row',dqXp:n=>'+'+n+' XP',dqTomorrow:'New questions tomorrow.',
+   dqTitle:'Daily Questions',dqEnd:n=>n+'/5 correct',dqStreak:n=>'☀ '+n+' days of daily questions in a row',dqXp:n=>'+'+n+' XP',dqTomorrow:'New questions tomorrow.',
    tiers:['Sapling','Bud','Rose','Plane Tree','Light'],week:'This week',endsIn:d=>'League closes in '+d+' days',endsToday:'League closes tonight',
    up:'Top 5 move up',down:'Bottom 5 move down',you:'You',signIn:'Sign in to join the league. Only your nickname and weekly XP are shown.',signBtn:'Sign in',
    nick:'Your nickname',nickHint:'Not your real name. 2-20 letters.',join:'Join the league',save:'Save',offline:'Updates when you are online',loading:'Loading…',
@@ -39,51 +39,51 @@
    stages:['Cub','Young','Wise'],grew:(a,s)=>a+' grew: now '+s+'!',stageNext:(n,s)=>n+' XP until '+s,
    notes:[s=>'Today we studied “'+s+'”. Let’s keep going tomorrow!',s=>'“'+s+'” was lovely. Tell one person what you learned today.',s=>'One more step: “'+s+'”. I’m proud of you!',s=>'“'+s+'” done. Little and steady is best.'],
    repairQuest:'Free: do 2 lessons today',repairQuestOn:(d,n)=>'Do '+(n-d)+' more lesson(s) today to restore your streak',repairQuestDone:v=>'Your '+v+'-day streak is back!'},
-  de:{today:'Heute',dq:'Tagesfrage',dqSub:'5 Fragen · für alle gleich',dqDone:n=>n+'/5 · Teilen',league:'Liga',season:'Saison',
+  de:{rep:'Namen melden',hide:'Diese Person ausblenden',show:'Wieder anzeigen',kick:'Aus dem Kreis entfernen',repHk:'Kreisnamen melden',repOk:'Danke, deine Meldung ist angekommen.',anon:'Ausgeblendete Person',opts:'Optionen',back:'Zurück',badName:'Dieser Name kann nicht verwendet werden. Bitte wähle einen anderen.',today:'Heute',dq:'Tagesfragen',dqSub:'5 Fragen · für alle gleich',dqDone:n=>n+'/5 · Teilen',league:'Liga',season:'Saison',
    start:'Start',next:'Weiter',finish:'Fertig',correct:'Richtig!',wrong:'Richtige Antwort:',share:'Teilen',copied:'Kopiert',close:'Schließen',
-   dqTitle:'Tagesfrage',dqEnd:n=>n+'/5 richtig',dqStreak:n=>'☀ '+n+' Tage Tagesfrage in Folge',dqXp:n=>'+'+n+' XP',dqTomorrow:'Morgen gibt es neue Fragen.',
+   dqTitle:'Tagesfragen',dqEnd:n=>n+'/5 richtig',dqStreak:n=>'☀ '+n+' Tage Tagesfrage in Folge',dqXp:n=>'+'+n+' XP',dqTomorrow:'Morgen gibt es neue Fragen.',
    tiers:['Setzling','Knospe','Rose','Platane','Licht'],week:'Diese Woche',endsIn:d=>'Liga endet in '+d+' Tagen',endsToday:'Liga endet heute Nacht',
    up:'Top 5 steigen auf',down:'Letzte 5 steigen ab',you:'Du',signIn:'Melde dich an, um der Liga beizutreten. Nur Spitzname und Wochen-XP sind sichtbar.',signBtn:'Anmelden',
    nick:'Dein Spitzname',nickHint:'Nicht dein echter Name. 2-20 Zeichen.',join:'Liga beitreten',save:'Speichern',offline:'Wird aktualisiert, sobald du online bist',loading:'Lädt…',
    alone:'Diese Woche ist noch niemand in deiner Gruppe. Neue Lernende kommen dazu.',badNick:'Dieser Spitzname geht nicht, wähle einen anderen.',
    promo:t=>'Aufgestiegen in '+t+'!',stay:t=>'Du bleibst in '+t,demo:t=>'Abgestiegen in '+t+'. Steig diese Woche wieder auf!',rank:(r,n)=>'Platz '+r+' von '+n,
    halka:'Kreis',halkaSub:'Ein gemeinsames Wochenziel mit Familie oder Freunden. Kein Chat, nur gemeinsamer Fortschritt.',halkaNew:'Kreis gründen',halkaName:'Name des Kreises',
-   halkaJoin:'Mit Code beitreten',halkaCode:'6-stelliger Code',halkaGoal:(a,b)=>a+' / '+b+' XP',halkaDone:'Ziel erreicht! +30 Funken für alle',halkaClaim:'Abholen',
+   halkaJoin:'Mit Code beitreten',halkaCode:'6-stelliger Code',halkaGoal:(a,b)=>a+' / '+b+' XP',halkaDone:'Ziel erreicht! +30 Funkeln für alle',halkaClaim:'Abholen',
    halkaShare:c=>'Tritt meinem Kreis in Ilnura bei! Code: '+c,halkaLeave:'Kreis verlassen',halkaInvite:'Einladen',notFound:'Kein Kreis mit diesem Code.',full:'Dieser Kreis ist voll (20).',
    sTitle:m=>'Saison '+m,sSub:d=>'Saison endet in '+d+' Tagen',sStep:n=>'Stufe '+n,sClaim:'Holen',sGot:'Erhalten',sNeed:n=>'noch '+n+' XP',
-   sFree:'Freier Weg',sPrem:'Premium-Weg · Bald',freeze:'Serienschutz',spark:n=>n+' Funken',sBadge:'Saison-Abzeichen',
+   sFree:'Freier Weg',sPrem:'Premium-Weg · Bald',freeze:'Serienschutz',spark:n=>n+' Funkeln',sBadge:'Saison-Abzeichen',
    stages:['Junges','Jugend','Weise'],grew:(a,s)=>a+' ist gewachsen: jetzt '+s+'!',stageNext:(n,s)=>'noch '+n+' XP bis '+s,
    notes:[s=>'Heute haben wir „'+s+'“ gelernt. Morgen geht’s weiter!',s=>'„'+s+'“ war schön. Erzähl heute jemandem davon.',s=>'Ein Schritt mehr: „'+s+'“. Ich bin stolz auf dich!',s=>'„'+s+'“ geschafft. Wenig, aber regelmäßig ist das Beste.'],
    repairQuest:'Gratis: heute 2 Lektionen',repairQuestOn:(d,n)=>'Noch '+(n-d)+' Lektion(en) heute, um die Serie zurückzuholen',repairQuestDone:v=>'Deine '+v+'-Tage-Serie ist zurück!'},
-  fr:{today:'Aujourd’hui',dq:'Question du jour',dqSub:'5 questions · les mêmes pour tous',dqDone:n=>n+'/5 · Partager',league:'Ligue',season:'Saison',
+  fr:{rep:'Signaler le nom',hide:'Masquer cette personne',show:'Afficher à nouveau',kick:'Retirer du cercle',repHk:'Signaler le nom du cercle',repOk:'Merci, ton signalement est bien reçu.',anon:'Personne masquée',opts:'Options',back:'Retour',badName:'Ce nom ne peut pas être utilisé. Choisis-en un autre.',today:'Aujourd’hui',dq:'Questions du jour',dqSub:'5 questions · les mêmes pour tous',dqDone:n=>n+'/5 · Partager',league:'Ligue',season:'Saison',
    start:'Commencer',next:'Suivant',finish:'Terminer',correct:'Correct !',wrong:'Bonne réponse :',share:'Partager',copied:'Copié',close:'Fermer',
-   dqTitle:'Question du jour',dqEnd:n=>n+'/5 correctes',dqStreak:n=>'☀ '+n+' jours de question du jour d’affilée',dqXp:n=>'+'+n+' XP',dqTomorrow:'De nouvelles questions demain.',
+   dqTitle:'Questions du jour',dqEnd:n=>n+'/5 correctes',dqStreak:n=>'☀ '+n+' jours de question du jour d’affilée',dqXp:n=>'+'+n+' XP',dqTomorrow:'De nouvelles questions demain.',
    tiers:['Pousse','Bouton','Rose','Platane','Lumière'],week:'Cette semaine',endsIn:d=>'La ligue se termine dans '+d+' jours',endsToday:'La ligue se termine ce soir',
    up:'Les 5 premiers montent',down:'Les 5 derniers descendent',you:'Toi',signIn:'Connecte-toi pour rejoindre la ligue. Seuls ton pseudo et tes XP de la semaine sont visibles.',signBtn:'Se connecter',
    nick:'Ton pseudo',nickHint:'Pas ton vrai nom. 2 à 20 lettres.',join:'Rejoindre la ligue',save:'Enregistrer',offline:'Mise à jour dès que tu es en ligne',loading:'Chargement…',
    alone:'Personne d’autre dans ton groupe cette semaine. De nouveaux joueurs arrivent.',badNick:'Ce pseudo n’est pas possible, choisis-en un autre.',
    promo:t=>'Tu montes en '+t+' !',stay:t=>'Tu restes en '+t,demo:t=>'Tu descends en '+t+'. Remonte cette semaine !',rank:(r,n)=>'Tu finis '+r+'e sur '+n,
    halka:'Cercle',halkaSub:'Un objectif hebdo commun avec ta famille ou tes amis. Pas de chat, juste avancer ensemble.',halkaNew:'Créer un cercle',halkaName:'Nom du cercle',
-   halkaJoin:'Rejoindre avec un code',halkaCode:'Code à 6 caractères',halkaGoal:(a,b)=>a+' / '+b+' XP',halkaDone:'Objectif atteint ! +30 étincelles pour tous',halkaClaim:'Récupérer',
+   halkaJoin:'Rejoindre avec un code',halkaCode:'Code à 6 caractères',halkaGoal:(a,b)=>a+' / '+b+' XP',halkaDone:'Objectif atteint ! +30 Éclats pour tous',halkaClaim:'Récupérer',
    halkaShare:c=>'Rejoins mon cercle sur Ilnura ! Code : '+c,halkaLeave:'Quitter le cercle',halkaInvite:'Inviter',notFound:'Aucun cercle avec ce code.',full:'Ce cercle est complet (20).',
    sTitle:m=>'Saison '+m,sSub:d=>'La saison se termine dans '+d+' jours',sStep:n=>'Étape '+n,sClaim:'Prendre',sGot:'Reçu',sNeed:n=>'encore '+n+' XP',
-   sFree:'Voie gratuite',sPrem:'Voie Premium · Bientôt',freeze:'Protection de série',spark:n=>n+' étincelles',sBadge:'Badge de saison',
+   sFree:'Voie gratuite',sPrem:'Voie Premium · Bientôt',freeze:'Protection de série',spark:n=>n+' Éclats',sBadge:'Badge de saison',
    stages:['Petit','Jeune','Sage'],grew:(a,s)=>a+' a grandi : maintenant '+s+' !',stageNext:(n,s)=>'encore '+n+' XP avant '+s,
    notes:[s=>'Aujourd’hui on a étudié « '+s+' ». On continue demain !',s=>'« '+s+' » était beau. Raconte-le à quelqu’un aujourd’hui.',s=>'Un pas de plus : « '+s+' ». Je suis fier de toi !',s=>'« '+s+' » terminé. Peu mais régulier, c’est le mieux.'],
    repairQuest:'Gratuit : 2 leçons aujourd’hui',repairQuestOn:(d,n)=>'Encore '+(n-d)+' leçon(s) aujourd’hui pour rétablir ta série',repairQuestDone:v=>'Ta série de '+v+' jours est de retour !'},
-  ar:{today:'اليوم',dq:'سؤال اليوم',dqSub:'5 أسئلة · نفسها للجميع',dqDone:n=>n+'/5 · مشاركة',league:'الدوري',season:'الموسم',
+  ar:{rep:'الإبلاغ عن الاسم',hide:'إخفاء هذا الشخص',show:'إظهار مجددًا',kick:'إزالة من الحلقة',repHk:'الإبلاغ عن اسم الحلقة',repOk:'شكرًا، وصلنا بلاغك.',anon:'شخص مخفي',opts:'خيارات',back:'رجوع',badName:'لا يمكن استخدام هذا الاسم. اختر اسمًا آخر.',today:'اليوم',dq:'أسئلة اليوم',dqSub:'5 أسئلة · نفسها للجميع',dqDone:n=>n+'/5 · مشاركة',league:'الدوري',season:'الموسم',
    start:'ابدأ',next:'التالي',finish:'إنهاء',correct:'صحيح!',wrong:'الإجابة الصحيحة:',share:'مشاركة',copied:'تم النسخ',close:'إغلاق',
-   dqTitle:'سؤال اليوم',dqEnd:n=>n+'/5 صحيحة',dqStreak:n=>'☀ '+n+' أيام متتالية من سؤال اليوم',dqXp:n=>'+'+n+' XP',dqTomorrow:'أسئلة جديدة غدًا.',
+   dqTitle:'أسئلة اليوم',dqEnd:n=>n+'/5 صحيحة',dqStreak:n=>'☀ '+n+' أيام متتالية من سؤال اليوم',dqXp:n=>'+'+n+' XP',dqTomorrow:'أسئلة جديدة غدًا.',
    tiers:['غرسة','برعم','وردة','دلب','نور'],week:'هذا الأسبوع',endsIn:d=>'ينتهي الدوري بعد '+d+' أيام',endsToday:'ينتهي الدوري الليلة',
    up:'أول 5 يصعدون',down:'آخر 5 ينزلون',you:'أنت',signIn:'سجّل الدخول للانضمام إلى الدوري. يظهر لقبك ونقاط الأسبوع فقط.',signBtn:'تسجيل الدخول',
    nick:'لقبك',nickHint:'لا تكتب اسمك الحقيقي. من 2 إلى 20 حرفًا.',join:'انضم إلى الدوري',save:'حفظ',offline:'يتحدّث عند الاتصال',loading:'جارٍ التحميل…',
    alone:'لا أحد غيرك في مجموعتك هذا الأسبوع بعد. سينضم متعلمون جدد.',badNick:'لا يمكن استخدام هذا اللقب، اختر غيره.',
    promo:t=>'صعدت إلى دوري '+t+'!',stay:t=>'بقيت في دوري '+t,demo:t=>'نزلت إلى دوري '+t+'. اصعد من جديد هذا الأسبوع!',rank:(r,n)=>'المركز '+r+' من '+n,
    halka:'الحلقة',halkaSub:'هدف أسبوعي مشترك مع العائلة أو الأصدقاء. بلا دردشة، تقدّم معًا فقط.',halkaNew:'أنشئ حلقة',halkaName:'اسم الحلقة',
-   halkaJoin:'انضم برمز',halkaCode:'رمز من 6 خانات',halkaGoal:(a,b)=>a+' / '+b+' XP',halkaDone:'تحقق الهدف! +30 شرارة للجميع',halkaClaim:'استلم',
+   halkaJoin:'انضم برمز',halkaCode:'رمز من 6 خانات',halkaGoal:(a,b)=>a+' / '+b+' XP',halkaDone:'تحقق الهدف! +30 بريق للجميع',halkaClaim:'استلم',
    halkaShare:c=>'انضم إلى حلقتي في Ilnura! الرمز: '+c,halkaLeave:'غادر الحلقة',halkaInvite:'ادعُ',notFound:'لا توجد حلقة بهذا الرمز.',full:'هذه الحلقة ممتلئة (20).',
    sTitle:m=>'موسم '+m,sSub:d=>'ينتهي الموسم بعد '+d+' أيام',sStep:n=>'الدرجة '+n,sClaim:'استلم',sGot:'تم',sNeed:n=>'بقي '+n+' XP',
-   sFree:'المسار المجاني',sPrem:'مسار بريميوم · قريبًا',freeze:'حماية السلسلة',spark:n=>n+' شرارة',sBadge:'شارة الموسم',
+   sFree:'المسار المجاني',sPrem:'مسار بريميوم · قريبًا',freeze:'حماية السلسلة',spark:n=>n+' بريق',sBadge:'شارة الموسم',
    stages:['صغير','يافع','حكيم'],grew:(a,s)=>a+' كبر: أصبح '+s+'!',stageNext:(n,s)=>'بقي '+n+' XP ليصبح '+s,
    notes:[s=>'درسنا اليوم «'+s+'». لنكمل غدًا معًا!',s=>'«'+s+'» كان جميلًا. أخبر شخصًا بما تعلمته اليوم.',s=>'خطوة أخرى: «'+s+'». أنا فخور بك!',s=>'انتهى «'+s+'». القليل الدائم هو الأفضل.'],
    repairQuest:'مجانًا: حُلّ درسين اليوم',repairQuestOn:(d,n)=>'حُلّ '+(n-d)+' درسًا آخر اليوم لاستعادة سلسلتك',repairQuestDone:v=>'عادت سلسلتك من '+v+' يومًا!'}
@@ -129,7 +129,10 @@
  const retired=id=>{try{return !!window.deenRetired?.(id)}catch(_){return false}};
  function pool(){
   let src=[];try{src=window.DEEN_BASE_QUESTIONS||(typeof QUESTIONS!=='undefined'?QUESTIONS:[])}catch(_){}
-  return src.filter(q=>q&&(q.activity_type==='multiple_choice'||q.activity_type==='true_false')&&Array.isArray(q.options_tr)&&q.options_tr.includes(q.correct_answer)&&!retired(q.id))
+  // Everyone gets the same questions, beginners included: easy ones only, understandable without having seen a unit, and
+  // not about chapter and verse numbers.
+  const plain=q=>q.difficulty==='easy'&&!/ünite|bu derste|Ilnura|Temel kavram:|Mâtür|Eş'ar|mezhep|\d+[:.]\s?\d|\d+\.\s?[âa]yet/i.test(q.question_tr+' '+q.options_tr.join(' '));
+  return src.filter(q=>q&&(q.activity_type==='multiple_choice'||q.activity_type==='true_false')&&Array.isArray(q.options_tr)&&q.options_tr.includes(q.correct_answer)&&!retired(q.id)&&plain(q))
    .sort((a,b)=>a.id<b.id?-1:1);
  }
  async function todays(){
@@ -298,12 +301,16 @@
  let client=null,lastSync=0,board=null,hboard=null,lgTab='league';
  async function sb(){if(client)return client;const g=window.DEEN_AUTH_GATE;if(!g||!g.configured||!g.configured())return null;try{client=await g.sdk()}catch(_){client=null}return client}
  async function signedIn(){const c=await sb();if(!c)return null;try{const {data}=await c.auth.getSession();return data?.session?c:null}catch(_){return null}}
+ // ISO week of the local date: the server counts points only for its own current week.
+ const isoWeek=()=>{const d=new Date(),x=new Date(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate()));x.setUTCDate(x.getUTCDate()+4-(x.getUTCDay()||7));const y=x.getUTCFullYear();return y+'-W'+String(Math.ceil(((x-Date.UTC(y,0,1))/864e5+1)/7)).padStart(2,'0')};
+ // Developer mode on the public web page can hand out points, so it never writes to the League.
+ const webDev=()=>{try{const C=window.Capacitor;return !(C&&C.isNativePlatform&&C.isNativePlatform())&&localStorage.getItem('deen_dev_mode')==='1'}catch(_){return false}};
  const weekXp=()=>{try{rollWeek()}catch(_){}return Math.max(0,Math.round(Number(app()?.league?.xp)||0))};
  async function sync(force){
-  const me=read(LG,null);if(!me||!me.nick||!navigator.onLine)return false;
+  const me=read(LG,null);if(!me||!me.nick||!navigator.onLine||webDev())return false;
   if(!force&&Date.now()-lastSync<60000)return false;lastSync=Date.now();
   const c=await signedIn();if(!c)return false;
-  try{const {data,error}=await c.rpc('league_submit',{p_xp:weekXp(),p_nickname:me.nick,p_companion:pet()});if(error)return false;
+  try{const {data,error}=await c.rpc('league_submit',{p_xp:weekXp(),p_nickname:me.nick,p_companion:pet(),p_week:isoWeek()});if(error)return false;
    if(data&&data.nickname_ok===false){me.bad=true;write(LG,me)}else if(me.bad){delete me.bad;write(LG,me)}return true}catch(_){return false}
  }
  async function fetchBoards(){const c=await signedIn();if(!c)return false;
@@ -318,7 +325,8 @@
   const me=read(LG,null);
   if(!me||!me.nick){paintNick();return}
   if(!navigator.onLine){body('<p class="soc-load">'+esc(t.offline)+'</p>');return}
-  await sync(true);await fetchBoards();paintLeague();
+  await sync(true);if(read(LG,{}).bad){paintNick(t.badName);return}
+  await fetchBoards();paintLeague();
  }
  function paintNick(err){
   const t=T(),me=read(LG,{}),nm=me.nick||'';
@@ -330,7 +338,7 @@
   const t=T(),v=String(document.getElementById('socNick')?.value||'').trim().replace(/\s+/g,' ');
   if(v.length<2||v.length>20)return paintNick(t.badNick);
   write(LG,{nick:v});const ok=await sync(true);const me=read(LG,{});
-  if(me.bad){write(LG,{});return paintNick(t.badNick)}
+  if(me.bad){write(LG,{});return paintNick(t.badName)}
   if(!ok)return paintNick(t.offline);
   await fetchBoards();paintLeague();
  }
@@ -341,12 +349,27 @@
   signedIn().then(c=>c&&c.rpc('league_seen',{p_week:r.week})).catch(()=>{});r.seen=true;
   return '<div class="soc-res'+(r.new_tier>r.old_tier?' up':'')+'"><span class="soc-res-i">'+TIER_ICON[r.new_tier]+'</span><div><b>'+esc(msg)+'</b><span>'+esc(t.rank(r.rank,r.group_size))+'</span></div></div>';
  }
+ // Every other learner's row has a "…" button: report the name, hide the person; the founder can also remove someone.
+ const more=r=>r.me||!r.pid?'<i></i>':'<button type="button" class="soc-more" data-soc="who" data-p="'+esc(r.pid)+'" aria-label="'+esc(T().opts)+'">⋯</button>';
+ function paintWho(pid){
+  const t=T(),halkaTab=lgTab==='halka',r=((halkaTab?hboard:board)?.rows||[]).find(x=>x.pid===pid);if(!r)return paintLeague();
+  const b=(a,l,c)=>'<button type="button" class="soc-btn'+(c?' '+c:' alt')+'" data-soc="'+a+'" data-p="'+esc(pid)+'">'+esc(l)+'</button>';
+  body('<div class="soc-lg-in"><img class="soc-who" src="'+avatar(ANIMAL.tr[r.companion]?r.companion:'owl')+'" alt=""><h2>'+esc(r.hidden?t.anon:r.nickname)+'</h2>'+
+   (r.hidden?b('unhide',t.show):b('report',t.rep)+b('hide',t.hide))+(halkaTab&&hboard?.halka?.owner?b('kick',t.kick):'')+
+   '<button type="button" class="soc-link" data-soc="tab" data-t="'+lgTab+'">'+esc(t.back)+'</button></div>');
+ }
+ async function person(fn,args,thanks){
+  const c=await signedIn(),t=T();if(!c)return;let error=null;try{({error}=await c.rpc(fn,args||{}))}catch(e){error=e}
+  if(error){try{toast(t.offline)}catch(_){}return}
+  if(thanks){try{toast(t.repOk)}catch(_){}}
+  await fetchBoards();paintLeague();
+ }
  function paintLeague(){
   const t=T(),b=board||{rows:[],tier:0},rows=b.rows||[],n=rows.length,wl=weekLeft();
   const tabs='<div class="soc-tabs"><button type="button" class="'+(lgTab==='league'?'on':'')+'" data-soc="tab" data-t="league">🏆 '+esc(t.league)+'</button><button type="button" class="'+(lgTab==='halka'?'on':'')+'" data-soc="tab" data-t="halka">◎ '+esc(t.halka)+'</button></div>';
   if(lgTab==='halka')return paintHalka(tabs);
   const list=rows.map((r,i)=>{const k=i+1,zone=n>=2&&k<=5&&r.xp>0?' up':n>=10&&k>n-5?' down':'';
-   return '<li class="soc-li'+zone+(r.me?' me':'')+'"><span class="soc-rk">'+k+'</span><img src="'+avatar(ANIMAL.tr[r.companion]?r.companion:'owl')+'" alt=""><span class="soc-nm">'+esc(r.me?r.nickname+' ('+t.you+')':r.nickname)+'</span><span class="soc-xpv">'+r.xp+' XP</span></li>'+(k===5&&n>5?'<li class="soc-cut up">▲ '+esc(t.up)+'</li>':'')+(n>=10&&k===n-5?'<li class="soc-cut down">▼ '+esc(t.down)+'</li>':'')}).join('');
+   return '<li class="soc-li'+zone+(r.me?' me':'')+'"><span class="soc-rk">'+k+'</span><img src="'+avatar(ANIMAL.tr[r.companion]?r.companion:'owl')+'" alt=""><span class="soc-nm">'+esc(r.me?r.nickname+' ('+t.you+')':r.hidden?t.anon:r.nickname)+'</span><span class="soc-xpv">'+r.xp+' XP</span>'+more(r)+'</li>'+(k===5&&n>5?'<li class="soc-cut up">▲ '+esc(t.up)+'</li>':'')+(n>=10&&k===n-5?'<li class="soc-cut down">▼ '+esc(t.down)+'</li>':'')}).join('');
   body(tabs+lastResult()+'<div class="soc-lg-head"><div class="soc-tiers">'+t.tiers.map((x,i)=>'<span class="'+(i===b.tier?'on':i<b.tier?'past':'')+'" title="'+esc(x)+'">'+TIER_ICON[i]+'</span>').join('')+'</div>'+
    '<h2>'+esc(tierName(b.tier))+'</h2><p class="soc-muted">'+esc(wl>0?t.endsIn(wl):t.endsToday)+'</p></div>'+
    (n<=1?'<p class="soc-muted soc-alone">'+esc(t.alone)+'</p>':'')+'<ol class="soc-list">'+list+'</ol>'+
@@ -360,13 +383,13 @@
   const pct=Math.min(100,Math.round(h.total/h.goal*100)),done=h.total>=h.goal,claimed=read(HK,'')===h.week+':'+h.halka.code;
   body(tabs+'<div class="soc-hk"><h2>◎ '+esc(h.halka.name)+'</h2><p class="soc-muted">'+esc(t.week)+'</p><div class="soc-hbar'+(done?' done':'')+'"><i style="width:'+pct+'%"></i><span>'+esc(t.halkaGoal(h.total,h.goal))+'</span></div>'+
    (done?'<div class="soc-res up"><span class="soc-res-i">🎁</span><div><b>'+esc(t.halkaDone)+'</b></div>'+(claimed?'':'<button type="button" class="soc-mini" data-soc="hkclaim">'+esc(t.halkaClaim)+'</button>')+'</div>':'')+
-   '<ol class="soc-list">'+(h.rows||[]).map(r=>'<li class="soc-li'+(r.me?' me':'')+'"><img src="'+avatar(ANIMAL.tr[r.companion]?r.companion:'owl')+'" alt=""><span class="soc-nm">'+esc(r.nickname)+'</span><span class="soc-xpv">'+r.xp+' XP</span></li>').join('')+'</ol>'+
-   '<div class="soc-hk-code">'+esc(t.halkaCode)+': <b>'+esc(h.halka.code)+'</b></div><button type="button" class="soc-btn" data-soc="hkinvite">'+esc(t.halkaInvite)+'</button><button type="button" class="soc-link" data-soc="hkleave">'+esc(t.halkaLeave)+'</button></div>');
+   '<ol class="soc-list">'+(h.rows||[]).map(r=>'<li class="soc-li'+(r.me?' me':'')+'"><img src="'+avatar(ANIMAL.tr[r.companion]?r.companion:'owl')+'" alt=""><span class="soc-nm">'+esc(r.hidden?t.anon:r.nickname)+'</span><span class="soc-xpv">'+r.xp+' XP</span>'+more(r)+'</li>').join('')+'</ol>'+
+   '<div class="soc-hk-code">'+esc(t.halkaCode)+': <b>'+esc(h.halka.code)+'</b></div><button type="button" class="soc-btn" data-soc="hkinvite">'+esc(t.halkaInvite)+'</button><button type="button" class="soc-link" data-soc="hkleave">'+esc(t.halkaLeave)+'</button>'+(h.halka.owner?'':'<button type="button" class="soc-link" data-soc="hkreport">'+esc(t.repHk)+'</button>')+'</div>');
  }
  async function halka(fn,args){
   const c=await signedIn();if(!c)return;const t=T(),err=document.getElementById('socHkErr');
   const {error}=await c.rpc(fn,args||{});
-  if(error){const m=String(error.message||'');if(err)err.textContent=/not_found/.test(m)?t.notFound:/full/.test(m)?t.full:/bad_name/.test(m)?t.badNick:t.offline;return}
+  if(error){const m=String(error.message||'');if(err)err.textContent=/not_found/.test(m)?t.notFound:/full/.test(m)?t.full:/bad_name/.test(m)?t.badName:t.offline;return}
   await fetchBoards();paintLeague();
  }
 
@@ -401,6 +424,12 @@
   else if(a==='tab'){lgTab=b.dataset.t;paintLeague()}
   else if(a==='hknew')halka('halka_create',{p_name:document.getElementById('socHkName')?.value||''});
   else if(a==='hkjoin')halka('halka_join',{p_code:document.getElementById('socHkCode')?.value||''});
+  else if(a==='who')paintWho(b.dataset.p);
+  else if(a==='report')person('league_report',{p_pid:b.dataset.p},true);
+  else if(a==='hide')person('league_hide',{p_pid:b.dataset.p,p_on:true});
+  else if(a==='unhide')person('league_hide',{p_pid:b.dataset.p,p_on:false});
+  else if(a==='kick')person('halka_remove',{p_pid:b.dataset.p});
+  else if(a==='hkreport')person('halka_report',{},true);
   else if(a==='hkleave')halka('halka_leave');
   else if(a==='hkinvite'){const c=hboard?.halka?.code;if(c)share(T().halkaShare(c)+'\n'+SITE)}
   else if(a==='hkclaim'){const h=hboard,st=app();if(!h||!st)return;const k=h.week+':'+h.halka.code;if(read(HK,'')===k)return;write(HK,k);st.currency=(Number(st.currency)||0)+30;save();haptic('success');sound('reward');paintLeague()}

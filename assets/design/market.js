@@ -77,15 +77,15 @@
    guideTx:{common:'Facile à trouver.',rare:'Plus rare.',epic:'Difficile à trouver, pièces spéciales.',legendary:'Le plus rare et le plus précieux.'},
    honest:'Les Éclats se gagnent uniquement en apprenant et ne sont jamais vendus contre de l’argent. Les chances des coffres sont affichées.',
    balance:'Tes Éclats',close:'Fermer',buy:'Acheter',discount:'PROMO',animal:{lion:'Lion',cat:'Chat',wolf:'Loup',owl:'Hibou',turtle:'Tortue',eagle:'Aigle'}},
-  ar:{guaranteeL:r=>'قطعة '+({rare:'نادرة',epic:'ملحمية',legendary:'أسطورية'}[r])+' واحدة على الأقل مضمونة',earnL:n=>'+'+n+' لمعة',earnWhy:'أنهيت الدرس',earnPerfect:'بلا أخطاء!',earnCap:'جمعت كل لمعات الدروس لهذا اليوم.',open:'افتح',need:'لا تكفي اللمعات',newL:'جديد!',dupe:n=>'لديك بالفعل · +'+n+' لمعة',left:n=>'باقٍ '+n,spName:'لمعات',done:'تم',got:'مكافآتك',wardrobeSoon:'أُضيفت الملابس إلى غرفة الحيوانات؛ يمكنك ارتداؤها عند افتتاحها.',wardrobeAdded:'أُضيفت الملابس إلى خزانتك.',newAnimal:'رفيق جديد!',animalChance:'فرصة الرفيق',giftDone:'أخذت هدية اليوم. عد غدًا!',tomorrow:'غدًا',tapNext:'اضغط للمتابعة',tab:'المتجر',title:'المتجر',deals:'هدية اليوم',refresh:'يتجدد بعد',chests:'الصناديق',animals:'الرفاق',outfits:'الملابس',guide:'الندرة',
+  ar:{guaranteeL:r=>'قطعة '+({rare:'نادرة',epic:'ملحمية',legendary:'أسطورية'}[r])+' واحدة على الأقل مضمونة',earnL:n=>'+'+n+' بريق',earnWhy:'أنهيت الدرس',earnPerfect:'بلا أخطاء!',earnCap:'جمعت كل بريق الدروس لهذا اليوم.',open:'افتح',need:'لا يكفي البريق',newL:'جديد!',dupe:n=>'لديك بالفعل · +'+n+' بريق',left:n=>'باقٍ '+n,spName:'بريق',done:'تم',got:'مكافآتك',wardrobeSoon:'أُضيفت الملابس إلى غرفة الحيوانات؛ يمكنك ارتداؤها عند افتتاحها.',wardrobeAdded:'أُضيفت الملابس إلى خزانتك.',newAnimal:'رفيق جديد!',animalChance:'فرصة الرفيق',giftDone:'أخذت هدية اليوم. عد غدًا!',tomorrow:'غدًا',tapNext:'اضغط للمتابعة',tab:'المتجر',title:'المتجر',deals:'هدية اليوم',refresh:'يتجدد بعد',chests:'الصناديق',animals:'الرفاق',outfits:'الملابس',guide:'الندرة',
    free:'مجاني',gift:'هدية اليوم',chest:r=>'صندوق '+({common:'عادي',rare:'نادر',epic:'ملحمي',legendary:'أسطوري'}[r]),
    rar:{common:'عادي',rare:'نادر',epic:'ملحمي',legendary:'أسطوري'},items:n=>n+' قطع',fromChest:'من الصناديق',soon:'قريبًا',
-   soonToast:'المتجر يفتح قريبًا جدًا. واصل جمع اللمعات!',owned:'لديك',
-   animalsNote:'يُفتح الرفاق مع ارتفاع المستوى، وقد يخرجون أبكر من الصناديق النادرة وما فوقها.',lvl:n=>'المستوى '+n,chances:'احتمال الندرة لكل قطعة',inside:'أولًا لمعات ثم ملابس؛ ومن الصناديق النادرة فأعلى قد يخرج رفيق أيضًا.',
+   soonToast:'المتجر يفتح قريبًا جدًا. واصل جمع البريق!',owned:'لديك',
+   animalsNote:'يُفتح الرفاق مع ارتفاع المستوى، وقد يخرجون أبكر من الصناديق النادرة وما فوقها.',lvl:n=>'المستوى '+n,chances:'احتمال الندرة لكل قطعة',inside:'أولًا بريق ثم ملابس؛ ومن الصناديق النادرة فأعلى قد يخرج رفيق أيضًا.',
    outfitFor:'لمن؟',outfitDesc:'ملابس يرتديها رفيقك.',animalDesc:'رفيق جديد.',giftDesc:'هدية صغيرة كل يوم.',
    guideTx:{common:'سهل الإيجاد.',rare:'يظهر أقل.',epic:'صعب الإيجاد، قطع مميزة.',legendary:'الأندر والأثمن.'},
-   honest:'تُكسب اللمعات بالتعلّم فقط ولا تُباع بمال حقيقي. احتمالات الصناديق معروضة بوضوح.',
-   balance:'لمعاتك',close:'إغلاق',buy:'شراء',discount:'خصم',animal:{lion:'أسد',cat:'قطة',wolf:'ذئب',owl:'بومة',turtle:'سلحفاة',eagle:'نسر'}}
+   honest:'يُكسب البريق بالتعلّم فقط ولا يُباع بمال حقيقي. احتمالات الصناديق معروضة بوضوح.',
+   balance:'بريقك',close:'إغلاق',buy:'شراء',discount:'خصم',animal:{lion:'أسد',cat:'قطة',wolf:'ذئب',owl:'بومة',turtle:'سلحفاة',eagle:'نسر'}}
  };
  const t=()=>T[lang()];
  const pct=n=>{const l=lang(),v=new Intl.NumberFormat(l==='ar'?'ar-u-nu-latn':l,{maximumFractionDigits:1}).format(n);return l==='tr'?'%'+v:v+'%'};
@@ -435,13 +435,13 @@
    ownedAll:'Tu as tout ce qui est en vitrine. Du nouveau arrive la semaine prochaine.',bought:'Ajouté à ta garde-robe.',wear:'Ouvrir la garde-robe',
    earn:'À gagner en apprenant',earnNote:'Jamais en vente : ils se gagnent en apprenant.',earned:'Gagné',got:'Possédé',
    freezeGo:'Protection de série prête.',energyGo:'Énergie rechargée.',need:'Il te manque quelques Éclats. Termine des leçons pour en gagner.',lockedHow:'Comment le gagner'},
-  ar:{boosts:'المعزِّزات',boostsNote:'أنفق لمعاتك على ما يساعدك على التعلّم.',freeze:'حماية السلسلة',freezeD:'لن ينقطع تتابعك إذا فاتك يوم. يمكنك الاحتفاظ باثنتين.',freezeMax:'الحد 2',freezeHave:n=>'لديك '+n,
+  ar:{boosts:'المعزِّزات',boostsNote:'أنفق بريقك على ما يساعدك على التعلّم.',freeze:'حماية السلسلة',freezeD:'لن ينقطع تتابعك إذا فاتك يوم. يمكنك الاحتفاظ باثنتين.',freezeMax:'الحد 2',freezeHave:n=>'لديك '+n,
    energy:'ملء الطاقة',energyD:'تمتلئ طاقتك إلى 30 فورًا لتواصل التعلّم.',energyFull:'الطاقة ممتلئة',energyPrem:'بريميوم: بلا حدود',
    xp:'نقاط خبرة مضاعفة',xpD:'ضعف نقاط الخبرة من الدروس لمدة '+XP_MIN+' دقيقة.',xpOn:m=>'مفعّل · '+m+' د',xpGo:'تم تفعيل المضاعفة! ضعف النقاط لمدة '+XP_MIN+' دقيقة.',
    showcase:'واجهة الأسبوع',showcaseNote:'3 قطع جديدة كل أسبوع بخصم '+SHOW_OFF+'٪.',left:(d,h)=>(d?d+' ي ':'')+h+' س',bg:'خلفية',fr:'إطار',ac:'شارة',
    ownedAll:'لديك كل ما في الواجهة. قطع جديدة الأسبوع القادم.',bought:'أُضيف إلى خزانتك.',wear:'افتح الخزانة',
    earn:'اكسبها بالتعلّم',earnNote:'هذه لا تُباع؛ تُكسب بالتعلّم فقط.',earned:'مكتسبة',got:'لديك',
-   freezeGo:'حماية السلسلة جاهزة.',energyGo:'امتلأت طاقتك.',need:'تحتاج إلى بعض اللمعات. أنهِ دروسًا لتكسبها.',lockedHow:'كيف تُكسب'}
+   freezeGo:'حماية السلسلة جاهزة.',energyGo:'امتلأت طاقتك.',need:'تحتاج إلى بعض البريق. أنهِ دروسًا لتكسبه.',lockedHow:'كيف تُكسب'}
  };
  const x=()=>X[lang()]||X.tr;
  const SHIELD='<svg viewBox="0 0 48 48" aria-hidden="true"><defs><linearGradient id="mkSh" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#bfe8ff"/><stop offset="1" stop-color="#4aa3e8"/></linearGradient></defs><path d="M24 4l16 6v12c0 11-7 19-16 22C15 41 8 33 8 22V10z" fill="url(#mkSh)" stroke="#1d5f9c" stroke-width="2" stroke-linejoin="round"/><path d="M24 14v20M15.5 19l17 10M32.5 19l-17 10" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/><circle cx="24" cy="24" r="2.6" fill="#fff"/></svg>';
@@ -607,13 +607,13 @@
    slots:'Emplacements de coffre',slotLeft:n=>'Encore '+n+(n===1?' leçon':' leçons'),slotOpen:'OUVRIR !',slotEmpty:'Rempli par les quêtes',slotFull:'Emplacements pleins ; ce coffre est donné en Éclats.',slotAdded:'Ajouté à tes emplacements.',
    prem:'Rayon Premium',premChest:'Coffre épique du mois',premOff:'−10 % de plus en vitrine',premFrame:'Cadre Premium',premGo:'Passer à Premium',premSoon:'Premium bientôt',premTaken:'Coffre du mois déjà pris',
    rwSp:n=>'+'+n+' Éclats',rwFreeze:'Protection de série',rwXp:n=>n+' min d’XP double',rwChest:r=>'Coffre '+({common:'commun',rare:'rare',epic:'épique',legendary:'légendaire'}[r])},
-  ar:{pack:'حزمة الأسبوع',packD:'صندوق نادر وحماية سلسلة و'+PACK_XP_MIN+' دقيقة نقاط مضاعفة',packVal:n=>'بقيمة '+n+' لمعة',packOnce:'مرة في الأسبوع',packGot:'حصلت على حزمة هذا الأسبوع',packGo:'فُتحت الحزمة!',
-   earnT:'مكاسب اليوم',earnLeft:n=>n>0?'يمكنك كسب '+n+' لمعة أخرى':'جمعت كل لمعات دروس اليوم',noSp:'لمعاتك لا تكفي. أنهِ درسًا لتكسب.',goLesson:'إلى الدرس',
+  ar:{pack:'حزمة الأسبوع',packD:'صندوق نادر وحماية سلسلة و'+PACK_XP_MIN+' دقيقة نقاط مضاعفة',packVal:n=>'بقيمة '+n+' بريق',packOnce:'مرة في الأسبوع',packGot:'حصلت على حزمة هذا الأسبوع',packGo:'فُتحت الحزمة!',
+   earnT:'مكاسب اليوم',earnLeft:n=>n>0?'يمكنك كسب '+n+' بريقًا إضافيًا':'جمعت كل بريق دروس اليوم',noSp:'بريقك لا يكفي. أنهِ درسًا لتكسب.',goLesson:'إلى الدرس',
    quests:'مهام اليوم',q:{l1:'أنهِ درسًا واحدًا',pf:'أنهِ درسًا بلا أخطاء',l3:'أنهِ 3 دروس'},claim:'خذ',claimed:'أُخذت',
    cal:'تقويم 7 أيام',calDay:n=>'اليوم '+n,calToday:'مكافأة اليوم جاهزة',calDone:'عُد غدًا',calNote:'إذا فاتك يوم لا يبدأ التقويم من جديد.',
-   slots:'خانات الصناديق',slotLeft:n=>'بقي '+n+' درس',slotOpen:'افتح!',slotEmpty:'تمتلئ بالمهام',slotFull:'الخانات ممتلئة؛ أُعطي الصندوق لمعات.',slotAdded:'أُضيف إلى خاناتك.',
+   slots:'خانات الصناديق',slotLeft:n=>'بقي '+n+' درس',slotOpen:'افتح!',slotEmpty:'تمتلئ بالمهام',slotFull:'الخانات ممتلئة؛ أُعطي الصندوق بريقًا.',slotAdded:'أُضيف إلى خاناتك.',
    prem:'رف بريميوم',premChest:'صندوق ملحمي شهري',premOff:'خصم إضافي 10٪ في الواجهة',premFrame:'إطار بريميوم',premGo:'اشترك في بريميوم',premSoon:'بريميوم قريبًا',premTaken:'أخذت صندوق هذا الشهر',
-   rwSp:n=>'+'+n+' لمعة',rwFreeze:'حماية السلسلة',rwXp:n=>n+' دقيقة نقاط مضاعفة',rwChest:r=>'صندوق '+({common:'عادي',rare:'نادر',epic:'ملحمي',legendary:'أسطوري'}[r])}
+   rwSp:n=>'+'+n+' بريق',rwFreeze:'حماية السلسلة',rwXp:n=>n+' دقيقة نقاط مضاعفة',rwChest:r=>'صندوق '+({common:'عادي',rare:'نادر',epic:'ملحمي',legendary:'أسطوري'}[r])}
  };
  const y=()=>Y[lang()]||Y.tr;
  const chestOf=r=>CHESTS.find(c=>c.r===r)||CHESTS[0];

@@ -87,7 +87,7 @@
      f.prepend(energy);
    }
    const value=state?.premium?'∞':Math.max(0,Number(state?.energy)||0);
-   energy.innerHTML='<i>♥</i><span>'+value+'</span>';
+   energy.innerHTML='<i>⚡</i><span>'+value+'</span>';
  }
 
  function decorateMatch(q){

@@ -1,3 +1,4 @@
+#resultView.v624-premium-result .result-grid{gap:8px;margin-top:4px}#resultView.v624-premium-result .result-grid>div{border-radius:15px;border:1px solid #294951;background:linear-gradient(180deg,#0b2932,#092129);padding:11px 6px}#resultView.v624-premium-result .result-grid strong{font-size:16px;color:#eef8f5}#resultView.v624-premium-result .result-grid span{font-size:8px;letter-spacing:.75px;color:#829da2}.v624-next-card{margin:12px 0 2px;padding:13px;border-radius:18px;border:1px solid rgba(114,226,209,.18);background:radial-gradient(circle at 86% 15%,rgba(94,231,211,.09),transparent 26%),linear-gradient(180deg,#0c2a33,#092129)}.v624-next-card.gold{border-color:rgba(240,213,132,.25);background:radial-gradient(circle at 86% 15%,rgba(240,213,132,.10),transparent 26%),linear-gradient(180deg,#2b2718,#0b2229)}.v624-next-kicker{font-size:9px;letter-spacing:.85px;color:#82a5aa;margin-bottom:4px}.v624-next-title{font-size:13px;color:#f0f8f6;font-weight:850}.v624-next-copy{font-size:10px;color:#9eb3b7;line-height:1.42;margin-top:4px}.v624-progress-line{height:8px;border-radius:999px;background:#17323a;border:1px solid #2b4b54;overflow:hidden;margin-top:9px}.v624-progress-line i{display:block;height:100%;border-radius:inherit;background:linear-gradient(90deg,#44dcc5,#9df1df);width:0}.v624-next-card.gold .v624-progress-line i{background:linear-gradient(90deg,#c99c3f,#f3db96)}#resultContinueBtn.v624-main-cta{margin-top:12px;background:linear-gradient(180deg,#47eed1,#1ec1ac);box-shadow:0 5px 0 #0d7f72;color:#032126;font-weight:950;letter-spacing:.35px}.v624-secondary-result{margin-top:8px;width:100%;height:40px;border-radius:13px;border:1px solid #2e4d55;background:#0b2831;color:#9db7ba;font-size:10px;font-weight:800;letter-spacing:.35px}
 </style>
 <script id="deen-v624-energy-result-script">
 (function(){
@@ -439,44 +440,3 @@
     let w=0;
     if(state.mistakes?.includes(q.id))w+=3;
     const r=state.reviewSchedule?.[q.id];
-    if(r){
-      w+=Math.min(2,Number(r.wrongCount||0)*.6);
-      if(dueReview(q))w+=1.4;
-      const recent=Array.isArray(r.recent)?r.recent:[];
-      if(recent.length&&recent.slice(-3).some(x=>!x))w+=1;
-    }
-    return w;
-  }
-  function score(q,p,seen,conceptUsed){
-    let s=Math.random()*.18;
-    const ti=p.types.indexOf(q.activity_type);
-    if(ti>=0)s+=5-(ti*.28);
-    if(p.cog.includes(q.cognitive_level))s+=2.1;
-    const di=p.dif.indexOf(q.difficulty);
-    if(di>=0)s+=1.55-(di*.18);
-    if(!seen.has(q.id))s+=2.25; else s-=1.7;
-    if(q.concept_id&&!conceptUsed.has(q.concept_id))s+=1.35;
-    if(p.adaptive)s+=weakness(q)*1.25;
-    else if(weakness(q)>0)s+=.55;
-    return s;
-  }
-  function difficultyRank(q){
-    const d={easy:0,medium:1,hard:2}[q.difficulty]??1;
-    const c={recognition:0,recall:1,application:2}[q.cognitive_level]??1;
-    return d*2+c;
-  }
-  function orderQuestions(items,p){
-    const copy=[...items];
-    if(p.key==='error') return copy.sort((a,b)=>{
-      const ax=a.activity_type==='error_spotting'?0:a.activity_type==='scenario'?1:2;
-      const bx=b.activity_type==='error_spotting'?0:b.activity_type==='scenario'?1:2;
-      return ax-bx||difficultyRank(a)-difficultyRank(b);
-    });
-    if(p.challenge||p.key==='mastery_rehearsal'||p.key==='mixed_apply'){
-      // Accessible opening, harder ending.
-      return copy.sort((a,b)=>difficultyRank(a)-difficultyRank(b));
-    }
-    if(p.key==='active_recall'||p.key==='retrieve'||p.key==='listen_retrieve'){
-      return copy.sort((a,b)=>{
-        const ar=a.cognitive_level==='recall'?0:1,br=b.cognitive_level==='recall'?0:1;
-        return ar-br||difficultyRank(a)-difficultyRank(b);

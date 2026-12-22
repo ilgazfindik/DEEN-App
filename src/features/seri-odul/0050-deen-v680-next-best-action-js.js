@@ -39,7 +39,12 @@
   function homeHtml(){
     const j=journey(),e=econ(),d=decide('home'),q=safe(e.quests),w=safe(e.weeklyChest),ss=jsteps(),complete=!!j.complete;
     const badge=d.kind.includes('chest')?'HAZIR':complete?'TAMAM':`${Number(j.done)||0}/${Number(j.total)||0}`;
-    return `<section class="lp-return v680-nba ${complete?'complete':''}"><div class="v680-top"><div><span class="v680-kicker">ŞİMDİKİ EN İYİ ADIM</span></div><div class="v680-badge">${esc680(badge)}</div></div><h1>${esc680(d.title)}</h1><p>${esc680(d.detail)}</p><div class="v680-why"><i></i><b>Neden şimdi?</b><span>${esc680(d.reason)}</span></div>${ss.length?`<div class="v680-steps" style="--v680-count:${Math.max(1,ss.length)}">${stepMarkup()}</div>`:''}<button class="v680-main ${d.gold?'gold':''}" id="v680HomeAction">${esc680(d.label)}</button><div class="v680-meta"><div><b>${Number(q.done)||0}/3</b><small>GÖREV MÜHRÜ</small></div><div><b>${Math.min(Number(w.days)||0,5)}/5</b><small>HAFTALIK RİTİM</small></div><div><b>${Number(j.due)||0}</b><small>VADESİ GELEN</small></div></div></section>`;
+    const lg=window.DEEN_APP_LOCALE?.get?.()||'tr';
+    // Somebody who has not finished a lesson yet is starting, not continuing.
+    const fresh=!(Number(state.xp)>0)&&!(state.completed||[]).length;
+    const kicker=lg==='tr'?'SIRADAKİ ADIM':'ŞİMDİKİ EN İYİ ADIM';
+    if(fresh&&d.kind!=='final')d.title={tr:'İlk dersine başla.',en:'Start your first lesson.',de:'Starte deine erste Lektion.',fr:'Commence ta première leçon.',ar:'ابدأ درسك الأول.'}[lg]||d.title;
+    return `<section class="lp-return v680-nba ${complete?'complete':''}"><div class="v680-top"><div><span class="v680-kicker">${kicker}</span></div><div class="v680-badge">${esc680(badge)}</div></div><h1>${esc680(d.title)}</h1><p>${esc680(d.detail)}</p><div class="v680-why"><i></i><b>Neden şimdi?</b><span>${esc680(d.reason)}</span></div>${ss.length?`<div class="v680-steps" style="--v680-count:${Math.max(1,ss.length)}">${stepMarkup()}</div>`:''}<button class="v680-main ${d.gold?'gold':''}" id="v680HomeAction">${esc680(d.label)}</button><div class="v680-meta"><div><b>${Number(q.done)||0}/3</b><small>GÖREV MÜHRÜ</small></div><div><b>${Math.min(Number(w.days)||0,5)}/5</b><small>HAFTALIK RİTİM</small></div><div><b>${Number(j.due)||0}</b><small>VADESİ GELEN</small></div></div></section>`;
   }
   window.__DEEN_FINAL_HOME_READY__=true;
 function renderHome(){
@@ -67,14 +72,14 @@ function renderHome(){
   }
   function resultDecision(){return decide('result')}
   function decorateResult(){
-    const rv=document.getElementById('resultView');if(!rv?.classList.contains('show'))return;const total=Number(session?.questions?.length)||0,pct=total?Math.round((Number(session?.correct)||0)/total*100):0;const macro=!!session?.macroStage,review=!!session?.review,final=!!session?.final;const threshold=final?80:macro?50:0,passed=pct>=threshold;const host=document.getElementById('v5ResultExtra')||rv;rv.querySelectorAll('.v55-next-card,.v624-next-card,.v680-result-next').forEach(x=>x.remove());const btn=document.getElementById('resultContinueBtn');if(!btn)return;
+    const rv=document.getElementById('resultView');if(!rv?.classList.contains('show'))return;const total=Number(session?.questions?.length)||0,pct=total?Math.round((Number(session?.correct)||0)/total*100):0;const macro=!!session?.macroStage,review=!!session?.review,final=!!session?.final;const threshold=final?80:macro?50:0,passed=pct>=threshold;const host=document.getElementById('v5ResultExtra')||rv;rv.querySelectorAll('.v55-next-card,.v624-next-card,.v680-result-next').forEach(x=>x.remove());const btn=document.getElementById('resultContinueBtn');if(!btn)return;delete btn.dataset.dsNext;
     const completedMacro=macro&&(()=>{try{const m=window.DEEN_FIVE_STAGE?.meta?.(session.macroId);return Number(m?.completedLessons)>=Number(session.lessonTotal||999)}catch(e){return false}})();
     const keepMilestone=final||completedMacro;
     let d=resultDecision(),title=d.title,detail=d.detail,retry=!passed&&threshold>0;
     if(retry){title='Önce bu adımı sağlamlaştır.';detail=`Geçiş için %${threshold} gerekiyor. Aynı atanmış soru seti korunacak; yeni first-pass içerik tüketilmeyecek.`;d={kind:'retry',source:'lesson',label:macro?'MİNİ DERSİ TEKRARLA':btn.textContent,reason:'Geçiş eşiği henüz tamamlanmadı',gold:false};}
     else if(keepMilestone){const unitFinished=macro&&Number(session?.macroDef?.index)===4;title=final?'Ustalık sonucu hazır.':unitFinished?'Ünite tamamlandı. Büyük ödül akışı hazır.':'Aşama tamamlandı. Yeni düğüm açıldı.';detail=final?'Final sonucunu kapat; ilerleme ve ustalık akışı ardından güncellenecek.':unitFinished?'Önce ünite tamamlama akışını kapat; günlük plan yeni duruma göre yeniden hesaplanacak.':'Önce yeni aşamayı aç; günlük plan ardından yeni ilerleme durumuna göre yeniden hesaplanacak.';d={kind:'milestone',source:'progression',label:btn.textContent,reason:'Progression milestone önce tamamlanır',gold:true};}
     const box=document.createElement('div');box.className=`v680-result-next ${d.gold?'gold':''} ${retry?'retry':''}`;box.innerHTML=`<div class="head"><span>SIRADAKİ EN İYİ ADIM</span><b>${retry?'TEKRAR':d.source==='progression'?'İLERLEME':d.source==='reward'?'ÖDÜL':d.optional?'İSTEĞE BAĞLI':'GÜNLÜK PLAN'}</b></div><strong>${esc680(title)}</strong><p>${esc680(detail)}</p>`;btn.before(box);btn.classList.add('v680-next-cta');
-    if(!retry&&!keepMilestone){btn.textContent=d.label;btn.onclick=()=>{finishTelemetry({pct,passed:true},d);execute(d,{closeLessonFirst:true})};}
+    if(!retry&&!keepMilestone){btn.dataset.dsNext='1';btn.textContent=d.label;btn.onclick=()=>{finishTelemetry({pct,passed:true},d);execute(d,{closeLessonFirst:true})};}
     else if(retry){const old=btn.onclick;btn.onclick=()=>{finishTelemetry({pct,passed:false},d);return old?.call(btn)};}
     else{const old=btn.onclick;btn.onclick=()=>{finishTelemetry({pct,passed:true,milestone:true},d);return old?.call(btn)};}
   }

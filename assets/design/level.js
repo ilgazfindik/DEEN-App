@@ -29,7 +29,7 @@
    animal:a=>({lion:'Lion',cat:'Chat',wolf:'Loup',owl:'Hibou',turtle:'Tortue',eagle:'Aigle'}[a])+' débloqué',frame:'Cadre Nur',close:'Fermer'},
   ar:{level:'المستوى',lv:n=>'المستوى '+n,toNext:(n,x)=>x+' نقطة للمستوى '+n,path:'طريق المستويات',how:'كيف تكسب النقاط؟',
    ways:['أنهِ درسًا: 10–20 نقطة','بلا أخطاء: نقاط إضافية','المراجعة: 5–10 نقاط','حقق هدفك اليومي: نقاط إضافية'],note:'النقاط تقيس التعلّم فقط. لا تُحتسب العبادات بالنقاط.',
-   up:'ارتقيت مستوى',cont:'متابعة',next:(n,r)=>'المستوى '+n+': '+r,now:'الآن',got:'أُخذت',sp:n=>'+'+n+' لمعة',chest:r=>'صندوق '+({rare:'نادر',epic:'ملحمي'}[r]),
+   up:'ارتقيت مستوى',cont:'متابعة',next:(n,r)=>'المستوى '+n+': '+r,now:'الآن',got:'أُخذت',sp:n=>'+'+n+' بريق',chest:r=>'صندوق '+({rare:'نادر',epic:'ملحمي'}[r]),
    animal:a=>({lion:'الأسد',cat:'القطة',wolf:'الذئب',owl:'البومة',turtle:'السلحفاة',eagle:'النسر'}[a])+' متاح',frame:'إطار النور',close:'إغلاق'}
  };
  const t=()=>T[lang()];
@@ -43,6 +43,8 @@
   if(n%5===0)out.push({k:'chest',r:'epic'});else if(n%2===0)out.push({k:'chest',r:'rare'});else out.push({k:'sp',n:ODD_SP});
   return out;
  }
+ // On the level path a reward that is still ahead reads "unlocks", not "unlocked".
+ const ahead=s=>s.replace(' açıldı',' açılır').replace(' unlocked',' unlocks').replace(' freigeschaltet',' wird frei').replace(' débloqué',' se débloque');
  const label=rw=>{const L=t();return rw.k==='sp'?L.sp(rw.n):rw.k==='chest'?L.chest(rw.r):rw.k==='animal'?L.animal(rw.a):L.frame};
  const GEM='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l7.5 6-7.5 13-7.5-13z" fill="#ffd978"/><path d="M12 2.5l7.5 6H4.5z" fill="#fff1bf"/><path d="M12 21.5l-3-13h6z" fill="#f1b844"/><path d="M12 2.5l7.5 6-7.5 13-7.5-13z" fill="none" stroke="#a8711c" stroke-width="1.2" stroke-linejoin="round"/></svg>';
  const artOf=rw=>rw.k==='sp'?GEM:rw.k==='chest'?'<img src="assets/design/market/chest-'+rw.r+'.webp" alt="">':rw.k==='animal'?'<img src="assets/companions/'+rw.a+'/'+rw.a+'_avatar.png" alt="">':'<span class="lv-frame"></span>';
@@ -87,7 +89,7 @@
    '<div class="lv-head"><span class="lv-big">'+bigRing(l.n,into/l.span)+'</span><div><b>'+esc(L.lv(l.n))+'</b><span>'+into+' / '+l.span+' XP</span><small>'+esc(L.toNext(l.n+1,l.left))+'</small></div></div>'+
    '<i class="lv-bar"><em style="width:'+Math.round(100*into/l.span)+'%"></em></i><h3>'+esc(L.path)+'</h3><ol class="lv-road">'+road.map(n=>{
     const cls=n<l.n?'done':n===l.n?'now':n===l.n+1?'next':'';const rw=rewards(n);
-    return '<li class="'+cls+'"><span class="lv-node">'+(n<=l.n?'✓':n)+'</span><span class="lv-rw">'+rw.map(r=>'<span class="lv-chip">'+artOf(r)+'<em>'+esc(label(r))+'</em></span>').join('')+'</span><span class="lv-st">'+esc(n<l.n?L.got:n===l.n?L.now:L.lv(n))+'</span></li>'}).join('')+'</ol>'+
+    return '<li class="'+cls+'"><span class="lv-node">'+(n<=l.n?'✓':n)+'</span><span class="lv-rw">'+rw.map(r=>'<span class="lv-chip">'+artOf(r)+'<em>'+esc(n>l.n?ahead(label(r)):label(r))+'</em></span>').join('')+'</span><span class="lv-st">'+esc(n<l.n?L.got:n===l.n?L.now:L.lv(n))+'</span></li>'}).join('')+'</ol>'+
    '<h3>'+esc(L.how)+'</h3><ul class="lv-ways">'+L.ways.map(w=>'<li>'+esc(w)+'</li>').join('')+'</ul><p class="lv-note">'+esc(L.note)+'</p></div>';
   (document.getElementById('phone')||document.body).append(s);sheetEl=s;
   requestAnimationFrame(()=>requestAnimationFrame(()=>s.classList.add('in')));

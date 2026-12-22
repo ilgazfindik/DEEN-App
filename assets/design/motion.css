@@ -464,7 +464,7 @@ html body :is(.dsp-avatar-slot img,.dsr-empty-art img,#lesson .deen-character-qu
 @keyframes dsTap3{0%,100%{transform:none}10%{transform:translateX(-7px) rotate(-6deg)}20%{transform:translateX(7px) rotate(6deg)}30%{transform:translateX(-7px) rotate(-6deg)}40%{transform:translateX(7px) rotate(6deg)}50%{transform:translateX(-5px) rotate(-4deg)}60%{transform:translateX(5px) rotate(4deg) scale(1.05,.95)}}
 @keyframes dsClosedAway{0%{transform:scale(1);opacity:1}60%{transform:scale(1.12,.82);opacity:1}100%{transform:scale(1.2,.7);opacity:0}}
 @keyframes dsOpenUp{0%{transform:translateY(16px) scale(.72);opacity:0}55%{transform:translateY(-10px) scale(1.12);opacity:1}78%{transform:scale(.96)}100%{transform:none;opacity:1}}
-@keyframes dsBurst{0%{transform:translate(-50%,-50%) scale(.2);opacity:0}30%{opacity:1}100%{transform:translate(-50%,-50%) scale(1.8);opacity:0}}
+@keyframes dsBurstRing{0%{transform:translate(-50%,-50%) scale(.2);opacity:0}30%{opacity:1}100%{transform:translate(-50%,-50%) scale(1.8);opacity:0}}
 @keyframes dsSparkFly{0%{transform:translate(-50%,-50%) translate(0,0) scale(.4);opacity:0}20%{opacity:1}100%{transform:translate(-50%,-50%) translate(var(--dx),var(--dy)) scale(1);opacity:0}}
 @keyframes dsPip{0%{transform:scale(.5)}60%{transform:scale(1.35)}100%{transform:none}}
 html body dialog.v670-reward .v670-chest-stage{height:224px}
@@ -484,7 +484,7 @@ html body dialog.v670-reward .v670-card.opened.claimed .v670-chest.ds-art{animat
 html body dialog.v670-reward .v670-chest.ds-art.ds-tap1{animation:dsTap1 calc(420ms*var(--ds-m-s)) ease-in-out!important}
 html body dialog.v670-reward .v670-chest.ds-art.ds-tap2{animation:dsTap2 calc(520ms*var(--ds-m-s)) var(--ds-spring)!important}
 html body dialog.v670-reward .ds-chest-burst{position:absolute;left:50%;top:52%;width:260px;height:260px;border-radius:50%;pointer-events:none;opacity:0;background:radial-gradient(circle,rgba(255,236,170,.95),rgba(255,196,80,.45) 35%,transparent 68%)}
-html body dialog.v670-reward .v670-card.opened:not(.claimed) .ds-chest-burst{animation:dsBurst calc(760ms*var(--ds-m-s)) var(--ds-out) calc(420ms*var(--ds-m-s)) both}
+html body dialog.v670-reward .v670-card.opened:not(.claimed) .ds-chest-burst{animation:dsBurstRing calc(760ms*var(--ds-m-s)) var(--ds-out) calc(420ms*var(--ds-m-s)) both}
 html body dialog.v670-reward .ds-chest-spark{position:absolute;left:50%;top:50%;width:10px;height:10px;pointer-events:none;opacity:0;background:#ffe39a;clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%)}
 html body dialog.v670-reward .ds-chest-spark.mint{background:#7ff0d6}
 html body dialog.v670-reward .v670-card.opened:not(.claimed) .ds-chest-spark{animation:dsSparkFly calc(900ms*var(--ds-m-s)) var(--ds-out) calc(var(--d,460ms)*var(--ds-m-s)) both}
@@ -514,7 +514,7 @@ html body dialog.v623-ceremony .v623-card.v623-opened .v623-chest.ds-art{animati
 html body dialog.v623-ceremony .v623-card.v623-opened .ds-chest-img.closed{animation:dsClosedAway calc(300ms*var(--ds-m-s)) var(--ds-in) calc(240ms*var(--ds-m-s)) both}
 html body dialog.v623-ceremony .v623-card.v623-opened .ds-chest-img.open{animation:dsOpenUp calc(620ms*var(--ds-m-s)) var(--ds-spring) calc(420ms*var(--ds-m-s)) both}
 html body dialog.v623-ceremony .ds-chest-burst{position:absolute;left:50%;top:52%;width:270px;height:270px;border-radius:50%;pointer-events:none;opacity:0;background:radial-gradient(circle,rgba(255,236,170,.95),rgba(255,196,80,.45) 35%,transparent 68%)}
-html body dialog.v623-ceremony .v623-card.v623-opened .ds-chest-burst{animation:dsBurst calc(760ms*var(--ds-m-s)) var(--ds-out) calc(420ms*var(--ds-m-s)) both}
+html body dialog.v623-ceremony .v623-card.v623-opened .ds-chest-burst{animation:dsBurstRing calc(760ms*var(--ds-m-s)) var(--ds-out) calc(420ms*var(--ds-m-s)) both}
 html body dialog.v623-ceremony .ds-chest-spark{position:absolute;left:50%;top:50%;width:10px;height:10px;pointer-events:none;opacity:0;background:#ffe39a;clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%)}
 html body dialog.v623-ceremony .ds-chest-spark.mint{background:#7ff0d6}
 html body dialog.v623-ceremony .v623-card.v623-opened .ds-chest-spark{animation:dsSparkFly calc(900ms*var(--ds-m-s)) var(--ds-out) calc(var(--d,460ms)*var(--ds-m-s)) both}
@@ -1065,3 +1065,8 @@ html body dialog.ds-full .v670-card.opened:not(.claimed) .v670-chest.ds-art,html
 /* Large iPhone text (motion.js): body text grows; big titles and labels in tight boxes keep their size. */
 html.ds-text-lg body :is(h1,h2,.ds-nba-title,.dsp-prem-title,.dsp-prem-perks,.dsr-stats,.tes-top,.tes-cnt,.dcz-tabs3,.dcz-pill,.v910-phasebar,.mk-tabs,.mk-price,.mk-sale,.mk-dot,.mk-rar,.app-header,nav.bottomnav){-webkit-text-size-adjust:100%!important;text-size-adjust:100%!important}
 html.ds-text-lg body .sub-soon-badge{margin:4px}
+
+/* The quiet way home under the result's main button */
+html body #lesson #resultView.show>#dsResultHome{--ds-at:1060;flex:none!important;align-self:center;min-height:44px;padding:8px 18px;border:0;background:none;color:#cfd8ff;font:800 15px/1.2 var(--ds-font);text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+/* The age wording is the learner's own setting; it is not repeated on every question */
+html body #lesson .v950-age-badge{display:none!important}

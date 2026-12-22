@@ -1,3 +1,28 @@
+      active.lessonComposer={
+        version:V530.version,
+        profile:V530.profileFor(id),
+        roles:V530.slotProfiles(active.questions.length,V530.profileFor(id)).map(x=>x.role)
+      };
+      try{saveState()}catch(e){}
+    }
+  }
+  document.addEventListener('deen:lesson-started',v530RememberStartedLesson);
+
+  // Upgrade Smart Review sequencing while keeping the existing UI/energy/state logic.
+  startSmartReview=function(mode='smart',unit=null){
+    if(typeof mode!=='string')mode='smart';
+    let p=reviewPool(mode,unit);
+    if(!p.length){
+      sheet('Tekrar listen hazır değil','<p>Bu listede henüz soru yok. Yeni bir ders tamamladığında tekrar planın oluşur.</p>'+primary('Öğrenmeye dön',"closeSheet();navigate('learnScreen')"));
+      return;
+    }
+    refillEnergy();
+    const cost=mode==='quick'?0:3;
+    if(!state.premium&&state.energy<cost){showEnergy();return}
+    if(!state.premium)state.energy-=cost;
+    const target=mode==='quick'?5:7;
+    const qs=V530.reviewCompose(p,target);
+    if(!qs.length)return;
     state.lastReviewIds=qs.map(q=>q.id);
     session={
       stage:{id:'SMART',title:mode==='quick'?'Hızlı Tekrar':'Akıllı Tekrar',xp:45,energy:cost},
@@ -939,21 +964,3 @@
       if(p?.app&&p.app!=='DEEN')throw Error('Wrong app');
       if(candidate.completed!=null&&!Array.isArray(candidate.completed))throw Error('Invalid completed');
       if(candidate.mistakes!=null&&!Array.isArray(candidate.mistakes))throw Error('Invalid mistakes');
-      if(candidate.stageScores!=null&&(typeof candidate.stageScores!=='object'||Array.isArray(candidate.stageScores)))throw Error('Invalid scores');
-      if(!confirm('Mevcut ilerleme yedeklenerek içe aktarılan kayıtla değiştirilsin mi?'))return;
-      storageSet(BEFORE_IMPORT_KEY,JSON.stringify(state));
-      state=migrate({...JSON.parse(JSON.stringify(DEFAULT_STATE)),...candidate},true);
-      saveState();
-      closeSheet();updateUI();toast('İlerleme yedeği güvenli biçimde içe aktarıldı.');
-    }catch(e){
-      console.warn('Invalid DEEN import',e);
-      toast('Yedek okunamadı. Geçerli bir DEEN JSON dosyası seç.');
-    }
-  };
-
-  // Clearer offline U03 wording. Never substitute generated pronunciation.
-  // The central pre-start boundary makes this guard apply even when later
-  // multi-lesson orchestration handles the stage.
-  function v570VerifiedMediaStartGuard(event){
-    const id=event?.detail?.stageId;
-    if(id==='U03-S03'&&window.DEEN_VERIFIED_MEDIA&&!DEEN_VERIFIED_MEDIA.isReady()){
