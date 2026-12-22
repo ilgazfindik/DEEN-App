@@ -120,11 +120,38 @@
   o.addEventListener('keydown',ev=>{if(ev.key==='Escape')close()});
   setTimeout(()=>{try{o.querySelector('.lv-up-go').focus({preventScroll:true})}catch(_){}},400);
  }
- // The engine shows a level up through showReward(e, finish); a level up gets the full screen instead.
+ // ---- Full-screen new badge ----
+ // The badge on turning rays, its name on a gold ribbon, what it was earned for, the Sparkles, and the whole badge set.
+ const BADGES=['first','streak7','lessons25','master','final','xp1000','perfect10','reviews10','lessons50','xp5000'];
+ const BT={tr:{k:'YENİ ROZET',got:(n,m)=>n+' / '+m+' rozet sende',go:'Devam et'},en:{k:'NEW BADGE',got:(n,m)=>n+' of '+m+' badges earned',go:'Continue'},
+  de:{k:'NEUES ABZEICHEN',got:(n,m)=>n+' von '+m+' Abzeichen',go:'Weiter'},fr:{k:'NOUVEAU BADGE',got:(n,m)=>n+' badges sur '+m,go:'Continuer'},ar:{k:'شارة جديدة',got:(n,m)=>'لديك '+n+' من '+m+' شارات',go:'متابعة'}};
+ const badgeAt=id=>{const i=BADGES.indexOf(id);return 'background-position:'+(i%5)*25+'% '+(i>4?100:0)+'%'};
+ function showBadge(e,done){
+  const L=BT[lang()]||BT.tr,id=String(e.id||''),name=String(e.name||e.title||'').replace(/^Yeni rozet · /,''),why=String(e.detail||'').replace(/ · \+\d+ Pırıltı$/,''),sp=Number(e.amount)||0;
+  const have=new Set([...(Array.isArray(app().achievements)?app().achievements:[]),id]),n=BADGES.filter(b=>have.has(b)).length;
+  const d=document.createElement('dialog');d.className='bd-up';d.setAttribute('aria-labelledby','bdName');d.setAttribute('aria-describedby','bdWhy');if(lang()==='ar')d.dir='rtl';
+  d.innerHTML='<span class="bd-rays" aria-hidden="true"></span><div class="bd-in" tabindex="-1"><span class="bd-k">'+esc(L.k)+'</span>'+
+   '<div class="bd-stage"><span class="bd-glow"></span>'+[0,1,2,3,4,5].map(i=>'<i class="bd-star s'+i+'"></i>').join('')+'<span class="bd-art" style="'+badgeAt(id)+'"></span><span class="bd-rib"><b id="bdName">'+esc(name)+'</b></span></div>'+
+   '<p class="bd-why" id="bdWhy"><i aria-hidden="true">✓</i><span>'+esc(why)+'</span></p>'+
+   (sp?'<span class="bd-sp">'+artOf({k:'sp',n:sp})+'<b>'+esc(label({k:'sp',n:sp}))+'</b></span>':'')+
+   '<div class="bd-set"><small>'+esc(L.got(n,BADGES.length))+'</small><div aria-hidden="true">'+BADGES.map(b=>'<i class="'+(have.has(b)?'on':'')+(b===id?' now':'')+'" style="'+badgeAt(b)+'"></i>').join('')+'</div></div>'+
+   '<button type="button" class="bd-go">'+esc(L.go)+'</button></div>';
+  (document.getElementById('phone')||document.body).append(d);
+  let closed=false;const close=()=>{if(closed)return;closed=true;d.classList.add('out');setTimeout(()=>{try{d.close()}catch(_){}d.remove();try{done&&done()}catch(_){}},reduced()?0:240)};
+  d.querySelector('.bd-go').addEventListener('click',close);d.addEventListener('cancel',ev=>{ev.preventDefault();close()});
+  try{d.showModal()}catch(_){closed=true;d.remove();done&&done();return}
+  requestAnimationFrame(()=>d.classList.add('in'));
+  try{typeof sound==='function'&&sound('level')}catch(_){}
+  if(!reduced())setTimeout(()=>{if(!closed)try{DEEN_DS_MOTION.confetti(d)}catch(_){}},520);
+  try{d.querySelector('.bd-in').focus({preventScroll:true})}catch(_){}
+ }
+ // One full-screen moment at a time: a badge or level waits until the streak moment is closed (motion.js waits for these).
+ const calm=fn=>{const busy=()=>document.querySelector('dialog.ds-streak[open]');if(!busy())return fn();const i=setInterval(()=>{if(!busy()){clearInterval(i);setTimeout(fn,220)}},120)};
+ // The engine shows a level up through showReward(e, finish); a level up or a badge gets the full screen instead.
  function hook(){
   try{
    const sr=window.showReward;
-   if(typeof sr==='function'&&!sr.__lv){const w=function(e,finish){if(e&&e.type==='level_up')return showUp(e,finish);return sr.apply(this,arguments)};w.__lv=true;window.showReward=w}
+   if(typeof sr==='function'&&!sr.__lv){const w=function(e,finish){if(e&&e.type==='level_up')return calm(()=>showUp(e,finish));if(e&&e.type==='achievement'&&BADGES.includes(String(e.id||'')))return calm(()=>showBadge(e,finish));return sr.apply(this,arguments)};w.__lv=true;window.showReward=w}
    const xp=window.xpPanel;
    if(typeof xp==='function'&&!xp.__lv){const w=function(){openPath()};w.__lv=true;window.xpPanel=w}
   }catch(_){}
@@ -137,5 +164,5 @@
   watch();setInterval(()=>{watch();pill()},2000);
  }
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',install,{once:true});else install();
- window.DEEN_LEVEL=Object.freeze({version:'level-1',rewards,pay,openPath,close:closeSheet,showUp:(e)=>showUp(e||{},null),level:xp=>lvl(xp==null?app().xp:xp)});
+ window.DEEN_LEVEL=Object.freeze({version:'level-1',rewards,pay,openPath,close:closeSheet,showUp:(e)=>showUp(e||{},null),showBadge:(e)=>showBadge(e||{},null),level:xp=>lvl(xp==null?app().xp:xp)});
 })();

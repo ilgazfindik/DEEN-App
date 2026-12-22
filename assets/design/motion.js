@@ -472,6 +472,8 @@
  function streakMoment(from,to,variant='up'){
   // Never over a lesson: a lesson that starts while the moment is on its way keeps it for the next visit home.
   if(document.getElementById('lesson')?.classList.contains('active')){streakShownFor=null;return}
+  // One full-screen moment at a time: wait for an open badge or level screen (level.js waits for this one).
+  if(document.querySelector('.bd-up,.lv-up')){setTimeout(()=>streakMoment(from,to,variant),250);return}
   const code=uiLang(),say=STREAK_SAY[code],more=STREAK_MORE[code],meta=appState().streakMeta||{},week=meta.weeklyActivity||{};
   const today=new Date(),first=new Date(today);first.setDate(today.getDate()-(today.getDay()+6)%7);
   const yesterday=new Date(today);yesterday.setDate(today.getDate()-1);const freezeDays=new Set(meta.freezeDates||[]);
@@ -501,7 +503,7 @@
   try{d.showModal()}catch(_){d.remove();return}
   // A lesson opened underneath (a quick tap before the dialog took focus) closes the moment.
   {const les=document.getElementById('lesson');if(les){const mo=new MutationObserver(()=>{if(!d.open){mo.disconnect();return}if(les.classList.contains('active')){mo.disconnect();d.close()}});mo.observe(les,{attributes:true,attributeFilter:['class']});d.addEventListener('close',()=>mo.disconnect(),{once:true})}}
-  cta.focus({preventScroll:true});
+  card.tabIndex=-1;card.style.outline='0';card.focus({preventScroll:true}); // not the button: its focus ring would show at once
   sfx(variant==='freeze'?'freeze':variant==='lost'?'review':mile?'gold':'streak');
   if(scale()&&variant==='up')setTimeout(()=>{if(!d.open)return;sfx('pop');if(mile)confetti(d)},1400);
  }
