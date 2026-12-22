@@ -89,7 +89,10 @@
   else if(record()&&!externalActive()&&s.premium===true){s.premium=false;locallyEnabled=false;try{saveState?.()}catch(_){}try{updateUI?.()}catch(_){}}
   return on;
  }
- function eligible(){const s=appState();return !!s?.onboarded&&document.documentElement.dataset.deenStartup==='ready'&&window.DEEN_BOOT?.isReady?.()===true&&!active()&&!externalActive()&&!s.premium&&!document.querySelector('#deenLanguageGate,#deenAccountGate,#v998Onboarding,#deenPreparation');}
+ // This old preview offers a local trial after lessons. It stays silent while nothing is sold, and always in the iPhone app,
+ // where Premium comes only from the App Store (assets/design/subscribe.js).
+ const silent=()=>{try{const C=window.Capacitor;if(C&&C.isNativePlatform&&C.isNativePlatform())return true;return !!window.DEEN_SUBSCRIBE&&!window.DEEN_SUBSCRIBE.salesOn()}catch(_){return false}};
+ function eligible(){const s=appState();return !silent()&&!!s?.onboarded&&document.documentElement.dataset.deenStartup==='ready'&&window.DEEN_BOOT?.isReady?.()===true&&!active()&&!externalActive()&&!s.premium&&!document.querySelector('#deenLanguageGate,#deenAccountGate,#v998Onboarding,#deenPreparation');}
  function seen(){const r=get(SEEN_KEY);return r&&typeof r==='object'?r:{}}
  let dialog=null,pending=null,pendingIsRepeatable=false,closeTimer=null,restoreFocus=null;
  let celebrationObserver=null;

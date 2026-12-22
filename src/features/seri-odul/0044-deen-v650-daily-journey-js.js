@@ -59,15 +59,15 @@
   }
   function nextAction(st=status()){
     const ss=steps(st),cur=ss.find(x=>x.current);
-    if(!cur)return{kind:'done',label:'ÖĞRENME YOLUNA DÖN',action:"navigate('learnScreen')",title:'Bugünün yolculuğu tamamlandı.',detail:'Bugün için zorunlu bir adım kalmadı. Daha fazlası tamamen isteğe bağlı.'};
+    if(!cur)return{kind:'done',label:'ÖĞRENME YOLUNA DÖN',action:'DEEN_SHOW_PATH()',title:'Bugünün yolculuğu tamamlandı.',detail:'Bugün için zorunlu bir adım kalmadı. Daha fazlası tamamen isteğe bağlı.'};
     if(cur.type==='review'){
       if(st.reviewAvailable)return{kind:'review',label:st.warmupFirst&&!st.lessons?'5 SORULUK ISINMA':'5 SORULUK HATIRLAMA',action:"startSmartReview('quick')",title:st.warmupFirst&&!st.lessons?'Önce hafızanı ısıt.':'Şimdi bilgiyi sabitle.',detail:st.due?`${st.due} tekrar vadesi geldi; kısa plan en önemlileri seçer.`:'5 soruluk adaptif tekrar, bugünkü öğrenmeyi hafızada tutmaya yardım eder.'};
       if(st.nextLearning)return{kind:'lesson',label:'DERSLE DEVAM ET',action:st.nextLearning.action,title:'Tekrar planı dersinden sonra oluşacak.',detail:st.nextLearning.title+' · '+st.nextLearning.detail};
-      return{kind:'empty',label:'ÖĞRENME YOLUNA DÖN',action:"navigate('learnScreen')",title:'Tekrar planı için önce öğrenme geçmişi gerekiyor.',detail:'İlk öğrenme oturumundan sonra kişisel hafıza planın oluşur.'};
+      return{kind:'empty',label:'ÖĞRENME YOLUNA DÖN',action:'DEEN_SHOW_PATH()',title:'Tekrar planı için önce öğrenme geçmişi gerekiyor.',detail:'İlk öğrenme oturumundan sonra kişisel hafıza planın oluşur.'};
     }
     if(st.nextLearning)return{kind:st.nextLearning.kind,label:st.nextLearning.kind==='final'?'FİNALE GİR':'SIRADAKİ MİNİ DERS',action:st.nextLearning.action,title:st.nextLearning.kind==='final'?st.nextLearning.title:'Bugünkü yeni öğrenmeye devam et.',detail:st.nextLearning.title+' · '+st.nextLearning.detail};
     if(st.reviewAvailable)return{kind:'review',label:'HIZLI TEKRAR',action:"startSmartReview('quick')",title:'Yeni içerik tamamlandı.',detail:'Bugün kısa bir tekrar yaparak hafızanı canlı tutabilirsin.'};
-    return{kind:'done',label:'YOLA DÖN',action:"navigate('learnScreen')",title:'Bugünkü öğrenme hazır.',detail:'Kaldığın noktadan devam edebilirsin.'};
+    return{kind:'done',label:'YOLA DÖN',action:'DEEN_SHOW_PATH()',title:'Bugünkü öğrenme hazır.',detail:'Kaldığın noktadan devam edebilirsin.'};
   }
   function evaluate(date=day(),notify=true){
     ensureJourney();const st=status(date),r=rec(date);if(!st.complete||r.claimed)return{claimed:false,status:st};

@@ -19,8 +19,13 @@
   function optionalDecision(j,e){
     const due=Number(j.due)||0;
     if(due>0&&j.reviewAvailable)return{kind:'optional_review',source:'optional',title:'Bugünkü plan tamam.',detail:`İstersen ${Math.min(5,due)} soruluk kısa bir tekrar daha yapabilirsin.`,label:'İSTEĞE BAĞLI TEKRAR',action:"startSmartReview('quick')",reason:'Günlük hedef tamamlandı · ekstra oturum zorunlu değil',optional:true,gold:false};
-    return{kind:'done',source:'optional',title:'Bugünlük tamam.',detail:'Öğrenme ve hatırlama hedefin tamamlandı. Devam etmek tamamen isteğe bağlı.',label:'ÖĞRENME YOLUNA DÖN',action:"navigate('learnScreen')",reason:'Günlük hedef tamamlandı',optional:true,gold:false};
+    // The plan is done and no review waits: the button starts the next lesson for those who want to go on.
+    const nl=j.nextLearning;
+    if(nl?.action)return{kind:'done',source:'optional',title:'Bugünlük tamam.',detail:'Öğrenme ve hatırlama hedefin tamamlandı. Devam etmek tamamen isteğe bağlı.',label:nl.kind==='final'?'FİNALE GİR':'SIRADAKİ MİNİ DERS',action:nl.action,reason:'Günlük hedef tamamlandı',optional:true,gold:false};
+    return{kind:'done',source:'optional',title:'Bugünlük tamam.',detail:'Öğrenme ve hatırlama hedefin tamamlandı. Devam etmek tamamen isteğe bağlı.',label:'ÖĞRENME YOLUNA DÖN',action:'DEEN_SHOW_PATH()',reason:'Günlük hedef tamamlandı',optional:true,gold:false};
   }
+  // Shows the path itself: on the home page "go to the path" would otherwise do nothing.
+  window.DEEN_SHOW_PATH=()=>{navigate('learnScreen');setTimeout(()=>document.getElementById('v5Paths')?.scrollIntoView({block:'start',behavior:state.settings?.reducedMotion?'auto':'smooth'}),60)};
   function decide(context='home'){
     ensure();const j=journey(),e=econ(),dc=safe(e.dailyChest),wc=safe(e.weeklyChest),n=jnext();let d;
     if(!j.complete&&n){d={kind:n.kind||'lesson',source:'daily_journey',title:n.title||'Sıradaki günlük adım',detail:n.detail||'',label:n.label||'DEVAM ET',action:n.action||"navigate('learnScreen')",reason:`Bugünkü Yolculuk · ${Number(j.done)||0}/${Number(j.total)||0}`,optional:false,gold:false};}
@@ -72,7 +77,7 @@ function renderHome(){
   }
   function resultDecision(){return decide('result')}
   function decorateResult(){
-    const rv=document.getElementById('resultView');if(!rv?.classList.contains('show'))return;const total=Number(session?.questions?.length)||0,pct=total?Math.round((Number(session?.correct)||0)/total*100):0;const macro=!!session?.macroStage,review=!!session?.review,final=!!session?.final;const threshold=final?80:macro?50:0,passed=pct>=threshold;const host=document.getElementById('v5ResultExtra')||rv;rv.querySelectorAll('.v55-next-card,.v624-next-card,.v680-result-next').forEach(x=>x.remove());const btn=document.getElementById('resultContinueBtn');if(!btn)return;delete btn.dataset.dsNext;
+    const rv=document.getElementById('resultView');if(!rv?.classList.contains('show'))return;const total=Number(session?.questions?.length)||0,pct=total?Math.round((Number(session?.correct)||0)/total*100):0;const macro=!!session?.macroStage,review=!!session?.review,final=!!session?.final;const threshold=final?80:macro?50:0,passed=pct>=threshold;const host=document.getElementById('v5ResultExtra')||rv;rv.querySelectorAll('.v55-next-card,.v624-next-card,.v680-result-next').forEach(x=>x.remove());const btn=document.getElementById('resultContinueBtn');if(!btn)return;delete btn.dataset.dsNext;delete btn.dataset.dsRetry;
     const completedMacro=macro&&(()=>{try{const m=window.DEEN_FIVE_STAGE?.meta?.(session.macroId);return Number(m?.completedLessons)>=Number(session.lessonTotal||999)}catch(e){return false}})();
     const keepMilestone=final||completedMacro;
     let d=resultDecision(),title=d.title,detail=d.detail,retry=!passed&&threshold>0;
@@ -80,7 +85,7 @@ function renderHome(){
     else if(keepMilestone){const unitFinished=macro&&Number(session?.macroDef?.index)===4;title=final?'Ustalık sonucu hazır.':unitFinished?'Ünite tamamlandı. Büyük ödül akışı hazır.':'Aşama tamamlandı. Yeni düğüm açıldı.';detail=final?'Final sonucunu kapat; ilerleme ve ustalık akışı ardından güncellenecek.':unitFinished?'Önce ünite tamamlama akışını kapat; günlük plan yeni duruma göre yeniden hesaplanacak.':'Önce yeni aşamayı aç; günlük plan ardından yeni ilerleme durumuna göre yeniden hesaplanacak.';d={kind:'milestone',source:'progression',label:btn.textContent,reason:'Progression milestone önce tamamlanır',gold:true};}
     const box=document.createElement('div');box.className=`v680-result-next ${d.gold?'gold':''} ${retry?'retry':''}`;box.innerHTML=`<div class="head"><span>SIRADAKİ EN İYİ ADIM</span><b>${retry?'TEKRAR':d.source==='progression'?'İLERLEME':d.source==='reward'?'ÖDÜL':d.optional?'İSTEĞE BAĞLI':'GÜNLÜK PLAN'}</b></div><strong>${esc680(title)}</strong><p>${esc680(detail)}</p>`;btn.before(box);btn.classList.add('v680-next-cta');
     if(!retry&&!keepMilestone){btn.dataset.dsNext='1';btn.textContent=d.label;btn.onclick=()=>{finishTelemetry({pct,passed:true},d);execute(d,{closeLessonFirst:true})};}
-    else if(retry){const old=btn.onclick;btn.onclick=()=>{finishTelemetry({pct,passed:false},d);return old?.call(btn)};}
+    else if(retry){btn.dataset.dsRetry='1';const old=btn.onclick;btn.onclick=()=>{finishTelemetry({pct,passed:false},d);return old?.call(btn)};}
     else{const old=btn.onclick;btn.onclick=()=>{finishTelemetry({pct,passed:true,milestone:true},d);return old?.call(btn)};}
   }
   document.addEventListener('deen:return-card-rendered',()=>{try{renderHome()}catch(e){console.warn('V6.8.0 home',e)}});

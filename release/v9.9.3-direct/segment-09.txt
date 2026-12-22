@@ -454,3 +454,4 @@ function renderFillBlank(q,area){
    }
 
    function removePointerGhost(){
+     pointerGhost?.remove();

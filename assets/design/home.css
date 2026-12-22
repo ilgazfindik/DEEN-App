@@ -423,6 +423,7 @@ html body #learnScreen #learnScroll .app-header .stat-copy strong{font:800 15px/
 .dtour-tip img{width:58px;height:58px;object-fit:contain;flex:none}
 .dtour-tip p{flex:1;margin:0;font-size:14px;line-height:1.4;font-weight:700}
 .dtour-tip button{flex:none;min-height:34px;padding:0 12px;border:0;border-radius:10px;background:linear-gradient(180deg,#f9e7b4,#e2b95f);color:#0b1430;font:inherit;font-weight:900;font-size:13px}
+.dtour-tip{pointer-events:none}.dtour-tip:not(.top){top:auto;bottom:calc(env(safe-area-inset-bottom) + 14px)}
 @keyframes dtourIn{from{opacity:0}}
 @keyframes dtourOut{to{opacity:0}}
 @keyframes dtourBob{50%{transform:translateY(-4px)}}

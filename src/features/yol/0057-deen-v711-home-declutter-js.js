@@ -57,6 +57,8 @@
   }
   document.addEventListener('deen:ui-updated',()=>queueMicrotask(cleanHome));
   document.addEventListener('deen:return-card-rendered',()=>queueMicrotask(cleanHome));
+  // The card is drawn again when a tab is opened (0050, one timeout after the event); it gets its compact form right after.
+  document.addEventListener('deen:navigated',()=>setTimeout(()=>setTimeout(cleanHome,0),0));
   document.addEventListener('deen:profile-rendered',()=>{try{const f=document.querySelector('#profileScreenBody .v5-footer-note');if(f)f.innerHTML='DEEN 7.1.1 · Home Screen Declutter<br>XP ve Pırıltı öğrenmeyi oyunlaştırır; ibadet puanlanmaz. Dinî içerikler uzman incelemesi bekler.'}catch(e){}});
   window.DEEN_HOME_DECLUTTER_QA={version:VERSION,summary:()=>({compactNBA:!!document.querySelector('#v5Return .v680-nba.v711-compact'),streakStrip:!!document.querySelector('#v622StreakPanel.v711-streak-strip'),floatingCurrencyHidden:getComputedStyle(document.querySelector('.restored-tools')||document.body).display==='none',mainCTA:document.querySelectorAll('#v5Return .v680-main').length,metaChips:document.querySelectorAll('#v5Return .v680-meta>div').length,unitTop:Math.round(document.querySelector('#v5Paths .restored-unit')?.getBoundingClientRect().top||0),homeBottom:Math.round(document.querySelector('#v622StreakPanel')?.getBoundingClientRect().bottom||0)})};
   cleanHome();setTimeout(cleanHome,50);setTimeout(cleanHome,180);

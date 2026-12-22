@@ -248,12 +248,17 @@
   if(baseMigrate){migrate=function(...args){const s=baseMigrate.apply(this,args);ensureState(s);return s}}
   ensureState();rebuildExposureFromAssignments();
 
+  // The first unit of a section waits for the previous section's final, not only for the unit before it.
+  function finalReason(u){
+    const n={6:1,11:2,16:3}[u];if(!n||state[n===1?'sectionFinal':n===2?'section2Final':'section3Final']?.completed)return '';
+    return {tr:`Önce Kısım ${n} finalini geçmelisin.`,en:`First pass the Section ${n} final.`,de:`Bestehe zuerst das Finale von Abschnitt ${n}.`,fr:`Réussis d’abord la finale de la section ${n}.`,ar:`اجتز أولًا الاختبار النهائي للقسم ${n}.`}[window.DEEN_APP_LOCALE?.get?.()||'tr'];
+  }
   window.previewMacro=function(id){
     const d=defById(id);if(!d)return;
     const st=window.DEEN_FIVE_STAGE.state(id),m=macroMeta(d),no=nextLesson(d),p=profile(d,no),qs=compose(d,no,{persist:false});
     const unitNo=Number(d.unit.slice(1)),palette=DEEN512_UNIT_STYLES[unitNo-1]||{a:'#aa72e8',b:'#7bdcc8'};
     const prev=d.index>0?defs(d.unit)[d.index-1]:null;
-    const reason=prev?`Önce “${prev.title}” aşamasını tamamla.`:'Önce bir önceki ünitenin son aşamasını tamamla.';
+    const reason=prev?`Önce “${prev.title}” aşamasını tamamla.`:finalReason(unitNo)||'Önce bir önceki ünitenin son aşamasını tamamla.';
     const iconPaths={
       lesson:'<path d="M8 12c6-2 11-1 16 2v25c-5-3-10-4-16-2zM40 12c-6-2-11-1-16 2v25c5-3 10-4 16-2zM24 14v25"/>',
       special:'<circle cx="14" cy="15" r="5"/><circle cx="34" cy="15" r="5"/><circle cx="24" cy="34" r="5"/><path d="m18 18 4 11m8-11-4 11"/>',

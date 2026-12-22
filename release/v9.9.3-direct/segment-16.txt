@@ -440,3 +440,4 @@
     let w=0;
     if(state.mistakes?.includes(q.id))w+=3;
     const r=state.reviewSchedule?.[q.id];
+    if(r){

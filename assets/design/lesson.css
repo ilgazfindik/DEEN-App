@@ -185,7 +185,7 @@ html[dir="rtl"] body #quizView .question-frame>.ds-q-lead{align-self:flex-end}
 
 /* No speaker button next to questions: it read the question aloud with the device voice, which listening content
    never uses, so on those questions it did nothing. */
-html body #lesson .deen-character-question-audio{display:none!important}
+html body #lesson .deen-character-question-audio,html body #lesson .question-frame.deen-premium-boolean .deen-boolean-narration:not(#a){display:none!important}
 /* The listening control (only when the approved recording is in the app). */
 html body #lesson .v710-listen-shell .ds-listen-play{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:52px;margin:0 0 8px;border-radius:14px;border:2px solid #f2cf84;background:linear-gradient(180deg,rgba(242,207,132,.2),rgba(242,207,132,.06));color:#fff4d2;font:800 16px/1 var(--ds-font,inherit);cursor:pointer}
 html body #lesson .ds-listen-play .ds-listen-icon{width:0;height:0;border-style:solid;border-width:9px 0 9px 15px;border-color:transparent transparent transparent #f2cf84}

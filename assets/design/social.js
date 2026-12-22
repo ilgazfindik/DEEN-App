@@ -162,7 +162,7 @@
  async function openDaily(){
   const done=dqToday();if(done&&done.complete)return showDailyEnd(done);
   overlay('soc-dq','<p class="soc-load">'+esc(T().loading)+'</p>');
-  const qs=await todays();if(!qs.length){closeOv();return}
+  const mine=ov,qs=await todays();if(ov!==mine)return;if(!qs.length){closeOv();return}
   run={qs,i:0,marks:[],answered:false};paintQ();
  }
  function paintQ(){
@@ -320,13 +320,14 @@
  function weekLeft(){const d=new Date(),dow=(d.getUTCDay()+6)%7;return 6-dow}
  async function openLeague(tab){
   lgTab=tab||lgTab;const t=T();overlay('soc-lg','<p class="soc-load">'+esc(t.loading)+'</p>');
-  const c=await signedIn();
+  const mine=ov;
+  const c=await signedIn();if(ov!==mine)return; // closed, or another sheet was opened, while waiting
   if(!c){body('<div class="soc-lg-in"><div class="soc-trophy">🏆</div><h2>'+esc(t.league)+'</h2><p>'+esc(t.signIn)+'</p><button type="button" class="soc-btn" data-soc="signin">'+esc(t.signBtn)+'</button></div>');return}
   const me=read(LG,null);
   if(!me||!me.nick){paintNick();return}
   if(!navigator.onLine){body('<p class="soc-load">'+esc(t.offline)+'</p>');return}
-  await sync(true);if(read(LG,{}).bad){paintNick(t.badName);return}
-  await fetchBoards();paintLeague();
+  await sync(true);if(ov!==mine)return;if(read(LG,{}).bad){paintNick(t.badName);return}
+  await fetchBoards();if(ov===mine)paintLeague();
  }
  function paintNick(err){
   const t=T(),me=read(LG,{}),nm=me.nick||'';
@@ -337,10 +338,10 @@
  async function saveNick(){
   const t=T(),v=String(document.getElementById('socNick')?.value||'').trim().replace(/\s+/g,' ');
   if(v.length<2||v.length>20)return paintNick(t.badNick);
-  write(LG,{nick:v});const ok=await sync(true);const me=read(LG,{});
+  const mine=ov;write(LG,{nick:v});const ok=await sync(true);if(ov!==mine)return;const me=read(LG,{});
   if(me.bad){write(LG,{});return paintNick(t.badName)}
   if(!ok)return paintNick(t.offline);
-  await fetchBoards();paintLeague();
+  await fetchBoards();if(ov===mine)paintLeague();
  }
  function lastResult(){
   const r=board?.last;if(!r||r.seen)return '';const t=T(),nt=tierName(r.new_tier);
@@ -359,10 +360,10 @@
    '<button type="button" class="soc-link" data-soc="tab" data-t="'+lgTab+'">'+esc(t.back)+'</button></div>');
  }
  async function person(fn,args,thanks){
-  const c=await signedIn(),t=T();if(!c)return;let error=null;try{({error}=await c.rpc(fn,args||{}))}catch(e){error=e}
+  const mine=ov,c=await signedIn(),t=T();if(!c)return openLeague();let error=null;try{({error}=await c.rpc(fn,args||{}))}catch(e){error=e}
   if(error){try{toast(t.offline)}catch(_){}return}
   if(thanks){try{toast(t.repOk)}catch(_){}}
-  await fetchBoards();paintLeague();
+  await fetchBoards();if(ov===mine)paintLeague();
  }
  function paintLeague(){
   const t=T(),b=board||{rows:[],tier:0},rows=b.rows||[],n=rows.length,wl=weekLeft();
@@ -387,11 +388,13 @@
    '<div class="soc-hk-code">'+esc(t.halkaCode)+': <b>'+esc(h.halka.code)+'</b></div><button type="button" class="soc-btn" data-soc="hkinvite">'+esc(t.halkaInvite)+'</button><button type="button" class="soc-link" data-soc="hkleave">'+esc(t.halkaLeave)+'</button>'+(h.halka.owner?'':'<button type="button" class="soc-link" data-soc="hkreport">'+esc(t.repHk)+'</button>')+'</div>');
  }
  async function halka(fn,args){
-  const c=await signedIn();if(!c)return;const t=T(),err=document.getElementById('socHkErr');
-  const {error}=await c.rpc(fn,args||{});
-  if(error){const m=String(error.message||'');if(err)err.textContent=/not_found/.test(m)?t.notFound:/full/.test(m)?t.full:/bad_name/.test(m)?t.badName:t.offline;return}
-  await fetchBoards();paintLeague();
+  const mine=ov,c=await signedIn();if(!c)return openLeague();const t=T();let error=null;
+  try{({error}=await c.rpc(fn,args||{}))}catch(e){error=e}
+  if(error){const m=String(error.message||''),msg=/not_found/.test(m)?t.notFound:/full/.test(m)?t.full:/bad_name/.test(m)?t.badName:t.offline,err=document.getElementById('socHkErr');
+   if(err)err.textContent=msg;else try{toast(msg)}catch(_){}return}
+  await fetchBoards();if(ov===mine)paintLeague();
  }
+
 
  /* ---------- Home row ---------- */
  function renderRow(){
