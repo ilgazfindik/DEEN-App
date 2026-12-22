@@ -912,8 +912,8 @@ html body dialog.ds-full:is(.v670-reward,.v623-ceremony){position:fixed!importan
 html body dialog.ds-full:is(.v670-reward,.v623-ceremony)::backdrop{background:#0d3a40!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
 html body dialog.ds-full :is(.v670-card,.v623-card){position:relative;width:100%!important;max-width:440px!important;min-height:100vh;min-height:100dvh;margin:0 auto!important;box-sizing:border-box;display:flex!important;flex-direction:column;justify-content:center;gap:14px;padding:max(28px,env(safe-area-inset-top)) 20px max(28px,env(safe-area-inset-bottom))!important;background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important;overflow:visible!important;transform:none!important;animation:none!important}
 /* Before opening: the chest alone. */
-html body dialog.ds-full .v670-card:not(.opened)>:not(.v670-chest-stage):not(.ds-chest-hint),
-html body dialog.ds-full .v623-card:not(.v623-opened)>:not(.v623-chest-wrap):not(.ds-chest-hint){display:none!important}
+html body dialog.ds-full .v670-card:not(.opened)>:not(.v670-chest-stage),
+html body dialog.ds-full .v623-card:not(.v623-opened)>:not(.v623-chest-wrap){display:none!important}
 html body dialog.ds-full .ds-chest-pips{display:none!important}
 /* After opening (daily / weekly): the open chest, the rewards and the way on. */
 html body dialog.ds-full .v670-card.opened>:is(.v670-tier,h2,.v670-sub,.v670-progress,.v670-safety,.v670-glow,.v670-rings,.v670-close,.v670-open,.ds-chest-hint){display:none!important}
