@@ -1,3 +1,32 @@
+     pointerGhost?.remove();
+     pointerGhost=null;
+     document.querySelectorAll('#lesson .v1040-fill-slot.drag-over').forEach(x=>x.classList.remove('drag-over'));
+   }
+
+   function startPointerDrag(e,button,value){
+     if(feedbackOpen()||e.button>0)return;
+     const sx=e.clientX,sy=e.clientY;
+     let active=false;
+     let suppressClick=false;
+
+     const move=ev=>{
+       if(ev.pointerId!==e.pointerId)return;
+       const dx=ev.clientX-sx,dy=ev.clientY-sy;
+       if(!active&&Math.hypot(dx,dy)<8)return;
+       active=true;
+       suppressClick=true;
+       ev.preventDefault();
+
+       if(!pointerGhost){
+         pointerGhost=button.cloneNode(true);
+         pointerGhost.classList.add('v1040-drag-ghost');
+         document.body.appendChild(pointerGhost);
+         button.classList.add('dragging');
+       }
+       pointerGhost.style.left=ev.clientX+'px';
+       pointerGhost.style.top=ev.clientY+'px';
+
+       const target=document.elementFromPoint(ev.clientX,ev.clientY)?.closest?.('.v1040-fill-slot');
        document.querySelectorAll('#lesson .v1040-fill-slot.drag-over').forEach(x=>{
          if(x!==target)x.classList.remove('drag-over');
        });
@@ -568,7 +597,7 @@ function sessionMeta(){if(session){session.startedAt=Date.now();session.v5respon
 function startStage(id){const s=STAGES.find(s=>s.id===id);if(!s)return;if(stageState(s.unit,unitStages(s.unit).indexOf(s)).locked){toast('Önce önceki aşamayı tamamla.');return}if(!chooseQuestions(id).length){sheet('Ses içeriği henüz hazır değil','<p>Doğrulanmış ses kaydı henüz bağlı değil.</p><p>Bu aşamada ders oluşturmak için yeterli uygun soru yok. Enerji harcanmadı.</p>');return}refillEnergy();startStageBase(id);sessionMeta()};
 function startSectionFinal(){startSectionFinalBase();sessionMeta()};
 function openQuiz(final=false){$('lesson').classList.add('active');$('quizView').style.display='flex';resetResultView(final);setLessonStatus(final);renderQuestion()}
-function startSection2Final(){if(window.DEEN_APP_LOCALE?.get?.()==='ar')return window.DEEN_ARABIC_UI?.pending?.();if(!final2Unlocked())return;session={stage:{id:'SECTION2-FINAL',title:'İman Ustalığı',xp:300,energy:0},questions:chooseSection2Final(),index:0,correct:0,combo:0,bestCombo:0,final:true,final2:true,responses:[]};session.priorityIds=finalPriorityIds(session.questions);sessionMeta();openQuiz(true)}
+function startSection2Final(){if(!final2Unlocked())return;session={stage:{id:'SECTION2-FINAL',title:'İman Ustalığı',xp:300,energy:0},questions:chooseSection2Final(),index:0,correct:0,combo:0,bestCombo:0,final:true,final2:true,responses:[]};session.priorityIds=finalPriorityIds(session.questions);sessionMeta();openQuiz(true)}
 function reviewPool(mode='smart',unit=null){let p=QUESTIONS.concat((window.DEEN_APP_LOCALE?.get?.()||'tr')==='tr'?(window.DEEN_EXTRA_QUESTIONS||[]):[]).filter(q=>!audioBlocked(q)&&!deenRetired(q)&&(state.completed.includes(q.stage_id)||state.reviewSchedule[q.id]||q.stage_id==='U01-S01')&&(!unit||q.stage_id.startsWith(unit)));if(mode==='mistakes')p=p.filter(q=>state.mistakes.includes(q.id));if(mode==='due')p=p.filter(q=>state.reviewSchedule[q.id]?.nextReview<=Date.now());if(mode==='weak')p=p.filter(q=>masteryFor(q.stage_id.slice(0,3))<70);return p}
 startSmartReview=function(mode='smart',unit=null){if(typeof mode!=='string')mode='smart';let p=reviewPool(mode,unit);if(!p.length){sheet('Tekrar listen hazır değil','<p>Bu listede henüz soru yok. Yeni bir ders tamamladığında tekrar planın oluşur.</p>'+primary('Öğrenmeye dön',"closeSheet();navigate('learnScreen')"));return}refillEnergy();const cost=mode==='quick'?0:3;if(!state.premium&&state.energy<cost){showEnergy();return}if(!state.premium)state.energy-=cost;const recent=new Set(state.lastReviewIds||[]),fresh=p.filter(q=>!recent.has(q.id));if(fresh.length>=Math.min(7,p.length))p=fresh;const qs=[];while(p.length&&qs.length<(mode==='quick'?5:7)){const q=weightedChoice(p,weight);qs.push(q);p=p.filter(x=>x.id!==q.id)}state.lastReviewIds=qs.map(q=>q.id);session={stage:{id:'SMART',title:mode==='quick'?'Hızlı Tekrar':'Akıllı Tekrar',xp:45,energy:cost},questions:qs,index:0,correct:0,combo:0,bestCombo:0,review:true,startedAt:Date.now(),v5responses:[]};openQuiz();saveState();updateUI()};
 renderAudioPanel=function(q,area){const p=document.createElement('div');p.className='audio-panel';const asset=window.DEEN_AUDIO_ASSETS[q.asset_requirement];if(asset?.verified&&asset.src){const a=document.createElement('audio');a.controls=true;a.src=asset.src;p.append(a)}else p.innerHTML='<div><strong>Ses kaydı kullanılamıyor</strong><p>Doğrulanmış ses kaydı henüz bağlı değil.</p><small>Bu dinleme sorusu puanlanmaz. Yapay telaffuz kullanılmaz.</small></div>';area.append(p)};
@@ -583,4 +612,3 @@ function nextQuestion(){
  if(motionOff()){advance();return}
  const frameEl=document.querySelector('.question-frame');DEENFeel.classes(frameEl,'gf-question-out','transition',115);DEENFeel.cleanup('transition',()=>frameEl?.classList.remove('gf-question-out'));DEENFeel.later('transition',advance,110);
 };
-function badges(){return[{id:'first',name:'İlk Adım',desc:'İlk dersini tamamla',ok:state.history.length>0||state.completed.length>0},{id:'streak7',name:'İstikrar',desc:'7 günlük öğrenme serisi',ok:state.streakMeta.longestStreak>=7},{id:'lessons25',name:'Bilgi Yolcusu',desc:'25 ders tamamla',ok:state.history.length+state.legacyCompletedCount>=25},{id:'master',name:'Usta Öğrenci',desc:'Bir ünitede %100 ustalık',ok:U.some((_,i)=>masteryFor(uid(i+1))===100)},{id:'final',name:'Kısım Ustası',desc:'Bir kısım finalini geç',ok:state.sectionFinal.completed||state.section2Final.completed},{id:'xp1000',name:'1000 XP',desc:'Öğrenerek 1000 XP kazan',ok:state.xp>=1000},{id:'perfect10',name:'Keskin Odak',desc:'10 kusursuz ders tamamla',ok:state.history.filter(x=>x.perfect).length>=10},{id:'reviews10',name:'Hatırlama Ritmi',desc:'10 tekrar dersi tamamla',ok:state.history.filter(x=>x.review).length>=10},{id:'lessons50',name:'Uzun Yol',desc:'50 ders tamamla',ok:state.history.length+state.legacyCompletedCount>=50},{id:'xp5000',name:'Bilgi Birikimi',desc:'Öğrenerek 5000 XP kazan',ok:state.xp>=5000}]}

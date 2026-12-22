@@ -23,17 +23,21 @@ App Store Connect › Uygulamalar › Ilnura. İlk sürüm **ücretsiz ve satı�
 | Name | App Functionality (uygulamaya yazılan ad, hesap açılırsa yedekte) | Evet |
 | User ID | App Functionality | Evet |
 | Gameplay Content (ilerleme, XP, lig puanı) | App Functionality | Evet |
-| Other User Content (soru bildirimi notu) | App Functionality | Hayır |
+| Other User Content (lig takma adı, halka adı, ad bildirimi) | App Functionality | Evet |
+| Sensitive Info (hesaba bağlı dinî eğitim ilerlemesi) | App Functionality | Evet |
+| Device ID (yedekteki rastgele kurulum numarası) | App Functionality | Evet |
+| Crash Data / Other Diagnostic Data (hata metni, sürüm, dil) | App Functionality | Hayır |
 
-Konum, rehber, fotoğraf, reklam kimliği, tarama geçmişi, çökme/analiz verisi: **toplanmıyor**.
+Soru bildirimi notu da "Other User Content" içindedir; hesaba bağlanmaz ama satır tek olduğu için "Evet" seç.
+Konum, rehber, fotoğraf, reklam kimliği, tarama geçmişi, davranış analizi: **toplanmıyor**.
 Hesap silme uygulamanın içinde: Profil › Hesap ve yedek › Hesabımı sil.
 
 ## 3. Yaş sınıflandırması
 - Şiddet, cinsellik, küfür, korku, alkol/uyuşturucu, tıbbi bilgi: **None / No**.
 - Simulated gambling, contests: **No**.
-- Loot boxes: sandıklar gerçek parayla **satılmaz**, yalnızca derslerde kazanılan Pırıltı ile açılır; olasılıklar gösterilir. Soru "para ile alınabilen rastgele ödül" diye soruyorsa **No**.
+- Loot boxes: sandıklar gerçek parayla **satılmaz**, yalnızca derslerde kazanılan Pırıltı ile açılır; hangi türün daha az çıktığı "?" düğmesinde yazar. Soru "para ile alınabilen rastgele ödül" diye soruyorsa **No**.
 - Unrestricted web access: **No**. Messaging and chat: **No**.
-- User-generated content: yalnızca ligde görünen takma ad (sunucuda süzülür). Sorulursa bunu belirt.
+- User-generated content: ligde ve halkada görünen takma ad ile halka adı. Sunucuda süzülür; her satırdaki "⋯" düğmesiyle bildirilir ve gizlenir, üç farklı kişinin bildirdiği ad kendiliğinden değişir. Sorulursa bunu belirt.
 
 Beklenen sonuç: 4+ veya 9+. Çıkan sonucu değiştirme.
 
@@ -44,8 +48,8 @@ Ilnura is a free app that teaches the basics of Islam with short lessons.
 - No account is needed: tap "Hadi başlayalım" / "Let's start", choose a companion and begin. Every feature except cloud backup and the weekly League works without signing in, so no demo account is provided. If you want to test sign-in, use Sign in with Apple.
 - The language can be changed on the first screen and in Profile > Settings (Turkish, English, German, French, Arabic).
 - There are no in-app purchases, no ads and no tracking.
-- Chests in the Market are opened only with "Sparkles", which are earned by finishing lessons. They cannot be bought. The odds are shown before opening.
-- The League shows only a nickname chosen by the learner; nicknames are filtered on the server. There is no chat.
+- Chests in the Market are opened only with "Sparkles", which are earned by finishing lessons. They cannot be bought. The "?" button shows which kinds are rarer.
+- The League shows only a nickname chosen by the learner; nicknames are filtered on the server. Every row has a "..." button to report the name or hide the person; a name reported by three people is replaced. There is no chat.
 - Account deletion: Profile > Account & backup > Delete my account.
 - Content sources: Tanzil (Arabic text), Elmalılı Hamdi Yazır and Pickthall (translations), Wikimedia Commons (recitations). See Quran > Sources and credits.
 ```
@@ -57,6 +61,8 @@ Uygulamada hazır (`ITSAppUsesNonExemptEncryption = false`); soru çıkmaz, çı
 ## 6. Göndermeden önce
 - [ ] Mali müşavirden: ücretsiz ve satışsız yayın için bir engel yok
 - [ ] Meal kullanım hakkı netleşti (Diyanet izni ya da 1938 aslı)
+- [ ] Mağaza derlemesi: iOS iş akışında `upload` ve **`store`** seçili (geliştirici araçları tamamen kapalı olur)
+- [ ] Apple anahtarı Supabase'e eklendi (`supabase/functions/revoke-apple`), destek e-postası `legal.js` içine yazıldı
 - [ ] Build seçildi, 5 dilin metin ve görselleri yüklendi
 - [ ] 5-10 kişi bir hafta denedi
 

@@ -63,7 +63,7 @@
         top:'-128%',
         width:'124%',
         height:'132%',
-        background:'#31EFCF',
+        background:'#1c2f74',
         willChange:'transform',
         transform:'translate3d(0,-18%,0)',
         backfaceVisibility:'hidden'
@@ -87,7 +87,7 @@
       width:'110%',
       height:'24px',
       borderRadius:'50%',
-      background:'#31EFCF',
+      background:'#1c2f74',
       opacity:'.45',
       filter:'blur(7px)'
     });

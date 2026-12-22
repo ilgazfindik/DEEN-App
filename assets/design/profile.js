@@ -30,7 +30,7 @@
   fr:{narration:'Style de narration',kicker:'TON PARCOURS',edit:'Modifier le profil',settings:'Paramètres',levelShort:n=>'Niv. '+n,toNext:n=>'Encore '+n+' XP avant le niveau suivant',streak:n=>'Série de '+n+' j',
    stats:'Statistiques',statsEmpty:'Termine ta première leçon et tes statistiques prendront vie ici.',today:'Aujourd’hui et cette semaine',week:'Cette semaine',quests:'Quêtes du jour',questNote:'Chaque quête ajoute un sceau au coffre du jour.',
    badges:'Badges',earnedCount:(a,b)=>a+' sur '+b+' obtenus',next:'Prochain',earned:'Obtenu',showAll:'Tout voir',showLess:'Voir moins',
-   prefs:'Préférences',calendar:'Calendrier d’apprentissage',goal:'Objectif du jour',goalValue:n=>n<=1?n+' leçon':n+' leçons',store:'Boutique d’étincelles',approach:'Ton approche d’apprentissage'}
+   prefs:'Préférences',calendar:'Calendrier d’apprentissage',goal:'Objectif du jour',goalValue:n=>n<=1?n+' leçon':n+' leçons',store:'Boutique d’Éclats',approach:'Ton approche d’apprentissage'}
  };
 
  const ICON={
@@ -108,7 +108,10 @@
  function identity(d,T){
   const st=appState(),lv=d.level||{n:1,progress:0,left:0},xp=Number(st.xp)||0,streak=Number(st.streak)||0;
   const r=46,c=2*Math.PI*r,p=Math.max(0,Math.min(100,Number(lv.progress)||0))/100;
-  const companion=d.avatar?.getAttribute('title')||'';
+  // The engine's title is Turkish; the onboarding's own names cover all five languages.
+  const pet=String(appState().profile?.companion||'').replace(/[^a-z]/g,'');let companion='';
+  try{const a=pet&&DEEN_I18N.t(pet),b=pet&&DEEN_I18N.t(pet+'Trait');if(a&&a!==pet)companion=a+(b&&b!==pet+'Trait'?' · '+b:'')}catch(_){}
+  if(!companion)companion=d.avatar?.getAttribute('title')||'';
   return '<section class="dsp-id" aria-label="'+esc(d.name)+'">'+
    '<button type="button" class="dsp-gear" data-dsp="settings" aria-label="'+esc(T.settings)+'">'+svg('gear')+'</button>'+
    '<div class="dsp-id-main">'+

@@ -7,6 +7,16 @@ Son güncelleme: 22 Aralık 2026
 - ~~Supabase şifre ayarları~~ yapıldı (14 Aralık). Sızdırılmış şifre kontrolü uygulamanın içinde.
 - 13 eksik Arapça harf sesi ve 2 dinleme dersinin ses kayıtları.
 
+- **Destek e-postası:** açılınca `assets/design/legal.js` içindeki `email` alanına yazılacak.
+- **Apple bağlantı kapatma anahtarı:** Supabase › Edge Functions › Secrets: `APPLE_TEAM_ID`, `APPLE_KEY_ID`, `APPLE_SERVICE_ID`, `APPLE_PRIVATE_KEY`. Girilene kadar hesap yine silinir, kullanıcıya elle nasıl kaldıracağı yazılır.
+- **Supabase e-posta gönderimi:** varsayılan servis saatte çok az e-posta gönderir; yayından önce özel SMTP bağlanmalı.
+
+## İnceleme düzeltmeleri (22 Aralık 2026)
+- Yapıldı: Arapçada bölüm sonu sınavları, ücretsiz ders kuralı ana düğmede, mağaza derlemesinde yönetici araçları kapalı (`store` girdisi), iki cihaz eşitlemesi, yedeği geri getirme, iPhone'da dosya paylaşma, iPhone'da ikinci yedek, dolu hafıza uyarısı, hata kaydı, ad bildir/gizle, halka devri, ders sonu çıkışı, enerji penceresi, kolay Günün Soruları, ders öncesi bilgi kartları (`scripts/learn-extra/build_intro.py`), dil kaçakları, tek para adı.
+- Veritabanı: `supabase/schema.sql` + `supabase/migrations/`. **Yeni sürüm yayınlanmadan önce** `20261222_league_safety.sql` ve `revoke-apple` canlıya alınmalı.
+- En düşük iOS sürümü 16.4 oldu.
+- Sonraki sürüme kalanlar: tek görev listesi, abdest-namaz rehberi, namaz vakitleri, seviye belirleme, ebeveyn görünümü.
+
 ## Ürün kararları (14 Aralık) — yapıldı
 - [x] Ders geçme eşiği %50 (önce %70'ti ve yanlışlar düzeltilince her ders geçiyordu). Bölüm finalleri %80'de kaldı.
 - [x] Yarıda kalan derste harcanan enerji geri verilmez (karar: böyle kalsın).

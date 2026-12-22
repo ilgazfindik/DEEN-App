@@ -10,6 +10,7 @@ class MainViewController: CAPBridgeViewController {
         bridge?.registerPluginInstance(WidgetBridgePlugin())
         bridge?.registerPluginInstance(SubscriptionsPlugin())
         bridge?.registerPluginInstance(AuthSessionPlugin())
+        bridge?.registerPluginInstance(FilesPlugin())
     }
 
     /// TestFlight and debug builds get the developer tools (the admin panel); the App Store build never does. The flag goes
@@ -27,8 +28,15 @@ class MainViewController: CAPBridgeViewController {
         return configuration
     }
 
+    /// A build made for the App Store (workflow input "store" writes IlnuraStoreBuild into Info.plist). It never shows the
+    /// developer tools, also not in TestFlight or in App Review, which run it in Apple's sandbox like a test build.
+    static var isStoreBuild: Bool {
+        return Bundle.main.object(forInfoDictionaryKey: "IlnuraStoreBuild") as? Bool ?? false
+    }
+
     /// True for a debug build or a build installed from TestFlight (its App Store receipt is a sandbox receipt).
     static var isTestBuild: Bool {
+        if isStoreBuild { return false }
         #if DEBUG
         return true
         #else
@@ -74,6 +82,10 @@ public class NativeTabBarPlugin: CAPPlugin, CAPBridgedPlugin, UITabBarDelegate {
     /// second check next to the document-start flag: the sandbox App Store receipt, and on iOS 16+ the app transaction's
     /// environment (Sandbox for TestFlight, Xcode for a debug install).
     @objc func buildInfo(_ call: CAPPluginCall) {
+        if MainViewController.isStoreBuild {
+            call.resolve(["testBuild": false, "source": "store"])
+            return
+        }
         if MainViewController.isTestBuild {
             call.resolve(["testBuild": true, "source": "receipt"])
             return
@@ -216,5 +228,74 @@ public class NativeTabBarPlugin: CAPPlugin, CAPBridgedPlugin, UITabBarDelegate {
             blue: CGFloat(rgb & 0xFF) / 255,
             alpha: 1
         )
+    }
+}
+
+/// Files the web view cannot handle itself (it has no downloads):
+///   share({ name, text })   -> {}           writes a small text file and opens the share sheet (Files, Mail, AirDrop)
+///   saveBackup({ data })    -> {}           keeps one copy of the learner's progress in the app's own folder
+///   loadBackup()            -> { data? }    the copy, used when iOS has cleared the web view's storage
+@objc(FilesPlugin)
+public class FilesPlugin: CAPPlugin, CAPBridgedPlugin {
+    public let identifier = "FilesPlugin"
+    public let jsName = "DeenFiles"
+    public let pluginMethods: [CAPPluginMethod] = [
+        CAPPluginMethod(name: "share", returnType: CAPPluginReturnPromise),
+        CAPPluginMethod(name: "saveBackup", returnType: CAPPluginReturnPromise),
+        CAPPluginMethod(name: "loadBackup", returnType: CAPPluginReturnPromise)
+    ]
+
+    private var backupURL: URL? {
+        let manager = FileManager.default
+        guard let folder = try? manager.url(for: .applicationSupportDirectory, in: .userDomainMask, appropriateFor: nil, create: true) else { return nil }
+        return folder.appendingPathComponent("progress-backup.json")
+    }
+
+    @objc func saveBackup(_ call: CAPPluginCall) {
+        guard let text = call.getString("data"), let url = backupURL else {
+            call.reject("nothing to save")
+            return
+        }
+        do {
+            try Data(text.utf8).write(to: url, options: [.atomic, .completeFileProtectionUntilFirstUserAuthentication])
+            call.resolve()
+        } catch {
+            call.reject("save failed")
+        }
+    }
+
+    @objc func loadBackup(_ call: CAPPluginCall) {
+        guard let url = backupURL, let text = try? String(contentsOf: url, encoding: .utf8) else {
+            call.resolve([:])
+            return
+        }
+        call.resolve(["data": text])
+    }
+
+    @objc func share(_ call: CAPPluginCall) {
+        guard let text = call.getString("text"), let name = call.getString("name"), !name.contains("/") else {
+            call.reject("name and text are required")
+            return
+        }
+        let url = FileManager.default.temporaryDirectory.appendingPathComponent(name)
+        do {
+            try Data(text.utf8).write(to: url, options: .atomic)
+        } catch {
+            call.reject("write failed")
+            return
+        }
+        DispatchQueue.main.async { [weak self] in
+            guard let host = self?.bridge?.viewController else {
+                call.reject("no view")
+                return
+            }
+            let sheet = UIActivityViewController(activityItems: [url], applicationActivities: nil)
+            // iPad shows the sheet as a popover, which needs an anchor.
+            sheet.popoverPresentationController?.sourceView = host.view
+            sheet.popoverPresentationController?.sourceRect = CGRect(x: host.view.bounds.midX, y: host.view.bounds.midY, width: 1, height: 1)
+            sheet.popoverPresentationController?.permittedArrowDirections = []
+            sheet.completionWithItemsHandler = { _, _, _, _ in try? FileManager.default.removeItem(at: url) }
+            host.present(sheet, animated: true) { call.resolve() }
+        }
     }
 }

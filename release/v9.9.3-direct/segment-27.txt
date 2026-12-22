@@ -734,3 +734,5 @@
      if(!x.concept)return true;
      if(!lastConceptPos.has(x.concept))return true;
      return pos-lastConceptPos.get(x.concept)>=3;
+    });
+    if(spacedConcept.length)candidates=spacedConcept;

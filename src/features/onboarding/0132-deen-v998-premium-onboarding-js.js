@@ -60,7 +60,7 @@
 
  function ageCards(){
   return '<div class="v998-list">'+Object.entries(AGES).map(([id,a])=>
-    '<button class="v998-choice '+(state.learningProfile===id?'selected':'')+'" type="button" onclick="DEEN_PREMIUM_ONBOARDING.age(\''+id+'\')">'+
+    '<button class="v998-choice '+(state.onboardingAgeChosen&&state.learningProfile===id?'selected':'')+'" type="button" onclick="DEEN_PREMIUM_ONBOARDING.age(\''+id+'\')">'+
     '<span class="choice-ico">'+a.icon+'</span><span><b>'+esc(T(id))+' ('+a.range+')</b><small>'+esc(T(id+'Desc'))+'</small></span><span class="v998-radio"></span></button>'
   ).join('')+'</div>';
  }
@@ -118,7 +118,7 @@
   if(step===2){const r=frame(2,
     '<div class="v998-copy"><h1>'+esc(T('ageTitle'))+'</h1><p>'+esc(T('ageSub'))+'</p></div>'+
     ageCards(),
-    {bottom:primary(esc(T('next')),'onboarding(3)')}
+    {bottom:primary(esc(T('next')),'DEEN_PREMIUM_ONBOARDING.ageNext()')}
   );const b=LIVE&&r.querySelector('.v998-back');if(b)b.setAttribute('onclick','DEEN_PREMIUM_ONBOARDING.why()');return r}
 
   if(step===3)return frame(3,
@@ -159,6 +159,12 @@
   try{saveState()}catch(e){}
   if(LIVE)return why();
   render(2);
+ }
+
+ // Nothing is preselected. Going on without a choice keeps the texts as written (the adult wording).
+ function ageNext(){
+  if(!state.onboardingAgeChosen){state.learningProfile='adult';try{window.DEEN_AGE_PROFILE?.set?.('adult',{persist:false,refresh:false})}catch(e){}try{saveState()}catch(e){}}
+  render(3);
  }
 
  function age(id){
@@ -237,14 +243,16 @@
   try{updateUI()}catch(e){}
   try{window.DEEN_PROFILE_COMPANION_SYNC?.apply?.()}catch(e){}
   try{window.DEEN_COMPANION_ASSETS?.renderProfile?.()}catch(e){}
-  try{scrollToCurrent('U01')}catch(e){}
+  // The first look at the home page starts at its top, with the "start your first lesson" card.
+  const top=()=>{for(const id of ['learnScreen','learnScroll'])try{const n=document.getElementById(id);if(n)n.scrollTop=0}catch(e){}};
+  top();requestAnimationFrame(top);setTimeout(top,350);
  }
 
  function skip(){
   if(state?.settings?.onboardingLanguageConfirmed!==true)return window.DEEN_LANGUAGE_ONBOARDING?.render?.()||false;
   ensure();
   state.profile.name=state.profile.name||'Yolcu';
-  state.learningProfile=AGES[state.learningProfile]?state.learningProfile:'teen';
+  if(!state.onboardingAgeChosen||!AGES[state.learningProfile])state.learningProfile='adult';
   state.profile.companion=state.profile.companion||'owl';
   state.minutes=10;
   state.dailyGoal=2;
@@ -333,7 +341,7 @@
  window.finishOnboarding=finish;
  window.DEEN_PREMIUM_ONBOARDING={
   version:VERSION,
-  render,nameNext,age,animal,animalNext,minutes,goal,finish,skip,reason,reasonNext,why,meet,
+  render,nameNext,age,ageNext,animal,animalNext,minutes,goal,finish,skip,reason,reasonNext,why,meet,
   transitions:{type:'soft-slide',durationMs:320,cardDelayMs:48,finish:'mint-liquid',finishDurationMs:720},
   snapshot:()=>({
     name:state.profile?.name,

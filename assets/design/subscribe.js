@@ -86,16 +86,20 @@
  const today=()=>{const d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()};
  const freeUsed=()=>{try{const v=JSON.parse(localStorage.getItem(FREEKEY)||'null');return v&&v.day===today()?Number(v.n)||0:0}catch(_){return 0}};
  const freeLeft=()=>salesOn()?0:Math.max(0,FREE_PER_DAY-freeUsed());
- function wrapStart(){
-  const orig=window.startStage;if(typeof orig!=='function'||orig.__deenFree)return;
+ // Lessons start in two ways: startStage (a single stage) and startMacroStage (the path and the home button). One may call
+ // the other, so only the outer call counts the lesson.
+ let freeDepth=0;
+ function wrapStart(){wrapOne('startStage');wrapOne('startMacroStage')}
+ function wrapOne(name){
+  const orig=window[name];if(typeof orig!=='function'||orig.__deenFree)return;
   const w=function(id,...rest){
-   const st=app();if(!st||st.premium||freeLeft()<=0)return orig.call(this,id,...rest);
+   const st=app();if(!st||st.premium||freeDepth>0||freeLeft()<=0)return orig.call(this,id,...rest);
    try{refillEnergy()}catch(_){}
    const e0=st.energy,t0=st.lastEnergyAt;let before=null;try{before=session}catch(_){}
-   st.energy=30;let started=false;
+   st.energy=30;let started=false;freeDepth++;
    try{return orig.call(this,id,...rest)}
    finally{
-    let now=null;try{now=session}catch(_){}
+    freeDepth--;let now=null;try{now=session}catch(_){}
     started=!!now&&now!==before&&st.energy<30;
     st.energy=e0;st.lastEnergyAt=t0;
     if(started){const n=freeUsed()+1;try{localStorage.setItem(FREEKEY,JSON.stringify({day:today(),n}))}catch(_){}
@@ -105,7 +109,7 @@
    }
   };
   try{for(const k of Object.keys(orig))if(!(k in w))w[k]=orig[k]}catch(_){}
-  w.__deenFree=true;w.__deenFreeOriginal=orig;window.startStage=w;
+  w.__deenFree=true;w.__deenFreeOriginal=orig;window[name]=w;
  }
  const toastMsg=m=>{try{const t=document.getElementById('v5Toast');if(t&&t.parentElement!==document.body){document.body.appendChild(t);t.style.position='fixed'}toast(m)}catch(_){}};
 

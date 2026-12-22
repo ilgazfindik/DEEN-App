@@ -417,3 +417,4 @@ html body .mk-sheet .mk-guide-row b{font:900 15px/1 var(--ds-font,inherit);color
 html body .mk-sheet .mk-guide-row small{font:600 13px/1.3 var(--ds-font,inherit);color:#c3d4ff}
 @media (max-width:350px){html body #marketScreen .mk-tab{font-size:12px;gap:4px}html body #marketScreen .mk-tab svg{width:15px;height:15px}html body #marketScreen .mk-gift{gap:8px;padding:8px}html body #marketScreen .mk-gift .mk-art{width:58px}html body #marketScreen .mk-gift .mk-price{padding:3px 9px}}
 @media (max-width:374px){html body #marketScreen .mk-tab{flex-direction:column;gap:3px;min-height:48px}html body #marketScreen .mk-tab span{max-width:100%}.mk-offer{padding-top:32px}}
+html body #marketScreen[dir="rtl"]{direction:rtl!important}

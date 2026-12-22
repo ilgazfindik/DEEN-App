@@ -20,7 +20,15 @@ const DEFAULT_STATE={xp:0,energy:30,streak:0,premium:false,completed:[],mistakes
 const MAX_ENERGY=30;
 let volatileStorage={};
 function storageGet(key){try{return window.localStorage.getItem(key)}catch(e){return Object.prototype.hasOwnProperty.call(volatileStorage,key)?volatileStorage[key]:null}}
-function storageSet(key,value){try{window.localStorage.setItem(key,value)}catch(e){volatileStorage[key]=String(value)}}
+function storageSet(key,value){
+ const put=()=>{window.localStorage.setItem(key,value);delete volatileStorage[key];return true};
+ try{return put()}catch(e){}
+ // Storage is full: old safety copies go first, today's progress stays.
+ for(const old of ['deen_v5_migration_backup','deen_v5_before_import','deen_v5_before_reset','deen_cloud_backup','deen_v57_last_good_state']){if(old===key)continue;try{if(window.localStorage.getItem(old)==null)continue;window.localStorage.removeItem(old);return put()}catch(e){}}
+ volatileStorage[key]=String(value);
+ if(key==='deen_v4_1_state'&&!window.__deenStorageWarned){window.__deenStorageWarned=true;const m={tr:'Telefonda yer kalmadı, ilerlemen kaydedilemiyor. Biraz yer açıp uygulamayı yeniden başlat.',en:'Your phone is out of space, so your progress cannot be saved. Free some space and restart the app.',de:'Der Speicher ist voll, dein Fortschritt kann nicht gesichert werden. Schaffe etwas Platz und starte die App neu.',fr:'Le stockage est plein : ta progression ne peut pas être enregistrée. Libère de l’espace et relance l’app.',ar:'لا توجد مساحة كافية، ولا يمكن حفظ تقدّمك. وفّر بعض المساحة ثم أعد تشغيل التطبيق.'};setTimeout(()=>{try{toast(m[window.DEEN_APP_LOCALE?.get?.()]||m.tr)}catch(e){}},600)}
+ return false;
+}
 function storageRemove(key){try{window.localStorage.removeItem(key)}catch(e){delete volatileStorage[key]}}
 let state=loadState(),session=null,matchState=null,currentChoiceSelection=null;
 function loadState(){
@@ -67,7 +75,7 @@ function chooseSectionFinal(){const selected=[],used=new Set(),unitCounts={U01:0
 function finalPriorityIds(qs){const weak=finalWeakConceptCounts(),ids=new Set();for(const q of qs){if(state.mistakes.includes(q.id)||weak[q.concept_id]||(state.stageScores[q.stage_id]||100)<80)ids.add(q.id)}return ids}
 function setLessonStatus(finalMode){const el=document.getElementById('lessonStatus');if(!el)return;if(finalMode)el.innerHTML='🏆 <span>FINAL</span>';else el.innerHTML='ϟ <span id="lessonEnergy">'+(state.premium?'∞':state.energy)+'</span>'}
 function resetResultView(finalMode){DEENFeel.end('result');DEENFeel.end('return');document.getElementById('resultContinueBtn').disabled=false;const rv=document.getElementById('resultView');rv.classList.remove('show');rv.classList.toggle('final-mode',!!finalMode);document.getElementById('resultTitle').textContent=finalMode?'Temeller Ustalığı':'Ders tamamlandı';document.getElementById('resultSubtitle').textContent=finalMode?'Kısım 1 final sonucu':'Öğrenme doğruluğu';document.getElementById('resultContinueBtn').textContent='YOLCULUĞA DEVAM';document.getElementById('resultContinueBtn').onclick=finishLesson;document.getElementById('resultPct').style.color='';document.getElementById('resultMedal').style.borderColor='';document.getElementById('resultMedal').style.color=''}
-function startSectionFinalBase(){if(window.DEEN_APP_LOCALE?.get?.()==='ar')return window.DEEN_ARABIC_UI?.pending?.();if(!finalUnlocked())return;const qs=chooseSectionFinal();if(qs.length!==20){alert('Final soru havuzu hazırlanamadı.');return}session={stage:{id:'SECTION1-FINAL',title:'Temeller Ustalığı',xp:260,energy:0},final:true,questions:qs,index:0,correct:0,combo:0,bestCombo:0,responses:[],priorityIds:finalPriorityIds(qs)};document.getElementById('lesson').classList.add('active');document.getElementById('quizView').style.display='flex';resetResultView(true);setLessonStatus(true);renderQuestion()}
+function startSectionFinalBase(){if(!finalUnlocked())return;const qs=chooseSectionFinal();if(qs.length!==20){alert('Final soru havuzu hazırlanamadı.');return}session={stage:{id:'SECTION1-FINAL',title:'Temeller Ustalığı',xp:260,energy:0},final:true,questions:qs,index:0,correct:0,combo:0,bestCombo:0,responses:[],priorityIds:finalPriorityIds(qs)};document.getElementById('lesson').classList.add('active');document.getElementById('quizView').style.display='flex';resetResultView(true);setLessonStatus(true);renderQuestion()}
 function finalUnitBreakdown(){const stats={};for(const u of Object.keys(FINAL_UNIT_QUOTAS))stats[u]={correct:0,total:0};for(const r of session.responses){if(stats[r.unit]){stats[r.unit].total++;if(r.correct)stats[r.unit].correct++}}return stats}
 function topWrongTopics(){const c={};for(const r of session.responses){if(!r.correct)c[r.topic]=(c[r.topic]||0)+1}return Object.entries(c).sort((a,b)=>b[1]-a[1]).slice(0,2).map(x=>x[0])}
 
@@ -446,32 +454,3 @@ function renderFillBlank(q,area){
    }
 
    function removePointerGhost(){
-     pointerGhost?.remove();
-     pointerGhost=null;
-     document.querySelectorAll('#lesson .v1040-fill-slot.drag-over').forEach(x=>x.classList.remove('drag-over'));
-   }
-
-   function startPointerDrag(e,button,value){
-     if(feedbackOpen()||e.button>0)return;
-     const sx=e.clientX,sy=e.clientY;
-     let active=false;
-     let suppressClick=false;
-
-     const move=ev=>{
-       if(ev.pointerId!==e.pointerId)return;
-       const dx=ev.clientX-sx,dy=ev.clientY-sy;
-       if(!active&&Math.hypot(dx,dy)<8)return;
-       active=true;
-       suppressClick=true;
-       ev.preventDefault();
-
-       if(!pointerGhost){
-         pointerGhost=button.cloneNode(true);
-         pointerGhost.classList.add('v1040-drag-ghost');
-         document.body.appendChild(pointerGhost);
-         button.classList.add('dragging');
-       }
-       pointerGhost.style.left=ev.clientX+'px';
-       pointerGhost.style.top=ev.clientY+'px';
-
-       const target=document.elementFromPoint(ev.clientX,ev.clientY)?.closest?.('.v1040-fill-slot');

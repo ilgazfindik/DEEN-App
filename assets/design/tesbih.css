@@ -157,3 +157,5 @@ img.tes-art{display:block;object-fit:contain}
 
 .tes-zk.long{max-width:360px}.tes-zk.long .tes-ar{font-size:21px;line-height:1.6}.tes-zk.long .tes-ok{font-size:14px;line-height:1.35}.tes-zk.long .tes-mn{font-size:12px}
 @media (max-width:350px){.tes-title{font-size:13px;line-height:1.15}.tes-zk.long .tes-ar{font-size:18px}}
+/* A long dhikr name gets the space between the buttons on two short lines at most */
+.tes-top .tes-title{flex:1 1 auto;min-width:0;font-size:clamp(13px,4vw,17px)!important;line-height:1.15!important;overflow:hidden;display:-webkit-box!important;-webkit-line-clamp:2;-webkit-box-orient:vertical;text-align:center}

@@ -12,7 +12,7 @@
   const U03_UNIQUE_CAPS=[14,14,14,13,5];
   const PROFILES={
     learn:[
-      {key:'easy_intro',title:'Çok Kolay Tanışma',goal:'Konuyla güvenli ve düşük eforlu bir ilk temas kur.',types:['multiple_choice','true_false','card_grid'],cog:['recognition'],dif:['easy'],target:5,accent:'#65e0ca'},
+      {key:'easy_intro',title:'Çok Kolay Tanışma',get goal(){return (window.DEEN_APP_LOCALE?.get?.()||'tr')==='tr'?'Konunun temel kavramlarıyla tanış.':'Konuyla güvenli ve düşük eforlu bir ilk temas kur.'},types:['multiple_choice','true_false','card_grid'],cog:['recognition'],dif:['easy'],target:5,accent:'#65e0ca'},
       {key:'core_recognition',title:'Temel Kavram Tanıma',goal:'Ana kavramları örnekler ve karşıtları üzerinden tanı.',types:['multiple_choice','matching','true_false','missing_item'],cog:['recognition','recall'],dif:['easy','medium'],target:5,accent:'#76dfcd'},
       {key:'controlled_recall',title:'Kontrollü Recall',goal:'İpuçları azalırken temel bilgiyi kontrollü biçimde geri çağır.',types:['fill_blank','progressive_recall','missing_item','multiple_choice'],cog:['recall','recognition'],dif:['easy','medium'],target:5,accent:'#d8c77e'}
     ],

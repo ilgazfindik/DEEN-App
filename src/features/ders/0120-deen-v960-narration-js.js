@@ -46,7 +46,7 @@
  }
  function selectVoice(){
   if(!supported())return null;const voices=window.speechSynthesis.getVoices?.()||[];
-  if(window.DEEN_APP_LOCALE?.get?.()==='en'){const english=voices.filter(v=>/^en([_-]|$)/i.test(v.lang||''));const voice=english.find(v=>v.localService)||english[0]||null;lastVoice=voice?.name||'';return voice;}
+  const app=window.DEEN_APP_LOCALE?.get?.()||'tr';if(app!=='tr'){const own=voices.filter(v=>String(v.lang||'').toLowerCase().split(/[_-]/)[0]===app);const voice=own.find(v=>v.localService)||own[0]||null;lastVoice=voice?.name||'';return voice;}
   const tr=voices.filter(v=>/^tr([_-]|$)/i.test(v.lang||''));
   const voice=tr.find(v=>v.localService)||tr[0]||voices.find(v=>/^tr/i.test(v.lang||''))||null;
   lastVoice=voice?.name||'';return voice;
@@ -59,7 +59,7 @@
   const q=currentQuestion();if(isMediaQuestion(q)){try{toast?.('Bu içerikte yalnız doğrulanmış ses kaydı kullanılır.')}catch(_){}return false}
   const value=clean(text);if(!value)return false;stop('replace');
   try{
-   const u=new SpeechSynthesisUtterance(value);u.lang=window.DEEN_APP_LOCALE?.get?.()==='en'?'en-US':'tr-TR';u.rate=rateMap[s.settings.narrationRate]||.95;u.pitch=1;u.volume=1;
+   const u=new SpeechSynthesisUtterance(value);u.lang={en:'en-US',de:'de-DE',fr:'fr-FR',ar:'ar-SA'}[window.DEEN_APP_LOCALE?.get?.()]||'tr-TR';u.rate=rateMap[s.settings.narrationRate]||.95;u.pitch=1;u.volume=1;
    const voice=selectVoice();if(voice)u.voice=voice;
    if(button){button.classList.add('active');button.setAttribute('aria-pressed','true');const label=button.querySelector('[data-v960-label]');if(label)label.textContent='Durdur'}
    document.documentElement.dataset.deenNarrating=kind;speaks++;
@@ -93,7 +93,9 @@
  function injectSettings(){
   const body=document.getElementById('v5SheetBody');if(!body||body.querySelector('.v960-narration-settings'))return false;const s=ensure();
   const group=document.createElement('div');group.className='v690-setting-group v960-narration-settings';
-  group.innerHTML=`<small>SESLİ ANLATIM</small><p class="v960-setting-copy">Soru, seçenek ve açıklama metinlerini cihazın Türkçe konuşma motoruyla dinle. Kur’an kıraati, şehadet telaffuzu ve doğrulanmış dinleme içerikleri yapay sesle okunmaz.</p><label class="v5-toggle"><span>Sesli anlatım düğmeleri</span><input type="checkbox" ${s.settings.narration?'checked':''}></label><label class="v5-toggle"><span>Soruyu otomatik oku</span><input data-v960-autoq type="checkbox" ${s.settings.narrationAutoQuestion?'checked':''}></label><label class="v5-toggle"><span>Açıklamayı otomatik oku</span><input data-v960-autof type="checkbox" ${s.settings.narrationAutoFeedback?'checked':''}></label><div class="v960-rate-row">${[['slow','Yavaş'],['normal','Normal'],['fast','Hızlı']].map(([k,t])=>`<button type="button" class="v960-rate-btn ${s.settings.narrationRate===k?'selected':''}" data-rate="${k}">${t}</button>`).join('')}</div>${supported()?'':'<p class="v960-tts-unavailable">Bu tarayıcı konuşma sentezini desteklemiyor. Metinler normal biçimde kullanılmaya devam eder.</p>'}`;
+  const copy={tr:'Soru, seçenek ve açıklamaları telefonunun sesiyle dinle. Kur’an okuyuşu ve şehadet yapay sesle okunmaz.',en:'Listen to questions, options and explanations in your phone’s voice. Quran recitation and the Shahada are never read by an artificial voice.',de:'Höre Fragen, Antworten und Erklärungen mit der Stimme deines Telefons. Koranrezitation und Schahada werden nie von einer künstlichen Stimme gelesen.',fr:'Écoute les questions, les réponses et les explications avec la voix de ton téléphone. La récitation du Coran et la Shahada ne sont jamais lues par une voix artificielle.',ar:'استمع إلى الأسئلة والخيارات والشروح بصوت هاتفك. لا تُقرأ تلاوة القرآن والشهادتان بصوت اصطناعي أبدًا.'}[window.DEEN_APP_LOCALE?.get?.()||'tr'];
+  const auto={tr:'Soruyu otomatik oku',en:'Read the question automatically',de:'Frage automatisch vorlesen',fr:'Lire automatiquement la question',ar:'اقرأ السؤال تلقائيًا'}[window.DEEN_APP_LOCALE?.get?.()||'tr'];
+  group.innerHTML=`<small>SESLİ ANLATIM</small><p class="v960-setting-copy">${copy}</p><label class="v5-toggle"><span>Sesli anlatım düğmeleri</span><input type="checkbox" ${s.settings.narration?'checked':''}></label><label class="v5-toggle"><span>${auto}</span><input data-v960-autoq type="checkbox" ${s.settings.narrationAutoQuestion?'checked':''}></label><label class="v5-toggle"><span>Açıklamayı otomatik oku</span><input data-v960-autof type="checkbox" ${s.settings.narrationAutoFeedback?'checked':''}></label><div class="v960-rate-row">${[['slow','Yavaş'],['normal','Normal'],['fast','Hızlı']].map(([k,t])=>`<button type="button" class="v960-rate-btn ${s.settings.narrationRate===k?'selected':''}" data-rate="${k}">${t}</button>`).join('')}</div>${supported()?'':'<p class="v960-tts-unavailable">Bu tarayıcı konuşma sentezini desteklemiyor. Metinler normal biçimde kullanılmaya devam eder.</p>'}`;
   const toggles=group.querySelectorAll('input');toggles[0].onchange=e=>setSetting('narration',e.target.checked);toggles[1].onchange=e=>setSetting('narrationAutoQuestion',e.target.checked);toggles[2].onchange=e=>setSetting('narrationAutoFeedback',e.target.checked);group.querySelectorAll('[data-rate]').forEach(b=>b.onclick=()=>setRate(b.dataset.rate));
   const first=body.querySelector('.v690-setting-group');first?first.after(group):body.prepend(group);return true;
  }
