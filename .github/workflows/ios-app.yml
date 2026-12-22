@@ -26,6 +26,10 @@ on:
         description: 'Sign, archive and upload to TestFlight (needs the App Store Connect secrets)'
         type: boolean
         default: false
+      sign_only:
+        description: 'Trial: sign, archive and export like an upload, but send nothing to Apple'
+        type: boolean
+        default: false
       runner:
         description: 'Mac runner (xcode-27 builds with the iOS 27 SDK; Intel queues are often shorter when Apple-silicon runners are busy)'
         type: choice
@@ -58,7 +62,7 @@ jobs:
 
   simulator-build:
     # An upload archives the app anyway, so it skips this extra Mac job (and its queue).
-    if: ${{ !(github.event_name == 'workflow_dispatch' && inputs.upload) }}
+    if: ${{ !(github.event_name == 'workflow_dispatch' && (inputs.upload || inputs.sign_only)) }}
     # Intel: Apple-silicon runners were often unavailable for hours (Dec 2026).
     # A manual run without upload tries the chosen runner (e.g. xcode-27) before it is used for a real upload.
     runs-on: ${{ github.event_name == 'workflow_dispatch' && inputs.runner || 'macos-15-intel' }}
@@ -105,7 +109,7 @@ jobs:
           plutil -extract NSExtension.NSExtensionPointIdentifier raw "$APP/PlugIns/IlnuraWidgetExtension.appex/Info.plist" | grep -q com.apple.widgetkit-extension
 
   testflight:
-    if: ${{ !cancelled() && github.event_name == 'workflow_dispatch' && inputs.upload && needs.signing-test.result == 'success' && needs.simulator-build.result != 'failure' }}
+    if: ${{ !cancelled() && github.event_name == 'workflow_dispatch' && (inputs.upload || inputs.sign_only) && needs.signing-test.result == 'success' && needs.simulator-build.result != 'failure' }}
     needs: [signing-test, simulator-build]
     runs-on: ${{ inputs.runner || 'macos-latest' }}
     timeout-minutes: 60
@@ -181,7 +185,7 @@ jobs:
           <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
           <plist version="1.0"><dict>
             <key>method</key><string>app-store-connect</string>
-            <key>destination</key><string>upload</string>
+            <key>destination</key><string>${{ inputs.upload && 'upload' || 'export' }}</string>
             <key>teamID</key><string>$TEAM_ID</string>
             <key>signingStyle</key><string>manual</string>
             <key>signingCertificate</key><string>Apple Distribution</string>
@@ -190,7 +194,7 @@ jobs:
           </dict></plist>
           PLIST
           xcodebuild -exportArchive -archivePath "$RUNNER_TEMP/App.xcarchive" \
-            -exportOptionsPlist "$RUNNER_TEMP/ExportOptions.plist" \
+            -exportOptionsPlist "$RUNNER_TEMP/ExportOptions.plist" -exportPath "$RUNNER_TEMP/export" \
             -authenticationKeyPath "$SIGN_DIR/auth/AuthKey_$KEY_ID.p8" \
             -authenticationKeyID "$KEY_ID" -authenticationKeyIssuerID "$ISSUER_ID" | tail -40
 

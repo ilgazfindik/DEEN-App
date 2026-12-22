@@ -301,7 +301,7 @@
  function itemName(it){return it.slot?outName(it):itName(it.id)}
  function insetShadow(css){const parts=[];let d=0,cur='';for(const ch of css){if(ch==='(')d++;if(ch===')')d--;if(ch===','&&d===0){parts.push(cur);cur=''}else cur+=ch}parts.push(cur);return parts.map(x=>'inset '+x.trim()).join(',')}
  /* the animal on the stage: what is saved, with the draft laid over it */
- // The same outfit on the grown animal. Those without a `grown` picture (headscarves) keep their own drawing: mane and beard do not fit under them.
+ // The same outfit on the grown animal. One without a `grown` picture keeps its own drawing.
  const grownOutfit=(a,o)=>{const p=stageArt(a);if(!p||!o||o.full!==true)return'';if(o.default===true)return p;return o.grown!==true?'':'assets/companions/outfits/'+a+'/'+(/_bilge\.webp$/.test(p)?'bilge':'genc')+'/'+o.id+'.webp'};
  function charHtml(a,m,eff,cls){
   eff=eff||(k=>effId(k,a,m));
