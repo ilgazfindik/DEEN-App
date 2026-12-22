@@ -82,7 +82,7 @@
    Promise.all(UI_PACKS.map(getJSON)),
    fetch('./assets/i18n/english-ui.draft.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw Error('DE_UI_REFERENCE_HTTP');return r.json()}),
    getJSON(LEAK_PACK),
-   import(BASE+'german-ui.renderer.staging.mjs')
+   import(BASE+'german-ui.renderer.staging.js')
   ]);
   let renderer=null;
   // Stage headers print unit titles in Turkish upper case ("İSLAM NEDİR?"); map them back to the reviewed title.

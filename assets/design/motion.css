@@ -1061,3 +1061,7 @@ html body dialog.ds-full .v670-card.opened:not(.claimed) .v670-chest.ds-art,html
 .ds-unit-scene.us-still{opacity:1}.ds-unit-scene.us-still :is(.us-f,.us-p,.us-tw,.us-pet,.us-kicker,.us-name,.us-tap,.us-pop-g,.us-coin-drop,.us-orbit,.us-swing,.us-bloom){opacity:1;transform:none}
 .ds-unit-scene.us-still .us-d{stroke-dashoffset:0}.ds-unit-scene.us-still :is(.us-rise,.us-unroll){transform:none}.ds-unit-scene.us-still .us-turn{transform:rotate(30deg)}
 .ds-unit-scene.us-still :is(.us-drop,.us-ripple,.us-rise-dot){opacity:0}
+
+/* Large iPhone text (motion.js): body text grows; big titles and labels in tight boxes keep their size. */
+html.ds-text-lg body :is(h1,h2,.ds-nba-title,.dsp-prem-title,.dsp-prem-perks,.dsr-stats,.tes-top,.tes-cnt,.dcz-tabs3,.dcz-pill,.v910-phasebar,.mk-tabs,.mk-price,.mk-sale,.mk-dot,.mk-rar,.app-header,nav.bottomnav){-webkit-text-size-adjust:100%!important;text-size-adjust:100%!important}
+html.ds-text-lg body .sub-soon-badge{margin:4px}

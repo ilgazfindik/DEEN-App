@@ -22,6 +22,26 @@
  // Sounds go through the engine's DEENSound, so the sound setting and its rules apply (sound.js).
  const sfx=kind=>{try{window.DEENSound?.play?.(kind)}catch(_){}};
 
+ // ---- iPhone text size ----
+ // Settings > Display > Text Size (Dynamic Type) also sizes the app's text. The system body font follows that setting:
+ // 17 px is the default. Text only grows, up to 130 % (115 % on the narrowest screens), so every screen keeps its layout;
+ // titles that are large already and tight labels stay as they are (motion.css, ds-text-lg). Elsewhere the font is unknown
+ // and nothing changes. `deen_text_scale` (for tests) stands in for the system value.
+ const TEXT_MAX=1.3;
+ let textScale=1;
+ function applyTextSize(){
+  let px=17;
+  try{const t=Number(localStorage.getItem('deen_text_scale'));
+   if(t>0)px=17*t;
+   else if(window.CSS&&CSS.supports('font','-apple-system-body')&&document.body&&matchMedia('(pointer:coarse)').matches){const p=document.createElement('span');p.style.cssText='position:absolute;visibility:hidden;font:-apple-system-body';document.body.append(p);px=parseFloat(getComputedStyle(p).fontSize)||17;p.remove()}
+  }catch(_){}
+  const k=Math.round(Math.max(1,Math.min(innerWidth<360?1.15:TEXT_MAX,px/17))*100)/100;if(k===textScale)return;textScale=k;
+  const v=k===1?'':Math.round(k*100)+'%';root.style.setProperty('-webkit-text-size-adjust',v);root.style.setProperty('text-size-adjust',v);
+  root.classList.toggle('ds-text-lg',k>1.05);root.style.setProperty('--ds-text-k',String(k));
+ }
+ if(document.body)applyTextSize();else document.addEventListener('DOMContentLoaded',applyTextSize,{once:true});
+ document.addEventListener('visibilitychange',()=>{if(!document.hidden)applyTextSize()});
+
  // ---- Confetti (canvas, transform-free) ----
  function confetti(host){
   if(!scale())return;

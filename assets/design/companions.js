@@ -301,6 +301,8 @@
  function itemName(it){return it.slot?outName(it):itName(it.id)}
  function insetShadow(css){const parts=[];let d=0,cur='';for(const ch of css){if(ch==='(')d++;if(ch===')')d--;if(ch===','&&d===0){parts.push(cur);cur=''}else cur+=ch}parts.push(cur);return parts.map(x=>'inset '+x.trim()).join(',')}
  /* the animal on the stage: what is saved, with the draft laid over it */
+ // The same outfit on the grown animal. One without a `grown` picture keeps its own drawing.
+ const grownOutfit=(a,o)=>{const p=stageArt(a);if(!p||!o||o.full!==true)return'';if(o.default===true)return p;return o.grown!==true?'':'assets/companions/outfits/'+a+'/'+(/_bilge\.webp$/.test(p)?'bilge':'genc')+'/'+o.id+'.webp'};
  function charHtml(a,m,eff,cls){
   eff=eff||(k=>effId(k,a,m));
   const full=fullBody(a),get=k=>{const id=eff(k);return id?item(id):null};
@@ -309,7 +311,7 @@
    const ov={};['head','neck','body','hand'].forEach(sl=>{const o=outItem(eff('o:'+sl));if(o&&o.art&&o.art[a]&&o.slot===sl)ov[sl]=o});
    const fullO=ov.body&&ov.body.full===true?ov.body:null,layers=Object.values(ov).filter(o=>o!==fullO).sort((x,y)=>(Number(x.z)||0)-(Number(y.z)||0));
    const hd=o=>!cls&&o.artHd&&typeof o.artHd[a]==='string'&&/^assets\/companions\/outfits\/[a-z]+\/hd\/ot_[a-z0-9_]+\.webp$/.test(o.artHd[a])?o.artHd[a]:o.art[a];
-   inner='<img class="dcz-base" src="'+esc(fullO?(fullO.default===true&&stageArt(a))||hd(fullO):bodySrc(a))+'" alt="">'+layers.map(o=>'<img class="dcz-layer" data-slot="'+o.slot+'" style="z-index:'+(Number(o.z)||10)+'" src="'+esc(o.art[a])+'" alt="">').join('');
+   inner='<img class="dcz-base" src="'+esc(fullO?grownOutfit(a,fullO)||hd(fullO):bodySrc(a))+'" alt="">'+layers.map(o=>'<img class="dcz-layer" data-slot="'+o.slot+'" style="z-index:'+(Number(o.z)||10)+'" src="'+esc(o.art[a])+'" alt="">').join('');
   }else inner='<img class="dcz-base dcz-av" src="'+avatarSrc(a)+'" alt="">';
   return '<div class="'+(cls||'dcz-char')+'">'+inner+(ac?'<i class="dcz-badge dcz-bdg" aria-hidden="true">'+ICON[ac.svg]+'</i>':'')+'</div>';
  }
@@ -566,13 +568,13 @@
     wrong, celebrate) are different poses and stay as they are. */
  const AV={cache:new Map(),busy:new Set()};
  const customised=a=>Object.values(wornOutfit(a)).some(id=>{const o=outItem(id);return !!o&&o.default!==true});
- const avKey=a=>{const w=wornOutfit(a);return a+'|'+Object.keys(w).sort().map(k=>w[k]).join(',')};
+ const avKey=a=>{const w=wornOutfit(a);return a+'|'+Object.keys(w).sort().map(k=>w[k]).join(',')+'|'+stageArt(a)};
  const loadImg=src=>new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=no;i.src=src});
  async function buildAvatar(a,key){
   const worn=Object.values(wornOutfit(a)).map(outItem).filter(o=>o&&o.art&&o.art[a]);
   const fullO=worn.find(o=>o.slot==='body'&&o.full===true);
   const layers=worn.filter(o=>o!==fullO).sort((x,y)=>(Number(x.z)||0)-(Number(y.z)||0));
-  const imgs=await Promise.all([fullO?fullO.art[a]:bodySrc(a)].concat(layers.map(o=>o.art[a])).map(loadImg));
+  const imgs=await Promise.all([fullO?grownOutfit(a,fullO)||fullO.art[a]:bodySrc(a)].concat(layers.map(o=>o.art[a])).map(loadImg));
   const W=512,H=768,c=document.createElement('canvas');c.width=W;c.height=H;
   const x=c.getContext('2d');imgs.forEach(i=>x.drawImage(i,0,0,W,H));
   const d=x.getImageData(0,0,W,H).data;let top=H,bot=0;
@@ -726,6 +728,7 @@
 .dcz-top>*{pointer-events:auto}
 .dcz-x{flex:0 0 auto;width:44px;height:44px;border-radius:50%;border:0;background:rgba(0,0,0,.38);color:#fff;display:grid;place-items:center;cursor:pointer;backdrop-filter:blur(6px)}
 .dcz-pill{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;text-align:center;padding:9px 12px;border-radius:999px;background:rgba(0,0,0,.34);font:600 13px/1 inherit;backdrop-filter:blur(6px);white-space:nowrap}
+@media (max-width:350px){.dcz-pill{padding:9px 6px;font-size:11.5px}}
 .dcz-save{flex:0 0 auto;min-height:44px;padding:0 16px;border-radius:999px;border:0;background:linear-gradient(180deg,#f9e7b4,#e2b95f);box-shadow:0 3px 0 #a8823a;color:#16122f;font:700 15px/1 inherit;cursor:pointer;white-space:nowrap;transition:opacity .2s,transform .15s}
 .dcz-save.off{background:rgba(255,255,255,.16);box-shadow:none;color:rgba(255,255,255,.6);cursor:default}
 .dcz-save:not(.off):active{transform:scale(.96)}
