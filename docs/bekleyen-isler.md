@@ -100,4 +100,4 @@ Açık kalanlar:
 ## Sıradaki sürüm için bekleyenler
 
 - Zoom düzeltmesi (BUILD 9771zoom) dalda hazır, yayınlanmadı; sahibi "aklında kalsın" dedi.
-- Abdest ve namaz rehberinde çizimler yerine gerçek insan fotoğrafları (erkek 16, kadın 16). Promptlar verildi, görseller sahibinden bekleniyor. Gelince her duruş metinle karşılaştırılacak.
+- Abdest ve namaz rehberinde çizimler yerine gerçek insan fotoğrafları (erkek 16, kadın 16). Erkek 16 görsel geldi (assets/design/guide/m-*.webp, henüz rehbere bağlı değil; m-n-tekbir yenilenecek: eller biraz alçak). Kadın görselleri bekleniyor. Gelince her duruş metinle karşılaştırılacak.
