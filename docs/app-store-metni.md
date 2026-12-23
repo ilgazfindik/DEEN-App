@@ -67,7 +67,7 @@ FROM FAITH TO WORSHIP, FROM THE QURAN TO GOOD CHARACTER
 
 A FIRST STEP INTO THE QURAN
 • Arabic letters and their sounds, short surahs and their meanings
-• Arabic text with Turkish and English translations
+• Arabic text with an English translation
 
 MAKE LEARNING A HABIT
 • Daily goal and streak: learn a little every day
@@ -107,7 +107,7 @@ VOM GLAUBEN ZUM GEBET, VOM KORAN ZUM GUTEN CHARAKTER
 
 EIN ERSTER SCHRITT ZUM KORAN
 • Arabische Buchstaben und ihre Laute, kurze Suren und ihre Bedeutung
-• Arabischer Text mit türkischer und englischer Übersetzung
+• Arabischer Text mit englischer Übersetzung
 
 LERNEN ALS GEWOHNHEIT
 • Tagesziel und Serie: jeden Tag ein wenig lernen
@@ -147,7 +147,7 @@ DE LA FOI À LA PRIÈRE, DU CORAN AU BON CARACTÈRE
 
 UN PREMIER PAS VERS LE CORAN
 • Les lettres arabes et leurs sons, des sourates courtes et leur sens
-• Texte arabe avec traductions turque et anglaise
+• Texte arabe avec traduction anglaise
 
 FAIS DE L’APPRENTISSAGE UNE HABITUDE
 • Objectif du jour et série : apprends un peu chaque jour
@@ -187,7 +187,7 @@ Politique de confidentialité : https://ilgazfindik.github.io/DEEN-App/legal/pri
 
 خطوة أولى نحو القرآن
 • الحروف العربية ونطقها، وقصار السور ومعانيها
-• النص العربي مع الترجمة التركية والإنجليزية
+• النص العربي مع التفسير الميسّر
 
 اجعل التعلّم عادة
 • هدف يومي وسلسلة: تعلّم قليلًا كل يوم
