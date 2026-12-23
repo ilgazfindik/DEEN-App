@@ -198,7 +198,7 @@
   const st=app();if(!st||!r)return 0;
   if(r.type==='level')return lvl();
   if(r.type==='premium'){try{return (window.DEEN_SUBSCRIBE&&DEEN_SUBSCRIBE.isActive&&DEEN_SUBSCRIBE.isActive())||st.premium?1:0}catch(_){return st.premium?1:0}}
-  if(r.type==='stages')return Array.isArray(st.completed)?st.completed.length:0;
+  if(r.type==='stages'){const skip=Number(st.placedUnits)>0?new Set((window.DEEN_FIVE_STAGE?.all?.()||[]).filter(d=>Number(String(d.unit).slice(1))<=st.placedUnits).flatMap(d=>d.legacyIds)):null;return Array.isArray(st.completed)?st.completed.filter(id=>!skip||!skip.has(id)).length:0} // units skipped by the placement test were not studied
   const sm=st.streakMeta||{},m=meta();
   return Math.max(Number(sm.longestStreak)||0,Number(sm.currentStreak)||0,Number(st.streak)||0,Number(m&&m.bestStreak)||0);
  }

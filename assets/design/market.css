@@ -418,3 +418,53 @@ html body .mk-sheet .mk-guide-row small{font:600 13px/1.3 var(--ds-font,inherit)
 @media (max-width:350px){html body #marketScreen .mk-tab{font-size:12px;gap:4px}html body #marketScreen .mk-tab svg{width:15px;height:15px}html body #marketScreen .mk-gift{gap:8px;padding:8px}html body #marketScreen .mk-gift .mk-art{width:58px}html body #marketScreen .mk-gift .mk-price{padding:3px 9px}}
 @media (max-width:374px){html body #marketScreen .mk-tab{flex-direction:column;gap:3px;min-height:48px}html body #marketScreen .mk-tab span{max-width:100%}.mk-offer{padding-top:32px}}
 html body #marketScreen[dir="rtl"]{direction:rtl!important}
+
+/* ---- One-page Market (market-7): gift, chests, lesson help, collection; the rest opens as its own page ---- */
+html body #marketScreen .mk-head .mk-top{margin-bottom:10px;justify-content:flex-start}
+html body #marketScreen .mk-top .mk-bal{margin-inline-start:auto}
+html body #marketScreen .mk-back{flex:none;width:44px;height:44px;border-radius:14px;border:1px solid rgba(160,190,255,.45);background:rgba(12,28,92,.7);color:#fff;display:grid;place-items:center;padding:0;cursor:pointer}
+html body #marketScreen .mk-back svg{width:22px;height:22px}html body #marketScreen[dir=rtl] .mk-back svg{transform:scaleX(-1)}
+html body #marketScreen .mk-panel>.mk-sec{margin:0 0 15px}
+html body #marketScreen .mk-h{display:flex;align-items:center;gap:9px;margin:0 2px 8px;min-height:26px}
+html body #marketScreen .mk-h h2{margin:0;font:900 18px/1.2 var(--ds-font);color:#fff;letter-spacing:0;text-transform:none}
+html body #marketScreen .mk-h>span{margin-inline-start:auto;font:800 13px/1.2 var(--ds-font);color:#cdd9ff}
+html body #marketScreen .mk-h .mk-q{position:relative;margin:0;flex:none;width:28px;height:28px;font-size:14px}html body #marketScreen .mk-h .mk-q::after{content:"";position:absolute;inset:-9px}
+html body #marketScreen .mk-gift{display:flex;align-items:center;gap:13px;width:100%;min-height:92px;box-sizing:border-box;padding:10px 14px 10px 10px;border-radius:22px;border:2px solid #ffd978;background:radial-gradient(70% 150% at 15% 50%,rgba(255,217,120,.5),transparent 70%),linear-gradient(100deg,#2f56c9,#2143a5);box-shadow:0 5px 0 #0e2263;color:#fff;font-family:var(--ds-font);text-align:start;cursor:pointer}
+html body #marketScreen .mk-gift img{width:92px;height:80px;object-fit:contain;flex:none;margin:-8px 0}
+html body #marketScreen .mk-gift-tx{flex:1;min-width:0;display:block}html body #marketScreen .mk-gift-tx>b{display:block;font-weight:900;font-size:18.5px;line-height:1.15}html body #marketScreen .mk-gift-tx small{display:block;margin-top:3px;font-weight:700;font-size:13px;line-height:1.3;color:#dbe5ff}html body #marketScreen .mk-gift-tx .mk-timer{margin-top:5px}
+html body #marketScreen .mk-gift-go{flex:none;padding:12px 18px;border-radius:14px;font-weight:900;font-size:16.5px;color:#16122f;background:linear-gradient(180deg,#fff0bd,#e8b84f);box-shadow:0 4px 0 #a8752a}
+html body #marketScreen .mk-gift.got{border-color:rgba(160,190,255,.45);background:linear-gradient(100deg,#2a49a4,#1b3682)}html body #marketScreen .mk-gift.got img{filter:saturate(.5) brightness(.85)}html body #marketScreen .mk-gift.got .mk-gift-go{background:rgba(12,28,92,.7);color:#cdd9ff;box-shadow:none;font-size:14.5px}
+html body #marketScreen .mk-chests{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+html body #marketScreen .mk-chests .mk-chest{display:flex;flex-direction:column;align-items:center;min-width:0;min-height:0;padding:9px 5px 7px;border-radius:18px;border:1.5px solid var(--rc);background:linear-gradient(180deg,rgba(74,116,225,.75),rgba(28,54,140,.9));box-shadow:0 4px 0 #0e2263}
+html body #marketScreen .mk-chests .mk-chest img{position:relative;width:100%;max-width:76px;height:62px;margin:0;object-fit:contain}
+html body #marketScreen .mk-chests .mk-chest-glow{display:none}
+html body #marketScreen .mk-chests .mk-chest-name{margin:4px 0 6px;font:900 13.5px/1.15 var(--ds-font);color:#fff;white-space:nowrap;text-shadow:none}
+html body #marketScreen :is(.mk-chests,.mk-boosts) .mk-price{display:flex;align-items:center;justify-content:center;gap:4px;width:100%;box-sizing:border-box;margin:auto 0 0;padding:6px 0;min-height:32px;border:0;border-radius:11px;background:#122464;box-shadow:none;color:#ffe9b0;font:900 15px/1 var(--ds-font);text-shadow:none}
+html body #marketScreen :is(.mk-chests,.mk-boosts) .mk-price svg{width:16px;height:16px}
+html body #marketScreen .mk-boosts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+html body #marketScreen .mk-boosts .mk-boost{position:relative;display:flex;flex-direction:column;align-items:center;gap:0;min-width:0;min-height:0;padding:9px 6px 7px;border-radius:18px;border:1.5px solid rgba(160,190,255,.45);background:linear-gradient(180deg,rgba(74,116,225,.75),rgba(28,54,140,.9));box-shadow:0 4px 0 #0e2263;color:#fff;text-align:center}
+html body #marketScreen .mk-boosts .mk-boost-ic{width:46px;height:46px;background:none;border:0;box-shadow:none;padding:0;display:grid;place-items:center}html body #marketScreen .mk-boosts .mk-boost-ic svg{width:44px;height:44px}
+html body #marketScreen .mk-boosts .mk-boost>b{margin:4px 0 6px;font:900 13.5px/1.15 var(--ds-font)}
+html body #marketScreen .mk-boosts .mk-boost>em{position:absolute;top:-7px;inset-inline-end:6px;padding:2px 7px;border-radius:9px;background:#ffd978;color:#16122f;font:900 11.5px/1.3 var(--ds-font);font-style:normal}
+html body #marketScreen .mk-doors{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+html body #marketScreen .mk-door{position:relative;height:104px;padding:0;border-radius:18px;overflow:hidden;border:1.5px solid rgba(160,190,255,.45);background:linear-gradient(180deg,#4a74e1,#1c368c);box-shadow:0 4px 0 #0e2263;color:#fff;cursor:pointer}
+html body #marketScreen .mk-door>b{position:absolute;inset:auto 0 0;padding:18px 3px 8px;font:900 14px/1.1 var(--ds-font);background:linear-gradient(transparent,rgba(8,18,60,.92) 50%)}
+html body #marketScreen .mk-door>span{position:absolute;inset:7px 0 20px;display:flex;align-items:center;justify-content:center}
+html body #marketScreen .mk-door-animals>span img{width:72px;height:72px;object-fit:contain}html body #marketScreen .mk-door-animals>span img:first-child{margin-inline-end:-24px}
+html body #marketScreen .mk-door-tesbih>span>*{width:88px;height:66px;object-fit:contain}
+html body #marketScreen .mk-door-bg>span{inset:0}html body #marketScreen .mk-door-bg>span>*{width:100%;height:100%;object-fit:cover}
+html body #marketScreen .mk-won{display:flex;align-items:center;gap:6px;width:100%;min-height:54px;padding:6px 14px 6px 8px;border-radius:17px;border:1px solid rgba(255,217,120,.5);background:rgba(12,28,92,.6);color:#fff;font:900 15px/1.2 var(--ds-font);text-align:start;cursor:pointer}
+html body #marketScreen .mk-won img{width:40px;height:36px;object-fit:contain;margin-inline-end:-10px}html body #marketScreen .mk-won b{margin-inline-start:14px;flex:1}html body #marketScreen .mk-won .mk-dot{position:static}html body #marketScreen .mk-won em{font-style:normal;font-size:22px;color:#cdd9ff}
+html body #marketScreen .mk-offer{position:relative;display:flex;align-items:center;gap:11px;min-height:0;padding:9px 11px;border-radius:18px;border:1.5px solid #b48cff;background:linear-gradient(100deg,#4b2c9c,#2a2378);box-shadow:0 4px 0 #160f4a;overflow:visible}
+html body #marketScreen .mk-offer-c{display:flex;align-items:center;flex:none;margin:0;padding:0}html body #marketScreen .mk-offer-c img{width:46px;height:42px;object-fit:contain}html body #marketScreen .mk-offer-c svg{width:24px;height:24px;margin-inline-start:-6px}
+html body #marketScreen .mk-offer-tx{flex:1;min-width:0}html body #marketScreen .mk-offer-tx b{display:block;font:900 15.5px/1.2 var(--ds-font)}html body #marketScreen .mk-offer-tx small{display:block;font:700 12.5px/1.3 var(--ds-font);color:#d9ceff}
+html body #marketScreen .mk-offer .mk-price{flex:none;position:static;width:auto;margin:0;padding:0 12px;min-height:42px;display:flex;align-items:center;gap:4px}html body #marketScreen .mk-offer-ok{font:900 22px/1 var(--ds-font);color:#8df0b8;padding:0 8px}
+/* The pages behind it: grids instead of side-scrolling rows */
+html body #marketScreen .mk-pets{display:grid;grid-auto-flow:row;grid-auto-columns:auto;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;overflow:visible;margin:0;padding:0}html body #marketScreen .mk-pets>.mk-card{width:auto;max-width:none;min-width:0}
+html body #marketScreen .mk-grid3 .mk-tes-row{display:grid;grid-auto-flow:row;grid-auto-columns:auto;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 10px;overflow:visible;margin:0;padding:4px 0 0}html body #marketScreen .mk-grid3 .mk-tes-row>.mk-card{width:auto;max-width:none;min-width:0}
+html body #marketScreen .mk-grid3 .mk-h{justify-content:flex-end}html body #marketScreen .mk-grid3 .mk-h h2{display:none}
+/* Sparkle balance in the home header: opens the Market */
+html body #learnScreen #learnScroll .app-header .stats .stat.lv-pill:not(#_){border-radius:0!important;padding:0 9px!important}
+html body #learnScreen #learnScroll .app-header .stats .stat.gem-pill:not(#_){cursor:pointer;margin:0!important;border-start-end-radius:999px!important;border-end-end-radius:999px!important;padding-inline:9px 13px!important}
+html body #marketScreen .mk-back+.mk-title span{font-size:21px;line-height:1.1}html body #marketScreen .mk-offer-c svg:last-child{display:none}html body .app-header .stats .gem-pill svg{width:17px;height:17px;flex:none}
+html body .app-header .stats .lv-pill .lv-tx{display:none!important}

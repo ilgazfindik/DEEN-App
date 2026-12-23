@@ -145,12 +145,13 @@
     '<div class="dsp-dots">'+d.rhythm.dots.map(on=>'<i class="'+(on?'on':'')+'"></i>').join('')+'</div>'+(d.rhythm.reward?'<small class="dsp-reward">'+data(d.rhythm.reward)+'</small>':'')+'</div>');
   }
   if(d.quests.length||d.chest){
-   parts.push('<div class="dsp-quests"><h3>'+esc(T.quests)+'</h3>'+d.quests.map(x=>
+   // Closed by default: today's list is on the home page. It opens by itself when the daily chest can be collected.
+   parts.push('<details class="dsp-quests"'+(d.chest&&!d.chest.disabled?' open':'')+'><summary><b>'+esc(T.quests)+'</b><strong>'+data(d.chest?.progress||'')+'</strong>'+svg('chevron','dsp-flip dsp-chev')+'</summary>'+d.quests.map(x=>
     '<div class="dsp-quest'+(x.done?' done':'')+'"><span class="dsp-badge mint">'+svg('target')+'</span><div class="dsp-grow"><div class="dsp-row"><b>'+data(x.title)+'</b><strong>'+data(x.progress)+'</strong></div><span class="dsp-bar mint"><i style="width:'+x.pct+'%"></i></span></div></div>').join('')+
     '<p class="dsp-note">'+esc(T.questNote)+'</p>'+
     (d.chest?'<div class="dsp-chest'+(d.chest.open?' open':'')+'"><span class="dsp-badge gold">'+svg('chest')+'</span><div class="dsp-grow"><b>'+data(d.chest.title)+'</b><small>'+data(d.chest.desc)+'</small></div><strong>'+data(d.chest.progress)+'</strong>'+
      '<button type="button" class="dsp-chest-btn" data-dsp="chest"'+(d.chest.disabled?' disabled':'')+'>'+data(d.chest.button)+'</button></div>':'')+
-   '</div>');
+   '</details>');
   }
   return parts.length?'<section class="dsp-section"><h2 class="dsp-h2">'+esc(T.today)+'</h2><div class="dsp-card dsp-today">'+parts.join('<hr>')+'</div></section>':'';
  }
@@ -204,6 +205,7 @@
   const rhythm=d.summary[0];
   rows.push(row('goal','target','mint',esc(T.goal),rhythm?data(rhythm.value):esc(T.goalValue(Number(st.dailyGoal)||0))));
   if(d.store)rows.push(row('store','gem','gold',esc(T.store),esc(d.store.value)));
+  if(window.DEEN_PLACEMENT)rows.push('<button type="button" class="dsp-pref" data-family="1"><span class="dsp-badge coral">'+svg('star')+'</span><span class="dsp-grow">'+esc(DEEN_PLACEMENT.rowLabel())+'</span>'+svg('chevron','dsp-flip dsp-chev')+'</button>');
   rows.push(row('settings','gear','muted',esc(T.settings),''));
   if(canInstall())rows.push(row('install','star','gold',esc((INSTALL[lang()]||INSTALL.en).row),''));
   if(window.DEEN_AUTH_GATE?.configured?.()&&window.DEEN_ACCOUNT)rows.push(row('account','gem','sky',esc(window.DEEN_ACCOUNT.label()),window.DEEN_ACCOUNT.signedIn()?data(window.DEEN_ACCOUNT.email()):''));

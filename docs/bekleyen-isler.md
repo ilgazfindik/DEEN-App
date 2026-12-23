@@ -86,3 +86,13 @@ Son güncelleme: 22 Aralık 2026
 - Başvuru rehberi `docs/app-store-basvuru.md`, metinler `docs/app-store-metni.md`, görseller `docs/magaza/`.
 - Gizlilik politikası güncellendi: Google Fonts çıktı, hesap yedeği ve soru bildirimi doğru anlatılıyor. Soru bildirimi artık hesaba bağlanmaz.
 - Büyümüş hayvanda (Genç/Bilge) profil sayfasının sürekli yeniden çizilmesi düzeltildi.
+
+## Yeni düzen (BUILD 9770duzen)
+
+Eklendi: ana sayfa "Bugün" kartı, Lig kartı ve kürsü, tek sayfa Market, Pırıltı düğmesi, Kur'an ve İbadet sekmesi (vakit,
+abdest, namaz, tesbih), seviye belirleme, ebeveyn alanı, turkuaz ekranların lacivert-altına dönmesi.
+
+Açık kalanlar:
+- Abdest ve namaz metinleri (özellikle kadın anlatımı) Diyanet ilmihaliyle KARŞILAŞTIRILAMADI (siteye buradan erişilemiyor); bir bilen bakmalı.
+- Ebeveyn alanında "günde en çok 20 dakika" sınırı yok.
+- Gerçek iPhone'da denenmedi: rehberde ekranın açık kalması, akşam namazı hatırlatması.

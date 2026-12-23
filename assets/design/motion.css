@@ -1070,3 +1070,19 @@ html.ds-text-lg body .sub-soon-badge{margin:4px}
 html body #lesson #resultView.show>#dsResultHome{--ds-at:1060;flex:none!important;align-self:center;min-height:44px;padding:8px 18px;border:0;background:none;color:#cfd8ff;font:800 15px/1.2 var(--ds-font);text-decoration:underline;text-underline-offset:4px;cursor:pointer}
 /* The age wording is the learner's own setting; it is not repeated on every question */
 html body #lesson .v950-age-badge{display:none!important}
+
+/* The last turquoise screens in the app's navy and gold: unit intro, lesson, chest and ceremony */
+html body #v5Sheet.deen-intro-dialog .deen-stage-intro.ds-unit-intro{--ui-a:#ffd978!important;--ui-b:#fff0bd!important;--ui-d:#22367f!important;--deen-intro-accent:#ffd978!important;--deen-intro-soft:#fff0bd!important}
+html body,html body .phone{background-color:#0b1430!important}
+html body #lesson{background:#0b1430!important}html body #lesson #quizView{background:linear-gradient(#14235a,#0b1430)!important}
+html body #lesson #v9914ExitLesson,html body #lesson #v9916MiniEnergy{background:#1c2f6e!important;border-color:rgba(150,175,255,.4)!important}
+html body #lesson #v9914MiniProgress *{background-image:linear-gradient(#f9e7b4,#e2b95f)!important}
+html body #lesson .ds-mc-rule{color:#ffd978!important}
+html body #lesson button[class*="info"],html body #lesson [class*="source-info"],html body #lesson [class*="ds-env"]{background:#1c2f6e!important;border-color:rgba(150,175,255,.4)!important;color:#ffd978!important}
+html body dialog.ds-full:is(.v670-reward,.v623-ceremony),html body dialog.ds-full:is(.v670-reward,.v623-ceremony)::backdrop{background:#16286a!important}
+html body dialog.ds-full:not(#a):not(#b):is(.v670-reward,.v623-ceremony){background:#16286a!important}
+html body #lesson #quizView #v9914MiniProgress:not(#a):not(#b) *{background:linear-gradient(#f9e7b4,#e2b95f)!important}
+html body #v5Sheet.deen-intro-dialog::backdrop{background:rgba(5,10,30,.78)!important}
+html body #v5Sheet.deen-intro-dialog:not(#a) .deen-intro-status{background:rgba(255,217,120,.1)!important;border-color:rgba(255,217,120,.45)!important;color:#fff0bd!important}
+html body #lesson #quizView .v5-source:not(#a):not(#b) summary{background:#1c2f6e!important;border-color:rgba(150,175,255,.4)!important;color:#ffd978!important}
+html body #lesson #quizView .question-frame #v9914MiniProgress:not(#a):not(#b):not(#c)>i{background:linear-gradient(#f9e7b4,#e2b95f)!important}

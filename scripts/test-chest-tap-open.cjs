@@ -27,7 +27,7 @@ const server=http.createServer((req,res)=>{let p=path.join(root,decodeURICompone
    const shown=[...c.children].filter(e=>getComputedStyle(e).display!=='none'&&e.getBoundingClientRect().height>0).map(e=>e.className);
    return {full:d.classList.contains('ds-full'),w:Math.round(r.width),h:Math.round(r.height),bg:getComputedStyle(d).backgroundColor,shown}});
   assert.equal(full.full,true,lang+': full-screen chest');assert.equal(full.w,393,lang+': covers the width');assert.equal(full.h,852,lang+': covers the height');
-  assert.equal(full.bg,'rgb(13, 58, 64)',lang+': one solid colour behind it');
+  assert.equal(full.bg,'rgb(22, 40, 106)',lang+': one solid colour behind it');
   assert.deepEqual(full.shown,['v670-chest-stage'],lang+': only the chest shows ('+full.shown.join(', ')+')');
   await page.mouse.click(196,140);await page.waitForTimeout(650);s=await look();
   assert.match(s.chest,/ds-tilt-r/,lang+': first tap swings it right');assert.doesNotMatch(s.cls,/\bopened\b/);

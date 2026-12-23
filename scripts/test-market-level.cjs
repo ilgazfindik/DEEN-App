@@ -17,7 +17,7 @@ const server=http.createServer((req,res)=>{let p=path.join(root,decodeURICompone
  const page=await ctx.newPage();const errors=[];page.on('pageerror',e=>errors.push(e.message));
  await page.goto(url);await page.waitForFunction(()=>window.DEEN_MARKET&&window.DEEN_LEVEL&&window.DEEN_COMPANIONS,null,{timeout:90000});await page.waitForTimeout(2000);
  const ev=(f,a)=>page.evaluate(f,a);
- assert.equal(await ev(()=>DEEN_MARKET.version),'market-6');assert.equal(await ev(()=>DEEN_LEVEL.version),'level-1');
+ assert.equal(await ev(()=>DEEN_MARKET.version),'market-7');assert.equal(await ev(()=>DEEN_LEVEL.version),'level-1');
  // Level pill: level 7 at 3720 XP (3300 + 420 of 900); the existing level counts as already paid.
  await ev(()=>{try{updateUI()}catch(_){}});await page.waitForTimeout(600);
  const pill=await ev(()=>{const b=document.querySelector('.lv-pill');return b?[b.querySelector('.lv-ring b').textContent,b.querySelector('.lv-tx').textContent]:null});
@@ -28,11 +28,12 @@ const server=http.createServer((req,res)=>{let p=path.join(root,decodeURICompone
  await page.click('.lv-x');await page.waitForTimeout(400);
  // Market
  await ev(()=>DEEN_MARKET.open());await page.waitForTimeout(1200);
- for(const sel of ['.mk-offer','.mk-earnbar','.mk-quests','.mk-cal','.mk-slots'])assert.ok(await ev(s=>!!document.querySelector('#marketScreen '+s),sel),'section '+sel);
+ assert.ok(await ev(()=>!!document.querySelector('#marketScreen .mk-offer')),'weekly pack');await ev(()=>DEEN_MARKET.setTab('quests'));
+ for(const sel of ['.mk-earnbar','.mk-quests','.mk-cal','.mk-slots'])assert.ok(await ev(s=>!!document.querySelector('#marketScreen '+s),sel),'section '+sel);
  assert.equal(await ev(()=>!!document.querySelector('#marketScreen .mk-prem')),false,'no Premium shelf while nothing is sold');
  // Calendar: day 1 once a day.
  let c=await ev(()=>state.currency);
- await page.click('.mk-tab[data-tab="quests"]');await page.click('.mk-day.today',{force:true});await page.waitForTimeout(500);
+ await page.click('.mk-day.today',{force:true});await page.waitForTimeout(500);
  assert.equal(await ev(()=>state.currency),c+5,'calendar day 1 gives 5');
  assert.equal(await ev(()=>DEEN_MARKET.claimCal()),null,'only once a day');
  assert.deepEqual(await ev(()=>DEEN_MARKET.calState()),{n:1,ready:false});
