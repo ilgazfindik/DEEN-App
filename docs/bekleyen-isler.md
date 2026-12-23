@@ -97,7 +97,12 @@ Açık kalanlar:
 - Ebeveyn alanında "günde en çok 20 dakika" sınırı yok.
 - Gerçek iPhone'da denenmedi: rehberde ekranın açık kalması, akşam namazı hatırlatması.
 
-## Sıradaki sürüm için bekleyenler
+## Build 159 (23 Aralık 2026) yayında
+- Zoom düzeltmesi ve gerçek insan fotoğraflı abdest/namaz rehberi (BUILD 9773foto).
+- İstenirse w-n-kiyam eller biraz daha yukarıda yeniden çizdirilebilir.
 
-- Zoom düzeltmesi (BUILD 9771zoom) dalda hazır, yayınlanmadı; sahibi "aklında kalsın" dedi.
-- Gerçek insan fotoğraflı rehber (BUILD 9773foto) dalda hazır: assets/design/guide, 32 görsel. Yayın onayı bekliyor. İstenirse w-n-kiyam eller biraz daha yukarıda yeniden çizdirilebilir.
+## Sırada
+- Mağaza görsellerini yeni tasarımla yenilemek (`docs/magaza/`).
+- Ebeveyn alanına günlük süre sınırı (istenirse).
+- Diyanet ve muhasebeci yazıları.
+- Yeni ekranlarda düğme taraması; `visual-regression` referansları eski tasarıma ait, yenilenmeli.
