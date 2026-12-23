@@ -788,11 +788,17 @@ html body dialog#v5Sheet:has(.v994-animal-grid) #v5SheetBody>p{color:#aab8e0!imp
 html body dialog#v5Sheet:has(.v994-animal-grid) #v5SheetBody>p.v994-picker-note{color:#8f9cc6!important;font-size:13px!important;text-align:center!important}
 html body dialog#v5Sheet .v994-animal-grid .v994-animal-card{position:relative!important;background:linear-gradient(170deg,rgba(150,175,255,.11),rgba(150,175,255,.04))!important;border:1px solid rgba(150,175,255,.24)!important;border-radius:22px!important;box-shadow:0 8px 22px rgba(4,10,28,.28)!important;color:#e8edff!important;transition:transform .15s ease,border-color .15s ease,background .15s ease!important}
 html body dialog#v5Sheet .v994-animal-grid .v994-animal-card .animal{display:grid!important;place-items:center!important;width:64px!important;height:64px!important;margin:0 auto 6px!important;border-radius:50%!important;background:radial-gradient(circle at 50% 40%,rgba(150,175,255,.2),rgba(150,175,255,.04) 70%)!important}
+/* our own companions, not the phone's emoji: they stand on a soft glow and fade out at the waist */
+html body dialog#v5Sheet .v994-animal-grid .v994-animal-card{padding:8px 8px 12px!important;min-height:0!important}
+html body dialog#v5Sheet .v994-animal-grid .v994-animal-card .animal{width:100%!important;height:112px!important;margin:0 auto 4px!important;border-radius:18px!important;background:radial-gradient(ellipse 46% 44% at 50% 56%,rgba(150,175,255,.26),rgba(150,175,255,0) 100%)!important}
+html body dialog#v5Sheet .v994-animal-grid .v994-animal-card.selected .animal{background:radial-gradient(ellipse 48% 46% at 50% 56%,rgba(242,207,132,.36),rgba(242,207,132,0) 100%)!important}
+html body dialog#v5Sheet .v994-animal-grid .v994-animal-card .animal img{display:block;height:112px;width:auto;max-width:100%;object-fit:contain;pointer-events:none;-webkit-mask-image:linear-gradient(#000 84%,transparent 99%);mask-image:linear-gradient(#000 84%,transparent 99%)}
+html body dialog#v5Sheet .v994-animal-grid .v994-animal-card.dcz-locked{opacity:1!important;filter:none!important}
+html body dialog#v5Sheet .v994-animal-grid .v994-animal-card.dcz-locked .animal img{filter:saturate(.6) brightness(.62)}
 html body dialog#v5Sheet .v994-animal-grid .v994-animal-card b{color:#fff!important}
 html body dialog#v5Sheet .v994-animal-grid .v994-animal-card small{color:#9fb0dc!important;letter-spacing:.1em!important}
 html body dialog#v5Sheet .v994-animal-grid .v994-animal-card:active{transform:scale(.97)!important}
 html body dialog#v5Sheet .v994-animal-grid .v994-animal-card.selected{background:linear-gradient(170deg,rgba(242,207,132,.2),rgba(242,207,132,.06))!important;border:2px solid #f2cf84!important;box-shadow:0 0 0 4px rgba(242,207,132,.12),0 10px 28px rgba(242,207,132,.18)!important}
-html body dialog#v5Sheet .v994-animal-grid .v994-animal-card.selected .animal{background:radial-gradient(circle at 50% 40%,rgba(242,207,132,.32),rgba(242,207,132,.06) 70%)!important}
 html body dialog#v5Sheet .v994-animal-grid .v994-animal-card.selected small{color:#f2cf84!important}
 html body dialog#v5Sheet .v994-animal-grid .v994-animal-card.selected::after{content:"✓";position:absolute;top:10px;right:10px;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(180deg,#f9e7b4,#e2b95f);color:#16122f;font:900 13px/1 var(--ds-font)}
 html body dialog#v5Sheet .v994-animal-grid .v994-animal-card.dcz-locked{background:rgba(150,175,255,.035)!important;border:1px dashed rgba(150,175,255,.22)!important;box-shadow:none!important}

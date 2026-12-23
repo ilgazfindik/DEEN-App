@@ -1,4 +1,3 @@
-    for(const key of Object.keys(CHECKPOINTS)){
      const base=checkpointTemplate(key,learnedAt),current=entry.checkpoints[key];
      entry.checkpoints[key]={...base,...(current&&typeof current==='object'?current:{})};
      entry.checkpoints[key].dueAt=base.dueAt;entry.checkpoints[key].total=base.total;

@@ -625,10 +625,10 @@
   if(!BODY.includes(a)||!OUT.list.length||!customised(a))return;
   const key=avKey(a),url=AV.cache.get(key);
   if(!url){
-   if(!AV.busy.has(key)&&document.querySelector('img[src*="/'+a+'_avatar.png"],img[data-dcz-av]')){AV.busy.add(key);buildAvatar(a,key).catch(()=>{}).then(()=>{AV.busy.delete(key);try{swapAvatars()}catch(_){}})}
+   if(!AV.busy.has(key)&&document.querySelector('img[src*="/'+a+'_avatar.png"]:not([data-own-look]),img[data-dcz-av]')){AV.busy.add(key);buildAvatar(a,key).catch(()=>{}).then(()=>{AV.busy.delete(key);try{swapAvatars()}catch(_){}})}
    return;
   }
-  document.querySelectorAll('img[src*="/'+a+'_avatar.png"],img[data-dcz-av]').forEach(img=>{
+  document.querySelectorAll('img[src*="/'+a+'_avatar.png"]:not([data-own-look]),img[data-dcz-av]').forEach(img=>{
    if(img.getAttribute('src')===url)return;
    const cur=img.getAttribute('src')||'';
    if(!img.dataset.dczOrig&&/_avatar\.png/.test(cur))img.dataset.dczOrig=cur;
