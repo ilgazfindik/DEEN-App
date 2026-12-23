@@ -102,6 +102,7 @@ Açık kalanlar:
 - İstenirse w-n-kiyam eller biraz daha yukarıda yeniden çizdirilebilir.
 
 ## Sırada
+- Yazı/resim seçme ve kopyalama menüsü kapatıldı (BUILD 9774secme): dalda hazır, yayın onayı bekliyor.
 - Mağaza görsellerini yeni tasarımla yenilemek (`docs/magaza/`).
 - Ebeveyn alanına günlük süre sınırı (istenirse).
 - Diyanet ve muhasebeci yazıları.
