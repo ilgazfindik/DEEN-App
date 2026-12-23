@@ -1,5 +1,5 @@
 /* Worship: wudu and prayer guides, prayer times and their place in the app (Qur'an tab, one line on the home page).
-   - Guides: Hanafi school, two versions of the prayer (men, women); drawings are inline SVG. The texts are
+   - Guides: Hanafi school, for men and for women; photos per step in assets/design/guide. The texts are
      model-authored and have not been reviewed by a religious expert; every guide says which school it follows.
    - Times: computed on the device (no location permission, no network). The learner picks a city. Angles 18/17 with the
      margins of the Turkish Diyanet timetable (sunrise -7, dhuhr +5, asr +4, maghrib +7), checked against a published
@@ -40,41 +40,8 @@
  const short=ms=>{const m=Math.max(1,Math.ceil(ms/60000)),L=t();return m>=60?fill(L.hm,{h:m/60|0,m:m%60}):fill(L.m,{m})};
 
  // ---- Drawings ----
- const L=(d,w,c)=>`<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`,R0='#f4ead2',R2='#d9c9a3',K='#e3b088';
- const DF='<defs><linearGradient id="ibrb" gradientUnits="userSpaceOnUse" x1="60" y1="80" x2="230" y2="270"><stop offset="0" stop-color="#fffaf0"/><stop offset="1" stop-color="#dccba4"/></linearGradient><linearGradient id="ibgv" gradientUnits="userSpaceOnUse" x1="120" y1="110" x2="180" y2="250"><stop offset="0" stop-color="#2f9c77"/><stop offset="1" stop-color="#14573f"/></linearGradient><linearGradient id="ibwb" gradientUnits="userSpaceOnUse" x1="60" y1="80" x2="230" y2="270"><stop offset="0" stop-color="#a78bea"/><stop offset="1" stop-color="#5a3fa6"/></linearGradient><linearGradient id="ibsk" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f3c79f"/><stop offset="1" stop-color="#d9a176"/></linearGradient></defs>';
- const M='url(#ibrb)',M2='#e6d7b4',W='url(#ibwb)',W2='#8d72d6',h1c=(x,y,q=9)=>`<circle cx="${x}" cy="${y}" r="${q}" fill="url(#ibsk)"/>`;
- const mh=(x,y,a=0)=>`<g transform="rotate(${a} ${x} ${y})"><circle cx="${x}" cy="${y}" r="21" fill="url(#ibsk)"/><path d="M${x-22} ${y-2}a22 23 0 0 1 44 0q-22-8-44 0z" fill="#fffaf0"/><path d="M${x-21} ${y-5}q21-7 42 0" stroke="#e2b95f" stroke-width="3" fill="none"/></g>`;
- const vest='<path d="M129 113q8-5 14-6l-4 88-20 4zM171 113q-8-5-14-6l4 88 20 4z" fill="url(#ibgv)"/><path d="M143 107l-4 88M157 107l4 88" stroke="#e2b95f" stroke-width="2.4" fill="none"/>';
- const mb=`<ellipse cx="135" cy="256" rx="15" ry="7" fill="url(#ibsk)"/><ellipse cx="165" cy="256" rx="15" ry="7" fill="url(#ibsk)"/><path d="M128 112q22-12 44 0l20 140q-42 7-84 0z" fill="${M}"/>${vest}`;
- const wh=(x,y,a=0)=>`<g transform="rotate(${a} ${x} ${y})"><path d="M${x-27} ${y+2}q0-29 27-29t27 29q1 22 12 33-39 15-78 0 11-11 12-33z" fill="#fff4dc"/><path d="M${x-26} ${y+18}q26 16 52 0" stroke="#e5d2a6" stroke-width="2.500" fill="none"/><ellipse cx="${x}" cy="${y+1}" rx="15.500" ry="17.500" fill="url(#ibsk)"/></g>`;
- const wb=`<path d="M126 114q24-12 48 0l28 142q-52 9-104 0z" fill="${W}"/><path d="M150 130q-6 60-12 124M158 140q6 50 14 112" stroke="#4d3594" stroke-width="2" fill="none" opacity=".5"/>`;
- const arrow='<path class="ib-gl" d="M112 90h-34m12-11-13 11 13 11" fill="none" stroke="#ffd978" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>';
- const sitM=`<path d="M88 254q-2-34 36-40h52q38 6 36 40-62 8-124 0z" fill="${M}"/><path d="M126 128q24-12 48 0l10 96h-68z" fill="${M}"/><path d="M127 128q8-5 15-6l-4 84-19 6zM173 128q-8-5-15-6l4 84 19 6z" fill="url(#ibgv)"/>`+L('M130 140L116 190L128 222',17,M2)+L('M170 140L184 190L172 222',17,M2)+h1c(129,227)+h1c(171,227);
- const sitW=`<ellipse cx="86" cy="250" rx="13" ry="7" fill="url(#ibsk)"/><path d="M92 254q-4-36 34-42h50q42 4 40 42-62 8-124 0z" fill="${W}"/><path d="M126 130q24-12 48 0l10 96h-68z" fill="${W}"/>`+L('M130 142L118 192L130 220',17,W2)+L('M170 142L182 192L170 220',17,W2)+h1c(131,225)+h1c(169,225);
- const POSE={
-tekbir:mb+L('M133 126L108 150L116 100',18,M)+L('M167 126L192 150L184 100',18,M)+h1c(117,90,10)+h1c(183,90,10)+mh(150,84),
-kiyam:mb+L('M131 126L117 166L146 182',18,M)+L('M169 126L183 166L156 178',18,M)+h1c(150,181,10)+mh(150,84),
-dik:mb+L('M131 126L117 194',18,M)+L('M169 126L183 194',18,M)+h1c(116,203)+h1c(184,203)+mh(150,84),
-ruku:`<ellipse cx="188" cy="256" rx="20" ry="7" fill="url(#ibsk)"/>`+L('M198 244V158',40,M)+L('M196 150L112 148',42,M)+L('M190 146L122 144',26,'url(#ibgv)')+L('M118 156L172 204',16,M2)+h1c(178,209)+mh(74,150,-80),
-secde:`<ellipse cx="244" cy="250" rx="9" ry="14" fill="url(#ibsk)"/>`+L('M232 247L168 247',26,M)+L('M168 243L196 194',40,M)+L('M194 192L118 218',40,M)+L('M188 189L130 209',24,'url(#ibgv)')+L('M116 224L104 252L84 254',14,M2)+h1c(74,255,8)+mh(82,234,-100),
-otur:sitM+mh(150,97),selam:sitM+mh(150,97)+arrow};
- const POSW={
-tekbir:wb+L('M130 128L106 158L120 128',18,W2)+L('M170 128L194 158L180 128',18,W2)+h1c(121,119,10)+h1c(179,119,10)+wh(150,82),
-kiyam:wb+L('M130 128L112 160L144 150',18,W2)+L('M170 128L188 160L156 146',18,W2)+h1c(149,148,10)+wh(150,82),
-dik:wb+L('M130 128L112 196',18,W2)+L('M170 128L188 196',18,W2)+h1c(111,205)+h1c(189,205)+wh(150,82),
-ruku:`<ellipse cx="184" cy="257" rx="18" ry="6" fill="url(#ibsk)"/>`+L('M200 240V168',52,W)+L('M196 160L138 122',46,W)+L('M140 136L176 196',16,W2)+h1c(180,203)+wh(108,94,-42),
-secde:`<ellipse cx="240" cy="251" rx="8" ry="11" fill="url(#ibsk)"/>`+L('M228 246L170 246',28,W)+L('M176 240L200 216',44,W)+L('M198 214L132 230',44,W)+L('M126 244L84 253',15,W2)+h1c(75,254,8)+wh(98,232,-96),
-otur:sitW+wh(150,96),selam:sitW+wh(150,96)+arrow};
- const rug2='<path d="M22 262h256l16 34H6z" fill="#8f2f49"/><path d="M36 267h228l10 23H26z" fill="none" stroke="#ffd978" stroke-width="2.500"/><path d="M60 278h180" stroke="#ffd978" stroke-width="2" stroke-dasharray="2 7" opacity=".7"/><ellipse cx="150" cy="264" rx="86" ry="7" fill="#000" opacity=".28"/>';
- const drops=(x,y)=>[0,1,2].map(i=>`<path class="ib-dr" style="animation-delay:${i*.35}s" d="M${x+(i-1)*11} ${y-9}q6 9 0 13q-6-4 0-13" fill="#7fd4ff"/>`).join('');
-const Z={niyet:[150,150,1,150,150,0],el:[150,150,2.3,150,160,24],agiz:[150,66,3.4,150,78,9],burun:[150,62,3.4,150,64,8],yuz:[150,64,3,150,66,23],kol:[150,140,1.9,104,140,24],bas:[150,54,3,150,44,19],kulak:[150,62,3.2,127,64,8],ayak:[150,250,2.5,150,254,30]};
-const wudu=()=>`<svg viewBox="0 0 300 300"><g class="ib-cam" style="transform-origin:0 0"><circle cx="150" cy="140" r="150" fill="#3658c4" opacity=".55"/><circle cx="150" cy="140" r="108" fill="#4a70e0" opacity=".45"/><path d="M122 232h22v22h-22zM156 232h22v22h-22z" fill="${K}"/><path d="M116 246q-6 14 8 14h22v-14zM184 246q6 14-8 14h-22v-14z" fill="${K}"/><path d="M122 100q28-14 56 0l12 134h-80z" fill="${R0}"/><path d="M150 104v130" stroke="${R2}" stroke-width="2"/>${L('M124 114L106 142',21,R0)}${L('M176 114L194 142',21,R0)}${L('M104 144L142 162',14,K)}${L('M196 144L158 162',14,K)}<path d="M138 156q12-9 24 0v13q-12 8-24 0z" fill="${K}"/><path d="M144 154v14M150 152v17M156 154v14" stroke="#c08d66" stroke-width="1.4"/><rect x="142" y="82" width="16" height="16" fill="${K}"/><ellipse cx="150" cy="64" rx="24" ry="27" fill="${K}"/><circle cx="126" cy="64" r="5.5" fill="${K}"/><circle cx="174" cy="64" r="5.5" fill="${K}"/><path d="M125 56q0-25 25-25t25 25q-6-12-25-12t-25 12z" fill="#3a2a22"/><path d="M150 60v9q-4 1-5 0" stroke="#c08d66" stroke-width="2" fill="none" stroke-linecap="round"/><path d="M144 78q6 3 12 0" stroke="#a86a55" stroke-width="2.4" fill="none" stroke-linecap="round"/><g class="ib-hot"></g></g></svg>`;
-const cam=(root,k)=>{const [x,y,z,hx,hy,hr]=Z[k];root.querySelector('.ib-cam').style.transform=`translate(${150-x*z}px,${150-y*z}px) scale(${z})`;const two=k==='kol'||k==='kulak';const h=a=>`<circle class="ib-gl" cx="${a}" cy="${hy}" r="${hr}" fill="#7fd4ff" opacity=".75"/>`+drops(a,hy);root.querySelector('.ib-hot').innerHTML=hr?h(hx)+(two?h(300-hx):''):''};
-
- const arch=`<image href="assets/design/mosque-arch.webp" x="0" y="-52" width="300" height="393" preserveAspectRatio="xMidYMid slice"/><rect width="300" height="300" fill="#101c55" opacity=".42"/>`;
- const pose=(k,sex)=>`<svg viewBox="0 0 300 300" preserveAspectRatio="xMidYMax slice" aria-hidden="true">${DF}${arch}${rug2}<g transform="translate(0 8)">${(sex==='w'?POSW:POSE)[k]}</g></svg>`;
- const TAP='<svg viewBox="0 0 120 92" aria-hidden="true"><defs><linearGradient id="ibfg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff0bd"/><stop offset="1" stop-color="#d59a35"/></linearGradient></defs><path d="M22 14h34q14 0 14 14v6H56v-4q0-3-4-3H22z" fill="url(#ibfg)"/><path d="M34 6h18M43 6v9" stroke="#f0cf82" stroke-width="6" stroke-linecap="round"/><path d="M63 38v22" stroke="#8fdcff" stroke-width="8" stroke-linecap="round"/><path d="M24 62q20-6 38 2 18-8 36-2 6 3 2 8-14 16-38 16T24 70q-4-5 0-8z" fill="#e8b78e"/><path d="M36 66q26 12 52 0-8 10-26 10T36 66z" fill="#8fdcff"/></svg>';
- const PRAY=`<svg viewBox="40 150 230 135" aria-hidden="true">${DF}${rug2}${POSE.secde}</svg>`;
+ // Photos of the postures: assets/design/guide/<m|w>-<a|n>-<step>.webp (made for this app with an image generator).
+ const photo=(m,k,g)=>'assets/design/guide/'+g+'-'+m+'-'+k+'.webp';
  const sun=(c,y,r)=>`<svg viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="${y}" r="5.5" fill="${c}"/>${r?'<path d="M13 2v2.5M13 21.5V24M2 13h2.5M21.500 13H24M5.3 5.3 7 7M19 19l1.7 1.7M20.7 5.3 19 7M7 19l-1.7 1.7" stroke="'+c+'" stroke-width="2" stroke-linecap="round"/>':'<path d="M2 20h22" stroke="#cdd6ff" stroke-width="2.2" stroke-linecap="round"/>'}</svg>`,moon=c=>`<svg viewBox="0 0 26 26" aria-hidden="true"><path d="M19 17A9 9 0 1 1 13.5 4 7.5 7.5 0 0 0 19 17z" fill="${c}"/></svg>`;
  const ICON=[moon('#8fa6ff'),sun('#ffb36b',17),sun('#ffd978',13,1),sun('#ffc24a',13,1),sun('#ff8f6b',18),moon('#ffd978')];
  const CHEV='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>';
@@ -86,25 +53,32 @@ const cam=(root,k)=>{const [x,y,z,hx,hy,hr]=Z[k];root.querySelector('.ib-cam').s
    el.addEventListener('click',onClick);el.addEventListener('input',e=>{if(e.target.matches('.ib-find'))listCities(e.target.value)})}
   el.className='ib-page '+(cls||'');el.dir=lang()==='ar'?'rtl':'ltr';el.innerHTML='<div class="ib-in">'+html+'</div>';el.setAttribute('aria-label',el.querySelector('h1')?.textContent||t().times);el.querySelector('.ib-back')?.focus({preventScroll:true});return el;
  }
- function close(){clearInterval(timer);timer=0;if(!el)return;el.remove();el=null;try{navigator.wakeLock&&lock&&lock.release&&lock.release()}catch(_){}lock=null;paintHub();homeLine();try{from?.focus?.({preventScroll:true})}catch(_){}}
+ function close(){clearInterval(timer);timer=0;if(!el)return;el.remove();el=null;kept={};shown++;try{navigator.wakeLock&&lock&&lock.release&&lock.release()}catch(_){}lock=null;paintHub();homeLine();try{from?.focus?.({preventScroll:true})}catch(_){}}
  const top=(h,back)=>'<header class="ib-top"><button type="button" class="ib-back" data-ib="'+(back||'close')+'" aria-label="'+esc(t().back)+'">'+CHEV+'</button><h1>'+esc(h)+'</h1></header>';
 
  // ---- Guide ----
- const KA=['niyet','el','agiz','burun','yuz','kol','bas','kulak','ayak'],FARZ=[4,5,6,8],KN=['kiyam','tekbir','kiyam','ruku','dik','secde','otur','kiyam','otur','selam'];
+ const KA=['niyet','el','agiz','burun','yuz','kol','bas','kulak','ayak'],FARZ=[4,5,6,8],KN=['dik','tekbir','kiyam','ruku','dik','secde','otur','kiyam','otur','selam'];
  const AR={1:['اللّٰهُ أَكْبَرُ','Allâhü ekber','Allahu akbar'],3:['سُبْحَانَ رَبِّيَ الْعَظِيمِ','Sübhâne rabbiye’l-azîm','Subhana Rabbiyal-Azim'],4:['سَمِعَ اللّٰهُ لِمَنْ حَمِدَهُ','Semiallâhü limen hamideh','Sami‘a-llahu liman hamidah'],5:['سُبْحَانَ رَبِّيَ الْأَعْلَى','Sübhâne rabbiye’l-a‘lâ','Subhana Rabbiyal-A‘la'],9:['السَّلَامُ عَلَيْكُمْ وَرَحْمَةُ اللّٰهِ','Es-selâmü aleyküm ve rahmetullâh','As-salamu alaykum wa rahmatullah']};
  let mode='a',at=0,sex='m',lock=null;
  function guide(m){mode=m==='n'?'n':'a';at=0;sex=read().sex==='w'?'w':'m';
   const T0=t();
   page('<header class="ib-top"><button type="button" class="ib-back" data-ib="close" aria-label="'+esc(T0.close)+'">'+CHEV+'</button><div class="ib-bar" role="progressbar" aria-valuemin="1"><i></i></div><b class="ib-no"></b></header>'+
-   (mode==='n'?'<div class="ib-sex" role="group">'+[['m',T0.man],['w',T0.woman]].map(z=>'<button type="button" data-sex="'+z[0]+'">'+esc(z[1])+'</button>').join('')+'</div>':'')+
-   '<div class="ib-ill">'+(mode==='a'?wudu():'')+'</div><div class="ib-tx" aria-live="polite"></div><p class="ib-note"></p><div class="ib-foot"><button type="button" class="ib-b alt" data-ib="prev">'+esc(T0.back)+'</button><button type="button" class="ib-b" data-ib="next"></button></div>','ib-guide '+(mode==='n'?'ib-n':'ib-a'));
+   ('<div class="ib-sex" role="group">'+[['m',T0.man],['w',T0.woman]].map(z=>'<button type="button" data-sex="'+z[0]+'">'+esc(z[1])+'</button>').join('')+'</div>')+
+   '<div class="ib-ill"></div><div class="ib-tx" aria-live="polite"></div><p class="ib-note"></p><div class="ib-foot"><button type="button" class="ib-b alt" data-ib="prev">'+esc(T0.back)+'</button><button type="button" class="ib-b" data-ib="next"></button></div>','ib-guide '+(mode==='n'?'ib-n':'ib-a'));
   // The phone stays awake while the guide is open (where the system allows it).
   try{navigator.wakeLock?.request('screen').then(l=>{if(el)lock=l;else l.release()}).catch(()=>{})}catch(_){}
   step()}
+ // The next photo is decoded ahead, and the current one stays until its successor can be drawn: no empty frame between.
+ let kept={},shown=0;
+ const ready=src=>kept[src]||(kept[src]=(()=>{const i=new Image();i.src=src;return i.decode().catch(()=>{delete kept[src]})})());
+ function showPhoto(src,alt){const box=el.querySelector('.ib-ill'),my=++shown;ready(src).then(()=>{if(!el||my!==shown||!box.isConnected)return;
+   const i=document.createElement('img');i.className='ib-pop';i.alt=alt;i.width=i.height=900;i.src=src;const old=[...box.children];const put=()=>{if(my!==shown||!box.isConnected)return;box.append(i);old.forEach(o=>o.setAttribute('alt',''));setTimeout(()=>old.forEach(o=>o.remove()),320)};i.decode().then(put,put)})}
  function step(){
   const T0=t(),X=mode==='a'?T0.A:T0.N,x=X[at],q=s=>el.querySelector(s),last=at===X.length-1;
   q('.ib-bar i').style.width=(at+1)/X.length*100+'%';q('.ib-bar').setAttribute('aria-valuemax',X.length);q('.ib-bar').setAttribute('aria-valuenow',at+1);q('.ib-no').textContent=(at+1)+' / '+X.length;
-  if(mode==='a')requestAnimationFrame(()=>el&&cam(el,KA[at]));else{q('.ib-ill').innerHTML='<div class="ib-pop">'+pose(KN[at],sex)+'</div>';el.querySelectorAll('[data-sex]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.sex===sex)))}
+  showPhoto(photo(mode,(mode==='a'?KA:KN)[at],sex),x[0]);
+  if(!last)ready(photo(mode,(mode==='a'?KA:KN)[at+1],sex));
+  el.querySelectorAll('[data-sex]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.sex===sex)));
   const f=mode==='a'?FARZ.includes(at):null,ar=mode==='n'?AR[at]:null,body=mode==='n'&&sex==='w'&&T0.W[at]||x[1];
   q('.ib-tx').innerHTML='<h1>'+esc(x[0])+(f===null?'':' <span class="ib-tag'+(f?' f':'')+'">'+esc(f?T0.farz:T0.sunnet)+'</span>')+'</h1><p>'+esc(body)+'</p>'+(ar?'<div class="ib-ar"><span lang="ar" dir="rtl">'+ar[0]+'</span>'+(lang()==='ar'?'':'<small dir="ltr">'+esc(ar[lang()==='tr'?1:2])+'</small>')+'</div>':'');
   q('.ib-note').textContent=at===0||last?(mode==='a'?T0.noteA:T0.note):'';q('[data-ib="next"]').textContent=last?T0.done:T0.next;q('[data-ib="prev"]').disabled=at===0;
@@ -146,8 +120,8 @@ const cam=(root,k)=>{const [x,y,z,hx,hy,hr]=Z[k];root.querySelector('.ib-cam').s
  // ---- Places: the Qur'an tab and one line on the home page ----
  function heroHtml(){const c=cityOf(),T0=t();if(!c)return '<button type="button" class="ib-hub-t pick" data-ibo="times"><img src="assets/design/mosque-arch.webp" alt=""><span><p>'+esc(T0.times)+'</p><strong>'+esc(T0.pick)+'</strong><small>'+esc(T0.pickSub)+'</small></span></button>';
   const nx=next(c,Date.now());return '<button type="button" class="ib-hub-t" data-ibo="times"><img src="assets/design/mosque-arch.webp" alt=""><span><p>'+esc(label(nx.i))+'</p><strong dir="auto">'+esc(short(nx.at-Date.now()))+'</strong><small><bdi dir="ltr">'+clock(c,nx.at)+'</bdi> · '+esc(c.n)+'</small></span></button>'}
- function hubHtml(){const T0=t();let te='';try{te=DEEN_TESBIH.art(DEEN_TESBIH.state().skin)}catch(_){}
-  return heroHtml()+'<div class="ib-three"><button type="button" data-ibo="a"><span>'+TAP+'</span><b>'+esc(T0.abdest)+'</b><small>'+esc(fill(T0.steps,{n:T0.A.length}))+'</small></button><button type="button" data-ibo="n"><span>'+PRAY+'</span><b>'+esc(T0.namaz)+'</b><small>'+esc(fill(T0.steps,{n:T0.N.length}))+'</small></button><button type="button" data-tes-open="1"><span>'+te+'</span><b>'+esc(T0.tesbih)+'</b><small>'+esc(T0.count)+'</small></button></div><h2 class="ib-h">'+esc(T0.learn)+'</h2>'}
+ function hubHtml(){const T0=t(),g=read().sex==='w'?'w':'m';let te='';try{te=DEEN_TESBIH.art(DEEN_TESBIH.state().skin)}catch(_){}
+  return heroHtml()+'<div class="ib-three"><button type="button" data-ibo="a"><span><img class="ib-ph" src="'+photo('a','el',g)+'" alt=""></span><b>'+esc(T0.abdest)+'</b><small>'+esc(fill(T0.steps,{n:T0.A.length}))+'</small></button><button type="button" data-ibo="n"><span><img class="ib-ph" src="'+photo('n','secde',g)+'" alt=""></span><b>'+esc(T0.namaz)+'</b><small>'+esc(fill(T0.steps,{n:T0.N.length}))+'</small></button><button type="button" data-tes-open="1"><span>'+te+'</span><b>'+esc(T0.tesbih)+'</b><small>'+esc(T0.count)+'</small></button></div><h2 class="ib-h">'+esc(T0.learn)+'</h2>'}
  function paintHub(){
   const home=document.querySelector('#deenQuranPathView .deen-path-home');if(!home){return}
   let hub=home.querySelector(':scope>.ib-hub');if(!hub){hub=document.createElement('div');hub.className='ib-hub';home.prepend(hub)}
