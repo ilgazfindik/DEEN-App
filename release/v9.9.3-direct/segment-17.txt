@@ -1,3 +1,4 @@
+    if(r){
       w+=Math.min(2,Number(r.wrongCount||0)*.6);
       if(dueReview(q))w+=1.4;
       const recent=Array.isArray(r.recent)?r.recent:[];

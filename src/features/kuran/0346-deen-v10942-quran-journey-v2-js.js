@@ -69,7 +69,7 @@ function restoreLocale(){return window.DEEN_APP_LOCALE?.hydrate?.()||'tr'}
 function languageUI(id){
  const ready=mealReady(id);
  return '<div class="deen-qj2-language"><label for="deen-qj2-lang">'+esc(T('lang'))+'</label><select id="deen-qj2-lang" onchange="DEEN_QURAN_JOURNEY_V2.setQuizLanguage(this.value)"><option value="tr"'+(locale()==='tr'?' selected':'')+'>Türkçe</option><option value="en"'+(locale()==='en'?' selected':'')+'>English</option><option value="ar"'+(locale()==='ar'?' selected':'')+'>العربية</option><option value="de"'+(locale()==='de'?' selected':'')+'>Deutsch</option><option value="es"'+(locale()==='es'?' selected':'')+'>Español</option><option value="fr"'+(locale()==='fr'?' selected':'')+'>Français</option></select></div>'+
- (!ready?'<div class="deen-qj2-locale-warning" role="status">'+esc(T('warning'))+'</div>':locale()==='en'?'<div class="deen-qj2-translation-source"><b>English meaning:</b> Marmaduke Pickthall (1930) · Public domain. Historical English; religious expert review pending. <a href="https://www.gutenberg.org/ebooks/16955" target="_blank" rel="noopener noreferrer">Source ↗</a></div>':'');
+ (!ready&&locale()==='tr'?'':!ready?'<div class="deen-qj2-locale-warning" role="status">'+esc(T('warning'))+'</div>':locale()==='en'?'<div class="deen-qj2-translation-source"><b>English meaning:</b> Marmaduke Pickthall (1930) · Public domain. Historical English; religious expert review pending. <a href="https://www.gutenberg.org/ebooks/16955" target="_blank" rel="noopener noreferrer">Source ↗</a></div>':'');
 }
 
 const qs=()=>DEEN_QURAN.ensureState();
@@ -87,13 +87,15 @@ function stats(id){
  const memorized=rows.filter(x=>x.a.completedAt&&Number(x.a.memorizationLevel)>=5&&x.a.state==='solid').length;
  const learnedReady=learned===COUNTS[id],memReady=memorized===COUNTS[id];
  // Surah-specific tests are available as soon as all source-checked ayahs and meals exist.
- const sourceReady=Array.from({length:COUNTS[id]},(_,i)=>rec(id,i+1)).every(r=>!!r?.arabic?.text&&!!r?.translation?.text);
+ const sourceReady=Array.from({length:COUNTS[id]},(_,i)=>rec(id,i+1)).every(r=>!!r?.arabic?.text);
+ // Without a meal in this language the surah has no meaning test, and its final opens after the ayah test.
+ const withMeal=mealReady(id);
  const ayahUnlocked=sourceReady;
- const meaningUnlocked=sourceReady&&mealReady(id);
- const finalUnlocked=sourceReady&&mealReady(id)&&((s.ayah.passed&&s.meaning.passed)||s.final.passed);
+ const meaningUnlocked=sourceReady&&withMeal;
+ const finalUnlocked=sourceReady&&((s.ayah.passed&&(!withMeal||s.meaning.passed))||s.final.passed);
  const mastery=masteryLevel(id);
- const complete=[learnedReady,memReady,s.ayah.passed,s.meaning.passed,s.final.passed].filter(Boolean).length;
- return{learned,memorized,total:COUNTS[id],learnedReady,memReady,ayahUnlocked,meaningUnlocked,finalUnlocked,sourceReady,mastery,progress:Math.round(complete/5*100),state:s}
+ const goals=[learnedReady,memReady,s.ayah.passed,...(withMeal?[s.meaning.passed]:[]),s.final.passed],complete=goals.filter(Boolean).length;
+ return{learned,memorized,total:COUNTS[id],learnedReady,memReady,ayahUnlocked,meaningUnlocked,finalUnlocked,sourceReady,mastery,withMeal,progress:Math.round(complete/goals.length*100),state:s}
 }
 function masteryLevel(id){
  const s=sstate(id);if(!s.final.passed)return 0;
@@ -233,8 +235,8 @@ function journeyHtml(id){
  stageRow('1','Öğren',m.learned+'/'+m.total+' ayet öğrenildi',m.learnedReady,false,"DEEN_QURAN_JOURNEY_V2.startStage('learn')",m.learnedReady?'TEKRAR':'BAŞLA')+
  stageRow('2','Ezberle',m.memorized+'/'+m.total+' ayet 5/5 + Solid',m.memReady,!m.learnedReady,"DEEN_QURAN_JOURNEY_V2.startStage('memorize')",m.memReady?'GÜÇLENDİR':'DEVAM')+
  stageRow('3','Ayet Testi',s.ayah.passed?'Geçildi · en iyi %'+s.ayah.best:'Bu sureye özel 5 soru',s.ayah.passed,!m.ayahUnlocked,"DEEN_QURAN_JOURNEY_V2.startStage('ayah')",s.ayah.passed?'TEKRAR':'TESTE BAŞLA')+
- stageRow('4','Anlam Testi',s.meaning.passed?'Geçildi · en iyi %'+s.meaning.best:'Bu surenin mealinden 5 soru',s.meaning.passed,!m.meaningUnlocked,"DEEN_QURAN_JOURNEY_V2.startStage('meaning')",s.meaning.passed?'TEKRAR':'TESTE BAŞLA')+
- stageRow('5','Sure Finali',s.final.passed?'Tamamlandı · en iyi %'+s.final.best:'Ayet + Anlam geçilince açılır · 8 soru',s.final.passed,!m.finalUnlocked,"DEEN_QURAN_JOURNEY_V2.startStage('final')",s.final.passed?'TEKRAR':'FİNALE GİR')+
+ (!m.withMeal?'':stageRow('4','Anlam Testi',s.meaning.passed?'Geçildi · en iyi %'+s.meaning.best:'Bu surenin mealinden 5 soru',s.meaning.passed,!m.meaningUnlocked,"DEEN_QURAN_JOURNEY_V2.startStage('meaning')",s.meaning.passed?'TEKRAR':'TESTE BAŞLA'))+
+ stageRow(m.withMeal?'5':'4','Sure Finali',s.final.passed?'Tamamlandı · en iyi %'+s.final.best:m.withMeal?'Ayet + Anlam geçilince açılır · 8 soru':({tr:'Ayet Testi geçilince açılır · 8 soru',en:'Opens after the ayah test · 8 questions',de:'Öffnet nach dem Verstest · 8 Fragen',fr:'S’ouvre après le test des versets · 8 questions',ar:'يُفتح بعد اجتياز اختبار الآيات · 8 أسئلة'}[locale()]||'Opens after the ayah test · 8 questions'),s.final.passed,!m.finalUnlocked,"DEEN_QURAN_JOURNEY_V2.startStage('final')",s.final.passed?'TEKRAR':'FİNALE GİR')+
  stageRow('★','Ustalık',m.mastery?'Seviye '+m.mastery+'/4 · SRS ile güçlenir':'Finali geçince açılır',m.mastery>=4,!s.final.passed,"DEEN_QURAN_JOURNEY_V2.startStage('mastery')",m.mastery?'TEKRAR':'AÇ')+
  '</div>'+experienceHtml(id)+'</div>');
 }
@@ -377,7 +379,7 @@ function buildQuestions(stage,attempt){
  const plan={
   ayah:[qFill,qListen,qContinuation,qFill,qNext],
   meaning:[qMealToAyah,qAyahToMeal,qNumber,qMealToAyah,qAyahToMeal],
-  final:[qFill,qMealToAyah,qNext,qAyahToMeal,qContinuation,qNumber,qFill,qListen]
+  final:mealReady(id)?[qFill,qMealToAyah,qNext,qAyahToMeal,qContinuation,qNumber,qFill,qListen]:[qFill,qNumber,qNext,qContinuation,qFill,qNumber,qFill,qListen]
  }[stage];
  if(!plan)return [];
  const recent=adaptiveRoot(id).recent[stage].slice(-12),memBonus=Object.create(null);
@@ -404,7 +406,7 @@ function startQuiz(stage){
  ignoreClick=null;discardDrag();stopQuizAudio();
  const m=stats(currentSurah);
  if(!m.sourceReady){sheet('Test henüz hazır değil','<div class="deen-quran-pending">Bu surenin Arapça ayet veya meal verisi hazır değil. Eksik içerikten soru üretilmez.</div>');return false}
- if((stage==='meaning'||stage==='final')&&!m.meaningUnlocked){
+ if(stage==='meaning'&&!m.meaningUnlocked){
   sheet(locale()==='en'?'Translation pending':'Meal henüz hazır değil','<div class="deen-qj2-locale-warning">'+esc(T('warning'))+'</div>');return false;
  }
  if(stage==='final'&&!m.finalUnlocked)return false;

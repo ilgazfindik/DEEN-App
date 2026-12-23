@@ -1,3 +1,17 @@
+            '</div>'+
+          '</button>'
+        ).join('')+
+      '</div>'+
+      '<div class="deen-quran-library-note">Arapça metin, meal ve ses kaynakları ayrı izlenir; uzman release onayı admin doğrulama hattında yönetilir.</div>'
+    );
+    document.documentElement.dataset.deenQuranLibrary='v10919';
+    try{window.DEEN_ARABIC_UI?.localize?.(document.getElementById('v5Sheet'))}catch(_){}
+    return true;
+  }
+
+  window.DEEN_QURAN=window.DEEN_QURAN||{};
+  window.DEEN_QURAN.surahList=render;
+  window.DEEN_QURAN.libraryRows=rows;
   window.DEEN_QURAN.checkLibrary=()=>{
     const r=rows();
     return {
@@ -148,6 +162,7 @@
       },
       translation:{
         language:trim(translation.language)||'tr',
+        withheld:translation.withheld===true,
         text:trim(translation.text)||null,
         source:normalizeSource(translation.source),
         verification_status:cleanStatus(translation.verification_status)
@@ -182,9 +197,12 @@
     if(!sourcePresent(record.arabic?.source))reasons.push('arabic_source_missing');
     if(record.arabic?.verification_status!=='production_ready')reasons.push('arabic_not_source_ready');
 
-    if(!record.translation?.text)reasons.push('translation_text_missing');
-    if(!sourcePresent(record.translation?.source))reasons.push('translation_source_missing');
-    if(record.translation?.verification_status!=='production_ready')reasons.push('translation_not_source_ready');
+    // A withheld meal (its use is not cleared) does not hold the ayah back: it is read, heard and memorised without one.
+    if(record.translation?.withheld!==true){
+      if(!record.translation?.text)reasons.push('translation_text_missing');
+      if(!sourcePresent(record.translation?.source))reasons.push('translation_source_missing');
+      if(record.translation?.verification_status!=='production_ready')reasons.push('translation_not_source_ready');
+    }
 
     return {ready:reasons.length===0,reasons};
   }
@@ -493,6 +511,8 @@
  const sourceName=(m,lang)=>lang==='en'?'Marmaduke Pickthall · 1930':String(m.source?.edition||m.source?.provider||'');
  function html(rec){
   const lang=locale(),meal=get(rec),label=({tr:'TÜRKÇE MEAL',en:'ENGLISH MEANING',ar:'معنى الآية',de:'ÜBERSETZUNG',es:'TRADUCCIÓN',fr:'TRADUCTION'}[lang]||'MEANING');
+  // Turkish: the meal of this surah is left out until its use is cleared; one quiet line instead of a warning.
+  if(!meal&&lang==='tr'&&rec?.translation?.withheld)return'<div class="deen-ayah-translation deen-ayah-translation-pending" data-verse-translation="withheld" lang="tr" dir="ltr"><p>Bu surenin Türkçe meali daha sonra eklenecek.</p></div>';
   if(!meal)return'<div class="deen-ayah-translation deen-ayah-translation-pending" data-verse-translation="missing" lang="'+lang+'" dir="'+(lang==='ar'?'rtl':'ltr')+'" role="status"><strong>'+label+'</strong><p>'+({tr:'Bu ayetin doğrulanmış Türkçe meali henüz hazır değil.',en:'No source-verified English meaning yet.',ar:'لا تتوفر ترجمة موثقة لهذه الآية بعد.',de:'Für diesen Vers ist noch keine geprüfte Übersetzung verfügbar.',es:'Aún no hay traducción verificada para esta aleya.',fr:'Aucune traduction vérifiée pour ce verset.'}[lang]||'Translation pending.')+'</p></div>';
   const url=String(meal.source?.url||'');
   const link=/^https:\/\//i.test(url)?' · <a href="'+escapeHtml(url)+'" target="_blank" rel="noopener noreferrer">'+(lang==='en'?'Source':'Kaynak')+' ↗</a>':'';
@@ -503,7 +523,7 @@
   const lang=locale(),m=get(rec);
   if(lang==='ar')return 'النص القرآني: '+String(rec?.arabic?.source?.provider||'—')+' · التفسير العربي الموثّق قيد الإعداد';
   return(lang==='en'?'Arabic: ':'Arapça: ')+String(rec?.arabic?.source?.provider||'—')+
-   (lang==='en'?' · Translation: ':' · Meal: ')+(m?sourceName(m,lang):(lang==='en'?'English meaning unavailable':'Türkçe meal bekleniyor'));
+   (lang==='en'?' · Translation: ':' · Meal: ')+(m?sourceName(m,lang):(lang==='en'?'English meaning unavailable':(rec?.translation?.withheld?'daha sonra eklenecek':'Türkçe meal bekleniyor')));
  }
  window.DEEN_QURAN_LEARNING_TRANSLATION={get,html,sourceLine,locale,version:'9314arquransourceline1'};
 })();
@@ -1044,27 +1064,3 @@
     return '<div class="deen-mem-card">'+
       '<div class="deen-mem-kicker">EZBER KADEMESİ '+level+' / '+MAX_LEVEL+'</div>'+
       '<h2>'+esc(info.title)+'</h2>'+
-      '<p>'+esc(info.desc)+'</p>'+
-      main+
-      '<div class="deen-mem-selfcheck">Bu sürüm self-check kullanır: uygulama kıraatini otomatik olarak “doğru” ilan etmez. Metni zihninden söyledikten sonra kendin kontrol et.</div>'+
-      (!session.revealed
-        ?'<button class="deen-mem-btn secondary full" style="margin-top:10px" type="button" onclick="DEEN_QURAN_MEM.reveal()">METNİ GÖSTER</button>'
-        :'')+
-    '</div>';
-  }
-  function sessionHtml(){
-    const rows=overview();
-    const mastered=rows.filter(x=>x.level>=MAX_LEVEL&&x.solid).length;
-    const totalCorrect=rows.reduce((s,x)=>s+x.correct,0);
-    const totalWrong=rows.reduce((s,x)=>s+x.wrong,0);
-    return '<div class="deen-mem-session">'+
-      '<div class="deen-mem-head">'+
-        '<span><b>İhlâs Ezber Motoru</b><small>Ayet '+session.ayah+' / 4 · '+esc(LEVELS[session.targetLevel].title)+'</small></span>'+
-        '<span class="deen-mem-badge">'+mastered+'/4 SAĞLAM</span>'+
-      '</div>'+
-      '<div class="deen-mem-levels">'+levelBars(session.targetLevel)+'</div>'+
-      '<div class="deen-mem-overview">'+
-        rows.map(x=>'<div><strong>'+x.level+'/5</strong><small>AYET '+x.ayah+'</small></div>').join('')+
-      '</div>'+
-      exerciseHtml()+
-      (learned(session.ayah)

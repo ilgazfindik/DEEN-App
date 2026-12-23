@@ -39,8 +39,8 @@ function journeyHtml(id){
  stageRow('1','Öğren',m.learned+'/'+m.total+' ayet öğrenildi',m.learnedReady,false,"DEEN_QURAN_JOURNEY_V2.startStage('learn')",m.learnedReady?'TEKRAR':'BAŞLA')+
  stageRow('2','Ezberle',m.memorized+'/'+m.total+' ayet 5/5 + Solid',m.memReady,!m.learnedReady,"DEEN_QURAN_JOURNEY_V2.startStage('memorize')",m.memReady?'GÜÇLENDİR':'DEVAM')+
  stageRow('3','Ayet Testi',s.ayah.passed?'Geçildi · en iyi %'+s.ayah.best:'Bu sureye özel 5 soru',s.ayah.passed,!m.ayahUnlocked,"DEEN_QURAN_JOURNEY_V2.startStage('ayah')",s.ayah.passed?'TEKRAR':'TESTE BAŞLA')+
- stageRow('4','Anlam Testi',s.meaning.passed?'Geçildi · en iyi %'+s.meaning.best:'Bu surenin mealinden 5 soru',s.meaning.passed,!m.meaningUnlocked,"DEEN_QURAN_JOURNEY_V2.startStage('meaning')",s.meaning.passed?'TEKRAR':'TESTE BAŞLA')+
- stageRow('5','Sure Finali',s.final.passed?'Tamamlandı · en iyi %'+s.final.best:'Ayet + Anlam geçilince açılır · 8 soru',s.final.passed,!m.finalUnlocked,"DEEN_QURAN_JOURNEY_V2.startStage('final')",s.final.passed?'TEKRAR':'FİNALE GİR')+
+ (!m.withMeal?'':stageRow('4','Anlam Testi',s.meaning.passed?'Geçildi · en iyi %'+s.meaning.best:'Bu surenin mealinden 5 soru',s.meaning.passed,!m.meaningUnlocked,"DEEN_QURAN_JOURNEY_V2.startStage('meaning')",s.meaning.passed?'TEKRAR':'TESTE BAŞLA'))+
+ stageRow(m.withMeal?'5':'4','Sure Finali',s.final.passed?'Tamamlandı · en iyi %'+s.final.best:m.withMeal?'Ayet + Anlam geçilince açılır · 8 soru':({tr:'Ayet Testi geçilince açılır · 8 soru',en:'Opens after the ayah test · 8 questions',de:'Öffnet nach dem Verstest · 8 Fragen',fr:'S’ouvre après le test des versets · 8 questions',ar:'يُفتح بعد اجتياز اختبار الآيات · 8 أسئلة'}[locale()]||'Opens after the ayah test · 8 questions'),s.final.passed,!m.finalUnlocked,"DEEN_QURAN_JOURNEY_V2.startStage('final')",s.final.passed?'TEKRAR':'FİNALE GİR')+
  stageRow('★','Ustalık',m.mastery?'Seviye '+m.mastery+'/4 · SRS ile güçlenir':'Finali geçince açılır',m.mastery>=4,!s.final.passed,"DEEN_QURAN_JOURNEY_V2.startStage('mastery')",m.mastery?'TEKRAR':'AÇ')+
  '</div>'+experienceHtml(id)+'</div>');
 }
@@ -183,7 +183,7 @@ function buildQuestions(stage,attempt){
  const plan={
   ayah:[qFill,qListen,qContinuation,qFill,qNext],
   meaning:[qMealToAyah,qAyahToMeal,qNumber,qMealToAyah,qAyahToMeal],
-  final:[qFill,qMealToAyah,qNext,qAyahToMeal,qContinuation,qNumber,qFill,qListen]
+  final:mealReady(id)?[qFill,qMealToAyah,qNext,qAyahToMeal,qContinuation,qNumber,qFill,qListen]:[qFill,qNumber,qNext,qContinuation,qFill,qNumber,qFill,qListen]
  }[stage];
  if(!plan)return [];
  const recent=adaptiveRoot(id).recent[stage].slice(-12),memBonus=Object.create(null);
@@ -210,7 +210,7 @@ function startQuiz(stage){
  ignoreClick=null;discardDrag();stopQuizAudio();
  const m=stats(currentSurah);
  if(!m.sourceReady){sheet('Test henüz hazır değil','<div class="deen-quran-pending">Bu surenin Arapça ayet veya meal verisi hazır değil. Eksik içerikten soru üretilmez.</div>');return false}
- if((stage==='meaning'||stage==='final')&&!m.meaningUnlocked){
+ if(stage==='meaning'&&!m.meaningUnlocked){
   sheet(locale()==='en'?'Translation pending':'Meal henüz hazır değil','<div class="deen-qj2-locale-warning">'+esc(T('warning'))+'</div>');return false;
  }
  if(stage==='final'&&!m.finalUnlocked)return false;
@@ -647,8 +647,3 @@ const SOURCES={
  },
  kawthar:{
    name:'Kevser',file:'Chapter 108, Al-Kawthar (Mujawwad) - Recitation of the Holy Qur\'an.mp3',
-   license:'CC BY-SA 4.0',author:'Atcovi',source:'https://commons.wikimedia.org/wiki/File:Chapter_108,_Al-Kawthar_(Mujawwad)_-_Recitation_of_the_Holy_Qur%27an.mp3'
- },
- asr:{
-   name:'Asr',file:'Chapter 103, Al-Asr (Murattal) - Recitation of the Holy Qur\'an.mp3',
-   license:'CC0 1.0',author:'Atcovi',source:'https://commons.wikimedia.org/wiki/File:Chapter_103,_Al-Asr_(Murattal)_-_Recitation_of_the_Holy_Qur%27an.mp3'

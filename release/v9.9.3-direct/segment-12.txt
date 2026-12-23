@@ -1,3 +1,4 @@
+  for(let i=0;i<count;i++){const p=document.createElement('i');p.className='gf-particle';const angle=(i/count)*Math.PI*2;p.style.setProperty('--gx',Math.cos(angle)*26+'px');p.style.setProperty('--gy',Math.sin(angle)*24+'px');p.style.setProperty('--gr',i*37+'deg');p.style.setProperty('--gd',duration+'ms');wrap.append(p)}host.append(wrap);live+=count;totalCreated+=count;let removed=false;
   const remove=cleanup(scope,()=>{if(removed)return;removed=true;wrap.remove();live-=count});later(scope,remove,duration+40);return wrap;
  }
  function progress(ratio,correct=false){const el=$('quizProgress');if(!el)return;el.style.width='100%';el.style.transformOrigin='left center';el.style.transform='scaleX('+Math.max(0,Math.min(1,ratio))+')';el.parentElement?.setAttribute('role','progressbar');el.parentElement?.setAttribute('aria-label','Ders ilerlemesi');el.parentElement?.setAttribute('aria-valuemin','0');el.parentElement?.setAttribute('aria-valuemax','100');el.parentElement?.setAttribute('aria-valuenow',String(Math.round(ratio*100)));if(correct)classes(el,'gf-progress-light','question',380)}
@@ -608,13 +609,3 @@ window.DEEN_GAMEPLAY_FEEL_VERSION='5.2.0';
 
   // Replace only the lesson composition strategy. Finals remain untouched.
   chooseQuestions=function(stageId){
-    return V530.compose(stageId);
-  };
-
-  // Remember a real lesson only after the authoritative start boundary succeeds.
-  function v530RememberStartedLesson(event){
-    const id=event?.detail?.stageId;
-    const active=event?.detail?.session;
-    if(active&&active.stage?.id===id&&Array.isArray(active.questions)&&active.questions.length){
-      V530.remember(id,active.questions.map(q=>q.id));
-      active.lessonComposer={

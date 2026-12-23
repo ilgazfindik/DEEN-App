@@ -1,3 +1,5 @@
+      typography:!!document.getElementById('deen-v1089-multilingual-typography-css'),
+      readability:!!document.getElementById('deen-v1090-readability-guard-css'),
       freeze:!!document.getElementById('deen-v1091-typography-freeze-css'),
       observer:false
     })
@@ -1311,11 +1313,3 @@ window.DEEN_REWARD_BADGE_ART={
   }
 
   document.addEventListener('deen:lesson-result-before',()=>{
-    lessonBefore=snapshot();
-    lastResultBadges=[];
-    clearResultArt();
-  },true);
-  document.addEventListener('deen:lesson-result',()=>{
-    const ids=diff(lessonBefore);
-    lessonBefore=null;
-    if(ids.length)requestAnimationFrame(()=>renderResultBadge(ids));

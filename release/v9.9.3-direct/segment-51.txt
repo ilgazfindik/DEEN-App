@@ -1,3 +1,27 @@
+      '<p>'+esc(info.desc)+'</p>'+
+      main+
+      '<div class="deen-mem-selfcheck">Bu sürüm self-check kullanır: uygulama kıraatini otomatik olarak “doğru” ilan etmez. Metni zihninden söyledikten sonra kendin kontrol et.</div>'+
+      (!session.revealed
+        ?'<button class="deen-mem-btn secondary full" style="margin-top:10px" type="button" onclick="DEEN_QURAN_MEM.reveal()">METNİ GÖSTER</button>'
+        :'')+
+    '</div>';
+  }
+  function sessionHtml(){
+    const rows=overview();
+    const mastered=rows.filter(x=>x.level>=MAX_LEVEL&&x.solid).length;
+    const totalCorrect=rows.reduce((s,x)=>s+x.correct,0);
+    const totalWrong=rows.reduce((s,x)=>s+x.wrong,0);
+    return '<div class="deen-mem-session">'+
+      '<div class="deen-mem-head">'+
+        '<span><b>İhlâs Ezber Motoru</b><small>Ayet '+session.ayah+' / 4 · '+esc(LEVELS[session.targetLevel].title)+'</small></span>'+
+        '<span class="deen-mem-badge">'+mastered+'/4 SAĞLAM</span>'+
+      '</div>'+
+      '<div class="deen-mem-levels">'+levelBars(session.targetLevel)+'</div>'+
+      '<div class="deen-mem-overview">'+
+        rows.map(x=>'<div><strong>'+x.level+'/5</strong><small>AYET '+x.ayah+'</small></div>').join('')+
+      '</div>'+
+      exerciseHtml()+
+      (learned(session.ayah)
         ?'<div class="deen-mem-actions">'+
           '<button class="deen-mem-btn secondary" type="button" onclick="DEEN_QURAN_MEM.retry()">TEKRAR ET</button>'+
           '<button class="deen-mem-btn" type="button" onclick="DEEN_QURAN_MEM.remembered()">HATIRLADIM</button>'+
@@ -1103,31 +1127,3 @@
   margin-top:14px;padding:17px 11px;border:1px solid rgba(108,198,177,.15);border-radius:15px;
   background:#071f27;color:#fff;text-align:center;direction:rtl;
   font-family:"Noto Naskh Arabic","Amiri","Scheherazade New",serif;font-size:28px;line-height:1.8
-}
-.deen-srs-meta{
-  display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:11px
-}
-.deen-srs-meta div{padding:9px 5px;border-radius:11px;background:#0a2830;text-align:center}
-.deen-srs-meta strong{display:block;color:#e4f4f0;font-size:11px}
-.deen-srs-meta small{display:block;margin-top:4px;color:#698987;font-size:7px}
-.deen-srs-actions{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}
-.deen-srs-btn{
-  min-height:44px;border-radius:13px;border:1px solid rgba(90,146,146,.2);
-  background:#0a2931;color:#91afab;font:850 8.5px/1.2 var(--deen-font-ui,Inter,system-ui,sans-serif)
-}
-.deen-srs-btn.again{border-color:rgba(216,137,105,.22);background:rgba(112,58,41,.18);color:#e1a28a}
-.deen-srs-btn.hard{border-color:rgba(195,162,82,.22);background:rgba(101,77,30,.17);color:#dcc488}
-.deen-srs-btn.good{border-color:rgba(99,209,179,.25);background:#12423e;color:#9ae3ce}
-.deen-srs-empty{
-  padding:17px;border:1px solid rgba(84,140,141,.18);border-radius:17px;background:#0a2931;text-align:center
-}
-.deen-srs-empty strong{display:block;color:#e5f5f1;font-size:13px}
-.deen-srs-empty span{display:block;margin-top:6px;color:#75918f;font-size:8.5px;line-height:1.45}
-</style>
-<script id="deen-v10925-quran-srs-js">
-(()=>{
-  if(window.__deenV10925QuranSrs)return;
-  window.__deenV10925QuranSrs=true;
-
-  const HOUR=60*60*1000;
-  const DAY=24*HOUR;

@@ -27,7 +27,7 @@ Ilnura ile İslam'ın temellerini kısa, eğlenceli derslerle adım adım öğre
 
 KUR'AN'A İLK ADIM
 • Arap harfleri ve okunuşları, kısa sureler ve anlamları
-• Arapça metin, Türkçe ve İngilizce meal
+• Arapça metin, dinleme ve ezber; bazı surelerde Türkçe meal
 
 ÖĞRENMEYİ ALIŞKANLIK HÂLİNE GETİR
 • Günlük hedef ve seri: her gün biraz öğren

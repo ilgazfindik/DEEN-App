@@ -229,4 +229,3 @@ const DEENFeel=(()=>{
  function particles(host,count,scope,tone='teal',duration=380){
   if(motionOff()||!host)return null;count=Math.min(count,scope==='question'?5:scope==='result'?8:15);
   const wrap=document.createElement('span');wrap.className='gf-particles gf-'+tone;wrap.setAttribute('aria-hidden','true');
-  for(let i=0;i<count;i++){const p=document.createElement('i');p.className='gf-particle';const angle=(i/count)*Math.PI*2;p.style.setProperty('--gx',Math.cos(angle)*26+'px');p.style.setProperty('--gy',Math.sin(angle)*24+'px');p.style.setProperty('--gr',i*37+'deg');p.style.setProperty('--gd',duration+'ms');wrap.append(p)}host.append(wrap);live+=count;totalCreated+=count;let removed=false;

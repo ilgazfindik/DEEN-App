@@ -1,3 +1,4 @@
+   ensure710();state.interactionEngine.renders++;state.interactionEngine.byMode[mode]=(Number(state.interactionEngine.byMode[mode])||0)+1;state.interactionEngine.last={mode,questionId:q?.id||null,at:Date.now()};
  }
  function disableAll(root){root.querySelectorAll('button,input').forEach(x=>x.disabled=true)}
  function finishChoice(root,q,value,button){if(document.getElementById('feedback')?.classList.contains('show'))return;const ok=normalize(value)===normalize(q.correct_answer);root.querySelectorAll('[data-value]').forEach(el=>{if(normalize(el.dataset.value)===normalize(q.correct_answer))el.classList.add('correct');else if(el===button&&!ok)el.classList.add('wrong')});disableAll(root);completeQuestion(ok,q)}

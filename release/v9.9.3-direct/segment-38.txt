@@ -1,3 +1,10 @@
+     dispatch('deen:review-starting',{session:before,args});
+     const out=LEGACY_START_REVIEW.apply(this,args);
+     let active=null;
+     try{active=session||null}catch(_){}
+     const started=!!active&&active!==before&&active.review===true;
+     if(started)reviewStarts++;
+     dispatch('deen:review-started',{session:active,previousSession:before,args,started,count:reviewStarts,result:out});
      return out;
    };
    guardedStartReview.__deen9953=true;
@@ -1207,23 +1214,3 @@ if(typeof LEGACY_RENDER==='function'){
      const s=window.DEEN_COMPANION_ASSETS?.asset?.('lesson_idle');
      if(s)return s;
    }catch(_){}
-
-   return 'assets/companions/'+id+'/'+id+'_lesson_idle.png?v='+BUILD;
- }
-
- function comboCompanionSrc(combo){
-   const id=selectedCompanion();
-   const tier=(Number(combo)===5)?5:3;
-   return (COMBO_ASSETS[id]?.[tier]||'')+'?v='+BUILD;
- }
-
- function show(detail={},combo=3){
-   removeOld();
-   clear(true);
-
-   const frame=document.querySelector('#lesson .question-frame');
-   if(!frame)return false;
-
-   const src=comboCompanionSrc(combo);
-   if(!src)return false;
-   source=src;

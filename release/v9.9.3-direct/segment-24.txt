@@ -422,4 +422,3 @@
     const value=String(opt),correct=norm(value)===norm(q.correct_answer);if(correct)correctAnswers++;haptic(correct);
     try{submitAnswer(value,b)}catch(err){locked=false;console.error('DEEN listen submit',err);return}
     list.classList.add('resolved');const ft=document.getElementById('feedbackTitle');
-    if(correct){if(ft)ft.textContent='✓ DOĞRU DUYDUN';advanceTimer=setTimeout(()=>{const btn=document.getElementById('continueBtn');if(btn&&!btn.disabled&&document.getElementById('feedback')?.classList.contains('show')){autoAdvanced++;btn.click()}},1100)}
