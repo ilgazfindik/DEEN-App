@@ -5,7 +5,9 @@ Son güncelleme: 22 Aralık 2026
 ## Senin yapman gerekenler
 - **Xcode 27 / iOS 27 SDK (Nisan 2027'ye kadar):** iOS derlemesi `xcode-27` sunucusunu seçebiliyor. `sign_only` seçeneği Apple'a bir şey göndermeden imzalama denemesi yapar.
 - ~~Supabase şifre ayarları~~ yapıldı (14 Aralık). Sızdırılmış şifre kontrolü uygulamanın içinde.
-- 13 eksik Arapça harf sesi ve 2 dinleme dersinin ses kayıtları.
+- 13 eksik Arapça harf sesi (dal, zel, ra, ze, sin, şin, sad, dad, tı, zı, ayn, gayn, fe) ve 2 dinleme dersi için 3 hece (بَ بِ بُ) ile 3 kelime (قُلْ هُوَ لَمْ).
+  - 23.12.2026'da gelen 13 ElevenLabs kaydı eklenmedi: ücretsiz planda üretilmiş, ticari kullanım izni yok. Hoca kaydı ya da ücretli planda yeniden üretim gerekli.
+  - Oyundaki 15 harf sesi de ElevenLabs'ten. Hangi planda üretildiği sorulacak; ücretsizse App Store'dan önce değiştirilecek.
 
 - **Destek e-postası:** açılınca `assets/design/legal.js` içindeki `email` alanına yazılacak.
 - **Apple bağlantı kapatma anahtarı:** Supabase › Edge Functions › Secrets: `APPLE_TEAM_ID`, `APPLE_KEY_ID`, `APPLE_SERVICE_ID`, `APPLE_PRIVATE_KEY`. Girilene kadar hesap yine silinir, kullanıcıya elle nasıl kaldıracağı yazılır.
