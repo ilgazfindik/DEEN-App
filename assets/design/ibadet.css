@@ -44,3 +44,4 @@ html body #leagueScreenBody .deen-path-home:has(.ib-hub) .deen-path-card{padding
 .ib-stop .ib-b{flex:1;min-height:54px;border-radius:17px;font-weight:900;font-size:17px;color:#fff;background:rgba(40,62,140,.8);box-shadow:0 4px 0 #101b4a}.ib-two{display:flex;gap:12px;flex:none}.ib-stop .ib-in>.ib-b{flex:none}
 .ib-lim p{margin:3px 0 11px!important;font-weight:700!important;font-size:13.5px!important;color:#c6d1f7}.ib-lim>div{display:flex;gap:6px}.ib-page .ib-lim>div button{flex:1;min-height:44px;border-radius:13px;background:rgba(8,16,54,.55);font-weight:900;font-size:15px;color:#cdd6ff}.ib-page .ib-lim [aria-pressed=true]{background:linear-gradient(180deg,#f9e7b4,#e2b95f)!important;color:#16122f!important}.ib-page .ib-more{width:100%;min-height:44px;margin-top:9px;font-weight:900;font-size:15px;color:#ffd978}
 body:has(.tes) .ib-stop{display:none}
+.ib-pet{-webkit-mask-image:linear-gradient(#000 84%,transparent);mask-image:linear-gradient(#000 84%,transparent)}
