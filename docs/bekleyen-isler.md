@@ -100,4 +100,4 @@ Açık kalanlar:
 ## Sıradaki sürüm için bekleyenler
 
 - Zoom düzeltmesi (BUILD 9771zoom) dalda hazır, yayınlanmadı; sahibi "aklında kalsın" dedi.
-- Gerçek insan fotoğraflı rehber (BUILD 9772foto) dalda hazır: assets/design/guide, 32 görsel. Yayın onayı bekliyor. İstenirse w-n-kiyam eller biraz daha yukarıda yeniden çizdirilebilir.
+- Gerçek insan fotoğraflı rehber (BUILD 9773foto) dalda hazır: assets/design/guide, 32 görsel. Yayın onayı bekliyor. İstenirse w-n-kiyam eller biraz daha yukarıda yeniden çizdirilebilir.

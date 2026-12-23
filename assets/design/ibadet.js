@@ -53,7 +53,7 @@
    el.addEventListener('click',onClick);el.addEventListener('input',e=>{if(e.target.matches('.ib-find'))listCities(e.target.value)})}
   el.className='ib-page '+(cls||'');el.dir=lang()==='ar'?'rtl':'ltr';el.innerHTML='<div class="ib-in">'+html+'</div>';el.setAttribute('aria-label',el.querySelector('h1')?.textContent||t().times);el.querySelector('.ib-back')?.focus({preventScroll:true});return el;
  }
- function close(){clearInterval(timer);timer=0;if(!el)return;el.remove();el=null;try{navigator.wakeLock&&lock&&lock.release&&lock.release()}catch(_){}lock=null;paintHub();homeLine();try{from?.focus?.({preventScroll:true})}catch(_){}}
+ function close(){clearInterval(timer);timer=0;if(!el)return;el.remove();el=null;kept={};shown++;try{navigator.wakeLock&&lock&&lock.release&&lock.release()}catch(_){}lock=null;paintHub();homeLine();try{from?.focus?.({preventScroll:true})}catch(_){}}
  const top=(h,back)=>'<header class="ib-top"><button type="button" class="ib-back" data-ib="'+(back||'close')+'" aria-label="'+esc(t().back)+'">'+CHEV+'</button><h1>'+esc(h)+'</h1></header>';
 
  // ---- Guide ----
@@ -68,11 +68,16 @@
   // The phone stays awake while the guide is open (where the system allows it).
   try{navigator.wakeLock?.request('screen').then(l=>{if(el)lock=l;else l.release()}).catch(()=>{})}catch(_){}
   step()}
+ // The next photo is decoded ahead, and the current one stays until its successor can be drawn: no empty frame between.
+ let kept={},shown=0;
+ const ready=src=>kept[src]||(kept[src]=(()=>{const i=new Image();i.src=src;return i.decode().catch(()=>{delete kept[src]})})());
+ function showPhoto(src,alt){const box=el.querySelector('.ib-ill'),my=++shown;ready(src).then(()=>{if(!el||my!==shown||!box.isConnected)return;
+   const i=document.createElement('img');i.className='ib-pop';i.alt=alt;i.width=i.height=900;i.src=src;const old=[...box.children];const put=()=>{if(my!==shown||!box.isConnected)return;box.append(i);old.forEach(o=>o.setAttribute('alt',''));setTimeout(()=>old.forEach(o=>o.remove()),320)};i.decode().then(put,put)})}
  function step(){
   const T0=t(),X=mode==='a'?T0.A:T0.N,x=X[at],q=s=>el.querySelector(s),last=at===X.length-1;
   q('.ib-bar i').style.width=(at+1)/X.length*100+'%';q('.ib-bar').setAttribute('aria-valuemax',X.length);q('.ib-bar').setAttribute('aria-valuenow',at+1);q('.ib-no').textContent=(at+1)+' / '+X.length;
-  const K=mode==='a'?KA:KN;q('.ib-ill').innerHTML='<img class="ib-pop" src="'+photo(mode,K[at],sex)+'" alt="'+esc(x[0])+'" width="900" height="900" decoding="async">';
-  if(!last)new Image().src=photo(mode,K[at+1],sex);
+  showPhoto(photo(mode,(mode==='a'?KA:KN)[at],sex),x[0]);
+  if(!last)ready(photo(mode,(mode==='a'?KA:KN)[at+1],sex));
   el.querySelectorAll('[data-sex]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.sex===sex)));
   const f=mode==='a'?FARZ.includes(at):null,ar=mode==='n'?AR[at]:null,body=mode==='n'&&sex==='w'&&T0.W[at]||x[1];
   q('.ib-tx').innerHTML='<h1>'+esc(x[0])+(f===null?'':' <span class="ib-tag'+(f?' f':'')+'">'+esc(f?T0.farz:T0.sunnet)+'</span>')+'</h1><p>'+esc(body)+'</p>'+(ar?'<div class="ib-ar"><span lang="ar" dir="rtl">'+ar[0]+'</span>'+(lang()==='ar'?'':'<small dir="ltr">'+esc(ar[lang()==='tr'?1:2])+'</small>')+'</div>':'');
