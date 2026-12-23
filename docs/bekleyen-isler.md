@@ -101,9 +101,8 @@ Açık kalanlar:
 - Zoom düzeltmesi ve gerçek insan fotoğraflı abdest/namaz rehberi (BUILD 9773foto).
 - İstenirse w-n-kiyam eller biraz daha yukarıda yeniden çizdirilebilir.
 
-## Sırada
-- Yazı/resim seçme ve kopyalama menüsü kapatıldı (BUILD 9774secme): dalda hazır, yayın onayı bekliyor.
-- Mağaza görsellerini yeni tasarımla yenilemek (`docs/magaza/`).
-- Ebeveyn alanına günlük süre sınırı (istenirse).
-- Diyanet ve muhasebeci yazıları.
-- Yeni ekranlarda düğme taraması; `visual-regression` referansları eski tasarıma ait, yenilenmeli.
+## Sırada (BUILD 9776sure dalda hazır, yayın onayı bekliyor)
+- Kopyalama menüsü kapalı, ebeveyn alanında günlük süre (20/30/45 dk), düğme taraması (`scripts/test-button-sweep.cjs`), Tekrar sayısı, ezberde "Tekrar et" cevabı, pencere dışına dokununca kapanma, halkadan ayrılırken onay, Fransızca aşama satırı.
+- Mağaza görselleri yenilendi (`docs/magaza/<dil>/1-8.jpg`).
+- Diyanet ve muhasebeci yazıları `docs/yazilar.md`; sahibi doldurup gönderecek.
+- Bekleyen: destek e-postası, `visual-regression` referanslarının yenilenmesi.

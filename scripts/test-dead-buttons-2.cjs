@@ -20,7 +20,9 @@ const server=http.createServer((q,r)=>{let p=path.join(root,decodeURIComponent(q
  // The app reads its own backup, and refuses an unrelated file
  const f=n=>path.join(os.tmpdir(),'ilnura-'+process.pid+'-'+n+'.json'),own=await ev(()=>JSON.stringify({app:'Ilnura',state:{...state,xp:4321}}));fs.writeFileSync(f('own'),own);fs.writeFileSync(f('bad'),'{"a":1}');
  const imp=async p=>{const b=fs.readFileSync(p,'utf8');await ev(async t=>{await importProgress(new File([t],'b.json'))},b);await page.waitForTimeout(300);return ev(()=>state.xp)};
- assert.equal(await imp(f('own')),4321,'own backup restored');assert.equal(await imp(f('bad')),4321,'an unrelated file changes nothing');assert.match(await toastText(),/okunamadı/);
+ // The reward for the imported level may use the message line at that moment: every message is recorded.
+ await ev(()=>{window.__msgs=[];const t=document.getElementById('v5Toast');new MutationObserver(()=>window.__msgs.push(t.textContent)).observe(t,{childList:true,characterData:true,subtree:true})});
+ assert.equal(await imp(f('own')),4321,'own backup restored');assert.equal(await imp(f('bad')),4321,'an unrelated file changes nothing');assert.match(await ev(()=>window.__msgs.join('|')),/okunamadı/);
  // Empty name
  await ev(()=>{navigate('profileScreen');editProfile()});await page.fill('#v5Name','');await page.locator('#v5Sheet button',{hasText:'Kaydet'}).click();await page.waitForTimeout(200);assert.match(await toastText(),/bir ad yaz/);await ev(()=>{closeSheet();setGoal(3)});assert.equal(await ev(()=>state.minutes),15);
  // Quran challenge counts its answers
