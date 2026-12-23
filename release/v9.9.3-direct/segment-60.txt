@@ -1,3 +1,8 @@
+   license:'CC BY-SA 4.0',author:'Atcovi',source:'https://commons.wikimedia.org/wiki/File:Chapter_108,_Al-Kawthar_(Mujawwad)_-_Recitation_of_the_Holy_Qur%27an.mp3'
+ },
+ asr:{
+   name:'Asr',file:'Chapter 103, Al-Asr (Murattal) - Recitation of the Holy Qur\'an.mp3',
+   license:'CC0 1.0',author:'Atcovi',source:'https://commons.wikimedia.org/wiki/File:Chapter_103,_Al-Asr_(Murattal)_-_Recitation_of_the_Holy_Qur%27an.mp3'
  }
 };
 let player=null,currentId=null,status='idle';
@@ -816,8 +821,3 @@ function promptHtml(q){
 function optionsHtml(q){
  return'<div class="deen-qarena-options">'+q.options.map((o,i)=>{
   const cls=A.answered?(o.value===q.answer?' good':(A.choice===o.value?' bad':'')):'';
-  return'<button class="deen-qarena-option'+(o.kind==='ar'?' ar':'')+cls+'" type="button" '+(A.answered?'disabled':'')+' data-qarena-choice-index="'+i+'">'+esc(o.text)+'</button>';
- }).join('')+'</div>';
-}
-function body(){
- const q=A.q;if(!q)return'<div class="deen-quran-pending">'+(A.type==='meaning'?'Seçilen dilde doğrulanmış meal henüz hazır değil.':'Soru havuzu hazırlanamadı.')+'</div>';

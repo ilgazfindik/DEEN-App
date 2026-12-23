@@ -1,3 +1,18 @@
+    });
+    if(spacedConcept.length)candidates=spacedConcept;
+
+    // Hedef zorluk hesapla
+    const target=desiredDifficulty(pos,total);
+
+    // Puanlama sistemi
+    candidates.sort((a,b)=>{
+     const score=x=>{
+      let s=0;
+
+      // Zorluk eşleştirme
+      s-=Math.abs(x.difficulty-target)*0.58;
+
+      // Tip çeşitliliği bonusu
       s-=Number(typeUse[x.type]||0)*0.34;
       if(!typeUse[x.type])s+=1.35; // İlk kullanım bonusu
 
@@ -773,4 +788,3 @@
 <style id="deen-v910-learning-loop-css">
 .v910-phasebar{position:relative;z-index:2;margin:0 0 16px;padding:12px;border:1px solid rgba(135,211,188,.26);border-radius:16px;background:rgba(7,28,35,.58)}
 .v910-phase-copy{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:10px}.v910-phase-copy b{color:#a7ead5;font:900 11px/1 system-ui,sans-serif;letter-spacing:1.5px}.v910-phase-copy span{color:#b9ccce;font:650 11px/1.25 system-ui,sans-serif;text-align:right}
-.v910-phase-steps{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}.v910-phase-steps i{display:flex;align-items:center;justify-content:center;gap:5px;min-height:27px;border:1px solid #405c64;border-radius:999px;color:#879da3;font:800 8px/1 system-ui,sans-serif;letter-spacing:.55px;font-style:normal}.v910-phase-steps i span{display:grid;place-items:center;width:15px;height:15px;border-radius:50%;background:#29434b;color:#a9bcc0;font-size:8px}.v910-phase-steps i.done{border-color:#537d70;color:#92bfae}.v910-phase-steps i.done span{background:#376354;color:#cbe9dd}.v910-phase-steps i.active{border-color:#b8d9ca;background:#315e53;color:#e5f5ee}.v910-phase-steps i.active span{background:#d8eee4;color:#245045}

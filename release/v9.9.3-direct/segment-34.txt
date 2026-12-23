@@ -1,3 +1,4 @@
+  min-height:48px!important;border-radius:11px!important;border:2px solid #40545c!important;
   background:#17282f!important;color:#f5f8f7!important;padding:10px 12px!important;
   box-shadow:0 2px 0 #2b3f47!important;font-size:13px!important;text-align:center!important
 }
@@ -1112,8 +1113,3 @@
   top:11px!important;
   right:10px!important;
   width:30px!important;
-  height:30px!important;
-}
-
-/* Make the answer block feel deliberately grouped rather than stretched. */
-#lesson .question-frame.deen-premium-fill .v710-word-chip{

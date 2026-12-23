@@ -1,4 +1,6 @@
-/* The app never zooms by accident: in the iPhone app and from the home screen a pinch does nothing; a browser tab keeps
+/* Texts and pictures cannot be selected or copied by holding a finger on them; typing fields, the circle code and the
+   contact address can.
+   The app never zooms by accident: in the iPhone app and from the home screen a pinch does nothing; a browser tab keeps
    pinch zoom (accessibility). Text fields are at least 16px everywhere, because iPhone enlarges the page for smaller ones. */
 const {chromium}=require('playwright'),http=require('node:http'),fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict');
 const root=path.resolve(__dirname,'..');
@@ -17,6 +19,10 @@ const server=http.createServer((req,res)=>{let p=path.join(root,decodeURICompone
    if(native)assert.equal(await scale(),1,n+': stays at its size');else{assert.ok(await scale()>1.2,n+': pinch zoom works');break}}
   const small=await page.evaluate(async()=>{const box=document.createElement('div');box.innerHTML='<input type="text" style="font-size:12px"><select class="deen-app-language-setting"><option>a</option></select><textarea></textarea><input class="answer-input">';document.body.append(box);
    const out=[...document.querySelectorAll('input:not([type=checkbox]):not([type=radio]):not([type=range]),select,textarea')].filter(e=>parseFloat(getComputedStyle(e).fontSize)<16).map(e=>e.outerHTML.slice(0,80));box.remove();return out});assert.deepEqual(small,[],n+': fields are at least 16px');
+  const sel=await page.evaluate(()=>{const box=document.createElement('div');box.innerHTML='<p class="deen-x">Yazı <b>kalın</b></p><p class="soc-hk-code">Kod <b>ABC123</b></p><input value="x"><textarea></textarea><a href="mailto:a@b.c">a@b.c</a>';document.body.append(box);const g=e=>getComputedStyle(e).userSelect||getComputedStyle(e).webkitUserSelect;
+   const r={open:[...document.querySelectorAll('body *')].filter(e=>e.getClientRects().length&&!box.contains(e)&&!/^(INPUT|TEXTAREA)$/.test(e.tagName)&&!e.closest('svg')&&g(e)!=='none').map(e=>e.tagName+'.'+e.className).slice(0,5),p:g(box.querySelector('p')),b:g(box.querySelector('p b')),code:g(box.querySelector('.soc-hk-code b')),inp:g(box.querySelector('input')),ta:g(box.querySelector('textarea')),mail:g(box.querySelector('a'))};
+   getSelection().removeAllRanges();getSelection().selectAllChildren(box.querySelector('p'));r.copied=getSelection().toString();const i=box.querySelector('input');i.focus();i.select();r.sel=i.selectionEnd-i.selectionStart;box.remove();return r});
+  assert.deepEqual(sel,{open:[],p:'none',b:'none',code:'text',inp:'text',ta:'text',mail:'text',copied:'',sel:1},n+': selection '+JSON.stringify(sel));
   await ctx.close()}));
- await browser.close();server.close();console.log('PASS: no accidental zoom in the app; pinch zoom kept in a browser tab; fields 16px');
+ await browser.close();server.close();console.log('PASS: no accidental zoom in the app; pinch zoom kept in a browser tab; fields 16px; no text selection');
 })().catch(e=>{console.error(e);process.exit(1)});

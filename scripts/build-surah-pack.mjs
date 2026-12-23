@@ -16,6 +16,7 @@ import {readFileSync,writeFileSync,existsSync} from 'node:fs';
 import {createHash} from 'node:crypto';
 import {fileURLToPath} from 'node:url';
 
+const KEEP_TR=false;
 const dataDir=process.argv[2],yazirDir=process.argv[3],muyassarDir=process.argv[4];
 if(!dataDir||!yazirDir||!muyassarDir){console.error('usage: node scripts/build-surah-pack.mjs <quran-json>/data <yazir dir> <muyassar dir>');process.exit(1)}
 const root=fileURLToPath(new URL('../',import.meta.url));
@@ -70,8 +71,10 @@ const out=SURAHS.map(s=>{
  return {...s,nameAr:chapterInfo[s.number].name,...(audio?{audio:{chapter:audio.chapter,credit:audio.credit}}:{}),ayahs:ar.map((a,i)=>{
   if(a.verse!==i+1||Number(tr[i].verse)!==i+1||en[i].verse!==i+1||ms[i].verse!==i+1||!ms[i].text)throw new Error(s.id+': verse numbering differs at '+(i+1));
   if(i===0)checkBismillah(a.text);
-  const text=tr[i].text.trim(),same=tr.map((v,k)=>v.text.trim()===text?k+1:0).filter(Boolean);
+  let text=tr[i].text.trim();const same=tr.map((v,k)=>v.text.trim()===text?k+1:0).filter(Boolean);
   const mt=ms[i].text,msSame=ms.map((v,k)=>v.text===mt?k+1:0).filter(Boolean);
+  // The Turkish edition of this dataset is a simplified one with unclear rights: it is checked but not shipped (KEEP_TR).
+  if(!KEEP_TR){text='';same.length=0}
   return {n:i+1,ar:a.text.trim(),tr:text,ms:mt,...(msSame.length>1?{msGroup:[msSame[0],msSame[msSame.length-1]]}:{}),...(same.length>1?{trGroup:[same[0],same[same.length-1]]}:{}),en:en[i].text.trim(),...(audio?.ayahs?{audio:audio.ayahs[i]}:{})};
  })};
 });

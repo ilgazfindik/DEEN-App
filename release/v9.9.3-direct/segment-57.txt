@@ -239,3 +239,4 @@
     else if(overdue)out='تتضمن '+overdue[1]+' مراجعات متأخرة';
     else if(tasks)out='المهام '+tasks[1]+' / '+tasks[2];
     else if(goal)out=(dict[goal[1]]||goal[1])+' '+goal[2];
+    else if(learned)out='اكتمل '+learned[1]+' / '+learned[2]+' آيات';

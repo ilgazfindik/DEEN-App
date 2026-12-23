@@ -1,3 +1,8 @@
+if(typeof MutationObserver!=='undefined')DEEN_DOM_WATCH.on(schedule);
+window.DEEN_QURAN_HUB_V2={organize,action,stats,audit:()=>({build:BUILD,sections:document.querySelectorAll?.('[data-qia-section]')?.length||0,nav:!!document.querySelector?.('[data-qia-nav]'),stats:stats()})};
+schedule();
+})();
+</script>
 
 <!-- DEEN v10.9.73 — Quran native mobile integration -->
 <style id="deen-v10973-quran-mobile-integration-css">
@@ -1011,8 +1016,3 @@ html:lang(ar) #lesson .v960-narration-bar{position:relative!important;z-index:3!
 
 "Geçerli mezhep farklılıkları yanlış cevap olarak puanlanmaz; bütün yeni içerikler uzman incelemesi bekler.":"لا تُحتسب الاختلافات المذهبية المعتبرة أخطاءً؛ وجميع المحتويات الجديدة تنتظر مراجعة مختص.",
 "Öğren. Anla. Hatırla. Uygula.":"تعلّم. افهم. تذكّر. طبّق.",
-"İçerikler uzman incelemesi bekliyor.":"المحتويات تنتظر مراجعة مختص.",
-
-"Bu durumda en doğru karar hangisi?":"ما القرار الأنسب في هذا الموقف؟",
-"Bu durumda en doğru seçim hangisi?":"ما الاختيار الأنسب في هذا الموقف؟",
-"Durumu değerlendir · en doğru davranışı seç.":"قيّم الموقف واختر التصرف الأنسب.",

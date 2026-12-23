@@ -99,6 +99,9 @@ jobs:
           node scripts/test-social.cjs
           node scripts/test-ibadet.cjs
           node scripts/test-no-zoom.cjs
+          node scripts/test-withheld-meal.cjs
+          node scripts/test-daily-time.cjs
+          node scripts/test-button-sweep.cjs tr,ar
           node scripts/test-market-chests.cjs
           node scripts/test-market-odds.cjs
           node scripts/test-listening-audio.cjs

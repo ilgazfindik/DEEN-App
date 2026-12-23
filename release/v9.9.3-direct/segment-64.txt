@@ -1,3 +1,9 @@
+  "Müminler İçin Dua":"دعاء الملائكة للمؤمنين",
+  "Tevhid ve Dua":"التوحيد والدعاء",
+  "İman ve Hayat":"الإيمان والحياة",
+  "Gayba İman":"الإيمان بالغيب",
+  "Öğrenme Yöntemi":"منهج التعلّم",
+  "İblîs ve Melekler":"إبليس والملائكة",
   "Yanlış Bilgiyi Düzeltme":"تصحيح المعلومة الخاطئة",
   "Ustalık":"الإتقان",
   "Meleklere iman konusunu adım adım pekiştir.":"عزّز فهمك للإيمان بالملائكة خطوةً خطوةً.",
@@ -842,4 +848,3 @@
   coverage:{questions:100,legacyStages:7,optionQuestions:84,fillBlank:14,matching:9,expertVerified:false},
   scan(root=document.body){
    const base=window.DEEN_U14_ARABIC_AUDIT?.scan?.(root)||{ok:false,offenders:[{kind:'audit',text:'u14-audit-unavailable'}]};
-   const offenders=Array.isArray(base.offenders)?[...base.offenders]:[];

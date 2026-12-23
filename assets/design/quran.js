@@ -297,6 +297,10 @@
   new MutationObserver(rows=>{for(const r of rows)for(const n of r.addedNodes)if(n.nodeType===1)plainSolid(n)}).observe(document.body,{childList:true,subtree:true});
   decorate();
  }
+ // "Repeat" while memorising: on the first step the page looks the same afterwards, so the tap is answered in words.
+ const AGAIN={tr:'Olur, bir kez daha. Ayeti oku, sonra tekrar dene.',en:'All right, once more. Read the verse, then try again.',de:'Gern noch einmal. Lies den Vers und versuch es wieder.',fr:'D’accord, encore une fois. Lis le verset, puis réessaie.',ar:'حسنًا، مرة أخرى. اقرأ الآية ثم حاول من جديد.'};
+ document.addEventListener('click',e=>{const b=e.target.closest?.('.deen-mem-actions button');if(!b||!/retry/i.test(b.getAttribute('onclick')||''))return;
+  setTimeout(()=>{try{toast(AGAIN[lang()]||AGAIN.tr)}catch(_){}const c=document.querySelector('#v5Sheet .deen-mem-card');if(c){c.classList.remove('dsq-again');void c.offsetWidth;c.classList.add('dsq-again')}},0)});
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',install,{once:true});else install();
  window.DEEN_DS_QURAN=Object.freeze({decorate,version:'ds-quran-v1',strings:L});
 })();

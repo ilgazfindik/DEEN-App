@@ -134,6 +134,7 @@
       },
       translation:{
         language:trim(translation.language)||'tr',
+        withheld:translation.withheld===true,
         text:trim(translation.text)||null,
         source:normalizeSource(translation.source),
         verification_status:cleanStatus(translation.verification_status)
@@ -168,9 +169,12 @@
     if(!sourcePresent(record.arabic?.source))reasons.push('arabic_source_missing');
     if(record.arabic?.verification_status!=='production_ready')reasons.push('arabic_not_source_ready');
 
-    if(!record.translation?.text)reasons.push('translation_text_missing');
-    if(!sourcePresent(record.translation?.source))reasons.push('translation_source_missing');
-    if(record.translation?.verification_status!=='production_ready')reasons.push('translation_not_source_ready');
+    // A withheld meal (its use is not cleared) does not hold the ayah back: it is read, heard and memorised without one.
+    if(record.translation?.withheld!==true){
+      if(!record.translation?.text)reasons.push('translation_text_missing');
+      if(!sourcePresent(record.translation?.source))reasons.push('translation_source_missing');
+      if(record.translation?.verification_status!=='production_ready')reasons.push('translation_not_source_ready');
+    }
 
     return {ready:reasons.length===0,reasons};
   }

@@ -97,7 +97,14 @@ Açık kalanlar:
 - Ebeveyn alanında "günde en çok 20 dakika" sınırı yok.
 - Gerçek iPhone'da denenmedi: rehberde ekranın açık kalması, akşam namazı hatırlatması.
 
-## Sıradaki sürüm için bekleyenler
+## Build 159 (23 Aralık 2026) yayında
+- Zoom düzeltmesi ve gerçek insan fotoğraflı abdest/namaz rehberi (BUILD 9773foto).
+- İstenirse w-n-kiyam eller biraz daha yukarıda yeniden çizdirilebilir.
 
-- Zoom düzeltmesi (BUILD 9771zoom) dalda hazır, yayınlanmadı; sahibi "aklında kalsın" dedi.
-- Gerçek insan fotoğraflı rehber (BUILD 9773foto) dalda hazır: assets/design/guide, 32 görsel. Yayın onayı bekliyor. İstenirse w-n-kiyam eller biraz daha yukarıda yeniden çizdirilebilir.
+## Sırada (BUILD 9778meal dalda hazır, yayın onayı bekliyor)
+- Kopyalama menüsü kapalı, ebeveyn alanında günlük süre (20/30/45 dk), düğme taraması (`scripts/test-button-sweep.cjs`), Tekrar sayısı, ezberde "Tekrar et" cevabı, pencere dışına dokununca kapanma, halkadan ayrılırken onay, Fransızca aşama satırı.
+- Mağaza görselleri yenilendi (`docs/magaza/<dil>/1-8.jpg`).
+- Diyanet ve muhasebeci yazıları `docs/yazilar.md`; sahibi doldurup gönderecek.
+- Türkçe meal yalnız Fâtiha, İhlâs, Kevser, Felak ve Nâs'ta (Elmalılı 1935-1938 aslı, kamu malı). Diğer 23 surenin sadeleştirilmiş meali dosyalardan çıkarıldı (`withheld`, `scripts/build-surah-pack.mjs` KEEP_TR). İzin gelince ya da asıl metin eklenince geri açılır. Test: `scripts/test-withheld-meal.cjs`.
+- Bakılacak: Arapça arayüzdeki et-Tefsîru'l-Müyesser metninin (Kral Fahd Kompleksi) kullanım şartı.
+- Bekleyen: destek e-postası, `visual-regression` referanslarının yenilenmesi.

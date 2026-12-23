@@ -1,3 +1,4 @@
+   const offenders=Array.isArray(base.offenders)?[...base.offenders]:[];
    const forbidden=Object.keys(u15ChromeMap).sort((a,b)=>b.length-a.length);
    const checks=['Oruç Nedir?','Orucun Amacı','Sahur ve İftar','Oruç ve Takva','Orucu Bozan Durumlar','Oruç Ustalığı'];
    for(const key of checks){

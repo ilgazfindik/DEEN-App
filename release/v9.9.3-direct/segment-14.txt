@@ -1,3 +1,7 @@
+      if(!candidate||typeof candidate!=='object'||Array.isArray(candidate))throw Error('Invalid root');
+      if(p?.app&&!['DEEN','Ilnura'].includes(p.app))throw Error('Wrong app');
+      if(!Array.isArray(candidate.completed)||!Number.isFinite(Number(candidate.xp??NaN)))throw Error('Invalid completed');
+      if(candidate.mistakes!=null&&!Array.isArray(candidate.mistakes))throw Error('Invalid mistakes');
       if(candidate.stageScores!=null&&(typeof candidate.stageScores!=='object'||Array.isArray(candidate.stageScores)))throw Error('Invalid scores');
       if(!confirm('Mevcut ilerleme yedeklenerek içe aktarılan kayıtla değiştirilsin mi?'))return;
       storageSet(BEFORE_IMPORT_KEY,JSON.stringify(state));
@@ -562,13 +566,3 @@
   function ensureFxLayer(){
     let layer=document.getElementById('deenFxLayer');
     if(!layer){layer=document.createElement('div');layer.id='deenFxLayer';document.body.appendChild(layer)}
-    return layer;
-  }
-  function fxBurst(el, kind='ok', count=14){
-    const layer=ensureFxLayer();
-    const r=(el?.getBoundingClientRect?.())||{left:window.innerWidth/2,top:window.innerHeight/2,width:0,height:0};
-    const wrap=document.createElement('div');
-    wrap.className='deen-fx-burst '+kind;
-    wrap.style.left=(r.left+r.width/2)+'px';
-    wrap.style.top=(r.top+r.height/2)+'px';
-    for(let i=0;i<count;i++){

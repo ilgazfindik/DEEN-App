@@ -117,7 +117,8 @@
    if(C.final)out=out.replace(/Kısım (\d+) finali · (\d+) soru/,(_,k,q)=>C.final(k,q));
    if(C.part)out=out.replace(/Kısım (\d+) finali/,(_,k)=>C.part(k));
    // Final details arrive as "<final title> · Kısım n finali · m soru"; the title has a table entry.
-   if(TURKISH.test(out))out=out.split(' · ').map(part=>tx(part)||part).join(' · ');
+   // A stage line ("<title> · <role> · Mini ders n/m") is split even when its title has none of the letters above.
+   if(TURKISH.test(out)||MINI_LESSON.test(text))out=out.split(' · ').map(part=>tx(part)||part).join(' · ');
    if(out!==text)node.data=node.data.replace(text,out);
   }
  }

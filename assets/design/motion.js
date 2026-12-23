@@ -943,3 +943,12 @@
  document.addEventListener('deen:lesson-result',()=>{document.getElementById('dsResultHome')?.remove();setTimeout(add,160)});
  document.addEventListener('deen:question-rendered',()=>document.getElementById('dsResultHome')?.remove());
 })();
+
+/* The app's bottom sheet closes with a tap outside it, like every other sheet. Not while a companion must be chosen, and
+   only when the press also began outside (a drag that ends there is not a tap). */
+(()=>{
+ 'use strict';
+ let from=null;const outside=e=>{const d=document.getElementById('v5Sheet');if(!d||!d.open||e.target!==d)return null;const r=d.getBoundingClientRect();return e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom?d:null};
+ document.addEventListener('pointerdown',e=>{from=outside(e)},true);
+ document.addEventListener('click',e=>{const d=outside(e),ok=d&&from===d;from=null;if(!ok||d.dataset.companionRequired==='1')return;try{closeSheet()}catch(_){d.close()}});
+})();
