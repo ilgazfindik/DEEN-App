@@ -10,7 +10,7 @@ const server=http.createServer((q,r)=>{let p=path.join(root,decodeURIComponent(q
  await page.goto(url);await page.waitForFunction(()=>window.DEEN_BOOT?.isReady?.()&&window.DEEN_MARKET&&window.DEEN_TESBIH&&window.DEEN_SUBSCRIBE,null,{timeout:90000});await page.waitForTimeout(4000);
  const ev=(f,a)=>page.evaluate(f,a),toastText=()=>ev(()=>document.getElementById('v5Toast').textContent),z=()=>ev(()=>{const t=document.getElementById('v5Toast');t.style.pointerEvents='auto';const r=t.getBoundingClientRect(),e=document.elementFromPoint(r.x+r.width/2,r.y+r.height/2);t.style.pointerEvents='';return e===t});
  // Animals in the Market
- await ev(()=>DEEN_MARKET.open('col'));await page.waitForTimeout(600);const cards=page.locator('#mkPanel-col .mk-tall');
+ await ev(()=>DEEN_MARKET.open('col'));await page.waitForTimeout(600);const cards=page.locator('#mkPanel-animals .mk-tall');
  const texts=[];for(let i=0;i<await cards.count();i++){await cards.nth(i).scrollIntoViewIfNeeded();await cards.nth(i).click();await page.waitForTimeout(350);const b=page.locator('.mk-sheet .mk-buy');const s=await b.innerText();texts.push(s);assert.ok(!/YAKINDA/i.test(s),'no "soon" on an animal: '+s);
   if(!/hayvan odası/.test(s.toLocaleLowerCase('tr'))){await b.click();await page.waitForTimeout(250);assert.match(await toastText(),/seviyede açılır/);assert.ok(await z(),'the message is above the sheet');await page.keyboard.press('Escape');await page.waitForTimeout(350);assert.equal(await page.locator('.mk-sheet').count(),0,'Escape closes the sheet')}
   else{await page.keyboard.press('Escape');await page.waitForTimeout(350)}}

@@ -1,0 +1,61 @@
+{
+  "mode": "normal user without QA bypass",
+  "browser": "158.0.8127.36",
+  "ready": {
+    "startup": {
+      "phase": "ready",
+      "ready": true,
+      "progress": 100,
+      "taskCount": 18,
+      "error": null
+    },
+    "lang": "en",
+    "htmlLang": "en",
+    "config": "passed",
+    "ui": "passed_chrome_qa",
+    "expertApproved": false,
+    "questionCount": 1500,
+    "activeCount": 1484,
+    "translated": true,
+    "qaOverride": false
+  },
+  "teachingAudit": [
+    {
+      "index": 0,
+      "translated": true,
+      "phase": "LEARN\nDiscover the main idea\n1\nLEARN\n2\nAPPLY\n3\nRECALL"
+    },
+    {
+      "index": 1,
+      "translated": true,
+      "phase": "LEARN\nDiscover the main idea\n1\nLEARN\n2\nAPPLY\n3\nRECALL"
+    },
+    {
+      "index": 2,
+      "translated": true,
+      "phase": "LEARN\nDiscover the main idea\n1\nLEARN\n2\nAPPLY\n3\nRECALL"
+    },
+    {
+      "index": 3,
+      "translated": true,
+      "phase": "LEARN\nDiscover the main idea\n1\nLEARN\n2\nAPPLY\n3\nRECALL"
+    },
+    {
+      "index": 4,
+      "translated": true,
+      "phase": "APPLY\nApply what you have learned\n1\nLEARN\n2\nAPPLY\n3\nRECALL"
+    },
+    {
+      "index": 8,
+      "translated": true,
+      "phase": "RECALL\nRecall without hints\n1\nLEARN\n2\nAPPLY\n3\nRECALL"
+    }
+  ],
+  "teachingTextCount": 16,
+  "lesson": {
+    "stage": "U01-S01",
+    "questionId": "DEEN-U01-S01-P01"
+  },
+  "switches": "en -> ar -> en, preserved progress",
+  "errors": []
+}

@@ -248,3 +248,7 @@ html body #profileScreen #profileScreenBody .dh-main:not(#a):not(#b){background:
 html body #profileScreen #profileScreenBody .dh-main:not(#a):not(#b) *{color:#16122f!important}
 /* iPhone app: large blurred shadows on tall cards are slow to paint while scrolling. */
 html.native-tabbar #profileScreen .dsp-card,html.native-tabbar #profileScreen .dsp-id,html.native-tabbar #profileScreen .dsp-pre{box-shadow:0 6px 14px rgba(0,0,0,.28)!important}
+
+html body .dsp .dsp-quests>summary{display:flex;align-items:center;gap:10px;min-height:44px;list-style:none;cursor:pointer;font:900 16px/1.2 var(--ds-font)}
+html body .dsp .dsp-quests>summary::-webkit-details-marker{display:none}html body .dsp .dsp-quests>summary strong{margin-inline-start:auto;color:#ffd978}
+html body .dsp .dsp-quests>summary svg{width:18px;height:18px;transition:transform .2s}html body .dsp .dsp-quests[open]>summary svg{transform:rotate(90deg)}

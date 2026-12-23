@@ -7,7 +7,7 @@
  if(window.DEEN_SOCIAL)return;
 
  const L={
-  tr:{rep:'Adı bildir',hide:'Bu kişiyi gizle',show:'Yeniden göster',kick:'Halkadan çıkar',repHk:'Halka adını bildir',repOk:'Teşekkürler, bildirimin alındı.',anon:'Gizlenen kişi',opts:'Seçenekler',back:'Geri',badName:'Bu ad kullanılamıyor. Lütfen başka bir ad seç.',today:'Bugün',dq:'Günün Soruları',dqSub:'5 soru · herkese aynı',dqDone:n=>n+'/5 · Paylaş',league:'Lig',season:'Sezon',
+  tr:{lgName:x=>x+' Ligi',place:n=>n+'. sıra',left:n=>n+' gün kaldı',tapHint:'Bir kişiye dokun: adını bildir ya da gizle.',rep:'Adı bildir',hide:'Bu kişiyi gizle',show:'Yeniden göster',kick:'Halkadan çıkar',repHk:'Halka adını bildir',repOk:'Teşekkürler, bildirimin alındı.',anon:'Gizlenen kişi',opts:'Seçenekler',back:'Geri',badName:'Bu ad kullanılamıyor. Lütfen başka bir ad seç.',today:'Bugün',dq:'Günün Soruları',dqSub:'5 soru · herkese aynı',dqDone:n=>n+'/5 · Paylaş',league:'Lig',season:'Sezon',
    start:'Başla',next:'Devam',finish:'Bitir',correct:'Doğru!',wrong:'Doğru cevap:',share:'Paylaş',copied:'Kopyalandı',close:'Kapat',
    dqTitle:'Günün Soruları',dqEnd:n=>n+'/5 doğru',dqStreak:n=>'☀ '+n+' gündür günün sorusunu çözüyorsun',dqXp:n=>'+'+n+' XP',dqTomorrow:'Yarın yeni sorular gelecek.',
    tiers:['Fidan','Gonca','Gül','Çınar','Nur'],week:'Bu hafta',endsIn:d=>'Lig '+d+' gün sonra kapanıyor',endsToday:'Lig bu gece kapanıyor',
@@ -23,7 +23,7 @@
    stages:['Yavru','Genç','Bilge'],grew:(a,s)=>a+' büyüdü: artık '+s+'!',stageNext:(n,s)=>s+' olmasına '+n+' XP kaldı',
    notes:[s=>'Bugün “'+s+'” çalıştık. Yarın da birlikte devam edelim!',s=>'“'+s+'” güzeldi. Öğrendiğini bugün bir kişiye anlat.',s=>'Bir adım daha attık: “'+s+'”. Seninle gurur duyuyorum!',s=>'“'+s+'” bitti. Az ama düzenli, en güzeli bu.'],
    repairQuest:'Ücretsiz: bugün 2 ders çöz',repairQuestOn:(d,n)=>'Serini geri getirmek için bugün '+(n-d)+' ders daha çöz',repairQuestDone:v=>v+' günlük serin geri geldi!'},
-  en:{rep:'Report name',hide:'Hide this person',show:'Show again',kick:'Remove from circle',repHk:'Report circle name',repOk:'Thank you, we received your report.',anon:'Hidden person',opts:'Options',back:'Back',badName:'This name cannot be used. Please choose another one.',today:'Today',dq:'Daily Questions',dqSub:'5 questions · same for all',dqDone:n=>n+'/5 · Share',league:'League',season:'Season',
+  en:{lgName:x=>x+' League',place:n=>'Place '+n,left:n=>n+' days left',tapHint:'Tap a person to report or hide their name.',rep:'Report name',hide:'Hide this person',show:'Show again',kick:'Remove from circle',repHk:'Report circle name',repOk:'Thank you, we received your report.',anon:'Hidden person',opts:'Options',back:'Back',badName:'This name cannot be used. Please choose another one.',today:'Today',dq:'Daily Questions',dqSub:'5 questions · same for all',dqDone:n=>n+'/5 · Share',league:'League',season:'Season',
    start:'Start',next:'Next',finish:'Finish',correct:'Correct!',wrong:'Right answer:',share:'Share',copied:'Copied',close:'Close',
    dqTitle:'Daily Questions',dqEnd:n=>n+'/5 correct',dqStreak:n=>'☀ '+n+' days of daily questions in a row',dqXp:n=>'+'+n+' XP',dqTomorrow:'New questions tomorrow.',
    tiers:['Sapling','Bud','Rose','Plane Tree','Light'],week:'This week',endsIn:d=>'League closes in '+d+' days',endsToday:'League closes tonight',
@@ -39,7 +39,7 @@
    stages:['Cub','Young','Wise'],grew:(a,s)=>a+' grew: now '+s+'!',stageNext:(n,s)=>n+' XP until '+s,
    notes:[s=>'Today we studied “'+s+'”. Let’s keep going tomorrow!',s=>'“'+s+'” was lovely. Tell one person what you learned today.',s=>'One more step: “'+s+'”. I’m proud of you!',s=>'“'+s+'” done. Little and steady is best.'],
    repairQuest:'Free: do 2 lessons today',repairQuestOn:(d,n)=>'Do '+(n-d)+' more lesson(s) today to restore your streak',repairQuestDone:v=>'Your '+v+'-day streak is back!'},
-  de:{rep:'Namen melden',hide:'Diese Person ausblenden',show:'Wieder anzeigen',kick:'Aus dem Kreis entfernen',repHk:'Kreisnamen melden',repOk:'Danke, deine Meldung ist angekommen.',anon:'Ausgeblendete Person',opts:'Optionen',back:'Zurück',badName:'Dieser Name kann nicht verwendet werden. Bitte wähle einen anderen.',today:'Heute',dq:'Tagesfragen',dqSub:'5 Fragen · für alle gleich',dqDone:n=>n+'/5 · Teilen',league:'Liga',season:'Saison',
+  de:{lgName:x=>'Liga '+x,place:n=>'Platz '+n,left:n=>'noch '+n+' Tage',tapHint:'Tippe auf eine Person, um den Namen zu melden oder auszublenden.',rep:'Namen melden',hide:'Diese Person ausblenden',show:'Wieder anzeigen',kick:'Aus dem Kreis entfernen',repHk:'Kreisnamen melden',repOk:'Danke, deine Meldung ist angekommen.',anon:'Ausgeblendete Person',opts:'Optionen',back:'Zurück',badName:'Dieser Name kann nicht verwendet werden. Bitte wähle einen anderen.',today:'Heute',dq:'Tagesfragen',dqSub:'5 Fragen · für alle gleich',dqDone:n=>n+'/5 · Teilen',league:'Liga',season:'Saison',
    start:'Start',next:'Weiter',finish:'Fertig',correct:'Richtig!',wrong:'Richtige Antwort:',share:'Teilen',copied:'Kopiert',close:'Schließen',
    dqTitle:'Tagesfragen',dqEnd:n=>n+'/5 richtig',dqStreak:n=>'☀ '+n+' Tage Tagesfrage in Folge',dqXp:n=>'+'+n+' XP',dqTomorrow:'Morgen gibt es neue Fragen.',
    tiers:['Setzling','Knospe','Rose','Platane','Licht'],week:'Diese Woche',endsIn:d=>'Liga endet in '+d+' Tagen',endsToday:'Liga endet heute Nacht',
@@ -55,7 +55,7 @@
    stages:['Junges','Jugend','Weise'],grew:(a,s)=>a+' ist gewachsen: jetzt '+s+'!',stageNext:(n,s)=>'noch '+n+' XP bis '+s,
    notes:[s=>'Heute haben wir „'+s+'“ gelernt. Morgen geht’s weiter!',s=>'„'+s+'“ war schön. Erzähl heute jemandem davon.',s=>'Ein Schritt mehr: „'+s+'“. Ich bin stolz auf dich!',s=>'„'+s+'“ geschafft. Wenig, aber regelmäßig ist das Beste.'],
    repairQuest:'Gratis: heute 2 Lektionen',repairQuestOn:(d,n)=>'Noch '+(n-d)+' Lektion(en) heute, um die Serie zurückzuholen',repairQuestDone:v=>'Deine '+v+'-Tage-Serie ist zurück!'},
-  fr:{rep:'Signaler le nom',hide:'Masquer cette personne',show:'Afficher à nouveau',kick:'Retirer du cercle',repHk:'Signaler le nom du cercle',repOk:'Merci, ton signalement est bien reçu.',anon:'Personne masquée',opts:'Options',back:'Retour',badName:'Ce nom ne peut pas être utilisé. Choisis-en un autre.',today:'Aujourd’hui',dq:'Questions du jour',dqSub:'5 questions · les mêmes pour tous',dqDone:n=>n+'/5 · Partager',league:'Ligue',season:'Saison',
+  fr:{lgName:x=>'Ligue '+x,place:n=>n+'ᵉ place',left:n=>'encore '+n+' jours',tapHint:'Touche une personne pour signaler ou masquer son nom.',rep:'Signaler le nom',hide:'Masquer cette personne',show:'Afficher à nouveau',kick:'Retirer du cercle',repHk:'Signaler le nom du cercle',repOk:'Merci, ton signalement est bien reçu.',anon:'Personne masquée',opts:'Options',back:'Retour',badName:'Ce nom ne peut pas être utilisé. Choisis-en un autre.',today:'Aujourd’hui',dq:'Questions du jour',dqSub:'5 questions · les mêmes pour tous',dqDone:n=>n+'/5 · Partager',league:'Ligue',season:'Saison',
    start:'Commencer',next:'Suivant',finish:'Terminer',correct:'Correct !',wrong:'Bonne réponse :',share:'Partager',copied:'Copié',close:'Fermer',
    dqTitle:'Questions du jour',dqEnd:n=>n+'/5 correctes',dqStreak:n=>'☀ '+n+' jours de question du jour d’affilée',dqXp:n=>'+'+n+' XP',dqTomorrow:'De nouvelles questions demain.',
    tiers:['Pousse','Bouton','Rose','Platane','Lumière'],week:'Cette semaine',endsIn:d=>'La ligue se termine dans '+d+' jours',endsToday:'La ligue se termine ce soir',
@@ -71,7 +71,7 @@
    stages:['Petit','Jeune','Sage'],grew:(a,s)=>a+' a grandi : maintenant '+s+' !',stageNext:(n,s)=>'encore '+n+' XP avant '+s,
    notes:[s=>'Aujourd’hui on a étudié « '+s+' ». On continue demain !',s=>'« '+s+' » était beau. Raconte-le à quelqu’un aujourd’hui.',s=>'Un pas de plus : « '+s+' ». Je suis fier de toi !',s=>'« '+s+' » terminé. Peu mais régulier, c’est le mieux.'],
    repairQuest:'Gratuit : 2 leçons aujourd’hui',repairQuestOn:(d,n)=>'Encore '+(n-d)+' leçon(s) aujourd’hui pour rétablir ta série',repairQuestDone:v=>'Ta série de '+v+' jours est de retour !'},
-  ar:{rep:'الإبلاغ عن الاسم',hide:'إخفاء هذا الشخص',show:'إظهار مجددًا',kick:'إزالة من الحلقة',repHk:'الإبلاغ عن اسم الحلقة',repOk:'شكرًا، وصلنا بلاغك.',anon:'شخص مخفي',opts:'خيارات',back:'رجوع',badName:'لا يمكن استخدام هذا الاسم. اختر اسمًا آخر.',today:'اليوم',dq:'أسئلة اليوم',dqSub:'5 أسئلة · نفسها للجميع',dqDone:n=>n+'/5 · مشاركة',league:'الدوري',season:'الموسم',
+  ar:{lgName:x=>'دوري '+x,place:n=>'المركز '+n,left:n=>'بقي '+n+' أيام',tapHint:'المس شخصًا للإبلاغ عن اسمه أو إخفائه.',rep:'الإبلاغ عن الاسم',hide:'إخفاء هذا الشخص',show:'إظهار مجددًا',kick:'إزالة من الحلقة',repHk:'الإبلاغ عن اسم الحلقة',repOk:'شكرًا، وصلنا بلاغك.',anon:'شخص مخفي',opts:'خيارات',back:'رجوع',badName:'لا يمكن استخدام هذا الاسم. اختر اسمًا آخر.',today:'اليوم',dq:'أسئلة اليوم',dqSub:'5 أسئلة · نفسها للجميع',dqDone:n=>n+'/5 · مشاركة',league:'الدوري',season:'الموسم',
    start:'ابدأ',next:'التالي',finish:'إنهاء',correct:'صحيح!',wrong:'الإجابة الصحيحة:',share:'مشاركة',copied:'تم النسخ',close:'إغلاق',
    dqTitle:'أسئلة اليوم',dqEnd:n=>n+'/5 صحيحة',dqStreak:n=>'☀ '+n+' أيام متتالية من سؤال اليوم',dqXp:n=>'+'+n+' XP',dqTomorrow:'أسئلة جديدة غدًا.',
    tiers:['غرسة','برعم','وردة','دلب','نور'],week:'هذا الأسبوع',endsIn:d=>'ينتهي الدوري بعد '+d+' أيام',endsToday:'ينتهي الدوري الليلة',
@@ -306,7 +306,9 @@
  // Developer mode on the public web page can hand out points, so it never writes to the League.
  const webDev=()=>{try{const C=window.Capacitor;return !(C&&C.isNativePlatform&&C.isNativePlatform())&&localStorage.getItem('deen_dev_mode')==='1'}catch(_){return false}};
  const weekXp=()=>{try{rollWeek()}catch(_){}return Math.max(0,Math.round(Number(app()?.league?.xp)||0))};
+ const leagueOn=()=>{try{return window.DEEN_PLACEMENT?.leagueOn?.()!==false}catch(_){return true}};
  async function sync(force){
+  if(!leagueOn())return false;
   const me=read(LG,null);if(!me||!me.nick||!navigator.onLine||webDev())return false;
   if(!force&&Date.now()-lastSync<60000)return false;lastSync=Date.now();
   const c=await signedIn();if(!c)return false;
@@ -319,10 +321,11 @@
  const TIER_ICON=['🌱','🌷','🌹','🌳','✨'];
  function weekLeft(){const d=new Date(),dow=(d.getUTCDay()+6)%7;return 6-dow}
  async function openLeague(tab){
+  if(!leagueOn())return;
   lgTab=tab||lgTab;const t=T();overlay('soc-lg','<p class="soc-load">'+esc(t.loading)+'</p>');
   const mine=ov;
   const c=await signedIn();if(ov!==mine)return; // closed, or another sheet was opened, while waiting
-  if(!c){body('<div class="soc-lg-in"><div class="soc-trophy">🏆</div><h2>'+esc(t.league)+'</h2><p>'+esc(t.signIn)+'</p><button type="button" class="soc-btn" data-soc="signin">'+esc(t.signBtn)+'</button></div>');return}
+  if(!c){body('<div class="soc-lg-in">'+CUP.replaceAll('socCup','socCup3')+'<h2>'+esc(t.league)+'</h2><p>'+esc(t.signIn)+'</p><button type="button" class="soc-btn" data-soc="signin">'+esc(t.signBtn)+'</button></div>');return}
   const me=read(LG,null);
   if(!me||!me.nick){paintNick();return}
   if(!navigator.onLine){body('<p class="soc-load">'+esc(t.offline)+'</p>');return}
@@ -331,7 +334,7 @@
  }
  function paintNick(err){
   const t=T(),me=read(LG,{}),nm=me.nick||'';
-  body('<div class="soc-lg-in"><div class="soc-trophy">🏆</div><h2>'+esc(t.league)+'</h2><p class="soc-muted">'+esc(t.up)+' · '+esc(t.down)+'</p>'+
+  body('<div class="soc-lg-in">'+CUP.replaceAll('socCup','socCup3')+'<h2>'+esc(t.league)+'</h2><p class="soc-muted">'+esc(t.up)+' · '+esc(t.down)+'</p>'+
    '<label class="soc-lbl">'+esc(t.nick)+'<input id="socNick" maxlength="20" autocomplete="off" value="'+esc(nm)+'"></label><p class="soc-muted small">'+esc(t.nickHint)+'</p>'+
    (err?'<p class="soc-err">'+esc(err)+'</p>':'')+'<button type="button" class="soc-btn" data-soc="nick">'+esc(me.nick?t.save:t.join)+'</button></div>');
  }
@@ -351,7 +354,7 @@
   return '<div class="soc-res'+(r.new_tier>r.old_tier?' up':'')+'"><span class="soc-res-i">'+TIER_ICON[r.new_tier]+'</span><div><b>'+esc(msg)+'</b><span>'+esc(t.rank(r.rank,r.group_size))+'</span></div></div>';
  }
  // Every other learner's row has a "…" button: report the name, hide the person; the founder can also remove someone.
- const more=r=>r.me||!r.pid?'<i></i>':'<button type="button" class="soc-more" data-soc="who" data-p="'+esc(r.pid)+'" aria-label="'+esc(T().opts)+'">⋯</button>';
+ const more=r=>r.me||!r.pid?'<i></i>':'<button type="button" class="soc-more" data-soc="who" data-p="'+esc(r.pid)+'" aria-label="'+esc(T().opts+': '+(r.hidden?T().anon:r.nickname))+'"></button>';
  function paintWho(pid){
   const t=T(),halkaTab=lgTab==='halka',r=((halkaTab?hboard:board)?.rows||[]).find(x=>x.pid===pid);if(!r)return paintLeague();
   const b=(a,l,c)=>'<button type="button" class="soc-btn'+(c?' '+c:' alt')+'" data-soc="'+a+'" data-p="'+esc(pid)+'">'+esc(l)+'</button>';
@@ -367,13 +370,13 @@
  }
  function paintLeague(){
   const t=T(),b=board||{rows:[],tier:0},rows=b.rows||[],n=rows.length,wl=weekLeft();
-  const tabs='<div class="soc-tabs"><button type="button" class="'+(lgTab==='league'?'on':'')+'" data-soc="tab" data-t="league">🏆 '+esc(t.league)+'</button><button type="button" class="'+(lgTab==='halka'?'on':'')+'" data-soc="tab" data-t="halka">◎ '+esc(t.halka)+'</button></div>';
+  const tabs='<div class="soc-tabs"><button type="button" class="'+(lgTab==='league'?'on':'')+'" data-soc="tab" data-t="league">'+esc(t.league)+'</button><button type="button" class="'+(lgTab==='halka'?'on':'')+'" data-soc="tab" data-t="halka">'+esc(t.halka)+'</button></div>';
   if(lgTab==='halka')return paintHalka(tabs);
-  const list=rows.map((r,i)=>{const k=i+1,zone=n>=2&&k<=5&&r.xp>0?' up':n>=10&&k>n-5?' down':'';
-   return '<li class="soc-li'+zone+(r.me?' me':'')+'"><span class="soc-rk">'+k+'</span><img src="'+avatar(ANIMAL.tr[r.companion]?r.companion:'owl')+'" alt=""><span class="soc-nm">'+esc(r.me?r.nickname+' ('+t.you+')':r.hidden?t.anon:r.nickname)+'</span><span class="soc-xpv">'+r.xp+' XP</span>'+more(r)+'</li>'+(k===5&&n>5?'<li class="soc-cut up">▲ '+esc(t.up)+'</li>':'')+(n>=10&&k===n-5?'<li class="soc-cut down">▼ '+esc(t.down)+'</li>':'')}).join('');
-  body(tabs+lastResult()+'<div class="soc-lg-head"><div class="soc-tiers">'+t.tiers.map((x,i)=>'<span class="'+(i===b.tier?'on':i<b.tier?'past':'')+'" title="'+esc(x)+'">'+TIER_ICON[i]+'</span>').join('')+'</div>'+
-   '<h2>'+esc(tierName(b.tier))+'</h2><p class="soc-muted">'+esc(wl>0?t.endsIn(wl):t.endsToday)+'</p></div>'+
-   (n<=1?'<p class="soc-muted soc-alone">'+esc(t.alone)+'</p>':'')+'<ol class="soc-list">'+list+'</ol>'+
+  const pod=n>=3;
+  const list=rows.map((r,i)=>{const k=i+1,zone=n>=2&&k<=5&&r.xp>0?' up':n>=10&&k>n-5?' down':'',top=pod&&k<=3,who=ANIMAL.tr[r.companion]?r.companion:'owl';
+   return '<li class="soc-li'+zone+(r.me?' me':'')+(top?' pod p'+k:'')+'">'+(top?'<img src="'+(k===1?'assets/companions/'+who+'/'+who+'_celebrate.png':avatar(who))+'" alt="">':'')+'<span class="soc-rk">'+k+'</span>'+(top?'':'<img src="'+avatar(who)+'" alt="">')+'<span class="soc-nm">'+esc(r.me?r.nickname+' ('+t.you+')':r.hidden?t.anon:r.nickname)+'</span><span class="soc-xpv">'+r.xp+' XP</span>'+more(r)+'</li>'+(k===5&&n>5?'<li class="soc-cut up">▲ '+esc(t.up)+'</li>':'')+(n>=10&&k===n-5?'<li class="soc-cut down">▼ '+esc(t.down)+'</li>':'')}).join('');
+  body(tabs+lastResult()+'<div class="soc-lg-head">'+CUP.replaceAll('socCup','socCup2')+'<div><h2>'+esc(t.lgName(tierName(b.tier)))+'</h2><p class="soc-muted">'+esc(wl>0?t.left(wl):t.endsToday)+' · '+esc(t.up)+'</p></div></div>'+
+   (n<=1?'<p class="soc-muted soc-alone">'+esc(t.alone)+'</p>':'')+'<ol class="soc-list'+(pod?' has-pod':'')+'">'+list+'</ol>'+(n>1?'<p class="soc-muted small soc-tip">'+esc(t.tapHint)+'</p>':'')+
    '<button type="button" class="soc-link" data-soc="editnick">✎ '+esc(t.nick)+': '+esc(read(LG,{}).nick||'')+'</button>');
  }
  function paintHalka(tabs){
@@ -397,15 +400,20 @@
 
 
  /* ---------- Home row ---------- */
+ const CUP='<svg class="soc-ic" viewBox="0 0 48 48" aria-hidden="true"><defs><linearGradient id="socCup" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff2b8"/><stop offset=".5" stop-color="#f3c04c"/><stop offset="1" stop-color="#c17f1c"/></linearGradient></defs><path d="M11 10H4c0 9 3 14 10 15M37 10h7c0 9-3 14-10 15" fill="none" stroke="#e0a637" stroke-width="3.4" stroke-linecap="round"/><path d="M11 5h26c0 15-4 24-13 24S11 20 11 5z" fill="url(#socCup)" stroke="#9a620f" stroke-width="1.4"/><path d="M21 28h6v7h-6z" fill="#d6962a"/><path d="M14 41c0-4 4-6 10-6s10 2 10 6v2H14z" fill="url(#socCup)" stroke="#9a620f" stroke-width="1.4"/><path d="M27.5 10.5a6.2 6.2 0 1 0 0 11 7.5 7.5 0 0 1 0-11z" fill="#7a4a08"/></svg>',SUN='<svg class="soc-ic" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 4v5M24 39v5M4 24h5M39 24h5M10 10l3.5 3.5M34.5 34.5 38 38M38 10l-3.5 3.5M13.5 34.5 10 38" stroke="#ffd978" stroke-width="3.6" stroke-linecap="round"/><circle cx="24" cy="24" r="11" fill="#ffc84a" stroke="#c98612" stroke-width="1.5"/><path d="M20.5 21.5a3.6 3.6 0 1 1 4.8 3.4c-1 .4-1.300 1-1.300 2M24 30.2v.1" stroke="#6b3f05" stroke-width="2.6" fill="none" stroke-linecap="round"/></svg>',MOON='<svg class="soc-ic" viewBox="0 0 48 48" aria-hidden="true"><path d="M33 34.5A17 17 0 1 1 26 6a14 14 0 1 0 14 19 17 17 0 0 1-7 9.5z" fill="#c9b4ff" stroke="#6d49d6" stroke-width="1.6"/><path d="m35 8 1.900 4.600 4.600 1.900-4.600 1.900L35 21l-1.900-4.600-4.600-1.900 4.600-1.900z" fill="#ffd978"/></svg>';
  function renderRow(){
   const st=app(),anchor=document.getElementById('v5Return');let row=document.getElementById('socRow');
   if(!st||!st.onboarded||!anchor){row?.remove();return}
   const t=T(),d=dqToday(),s=season(),b=board,tier=b?b.tier:(read(LG,null)?.tier||0);
-  const html='<button type="button" class="soc-tile dq'+(d&&d.complete?' done':'')+'" data-soc="daily"><span class="soc-ti">☀</span><b>'+esc(t.dq)+'</b><small>'+esc(d&&d.complete?grid(d.marks):t.dqSub)+'</small></button>'+
-   '<button type="button" class="soc-tile lg" data-soc="league"><span class="soc-ti">🏆</span><b>'+esc(t.league)+'</b><small>'+esc(TIER_ICON[tier]+' '+tierName(tier))+'</small></button>'+
-   '<button type="button" class="soc-tile se" data-soc="season"><span class="soc-ti">☾</span><b>'+esc(t.season)+'</b><small>'+s.step+'/'+STEPS+(s.step>s.claimed.length?' · 🎁':'')+'</small></button>';
+  const rows=b?.rows||[],me=rows.findIndex(r=>r.me),wl=weekLeft();
+  const sub=me>=0?'<em>'+esc(t.place(me+1))+'</em> · '+esc(wl>0?t.left(wl):t.endsToday):esc(read(LG,null)?.nick?(wl>0?t.endsIn(wl):t.endsToday):t.join);
+  const faces=(rows.length>2?rows.slice(0,3).map(r=>ANIMAL.tr[r.companion]?r.companion:'owl'):['lion','owl','wolf']).map(a=>'<i><img src="'+avatar(a)+'" alt="" loading="lazy" decoding="async"></i>').join('');
+  const marks=Array.isArray(d?.marks)?d.marks:[],pips=Array.from({length:5},(_,k)=>'<i class="'+(k<marks.length?(marks[k]?'ok':'no'):'')+'"></i>').join('');
+  const html=(!leagueOn()?'':'<button type="button" class="soc-tile lg" data-soc="league">'+CUP+'<span class="soc-tx"><b>'+esc(t.lgName(tierName(tier)))+'</b><small>'+sub+'</small></span><span class="soc-faces" aria-hidden="true">'+faces+'</span></button>')+
+   '<button type="button" class="soc-tile dq'+(d&&d.complete?' done':'')+'" data-soc="daily">'+SUN+'<span class="soc-tx"><b>'+esc(t.dq)+'</b><span class="soc-pips">'+pips+'</span></span></button>'+
+   '<button type="button" class="soc-tile se" data-soc="season">'+MOON+'<span class="soc-tx"><b>'+esc(t.season)+(s.step>s.claimed.length?'<i class="soc-new"></i>':'')+'</b><span class="soc-pbar"><i style="width:'+Math.round(100*s.step/STEPS)+'%"></i></span></span></button>';
   if(!row){row=document.createElement('div');row.id='socRow';row.className='soc-row'}
-  const after=document.getElementById('v622StreakPanel')||anchor;if(row.previousElementSibling!==after)after.after(row);
+  const after=document.getElementById('dayCard')||document.getElementById('v622StreakPanel')||anchor;if(row.previousElementSibling!==after)after.after(row);
   if(row.dataset.sig!==html){row.dataset.sig=html;row.innerHTML=html}
   row.dir=lang()==='ar'?'rtl':'ltr';renderQuest();
  }
@@ -454,10 +462,10 @@
   for(const k of Object.keys(c))w[k]=c[k];w.__socMute=true;window.celebrate=w}catch(_){}}
  muteOldLeague();
  function tick(){try{renderRow()}catch(_){}try{watchLessons()}catch(_){}try{checkGrowth()}catch(_){}}
- const start=()=>{muteOldLeague();setInterval(tick,1500);tick();setTimeout(()=>sync(),4000);window.addEventListener('online',()=>sync(true));
+ const start=()=>{muteOldLeague();setInterval(tick,1500);tick();setTimeout(()=>sync().then(()=>read(LG,null)?.nick&&!board?fetchBoards():0).then(()=>renderRow()).catch(()=>{}),4000);window.addEventListener('online',()=>sync(true));
   document.addEventListener('visibilitychange',()=>{if(!document.hidden){tick();sync()}})};
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start,{once:true});else start();
 
  window.DEEN_SOCIAL=Object.freeze({version:'social-v1',openDaily,openLeague,openSeason,todays,season,stageInfo,sync,shareText:()=>{const s=dqToday();return s?shareText(s):''},
-  bubble,startQuest,questProgress,close:closeOv,_setBoards:(a,b)=>{board=a;hboard=b},_paintLeague:paintLeague});
+  bubble,startQuest,questProgress,refresh:renderRow,close:closeOv,_setBoards:(a,b)=>{board=a;hboard=b},_paintLeague:paintLeague});
 })();

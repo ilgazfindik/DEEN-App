@@ -139,43 +139,45 @@
 
  // Three tabs (market-6): deals to spend on, quests to earn from, the collection to build. All three panels are drawn; only
  // the chosen one shows. The shop opens on the deals, and the bar with the balance stays in view while a panel scrolls.
- const TABS=['deals','quests','col'];
+ // One page ('deals') with everything on it; the others are pages behind it with a back button. 'col' is the old name of
+ // the collection tab and still opens the animals page.
+ const TABS=['deals','quests','animals','tesbih','bg'],VIEW_ALIAS={col:'animals'};
+ const V_T={tr:{gift:'Bugünün hediyesi',open:'Aç',tomorrow:'Yarın',inside:'İçinden kıyafet çıkar',help:'Derste yardım',freeze:'Seri koruması',energy:'Enerji doldur',xp:'Çift XP',col:'Koleksiyonum',animals:'Hayvanlar',tesbih:'Tesbihler',bg:'Arka planlar',back:'Geri',today:'Bugün',won:'Kazandığın sandıklar',quests:'Görevler ve takvim',market:'Market'},
+  en:{gift:'Today’s gift',open:'Open',tomorrow:'Tomorrow',inside:'Outfits inside',help:'Lesson help',freeze:'Streak freeze',energy:'Energy refill',xp:'Double XP',col:'My collection',animals:'Animals',tesbih:'Tasbihs',bg:'Backgrounds',back:'Back',today:'Today',won:'Chests you won',quests:'Quests and calendar',market:'Market'},
+  de:{gift:'Geschenk des Tages',open:'Öffnen',tomorrow:'Morgen',inside:'Mit Kleidung darin',help:'Lernhilfe',freeze:'Serienschutz',energy:'Energie füllen',xp:'Doppel-XP',col:'Meine Sammlung',animals:'Tiere',tesbih:'Tasbihs',bg:'Hintergründe',back:'Zurück',today:'Heute',won:'Gewonnene Truhen',quests:'Aufgaben und Kalender',market:'Markt'},
+  fr:{gift:'Cadeau du jour',open:'Ouvrir',tomorrow:'Demain',inside:'Des tenues à l’intérieur',help:'Aide aux leçons',freeze:'Gel de série',energy:'Plein d’énergie',xp:'Double XP',col:'Ma collection',animals:'Animaux',tesbih:'Tasbihs',bg:'Fonds',back:'Retour',today:'Aujourd’hui',won:'Coffres gagnés',quests:'Missions et calendrier',market:'Marché'},
+  ar:{gift:'هدية اليوم',open:'افتح',tomorrow:'غدًا',inside:'بداخلها ملابس',help:'مساعدة في الدرس',freeze:'حماية السلسلة',energy:'ملء الطاقة',xp:'ضعف XP',col:'مجموعتي',animals:'الحيوانات',tesbih:'المسابح',bg:'الخلفيات',back:'رجوع',today:'اليوم',won:'صناديقك المكتسبة',quests:'المهام والتقويم',market:'المتجر'}};
+ const vt=()=>V_T[lang()]||V_T.tr;
  const TAB_T={tr:{deals:'Fırsatlar',quests:'Görevler',col:'Koleksiyon',slotsNote:'Görev ve takvimden kazandığın sandıklar burada birikir. Ders bitirdikçe açılır.',soon:'Yakında',giftNote:'Her gün bir sandık bedava'},
   en:{deals:'Deals',quests:'Quests',col:'Collection',slotsNote:'Chests you win from quests and the calendar wait here. They open as you finish lessons.',soon:'Coming soon',giftNote:'One free chest every day'},
   de:{deals:'Angebote',quests:'Aufgaben',col:'Sammlung',slotsNote:'Truhen aus Aufgaben und Kalender warten hier. Sie öffnen sich, wenn du Lektionen abschließt.',soon:'Demnächst',giftNote:'Jeden Tag eine Truhe gratis'},
   fr:{deals:'Offres',quests:'Missions',col:'Collection',slotsNote:'Les coffres gagnés par les missions et le calendrier attendent ici. Ils s’ouvrent au fil des leçons.',soon:'Bientôt',giftNote:'Un coffre gratuit chaque jour'},
   ar:{deals:'العروض',quests:'المهام',col:'المجموعة',slotsNote:'تتجمع هنا الصناديق التي تربحها من المهام والتقويم، وتُفتح كلما أنهيت دروسًا.',soon:'قريبًا',giftNote:'صندوق مجاني كل يوم'}};
  const tabT=()=>TAB_T[lang()]||TAB_T.tr;
- const TAB_I={deals:'<path d="M20.5 12.6 12.6 20.5a2 2 0 0 1-2.8 0L3.5 14.2V4.5a1 1 0 0 1 1-1h9.7l6.3 6.3a2 2 0 0 1 0 2.8z"/><circle cx="8.3" cy="8.3" r="1.5"/>',
-  quests:'<path d="M9.5 6.5h11M9.5 12h11M9.5 17.5h11M3.5 6.5l1.3 1.3 2.2-2.6M3.5 12l1.3 1.3 2.2-2.6M3.5 17.5l1.3 1.3 2.2-2.6"/>',
-  col:'<rect x="3.5" y="3.5" width="7" height="7" rx="1.8"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.8"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.8"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.8"/>'};
  let tab='deals';
- // What waits to be collected on a tab: the free gift, and finished quests, today's calendar gift and chests ready to open.
- function tabDot(k){
-  if(k==='deals')return giftClaimed()?0:1;
-  if(k!=='quests')return 0;
-  const d=dayStats();return QUESTS.filter(q=>!d.q[q.id]&&(q.by==='perfect'?d.perfect:d.n)>=q.need).length+(calState().ready?1:0)+(mmeta().slots||[]).filter(s=>!slotLeft(s)).length;
- }
+ // Everything on the quests page that waits to be collected.
+ const waiting=()=>{const d=dayStats();return QUESTS.filter(q=>!d.q[q.id]&&(q.by==='perfect'?d.perfect:d.n)>=q.need).length+(calState().ready?1:0)+(mmeta().slots||[]).filter(s=>!slotLeft(s)).length};
+ let mainTop=0;
  function setTab(k,focus){
-  if(!TABS.includes(k))return;tab=k;const host=document.getElementById('marketScreen');if(!host)return;
-  host.querySelectorAll('.mk-tab').forEach(b=>{const on=b.dataset.tab===k;b.setAttribute('aria-selected',String(on));b.tabIndex=on?0:-1;if(on&&focus)b.focus()});
-  host.querySelectorAll('.mk-panel').forEach(p=>{p.hidden=p.dataset.panel!==k});
-  const sc=host.querySelector('.mk-scroll');if(sc)sc.scrollTop=0;
+  k=VIEW_ALIAS[k]||k;if(!TABS.includes(k))return;const host=document.getElementById('marketScreen');if(!host){tab=k;return}
+  const sc=host.querySelector('.mk-scroll');if(tab==='deals'&&sc)mainTop=sc.scrollTop;
+  tab=k;render();const s2=host.querySelector('.mk-scroll');if(s2)s2.scrollTop=k==='deals'?mainTop:0;
+  if(focus)host.querySelector(k==='deals'?'.mk-title':'.mk-back')?.focus?.();
  }
- const panel=(k,html)=>'<div class="mk-panel" role="tabpanel" id="mkPanel-'+k+'" aria-labelledby="mkTab-'+k+'" data-panel="'+k+'"'+(k===tab?'':' hidden')+'>'+
+ const panel=(k,html)=>'<div class="mk-panel" id="mkPanel-'+k+'" data-panel="'+k+'"'+(k===tab?'':' hidden')+'>'+
   // An icon's gradient does not paint when the first copy of its id sits in a hidden panel: ids are per panel.
   html.replace(/(<(?:linear|radial)Gradient[^>]*? id="|url\(#)([\w-]+)/g,'$1$2-'+k)+'</div>';
  function giftHtml(){
-  const it={kind:'gift',r:'common'},i=ITEMS.push(it)-1,L=t();
-  return '<section class="mk-sec"><div class="mk-giftrow"><button type="button" class="mk-card mk-gift" data-r="common" data-i="'+i+'" aria-label="'+esc(L.gift)+'">'+art(it)+
-   '<span class="mk-gift-tx"><b>'+esc(L.gift)+'</b><small>'+esc(tabT().giftNote)+'</small><span class="mk-timer">'+CLOCK+'<b id="mkTimer">'+countdown()+'</b></span></span>'+priceBtn(it)+'</button></div></section>';
+  const it={kind:'gift',r:'common'},i=ITEMS.push(it)-1,L=t(),v=vt(),got=giftClaimed();
+  return '<section class="mk-sec"><button type="button" class="mk-gift'+(got?' got':'')+'" data-r="common" data-i="'+i+'" aria-label="'+esc(L.gift)+'"><img src="assets/design/market/chest-common.webp" alt="">'+
+   '<span class="mk-gift-tx"><b>'+esc(v.gift)+'</b>'+(got?'<span class="mk-timer">'+CLOCK+'<b id="mkTimer">'+countdown()+'</b></span>':'<small>'+esc(tabT().giftNote)+'</small>')+'</span><span class="mk-gift-go">'+esc(got?v.tomorrow:v.open)+'</span></button></section>';
  }
+ const head=(a,side)=>'<div class="mk-h"><h2>'+esc(a)+'</h2>'+(side||'')+'</div>';
  function chestsHtml(){
   const L=t();
-  return '<section class="mk-sec">'+banner(L.chests,'<button type="button" class="mk-q" data-guide="1" aria-label="'+esc(L.guide)+'">?</button>')+'<div class="mk-chests">'+CHESTS.map(c=>{const it={kind:'chest',...c};const i=ITEMS.push(it)-1;
+  return '<section class="mk-sec">'+head(L.chests,'<span>'+esc(vt().inside)+'</span><button type="button" class="mk-q" data-guide="1" aria-label="'+esc(L.guide)+'">?</button>')+'<div class="mk-chests">'+CHESTS.map(c=>{const it={kind:'chest',...c};const i=ITEMS.push(it)-1;
    return '<button type="button" class="mk-chest" data-r="'+c.r+'" data-i="'+i+'" aria-label="'+esc(L.chest(c.r))+'"><span class="mk-chest-glow"></span>'+
-    '<img src="assets/design/market/chest-'+c.r+'.webp" alt="" loading="lazy" decoding="async"><span class="mk-chest-name">'+esc(L.chest(c.r))+'</span>'+
-    '<span class="mk-chest-items">'+esc(L.items(c.items))+'</span><span class="mk-price">'+GEM+'<b>'+c.price+'</b></span></button>'}).join('')+'</div></section>';
+    '<img src="assets/design/market/chest-'+c.r+'.webp" alt="" loading="lazy" decoding="async"><span class="mk-chest-name">'+esc(L.rar[c.r])+'</span><span class="mk-price">'+GEM+'<b>'+c.price+'</b></span></button>'}).join('')+'</div></section>';
  }
  function render(){
   const host=document.getElementById('marketScreen');if(!host)return;
@@ -183,16 +185,15 @@
   host.setAttribute('dir',l==='ar'?'rtl':'ltr');host.setAttribute('lang',l);
   const bal=Math.max(0,Math.round(Number(app().currency)||0));
   if(!outfitAnimal)outfitAnimal=curAnimal();
-  let h='<div class="mk-head"><header class="mk-top"><div class="mk-title">'+BAG+'<span>'+esc(L.title)+'</span></div>'+
-   '<div class="mk-bal" aria-label="'+esc(L.balance+': '+bal)+'">'+GEM+'<b>'+bal+'</b></div></header>'+
-   '<div class="mk-tabs" role="tablist" aria-label="'+esc(L.title)+'">'+TABS.map(k=>{const n=tabDot(k);return '<button type="button" class="mk-tab" role="tab" id="mkTab-'+k+'" aria-controls="mkPanel-'+k+'" data-tab="'+k+'" aria-selected="'+(k===tab)+'" tabindex="'+(k===tab?0:-1)+'">'+
-    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+TAB_I[k]+'</svg><span>'+esc(TT[k])+'</span>'+(n?'<i class="mk-dot">'+n+'</i>':'')+'</button>'}).join('')+'</div></div>'+
-   '<div class="scroll mk-scroll">';
-  h+=panel('deals',offerHtml()+giftHtml()+chestsHtml()+showcaseHtml()+premHtml()+'<p class="mk-honest">'+esc(L.honest)+'</p>');
-  h+=panel('quests',earnBarHtml()+questsHtml()+slotsHtml()+calHtml()+earnHtml());
-  h+=panel('col',boostsHtml()+tesbihHtml()+tesbihBgHtml()+
-   '<section class="mk-sec">'+banner(L.animals)+'<p class="mk-note">'+esc(L.animalsNote)+'</p><div class="mk-row">'+ANIMALS.map(a=>card({kind:'animal',a},' mk-tall')).join('')+'</div></section>');
-  h+='</div>';
+  const v=vt(),main=tab==='deals',name=main?L.title:v[tab];
+  let h='<div class="mk-head"><header class="mk-top">'+(main?'<div class="mk-title">'+BAG+'<span>'+esc(name)+'</span></div>':
+   '<button type="button" class="mk-back" data-back="1" aria-label="'+esc(v.back)+'"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="mk-title"><span>'+esc(name)+'</span></div>')+
+   '<div class="mk-bal" aria-label="'+esc(L.balance+': '+bal)+'">'+GEM+'<b>'+bal+'</b></div></header></div><div class="scroll mk-scroll">';
+  const body={deals:()=>giftHtml()+chestsHtml()+boostsHtml()+collectionHtml()+wonHtml()+offerHtml()+premHtml()+'<p class="mk-honest">'+esc(L.honest)+'</p>',
+   quests:()=>earnBarHtml()+questsHtml()+calHtml()+slotsHtml()+earnHtml(),
+   animals:()=>'<section class="mk-sec"><p class="mk-note">'+esc(L.animalsNote)+'</p><div class="mk-row mk-pets">'+ANIMALS.map(a=>card({kind:'animal',a},' mk-tall')).join('')+'</div></section>'+showcaseHtml(),
+   tesbih:tesbihHtml,bg:tesbihBgHtml}[tab];
+  h+=panel(tab,body())+'</div>';
   const keep=[...host.querySelectorAll('.mk-scroll,.mk-row,.mk-tes-row')].map(e=>[e.scrollTop,e.scrollLeft]);
   host.innerHTML=h;
   host.querySelectorAll('.mk-scroll,.mk-row,.mk-tes-row').forEach((e,i)=>{if(keep[i]){e.scrollTop=keep[i][0];e.scrollLeft=keep[i][1]}});
@@ -510,11 +511,23 @@
   '<span class="mk-cos mk-cos-ac">'+petBody()+'<span class="mk-cos-badge">'+i.icon+'</span></span>';
  const cosRar=i=>outfitRarity(Number(i.cost)+(i.kind==='fr'?20:0));
  function boostsHtml(){
-  const L=x(),T0=t();
-  return '<section class="mk-sec">'+banner(L.boosts)+'<p class="mk-note">'+esc(L.boostsNote)+'</p><div class="mk-boosts">'+BOOSTS.map(b=>{const s=boostState(b.k);
-   return '<button type="button" class="mk-boost'+(s.off?' off':'')+(s.on?' on':'')+'" data-boost="'+b.k+'" data-r="'+b.r+'"><span class="mk-boost-ic">'+b.icon+'</span>'+
-    '<span class="mk-boost-tx"><b>'+esc(L[b.k])+'</b><small>'+esc(L[b.k+'D'])+'</small>'+(s.tag?'<em>'+esc(s.tag)+'</em>':'')+'</span>'+
-    '<span class="mk-price">'+GEM+'<b>'+b.price+'</b></span></button>'}).join('')+'</div></section>';
+  const L=x(),v=vt();
+  return '<section class="mk-sec">'+head(v.help)+'<div class="mk-boosts">'+BOOSTS.map(b=>{const s=boostState(b.k);
+   return '<button type="button" class="mk-boost'+(s.off?' off':'')+(s.on?' on':'')+'" data-boost="'+b.k+'" data-r="'+b.r+'" aria-label="'+esc(L[b.k])+'"><span class="mk-boost-ic">'+b.icon+'</span><b>'+esc(v[b.k])+'</b>'+
+    (s.tag?'<em>'+esc(s.tag)+'</em>':'')+'<span class="mk-price">'+GEM+'<b>'+b.price+'</b></span></button>'}).join('')+'</div></section>';
+ }
+ // Three doors to the pages with the things that are kept: animals and outfits, tesbihs, tesbih backgrounds.
+ function collectionHtml(){
+  const v=vt(),B=window.DEEN_TESBIH,own=(f)=>{try{const l=f();return (l.find(k=>k.inUse)||l[0]).id}catch(_){return ''}};
+  const a=curAnimal(),b=ANIMALS.find(z=>z!==a)||a,img=z=>'<img src="assets/companions/'+z+'/'+z+'_avatar.png" alt="" loading="lazy" decoding="async">';
+  const door=(k,art)=>'<button type="button" class="mk-door mk-door-'+k+'" data-go="'+k+'"><span>'+art+'</span><b>'+esc(v[k])+'</b></button>';
+  let te='',bg='';if(B){try{te=B.art(own(()=>B.skins()))}catch(_){}try{const l=B.bgs().filter(k=>k.id!=='plain');bg=B.bgArt((l.find(k=>k.inUse)||l[1]||l[0]).id)}catch(_){}}
+  return '<section class="mk-sec">'+head(v.col)+'<div class="mk-doors">'+door('animals',img(b)+img(a))+(te?door('tesbih',te):'')+(bg?door('bg',bg):'')+'</div></section>';
+ }
+ // Chests won in quests, the calendar and by levelling up: only shown when there is one.
+ function wonHtml(){
+  const sl=mmeta().slots||[],n=sl.filter(s=>!slotLeft(s)).length;if(!sl.length)return '';
+  return '<section class="mk-sec"><button type="button" class="mk-won" data-go="quests">'+sl.slice(0,3).map(s=>chestImg(s.r)).join('')+'<b>'+esc(vt().won)+'</b>'+(n?'<i class="mk-dot">'+n+'</i>':'')+'<em aria-hidden="true">›</em></button></section>';
  }
  function showcaseHtml(){
   const L=x(),T0=t(),items=showcase();if(!items.length)return'';
@@ -529,7 +542,7 @@
   de:['Gebetsketten','Nur das Aussehen: der Dhikr ist bei jeder Kette gleich.','Kette öffnen'],fr:['Chapelets','Apparence seulement : le dhikr est le même avec chaque chapelet.','Ouvrir le chapelet'],
   ar:['المسابح','المظهر فقط: الذكر واحد مع كل مسبحة.','افتح المسبحة']};
  function tesbihHtml(){const B=window.DEEN_TESBIH;if(!B)return'';const L=x(),Tt=TES_T[lang()]||TES_T.tr;let list=[];try{list=B.skins()}catch(_){return''}
-  return '<section class="mk-sec">'+banner(Tt[0],'<button type="button" class="mk-tes-open" data-tesopen="1">'+esc(Tt[2])+'</button>')+'<p class="mk-note">'+esc(Tt[1])+'</p><div class="mk-tes-row">'+
+  return '<section class="mk-sec mk-grid3">'+head('','<button type="button" class="mk-tes-open" data-tesopen="1">'+esc(Tt[2])+'</button>')+'<p class="mk-note">'+esc(Tt[1])+'</p><div class="mk-tes-row">'+
    list.map(k=>{const st=k.inUse?'✓':k.owned?'':k.earn?'🔒':'';
     return '<button type="button" class="mk-card mk-tes'+(k.owned?' got':'')+'" data-tes="'+esc(k.id)+'" data-r="'+k.r+'" aria-label="'+esc(k.name)+'">'+(st?'<span class="mk-owned">'+st+'</span>':'')+
      '<span class="mk-card-in">'+B.art(k.id)+'<span class="mk-rar">'+esc(t().rar[k.r]||k.r)+'</span></span><span class="mk-name">'+esc(k.name)+'</span>'+
@@ -542,7 +555,7 @@
   de:['Tesbih-Hintergründe','Die Szene verändert sich mit deinem Dhikr.','Hintergrund wählen'],fr:['Fonds du chapelet','La scène change au fil de ton dhikr.','Choisir un fond'],
   ar:['خلفيات المسبحة','يتغير المشهد مع تقدّم ذكرك.','اختر خلفية']};
  function tesbihBgHtml(){const B=window.DEEN_TESBIH;if(!B||!B.bgs)return'';const L=x(),Tt=TBG_T[lang()]||TBG_T.tr;let list=[];try{list=B.bgs().filter(k=>k.id!=='plain')}catch(_){return''}
-  return '<section class="mk-sec">'+banner(Tt[0],'<button type="button" class="mk-tes-open" data-tesbgopen="1">'+esc(Tt[2])+'</button>')+'<p class="mk-note">'+esc(Tt[1])+'</p><div class="mk-tes-row">'+
+  return '<section class="mk-sec mk-grid3">'+head('','<button type="button" class="mk-tes-open" data-tesbgopen="1">'+esc(Tt[2])+'</button>')+'<p class="mk-note">'+esc(Tt[1])+'</p><div class="mk-tes-row">'+
    list.map(k=>{const st=k.inUse?'✓':'';
     return '<button type="button" class="mk-card mk-tes mk-tesbg'+(k.owned?' got':'')+'" data-tesbg="'+esc(k.id)+'" data-r="'+k.r+'" aria-label="'+esc(k.name)+'">'+(st?'<span class="mk-owned">'+st+'</span>':'')+
      '<span class="mk-card-in">'+B.bgArt(k.id)+'<span class="mk-rar"'+(k.free?' data-free="1"':'')+'>'+esc(k.free?t().free:(t().rar[k.r]||k.r))+'</span></span><span class="mk-name">'+esc(k.name)+'</span>'+
@@ -676,10 +689,8 @@
  function earnToday(){const mm=mmeta();return mm.earn&&mm.earn.date===today()?Number(mm.earn.n)||0:0}
  function offerHtml(){
   const L=y(),got=mmeta().packWeek===weekKey();
-  return '<section class="mk-sec"><div class="mk-offer'+(got?' got':'')+'"><span class="mk-offer-rays"></span><span class="mk-offer-rib">'+esc(L.packOnce)+'</span>'+
-   '<b class="mk-offer-t">'+esc(L.pack)+'</b><div class="mk-offer-c">'+chestImg('rare')+'<ul><li>'+chestImg('rare')+esc(L.rwChest('rare'))+'</li><li>'+SHIELD+esc(L.rwFreeze)+'</li><li>'+XP2+esc(L.rwXp(PACK_XP_MIN))+'</li></ul></div>'+
-   '<div class="mk-offer-f"><span class="mk-offer-val">'+esc(L.packVal(packValue()))+'</span><span class="mk-timer">'+CLOCK+'<b>'+esc(weekLeft())+'</b></span>'+
-   '<button type="button" class="mk-price" data-pack="1"'+(got?' disabled':'')+'>'+(got?esc(L.packGot):'<s>'+packValue()+'</s>'+GEM+'<b>'+PACK_PRICE+'</b>')+'</button></div></div></section>';
+  return '<section class="mk-sec"><div class="mk-offer'+(got?' got':'')+'"><span class="mk-offer-c">'+chestImg('rare')+SHIELD+XP2+'</span><span class="mk-offer-tx"><b>'+esc(L.pack)+'</b><small>'+esc(got?L.packGot:L.packOnce+' · '+weekLeft())+'</small></span>'+
+   (got?'<span class="mk-offer-ok">✓</span>':'<button type="button" class="mk-price" data-pack="1" aria-label="'+esc(L.pack+': '+L.packD+', '+PACK_PRICE)+'"><s>'+packValue()+'</s>'+GEM+'<b>'+PACK_PRICE+'</b></button>')+'</div></section>';
  }
  function earnBarHtml(){
   const L=y(),n=earnToday(),p=Math.round(100*n/DAILY_SP_CAP),bal=Number(app().currency)||0;
@@ -716,6 +727,39 @@
    (on?'':'<button type="button" class="mk-prem-go" data-prem="go">👑 '+esc(L.premGo)+'</button>')+'</div></section>';
  }
 
+ // ---- Home: today's three quests with the 7-day calendar, and the Sparkle balance in the header ----
+ function dayCard(){
+  const anchor=document.getElementById('v5Return'),st=app();let el=document.getElementById('dayCard');
+  if(!anchor||!st.onboarded){el?.remove();return}
+  const L=y(),d=dayStats(),s=calState(),cur=s.n%7,n=QUESTS.filter(q=>d.q[q.id]).length;
+  const html='<button type="button" class="dc-top" data-dc="all"><b>'+esc(vt().today)+'</b><span>'+n+' / '+QUESTS.length+'</span><i aria-hidden="true">›</i></button>'+QUESTS.map(q=>{
+    const have=Math.min(q.need,q.by==='perfect'?d.perfect:d.n),done=!!d.q[q.id],ready=!done&&have>=q.need;
+    return '<div class="dc-q'+(done?' done':ready?' ready':'')+'"><i aria-hidden="true">'+(done?'✓':q.need>1?have+'/'+q.need:'')+'</i><b>'+esc(L.q[q.id])+'</b>'+(ready?'<button type="button" data-dc-quest="'+q.id+'">'+esc(L.claim)+'</button>':'<u>'+(q.rw.k==='sp'?'+'+q.rw.n+GEM:rwArt(q.rw))+'</u>')+'</div>'}).join('')+
+   '<div class="dc-cal" role="group" aria-label="'+esc(L.cal)+'">'+CAL.map((rw,i)=>{const got=i<cur,now=i===cur&&s.ready;
+    return '<button type="button" class="'+(got?'got':now?'now':'')+'" data-dc-cal="'+i+'" aria-label="'+esc(L.calDay(i+1)+': '+rwLabel(rw))+'">'+(got?'✓':now?rwArt(rw):i===6?chestImg(rw.r||'rare'):i+1)+'</button>'}).join('')+'</div>';
+  if(!el){el=document.createElement('section');el.id='dayCard';
+   el.addEventListener('click',e=>{
+    const q=e.target.closest('[data-dc-quest]'),c=e.target.closest('[data-dc-cal]');let m=null;
+    if(q)m=claimQuest(q.dataset.dcQuest);
+    else if(c){const z=calState(),i=+c.dataset.dcCal;if(i===z.n%7&&z.ready)m=claimCal();else{haptic('select');toast(L_day(i));return}}
+    else if(e.target.closest('[data-dc]')){haptic('tap');window.DEEN_MARKET.open('quests');return}
+    if(m){haptic('success');snd('success');toast(m);dayCard();gemPill()}});}
+  const after=document.getElementById('v622StreakPanel')||anchor;if(el.previousElementSibling!==after)after.after(el);
+  el.dir=lang()==='ar'?'rtl':'ltr';
+  // Own gradient ids: the same icon may already be on the (hidden) Market page.
+  const safe=html.replace(/(<(?:linear|radial)Gradient[^>]*? id="|url\(#)([\w-]+)/g,'$1$2-dc');
+  if(el.dataset.sig!==safe){el.dataset.sig=safe;el.innerHTML=safe}
+ }
+ const L_day=i=>y().calDay(i+1)+': '+rwLabel(CAL[i]);
+ function gemPill(){
+  const box=document.querySelector('.app-header .stats');if(!box)return;let b=box.querySelector('.gem-pill');
+  if(!b){b=document.createElement('button');b.type='button';b.className='stat gem-pill';b.innerHTML=GEM.replace(/(<(?:linear|radial)Gradient[^>]*? id="|url\(#)([\w-]+)/g,'$1$2-hd')+'<strong></strong>';b.addEventListener('click',()=>{haptic('tap');window.DEEN_MARKET.open('deals')});box.append(b)}
+  const v=Math.max(0,Math.round(Number(app().currency)||0)),tx=v>9999?Math.floor(v/1000)+'k':String(v),s=b.querySelector('strong');
+  if(s.textContent!==tx)s.textContent=tx;const al=t().balance+': '+v;if(b.getAttribute('aria-label')!==al)b.setAttribute('aria-label',al);
+ }
+ const homeBits=()=>{try{dayCard()}catch(_){}try{gemPill()}catch(_){}};
+ document.addEventListener('deen:return-card-rendered',()=>setTimeout(homeBits,0));
+
  // ---- Screen, tab and events ----
  const isActive=()=>!!document.getElementById('marketScreen')?.classList.contains('active');
  function ensure(){
@@ -723,7 +767,8 @@
   if(!document.getElementById('marketScreen')){
    const sec=document.createElement('section');sec.className='screen';sec.id='marketScreen';nav.before(sec);
    sec.addEventListener('click',e=>{
-    const tb=e.target.closest('.mk-tab');if(tb){if(tb.dataset.tab!==tab)haptic('select');setTab(tb.dataset.tab);return}
+    if(e.target.closest('[data-back]')){haptic('select');setTab('deals',true);return}
+    const go=e.target.closest('[data-go]');if(go){haptic('select');setTab(go.dataset.go,true);return}
     if(e.target.closest('[data-guide]')){haptic('tap');openGuide();return}
     const pet=e.target.closest('.mk-pet');if(pet){outfitAnimal=pet.dataset.pet;haptic('select');render();return}
     const pk=e.target.closest('[data-pack]');if(pk){haptic('tap');if(pk.disabled)return;const r=buyPack();if(r.error){toast(r.error);return}haptic('success');toast(r.msg);render();openFreeChest(r.chest);return}
@@ -740,7 +785,6 @@
     const sh=e.target.closest('[data-show]');if(sh){haptic('tap');openShow(sh.dataset.show);return}
     const c=e.target.closest('[data-i]');if(c){haptic('tap');openSheet(ITEMS[+c.dataset.i])}
    });
-   sec.addEventListener('keydown',e=>{if(!e.target.closest('.mk-tab')||!/^Arrow(Left|Right)$/.test(e.key))return;e.preventDefault();const d=(e.key==='ArrowRight'?1:-1)*(sec.dir==='rtl'?-1:1);setTab(TABS[(TABS.indexOf(tab)+d+TABS.length)%TABS.length],true)});
   }
   let btn=nav.querySelector('button.navbtn[data-screen="marketScreen"]');
   if(!btn){btn=document.createElement('button');btn.type='button';btn.className='navbtn';btn.dataset.screen='marketScreen';btn.innerHTML=BAG+'<span></span>';
@@ -754,18 +798,18 @@
  function tick(){
   if(!ensure())return;
   const on=isActive();
-  if(on&&!timer){loadOutfits();if(!wantTab)tab='deals';wantTab=false;const sc0=document.querySelector('#marketScreen .mk-scroll');if(sc0)sc0.scrollTop=0;render();lastLang=lang();timer=setInterval(()=>{if(!isActive()){clearInterval(timer);timer=0;closeSheet();return}
+  if(on&&!timer){loadOutfits();if(!wantTab)tab='deals';wantTab=false;mainTop=0;const sc0=document.querySelector('#marketScreen .mk-scroll');if(sc0)sc0.scrollTop=0;render();lastLang=lang();timer=setInterval(()=>{if(!isActive()){clearInterval(timer);timer=0;closeSheet();return}
    const el=document.getElementById('mkTimer');if(el)el.textContent=countdown();const e2=document.getElementById('mkTimer2');if(e2)e2.textContent=countdown();if(!sheet){const xb=document.querySelector('.mk-boost.on');if(xb&&!boostLeft())render()}if(lang()!==lastLang){lastLang=lang();render()}},1000)}
  }
  function install(){
   if(!document.body){setTimeout(install,50);return}
   tick();loadOutfits();watchResults();wrapAward();setTimeout(wrapAward,1500);xpChip();setInterval(xpChip,5000);
   new MutationObserver(()=>tick()).observe(document.body,{subtree:true,attributes:true,attributeFilter:['class','lang'],childList:true});
-  setInterval(()=>{ensure()},1500);
+  setInterval(()=>{ensure();homeBits()},1500);homeBits();
  }
  // The tab goes into the bar at once (the bar is already in the page when this script runs), before the native iOS tab
  // bar is first drawn, so it is drawn once with all five tabs.
  try{ensure()}catch(_){}
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',install,{once:true});else install();
- window.DEEN_MARKET=Object.freeze({version:'market-6',tabs:TABS.slice(),tab:()=>tab,setTab,quests:QUESTS.map(q=>q.id),claimQuest,calendar:CAL.slice(),claimCal,calState:()=>{const c=calState();return{n:c.n,ready:c.ready}},slots:()=>(mmeta().slots||[]).map(s=>({r:s.r,left:slotLeft(s)})),openSlot,giveReward:(rw,src)=>{const m=give(rw,src);saveAll();return m},buyPack,packPrice:PACK_PRICE,claimPrem,lessonsDone,dayStats:()=>Object.assign({},dayStats()),boosts:BOOSTS.map(b=>({k:b.k,price:b.price})),buyBoost,boostLeft,showcase:()=>showcase(),payLessons,earning:{lesson:LESSON_SP,perfect:PERFECT_SP,cap:DAILY_SP_CAP},gift:Object.assign({},GIFT),roll:c=>roll(c),buyChest,openChest,isOpening:()=>!!opening,rarities:RARITY.slice(),animalRarity:Object.assign({},ANIMAL_RARITY),chests:CHESTS.map(c=>({...c,odds:c.odds.slice()})),outfitRarity,render,open:k=>{if(TABS.includes(k)){if(isActive()&&timer)setTab(k);else{tab=k;wantTab=true}}try{navigate('marketScreen')}catch(_){}}});
+ window.DEEN_MARKET=Object.freeze({version:'market-7',tabs:TABS.slice(),tab:()=>tab,setTab,quests:QUESTS.map(q=>q.id),claimQuest,calendar:CAL.slice(),claimCal,calState:()=>{const c=calState();return{n:c.n,ready:c.ready}},slots:()=>(mmeta().slots||[]).map(s=>({r:s.r,left:slotLeft(s)})),openSlot,giveReward:(rw,src)=>{const m=give(rw,src);saveAll();return m},buyPack,packPrice:PACK_PRICE,claimPrem,lessonsDone,dayStats:()=>Object.assign({},dayStats()),boosts:BOOSTS.map(b=>({k:b.k,price:b.price})),buyBoost,boostLeft,showcase:()=>showcase(),payLessons,earning:{lesson:LESSON_SP,perfect:PERFECT_SP,cap:DAILY_SP_CAP},gift:Object.assign({},GIFT),roll:c=>roll(c),buyChest,openChest,isOpening:()=>!!opening,rarities:RARITY.slice(),animalRarity:Object.assign({},ANIMAL_RARITY),chests:CHESTS.map(c=>({...c,odds:c.odds.slice()})),outfitRarity,render,waiting,open:k=>{k=VIEW_ALIAS[k]||k;if(!k||typeof k!=='string')k='deals';if(TABS.includes(k)){if(isActive()&&timer)setTab(k);else{tab=k;wantTab=true}}try{navigate('marketScreen')}catch(_){}}});
 })();

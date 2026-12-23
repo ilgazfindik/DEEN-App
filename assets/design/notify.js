@@ -111,6 +111,9 @@
     if(c.types.daily&&!(d===0&&studied)){const t=at(now,d,H,Mi);if(!day.some(x=>x.kind==='rescue'&&Math.abs(x.at-t)<90*60000))add('daily',t,pick(L.daily,d+new Date(now).getDate()),{screen:'learnScreen'})}
     if(c.types.gift&&!(d===0&&giftToday))add('gift',at(now,d,GIFT_H),L.gift[0],{screen:'marketScreen'});
    }
+   // the learner asked for it on the prayer-times page: 20 minutes after Maghrib, on days not studied yet
+   const pr=!away&&!(d===0&&studied)?Number(window.DEEN_IBADET?.lessonReminder?.(at(now,d,12)))||0:0;
+   if(pr){for(let k=day.length-1;k>=0;k--)if(day[k].kind==='daily')day.splice(k,1);add('daily',pr,pick(L.daily,d+new Date(now).getDate()),{screen:'learnScreen'})}
    const t=at(now,d,WEEKLY_H,WEEKLY_M);
    // Sunday's note is a nudge to study; once today's lesson is done it is not sent tonight.
    if(c.types.weekly&&d<7&&!(d===0&&studied)&&new Date(t).getDay()===0)add('weekly',t,ws.d?L.weekly[0]:pick(L.weekly0,0),{screen:'learnScreen'});

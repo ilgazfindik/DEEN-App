@@ -16,13 +16,13 @@ const server=http.createServer((req,res)=>{let p=path.join(root,decodeURICompone
  await page.goto(url);await page.waitForFunction(()=>window.DEEN_MARKET&&window.DEEN_COMPANIONS,null,{timeout:90000});await page.waitForTimeout(2000);
  await page.evaluate(()=>DEEN_MARKET.open());await page.waitForTimeout(1200);
  const ev=(f,a)=>page.evaluate(f,a);
- assert.equal(await ev(()=>DEEN_MARKET.version),'market-6');
+ assert.equal(await ev(()=>DEEN_MARKET.version),'market-7');
  const show=await ev(()=>DEEN_MARKET.showcase());
  assert.equal(show.length,3,'three showcase pieces');
  for(const i of show){assert.ok(/^(bg|fr|ac)_/.test(i.id),'no outfit in the showcase: '+i.id);assert.ok(!i.reward,'no earn-only piece for sale');assert.ok(i.price<i.cost&&i.price>0,'showcase discount '+i.id)}
  assert.deepEqual(await ev(()=>DEEN_MARKET.showcase().map(i=>i.id)),show.map(i=>i.id),'the same pieces all week');
  // Double XP doubles award() while it runs.
- const tap=async(sel)=>{await ev(q=>DEEN_MARKET.setTab(document.querySelector('#marketScreen '+q.replace('#marketScreen ','')).closest('.mk-panel').dataset.panel),sel);await page.click(sel);await page.waitForTimeout(500);await page.click('.mk-sheet .mk-buy');await page.waitForTimeout(700);if(await page.$('.mk-sheet .mk-sheet-x')){await page.click('.mk-sheet .mk-sheet-x');await page.waitForTimeout(400)}};
+ const tap=async(sel)=>{await ev(q=>DEEN_MARKET.setTab(/data-show/.test(q)?'animals':/data-tesbg/.test(q)?'bg':/data-tes/.test(q)?'tesbih':'deals'),sel);await page.click(sel);await page.waitForTimeout(500);await page.click('.mk-sheet .mk-buy');await page.waitForTimeout(700);if(await page.$('.mk-sheet .mk-sheet-x')){await page.click('.mk-sheet .mk-sheet-x');await page.waitForTimeout(400)}};
  await tap('[data-boost="xp"]');
  assert.equal(await ev(()=>state.currency),120,'double XP costs 30');
  assert.equal(await ev(()=>!!document.querySelector('.mk-xpchip')),true,'double XP chip shows');
@@ -39,6 +39,7 @@ const server=http.createServer((req,res)=>{let p=path.join(root,decodeURICompone
  await ev(p=>{state.currency=p;saveState();DEEN_MARKET.render()},show[0].price);
  await tap('[data-show="'+show[0].id+'"]');
  assert.equal(await ev(i=>DEEN_COMPANIONS.catalog().find(x=>x.id===i).owned,show[0].id),true,'bought at the showcase price');assert.equal(await ev(()=>state.currency),0);
+ await ev(()=>DEEN_MARKET.setTab('quests'));
  assert.equal(await ev(()=>document.querySelectorAll('#marketScreen .mk-earnrow').length),3,'three earn-only pieces');
  // Premium: energy is endless, so no refill is sold.
  await ev(()=>{state.premium=true;state.currency=100;state.energy=3;saveState();DEEN_MARKET.render()});
