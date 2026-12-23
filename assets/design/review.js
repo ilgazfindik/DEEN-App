@@ -131,7 +131,9 @@
   const concepts=A.concepts()||[];
   const plan=A.plan('smart',null,7)?.summary||{count:0,due:0};
   const quick=A.plan('quick',null,5)?.summary||{count:0};
-  const due=Object.values(st.reviewSchedule||{}).filter(r=>Number(r?.nextReview)>0&&Number(r.nextReview)<=now).length;
+  // Only questions that can still be asked count (not retired ones or ones of an unfinished stage), so the number is what the learner gets.
+  let due=0;try{due=reviewPool('due').length}catch(_){due=Object.values(st.reviewSchedule||{}).filter(r=>Number(r?.nextReview)>0&&Number(r.nextReview)<=now).length}
+  const dueLesson=A.plan('due',null,7)?.summary?.count||0;
   const weak=concepts.filter(c=>c.score<60);
   const units=[];
   for(let n=1,N=window.DEEN_UNIT_COUNT?.()||15;n<=N;n++){const id='U'+String(n).padStart(2,'0'),m=A.unit(id);if(m?.learnedConcepts)units.push({id,n,...m})}
@@ -144,7 +146,7 @@
     spaced={rows,ready:ready.length,done};
    }catch(_){spaced=null}
   }
-  return {concepts,plan,quick,due,weak,units,global,spaced,mistakes:(st.mistakes||[]).length,empty:!concepts.length&&!plan.count};
+  return {concepts,plan,quick,due,dueLesson,weak,units,global,spaced,mistakes:(st.mistakes||[]).length,empty:!concepts.length&&!plan.count};
  }
 
  function ring(count,target){
@@ -185,7 +187,7 @@
    {mode:'mistakes',icon:'target',tone:'coral',title:T.mistakes,meta:T.q(s.mistakes),desc:T.mistakesDesc,count:s.mistakes},
    {mode:'weak',icon:'bolt',tone:'amber',title:T.weak,meta:T.c(s.weak.length)+' · '+T.energy(3),desc:T.weakDesc,count:s.weak.length},
    {mode:'quick',icon:'book',tone:'mint',title:T.quick,meta:T.q(Math.min(5,s.quick.count||0))+' · '+T.free,desc:T.quickDesc,count:s.quick.count||0},
-   {mode:'due',icon:'refresh',tone:'sky',title:T.due,meta:T.q(s.due),desc:T.dueDesc,count:s.due}
+   {mode:'due',icon:'refresh',tone:'sky',title:T.due,meta:T.q(s.dueLesson),desc:T.dueDesc,count:s.dueLesson}
   ];
   return '<h2 class="dsr-section">'+esc(T.modes)+'</h2><div class="dsr-modes">'+items.map(it=>{
    const off=!it.count;

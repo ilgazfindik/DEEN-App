@@ -2,7 +2,7 @@
 
 App Store Connect › Ilnura › sürüm sayfası › her dil için ilgili kutulara yapıştır.
 İlk sürüm ücretsiz ve satışsız: metinlerde Premium geçmez. Satış açılınca eklenecek bölüm: `docs/app-store-premium-metni.md`.
-Ekran görüntüleri: `docs/magaza/<dil>/1-6.jpg` (1320×2868, 6,9 inç).
+Ekran görüntüleri: `docs/magaza/<dil>/1-8.jpg` (1320×2868, 6,9 inç; yeniden üretmek: `node scripts/make-store-shots.cjs`).
 
 Sınırlar: Alt başlık 30, Tanıtım metni 170, Anahtar kelimeler 100 karakter (virgülle, boşluksuz), Açıklama 4000.
 
