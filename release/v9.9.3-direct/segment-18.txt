@@ -456,3 +456,4 @@
 .v660-economy-icon{width:29px;height:29px;flex:0 0 auto;border-radius:9px;display:grid;place-items:center;background:rgba(7,47,53,.82);border:1px solid rgba(105,212,190,.22);font-size:14px}
 .v660-economy-chip.ready .v660-economy-icon{background:rgba(76,53,17,.82);border-color:rgba(255,216,119,.32)}
 .v660-economy-chip b{display:block;font-size:9.5px;color:#eef5f4;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.v660-economy-chip small{display:block;font-size:7.5px;color:#8faab0;margin-top:3px;line-height:1.2}

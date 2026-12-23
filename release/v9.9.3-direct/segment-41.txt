@@ -1,3 +1,4 @@
+  margin:0!important;
   font-size:clamp(36px,8.1vw,49px)!important;
   color:#fff6e9!important;
   text-wrap:balance!important;
@@ -361,4 +362,3 @@
       separator:!!sep,
       authButtons:root.querySelectorAll('.v9912-authbtn').length,
       dots:root.querySelectorAll('.v998-dots i').length,
-      appleSvg:!!root.querySelector('.v9912-authico.applemark svg')

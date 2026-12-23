@@ -61,9 +61,9 @@
      indicator.style.setProperty('color','#073a37','important');
    }else if(card.classList.contains('selected')){
      if(indicator.textContent!=='')indicator.textContent='';
-     indicator.style.setProperty('border-color','#7ce6bf','important');
-     indicator.style.setProperty('background','#7ce6bf','important');
-     indicator.style.setProperty('box-shadow','inset 0 0 0 5px #123f40','important');
+     indicator.style.setProperty('border-color','#f9e7b4','important');
+     indicator.style.setProperty('background','#f2cf84','important');
+     indicator.style.setProperty('box-shadow','inset 0 0 0 5px #4a3a16,0 0 12px rgba(242,207,132,.6)','important');
    }else{
      if(indicator.textContent!=='')indicator.textContent='';
      indicator.style.removeProperty('box-shadow');

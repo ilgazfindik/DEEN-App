@@ -30,7 +30,7 @@
  function current(){ensure();const id=String(state?.profile?.companion||'');return ANIMALS[id]?{id,...ANIMALS[id]}:null}
  function cards(){
   const active=current()?.id||'';
-  return '<div class="v994-animal-grid">'+Object.entries(ANIMALS).map(([id,a])=>'<button type="button" class="v994-animal-card '+(active===id?'selected':'')+'" onclick="DEEN_COMPANION.select(\''+id+'\')"><span class="animal" aria-hidden="true">'+a.emoji+'</span><b>'+esc(T(id))+'</b><small>'+esc(T(id+'Trait'))+'</small></button>').join('')+'</div>';
+  return '<div class="v994-animal-grid">'+Object.entries(ANIMALS).map(([id,a])=>'<button type="button" class="v994-animal-card '+(active===id?'selected':'')+'" onclick="DEEN_COMPANION.select(\''+id+'\')"><span class="animal" aria-hidden="true"><img src="assets/companions/'+id+'/'+id+'_avatar.png" data-own-look="1" alt="" decoding="async" draggable="false"></span><b>'+esc(T(id))+'</b><small>'+esc(T(id+'Trait'))+'</small></button>').join('')+'</div>';
  }
  function setRequired(on){
   const d=document.getElementById('v5Sheet');if(!d)return;
