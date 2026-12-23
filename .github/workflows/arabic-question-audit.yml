@@ -98,6 +98,7 @@ jobs:
           node scripts/test-sales-off.cjs
           node scripts/test-social.cjs
           node scripts/test-ibadet.cjs
+          node scripts/test-no-zoom.cjs
           node scripts/test-market-chests.cjs
           node scripts/test-market-odds.cjs
           node scripts/test-listening-audio.cjs
