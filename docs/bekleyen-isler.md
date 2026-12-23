@@ -96,3 +96,8 @@ Açık kalanlar:
 - Abdest ve namaz metinleri (özellikle kadın anlatımı) Diyanet ilmihaliyle KARŞILAŞTIRILAMADI (siteye buradan erişilemiyor); bir bilen bakmalı.
 - Ebeveyn alanında "günde en çok 20 dakika" sınırı yok.
 - Gerçek iPhone'da denenmedi: rehberde ekranın açık kalması, akşam namazı hatırlatması.
+
+## Sıradaki sürüm için bekleyenler
+
+- Zoom düzeltmesi (BUILD 9771zoom) dalda hazır, yayınlanmadı; sahibi "aklında kalsın" dedi.
+- Abdest ve namaz rehberinde çizimler yerine gerçek insan fotoğrafları (erkek 16, kadın 16). Promptlar verildi, görseller sahibinden bekleniyor. Gelince her duruş metinle karşılaştırılacak.
