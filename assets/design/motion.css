@@ -1080,8 +1080,7 @@ html body #lesson #v9914MiniProgress *{background-image:linear-gradient(#f9e7b4,
 html body #lesson .ds-mc-rule{color:#ffd978!important}
 html body #lesson button[class*="info"],html body #lesson [class*="source-info"],html body #lesson [class*="ds-env"]{background:#1c2f6e!important;border-color:rgba(150,175,255,.4)!important;color:#ffd978!important}
 html body dialog.ds-full:is(.v670-reward,.v623-ceremony),html body dialog.ds-full:is(.v670-reward,.v623-ceremony)::backdrop{background:#16286a!important}
-html body dialog.ds-full .ds-chest-img:is(.closed,.lid){content:url(assets/design/market/chest-rare.webp)!important}
-html body dialog.ds-full:not(#a):not(#b):is(.v670-reward,.v623-ceremony){background:radial-gradient(circle at 50% 42%,#2b45a0,#0b1430 75%)!important}
+html body dialog.ds-full:not(#a):not(#b):is(.v670-reward,.v623-ceremony){background:#16286a!important}
 html body #lesson #quizView #v9914MiniProgress:not(#a):not(#b) *{background:linear-gradient(#f9e7b4,#e2b95f)!important}
 html body #v5Sheet.deen-intro-dialog::backdrop{background:rgba(5,10,30,.78)!important}
 html body #v5Sheet.deen-intro-dialog:not(#a) .deen-intro-status{background:rgba(255,217,120,.1)!important;border-color:rgba(255,217,120,.45)!important;color:#fff0bd!important}

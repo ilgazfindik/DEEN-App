@@ -87,9 +87,9 @@ const server=http.createServer((req,res)=>{let p=path.join(root,decodeURICompone
  // The look never changes the counter.
  assert.equal((await ev(()=>DEEN_TESBIH.state())).target,33);
  // Market shows the row; tapping an owned look puts it on and opens the beads.
- await ev(()=>{DEEN_TESBIH.close();DEEN_MARKET.open()});await page.waitForTimeout(1200);
+ await ev(()=>{DEEN_TESBIH.close();DEEN_MARKET.open()});await page.waitForTimeout(1200);await ev(()=>DEEN_MARKET.setTab('tesbih'));
  assert.equal(await ev(()=>document.querySelectorAll('#marketScreen .mk-tes:not(.mk-tesbg)').length),26,'market row');
- assert.equal(await ev(()=>document.querySelectorAll('#marketScreen .mk-tesbg').length),30,'background row');
+ await ev(()=>DEEN_MARKET.setTab('bg'));assert.equal(await ev(()=>document.querySelectorAll('#marketScreen .mk-tesbg').length),30,'background row');await ev(()=>DEEN_MARKET.setTab('tesbih'));
  await ev(()=>document.querySelector('#marketScreen .mk-tes[data-tes="wood"]').click());await page.waitForTimeout(600);
  assert.equal((await ev(()=>DEEN_TESBIH.state())).skin,'wood');assert.ok(await ev(()=>!!document.querySelector('.tes.in')));
  // Custom dhikr.

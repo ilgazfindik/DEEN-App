@@ -27,7 +27,7 @@ const sleep=ms=>new Promise(r=>setTimeout(r,ms));
  for(const tab of ['review','profile','league']){await page.evaluate(tab=>navigate(tab+'Screen'),tab);await capture(tab)}
  // Quran home screen audit: ASCII-only Turkish words must be detected, not just Turkish diacritics.
  // The Quran landing screen is the design-system shell now (the old five-tab hub stays in the DOM, hidden)
- await page.waitForFunction(()=>(document.querySelector('#leagueScreenBody')?.innerText||'').includes('Your Quran journey'),null,{timeout:15000});
+ await page.waitForFunction(()=>(document.querySelector('#leagueScreenBody')?.innerText||'').includes('What shall we do today?'),null,{timeout:15000});
  const hub=await page.evaluate(()=>{
   const root=document.querySelector('#leagueScreenBody');
   const visible=el=>el?.getClientRects().length&&getComputedStyle(el).visibility!=='hidden';
@@ -35,7 +35,7 @@ const sleep=ms=>new Promise(r=>setTimeout(r,ms));
   return {lang:DEEN_APP_LOCALE.get(),nav:[],sections:root.querySelectorAll('[data-qia-section]').length,copy:root.innerText,attrs};
  });
  assert.equal(hub.lang,'en');
- for(const phrase of ['QURAN LEARNING CENTER','Your Quran journey','Learn Arabic','Start Learning Arabic','Learn & Memorize Surahs','Explore Surahs']){
+ for(const phrase of ['QUR’AN AND WORSHIP','What shall we do today?','Learn Arabic','Learn & Memorize Surahs','Wudu','Prayer','Tasbih']){
   assert(hub.copy.includes(phrase),'Quran home missing English phrase: '+phrase);
  }
  const asciiTurkish=/\b(?:Oyna|Ezber|Sureler|Oyunu|Testleri|Ezbere|Kesintisiz|Merkezi|kütüphanesi|görev|ayet|hafıza|zayıf|hazır|İlerleme|kavram|sıralaması|tamamla|suretler|Surah Oyunu)\b/i;
