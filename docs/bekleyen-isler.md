@@ -101,7 +101,7 @@ Açık kalanlar:
 - Zoom düzeltmesi ve gerçek insan fotoğraflı abdest/namaz rehberi (BUILD 9773foto).
 - İstenirse w-n-kiyam eller biraz daha yukarıda yeniden çizdirilebilir.
 
-## Sırada (BUILD 9779hayvan dalda hazır, yayın onayı bekliyor)
+## Sırada (BUILD 9780secim dalda hazır, yayın onayı bekliyor)
 - Kopyalama menüsü kapalı, ebeveyn alanında günlük süre (20/30/45 dk), düğme taraması (`scripts/test-button-sweep.cjs`), Tekrar sayısı, ezberde "Tekrar et" cevabı, pencere dışına dokununca kapanma, halkadan ayrılırken onay, Fransızca aşama satırı.
 - Mağaza görselleri yenilendi (`docs/magaza/<dil>/1-8.jpg`).
 - Diyanet ve muhasebeci yazıları `docs/yazilar.md`; sahibi doldurup gönderecek.
