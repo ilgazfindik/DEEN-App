@@ -132,3 +132,4 @@ Açık kalanlar:
 - Dalda: İngilizcede "Recitation hazır" yerine "Recitation ready".
 - `visual-regression` referans resimleri yenilenecek (33 ekranın 19'u eski tasarıma göre).
 - Hocaya okutulacak 117 metin: https://claude.ai/artifact/Aum1QVP1LiXjys5J8VpLg8 (sahibi paylaşacak).
+- Dalda (BUILD 9840hikaye, yayın onayı bekliyor): şehrin hikâyesi "Kayıp Vakıf Defteri" (`assets/design/city-story.js`): 4 bölüm; konuşma, haritada arama, 4 bulmaca (boru, terazi, ayna, ekmek paylaştırma), taş taş inşa oyunu, toplam 5 ders. Yeni yapılar: su terazisi, yel değirmeni, ışık kulesi, vakıf evi. Test: `scripts/test-city.cjs 6`. Defterin 4 sayfası hoca listesine eklenecek.
