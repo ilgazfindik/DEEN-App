@@ -27,13 +27,13 @@
   const num=v=>Array.isArray(v)&&v.length>=2&&v.slice(0,2).every(n=>Number.isFinite(Number(n))&&Math.abs(n)<60);
   const deco=()=>{const m=M();if(!Array.isArray(m.deco))m.deco=[];return m.deco};
   // Put the plots where the owner wants them; somebody else's city keeps the usual places.
-  function apply(guest){const pos=!guest&&M().pos||{};for(const p of G.PLOTS){const v=pos[p.id],ok=num(v)&&!FIXED.includes(p.id)&&M().b[p.id];p.x=ok?Number(v[0]):p.x0;p.y=ok?Number(v[1]):p.y0}}
+  function apply(){const pos=M().pos||{};for(const p of G.PLOTS){const v=pos[p.id],ok=num(v)&&!FIXED.includes(p.id)&&M().b[p.id];p.x=ok?Number(v[0]):p.x0;p.y=ok?Number(v[1]):p.y0}}
   const size=o=>o.id?G.foot(o.id):(k=>o.r?[k[3],k[2]]:[k[2],k[3]])(kind(o.k));
   const seg=(px,py,a,b)=>{const dx=b[0]-a[0],dy=b[1]-a[1],k=Math.max(0,Math.min(1,((px-a[0])*dx+(py-a[1])*dy)/(dx*dx+dy*dy||1)));return Math.hypot(px-a[0]-dx*k,py-a[1]-dy*k)};
   const over=(x,y,w,d,X,Y,W,D,m=0)=>x<X+W+m&&x+w+m>X&&y<Y+D+m&&y+d+m>Y;
   function why(o,x,y){const [w,d]=size(o),big=!!o.id;if(big){const p=G.PLOTS.find(q=>q.id===o.id);if(x===p.x0&&y===p.y0&&!others(o,x,y,w,d))return'ok'}
    const pts=[];const n=Math.max(1,Math.ceil(w*2)),m=Math.max(1,Math.ceil(d*2));for(let i=0;i<=n;i++)for(let j=0;j<=m;j++)pts.push([x+w*i/n,y+d*j/m]);
-   for(const[a,b]of pts){const [mx,my]=G.P(a,b);if(mx<-1180||mx>1180||my<-90||my>1010)return'edge';if(G.river.some((q,j)=>j&&seg(a,b,G.river[j-1],q)<1.900)||((mx+20)/640)**2+((my-1056)/214)**2<1)return'water';for(const q in G.QUARTERS)if(q!=='ortak'&&!G.open(q)){const Q=G.QUARTERS[q],[cx,cy]=G.P(...(Q.f||Q.c));if(Math.hypot(mx-cx,(my-cy)*1.700)<210)return'closed'}
+   for(const[a,b]of pts){const [mx,my]=G.P(a,b);if(mx<-1180||mx>1180||my<-90||my>1010)return'edge';if(G.river.some((q,j)=>j&&seg(a,b,G.river[j-1],q)<1.900)||((mx+20)/640)**2+((my-1056)/214)**2<1)return'water';for(const q in G.QUARTERS)if(q!=='ortak'&&!G.open(q)){const Q=G.QUARTERS[q],[cx,cy]=G.P(...(Q.f||Q.c));if(Math.hypot(mx-cx,(my-cy)*1.700)<210)return'closed'}if(window.DEEN_CITY_WORLD.taken(a,b,.1))return'edge';
     const gap=big?.75:.55;if(G.EDGE.some(([i,j])=>!(G.NODEQ[i]&&!G.open(G.NODEQ[i]))&&!(G.NODEQ[j]&&!G.open(G.NODEQ[j]))&&seg(a,b,G.N[i],G.N[j])<gap))return'road';if(big&&((mx)/128)**2+((my-580)/68)**2<1)return'road'}
    const [KX,KY]=G.K;if(over(x,y,w,d,KX-.6,KY-.6,11.200,11.200)||over(x,y,w,d,KX-3.800,KY+4.600,3.400,3.400)||over(x,y,w,d,KX+4.400,KY-4.200,3.600,3.600)||over(x,y,w,d,KX+11,KY+.2,3.600,3))return big||over(x,y,w,d,KX+.8,KY+.8,7,7)?'built':'ok2';if(G.open('ortak')&&over(x,y,w,d,-3,15,9.200,9.200))return'built';
    for(const c of story.plan)if(over(x,y,w,d,c.at[0],c.at[1],c.size[0],c.size[1],.2))return'story';if(big)for(const a of story.points)if(a[0]>x-.7&&a[0]<x+w+.7&&a[1]>y-.7&&a[1]<y+d+.7)return'story';
@@ -45,7 +45,7 @@
   const snap=v=>Math.round(v*4)/4;
   function to(tx,ty){const [w,d]=size(pick);if(pick.id){pick.x=snap(tx-w/2);pick.y=snap(ty-d/2)}else{pick.x=snap(tx);pick.y=snap(ty)}msg=''}
   function start(){story.clear?.();on=true;pick=null;msg='';C.layout();C.panel()}
-  function stop(){on=false;pick=null;msg='';drag=null;C.layout();C.panel()}
+  function stop(){C.grown();on=false;pick=null;msg='';drag=null;C.layout();C.panel()}
   function choose(o){if(o.id&&FIXED.includes(o.id)){msg=L().fixed;C.hap('error');C.panel();return}pick=o;msg='';C.hap('select');C.snd('pop');C.layout();C.panel()}
   function commit(){if(!pick||state()!=='ok'){C.hap('error');C.snd('softWrong');return false}const m=M();if(pick.id){m.pos=m.pos&&typeof m.pos==='object'?m.pos:{};const p=G.PLOTS.find(q=>q.id===pick.id);if(pick.x===p.x0&&pick.y===p.y0)delete m.pos[p.id];else m.pos[p.id]=[pick.x,pick.y];apply()}
    else if(pick.i===undefined){if(deco().length>=MAX){msg=L().full;C.panel();return false}if(!C.pay(kind(pick.k)[1])){msg=L().poor;C.hap('error');C.panel();return false}deco().push([pick.k,pick.x,pick.y].concat(pick.r?1:[]))}
