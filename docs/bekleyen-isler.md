@@ -138,6 +138,7 @@ Açık kalanlar:
 ## Sırada (Build 164 sonrası)
 - Yeni oyuncunun ilk 10 dakikasını sadeleştirmek; App Store görsellerini şehir ve hikâye ile yenilemek.
 - Arapça tarama iki parçada yan yana çalışıyor (60 dakika sınırına dayanmıştı).
-- Dalda (BUILD 9880isletme, yayın onayı bekliyor): haritanın son hâli (`assets/design/city-world.js`): dağlar, tarlalar, koyunlar, şehir kapısı, bulut kenarlar, dalgalı körfez, geceleri yanan pencereler, karlı çatılar; 10 kademeli şehir seviyesi (5. ve 10. seviyede sandık); arkadaşın düzenini görmek (`20261225_city_layout.sql`, canlıda). Yazın ağaç çizimi hatası düzeltildi (Build 163-164'te var, haziranda ortaya çıkardı). Test: `scripts/test-city.cjs 10`.
+- Dalda (BUILD 9890bulmaca, yayın onayı bekliyor): haritanın son hâli (`assets/design/city-world.js`): dağlar, tarlalar, koyunlar, şehir kapısı, bulut kenarlar, dalgalı körfez, geceleri yanan pencereler, karlı çatılar; 10 kademeli şehir seviyesi (5. ve 10. seviyede sandık); arkadaşın düzenini görmek (`20261225_city_layout.sql`, canlıda). Yazın ağaç çizimi hatası düzeltildi (Build 163-164'te var, haziranda ortaya çıkardı). Test: `scripts/test-city.cjs 10`.
 - Aynı sürümde: işletmeler (`assets/design/city-biz.js`): fırın, pazar yeri, aktar; akçe (Pırıltı'dan ayrı), itibar, 5 kademe, günde 3 vardiya + her derse 1; parası olmayan komşu, sadaka. Test: `scripts/test-city.cjs 11`.
 - Beğenilirse sıradaki: sahaf, balıkçı, han, usta tutma, değirmen-fırın-han zinciri.
+- Aynı sürümde: Bulmaca Odası (`assets/design/city-puzzle.js`): kelime avı (35 kelime, bitirilen ünitelere göre), çini ustası (20 desen, şehirdeki çini duvarı), sır avı (18 bilmece); her biri 20 kademe, günde bir kez akçe. Test: `scripts/test-city.cjs 12`. Sonra eklenebilir: sıraya diz, mozaik, kervan yolu.

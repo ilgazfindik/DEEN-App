@@ -37,6 +37,7 @@
     const gap=big?.75:.55;if(G.EDGE.some(([i,j])=>!(G.NODEQ[i]&&!G.open(G.NODEQ[i]))&&!(G.NODEQ[j]&&!G.open(G.NODEQ[j]))&&seg(a,b,G.N[i],G.N[j])<gap))return'road';if(big&&((mx)/128)**2+((my-580)/68)**2<1)return'road'}
    const [KX,KY]=G.K;if(over(x,y,w,d,KX-.6,KY-.6,11.200,11.200)||over(x,y,w,d,KX-3.800,KY+4.600,3.400,3.400)||over(x,y,w,d,KX+4.400,KY-4.200,3.600,3.600)||over(x,y,w,d,KX+11,KY+.2,3.600,3))return big||over(x,y,w,d,KX+.8,KY+.8,7,7)?'built':'ok2';if(G.open('ortak')&&over(x,y,w,d,-3,15,9.200,9.200))return'built';
    for(const c of story.plan)if(over(x,y,w,d,c.at[0],c.at[1],c.size[0],c.size[1],.2))return'story';if(big)for(const a of story.points)if(a[0]>x-.7&&a[0]<x+w+.7&&a[1]>y-.7&&a[1]<y+d+.7)return'story';
+   if(M().puz?.c&&over(x,y,w,d,12.200,26.200,3.100,.6))return'built';
    return others(o,x,y,w,d)?'built':'ok'}
   function others(o,x,y,w,d){for(const p of G.PLOTS){if(p.id===o.id||!G.open(p.q))continue;const f=G.foot(p.id);if(over(x,y,w,d,p.x,p.y,f[0],f[1],.1))return true}return deco().some((q,i)=>{if(i===o.i)return false;const s=size({k:q[0],r:q[3]});return over(x,y,w,d,q[1]-s[0]/2,q[2]-s[1]/2,s[0],s[1],.02)})}
   const state=()=>{const r=pick?why(pick,...corner()):'ok';return r==='ok2'?'ok':r};
