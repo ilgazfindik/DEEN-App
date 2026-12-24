@@ -129,9 +129,13 @@ Açık kalanlar:
 - Sonraya kalan: yeni şehirler (Kudüs, Kurtuba, Buhara).
 
 ## Sırada (Build 163 sonrası)
-- Dalda: İngilizcede "Recitation hazır" yerine "Recitation ready".
 - `visual-regression` referans resimleri yenilenecek (33 ekranın 19'u eski tasarıma göre).
 - Hocaya okutulacak 117 metin: https://claude.ai/artifact/Aum1QVP1LiXjys5J8VpLg8 (sahibi paylaşacak).
-- Dalda (BUILD 9861duzen, yayın onayı bekliyor): şehrin hikâyesi "Kayıp Vakıf Defteri" (`assets/design/city-story.js`): 7 bölüm (son 3'ü "Denizcinin Haritası", liman açılınca); konuşma, seçimli konuşma, haritada arama, 7 bulmaca (boru, terazi, ayna, ekmek paylaştırma), taş taş inşa oyunu, toplam 5 ders. Yeni yapılar: su terazisi, yel değirmeni, ışık kulesi, vakıf evi. Test: `scripts/test-city.cjs 6`. Defterin 4 sayfası hoca listesine eklenecek.
+- Build 164 (24 Aralık 2026, BUILD 9861duzen): şehrin hikâyesi "Kayıp Vakıf Defteri" (`assets/design/city-story.js`): 7 bölüm (son 3'ü "Denizcinin Haritası", liman açılınca); konuşma, seçimli konuşma, haritada arama, 7 bulmaca (boru, terazi, ayna, ekmek paylaştırma), taş taş inşa oyunu, toplam 5 ders. Yeni yapılar: su terazisi, yel değirmeni, ışık kulesi, vakıf evi. Test: `scripts/test-city.cjs 6`. Defterin 4 sayfası hoca listesine eklenecek.
 - "Bugün" menüsü (`assets/design/city-more.js`): günün inşaatı (herkese aynı yapı, halka sıralaması; `city_daily_score`, canlıda), fırın dükkânı ve sadaka taşı, yol arkadaşının evi (18 eşya), Ramazan günlüğü (30 gün, 15 kandile bayram sandığı; ilk kullanım Şubat 2027). Test: `scripts/test-city.cjs 7`.
 - Şehri düzenleme (`assets/design/city-edit.js`): yapıları taşıma (iskele, gemi, fener hariç), 13 süs (10-60 Pırıltı, en fazla 60 tane, kaldırınca tam iade). Yol, su, külliye, hikâye yerleri ve kapalı mahalleler boş kalır. Arkadaşın şehrini gezen, yapıları eski yerlerinde görür (sunucuya düzen gönderilmiyor). Test: `scripts/test-city.cjs 9`.
+
+## Sırada (Build 164 sonrası)
+- Şehrini gezen arkadaş, yapıların yeni yerlerini ve süsleri de görsün (`city_publish` düzeni de taşımalı; sahibi onayladı).
+- Yeni oyuncunun ilk 10 dakikasını sadeleştirmek; App Store görsellerini şehir ve hikâye ile yenilemek.
+- Arapça tarama iki parçada yan yana çalışıyor (60 dakika sınırına dayanmıştı).
