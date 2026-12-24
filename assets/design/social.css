@@ -141,3 +141,5 @@
 .soc-bubble.big .soc-say{background:linear-gradient(135deg,#fff3c4,#ffe08a);font-weight:700}
 @keyframes socBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
 @media (prefers-reduced-motion:reduce){.soc-pet,.soc-dq-sun,.soc-res.up{animation:none}.soc-ov,.soc-panel,.soc-bubble{transition:none}}
+
+.soc-btn.soc-all{margin:12px 0 14px}

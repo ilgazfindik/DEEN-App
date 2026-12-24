@@ -115,3 +115,6 @@ Açık kalanlar:
 - Düzeltildi: çocuk (8-12) profilinde cinsel konular sorulmuyor (`deenSensitive`), Günün Soruları'nda hiç yok; tur seviye sorusunu bekliyor; seviye testi doğru üniteyi açıyor; tekrar listesi günde en çok 15; tarih ileri geri alınca hediye tekrar alınmıyor; Ramazan/Bayram tesbihleri mevsiminde açılıyor; dersten önce ezber isteyen yeni bilgi kartla söyleniyor; eşleştirmede çift numarası; yarının altında konfeti, Pırıltı ve görev yok; sayılar yazıyla da kabul; ebeveyn süresi bitince bildirim yok; sure/Arapça dersleri ilk bitirişte göreve sayılıyor; XP yazısı. Test: `scripts/test-play-findings.cjs`.
 - Fâtiha, İhlâs, Kevser, Felak, Nâs: Ilnura'nın yazdığı sade anlatım gösteriliyor, Elmalılı aslı altında duruyor (`0297`, PLAIN). **Bir bilen kişi 25 cümleye bakmalı.**
 - Kalan öneri: 10. günden sonrası için yeni hedefler (sezon 11. günde doluyor, sıradan kıyafetler 7. günde bitiyor, 30. günde ~3.000 Pırıltı birikiyor).
+
+## 10. günden sonrası (dalda hazır, BUILD 9790kulliye, yayın onayı bekliyor)
+- Külliye (`assets/design/kulliye.js`): 16 parça, 60-600 Pırıltı, toplam 4.600; her parçada kısa bilgi. Haftanın hedefleri (4 set dönüşümlü). Sezon 1.800 yerine 4.500 XP, "Hepsini al". Günlük hediye sahip olunan kıyafeti getirmez. Test: `scripts/test-long-goals.cjs`.

@@ -1,0 +1,74 @@
+/* Külliye: the mosque complex built with Sparkles (kulliye.js) */
+.kl{position:absolute;inset:0;z-index:2500;display:flex;flex-direction:column;background:#0b1536;color:#fff;font-family:var(--ds-font,"Nunito",system-ui,sans-serif);opacity:0;transform:translateY(16px);transition:opacity .2s,transform .2s}
+.kl.in{opacity:1;transform:none}
+.kl *{box-sizing:border-box}
+.kl>canvas{position:absolute!important;inset:0;width:100%;height:100%;pointer-events:none;z-index:3}
+.kl-top{position:absolute;inset:0 0 auto;z-index:2;display:flex;align-items:center;gap:10px;padding:calc(env(safe-area-inset-top,0px) + 10px) 14px 26px;background:linear-gradient(rgba(6,12,38,.62),transparent)}
+.kl-top h1{flex:1;margin:0;font-size:20px;font-weight:900;text-shadow:0 1px 6px rgba(0,0,0,.45)}
+.kl-back{width:44px;height:44px;flex:none;display:grid;place-items:center;border:0;border-radius:14px;background:rgba(10,20,60,.55);color:#fff}
+.kl-back svg{width:22px;height:22px}
+.kl[dir=rtl] .kl-back svg{transform:scaleX(-1)}
+.kl-bal{display:flex;align-items:center;gap:6px;height:36px;padding:0 12px;border-radius:18px;background:rgba(10,20,60,.6);border:1px solid rgba(255,215,106,.45);font-size:15px}
+.kl svg.mk-gem,.kl-bal svg,.kl-build span svg,.kl-c small svg{width:16px;height:16px;flex:none}
+.kl-scene{flex:1 1 0;min-height:200px;overflow:hidden}
+.kl-scene>svg{display:block;width:100%;height:100%}
+.kl-p{cursor:pointer}
+.kl-p.ghost{opacity:.26;filter:grayscale(1) brightness(1.5);pointer-events:none;animation:klGhost 2.4s ease-in-out infinite alternate}
+.kl-p.far{opacity:.2}
+.kl-night{filter:brightness(.8) saturate(.9)}.kl-dusk{filter:brightness(.9) saturate(1.05)}
+.kl-p.fresh{transform-box:fill-box;transform-origin:50% 100%;animation:klRise .8s cubic-bezier(.2,1.3,.4,1) both}
+.kl-p.tapped{transform-box:fill-box;transform-origin:50% 100%;animation:klTap .35s ease-out}
+.kl.built .kl-scene>svg{animation:klShake .3s .25s}
+.kl-mahya circle{fill:#ffe28a;filter:drop-shadow(0 0 3px #ffcf5a);animation:klTwinkle 1.8s ease-in-out infinite alternate}
+.kl-tree{transform-origin:0 -40px;animation:klSway 5s ease-in-out infinite alternate}
+.kl-smoke circle{animation:klSmoke 3.4s linear infinite}.kl-smoke circle:nth-child(2){animation-delay:-1.1s}.kl-smoke circle:nth-child(3){animation-delay:-2.2s}
+.kl-water{animation:klTwinkle 2.2s ease-in-out infinite alternate}
+.kl-birds{animation:klFly 9s ease-in-out infinite alternate}
+.kl-cloud ellipse,.kl-cloud circle{animation:klCloud 26s ease-in-out infinite alternate}
+.kl-panel{flex:none;position:relative;margin-top:-18px;padding:14px 14px calc(env(safe-area-inset-bottom,0px) + 14px);border-radius:24px 24px 0 0;background:linear-gradient(180deg,#1c2f6b,#0f1c47);border-top:1px solid rgba(160,185,255,.35);box-shadow:0 -10px 26px rgba(4,8,30,.4)}
+.kl-prog{display:flex;align-items:center;gap:10px;font-size:14px}
+.kl-prog i{flex:1;height:10px;border-radius:5px;background:rgba(8,16,50,.7);overflow:hidden}
+.kl-prog em{display:block;height:100%;border-radius:5px;background:linear-gradient(90deg,#f1b844,#ffe08a)}
+.kl-tip,.kl-info{min-height:62px;margin:10px 0}
+.kl-tip{display:flex;align-items:center;font-size:15px;line-height:1.4;color:#ccd8f8}
+.kl-info{padding:9px 13px;border-radius:14px;background:rgba(150,175,255,.13);border:1px solid rgba(150,175,255,.28)}
+.kl-info b{color:#ffd978;font-size:16px}.kl-info p{margin:2px 0 0;font-size:15px;line-height:1.38;color:#eef2ff}
+.kl-info.new{border-color:#ffd76a;box-shadow:0 0 18px rgba(255,215,106,.3)}
+.kl-next{display:flex;align-items:center;gap:12px;padding:10px;border-radius:18px;background:rgba(8,16,52,.6);border:1.5px solid rgba(255,215,106,.55)}
+.kl-next>div{flex:1;min-width:0}.kl-next small{display:block;font-size:13px;color:#b9c7f0}.kl-next b{font-size:17px;font-weight:900}.kl-next em{display:block;font-style:normal;font-size:13px;color:#ffcf8a;margin-top:1px}
+.kl-next.done small{font-size:14px;line-height:1.35;margin-top:3px}
+.kl-ic{width:58px;height:58px;flex:none;display:grid;place-items:center;border-radius:14px;background:linear-gradient(180deg,#5b8be0,#2b4c9c);overflow:hidden}
+.kl-ic svg{width:50px;height:50px}
+.kl-build,.kl-go{flex:none;min-height:50px;padding:6px 18px;border:0;border-radius:16px;font:900 16px/1.1 var(--ds-font,"Nunito",sans-serif);color:#3a2503;background:linear-gradient(180deg,#ffe9a8,#f0b23c);box-shadow:0 4px 0 #a86f14}
+.kl-build:active,.kl-go:active{transform:translateY(3px);box-shadow:0 1px 0 #a86f14}
+.kl-build span{display:flex;align-items:center;justify-content:center;gap:4px;margin-top:2px;font-size:15px}
+.kl-build span b{font-size:15px}
+.kl-go{background:linear-gradient(180deg,#7ea6ff,#3f66d8);box-shadow:0 4px 0 #20397f;color:#fff}
+.kl-row{display:flex;gap:8px;margin:12px -14px 0;padding:2px 14px 4px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.kl-row::-webkit-scrollbar{display:none}
+.kl-c{flex:none;width:62px;padding:5px 4px;border-radius:14px;border:1.5px solid rgba(140,165,240,.3);background:rgba(8,16,52,.5);color:#c5d1f3}
+.kl-c>span{display:grid;place-items:center;height:40px}.kl-c svg{width:44px;height:38px}
+.kl-c>span i{font:900 20px/1 var(--ds-font,"Nunito",sans-serif);opacity:.4}
+.kl-c small{display:flex;align-items:center;justify-content:center;gap:2px;font-size:13px;font-weight:800}.kl-c small svg{width:12px;height:12px}
+.kl-c.got{background:linear-gradient(180deg,#3d64bd,#213c85)}.kl-c.got small{color:#8ff0c4}
+.kl-c.now{border-color:#ffd76a}.kl-c.now svg{opacity:.75}
+.kl-c.sel{border-color:#fff;box-shadow:0 0 0 2px rgba(255,255,255,.25)}
+html body #marketScreen .mk-kl{position:relative;display:flex;align-items:center;gap:12px;width:100%;padding:8px;border-radius:20px;border:1.5px solid #ffd76a;background:linear-gradient(100deg,#2f5bb8,#1a2f74);box-shadow:0 4px 0 #0e2263;color:#fff;text-align:start}
+html body #marketScreen .mk-kl-art{width:92px;height:74px;flex:none;border-radius:14px;overflow:hidden}
+html body #marketScreen .mk-kl-art svg{width:100%;height:100%;display:block}
+html body #marketScreen .mk-kl-tx{flex:1;min-width:0;display:grid;gap:7px}
+html body #marketScreen .mk-kl-tx b{font:900 18px/1.15 var(--ds-font)}
+html body #marketScreen .mk-kl-tx small{display:flex;align-items:center;flex-wrap:wrap;gap:3px;font-size:14px;color:#dbe5ff}
+html body #marketScreen .mk-kl-tx small svg{width:14px;height:14px}
+html body #marketScreen .mk-kl-n{position:absolute;top:9px;inset-inline-end:12px;font:900 13px/1 var(--ds-font);color:#ffd978}
+@media(max-height:700px){.kl-tip,.kl-info{min-height:0;margin:8px 0}.kl-c>span{height:32px}.kl-c svg{height:30px}.kl-ic{width:48px;height:48px}}
+@keyframes klGhost{to{opacity:.42}}
+@keyframes klRise{0%{transform:translateY(-70px) scale(.9);opacity:0}60%{opacity:1}100%{transform:none}}
+@keyframes klTap{40%{transform:scale(1.05)}}
+@keyframes klShake{25%{transform:translateY(3px)}75%{transform:translateY(-2px)}}
+@keyframes klTwinkle{from{opacity:.55}to{opacity:1}}
+@keyframes klSway{from{transform:rotate(-1.2deg)}to{transform:rotate(1.4deg)}}
+@keyframes klSmoke{0%{transform:translate(0,6px) scale(.5);opacity:0}25%{opacity:.6}100%{transform:translate(7px,-30px) scale(1.7);opacity:0}}
+@keyframes klFly{from{transform:translate(-8px,6px)}to{transform:translate(14px,-8px)}}
+@keyframes klCloud{to{transform:translateX(26px)}}
+@media(prefers-reduced-motion:reduce){.kl,.kl *{animation:none!important;transition:none!important}}

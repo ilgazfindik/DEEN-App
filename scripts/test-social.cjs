@@ -49,7 +49,7 @@ const server=http.createServer((req,res)=>{let p=path.join(root,decodeURICompone
  // Season: reaching a step lets the player claim its reward once.
  await ev(()=>{state.xp+=130});const s=await ev(()=>DEEN_SOCIAL.season());assert.ok(s.step>=2,'season step reached');
  const c0=await ev(()=>state.currency);await ev(()=>DEEN_SOCIAL.openSeason());await page.waitForSelector('[data-soc="claim"]');
- await page.locator('[data-soc="claim"]').first().click();await page.waitForTimeout(300);
+ await page.locator('[data-soc="claim"][data-n="1"]').click();await page.waitForTimeout(300);
  assert.equal(await ev(()=>state.currency),c0+5,'step 1 gives 5 Sparkles');
  assert.deepEqual((await ev(()=>DEEN_SOCIAL.season())).claimed,[1]);
  await ev(()=>DEEN_SOCIAL.close());await page.waitForTimeout(300);
