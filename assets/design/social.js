@@ -371,7 +371,7 @@
   const t=T(),halkaTab=lgTab==='halka',r=((halkaTab?hboard:board)?.rows||[]).find(x=>x.pid===pid);if(!r)return paintLeague();
   const b=(a,l,c)=>'<button type="button" class="soc-btn'+(c?' '+c:' alt')+'" data-soc="'+a+'" data-p="'+esc(pid)+'">'+esc(l)+'</button>';
   body('<div class="soc-lg-in"><img class="soc-who" src="'+avatar(ANIMAL.tr[r.companion]?r.companion:'owl')+'" alt=""><h2>'+esc(r.hidden?t.anon:r.nickname)+'</h2>'+
-   (r.hidden?b('unhide',t.show):b('report',t.rep)+b('hide',t.hide))+(halkaTab&&hboard?.halka?.owner?b('kick',t.kick):'')+
+   (halkaTab&&!r.hidden&&window.DEEN_CITY?.visit?b('visit',window.DEEN_CITY.visitText(),'go'):'')+(r.hidden?b('unhide',t.show):b('report',t.rep)+b('hide',t.hide))+(halkaTab&&hboard?.halka?.owner?b('kick',t.kick):'')+
    '<button type="button" class="soc-link" data-soc="tab" data-t="'+lgTab+'">'+esc(t.back)+'</button></div>');
  }
  async function person(fn,args,thanks){
@@ -455,6 +455,7 @@
   else if(a==='hknew')halka('halka_create',{p_name:document.getElementById('socHkName')?.value||''});
   else if(a==='hkjoin')halka('halka_join',{p_code:document.getElementById('socHkCode')?.value||''});
   else if(a==='who')paintWho(b.dataset.p);
+  else if(a==='visit'){const id=b.dataset.p;b.disabled=true;window.DEEN_CITY.visit(id).then(ok=>{if(ok)closeOv();else b.disabled=false})}
   else if(a==='report')person('league_report',{p_pid:b.dataset.p},true);
   else if(a==='hide')person('league_hide',{p_pid:b.dataset.p,p_on:true});
   else if(a==='unhide')person('league_hide',{p_pid:b.dataset.p,p_on:false});
@@ -478,6 +479,6 @@
   document.addEventListener('visibilitychange',()=>{if(!document.hidden){tick();sync()}})};
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start,{once:true});else start();
 
- window.DEEN_SOCIAL=Object.freeze({version:'social-v1',openDaily,openLeague,openSeason,todays:()=>todays(),extra:()=>todays(61),season,stageInfo,sync,shareText:()=>{const s=dqToday();return s?shareText(s):''},
+ window.DEEN_SOCIAL=Object.freeze({version:'social-v1',openDaily,openLeague,openSeason,todays:()=>todays(),extra:()=>todays(61),rpc:async(fn,args)=>{if(webDev()||!navigator.onLine)return null;const c=await signedIn();if(!c)return null;try{const{data,error}=await c.rpc(fn,args||{});return error?null:data??true}catch(_){return null}},season,stageInfo,sync,shareText:()=>{const s=dqToday();return s?shareText(s):''},
   bubble,startQuest,questProgress,refresh:renderRow,close:closeOv,_setBoards:(a,b)=>{board=a;hboard=b},_paintLeague:paintLeague});
 })();

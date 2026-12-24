@@ -38,3 +38,8 @@ html body #cityCard{margin:14px 0 0}
 .cty-o.ok{background:#1f7a55;border-color:#7fe9bb}.cty-o.no{background:#7a2f45;border-color:#ff8a97}
 .cty-ask p{margin:4px 2px 0;font-size:16px;font-weight:800;color:#ffe7a8}.cty-take{width:100%;max-width:none;margin-top:12px}
 .cty-tip b{color:#ffe7a8}
+
+.cty-give{display:grid;gap:8px;flex:none}.cty-give .cty-build{min-height:40px;max-width:none;padding:4px 14px}.cty-give .cty-build span{margin:0}.cty-build:disabled{filter:grayscale(.8);opacity:.6}
+.cty-bar{display:block;height:8px;margin-top:8px;border-radius:4px;background:rgba(6,14,50,.7);overflow:hidden}.cty-bar em{display:block;height:100%;background:linear-gradient(90deg,#4fb0a5,#a8e2d6)}
+.cty-ok{flex:none;max-width:34%;font-style:normal;font-weight:900;font-size:15px;color:#a8e2d6;text-align:center}
+.cty-bal[hidden]{display:none}
