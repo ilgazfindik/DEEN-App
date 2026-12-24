@@ -108,3 +108,5 @@ dialog.bd-up::backdrop{background:#0b1430}
 @media (max-height:660px){.bd-in{gap:10px}.bd-stage{zoom:.8}}
 @media (prefers-reduced-motion:reduce){.bd-rays::before,.bd-glow,.bd-star{animation:none}.bd-star{opacity:.8}.bd-up :is(.bd-art,.bd-why,.bd-sp,.bd-set,.bd-go){animation:none!important;opacity:1;transform:none}.bd-up .bd-rib{animation:none!important;opacity:1;transform:translateX(-50%)}}
 .v5-reduce :is(.bd-glow,.bd-star),.v5-reduce .bd-rays::before{animation:none}.v5-reduce .bd-star{opacity:.8}.v5-reduce .bd-up :is(.bd-art,.bd-why,.bd-sp,.bd-set,.bd-go){animation:none!important;opacity:1;transform:none}.v5-reduce .bd-up .bd-rib{animation:none!important;opacity:1;transform:translateX(-50%)}
+
+.bd-why.bd-fire i{background:none;font-size:20px}

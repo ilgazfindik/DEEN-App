@@ -127,6 +127,8 @@
  const BADGES=['first','streak7','lessons25','master','final','xp1000','perfect10','reviews10','lessons50','xp5000'];
  const BT={tr:{k:'YENİ ROZET',got:(n,m)=>n+' / '+m+' rozet sende',go:'Devam et'},en:{k:'NEW BADGE',got:(n,m)=>n+' of '+m+' badges earned',go:'Continue'},
   de:{k:'NEUES ABZEICHEN',got:(n,m)=>n+' von '+m+' Abzeichen',go:'Weiter'},fr:{k:'NOUVEAU BADGE',got:(n,m)=>n+' badges sur '+m,go:'Continuer'},ar:{k:'شارة جديدة',got:(n,m)=>'لديك '+n+' من '+m+' شارات',go:'متابعة'}};
+ // The first lesson earns a badge and starts the streak: one screen says both (motion.js then keeps its own back).
+ const SB={tr:'Serin de başladı! Yarın da gel.',en:'Your streak has started too! Come back tomorrow.',de:'Deine Serie hat auch begonnen! Komm morgen wieder.',fr:'Ta série commence aussi ! Reviens demain.',ar:'وبدأت سلسلتك أيضًا! عد غدًا.'};
  const badgeAt=id=>{const i=BADGES.indexOf(id);return 'background-position:'+(i%5)*25+'% '+(i>4?100:0)+'%'};
  function showBadge(e,done){
   const L=BT[lang()]||BT.tr,id=String(e.id||''),name=String(e.name||e.title||'').replace(/^Yeni rozet · /,''),why=String(e.detail||'').replace(/ · \+\d+ Pırıltı$/,''),sp=Number(e.amount)||0;
@@ -135,6 +137,7 @@
   d.innerHTML='<span class="bd-rays" aria-hidden="true"></span><div class="bd-in" tabindex="-1"><span class="bd-k">'+esc(L.k)+'</span>'+
    '<div class="bd-stage"><span class="bd-glow"></span>'+[0,1,2,3,4,5].map(i=>'<i class="bd-star s'+i+'"></i>').join('')+'<span class="bd-art" style="'+badgeAt(id)+'"></span><span class="bd-rib"><b id="bdName">'+esc(name)+'</b></span></div>'+
    '<p class="bd-why" id="bdWhy"><i aria-hidden="true">✓</i><span>'+esc(why)+'</span></p>'+
+   (id==='first'?'<p class="bd-why bd-fire"><i aria-hidden="true">🔥</i><span>'+esc(SB[lang()]||SB.tr)+'</span></p>':'')+
    (sp?'<span class="bd-sp">'+artOf({k:'sp',n:sp})+'<b>'+esc(label({k:'sp',n:sp}))+'</b></span>':'')+
    '<div class="bd-set"><small>'+esc(L.got(n,BADGES.length))+'</small><div aria-hidden="true">'+BADGES.map(b=>'<i class="'+(have.has(b)?'on':'')+(b===id?' now':'')+'" style="'+badgeAt(b)+'"></i>').join('')+'</div></div>'+
    '<button type="button" class="bd-go">'+esc(L.go)+'</button></div>';

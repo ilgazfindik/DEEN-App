@@ -472,6 +472,8 @@
  function streakMoment(from,to,variant='up'){
   // Never over a lesson: a lesson that starts while the moment is on its way keeps it for the next visit home.
   if(document.getElementById('lesson')?.classList.contains('active')){streakShownFor=null;return}
+  // The screen of the first badge has already said that the streak began.
+  if(variant==='up'&&to===1&&from===0){const a=appState();if((a.achievements||[]).includes('first')&&(Number(a.marketMeta?.lessonsDone)||0)===1&&(a.history||[]).length<=1)return}
   // One full-screen moment at a time: wait for an open badge or level screen (level.js waits for this one).
   if(document.querySelector('.bd-up,.lv-up')){setTimeout(()=>streakMoment(from,to,variant),250);return}
   const code=uiLang(),say=STREAK_SAY[code],more=STREAK_MORE[code],meta=appState().streakMeta||{},week=meta.weeklyActivity||{};

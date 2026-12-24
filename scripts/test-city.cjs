@@ -38,7 +38,7 @@ const OUT=process.env.SHOTS,ONLY=process.argv[2]; // node test-city.cjs 1|2|3|4|
   const ms=await ev(()=>new Promise(ok=>{const o=CanvasRenderingContext2D.prototype.clearRect;let n=0,t0=performance.now();CanvasRenderingContext2D.prototype.clearRect=function(...a){n++;return o.apply(this,a)};setTimeout(()=>{CanvasRenderingContext2D.prototype.clearRect=o;ok(Math.round(n/((performance.now()-t0)/1000)))},2000)}));console.log('  frames a second (software drawing):',ms);assert.ok(ms>=6);
   assert.deepEqual(errors,[]);await ctx.close()}
  // 3. The hidden chest once a day whatever the clock says; the shared mosque; a friend's city is only to look at.
- if(!ONLY||ONLY==='3'){const{ctx,page,errors,ev,shot}=await open(Object.assign({},base,{placementAsked:true,currency:100,marketMeta:{city:{b:{},hi:1}}}),{},'2027-03-01T10:00:00');const w=t=>page.waitForTimeout(t);
+ if(!ONLY||ONLY==='3'){const{ctx,page,errors,ev,shot}=await open(Object.assign({},base,{placementAsked:true,currency:100,marketMeta:{city:{b:{ev:1},hi:1}}}),{},'2027-03-01T10:00:00');const w=t=>page.waitForTimeout(t);
   assert.equal(await ev(()=>new Set(DEEN_CITY.plots.map(p=>p.id)).size),30);
   const at=async t=>{await page.clock.setSystemTime(new Date(t));return ev(()=>{DEEN_CITY.close();DEEN_CITY.open({units:9,mosque:null,fest:''});return[DEEN_CITY.taken(),!!DEEN_CITY.spot()]})};
   assert.deepEqual(await at('2027-03-01T10:00:00'),[false,true]);await ev(()=>DEEN_CITY.ask());await page.waitForSelector('.cty-o');await page.locator('.cty-o').first().dispatchEvent('click');await page.waitForSelector('.cty-take');const c0=await ev(()=>state.currency);await page.locator('.cty-take').dispatchEvent('click');await w(300);const g=await ev(()=>state.currency)-c0;assert.ok(g===10||g===4,'paid '+g);

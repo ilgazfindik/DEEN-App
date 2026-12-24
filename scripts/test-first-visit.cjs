@@ -19,7 +19,17 @@ const there=pg=>pg.evaluate(()=>Object.fromEntries(['socRow','cityCard','dsSaveC
  async 2(){// after the first lesson: the invitation, then the city; no account card yet
   const a=await open(base,b,st({xp:45,history:[{id:'U01-M01',at:Date.now()}],marketMeta:{lessonsDone:1}}));await a.pg.waitForSelector('.cty-inv',{timeout:15000});
   const t=await there(a.pg);assert(t.cityCard&&!t.dsSaveCard&&!t.socRow,'city only '+JSON.stringify(t));
-  await a.pg.click('.cty-inv [data-i="1"]');await a.pg.waitForSelector('.cty',{timeout:8000});assert.strictEqual(await a.pg.locator('.cty-inv').count(),0);assert.deepStrictEqual(a.errs,[]);await a.ctx.close()},
+  await a.pg.click('.cty-inv [data-i="1"]');await a.pg.waitForSelector('.cty',{timeout:8000});assert.strictEqual(await a.pg.locator('.cty-inv').count(),0);
+  // the welcome, the gift, and then a way back to the lessons
+  await a.pg.waitForFunction(()=>DEEN_CITY.ready());for(let i=0;i<3;i++){await a.pg.waitForSelector('[data-c="hi"]');await a.pg.locator('[data-c="hi"]').dispatchEvent('click');await a.pg.waitForTimeout(500)}
+  await a.pg.locator('.cty-card [data-c="build"]').dispatchEvent('click');await a.pg.waitForTimeout(3200);assert(/Evimiz hazır/.test(await a.pg.textContent('.cty-card')),'what comes next');
+  await a.pg.locator('.cty-card [data-c="lesson"]').dispatchEvent('click');await a.pg.waitForTimeout(500);assert.strictEqual(await a.pg.locator('.cty').count(),0,'back to the lessons');
+  // one screen for the first badge and the first day of the streak
+  await a.pg.evaluate(()=>DEEN_LEVEL.showBadge({id:'first',name:'İlk Adım',detail:'x'}));assert(/Serin de başladı/.test(await a.pg.textContent('.bd-up')));assert.deepStrictEqual(a.errs,[]);await a.ctx.close()},
+ async 4(){// every language starts and asks the same easy first question
+  for(const [l,q] of [['en','What is the Quran for Muslims?'],['de','Was ist der Koran'],['fr','le Coran pour les musulmans'],['ar','ما القرآن']]){const ctx=await b.newContext({serviceWorkers:'block',viewport:{width:390,height:844}});await ctx.route(u=>!String(u).startsWith(base),r=>r.abort());
+   await ctx.addInitScript(([l,s])=>{localStorage.setItem('deen_app_language_v1',l);localStorage.setItem('deen_v4_1_state',s)},[l,st({})]);const pg=await ctx.newPage();await pg.goto(base);await pg.waitForSelector('#v5Return .v680-nba',{timeout:60000});await pg.waitForFunction(()=>!document.getElementById('deenPreparation'),null,{timeout:30000});await pg.waitForTimeout(1500);
+   await pg.evaluate(()=>[...document.querySelectorAll('#v5Return button')].find(x=>x.getClientRects().length).click());await pg.waitForFunction(q=>document.getElementById('lesson').innerText.includes(q),q,{timeout:12000});await ctx.close()}},
  async 3(){// two lessons: questions of the day; an experienced player has everything and is not invited again
   let a=await open(base,b,st({xp:90,history:[{id:'U01-M01',at:Date.now()}],marketMeta:{lessonsDone:2,city:{hi:1,b:{ev:1}}}}));
   assert.deepStrictEqual(await a.pg.evaluate(()=>[...document.querySelectorAll('#socRow [data-soc]')].map(x=>x.dataset.soc)),['daily'],'questions of the day only');await a.ctx.close();

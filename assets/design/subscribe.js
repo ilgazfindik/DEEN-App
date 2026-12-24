@@ -104,7 +104,9 @@
     st.energy=e0;st.lastEnergyAt=t0;
     if(started){const n=freeUsed()+1;try{localStorage.setItem(FREEKEY,JSON.stringify({day:today(),n}))}catch(_){}
      try{saveState()}catch(_){}try{updateUI()}catch(_){}
-     const left=FREE_PER_DAY-n;setTimeout(()=>toastMsg(left>0?S().free(left):S().freeLast),400)}
+     // Not in the very first lesson: nobody has met energy yet.
+     let first=false;try{first=!(st.history||[]).length&&!(Number(st.marketMeta?.lessonsDone)||0)}catch(_){}
+     const left=FREE_PER_DAY-n;if(!first)setTimeout(()=>toastMsg(left>0?S().free(left):S().freeLast),400)}
     else{try{saveState()}catch(_){}}
    }
   };
