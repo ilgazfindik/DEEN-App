@@ -124,7 +124,7 @@
     },
     "DEEN-U14-S01-004": {
       "source": {
-        "question_tr": "Temel kavram: mazerette secde konusunda doğru ifade hangisidir?",
+        "question_tr": "Temel kavram: Secde yapamayacak kadar hasta olan kişi için hangi kolaylık vardır?",
         "explanation_tr": "Din İşleri Yüksek Kurulu hastalık ve özür hâlinde rükünlerin güce göre yerine getirilmesini açıklar.",
         "activity_type": "multiple_choice",
         "options_tr": [
@@ -139,7 +139,7 @@
         "correct_order": null
       },
       "display": {
-        "question_tr": "Notion fondamentale : que peut faire une personne qui ne peut pas se prosterner ?",
+        "question_tr": "Notion fondamentale : quelle facilité existe pour une personne trop malade pour se prosterner ?",
         "explanation_tr": "Le Haut Conseil des affaires religieuses explique que, face à la maladie ou au handicap, les gestes de la prière sont adaptés aux capacités de la personne.",
         "activity_type": "multiple_choice",
         "options_tr": [
@@ -338,10 +338,10 @@
         "explanation_tr": "Kur'an ve sünnette rükû namazın temel rükünlerinden biri olarak yer alır.",
         "activity_type": "fill_blank",
         "options_tr": [
-          "iftitah",
-          "ayakta",
+          "oturma",
+          "ayakta durma",
           "eğilme",
-          "okumayı"
+          "yere kapanma"
         ],
         "correct_answer": "eğilme",
         "pairs": null,
@@ -353,10 +353,10 @@
         "explanation_tr": "Selon le Coran et la Sunna, l’inclinaison (rukûʿ) fait partie des principaux piliers de la prière.",
         "activity_type": "fill_blank",
         "options_tr": [
-          "d’ouverture",
+          "de la position assise",
           "de la station debout",
           "d’inclinaison",
-          "de récitation"
+          "de prosternation"
         ],
         "correct_answer": "d’inclinaison",
         "pairs": null,
@@ -375,10 +375,10 @@
         "explanation_tr": "Namaz rükünleri bilinçli ölçülü ve sükûnetle yerine getirilir.",
         "activity_type": "fill_blank",
         "options_tr": [
-          "iftitah",
-          "ayakta",
+          "telaşla",
+          "dikkatsizce",
           "sükûnetle",
-          "okumayı"
+          "gelişigüzel"
         ],
         "correct_answer": "sükûnetle",
         "pairs": null,
@@ -390,10 +390,10 @@
         "explanation_tr": "Les piliers de la prière doivent être accomplis de façon consciente, équilibrée et calme.",
         "activity_type": "fill_blank",
         "options_tr": [
-          "d’ouverture",
-          "debout",
+          "avec agitation",
+          "distraitement",
           "calmement",
-          "récitation"
+          "n’importe comment"
         ],
         "correct_answer": "calmement",
         "pairs": null,
@@ -412,10 +412,10 @@
         "explanation_tr": "Din İşleri Yüksek Kurulu iftitah tekbirini namazın rükünleri arasında zikreder.",
         "activity_type": "fill_blank",
         "options_tr": [
-          "ayakta",
-          "okumayı",
+          "teşrik",
+          "kunut",
           "iftitah",
-          "eğilme"
+          "bayram"
         ],
         "correct_answer": "iftitah",
         "pairs": null,
@@ -427,10 +427,10 @@
         "explanation_tr": "Le Haut Conseil des affaires religieuses classe le takbîr d’ouverture parmi les piliers de la prière.",
         "activity_type": "fill_blank",
         "options_tr": [
-          "debout",
-          "récitation",
+          "du tachrîq",
+          "du qunût",
           "d’ouverture",
-          "inclinaison"
+          "de la fête (ʿîd)"
         ],
         "correct_answer": "d’ouverture",
         "pairs": null,
@@ -449,10 +449,10 @@
         "explanation_tr": "Rekât namazın tekrarlanan temel bölümünü ifade eder.",
         "activity_type": "missing_item",
         "options_tr": [
-          "iftitah",
-          "ayakta",
+          "ezan",
+          "hutbe",
           "rekât",
-          "okumayı"
+          "kamet"
         ],
         "correct_answer": "rekât",
         "pairs": null,
@@ -460,14 +460,14 @@
         "correct_order": null
       },
       "display": {
-        "question_tr": "Choisis la notion manquante : la séquence principale et répétée de la prière s’appelle une ___.",
+        "question_tr": "Choisis la notion manquante : la séquence principale et répétée de la prière s’appelle « ___ ».",
         "explanation_tr": "Une rakʿa est la séquence principale qui se répète pendant la prière.",
         "activity_type": "missing_item",
         "options_tr": [
-          "d’ouverture",
-          "debout",
+          "adhân",
+          "khutba",
           "rakʿa",
-          "récitation"
+          "iqâma"
         ],
         "correct_answer": "rakʿa",
         "pairs": null,
@@ -486,10 +486,10 @@
         "explanation_tr": "Din İşleri Yüksek Kurulu hastalık ve özür hâlinde rükünlerin güce göre yerine getirilmesini açıklar.",
         "activity_type": "missing_item",
         "options_tr": [
-          "iftitah",
-          "ayakta",
+          "kamet",
+          "hutbe",
           "îmâ",
-          "okumayı"
+          "ezan"
         ],
         "correct_answer": "îmâ",
         "pairs": null,
@@ -501,10 +501,10 @@
         "explanation_tr": "Le Haut Conseil des affaires religieuses explique que, face à la maladie ou au handicap, les gestes de la prière sont adaptés aux capacités de la personne.",
         "activity_type": "missing_item",
         "options_tr": [
-          "d’ouverture",
-          "debout",
+          "appels (iqâma)",
+          "sermons (khutba)",
           "gestes",
-          "récitation"
+          "appels (adhân)"
         ],
         "correct_answer": "gestes",
         "pairs": null,

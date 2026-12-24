@@ -86,11 +86,11 @@
           },
           {
             "left": "Örtünme",
-            "right": "Namazda örtülmesi gereken yerlerin örtülmesi temel şarttır; ayrıntılar mezheplere göre ele alınabilir"
+            "right": "Namazda örtülmesi gereken yerleri kapatmak"
           },
           {
             "left": "Teyemmümle hazırlık",
-            "right": "Şartları varsa teyemmümle"
+            "right": "Su yoksa veya kullanılamıyorsa temiz toprakla yapılan hükmî temizlik"
           },
           {
             "left": "Beş vakit",
@@ -113,11 +113,11 @@
           },
           {
             "left": "La couverture du corps",
-            "right": "Couvrir les parties du corps requises est une condition fondamentale de la prière ; les détails se précisent selon les écoles juridiques"
+            "right": "Couvrir les parties du corps qui doivent l’être pendant la prière"
           },
           {
             "left": "La préparation par le tayammum",
-            "right": "Par le tayammum, lorsque ses conditions sont réunies"
+            "right": "Purification rituelle avec de la terre propre quand l’eau manque ou ne peut pas être utilisée"
           },
           {
             "left": "Les cinq prières quotidiennes",
@@ -497,14 +497,14 @@
     },
     "DEEN-U13-S03-010": {
       "source": {
-        "question_tr": "Eşleştirme: boşluğu tamamla: Namazda ___ yönüne dönülür.",
+        "question_tr": "Boşluğu tamamla: Namazda ___ yönüne dönülür.",
         "explanation_tr": "Namazda kıble Mekke'deki Kâbe yönüdür.",
         "activity_type": "fill_blank",
         "options_tr": [
-          "vakti",
-          "beş",
+          "Medine",
+          "Kudüs",
           "Kâbe",
-          "iki"
+          "Arafat"
         ],
         "correct_answer": "Kâbe",
         "pairs": null,
@@ -512,14 +512,14 @@
         "correct_order": null
       },
       "display": {
-        "question_tr": "Association : complète : pendant la prière, on se tourne vers ___.",
+        "question_tr": "Complète : pendant la prière, on se tourne vers ___.",
         "explanation_tr": "La prière s’accomplit en direction de la Kaaba, à La Mecque.",
         "activity_type": "fill_blank",
         "options_tr": [
-          "horaire",
-          "cinq",
+          "Médine",
+          "Jérusalem",
           "la Kaaba",
-          "deux"
+          "Arafat"
         ],
         "correct_answer": "la Kaaba",
         "pairs": null,
@@ -538,10 +538,10 @@
         "explanation_tr": "Kur'an 5:6 ve Diyanet açıklamaları su bulunmadığında veya kullanılamadığında teyemmüm ruhsatını bildirir.",
         "activity_type": "missing_item",
         "options_tr": [
-          "vakti",
-          "beş",
+          "itikâf",
+          "tavaf",
           "teyemmüm",
-          "iki"
+          "hutbe"
         ],
         "correct_answer": "teyemmüm",
         "pairs": null,
@@ -553,10 +553,10 @@
         "explanation_tr": "Le Coran (5:6) et les explications de Diyanet autorisent le tayammum lorsque l’eau manque ou ne peut pas être utilisée.",
         "activity_type": "missing_item",
         "options_tr": [
-          "horaire",
-          "cinq",
+          "la retraite spirituelle (i‘tikaf)",
+          "le tawaf",
           "le tayammum",
-          "deux"
+          "le sermon (khutba)"
         ],
         "correct_answer": "le tayammum",
         "pairs": null,

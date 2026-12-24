@@ -13,7 +13,7 @@
   "translations": {
     "DEEN-U14-S07-001": {
       "source": {
-        "question_tr": "Challenge: namazın uygulama biçiminde Hz. Peygamber'in sünneti neden önemlidir?",
+        "question_tr": "Namazın uygulama biçiminde Hz. Peygamber'in sünneti neden önemlidir?",
         "explanation_tr": "Din İşleri Yüksek Kurulu namazın ayrıntılarının Hz. Peygamber'in uygulamasıyla belirlendiğini açıklar.",
         "activity_type": "multiple_choice",
         "options_tr": [
@@ -28,7 +28,7 @@
         "correct_order": null
       },
       "display": {
-        "question_tr": "Défi : pourquoi la Sunna du Prophète est-elle importante pour la pratique de la prière ?",
+        "question_tr": "Pourquoi la Sunna du Prophète est-elle importante pour la pratique de la prière ?",
         "explanation_tr": "Le Haut Conseil des affaires religieuses rappelle que les modalités détaillées de la prière sont transmises par la pratique du Prophète.",
         "activity_type": "multiple_choice",
         "options_tr": [
@@ -87,14 +87,14 @@
     },
     "DEEN-U14-S07-003": {
       "source": {
-        "question_tr": "Son oturuş hakkında aşağıdaki ifadelerden hangisi doğrudur?",
+        "question_tr": "Son oturuş nedir?",
         "explanation_tr": "Diyanet'in namaz rükünleri açıklamasında son oturuş namazın rükünleri arasında sayılır.",
         "activity_type": "multiple_choice",
         "options_tr": [
-          "İmsak",
-          "Teyemmüm",
+          "İki secde arasında yapılan kısa oturuş",
+          "Rükûdan sonra yapılan kısa duruş",
           "Namazın sonunda yapılan ve ka'de-i ahire denen oturuş",
-          "İftitah"
+          "Dört rekâtlı namazda ikinci rekâttan sonra yapılan oturuş"
         ],
         "correct_answer": "Namazın sonunda yapılan ve ka'de-i ahire denen oturuş",
         "pairs": null,
@@ -102,14 +102,14 @@
         "correct_order": null
       },
       "display": {
-        "question_tr": "Quelle affirmation sur la dernière position assise est correcte ?",
+        "question_tr": "Qu’est-ce que la dernière position assise ?",
         "explanation_tr": "L’explication des piliers de la prière par Diyanet inclut la dernière position assise.",
         "activity_type": "multiple_choice",
         "options_tr": [
-          "Le début du jeûne",
-          "Le tayammum (ablutions sèches)",
+          "La courte position assise entre les deux prosternations",
+          "La courte station debout après l’inclinaison",
           "La position assise à la fin de la prière, appelée qaʿda akhîra",
-          "L’ouverture"
+          "La position assise après la deuxième rakʿa d’une prière de quatre rakʿât"
         ],
         "correct_answer": "La position assise à la fin de la prière, appelée qaʿda akhîra",
         "pairs": null,
@@ -124,7 +124,7 @@
     },
     "DEEN-U14-S07-004": {
       "source": {
-        "question_tr": "Challenge: mazerette kıyam hakkında aşağıdaki ifadelerden hangisi doğrudur?",
+        "question_tr": "Ayakta duramayacak kadar hasta olan kişi için hangisi doğrudur?",
         "explanation_tr": "Hz. Peygamber'in hasta kişiye yönelik öğretisinde gücü yetmeyenin oturarak namaz kılabileceği bildirilir.",
         "activity_type": "multiple_choice",
         "options_tr": [
@@ -139,7 +139,7 @@
         "correct_order": null
       },
       "display": {
-        "question_tr": "Défi : quelle affirmation s’applique à une personne incapable de rester debout ?",
+        "question_tr": "Qu’est-ce qui est prévu pour une personne trop malade pour rester debout ?",
         "explanation_tr": "Selon l’enseignement prophétique relatif à la maladie, une personne incapable de rester debout peut prier assise.",
         "activity_type": "multiple_choice",
         "options_tr": [
@@ -198,7 +198,7 @@
     },
     "DEEN-U14-S07-006": {
       "source": {
-        "question_tr": "Namazın öğrenilmesi konusunda aşağıdaki ifadelerden hangisi ortak temeli doğru yansıtır?",
+        "question_tr": "Hz. Peygamber'in sünnetinin namazı öğrenmedeki yeri hakkında hangisi doğrudur?",
         "explanation_tr": "Din İşleri Yüksek Kurulu namazın ayrıntılarının Hz. Peygamber'in uygulamasıyla belirlendiğini açıklar.",
         "activity_type": "scenario",
         "options_tr": [
@@ -213,7 +213,7 @@
         "correct_order": null
       },
       "display": {
-        "question_tr": "Quelle affirmation reflète correctement l’apprentissage de la prière ?",
+        "question_tr": "Quelle affirmation est correcte sur la place de la Sunna du Prophète dans l’apprentissage de la prière ?",
         "explanation_tr": "Le Haut Conseil des affaires religieuses rappelle que les modalités détaillées de la prière sont transmises par la pratique du Prophète.",
         "activity_type": "scenario",
         "options_tr": [
@@ -276,10 +276,10 @@
         "explanation_tr": "Diyanet'in namaz rükünleri açıklamasında son oturuş namazın rükünleri arasında sayılır.",
         "activity_type": "error_spotting",
         "options_tr": [
-          "İmsak",
-          "Teyemmüm",
+          "İki secde arasında yapılan kısa oturuş",
+          "Rükûdan sonra yapılan kısa duruş",
           "Namazın sonunda yapılan ve ka'de-i ahire denen oturuş",
-          "İftitah"
+          "Dört rekâtlı namazda ikinci rekâttan sonra yapılan oturuş"
         ],
         "correct_answer": "Namazın sonunda yapılan ve ka'de-i ahire denen oturuş",
         "pairs": null,
@@ -291,10 +291,10 @@
         "explanation_tr": "L’explication des piliers de la prière par Diyanet inclut la dernière position assise.",
         "activity_type": "error_spotting",
         "options_tr": [
-          "Le début du jeûne",
-          "Le tayammum (ablutions sèches)",
+          "La courte position assise entre les deux prosternations",
+          "La courte station debout après l’inclinaison",
           "La position assise à la fin de la prière, appelée qaʿda akhîra",
-          "L’ouverture"
+          "La position assise après la deuxième rakʿa d’une prière de quatre rakʿât"
         ],
         "correct_answer": "La position assise à la fin de la prière, appelée qaʿda akhîra",
         "pairs": null,

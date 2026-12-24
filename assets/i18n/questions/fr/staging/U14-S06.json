@@ -87,14 +87,14 @@
     },
     "DEEN-U14-S06-003": {
       "source": {
-        "question_tr": "Hızlı tekrar: Son oturuş konusunda doğru ifade hangisidir?",
+        "question_tr": "Hızlı tekrar: Son oturuş nedir?",
         "explanation_tr": "Diyanet'in namaz rükünleri açıklamasında son oturuş namazın rükünleri arasında sayılır.",
         "activity_type": "speed_review",
         "options_tr": [
-          "İmsak",
-          "Teyemmüm",
+          "İki secde arasında yapılan kısa oturuş",
+          "Rükûdan sonra yapılan kısa duruş",
           "Namazın sonunda yapılan ve ka'de-i ahire denen oturuş",
-          "İftitah"
+          "Dört rekâtlı namazda ikinci rekâttan sonra yapılan oturuş"
         ],
         "correct_answer": "Namazın sonunda yapılan ve ka'de-i ahire denen oturuş",
         "pairs": null,
@@ -102,14 +102,14 @@
         "correct_order": null
       },
       "display": {
-        "question_tr": "Révision rapide : quelle affirmation sur la dernière position assise est correcte ?",
+        "question_tr": "Révision rapide : qu’est-ce que la dernière position assise ?",
         "explanation_tr": "L’explication des piliers de la prière par Diyanet inclut la dernière position assise.",
         "activity_type": "speed_review",
         "options_tr": [
-          "Le début du jeûne",
-          "Le tayammum (ablutions sèches)",
+          "La courte position assise entre les deux prosternations",
+          "La courte station debout après l’inclinaison",
           "La position assise à la fin de la prière, appelée qaʿda akhîra",
-          "L’ouverture"
+          "La position assise après la deuxième rakʿa d’une prière de quatre rakʿât"
         ],
         "correct_answer": "La position assise à la fin de la prière, appelée qaʿda akhîra",
         "pairs": null,
@@ -124,7 +124,7 @@
     },
     "DEEN-U14-S06-004": {
       "source": {
-        "question_tr": "Hızlı tekrar: mazerette kıyam hakkında aşağıdaki ifadelerden hangisi doğrudur?",
+        "question_tr": "Hızlı tekrar: Ayakta duramayacak kadar hasta olan kişi için hangisi doğrudur?",
         "explanation_tr": "Hz. Peygamber'in hasta kişiye yönelik öğretisinde gücü yetmeyenin oturarak namaz kılabileceği bildirilir.",
         "activity_type": "multiple_choice",
         "options_tr": [
@@ -139,7 +139,7 @@
         "correct_order": null
       },
       "display": {
-        "question_tr": "Révision rapide : que peut faire une personne incapable de rester debout ?",
+        "question_tr": "Révision rapide : qu’est-ce qui est prévu pour une personne trop malade pour rester debout ?",
         "explanation_tr": "Selon l’enseignement prophétique relatif à la maladie, une personne incapable de rester debout peut prier assise.",
         "activity_type": "multiple_choice",
         "options_tr": [
@@ -305,10 +305,10 @@
         "explanation_tr": "Hz. Peygamber'in hasta kişiye yönelik öğretisinde gücü yetmeyenin oturarak namaz kılabileceği bildirilir.",
         "activity_type": "fill_blank",
         "options_tr": [
-          "iftitah",
-          "ayakta",
+          "koşarak",
+          "abdestsiz",
           "oturarak",
-          "okumayı"
+          "konuşarak"
         ],
         "correct_answer": "oturarak",
         "pairs": null,
@@ -320,10 +320,10 @@
         "explanation_tr": "Selon l’enseignement prophétique relatif à la maladie, une personne incapable de rester debout peut prier assise.",
         "activity_type": "fill_blank",
         "options_tr": [
-          "d’ouverture",
-          "debout",
+          "en courant",
+          "sans ablutions",
           "assis",
-          "récitation"
+          "en parlant"
         ],
         "correct_answer": "assis",
         "pairs": null,
@@ -342,10 +342,10 @@
         "explanation_tr": "Kıraat namaz içinde Kur'an'dan okuma rüknünü ifade eder.",
         "activity_type": "fill_blank",
         "options_tr": [
-          "iftitah",
-          "ayakta",
+          "yazmayı",
+          "susmayı",
           "okumayı",
-          "eğilme"
+          "ezberlemeyi"
         ],
         "correct_answer": "okumayı",
         "pairs": null,
@@ -358,9 +358,9 @@
         "activity_type": "fill_blank",
         "options_tr": [
           "écrire",
-          "commenter",
+          "taire",
           "réciter",
-          "traduire"
+          "mémoriser"
         ],
         "correct_answer": "réciter",
         "pairs": null,

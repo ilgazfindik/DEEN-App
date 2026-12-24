@@ -85,14 +85,14 @@
     },
     "DEEN-U14-S06-003": {
       "source": {
-        "question_tr": "Hızlı tekrar: Son oturuş konusunda doğru ifade hangisidir?",
+        "question_tr": "Hızlı tekrar: Son oturuş nedir?",
         "explanation_tr": "Diyanet'in namaz rükünleri açıklamasında son oturuş namazın rükünleri arasında sayılır.",
         "activity_type": "speed_review",
         "options_tr": [
-          "İmsak",
-          "Teyemmüm",
+          "İki secde arasında yapılan kısa oturuş",
+          "Rükûdan sonra yapılan kısa duruş",
           "Namazın sonunda yapılan ve ka'de-i ahire denen oturuş",
-          "İftitah"
+          "Dört rekâtlı namazda ikinci rekâttan sonra yapılan oturuş"
         ],
         "correct_answer": "Namazın sonunda yapılan ve ka'de-i ahire denen oturuş",
         "pairs": null,
@@ -100,16 +100,16 @@
         "correct_order": null
       },
       "display": {
-        "question_tr": "Schnellwiederholung: Wie heißt der letzte Sitzteil des Gebets?",
+        "question_tr": "Schnellwiederholung: Was ist der letzte Sitzteil des Gebets?",
         "explanation_tr": "In der Erläuterung der Diyanet gehört der letzte Sitzteil zu den wesentlichen Gebetsbestandteilen.",
         "activity_type": "speed_review",
         "options_tr": [
-          "Beginn der Fastenzeit",
-          "Tayammum",
-          "Qaʿda al-akhira (der letzte Sitzteil)",
-          "Eröffnung"
+          "Das kurze Sitzen zwischen den beiden Niederwerfungen",
+          "Das kurze Stehen nach der Verbeugung",
+          "Das Sitzen am Ende des Gebets, das Qaʿda al-akhira heißt",
+          "Das Sitzen nach der zweiten Rakʿa in einem Gebet mit vier Rakʿa"
         ],
-        "correct_answer": "Qaʿda al-akhira (der letzte Sitzteil)",
+        "correct_answer": "Das Sitzen am Ende des Gebets, das Qaʿda al-akhira heißt",
         "pairs": null,
         "items": null,
         "correct_order": null,
@@ -122,7 +122,7 @@
     },
     "DEEN-U14-S06-004": {
       "source": {
-        "question_tr": "Hızlı tekrar: mazerette kıyam hakkında aşağıdaki ifadelerden hangisi doğrudur?",
+        "question_tr": "Hızlı tekrar: Ayakta duramayacak kadar hasta olan kişi için hangisi doğrudur?",
         "explanation_tr": "Hz. Peygamber'in hasta kişiye yönelik öğretisinde gücü yetmeyenin oturarak namaz kılabileceği bildirilir.",
         "activity_type": "multiple_choice",
         "options_tr": [
@@ -137,7 +137,7 @@
         "correct_order": null
       },
       "display": {
-        "question_tr": "Schnellwiederholung: Wie kann jemand beten, der aus gesundheitlichen Gründen nicht stehen kann?",
+        "question_tr": "Schnellwiederholung: Was gilt für jemanden, der so krank ist, dass er nicht stehen kann?",
         "explanation_tr": "Nach der überlieferten Lehre des Propheten Muhammad darf eine Person, die nicht stehen kann, im Sitzen beten.",
         "activity_type": "multiple_choice",
         "options_tr": [
@@ -303,10 +303,10 @@
         "explanation_tr": "Hz. Peygamber'in hasta kişiye yönelik öğretisinde gücü yetmeyenin oturarak namaz kılabileceği bildirilir.",
         "activity_type": "fill_blank",
         "options_tr": [
-          "iftitah",
-          "ayakta",
+          "koşarak",
+          "abdestsiz",
           "oturarak",
-          "okumayı"
+          "konuşarak"
         ],
         "correct_answer": "oturarak",
         "pairs": null,
@@ -318,10 +318,10 @@
         "explanation_tr": "Nach der überlieferten Lehre des Propheten Muhammad darf eine Person, die nicht stehen kann, im Sitzen beten.",
         "activity_type": "fill_blank",
         "options_tr": [
-          "Eröffnung",
-          "Stehen",
+          "im Laufen",
+          "ohne Gebetswaschung",
           "im Sitzen",
-          "Rezitation"
+          "beim Reden"
         ],
         "correct_answer": "im Sitzen",
         "pairs": null,
@@ -340,10 +340,10 @@
         "explanation_tr": "Kıraat namaz içinde Kur'an'dan okuma rüknünü ifade eder.",
         "activity_type": "fill_blank",
         "options_tr": [
-          "iftitah",
-          "ayakta",
+          "yazmayı",
+          "susmayı",
           "okumayı",
-          "eğilme"
+          "ezberlemeyi"
         ],
         "correct_answer": "okumayı",
         "pairs": null,
@@ -355,10 +355,10 @@
         "explanation_tr": "Qira'a bezeichnet die Koranrezitation als Bestandteil des Gebets.",
         "activity_type": "fill_blank",
         "options_tr": [
-          "Eröffnung",
-          "Stehen",
+          "Abschrift",
+          "Auslassung",
           "Rezitation",
-          "Verbeugung"
+          "Einprägung"
         ],
         "correct_answer": "Rezitation",
         "pairs": null,

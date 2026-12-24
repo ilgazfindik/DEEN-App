@@ -265,7 +265,7 @@
     "DEEN-U11-S01-011": {
       "question_ar": "أكمل الفراغ: القرآن و___ مصدران أساسيان في تطبيق العبادات المحددة.",
       "correct_answer_ar": "السنة",
-      "explanation_ar": "تُبيَّن تفاصيل كثير من العبادات في سنة النبي ﷺ.",
+      "explanation_ar": "وردت الأحكام العامة للعبادات في القرآن، أما تفاصيل تطبيقها فتبيّنها سنة النبي ﷺ.",
       "source_question_tr": "Boşluğu tamamla: Belirli ibadetlerin uygulamasında Kur'an ve ___ temel kaynaktır.",
       "source_correct_answer_tr": "sünnet",
       "source_options_tr": [
@@ -282,10 +282,10 @@
       "expert_approved": false,
       "status": "model_translated_pending_expert_review",
       "options_ar": [
-        "العبودية",
-        "الإخلاص",
+        "العادات",
+        "الشائعات",
         "السنة",
-        "التوجه"
+        "الموضة"
       ],
       "source_evidence_note_ar": "رُبط معنى العبادة والنية والإخلاص وطلب رضا الله مباشرة بالمصادر الرسمية لرئاسة الشؤون الدينية التركية."
     },
@@ -656,10 +656,10 @@
       "source_evidence_note_ar": "رُبط معنى العبادة والنية والإخلاص وطلب رضا الله مباشرة بالمصادر الرسمية لرئاسة الشؤون الدينية التركية."
     },
     "DEEN-U11-S02-012": {
-      "question_ar": "أي عبارة تصحح التعميم الخاطئ عن النية؟",
+      "question_ar": "عبارة «لا أهمية للنية في العبادة» خاطئة. فماذا تفعل النية في العبادة؟",
       "correct_answer_ar": "توجّه العمل ليُفعل بوعي طلبًا لرضا الله",
       "explanation_ar": "تقوّي النية الوعي والتوجه في العبادة.",
-      "source_question_tr": "Niyet hakkında yapılan yanlış genellemeyi hangi ifade düzeltir?",
+      "source_question_tr": "“Niyetin ibadette hiçbir önemi yoktur.” ifadesi yanlıştır. Niyet ibadette ne yapar?",
       "source_correct_answer_tr": "Davranışın Allah rızası gözetilerek bilinçli yapılmasına yön verir",
       "source_options_tr": [
         "İbadetin kaynağını insan tercihine dönüştürür",
@@ -712,7 +712,7 @@
     "DEEN-U11-S02-014": {
       "question_ar": "أكمل الفراغ: في العبادة، الشكل المقرر مهم، وكذلك النية و___.",
       "correct_answer_ar": "الإخلاص",
-      "explanation_ar": "تمثل النية والإخلاص جانبًا أساسيًّا من روح العبادة.",
+      "explanation_ar": "بحسب تفسير رئاسة الشؤون الدينية التركية (ديانت)، لا غنى عن الشكل في العبادة، أما النية والإخلاص فهما جوهر العبادة وروحها.",
       "source_question_tr": "Boşluğu tamamla: İbadette belirlenmiş şekil ile niyet ve ___ birlikte önem taşır.",
       "source_correct_answer_tr": "ihlas",
       "source_options_tr": [
@@ -729,10 +729,10 @@
       "expert_approved": false,
       "status": "model_translated_pending_expert_review",
       "options_ar": [
-        "العبودية",
-        "التوجه",
+        "الرياء",
+        "الشهرة",
         "الإخلاص",
-        "العبادة"
+        "العادة"
       ],
       "source_evidence_note_ar": "رُبط معنى العبادة والنية والإخلاص وطلب رضا الله مباشرة بالمصادر الرسمية لرئاسة الشؤون الدينية التركية."
     },
@@ -1127,7 +1127,7 @@
       "question_ar": "أكمل الفراغ: الدعاء يعبّر عن ___ العبد إلى الله.",
       "correct_answer_ar": "توجّهِ",
       "explanation_ar": "الدعاء من أبرز صور توجه العبد إلى الله.",
-      "source_question_tr": "Eşleştirme: boşluğu tamamla: Dua kulun Allah'a ___ ifade eder.",
+      "source_question_tr": "Boşluğu tamamla: Dua kulun Allah'a ___ ifade eder.",
       "source_correct_answer_tr": "yönelişini",
       "source_options_tr": [
         "gafletini",
@@ -1144,9 +1144,9 @@
       "status": "model_translated_pending_expert_review",
       "options_ar": [
         "غفلةِ",
-        "استغناءِ",
+        "بُعدِ",
         "توجّهِ",
-        "بُعدِ"
+        "تكبّرِ"
       ],
       "source_evidence_note_ar": "رُبط معنى العبادة والنية والإخلاص وطلب رضا الله مباشرة بالمصادر الرسمية لرئاسة الشؤون الدينية التركية."
     },
@@ -1367,9 +1367,9 @@
       "source_evidence_note_ar": "رُبطت علاقة الصلاة بالطهارة بمصادر الأحكام لدى رئاسة الشؤون الدينية التركية."
     },
     "DEEN-U11-S04-005": {
-      "question_ar": "أي عبارة تعكس الأساس المشترك لمصدر العبادة بصورة صحيحة؟",
+      "question_ar": "وفق الأساس المشترك، ما الطريق إلى معرفة كيفية أداء العبادات؟",
       "correct_answer_ar": "الاعتماد على القرآن وسنة النبي ﷺ",
-      "explanation_ar": "تُؤخذ الأحكام العامة من الوحي وتُبيَّن التفاصيل في السنة.",
+      "explanation_ar": "وردت الأحكام العامة للعبادات في القرآن، أما تفاصيل تطبيقها فتبيّنها سنة النبي ﷺ.",
       "source_question_tr": "Ortak temele göre ibadetlerin nasıl yapılacağı hangi yolla öğrenilir?",
       "source_correct_answer_tr": "Kur'an ve Hz. Peygamber'in sünneti temel alınarak",
       "source_options_tr": [
@@ -1502,10 +1502,10 @@
       "source_evidence_note_ar": "رُبطت علاقة الصلاة بالطهارة بمصادر الأحكام لدى رئاسة الشؤون الدينية التركية."
     },
     "DEEN-U11-S04-010": {
-      "question_ar": "أي عبارة تصحح التعميم الخاطئ عن مصدر العبادة؟",
+      "question_ar": "عبارة «كل إنسان يحدد بنفسه كيفية أداء العبادات» خاطئة. فما الطريق إلى معرفة كيفية أداء العبادات؟",
       "correct_answer_ar": "الاعتماد على القرآن وسنة النبي ﷺ",
-      "explanation_ar": "تُؤخذ الأحكام العامة للعبادات من الوحي وتُبيَّن تفاصيلها في السنة.",
-      "source_question_tr": "İbadetin kaynağı hakkında yapılan yanlış genellemeyi hangi ifade düzeltir?",
+      "explanation_ar": "وردت الأحكام العامة للعبادات في القرآن، أما تفاصيل تطبيقها فتبيّنها سنة النبي ﷺ.",
+      "source_question_tr": "“İbadetlerin nasıl yapılacağını herkes kendisi belirler.” ifadesi yanlıştır. İbadetlerin nasıl yapılacağı hangi yolla öğrenilir?",
       "source_correct_answer_tr": "Kur'an ve Hz. Peygamber'in sünneti temel alınarak",
       "source_options_tr": [
         "Kişinin istediği gibi yeni biçimler üretmesiyle",
@@ -1639,7 +1639,7 @@
     "DEEN-U11-S04-015": {
       "question_ar": "صح أم خطأ؟ يمكن إعادة تصميم العبادات ذات الأشكال المحددة بالكامل وفق التفضيل الشخصي.",
       "correct_answer_ar": "خطأ",
-      "explanation_ar": "تُؤخذ أحكام العبادة العامة من الوحي وتفاصيلها التطبيقية من سنة النبي ﷺ.",
+      "explanation_ar": "وردت الأحكام العامة للعبادات في القرآن، أما تفاصيل تطبيقها فتبيّنها سنة النبي ﷺ.",
       "source_question_tr": "Doğru mu, yanlış mı? Belirli şekli olan ibadetler tamamen kişisel tercihle yeniden tasarlanabilir.",
       "source_correct_answer_tr": "Yanlış",
       "source_options_tr": [
@@ -1683,10 +1683,10 @@
       "source_evidence_note_ar": "رُبط معنى العبادة والنية والإخلاص وطلب رضا الله مباشرة بالمصادر الرسمية لرئاسة الشؤون الدينية التركية."
     },
     "DEEN-U11-S05-001": {
-      "question_ar": "أكمل بلا تلميح: الصيام ليس مجرد جوع، بل يرتبط بالعبودية ووعي ___.",
+      "question_ar": "أكمل بلا تلميح: وفق البقرة 2:183 فُرض الصيام على المؤمنين ليكونوا من أهل ___.",
       "correct_answer_ar": "التقوى",
       "explanation_ar": "يرتبط الصيام بالتقوى والصبر والمسؤولية إلى جانب معنى العبادة.",
-      "source_question_tr": "İpucu olmadan tamamla: Oruç yalnız açlık değil kulluk ve ___ bilinciyle ilişkilidir.",
+      "source_question_tr": "İpucu olmadan tamamla: Bakara 2:183’e göre oruç, müminlerin ___ sahibi olması için farz kılınmıştır.",
       "source_correct_answer_tr": "takva",
       "source_options_tr": null,
       "source_pairs_tr": null,
@@ -1699,10 +1699,10 @@
       "source_evidence_note_ar": "رُبطت علاقة الصوم بالعبودية والتقوى بدليل أحكام الصوم والبقرة ٢:١٨٣–١٨٤."
     },
     "DEEN-U11-S05-002": {
-      "question_ar": "أكمل بلا تلميح: ينبغي لوعي العبادة أن يدعم حسن ___.",
+      "question_ar": "أكمل بلا تلميح: ينبغي لوعي العبادة أن يدعم طباع الإنسان وسلوكه، أي حسن ___.",
       "correct_answer_ar": "الأخلاق",
       "explanation_ar": "تؤكد المصادر التعليمية الجانب الأخلاقي والتربوي للعبادة.",
-      "source_question_tr": "İpucu olmadan tamamla: İbadet bilinci güzel ___ desteklemelidir.",
+      "source_question_tr": "İpucu olmadan tamamla: İbadet bilinci, kişinin huy ve davranışlarını, yani güzel ___ desteklemelidir.",
       "source_correct_answer_tr": "ahlakı",
       "source_options_tr": null,
       "source_pairs_tr": null,
@@ -1747,10 +1747,10 @@
       "source_evidence_note_ar": "رُبط معنى العبادة والنية والإخلاص وطلب رضا الله مباشرة بالمصادر الرسمية لرئاسة الشؤون الدينية التركية."
     },
     "DEEN-U11-S05-005": {
-      "question_ar": "أكمل بلا تلميح: ينبغي تعلّم معلومات العبادة من مصادر ___.",
+      "question_ar": "أكمل بلا تلميح: ينبغي تعلّم معلومات العبادة من مصادر يمكننا الاعتماد عليها، أي من مصادر ___.",
       "correct_answer_ar": "موثوقة",
       "explanation_ar": "ينبغي تعلّم العبادة من مصادر موثوقة وفهم الاختلافات في سياقها الصحيح.",
-      "source_question_tr": "İpucu olmadan tamamla: İbadet bilgisi ___ kaynaklardan öğrenilmelidir.",
+      "source_question_tr": "İpucu olmadan tamamla: İbadet bilgisi, güvenebileceğimiz, yani ___ kaynaklardan öğrenilmelidir.",
       "source_correct_answer_tr": "güvenilir",
       "source_options_tr": null,
       "source_pairs_tr": null,
@@ -2089,7 +2089,7 @@
     "DEEN-U11-S06-002": {
       "question_ar": "مراجعة سريعة: ما العبارة الأكثر توازنًا عن الشكل والمعنى في العبادة؟",
       "correct_answer_ar": "الشكل المقرر مهم، والنية والإخلاص يمثلان روح العبادة",
-      "explanation_ar": "يجتمع في العبادة الشكل المعتبر مع النية والإخلاص بوصفهما من روحها.",
+      "explanation_ar": "بحسب تفسير رئاسة الشؤون الدينية التركية (ديانت)، لا غنى عن الشكل في العبادة، أما النية والإخلاص فهما جوهر العبادة وروحها.",
       "source_question_tr": "Hızlı tekrar: İbadette şekil ile anlam arasındaki en dengeli ifade hangisidir?",
       "source_correct_answer_tr": "Belirlenmiş şekil önemlidir; niyet ve ihlas da ibadetin ruhunu oluşturur",
       "source_options_tr": [
@@ -2224,7 +2224,7 @@
     "DEEN-U11-S06-007": {
       "question_ar": "صح أم خطأ؟ لا صلة بين الشكل المقرر للعبادة والنية.",
       "correct_answer_ar": "خطأ",
-      "explanation_ar": "يجتمع في العبادة الشكل المعتبر مع النية والإخلاص.",
+      "explanation_ar": "بحسب تفسير رئاسة الشؤون الدينية التركية (ديانت)، لا غنى عن الشكل في العبادة، أما النية والإخلاص فهما جوهر العبادة وروحها.",
       "source_question_tr": "Doğru mu, yanlış mı? İbadette belirlenmiş şekil ile niyet arasında hiçbir bağ yoktur.",
       "source_correct_answer_tr": "Yanlış",
       "source_options_tr": [
@@ -2424,10 +2424,10 @@
       "source_evidence_note_ar": "رُبط معنى العبادة والنية والإخلاص وطلب رضا الله مباشرة بالمصادر الرسمية لرئاسة الشؤون الدينية التركية."
     },
     "DEEN-U11-S07-001": {
-      "question_ar": "التحدي: لماذا تعد الطهارة مهمة في باب العبادة؟",
+      "question_ar": "لماذا تعد الطهارة مهمة للعبادات؟",
       "correct_answer_ar": "ترتبط مباشرةً بالاستعداد والشروط لبعض العبادات",
       "explanation_ar": "ترتبط الطهارة خصوصًا بالاستعداد لعبادات مثل الصلاة.",
-      "source_question_tr": "Challenge: temizlik neden ibadet bölümünde önemlidir?",
+      "source_question_tr": "Temizlik ibadetler açısından neden önemlidir?",
       "source_correct_answer_tr": "Bazı ibadetlerin hazırlık ve şartlarıyla doğrudan ilişkilidir",
       "source_options_tr": [
         "İbadetlerle hiçbir ilişkisi yoktur",
@@ -2453,7 +2453,7 @@
     "DEEN-U11-S07-002": {
       "question_ar": "أي عبارة صحيحة عن الشكل والروح؟",
       "correct_answer_ar": "الشكل المقرر مهم، والنية والإخلاص يمثلان روح العبادة",
-      "explanation_ar": "يجتمع في العبادة الشكل المعتبر مع النية والإخلاص.",
+      "explanation_ar": "بحسب تفسير رئاسة الشؤون الدينية التركية (ديانت)، لا غنى عن الشكل في العبادة، أما النية والإخلاص فهما جوهر العبادة وروحها.",
       "source_question_tr": "Şekil ve ruh konusunda doğru ifade hangisidir?",
       "source_correct_answer_tr": "Belirlenmiş şekil önemlidir; niyet ve ihlas da ibadetin ruhunu oluşturur",
       "source_options_tr": [
@@ -2505,10 +2505,10 @@
       "source_evidence_note_ar": "رُبط تصنيف العبادات الأساسية بشرح رئاسة الشؤون الدينية التركية للعبادة."
     },
     "DEEN-U11-S07-004": {
-      "question_ar": "التحدي: أي عبارة صحيحة عن الانضباط؟",
+      "question_ar": "ما الذي يمكن أن تساعد عليه العبادة المنتظمة؟",
       "correct_answer_ar": "تنمية الشعور بالمسؤولية والانضباط",
       "explanation_ar": "يمكن للعبادات أن تدعم المسؤولية والانضباط.",
-      "source_question_tr": "Challenge: Düzenli ibadet neyi destekleyebilir?",
+      "source_question_tr": "Düzenli ibadet neyi destekleyebilir?",
       "source_correct_answer_tr": "Sorumluluk ve düzen bilincini",
       "source_options_tr": [
         "Sorumluluktan kaçmayı",
@@ -2588,7 +2588,7 @@
     "DEEN-U11-S07-007": {
       "question_ar": "يسألك صديق عن الشكل والروح في العبادة. ماذا تقول له؟",
       "correct_answer_ar": "الشكل المقرر مهم، والنية والإخلاص يمثلان روح العبادة",
-      "explanation_ar": "يجتمع في العبادة الشكل المعتبر مع النية والإخلاص.",
+      "explanation_ar": "بحسب تفسير رئاسة الشؤون الدينية التركية (ديانت)، لا غنى عن الشكل في العبادة، أما النية والإخلاص فهما جوهر العبادة وروحها.",
       "source_question_tr": "Bir arkadaşın şekil ve ruh hakkında doğru bilgiyi soruyor. Hangisini söylersin?",
       "source_correct_answer_tr": "Belirlenmiş şekil önemlidir; niyet ve ihlas da ibadetin ruhunu oluşturur",
       "source_options_tr": [
@@ -2667,11 +2667,11 @@
       "source_evidence_note_ar": "رُبط معنى العبادة والنية والإخلاص وطلب رضا الله مباشرة بالمصادر الرسمية لرئاسة الشؤون الدينية التركية."
     },
     "DEEN-U11-S07-010": {
-      "question_ar": "أكمل بلا تلميح: تمنح النية العبادة ___ واعيًا.",
-      "correct_answer_ar": "توجهًا",
+      "question_ar": "أكمل بلا تلميح: عزم القلب على أداء عبادة ابتغاء رضا الله يسمى ___.",
+      "correct_answer_ar": "النية",
       "explanation_ar": "تقوّي النية الوعي والتوجه في العبادة.",
-      "source_question_tr": "İpucu olmadan tamamla: Niyet ibadete bilinçli bir ___ kazandırır.",
-      "source_correct_answer_tr": "yöneliş",
+      "source_question_tr": "İpucu olmadan tamamla: Bir ibadeti Allah rızası için yapmaya kalpten karar vermeye ___ denir.",
+      "source_correct_answer_tr": "niyet",
       "source_options_tr": null,
       "source_pairs_tr": null,
       "source_items_tr": null,
@@ -2683,10 +2683,10 @@
       "source_evidence_note_ar": "رُبط معنى العبادة والنية والإخلاص وطلب رضا الله مباشرة بالمصادر الرسمية لرئاسة الشؤون الدينية التركية."
     },
     "DEEN-U11-S07-011": {
-      "question_ar": "أكمل بلا تلميح: الطهارة تُعد ___ لبعض العبادات.",
+      "question_ar": "أكمل بلا تلميح: الوضوء والتطهر قبل الصلاة يُعدّان ___ لها.",
       "correct_answer_ar": "استعدادًا",
       "explanation_ar": "ترتبط الطهارة خصوصًا بالاستعداد لعبادات مثل الصلاة.",
-      "source_question_tr": "İpucu olmadan tamamla: Temizlik bazı ibadetlere ___ niteliği taşır.",
+      "source_question_tr": "İpucu olmadan tamamla: Namazdan önce abdest almak ve temizlenmek, namaza ___ yapmaktır.",
       "source_correct_answer_tr": "hazırlık",
       "source_options_tr": null,
       "source_pairs_tr": null,

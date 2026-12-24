@@ -122,7 +122,7 @@
     },
     "DEEN-U14-S01-004": {
       "source": {
-        "question_tr": "Temel kavram: mazerette secde konusunda doğru ifade hangisidir?",
+        "question_tr": "Temel kavram: Secde yapamayacak kadar hasta olan kişi için hangi kolaylık vardır?",
         "explanation_tr": "Din İşleri Yüksek Kurulu hastalık ve özür hâlinde rükünlerin güce göre yerine getirilmesini açıklar.",
         "activity_type": "multiple_choice",
         "options_tr": [
@@ -137,7 +137,7 @@
         "correct_order": null
       },
       "display": {
-        "question_tr": "Grundbegriff: Welche Regel gilt, wenn jemand sich aus gesundheitlichen Gründen nicht niederwerfen kann?",
+        "question_tr": "Grundbegriff: Welche Erleichterung gibt es für jemanden, der so krank ist, dass er sich nicht niederwerfen kann?",
         "explanation_tr": "Der Hohe Rat für Religionsangelegenheiten erläutert Erleichterungen bei Krankheit oder Einschränkungen: Gebetsbestandteile werden nach den eigenen Möglichkeiten ausgeführt.",
         "activity_type": "multiple_choice",
         "options_tr": [
@@ -336,10 +336,10 @@
         "explanation_tr": "Kur'an ve sünnette rükû namazın temel rükünlerinden biri olarak yer alır.",
         "activity_type": "fill_blank",
         "options_tr": [
-          "iftitah",
-          "ayakta",
+          "oturma",
+          "ayakta durma",
           "eğilme",
-          "okumayı"
+          "yere kapanma"
         ],
         "correct_answer": "eğilme",
         "pairs": null,
@@ -351,10 +351,10 @@
         "explanation_tr": "Im Koran und in der Sunna wird Ruku (Verbeugung) als wesentlicher Bestandteil des Gebets behandelt.",
         "activity_type": "fill_blank",
         "options_tr": [
-          "Eröffnung",
-          "Stehen",
+          "Sitzhaltung",
+          "Stehhaltung",
           "Verbeugung",
-          "Rezitation"
+          "Niederwerfung"
         ],
         "correct_answer": "Verbeugung",
         "pairs": null,
@@ -373,10 +373,10 @@
         "explanation_tr": "Namaz rükünleri bilinçli ölçülü ve sükûnetle yerine getirilir.",
         "activity_type": "fill_blank",
         "options_tr": [
-          "iftitah",
-          "ayakta",
+          "telaşla",
+          "dikkatsizce",
           "sükûnetle",
-          "okumayı"
+          "gelişigüzel"
         ],
         "correct_answer": "sükûnetle",
         "pairs": null,
@@ -388,10 +388,10 @@
         "explanation_tr": "Die wesentlichen Gebetsbestandteile werden aufmerksam, ruhig und besonnen ausgeführt.",
         "activity_type": "fill_blank",
         "options_tr": [
-          "Eröffnung",
-          "Stehen",
+          "hektisch",
+          "unachtsam",
           "in Ruhe",
-          "Rezitation"
+          "beliebig"
         ],
         "correct_answer": "in Ruhe",
         "pairs": null,
@@ -410,10 +410,10 @@
         "explanation_tr": "Din İşleri Yüksek Kurulu iftitah tekbirini namazın rükünleri arasında zikreder.",
         "activity_type": "fill_blank",
         "options_tr": [
-          "ayakta",
-          "okumayı",
+          "teşrik",
+          "kunut",
           "iftitah",
-          "eğilme"
+          "bayram"
         ],
         "correct_answer": "iftitah",
         "pairs": null,
@@ -421,14 +421,14 @@
         "correct_order": null
       },
       "display": {
-        "question_tr": "Ergänze: Das Gebet beginnt mit dem Takbir zur ______.",
+        "question_tr": "Ergänze: Das Gebet beginnt mit dem Takbir der ______.",
         "explanation_tr": "Der Hohe Rat für Religionsangelegenheiten nennt den Eröffnungstakbir unter den wesentlichen Gebetsbestandteilen.",
         "activity_type": "fill_blank",
         "options_tr": [
-          "Stehen",
-          "Rezitation",
+          "Taschriq-Tage",
+          "Qunut-Bitte",
           "Eröffnung",
-          "Verbeugung"
+          "Festtage"
         ],
         "correct_answer": "Eröffnung",
         "pairs": null,
@@ -447,10 +447,10 @@
         "explanation_tr": "Rekât namazın tekrarlanan temel bölümünü ifade eder.",
         "activity_type": "missing_item",
         "options_tr": [
-          "iftitah",
-          "ayakta",
+          "ezan",
+          "hutbe",
           "rekât",
-          "okumayı"
+          "kamet"
         ],
         "correct_answer": "rekât",
         "pairs": null,
@@ -462,10 +462,10 @@
         "explanation_tr": "Eine Rakʿa bezeichnet einen wiederkehrenden grundlegenden Abschnitt des Gebets.",
         "activity_type": "missing_item",
         "options_tr": [
-          "Eröffnung",
-          "Stehen",
+          "Adhan",
+          "Chutba",
           "Rakʿa",
-          "Rezitation"
+          "Iqama"
         ],
         "correct_answer": "Rakʿa",
         "pairs": null,
@@ -484,10 +484,10 @@
         "explanation_tr": "Din İşleri Yüksek Kurulu hastalık ve özür hâlinde rükünlerin güce göre yerine getirilmesini açıklar.",
         "activity_type": "missing_item",
         "options_tr": [
-          "iftitah",
-          "ayakta",
+          "kamet",
+          "hutbe",
           "îmâ",
-          "okumayı"
+          "ezan"
         ],
         "correct_answer": "îmâ",
         "pairs": null,
@@ -499,10 +499,10 @@
         "explanation_tr": "Der Hohe Rat für Religionsangelegenheiten erläutert Erleichterungen bei Krankheit oder Einschränkungen: Gebetsbestandteile werden nach den eigenen Möglichkeiten ausgeführt.",
         "activity_type": "missing_item",
         "options_tr": [
-          "Eröffnung",
-          "Stehen",
+          "Iqama",
+          "Chutba",
           "Gesten",
-          "Rezitation"
+          "Adhan"
         ],
         "correct_answer": "Gesten",
         "pairs": null,

@@ -11,7 +11,7 @@
   "translations": {
     "DEEN-U14-S07-001": {
       "source": {
-        "question_tr": "Challenge: namazın uygulama biçiminde Hz. Peygamber'in sünneti neden önemlidir?",
+        "question_tr": "Namazın uygulama biçiminde Hz. Peygamber'in sünneti neden önemlidir?",
         "explanation_tr": "Din İşleri Yüksek Kurulu namazın ayrıntılarının Hz. Peygamber'in uygulamasıyla belirlendiğini açıklar.",
         "activity_type": "multiple_choice",
         "options_tr": [
@@ -26,7 +26,7 @@
         "correct_order": null
       },
       "display": {
-        "question_tr": "Abschlussprüfung: Warum ist die Sunna des Propheten Muhammad für die Gebetspraxis wichtig?",
+        "question_tr": "Warum ist das Vorbild (die Sunna) des Propheten Muhammad für die Ausführung des Gebets wichtig?",
         "explanation_tr": "Der Hohe Rat für Religionsangelegenheiten erläutert, dass Einzelheiten der Gebetspraxis durch das Vorbild des Propheten Muhammad vermittelt werden.",
         "activity_type": "multiple_choice",
         "options_tr": [
@@ -85,14 +85,14 @@
     },
     "DEEN-U14-S07-003": {
       "source": {
-        "question_tr": "Son oturuş hakkında aşağıdaki ifadelerden hangisi doğrudur?",
+        "question_tr": "Son oturuş nedir?",
         "explanation_tr": "Diyanet'in namaz rükünleri açıklamasında son oturuş namazın rükünleri arasında sayılır.",
         "activity_type": "multiple_choice",
         "options_tr": [
-          "İmsak",
-          "Teyemmüm",
+          "İki secde arasında yapılan kısa oturuş",
+          "Rükûdan sonra yapılan kısa duruş",
           "Namazın sonunda yapılan ve ka'de-i ahire denen oturuş",
-          "İftitah"
+          "Dört rekâtlı namazda ikinci rekâttan sonra yapılan oturuş"
         ],
         "correct_answer": "Namazın sonunda yapılan ve ka'de-i ahire denen oturuş",
         "pairs": null,
@@ -100,16 +100,16 @@
         "correct_order": null
       },
       "display": {
-        "question_tr": "Wie heißt der letzte Sitzteil im Gebet?",
+        "question_tr": "Was ist der letzte Sitzteil des Gebets?",
         "explanation_tr": "In der Erläuterung der Diyanet gehört der letzte Sitzteil zu den wesentlichen Gebetsbestandteilen.",
         "activity_type": "multiple_choice",
         "options_tr": [
-          "Beginn der Fastenzeit",
-          "Tayammum",
-          "Qaʿda al-akhira (der letzte Sitzteil)",
-          "Eröffnung"
+          "Das kurze Sitzen zwischen den beiden Niederwerfungen",
+          "Das kurze Stehen nach der Verbeugung",
+          "Das Sitzen am Ende des Gebets, das Qaʿda al-akhira heißt",
+          "Das Sitzen nach der zweiten Rakʿa in einem Gebet mit vier Rakʿa"
         ],
-        "correct_answer": "Qaʿda al-akhira (der letzte Sitzteil)",
+        "correct_answer": "Das Sitzen am Ende des Gebets, das Qaʿda al-akhira heißt",
         "pairs": null,
         "items": null,
         "correct_order": null,
@@ -122,7 +122,7 @@
     },
     "DEEN-U14-S07-004": {
       "source": {
-        "question_tr": "Challenge: mazerette kıyam hakkında aşağıdaki ifadelerden hangisi doğrudur?",
+        "question_tr": "Ayakta duramayacak kadar hasta olan kişi için hangisi doğrudur?",
         "explanation_tr": "Hz. Peygamber'in hasta kişiye yönelik öğretisinde gücü yetmeyenin oturarak namaz kılabileceği bildirilir.",
         "activity_type": "multiple_choice",
         "options_tr": [
@@ -137,7 +137,7 @@
         "correct_order": null
       },
       "display": {
-        "question_tr": "Abschlussprüfung: Wie kann jemand beten, der nicht stehen kann?",
+        "question_tr": "Was gilt für jemanden, der so krank ist, dass er nicht stehen kann?",
         "explanation_tr": "Nach der überlieferten Lehre des Propheten Muhammad darf eine Person, die nicht stehen kann, im Sitzen beten.",
         "activity_type": "multiple_choice",
         "options_tr": [
@@ -196,7 +196,7 @@
     },
     "DEEN-U14-S07-006": {
       "source": {
-        "question_tr": "Namazın öğrenilmesi konusunda aşağıdaki ifadelerden hangisi ortak temeli doğru yansıtır?",
+        "question_tr": "Hz. Peygamber'in sünnetinin namazı öğrenmedeki yeri hakkında hangisi doğrudur?",
         "explanation_tr": "Din İşleri Yüksek Kurulu namazın ayrıntılarının Hz. Peygamber'in uygulamasıyla belirlendiğini açıklar.",
         "activity_type": "scenario",
         "options_tr": [
@@ -211,7 +211,7 @@
         "correct_order": null
       },
       "display": {
-        "question_tr": "Welche Aussage über das Erlernen des Gebets trifft zu?",
+        "question_tr": "Was trifft auf das Vorbild (die Sunna) des Propheten Muhammad beim Erlernen des Gebets zu?",
         "explanation_tr": "Der Hohe Rat für Religionsangelegenheiten erläutert, dass Einzelheiten der Gebetspraxis durch das Vorbild des Propheten Muhammad vermittelt werden.",
         "activity_type": "scenario",
         "options_tr": [
@@ -274,10 +274,10 @@
         "explanation_tr": "Diyanet'in namaz rükünleri açıklamasında son oturuş namazın rükünleri arasında sayılır.",
         "activity_type": "error_spotting",
         "options_tr": [
-          "İmsak",
-          "Teyemmüm",
+          "İki secde arasında yapılan kısa oturuş",
+          "Rükûdan sonra yapılan kısa duruş",
           "Namazın sonunda yapılan ve ka'de-i ahire denen oturuş",
-          "İftitah"
+          "Dört rekâtlı namazda ikinci rekâttan sonra yapılan oturuş"
         ],
         "correct_answer": "Namazın sonunda yapılan ve ka'de-i ahire denen oturuş",
         "pairs": null,
@@ -289,12 +289,12 @@
         "explanation_tr": "In der Erläuterung der Diyanet gehört der letzte Sitzteil zu den wesentlichen Gebetsbestandteilen.",
         "activity_type": "error_spotting",
         "options_tr": [
-          "Beginn der Fastenzeit",
-          "Tayammum",
-          "Qaʿda al-akhira (der letzte Sitzteil)",
-          "Eröffnung"
+          "Das kurze Sitzen zwischen den beiden Niederwerfungen",
+          "Das kurze Stehen nach der Verbeugung",
+          "Das Sitzen am Ende des Gebets, das Qaʿda al-akhira heißt",
+          "Das Sitzen nach der zweiten Rakʿa in einem Gebet mit vier Rakʿa"
         ],
-        "correct_answer": "Qaʿda al-akhira (der letzte Sitzteil)",
+        "correct_answer": "Das Sitzen am Ende des Gebets, das Qaʿda al-akhira heißt",
         "pairs": null,
         "items": null,
         "correct_order": null,

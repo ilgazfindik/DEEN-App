@@ -369,29 +369,29 @@
     },
     "DEEN-U15-S01-011": {
       "source": {
-        "question_tr": "Boşluğu tamamla: Sahur ___ önce yapılan yeme içme vaktidir.",
+        "question_tr": "Boşluğu tamamla: Sahur vakti ___ vaktinin girmesiyle biter.",
         "explanation_tr": "Bakara 2:187 fecre kadar yeme ve içmenin serbest olduğunu bildirir.",
         "activity_type": "fill_blank",
         "options_tr": [
-          "uzak",
-          "oruç",
-          "fecrden",
-          "batıncaya"
+          "öğle",
+          "ikindi",
+          "fecir",
+          "yatsı"
         ],
-        "correct_answer": "fecrden",
+        "correct_answer": "fecir",
         "pairs": null,
         "items": null,
         "correct_order": null
       },
       "display": {
-        "question_tr": "Complete the sentence: The pre-dawn meal is the time for eating and drinking before ___.",
+        "question_tr": "Complete the sentence: The time for suhoor ends at ___.",
         "explanation_tr": "Al-Baqarah 2:187 states that eating and drinking are permitted until dawn.",
         "activity_type": "fill_blank",
         "options_tr": [
-          "abstaining",
-          "fasting",
+          "noon",
+          "mid-afternoon",
           "dawn",
-          "until the sun sets"
+          "nightfall"
         ],
         "correct_answer": "dawn",
         "pairs": null,
@@ -698,7 +698,7 @@
     },
     "DEEN-U15-S02-006": {
       "source": {
-        "question_tr": "Doğru mu, yanlış mı? Orucunu unutarak yiyen kişi hatırlayınca orucuna devam eder.",
+        "question_tr": "Doğru mu, yanlış mı? Oruçlu olduğunu unutup yiyen kişi, hatırlayınca orucuna devam eder.",
         "explanation_tr": "Sahih hadisler ve Diyanet ilmihalinde unutarak yeme içmenin orucu bozmadığı açıklanır.",
         "activity_type": "true_false",
         "options_tr": [
@@ -711,7 +711,7 @@
         "correct_order": null
       },
       "display": {
-        "question_tr": "True or false? Someone who eats while forgetting their fast continues fasting when they remember.",
+        "question_tr": "True or false? Someone who forgets that they are fasting and eats continues their fast when they remember.",
         "explanation_tr": "Authentic hadiths and Diyanet's manual explain that eating or drinking forgetfully does not invalidate the fast.",
         "activity_type": "true_false",
         "options_tr": [
@@ -912,7 +912,7 @@
     },
     "DEEN-U15-S02-012": {
       "source": {
-        "question_tr": "Vakit hakkında yapılan yanlış genellemeyi hangi ifade düzeltir?",
+        "question_tr": "“Ramazan orucu yalnız öğle ile ikindi arasında tutulur.” ifadesindeki hatayı hangi seçenek düzeltir?",
         "explanation_tr": "Bakara 2:187 yeme içmenin fecre kadar serbest olduğunu sonra orucun geceye kadar tamamlanmasını bildirir.",
         "activity_type": "error_spotting",
         "options_tr": [
@@ -927,7 +927,7 @@
         "correct_order": null
       },
       "display": {
-        "question_tr": "Which statement corrects the mistaken generalisation about fasting time?",
+        "question_tr": "Which option corrects the mistake in “The Ramadan fast is kept only between midday and afternoon”?",
         "explanation_tr": "Al-Baqarah 2:187 states that eating and drinking are permitted until dawn and that the fast is then completed until nightfall.",
         "activity_type": "error_spotting",
         "options_tr": [
@@ -987,13 +987,13 @@
     "DEEN-U15-S02-014": {
       "source": {
         "question_tr": "Boşluğu tamamla: Kefaretin bazı ayrıntılarında mezhep ___ bulunabilir.",
-        "explanation_tr": "Din İşleri Yüksek Kurulu bazı kefaret hükümlerinde mezhepler arası ayrıntı farklarını açıkça gösterir. Ilnura bu ayrıntıyı evrensel tek cevap yapmaz.",
+        "explanation_tr": "Kefaretin bazı ayrıntılarında mezhepler farklı görüştedir. Örneğin Ramazan orucunu bilerek yiyip içerek bozmak Hanefî ve Mâlikîlere göre kefaret gerektirir; Şâfiî ve Hanbelîlere göre yalnız kaza gerekir.",
         "activity_type": "fill_blank",
         "options_tr": [
-          "uzak",
-          "oruç",
+          "düşmanlığı",
+          "yarışması",
           "farklılığı",
-          "batıncaya"
+          "takvimi"
         ],
         "correct_answer": "farklılığı",
         "pairs": null,
@@ -1002,13 +1002,13 @@
       },
       "display": {
         "question_tr": "Complete the sentence: There may be ___ between schools of law in some details of expiation.",
-        "explanation_tr": "The High Board of Religious Affairs clearly identifies differences in details between schools of law in some rulings on expiation. Ilnura does not make these details a single universal answer.",
+        "explanation_tr": "The schools of law hold different views on some details of expiation. For example, deliberately breaking a Ramadan fast by eating or drinking requires expiation according to the Hanafis and Malikis; according to the Shafi'is and Hanbalis only making up the fast is required.",
         "activity_type": "fill_blank",
         "options_tr": [
-          "abstaining",
-          "fasting",
+          "hostility",
+          "a competition",
           "differences",
-          "until the sun sets"
+          "a calendar"
         ],
         "correct_answer": "differences",
         "pairs": null,
@@ -1839,10 +1839,10 @@
         "options_tr": [
           "Güneş battıktan sonraki iftar anı",
           "Öğle namazından sonra",
-          "Oruç başlamadan önce fecrden önceki vakit",
+          "Oruç başlamadan, fecirden önceki vakit",
           "İkindi namazından sonra"
         ],
-        "correct_answer": "Oruç başlamadan önce fecrden önceki vakit",
+        "correct_answer": "Oruç başlamadan, fecirden önceki vakit",
         "pairs": null,
         "items": null,
         "correct_order": null
@@ -2018,22 +2018,22 @@
     },
     "DEEN-U15-S04-010": {
       "source": {
-        "question_tr": "Sahur hakkında yapılan yanlış genellemeyi hangi ifade düzeltir?",
+        "question_tr": "“Sahur, güneş battıktan sonra yapılır.” ifadesindeki hatayı hangi seçenek düzeltir?",
         "explanation_tr": "Bakara 2:187 fecre kadar yeme ve içmenin serbest olduğunu bildirir.",
         "activity_type": "error_spotting",
         "options_tr": [
           "Güneş battıktan sonraki iftar anı",
           "Öğle namazından sonra",
-          "Oruç başlamadan önce fecrden önceki vakit",
+          "Oruç başlamadan, fecirden önceki vakit",
           "İkindi namazından sonra"
         ],
-        "correct_answer": "Oruç başlamadan önce fecrden önceki vakit",
+        "correct_answer": "Oruç başlamadan, fecirden önceki vakit",
         "pairs": null,
         "items": null,
         "correct_order": null
       },
       "display": {
-        "question_tr": "Which statement corrects the mistaken generalisation about the pre-dawn meal?",
+        "question_tr": "Which option corrects the mistake in “Suhoor is eaten after sunset”?",
         "explanation_tr": "Al-Baqarah 2:187 states that eating and drinking are permitted until dawn.",
         "activity_type": "error_spotting",
         "options_tr": [
@@ -2269,7 +2269,7 @@
     },
     "DEEN-U15-S05-001": {
       "source": {
-        "question_tr": "İpucu olmadan tamamla: Oruçlu kişi oruç vaktinde ___ uzak durur.",
+        "question_tr": "İpucu olmadan tamamla: Oruçlu kişi oruç vaktinde yemekten ve ___ uzak durur.",
         "explanation_tr": "İçmekten uzak durmak orucun temel unsurlarındandır.",
         "activity_type": "progressive_recall",
         "options_tr": null,
@@ -2279,7 +2279,7 @@
         "correct_order": null
       },
       "display": {
-        "question_tr": "Complete without a hint: A fasting person abstains from ___ during fasting hours.",
+        "question_tr": "Complete without a hint: A fasting person abstains from eating and ___ during fasting hours.",
         "explanation_tr": "Abstaining from drinking is a main element of fasting.",
         "activity_type": "progressive_recall",
         "options_tr": null,
@@ -2377,7 +2377,7 @@
     },
     "DEEN-U15-S05-005": {
       "source": {
-        "question_tr": "İpucu olmadan tamamla: Oruçlu kişi söz ve davranışlarında da ___ özen gösterir.",
+        "question_tr": "İpucu olmadan tamamla: Oruçlu kişi yalnız yeme içmeyi bırakmaz; yalan ve kötü sözden de uzak durur, güzel ___ özen gösterir.",
         "explanation_tr": "Diyanet Oruç İlmihali orucun irade sorumluluk sabır ve samimiyet eğitimi olduğuna dikkat çeker.",
         "activity_type": "progressive_recall",
         "options_tr": null,
@@ -2387,7 +2387,7 @@
         "correct_order": null
       },
       "display": {
-        "question_tr": "Complete without a hint: A fasting person also takes care to show ___ in speech and behaviour.",
+        "question_tr": "Complete without a hint: A fasting person does not only give up food and drink; they also keep away from lying and bad words and take care to show ___.",
         "explanation_tr": "Diyanet's fasting manual highlights fasting as training in willpower, responsibility, patience and sincerity.",
         "activity_type": "progressive_recall",
         "options_tr": null,
@@ -2737,7 +2737,7 @@
     },
     "DEEN-U15-S05-015": {
       "source": {
-        "question_tr": "Oruç yalnız yeme içmeyi bırakmakla sınırlı düşünülmemelidir hangi tutum da önemlidir?",
+        "question_tr": "Oruç yalnız yeme içmeyi bırakmakla sınırlı düşünülmemelidir. Hangi tutum da önemlidir?",
         "explanation_tr": "Diyanet Oruç İlmihali orucun irade sorumluluk sabır ve samimiyet eğitimi olduğuna dikkat çeker.",
         "activity_type": "multiple_choice",
         "options_tr": [
@@ -2849,7 +2849,7 @@
     "DEEN-U15-S06-002": {
       "source": {
         "question_tr": "Hızlı tekrar: Ramazan orucunu bilerek bozmanın kefaret ayrıntıları için en güvenli ifade hangisidir?",
-        "explanation_tr": "Din İşleri Yüksek Kurulu bazı kefaret hükümlerinde mezhepler arası ayrıntı farklarını açıkça gösterir. Ilnura bu ayrıntıyı evrensel tek cevap yapmaz.",
+        "explanation_tr": "Kefaretin bazı ayrıntılarında mezhepler farklı görüştedir. Örneğin Ramazan orucunu bilerek yiyip içerek bozmak Hanefî ve Mâlikîlere göre kefaret gerektirir; Şâfiî ve Hanbelîlere göre yalnız kaza gerekir.",
         "activity_type": "speed_review",
         "options_tr": [
           "Bütün mezhepler her durumda tamamen aynı kefaret hükmünü verir",
@@ -2864,7 +2864,7 @@
       },
       "display": {
         "question_tr": "Quick review: What is the safest statement about the details of expiation for deliberately invalidating a Ramadan fast?",
-        "explanation_tr": "The High Board of Religious Affairs clearly identifies differences in details between schools of law in some rulings on expiation. Ilnura does not make these details a single universal answer.",
+        "explanation_tr": "The schools of law hold different views on some details of expiation. For example, deliberately breaking a Ramadan fast by eating or drinking requires expiation according to the Hanafis and Malikis; according to the Shafi'is and Hanbalis only making up the fast is required.",
         "activity_type": "speed_review",
         "options_tr": [
           "All schools give exactly the same ruling on expiation in every situation",
@@ -2959,7 +2959,7 @@
     },
     "DEEN-U15-S06-005": {
       "source": {
-        "question_tr": "Hızlı tekrar: vakit hakkında aşağıdaki ifadelerden hangisi doğrudur?",
+        "question_tr": "Hızlı tekrar: Oruç hangi vakitler arasında tutulur?",
         "explanation_tr": "Bakara 2:187 yeme içmenin fecre kadar serbest olduğunu sonra orucun geceye kadar tamamlanmasını bildirir.",
         "activity_type": "multiple_choice",
         "options_tr": [
@@ -2974,7 +2974,7 @@
         "correct_order": null
       },
       "display": {
-        "question_tr": "Quick review: Which statement about fasting time is correct?",
+        "question_tr": "Quick review: Between which times is the fast kept?",
         "explanation_tr": "Al-Baqarah 2:187 states that eating and drinking are permitted until dawn and that the fast is then completed until nightfall.",
         "activity_type": "multiple_choice",
         "options_tr": [
@@ -3034,7 +3034,7 @@
     "DEEN-U15-S06-007": {
       "source": {
         "question_tr": "Doğru mu, yanlış mı? Ramazan kefaretinin bütün ayrıntıları mezhepler arasında her durumda aynıdır.",
-        "explanation_tr": "Din İşleri Yüksek Kurulu bazı kefaret hükümlerinde mezhepler arası ayrıntı farklarını açıkça gösterir. Ilnura bu ayrıntıyı evrensel tek cevap yapmaz.",
+        "explanation_tr": "Kefaretin bazı ayrıntılarında mezhepler farklı görüştedir. Örneğin Ramazan orucunu bilerek yiyip içerek bozmak Hanefî ve Mâlikîlere göre kefaret gerektirir; Şâfiî ve Hanbelîlere göre yalnız kaza gerekir.",
         "activity_type": "true_false",
         "options_tr": [
           "Doğru",
@@ -3047,7 +3047,7 @@
       },
       "display": {
         "question_tr": "True or false? All details of expiation for a Ramadan fast are identical between schools of law in every situation.",
-        "explanation_tr": "The High Board of Religious Affairs clearly identifies differences in details between schools of law in some rulings on expiation. Ilnura does not make these details a single universal answer.",
+        "explanation_tr": "The schools of law hold different views on some details of expiation. For example, deliberately breaking a Ramadan fast by eating or drinking requires expiation according to the Hanafis and Malikis; according to the Shafi'is and Hanbalis only making up the fast is required.",
         "activity_type": "true_false",
         "options_tr": [
           "True",
@@ -3295,7 +3295,7 @@
     },
     "DEEN-U15-S07-001": {
       "source": {
-        "question_tr": "Challenge: Ramazan ayının Kur'an'la ilişkisi nedir?",
+        "question_tr": "Ramazan ayının Kur'an'la ilişkisi nedir?",
         "explanation_tr": "Bakara 2:185 Ramazan'ı Kur'an'ın indirildiği ay olarak tanıtır.",
         "activity_type": "multiple_choice",
         "options_tr": [
@@ -3310,7 +3310,7 @@
         "correct_order": null
       },
       "display": {
-        "question_tr": "Challenge: What is Ramadan's connection to the Quran?",
+        "question_tr": "What is Ramadan's connection to the Quran?",
         "explanation_tr": "Al-Baqarah 2:185 identifies Ramadan as the month in which the Quran was revealed.",
         "activity_type": "multiple_choice",
         "options_tr": [
@@ -3406,7 +3406,7 @@
     },
     "DEEN-U15-S07-004": {
       "source": {
-        "question_tr": "Challenge: unutarak yemek hakkında aşağıdaki ifadelerden hangisi doğrudur?",
+        "question_tr": "Oruçluyken unutarak yemek hakkında aşağıdaki ifadelerden hangisi doğrudur?",
         "explanation_tr": "Sahih hadisler ve Diyanet ilmihalinde unutarak yeme içmenin orucu bozmadığı açıklanır.",
         "activity_type": "multiple_choice",
         "options_tr": [
@@ -3421,7 +3421,7 @@
         "correct_order": null
       },
       "display": {
-        "question_tr": "Challenge: Which statement about eating forgetfully is correct?",
+        "question_tr": "Which statement about eating forgetfully while fasting is correct?",
         "explanation_tr": "Authentic hadiths and Diyanet's manual explain that eating or drinking forgetfully does not invalidate the fast.",
         "activity_type": "multiple_choice",
         "options_tr": [

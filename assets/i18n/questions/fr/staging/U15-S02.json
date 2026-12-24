@@ -194,7 +194,7 @@
     },
     "DEEN-U15-S02-006": {
       "source": {
-        "question_tr": "Doğru mu, yanlış mı? Orucunu unutarak yiyen kişi hatırlayınca orucuna devam eder.",
+        "question_tr": "Doğru mu, yanlış mı? Oruçlu olduğunu unutup yiyen kişi, hatırlayınca orucuna devam eder.",
         "explanation_tr": "Sahih hadisler ve Diyanet ilmihalinde unutarak yeme içmenin orucu bozmadığı açıklanır.",
         "activity_type": "true_false",
         "options_tr": [
@@ -207,7 +207,7 @@
         "correct_order": null
       },
       "display": {
-        "question_tr": "Vrai ou faux ? Une personne qui mange par oubli continue son jeûne lorsqu’elle s’en souvient.",
+        "question_tr": "Vrai ou faux ? Une personne qui mange en oubliant qu’elle jeûne continue son jeûne lorsqu’elle s’en souvient.",
         "explanation_tr": "Des hadiths authentiques et le manuel de Diyanet précisent que manger ou boire par oubli n’invalide pas le jeûne.",
         "activity_type": "true_false",
         "options_tr": [
@@ -408,7 +408,7 @@
     },
     "DEEN-U15-S02-012": {
       "source": {
-        "question_tr": "Vakit hakkında yapılan yanlış genellemeyi hangi ifade düzeltir?",
+        "question_tr": "“Ramazan orucu yalnız öğle ile ikindi arasında tutulur.” ifadesindeki hatayı hangi seçenek düzeltir?",
         "explanation_tr": "Bakara 2:187 yeme içmenin fecre kadar serbest olduğunu sonra orucun geceye kadar tamamlanmasını bildirir.",
         "activity_type": "error_spotting",
         "options_tr": [
@@ -423,7 +423,7 @@
         "correct_order": null
       },
       "display": {
-        "question_tr": "Quelle proposition corrige l’idée erronée sur les heures du jeûne ?",
+        "question_tr": "« Le jeûne de Ramadan s’observe seulement entre midi et l’après-midi. » Quelle option corrige l’erreur de cette affirmation ?",
         "explanation_tr": "La sourate Al-Baqara (2:187) permet de manger et de boire jusqu’à l’aube et ordonne ensuite d’achever le jeûne jusqu’à la nuit.",
         "activity_type": "error_spotting",
         "options_tr": [
@@ -483,13 +483,13 @@
     "DEEN-U15-S02-014": {
       "source": {
         "question_tr": "Boşluğu tamamla: Kefaretin bazı ayrıntılarında mezhep ___ bulunabilir.",
-        "explanation_tr": "Din İşleri Yüksek Kurulu bazı kefaret hükümlerinde mezhepler arası ayrıntı farklarını açıkça gösterir. Ilnura bu ayrıntıyı evrensel tek cevap yapmaz.",
+        "explanation_tr": "Kefaretin bazı ayrıntılarında mezhepler farklı görüştedir. Örneğin Ramazan orucunu bilerek yiyip içerek bozmak Hanefî ve Mâlikîlere göre kefaret gerektirir; Şâfiî ve Hanbelîlere göre yalnız kaza gerekir.",
         "activity_type": "fill_blank",
         "options_tr": [
-          "uzak",
-          "oruç",
+          "düşmanlığı",
+          "yarışması",
           "farklılığı",
-          "batıncaya"
+          "takvimi"
         ],
         "correct_answer": "farklılığı",
         "pairs": null,
@@ -498,13 +498,13 @@
       },
       "display": {
         "question_tr": "Complète : certains détails de l’expiation présentent ___ entre les écoles juridiques.",
-        "explanation_tr": "Le Haut Conseil des affaires religieuses reconnaît des divergences entre écoles juridiques dans certains détails de l’expiation. Ilnura ne transforme pas ces détails en une réponse universelle unique.",
+        "explanation_tr": "Les écoles juridiques divergent sur certains détails de l’expiation. Par exemple, rompre volontairement le jeûne de Ramadan en mangeant ou en buvant exige une expiation selon les hanafites et les malikites ; selon les chaféites et les hanbalites, il faut seulement rattraper le jour.",
         "activity_type": "fill_blank",
         "options_tr": [
-          "abstinence",
-          "le jeûne",
+          "de l’hostilité",
+          "une compétition",
           "des différences",
-          "jusqu’au coucher du soleil"
+          "un calendrier"
         ],
         "correct_answer": "des différences",
         "pairs": null,

@@ -192,7 +192,7 @@
     },
     "DEEN-U15-S02-006": {
       "source": {
-        "question_tr": "Doğru mu, yanlış mı? Orucunu unutarak yiyen kişi hatırlayınca orucuna devam eder.",
+        "question_tr": "Doğru mu, yanlış mı? Oruçlu olduğunu unutup yiyen kişi, hatırlayınca orucuna devam eder.",
         "explanation_tr": "Sahih hadisler ve Diyanet ilmihalinde unutarak yeme içmenin orucu bozmadığı açıklanır.",
         "activity_type": "true_false",
         "options_tr": [
@@ -205,7 +205,7 @@
         "correct_order": null
       },
       "display": {
-        "question_tr": "Richtig oder falsch? Wer aus Vergessen während des Fastens isst, setzt sein Fasten fort, sobald er sich erinnert.",
+        "question_tr": "Richtig oder falsch? Wer vergisst, dass er fastet, und etwas isst, setzt sein Fasten fort, sobald er sich erinnert.",
         "explanation_tr": "Authentische Hadithe und das Fastenhandbuch der Diyanet erläutern, dass Essen und Trinken aus Vergessen das Fasten nicht brechen.",
         "activity_type": "true_false",
         "options_tr": [
@@ -406,7 +406,7 @@
     },
     "DEEN-U15-S02-012": {
       "source": {
-        "question_tr": "Vakit hakkında yapılan yanlış genellemeyi hangi ifade düzeltir?",
+        "question_tr": "“Ramazan orucu yalnız öğle ile ikindi arasında tutulur.” ifadesindeki hatayı hangi seçenek düzeltir?",
         "explanation_tr": "Bakara 2:187 yeme içmenin fecre kadar serbest olduğunu sonra orucun geceye kadar tamamlanmasını bildirir.",
         "activity_type": "error_spotting",
         "options_tr": [
@@ -421,7 +421,7 @@
         "correct_order": null
       },
       "display": {
-        "question_tr": "Welche Antwort korrigiert eine falsche Behauptung über die tägliche Fastenzeit?",
+        "question_tr": "„Im Ramadan fastet man nur zwischen Mittag und Nachmittag.“ Welche Antwort korrigiert den Fehler in dieser Aussage?",
         "explanation_tr": "Al-Baqara 2:187 erklärt, dass Essen und Trinken bis zur Morgendämmerung erlaubt sind und das Fasten danach bis zum Einbruch der Nacht fortgesetzt wird.",
         "activity_type": "error_spotting",
         "options_tr": [
@@ -481,13 +481,13 @@
     "DEEN-U15-S02-014": {
       "source": {
         "question_tr": "Boşluğu tamamla: Kefaretin bazı ayrıntılarında mezhep ___ bulunabilir.",
-        "explanation_tr": "Din İşleri Yüksek Kurulu bazı kefaret hükümlerinde mezhepler arası ayrıntı farklarını açıkça gösterir. Ilnura bu ayrıntıyı evrensel tek cevap yapmaz.",
+        "explanation_tr": "Kefaretin bazı ayrıntılarında mezhepler farklı görüştedir. Örneğin Ramazan orucunu bilerek yiyip içerek bozmak Hanefî ve Mâlikîlere göre kefaret gerektirir; Şâfiî ve Hanbelîlere göre yalnız kaza gerekir.",
         "activity_type": "fill_blank",
         "options_tr": [
-          "uzak",
-          "oruç",
+          "düşmanlığı",
+          "yarışması",
           "farklılığı",
-          "batıncaya"
+          "takvimi"
         ],
         "correct_answer": "farklılığı",
         "pairs": null,
@@ -496,13 +496,13 @@
       },
       "display": {
         "question_tr": "Ergänze: Bei manchen Fragen zur Kaffara gibt es ______ zwischen den Rechtsschulen.",
-        "explanation_tr": "Der Hohe Rat für Religionsangelegenheiten erläutert Unterschiede zwischen Rechtsschulen bei einzelnen Kaffara-Regeln. Ilnura bewertet diese Detailfragen nicht pauschal nach nur einer Rechtsauffassung.",
+        "explanation_tr": "Bei manchen Einzelheiten der Kaffara vertreten die Rechtsschulen unterschiedliche Ansichten. Wer zum Beispiel das Ramadan-Fasten absichtlich durch Essen oder Trinken bricht, muss nach den Hanafiten und Malikiten eine Kaffara leisten; nach den Schafiiten und Hanbaliten muss er den Tag nur nachholen.",
         "activity_type": "fill_blank",
         "options_tr": [
-          "fernzuhalten",
-          "Fasten",
+          "Feindschaft",
+          "einen Wettkampf",
           "Unterschiede",
-          "Sonnenuntergang"
+          "einen Kalender"
         ],
         "correct_answer": "Unterschiede",
         "pairs": null,

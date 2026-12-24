@@ -51,7 +51,7 @@
     "DEEN-U13-S06-002": {
       "source": {
         "question_tr": "Hızlı tekrar: Farz namazların rekât sayıları ve kılınış şekilleri nasıl belirlenmiştir?",
-        "explanation_tr": "Din İşleri Yüksek Kurulu namazın genel hüküm ve rükünlerinin Kur'an ayrıntılarının Hz. Peygamber'in sünnetiyle belirlendiğini açıklar.",
+        "explanation_tr": "Din İşleri Yüksek Kurulu, namazın genel hükümlerinin ve rükünlerinin Kur'an'la, ayrıntılarının ise Hz. Peygamber'in sünnetiyle belirlendiğini açıklar.",
         "activity_type": "speed_review",
         "options_tr": [
           "Her toplumun kendi tercihine göre",
@@ -66,7 +66,7 @@
       },
       "display": {
         "question_tr": "Révision rapide : d’où proviennent le nombre de rakʿât et les modalités des prières obligatoires ?",
-        "explanation_tr": "Selon le Haut Conseil des affaires religieuses, le Coran établit les prescriptions générales et les piliers de la prière, tandis que la Sunna du Prophète en précise les modalités.",
+        "explanation_tr": "Le Haut Conseil des affaires religieuses explique que les prescriptions générales et les piliers de la prière sont établis par le Coran, et ses détails par la Sunna du Prophète.",
         "activity_type": "speed_review",
         "options_tr": [
           "Selon les préférences de chaque communauté",
@@ -130,10 +130,10 @@
         "options_tr": [
           "Kıbleyi değiştirmeyi",
           "Vakti uzatmayı",
-          "Hangi namazı Allah için kıldığını bilinçle yöneltmeyi",
+          "Hangi namazı kıldığını bilerek Allah için namaza yönelmeyi",
           "Rekât sayısını rastgele seçmeyi"
         ],
-        "correct_answer": "Hangi namazı Allah için kıldığını bilinçle yöneltmeyi",
+        "correct_answer": "Hangi namazı kıldığını bilerek Allah için namaza yönelmeyi",
         "pairs": null,
         "items": null,
         "correct_order": null
@@ -145,10 +145,10 @@
         "options_tr": [
           "Modifier l’orientation de la prière",
           "Prolonger le temps imparti",
-          "Formuler consciemment l’intention d’accomplir une prière déterminée pour Allah",
+          "Se tourner vers Allah dans la prière en sachant quelle prière on accomplit",
           "Choisir au hasard le nombre de rakʿât"
         ],
-        "correct_answer": "Formuler consciemment l’intention d’accomplir une prière déterminée pour Allah",
+        "correct_answer": "Se tourner vers Allah dans la prière en sachant quelle prière on accomplit",
         "pairs": null,
         "items": null,
         "correct_order": null,
@@ -236,7 +236,7 @@
     "DEEN-U13-S06-007": {
       "source": {
         "question_tr": "Doğru mu, yanlış mı? Farz namazların rekât sayıları kişilerin serbest tercihine bırakılmıştır.",
-        "explanation_tr": "Din İşleri Yüksek Kurulu namazın genel hüküm ve rükünlerinin Kur'an ayrıntılarının Hz. Peygamber'in sünnetiyle belirlendiğini açıklar.",
+        "explanation_tr": "Din İşleri Yüksek Kurulu, namazın genel hükümlerinin ve rükünlerinin Kur'an'la, ayrıntılarının ise Hz. Peygamber'in sünnetiyle belirlendiğini açıklar.",
         "activity_type": "true_false",
         "options_tr": [
           "Doğru",
@@ -249,7 +249,7 @@
       },
       "display": {
         "question_tr": "Vrai ou faux ? Le nombre de rakʿât des prières obligatoires dépend des préférences personnelles.",
-        "explanation_tr": "Selon le Haut Conseil des affaires religieuses, le Coran établit les prescriptions générales et les piliers de la prière, tandis que la Sunna du Prophète en précise les modalités.",
+        "explanation_tr": "Le Haut Conseil des affaires religieuses explique que les prescriptions générales et les piliers de la prière sont établis par le Coran, et ses détails par la Sunna du Prophète.",
         "activity_type": "true_false",
         "options_tr": [
           "Vrai",
@@ -305,10 +305,10 @@
         "explanation_tr": "Niyet ibadeti bilinçli olarak Allah'a yöneltme ve kılınacak namazı belirleme boyutudur.",
         "activity_type": "fill_blank",
         "options_tr": [
-          "vakti",
-          "beş",
+          "ilgisizliği",
+          "isteksizliği",
           "yönelişi",
-          "iki"
+          "itirazı"
         ],
         "correct_answer": "yönelişi",
         "pairs": null,
@@ -320,10 +320,10 @@
         "explanation_tr": "L’intention consiste à orienter consciemment son adoration vers Allah en déterminant la prière que l’on va accomplir.",
         "activity_type": "fill_blank",
         "options_tr": [
-          "horaire",
-          "cinq",
+          "indifférence",
+          "réticence",
           "orientation",
-          "deux"
+          "objection"
         ],
         "correct_answer": "orientation",
         "pairs": null,
@@ -342,7 +342,7 @@
         "explanation_tr": "Diyanet Namaz İlmihali'nde sabah namazının farzı iki rekât olarak öğretilir.",
         "activity_type": "fill_blank",
         "options_tr": [
-          "vakti",
+          "üç",
           "beş",
           "iki",
           "dört"
@@ -357,7 +357,7 @@
         "explanation_tr": "Le guide de la prière de Diyanet enseigne que la prière obligatoire de l’aube (fajr) comprend deux rakʿât.",
         "activity_type": "fill_blank",
         "options_tr": [
-          "horaire",
+          "trois",
           "cinq",
           "deux",
           "quatre"

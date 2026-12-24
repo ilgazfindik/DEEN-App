@@ -13,7 +13,7 @@
   "translations": {
     "DEEN-U11-S07-001": {
       "source": {
-        "question_tr": "Challenge: temizlik neden ibadet bölümünde önemlidir?",
+        "question_tr": "Temizlik ibadetler açısından neden önemlidir?",
         "explanation_tr": "Temizlik özellikle namaz gibi ibadetlerin hazırlığıyla bağlantılıdır.",
         "activity_type": "multiple_choice",
         "options_tr": [
@@ -28,7 +28,7 @@
         "correct_order": null
       },
       "display": {
-        "question_tr": "Défi : pourquoi la propreté est-elle importante pour l’adoration ?",
+        "question_tr": "Pourquoi la propreté est-elle importante pour l’adoration ?",
         "explanation_tr": "La propreté est notamment liée à la préparation d’actes d’adoration comme la prière rituelle.",
         "activity_type": "multiple_choice",
         "options_tr": [
@@ -51,7 +51,7 @@
     "DEEN-U11-S07-002": {
       "source": {
         "question_tr": "Şekil ve ruh konusunda doğru ifade hangisidir?",
-        "explanation_tr": "Diyanet tefsiri ibadette şeklin vazgeçilmez niyet ve ihlasın ise öz ve ruh olduğunu belirtir.",
+        "explanation_tr": "Diyanet tefsirine göre ibadette şekil vazgeçilmezdir; niyet ve ihlas ise ibadetin özü ve ruhudur.",
         "activity_type": "multiple_choice",
         "options_tr": [
           "Sadece şekil önemlidir niyet gereksizdir",
@@ -124,7 +124,7 @@
     },
     "DEEN-U11-S07-004": {
       "source": {
-        "question_tr": "Challenge: Düzenli ibadet neyi destekleyebilir?",
+        "question_tr": "Düzenli ibadet neyi destekleyebilir?",
         "explanation_tr": "İbadetlerin eğitici yönleri sorumluluk ve düzen bilincini destekleyebilir.",
         "activity_type": "multiple_choice",
         "options_tr": [
@@ -139,7 +139,7 @@
         "correct_order": null
       },
       "display": {
-        "question_tr": "Défi : que peut favoriser la pratique régulière de l’adoration ?",
+        "question_tr": "Que peut favoriser la pratique régulière de l’adoration ?",
         "explanation_tr": "La dimension éducative de l’adoration peut développer le sens des responsabilités et de l’ordre.",
         "activity_type": "multiple_choice",
         "options_tr": [
@@ -236,7 +236,7 @@
     "DEEN-U11-S07-007": {
       "source": {
         "question_tr": "Bir arkadaşın şekil ve ruh hakkında doğru bilgiyi soruyor. Hangisini söylersin?",
-        "explanation_tr": "Diyanet tefsiri ibadette şeklin vazgeçilmez niyet ve ihlasın ise öz ve ruh olduğunu belirtir.",
+        "explanation_tr": "Diyanet tefsirine göre ibadette şekil vazgeçilmezdir; niyet ve ihlas ise ibadetin özü ve ruhudur.",
         "activity_type": "scenario",
         "options_tr": [
           "Sadece şekil önemlidir niyet gereksizdir",
@@ -346,21 +346,21 @@
     },
     "DEEN-U11-S07-010": {
       "source": {
-        "question_tr": "İpucu olmadan tamamla: Niyet ibadete bilinçli bir ___ kazandırır.",
+        "question_tr": "İpucu olmadan tamamla: Bir ibadeti Allah rızası için yapmaya kalpten karar vermeye ___ denir.",
         "explanation_tr": "Niyet kulluk davranışının bilinç ve yöneliş boyutunu güçlendirir.",
         "activity_type": "progressive_recall",
         "options_tr": null,
-        "correct_answer": "yöneliş",
+        "correct_answer": "niyet",
         "pairs": null,
         "items": null,
         "correct_order": null
       },
       "display": {
-        "question_tr": "Complète sans indice : l’intention donne à l’adoration une ___ consciente.",
+        "question_tr": "Complète sans indice : décider dans son cœur d’accomplir un acte d’adoration pour l’agrément d’Allah s’appelle l’___.",
         "explanation_tr": "L’intention renforce la conscience et l’orientation qui accompagnent les actes d’adoration.",
         "activity_type": "progressive_recall",
         "options_tr": null,
-        "correct_answer": "orientation",
+        "correct_answer": "intention",
         "pairs": null,
         "items": null,
         "correct_order": null,
@@ -373,7 +373,7 @@
     },
     "DEEN-U11-S07-011": {
       "source": {
-        "question_tr": "İpucu olmadan tamamla: Temizlik bazı ibadetlere ___ niteliği taşır.",
+        "question_tr": "İpucu olmadan tamamla: Namazdan önce abdest almak ve temizlenmek, namaza ___ yapmaktır.",
         "explanation_tr": "Temizlik özellikle namaz gibi ibadetlerin hazırlığıyla bağlantılıdır.",
         "activity_type": "progressive_recall",
         "options_tr": null,
@@ -383,7 +383,7 @@
         "correct_order": null
       },
       "display": {
-        "question_tr": "Complète sans indice : la propreté sert de ___ à certains actes d’adoration.",
+        "question_tr": "Complète sans indice : faire ses ablutions et se purifier avant la prière sert de ___ à la prière.",
         "explanation_tr": "La propreté est notamment liée à la préparation d’actes d’adoration comme la prière rituelle.",
         "activity_type": "progressive_recall",
         "options_tr": null,

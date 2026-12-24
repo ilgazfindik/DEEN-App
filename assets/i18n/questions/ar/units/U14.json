@@ -86,10 +86,10 @@
       "source_evidence_note_ar": "رُبطت أركان الصلاة المشتركة وكيفيتها بالمصادر الرسمية للأركان والأحكام."
     },
     "DEEN-U14-S01-004": {
-      "question_ar": "مفهوم أساسي: ما العبارة الصحيحة عن السجود عند العذر؟",
+      "question_ar": "مفهوم أساسي: ما التيسير المتاح لمن اشتد مرضه حتى لا يستطيع السجود؟",
       "correct_answer_ar": "رخصة الصلاة بالإيماء بحسب الاستطاعة",
       "explanation_ar": "توضح المصادر الفقهية المعتمدة أن أركان الصلاة تُؤدّى بحسب الاستطاعة عند المرض أو العذر.",
-      "source_question_tr": "Temel kavram: mazerette secde konusunda doğru ifade hangisidir?",
+      "source_question_tr": "Temel kavram: Secde yapamayacak kadar hasta olan kişi için hangi kolaylık vardır?",
       "source_correct_answer_tr": "Gücüne göre îmâ ile kılma ruhsatı",
       "source_options_tr": [
         "Namazı daima terk etme",
@@ -242,10 +242,10 @@
       "source_question_tr": "Boşluğu tamamla: Rükû namazda ___ hareketidir.",
       "source_correct_answer_tr": "eğilme",
       "source_options_tr": [
-        "iftitah",
-        "ayakta",
+        "oturma",
+        "ayakta durma",
         "eğilme",
-        "okumayı"
+        "yere kapanma"
       ],
       "source_pairs_tr": null,
       "source_items_tr": null,
@@ -255,10 +255,10 @@
       "expert_approved": false,
       "status": "model_translated_pending_expert_review",
       "options_ar": [
-        "الإحرام",
-        "قائمًا",
+        "الجلوس",
+        "القيام",
         "الانحناء",
-        "القراءة"
+        "السجود"
       ],
       "source_evidence_note_ar": "رُبطت أركان الصلاة المشتركة وكيفيتها بالمصادر الرسمية للأركان والأحكام."
     },
@@ -269,10 +269,10 @@
       "source_question_tr": "Boşluğu tamamla: Namaz rükünleri aceleye getirilmeden ___ yerine getirilir.",
       "source_correct_answer_tr": "sükûnetle",
       "source_options_tr": [
-        "iftitah",
-        "ayakta",
+        "telaşla",
+        "dikkatsizce",
         "sükûnetle",
-        "okumayı"
+        "gelişigüzel"
       ],
       "source_pairs_tr": null,
       "source_items_tr": null,
@@ -282,10 +282,10 @@
       "expert_approved": false,
       "status": "model_translated_pending_expert_review",
       "options_ar": [
-        "الإحرام",
-        "سرعة",
+        "ارتباك",
+        "إهمال",
         "سكينة",
-        "القراءة"
+        "عشوائية"
       ],
       "source_evidence_note_ar": "رُبطت أركان الصلاة المشتركة وكيفيتها بالمصادر الرسمية للأركان والأحكام."
     },
@@ -296,10 +296,10 @@
       "source_question_tr": "Boşluğu tamamla: Namaz ___ tekbiriyle başlar.",
       "source_correct_answer_tr": "iftitah",
       "source_options_tr": [
-        "ayakta",
-        "okumayı",
+        "teşrik",
+        "kunut",
         "iftitah",
-        "eğilme"
+        "bayram"
       ],
       "source_pairs_tr": null,
       "source_items_tr": null,
@@ -309,10 +309,10 @@
       "expert_approved": false,
       "status": "model_translated_pending_expert_review",
       "options_ar": [
-        "قائمًا",
-        "القراءة",
+        "التشريق",
+        "القنوت",
         "الإحرام",
-        "الانحناء"
+        "العيد"
       ],
       "source_evidence_note_ar": "رُبطت أركان الصلاة المشتركة وكيفيتها بالمصادر الرسمية للأركان والأحكام."
     },
@@ -323,10 +323,10 @@
       "source_question_tr": "Eksik kavramı seç: Namazın tekrarlanan temel bölümüne ___ denir.",
       "source_correct_answer_tr": "rekât",
       "source_options_tr": [
-        "iftitah",
-        "ayakta",
+        "ezan",
+        "hutbe",
         "rekât",
-        "okumayı"
+        "kamet"
       ],
       "source_pairs_tr": null,
       "source_items_tr": null,
@@ -336,10 +336,10 @@
       "expert_approved": false,
       "status": "model_translated_pending_expert_review",
       "options_ar": [
-        "الإحرام",
-        "قائمًا",
+        "الأذان",
+        "الخطبة",
         "الركعة",
-        "القراءة"
+        "الإقامة"
       ],
       "source_evidence_note_ar": "رُبطت أركان الصلاة المشتركة وكيفيتها بالمصادر الرسمية للأركان والأحكام."
     },
@@ -350,10 +350,10 @@
       "source_question_tr": "Eksik kavramı seç: Secde yapamayan kişi gücüne göre ___ ile kılabilir.",
       "source_correct_answer_tr": "îmâ",
       "source_options_tr": [
-        "iftitah",
-        "ayakta",
+        "kamet",
+        "hutbe",
         "îmâ",
-        "okumayı"
+        "ezan"
       ],
       "source_pairs_tr": null,
       "source_items_tr": null,
@@ -363,18 +363,18 @@
       "expert_approved": false,
       "status": "model_translated_pending_expert_review",
       "options_ar": [
-        "الإحرام",
-        "قائمًا",
+        "الإقامة",
+        "الخطبة",
         "الإيماء",
-        "القراءة"
+        "الأذان"
       ],
       "source_evidence_note_ar": "رُبطت رخصة الصلاة جلوسًا أو بالإيماء عند العذر بقرار المجلس الأعلى للشؤون الدينية."
     },
     "DEEN-U14-S02-001": {
-      "question_ar": "مراجعة المفهوم: أي عبارة صحيحة عن القيام عند العذر؟",
+      "question_ar": "مراجعة المفهوم: ما الصحيح في حق من اشتد مرضه حتى لا يستطيع القيام؟",
       "correct_answer_ar": "يمكنه أن يصلي جالسًا",
       "explanation_ar": "تدلّ سنة النبي ﷺ في شأن المريض على أن من عجز عن القيام يصلي جالسًا.",
-      "source_question_tr": "Kavram kontrolü: mazerette kıyam hakkında aşağıdaki ifadelerden hangisi doğrudur?",
+      "source_question_tr": "Kavram kontrolü: Ayakta duramayacak kadar hasta olan kişi için hangisi doğrudur?",
       "source_correct_answer_tr": "Namazını oturarak kılabilir",
       "source_options_tr": [
         "Namazı tamamen terk eder",
@@ -425,10 +425,10 @@
       "source_evidence_note_ar": "رُبطت أركان الصلاة المشتركة وكيفيتها بالمصادر الرسمية للأركان والأحكام."
     },
     "DEEN-U14-S02-003": {
-      "question_ar": "ما العبارة الصحيحة عن كيفية تعلّم الصلاة؟",
-      "correct_answer_ar": "يبيّن كيفية تطبيق الأمر العام الوارد في القرآن",
+      "question_ar": "بماذا تفيدنا سنة النبي ﷺ في تعلّم الصلاة؟",
+      "correct_answer_ar": "تبيّن كيفية تطبيق الأمر العام الوارد في القرآن",
       "explanation_ar": "تفاصيل الصلاة بُيّنت بتطبيق النبي ﷺ، كما في حديث: «صلّوا كما رأيتموني أصلّي».",
-      "source_question_tr": "Namazın öğrenilmesi konusunda doğru ifade hangisidir?",
+      "source_question_tr": "Hz. Peygamber'in sünneti, namazı öğrenmemizde ne işe yarar?",
       "source_correct_answer_tr": "Kur'an'daki genel emrin nasıl uygulanacağını gösterir",
       "source_options_tr": [
         "Namazın Kur'an'la ilgisini kaldırır",
@@ -444,10 +444,10 @@
       "expert_approved": false,
       "status": "model_translated_pending_expert_review",
       "options_ar": [
-        "يلغي صلة الصلاة بالقرآن",
-        "يجعل لكل شخص عددًا مختلفًا من الركعات",
-        "يبيّن كيفية تطبيق الأمر العام الوارد في القرآن",
-        "يلغي شرط الوقت"
+        "تلغي صلة الصلاة بالقرآن",
+        "تجعل لكل شخص عددًا مختلفًا من الركعات",
+        "تبيّن كيفية تطبيق الأمر العام الوارد في القرآن",
+        "تلغي شرط الوقت"
       ],
       "source_evidence_note_ar": "رُبطت أركان الصلاة المشتركة وكيفيتها بالمصادر الرسمية للأركان والأحكام."
     },
@@ -548,10 +548,10 @@
       "source_evidence_note_ar": "رُبطت أركان الصلاة المشتركة وكيفيتها بالمصادر الرسمية للأركان والأحكام."
     },
     "DEEN-U14-S02-008": {
-      "question_ar": "يسألك صديق عن كيفية تعلّم الصلاة. ما المعلومة الصحيحة التي تقولها له؟",
-      "correct_answer_ar": "يبيّن كيفية تطبيق الأمر العام الوارد في القرآن",
+      "question_ar": "يسألك صديق عن فائدة سنة النبي ﷺ في تعلّم الصلاة. ماذا تقول له؟",
+      "correct_answer_ar": "تبيّن كيفية تطبيق الأمر العام الوارد في القرآن",
       "explanation_ar": "تفاصيل الصلاة بُيّنت بتطبيق النبي ﷺ، كما في حديث: «صلّوا كما رأيتموني أصلّي».",
-      "source_question_tr": "Bir arkadaşın namazın öğrenilmesi hakkında doğru bilgiyi soruyor. Hangisini söylersin?",
+      "source_question_tr": "Bir arkadaşın, namazı öğrenirken Hz. Peygamber'in sünnetinin ne işe yaradığını soruyor. Hangisini söylersin?",
       "source_correct_answer_tr": "Kur'an'daki genel emrin nasıl uygulanacağını gösterir",
       "source_options_tr": [
         "Namazın Kur'an'la ilgisini kaldırır",
@@ -567,10 +567,10 @@
       "expert_approved": false,
       "status": "model_translated_pending_expert_review",
       "options_ar": [
-        "يلغي صلة الصلاة بالقرآن",
-        "يجعل لكل شخص عددًا مختلفًا من الركعات",
-        "يبيّن كيفية تطبيق الأمر العام الوارد في القرآن",
-        "يلغي شرط الوقت"
+        "تلغي صلة الصلاة بالقرآن",
+        "تجعل لكل شخص عددًا مختلفًا من الركعات",
+        "تبيّن كيفية تطبيق الأمر العام الوارد في القرآن",
+        "تلغي شرط الوقت"
       ],
       "source_evidence_note_ar": "رُبطت أركان الصلاة المشتركة وكيفيتها بالمصادر الرسمية للأركان والأحكام."
     },
@@ -608,10 +608,10 @@
       "source_question_tr": "Bir öğrenci “Namazın sonunda oturuş diye bir bölüm yoktur.” diyor. Bu düşünceyi hangi ifade en doğru biçimde düzeltir?",
       "source_correct_answer_tr": "Namazın sonunda yapılan ve ka'de-i ahire denen oturuş",
       "source_options_tr": [
-        "İmsak",
-        "Teyemmüm",
+        "İki secde arasında yapılan kısa oturuş",
+        "Rükûdan sonra yapılan kısa duruş",
         "Namazın sonunda yapılan ve ka'de-i ahire denen oturuş",
-        "İftitah"
+        "Dört rekâtlı namazda ikinci rekâttan sonra yapılan oturuş"
       ],
       "source_pairs_tr": null,
       "source_items_tr": null,
@@ -621,10 +621,10 @@
       "expert_approved": false,
       "status": "model_translated_pending_expert_review",
       "options_ar": [
-        "الإمساك",
-        "التيمم",
+        "الجلسة القصيرة بين السجدتين",
+        "الوقوف القصير بعد الركوع",
         "جلوس في آخر الصلاة يُسمّى القعدة الأخيرة",
-        "الافتتاح"
+        "الجلوس بعد الركعة الثانية في الصلاة الرباعية"
       ],
       "source_evidence_note_ar": "رُبطت أركان الصلاة المشتركة وكيفيتها بالمصادر الرسمية للأركان والأحكام."
     },
@@ -656,10 +656,10 @@
       "source_evidence_note_ar": "رُبطت رخصة الصلاة جلوسًا أو بالإيماء عند العذر بقرار المجلس الأعلى للشؤون الدينية."
     },
     "DEEN-U14-S02-012": {
-      "question_ar": "أي عبارة تصحح التعميم الخاطئ بشأن القراءة في الصلاة؟",
+      "question_ar": "قول: «القراءة في الصلاة هي مجرد الصمت» قول خاطئ. فما المقصود بالقراءة في الصلاة؟",
       "correct_answer_ar": "تلاوة شيء من القرآن في القيام",
       "explanation_ar": "القراءة في الصلاة هي ركن تلاوة شيء من القرآن في القيام.",
-      "source_question_tr": "Kıraat hakkında yapılan yanlış genellemeyi hangi ifade düzeltir?",
+      "source_question_tr": "“Kıraat, namazda sadece sessiz durmaktır.” sözü yanlıştır. Kıraat aslında neyi ifade eder?",
       "source_correct_answer_tr": "Kur'an'dan okumayı",
       "source_options_tr": [
         "Sadece sessiz durmayı",
@@ -683,16 +683,16 @@
       "source_evidence_note_ar": "رُبطت أركان الصلاة المشتركة وكيفيتها بالمصادر الرسمية للأركان والأحكام."
     },
     "DEEN-U14-S02-013": {
-      "question_ar": "أكمل الفراغ: تُتعلّم تفاصيل تطبيق الصلاة من ___ النبي ﷺ.",
-      "correct_answer_ar": "تطبيقه",
+      "question_ar": "أكمل الفراغ: تُتعلّم تفاصيل أداء الصلاة من ___ النبي ﷺ.",
+      "correct_answer_ar": "تطبيق",
       "explanation_ar": "تفاصيل الصلاة بُيّنت بتطبيق النبي ﷺ، كما في حديث: «صلّوا كما رأيتموني أصلّي».",
       "source_question_tr": "Boşluğu tamamla: Namazın uygulama ayrıntıları Hz. Peygamber'in ___ ile öğrenilir.",
       "source_correct_answer_tr": "uygulaması",
       "source_options_tr": [
-        "iftitah",
-        "ayakta",
+        "mesleği",
+        "yolculuğu",
         "uygulaması",
-        "okumayı"
+        "kıyafeti"
       ],
       "source_pairs_tr": null,
       "source_items_tr": null,
@@ -702,10 +702,10 @@
       "expert_approved": false,
       "status": "model_translated_pending_expert_review",
       "options_ar": [
-        "الإحرام",
-        "قائمًا",
-        "تطبيقه",
-        "القراءة"
+        "مهنة",
+        "سفر",
+        "تطبيق",
+        "لباس"
       ],
       "source_evidence_note_ar": "رُبطت أركان الصلاة المشتركة وكيفيتها بالمصادر الرسمية للأركان والأحكام."
     },
@@ -1124,16 +1124,16 @@
       "source_evidence_note_ar": "رُبطت أركان الصلاة المشتركة وكيفيتها بالمصادر الرسمية للأركان والأحكام."
     },
     "DEEN-U14-S03-010": {
-      "question_ar": "مطابقة: أكمل الفراغ: في الركعة الواحدة تُؤدَّى ___.",
+      "question_ar": "أكمل الفراغ: في الركعة الواحدة تُؤدَّى ___.",
       "correct_answer_ar": "سجدتان",
       "explanation_ar": "في السنة العملية المستقرة للصلاة سجدتان في كل ركعة.",
-      "source_question_tr": "Eşleştirme: boşluğu tamamla: Bir rekâtta ___ secde yapılır.",
+      "source_question_tr": "Boşluğu tamamla: Bir rekâtta ___ secde yapılır.",
       "source_correct_answer_tr": "iki",
       "source_options_tr": [
-        "iftitah",
-        "ayakta",
+        "bir",
+        "üç",
         "iki",
-        "okumayı"
+        "dört"
       ],
       "source_pairs_tr": null,
       "source_items_tr": null,
@@ -1143,10 +1143,10 @@
       "expert_approved": false,
       "status": "model_translated_pending_expert_review",
       "options_ar": [
-        "الإحرام",
-        "قائمًا",
+        "سجدة واحدة",
+        "ثلاث سجدات",
         "سجدتان",
-        "القراءة"
+        "أربع سجدات"
       ],
       "source_evidence_note_ar": "رُبطت أركان الصلاة المشتركة وكيفيتها بالمصادر الرسمية للأركان والأحكام."
     },
@@ -1157,10 +1157,10 @@
       "source_question_tr": "Eksik kavramı seç: Fâtiha'nın teknik hükmünde mezhepler arasında ___ bulunur.",
       "source_correct_answer_tr": "farklılık",
       "source_options_tr": [
-        "iftitah",
-        "ayakta",
+        "düşmanlık",
+        "tam birlik",
         "farklılık",
-        "okumayı"
+        "ilgisizlik"
       ],
       "source_pairs_tr": null,
       "source_items_tr": null,
@@ -1170,10 +1170,10 @@
       "expert_approved": false,
       "status": "model_translated_pending_expert_review",
       "options_ar": [
-        "الإحرام",
-        "قائمًا",
+        "عداوة",
+        "وحدة تامة",
         "اختلافات",
-        "القراءة"
+        "لا مبالاة"
       ],
       "source_evidence_note_ar": "رُبط اختلاف المذاهب في تصنيف الفاتحة والقراءة مباشرة بفتوى رسمية."
     },
@@ -1502,10 +1502,10 @@
       "source_evidence_note_ar": "رُبطت أركان الصلاة المشتركة وكيفيتها بالمصادر الرسمية للأركان والأحكام."
     },
     "DEEN-U14-S04-010": {
-      "question_ar": "أي عبارة تصحح التعميم الخاطئ بشأن السكينة في الصلاة؟",
+      "question_ar": "قول: «كلما كانت الصلاة أسرع كانت أفضل» قول خاطئ. فما الصواب؟",
       "correct_answer_ar": "أداء أركان الصلاة بسكينة واعتدال",
       "explanation_ar": "تُؤدّى أركان الصلاة بوعي واعتدال وسكينة.",
-      "source_question_tr": "Sükûnet hakkında yapılan yanlış genellemeyi hangi ifade düzeltir?",
+      "source_question_tr": "“Namaz ne kadar hızlı kılınırsa o kadar iyidir.” sözü yanlıştır. Doğrusu hangisidir?",
       "source_correct_answer_tr": "Rükünleri sükûnet ve ölçüyle yerine getirmek",
       "source_options_tr": [
         "Hareketleri mümkün olduğunca karıştırmak",
@@ -2114,16 +2114,16 @@
       "source_evidence_note_ar": "رُبطت سياسة التعليم التي تميّز الأركان المشتركة عن الاختلافات التفصيلية بالمصادر الرسمية ذات الصلة."
     },
     "DEEN-U14-S06-003": {
-      "question_ar": "مراجعة سريعة: ما العبارة الصحيحة عن الجلوس الأخير؟",
+      "question_ar": "مراجعة سريعة: ما الجلوس الأخير؟",
       "correct_answer_ar": "جلوس في آخر الصلاة يُسمّى القعدة الأخيرة",
       "explanation_ar": "يُعدّ الجلوس الأخير في كتب الفقه ضمن فرائض الصلاة.",
-      "source_question_tr": "Hızlı tekrar: Son oturuş konusunda doğru ifade hangisidir?",
+      "source_question_tr": "Hızlı tekrar: Son oturuş nedir?",
       "source_correct_answer_tr": "Namazın sonunda yapılan ve ka'de-i ahire denen oturuş",
       "source_options_tr": [
-        "İmsak",
-        "Teyemmüm",
+        "İki secde arasında yapılan kısa oturuş",
+        "Rükûdan sonra yapılan kısa duruş",
         "Namazın sonunda yapılan ve ka'de-i ahire denen oturuş",
-        "İftitah"
+        "Dört rekâtlı namazda ikinci rekâttan sonra yapılan oturuş"
       ],
       "source_pairs_tr": null,
       "source_items_tr": null,
@@ -2133,18 +2133,18 @@
       "expert_approved": false,
       "status": "model_translated_pending_expert_review",
       "options_ar": [
-        "الإمساك",
-        "التيمم",
+        "الجلسة القصيرة بين السجدتين",
+        "الوقوف القصير بعد الركوع",
         "جلوس في آخر الصلاة يُسمّى القعدة الأخيرة",
-        "الافتتاح"
+        "الجلوس بعد الركعة الثانية في الصلاة الرباعية"
       ],
       "source_evidence_note_ar": "رُبطت أركان الصلاة المشتركة وكيفيتها بالمصادر الرسمية للأركان والأحكام."
     },
     "DEEN-U14-S06-004": {
-      "question_ar": "مراجعة سريعة: أي عبارة صحيحة عن القيام عند العذر؟",
+      "question_ar": "مراجعة سريعة: ما الصحيح في حق من اشتد مرضه حتى لا يستطيع القيام؟",
       "correct_answer_ar": "يمكنه أن يصلي جالسًا",
       "explanation_ar": "تدلّ سنة النبي ﷺ في شأن المريض على أن من عجز عن القيام يصلي جالسًا.",
-      "source_question_tr": "Hızlı tekrar: mazerette kıyam hakkında aşağıdaki ifadelerden hangisi doğrudur?",
+      "source_question_tr": "Hızlı tekrar: Ayakta duramayacak kadar hasta olan kişi için hangisi doğrudur?",
       "source_correct_answer_tr": "Namazını oturarak kılabilir",
       "source_options_tr": [
         "Namazı tamamen terk eder",
@@ -2274,10 +2274,10 @@
       "source_question_tr": "Boşluğu tamamla: Ayakta duramayan kişi namazını ___ kılabilir.",
       "source_correct_answer_tr": "oturarak",
       "source_options_tr": [
-        "iftitah",
-        "ayakta",
+        "koşarak",
+        "abdestsiz",
         "oturarak",
-        "okumayı"
+        "konuşarak"
       ],
       "source_pairs_tr": null,
       "source_items_tr": null,
@@ -2287,10 +2287,10 @@
       "expert_approved": false,
       "status": "model_translated_pending_expert_review",
       "options_ar": [
-        "الإحرام",
-        "قائمًا",
+        "راكضًا",
+        "بلا وضوء",
         "جالسًا",
-        "القراءة"
+        "متكلمًا"
       ],
       "source_evidence_note_ar": "رُبطت رخصة الصلاة جلوسًا أو بالإيماء عند العذر بقرار المجلس الأعلى للشؤون الدينية."
     },
@@ -2301,10 +2301,10 @@
       "source_question_tr": "Boşluğu tamamla: Kıraat namazda Kur'an'dan ___ ifade eder.",
       "source_correct_answer_tr": "okumayı",
       "source_options_tr": [
-        "iftitah",
-        "ayakta",
+        "yazmayı",
+        "susmayı",
         "okumayı",
-        "eğilme"
+        "ezberlemeyi"
       ],
       "source_pairs_tr": null,
       "source_items_tr": null,
@@ -2315,7 +2315,7 @@
       "status": "model_translated_pending_expert_review",
       "options_ar": [
         "كتابة",
-        "تفسير",
+        "السكوت عن",
         "تلاوة",
         "حفظ"
       ],
@@ -2424,10 +2424,10 @@
       "source_evidence_note_ar": "رُبطت سياسة التعليم التي تميّز الأركان المشتركة عن الاختلافات التفصيلية بالمصادر الرسمية ذات الصلة."
     },
     "DEEN-U14-S07-001": {
-      "question_ar": "تحدٍّ: لماذا تعد سنة النبي ﷺ مهمة في بيان كيفية الصلاة؟",
-      "correct_answer_ar": "يبيّن كيفية تطبيق الأمر العام الوارد في القرآن",
+      "question_ar": "لماذا تُعدّ سنة النبي ﷺ مهمة في كيفية أداء الصلاة؟",
+      "correct_answer_ar": "لأنها تبيّن كيفية تطبيق الأمر العام الوارد في القرآن",
       "explanation_ar": "تفاصيل الصلاة بُيّنت بتطبيق النبي ﷺ، كما في حديث: «صلّوا كما رأيتموني أصلّي».",
-      "source_question_tr": "Challenge: namazın uygulama biçiminde Hz. Peygamber'in sünneti neden önemlidir?",
+      "source_question_tr": "Namazın uygulama biçiminde Hz. Peygamber'in sünneti neden önemlidir?",
       "source_correct_answer_tr": "Kur'an'daki genel emrin nasıl uygulanacağını gösterir",
       "source_options_tr": [
         "Namazın Kur'an'la ilgisini kaldırır",
@@ -2443,10 +2443,10 @@
       "expert_approved": false,
       "status": "model_translated_pending_expert_review",
       "options_ar": [
-        "يلغي صلة الصلاة بالقرآن",
-        "يجعل لكل شخص عددًا مختلفًا من الركعات",
-        "يبيّن كيفية تطبيق الأمر العام الوارد في القرآن",
-        "يلغي شرط الوقت"
+        "لأنها تلغي صلة الصلاة بالقرآن",
+        "لأنها تجعل لكل شخص عددًا مختلفًا من الركعات",
+        "لأنها تبيّن كيفية تطبيق الأمر العام الوارد في القرآن",
+        "لأنها تلغي شرط الوقت"
       ],
       "source_evidence_note_ar": "رُبطت أركان الصلاة المشتركة وكيفيتها بالمصادر الرسمية للأركان والأحكام."
     },
@@ -2478,16 +2478,16 @@
       "source_evidence_note_ar": "رُبطت سياسة التعليم التي تميّز الأركان المشتركة عن الاختلافات التفصيلية بالمصادر الرسمية ذات الصلة."
     },
     "DEEN-U14-S07-003": {
-      "question_ar": "أي عبارة صحيحة عن الجلوس الأخير؟",
+      "question_ar": "ما الجلوس الأخير؟",
       "correct_answer_ar": "جلوس في آخر الصلاة يُسمّى القعدة الأخيرة",
       "explanation_ar": "يُعدّ الجلوس الأخير في كتب الفقه ضمن فرائض الصلاة.",
-      "source_question_tr": "Son oturuş hakkında aşağıdaki ifadelerden hangisi doğrudur?",
+      "source_question_tr": "Son oturuş nedir?",
       "source_correct_answer_tr": "Namazın sonunda yapılan ve ka'de-i ahire denen oturuş",
       "source_options_tr": [
-        "İmsak",
-        "Teyemmüm",
+        "İki secde arasında yapılan kısa oturuş",
+        "Rükûdan sonra yapılan kısa duruş",
         "Namazın sonunda yapılan ve ka'de-i ahire denen oturuş",
-        "İftitah"
+        "Dört rekâtlı namazda ikinci rekâttan sonra yapılan oturuş"
       ],
       "source_pairs_tr": null,
       "source_items_tr": null,
@@ -2497,18 +2497,18 @@
       "expert_approved": false,
       "status": "model_translated_pending_expert_review",
       "options_ar": [
-        "الإمساك",
-        "التيمم",
+        "الجلسة القصيرة بين السجدتين",
+        "الوقوف القصير بعد الركوع",
         "جلوس في آخر الصلاة يُسمّى القعدة الأخيرة",
-        "الافتتاح"
+        "الجلوس بعد الركعة الثانية في الصلاة الرباعية"
       ],
       "source_evidence_note_ar": "رُبطت أركان الصلاة المشتركة وكيفيتها بالمصادر الرسمية للأركان والأحكام."
     },
     "DEEN-U14-S07-004": {
-      "question_ar": "تحدٍّ: أي عبارة صحيحة عن القيام عند العذر؟",
+      "question_ar": "ما الصحيح في حق من اشتد مرضه حتى لا يستطيع القيام؟",
       "correct_answer_ar": "يمكنه أن يصلي جالسًا",
       "explanation_ar": "تدلّ سنة النبي ﷺ في شأن المريض على أن من عجز عن القيام يصلي جالسًا.",
-      "source_question_tr": "Challenge: mazerette kıyam hakkında aşağıdaki ifadelerden hangisi doğrudur?",
+      "source_question_tr": "Ayakta duramayacak kadar hasta olan kişi için hangisi doğrudur?",
       "source_correct_answer_tr": "Namazını oturarak kılabilir",
       "source_options_tr": [
         "Namazı tamamen terk eder",
@@ -2559,10 +2559,10 @@
       "source_evidence_note_ar": "رُبطت أركان الصلاة المشتركة وكيفيتها بالمصادر الرسمية للأركان والأحكام."
     },
     "DEEN-U14-S07-006": {
-      "question_ar": "أي عبارة تعكس القدر المشترك الصحيح بشأن تعلّم الصلاة؟",
-      "correct_answer_ar": "يبيّن كيفية تطبيق الأمر العام الوارد في القرآن",
+      "question_ar": "ما الصحيح عن مكانة سنة النبي ﷺ في تعلّم الصلاة؟",
+      "correct_answer_ar": "تبيّن كيفية تطبيق الأمر العام الوارد في القرآن",
       "explanation_ar": "تفاصيل الصلاة بُيّنت بتطبيق النبي ﷺ، كما في حديث: «صلّوا كما رأيتموني أصلّي».",
-      "source_question_tr": "Namazın öğrenilmesi konusunda aşağıdaki ifadelerden hangisi ortak temeli doğru yansıtır?",
+      "source_question_tr": "Hz. Peygamber'in sünnetinin namazı öğrenmedeki yeri hakkında hangisi doğrudur?",
       "source_correct_answer_tr": "Kur'an'daki genel emrin nasıl uygulanacağını gösterir",
       "source_options_tr": [
         "Namazın Kur'an'la ilgisini kaldırır",
@@ -2578,10 +2578,10 @@
       "expert_approved": false,
       "status": "model_translated_pending_expert_review",
       "options_ar": [
-        "يلغي صلة الصلاة بالقرآن",
-        "يجعل لكل شخص عددًا مختلفًا من الركعات",
-        "يبيّن كيفية تطبيق الأمر العام الوارد في القرآن",
-        "يلغي شرط الوقت"
+        "تلغي صلة الصلاة بالقرآن",
+        "تجعل لكل شخص عددًا مختلفًا من الركعات",
+        "تبيّن كيفية تطبيق الأمر العام الوارد في القرآن",
+        "تلغي شرط الوقت"
       ],
       "source_evidence_note_ar": "رُبطت أركان الصلاة المشتركة وكيفيتها بالمصادر الرسمية للأركان والأحكام."
     },
@@ -2619,10 +2619,10 @@
       "source_question_tr": "“Namazın sonunda oturuş diye bir bölüm yoktur.” ifadesindeki hatayı hangi seçenek düzeltir?",
       "source_correct_answer_tr": "Namazın sonunda yapılan ve ka'de-i ahire denen oturuş",
       "source_options_tr": [
-        "İmsak",
-        "Teyemmüm",
+        "İki secde arasında yapılan kısa oturuş",
+        "Rükûdan sonra yapılan kısa duruş",
         "Namazın sonunda yapılan ve ka'de-i ahire denen oturuş",
-        "İftitah"
+        "Dört rekâtlı namazda ikinci rekâttan sonra yapılan oturuş"
       ],
       "source_pairs_tr": null,
       "source_items_tr": null,
@@ -2632,10 +2632,10 @@
       "expert_approved": false,
       "status": "model_translated_pending_expert_review",
       "options_ar": [
-        "الإمساك",
-        "التيمم",
+        "الجلسة القصيرة بين السجدتين",
+        "الوقوف القصير بعد الركوع",
         "جلوس في آخر الصلاة يُسمّى القعدة الأخيرة",
-        "الافتتاح"
+        "الجلوس بعد الركعة الثانية في الصلاة الرباعية"
       ],
       "source_evidence_note_ar": "رُبطت أركان الصلاة المشتركة وكيفيتها بالمصادر الرسمية للأركان والأحكام."
     },

@@ -13,8 +13,8 @@
   "translations": {
     "DEEN-U12-S07-001": {
       "source": {
-        "question_tr": "Challenge: gusül en uygun hangi ifadeyle açıklanır?",
-        "explanation_tr": "Gusül büyük hükmî kirlilik hâllerinden çıkmak için bütün bedenin yıkanmasıyla yapılan temizliktir.",
+        "question_tr": "Gusül en uygun hangi ifadeyle açıklanır?",
+        "explanation_tr": "Gusül, büyük hükmî kirlilik hâllerinden çıkmak için ağız ve burun dâhil bütün bedenin yıkanmasıdır.",
         "activity_type": "multiple_choice",
         "options_tr": [
           "Sadece ellerin mesh edilmesi",
@@ -28,8 +28,8 @@
         "correct_order": null
       },
       "display": {
-        "question_tr": "Défi : quelle proposition décrit le mieux le ghusl ?",
-        "explanation_tr": "Le ghusl (bain rituel complet) est une purification qui consiste à laver tout le corps pour sortir d’un état d’impureté rituelle majeure.",
+        "question_tr": "Quelle proposition décrit le mieux le ghusl ?",
+        "explanation_tr": "Le ghusl (bain rituel complet) consiste à laver tout le corps, y compris la bouche et le nez, pour sortir d’un état d’impureté rituelle majeure.",
         "activity_type": "multiple_choice",
         "options_tr": [
           "Essuyer uniquement les mains",
@@ -87,7 +87,7 @@
     },
     "DEEN-U12-S07-003": {
       "source": {
-        "question_tr": "Ortak temel hakkında aşağıdaki ifadelerden hangisi doğrudur?",
+        "question_tr": "Dört mezhebin abdestin farzları arasında ortak saydığı işlemler hangileridir?",
         "explanation_tr": "Din İşleri Yüksek Kurulu dört mezhebin Mâide 5:6'daki temel organlarda ortaklaştığını ek ayrıntılarda farklılaştığını belirtir.",
         "activity_type": "multiple_choice",
         "options_tr": [
@@ -102,7 +102,7 @@
         "correct_order": null
       },
       "display": {
-        "question_tr": "Quelle affirmation décrit correctement le fondement commun des ablutions ?",
+        "question_tr": "Quels actes les quatre écoles comptent-elles toutes parmi les obligations des ablutions ?",
         "explanation_tr": "Selon le Haut Conseil des affaires religieuses, les quatre écoles sunnites s’accordent sur les principales parties du corps citées dans Al-Mâ’ida (5:6), tout en divergeant sur certains détails.",
         "activity_type": "multiple_choice",
         "options_tr": [
@@ -199,7 +199,7 @@
     "DEEN-U12-S07-006": {
       "source": {
         "question_tr": "Gusül konusunda aşağıdaki ifadelerden hangisi ortak temeli doğru yansıtır?",
-        "explanation_tr": "Gusül büyük hükmî kirlilik hâllerinden çıkmak için bütün bedenin yıkanmasıyla yapılan temizliktir.",
+        "explanation_tr": "Gusül, büyük hükmî kirlilik hâllerinden çıkmak için ağız ve burun dâhil bütün bedenin yıkanmasıdır.",
         "activity_type": "scenario",
         "options_tr": [
           "Sadece ellerin mesh edilmesi",
@@ -214,7 +214,7 @@
       },
       "display": {
         "question_tr": "Quelle affirmation exprime correctement le principe du ghusl ?",
-        "explanation_tr": "Le ghusl (bain rituel complet) est une purification qui consiste à laver tout le corps pour sortir d’un état d’impureté rituelle majeure.",
+        "explanation_tr": "Le ghusl (bain rituel complet) consiste à laver tout le corps, y compris la bouche et le nez, pour sortir d’un état d’impureté rituelle majeure.",
         "activity_type": "scenario",
         "options_tr": [
           "Essuyer uniquement les mains",
@@ -374,7 +374,7 @@
     "DEEN-U12-S07-011": {
       "source": {
         "question_tr": "İpucu olmadan tamamla: Gusül bütün ___ yıkanmasıyla yapılan hükmî temizliktir.",
-        "explanation_tr": "Gusül büyük hükmî kirlilik hâllerinden çıkmak için bütün bedenin yıkanmasıyla yapılan temizliktir.",
+        "explanation_tr": "Gusül, büyük hükmî kirlilik hâllerinden çıkmak için ağız ve burun dâhil bütün bedenin yıkanmasıdır.",
         "activity_type": "progressive_recall",
         "options_tr": null,
         "correct_answer": "bedenin",
@@ -384,7 +384,7 @@
       },
       "display": {
         "question_tr": "Complète sans indice : le ghusl purifie rituellement en lavant tout le ___.",
-        "explanation_tr": "Le ghusl (bain rituel complet) est une purification qui consiste à laver tout le corps pour sortir d’un état d’impureté rituelle majeure.",
+        "explanation_tr": "Le ghusl (bain rituel complet) consiste à laver tout le corps, y compris la bouche et le nez, pour sortir d’un état d’impureté rituelle majeure.",
         "activity_type": "progressive_recall",
         "options_tr": null,
         "correct_answer": "corps",
@@ -465,10 +465,10 @@
         "explanation_tr": "Din İşleri Yüksek Kurulu dört mezhebin Mâide 5:6'daki temel organlarda ortaklaştığını ek ayrıntılarda farklılaştığını belirtir.",
         "activity_type": "fill_blank",
         "options_tr": [
-          "temizlik",
-          "yüz",
+          "namaz",
+          "sure",
           "işlem",
-          "dirseklerle"
+          "vakit"
         ],
         "correct_answer": "işlem",
         "pairs": null,
@@ -476,14 +476,14 @@
         "correct_order": null
       },
       "display": {
-        "question_tr": "Complète : selon Al-Mâ’ida (5:6), les écoles s’accordent sur les quatre principaux ___ des ablutions.",
+        "question_tr": "Complète : les écoles s’accordent sur les quatre ___ de base des ablutions cités dans Al-Mâ’ida (5:6).",
         "explanation_tr": "Selon le Haut Conseil des affaires religieuses, les quatre écoles sunnites s’accordent sur les principales parties du corps citées dans Al-Mâ’ida (5:6), tout en divergeant sur certains détails.",
         "activity_type": "fill_blank",
         "options_tr": [
-          "purification",
-          "visage",
+          "prières",
+          "sourates",
           "actes",
-          "les coudes"
+          "horaires"
         ],
         "correct_answer": "actes",
         "pairs": null,

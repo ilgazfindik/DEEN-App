@@ -103,6 +103,8 @@ const server=http.createServer((req,res)=>{const p=decodeURIComponent(req.url.sp
     const pButton=page.locator('#deenMobileAdminButton');
     assert.equal(await pButton.count(),1,'Mobile P shortcut must be mounted');
     assert(await pButton.isVisible(),'Mobile P shortcut must be visible after game boot');
+    // A new player is first asked how much they know; the question covers the page until it is answered.
+    const place=page.locator('.ib-place [data-pl="new"]');await place.waitFor({timeout:15000}).catch(()=>{});if(await place.count())await place.click();
     await pButton.click();
     assert.equal(await page.locator('#deenAdminPanelV2').evaluate(el=>el.open),true,'P button must open the existing admin dialog');
     await page.locator('#deenAdminPanelV2 .deen-admin-close').click();

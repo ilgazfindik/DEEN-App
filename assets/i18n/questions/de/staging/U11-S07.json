@@ -11,7 +11,7 @@
   "translations": {
     "DEEN-U11-S07-001": {
       "source": {
-        "question_tr": "Challenge: temizlik neden ibadet bölümünde önemlidir?",
+        "question_tr": "Temizlik ibadetler açısından neden önemlidir?",
         "explanation_tr": "Temizlik özellikle namaz gibi ibadetlerin hazırlığıyla bağlantılıdır.",
         "activity_type": "multiple_choice",
         "options_tr": [
@@ -26,7 +26,7 @@
         "correct_order": null
       },
       "display": {
-        "question_tr": "Herausforderung: Warum ist Reinheit beim Gottesdienst wichtig?",
+        "question_tr": "Warum ist Reinheit beim Gottesdienst wichtig?",
         "explanation_tr": "Reinheit gehört besonders zur Vorbereitung auf gottesdienstliche Handlungen wie das Gebet.",
         "activity_type": "multiple_choice",
         "options_tr": [
@@ -49,7 +49,7 @@
     "DEEN-U11-S07-002": {
       "source": {
         "question_tr": "Şekil ve ruh konusunda doğru ifade hangisidir?",
-        "explanation_tr": "Diyanet tefsiri ibadette şeklin vazgeçilmez niyet ve ihlasın ise öz ve ruh olduğunu belirtir.",
+        "explanation_tr": "Diyanet tefsirine göre ibadette şekil vazgeçilmezdir; niyet ve ihlas ise ibadetin özü ve ruhudur.",
         "activity_type": "multiple_choice",
         "options_tr": [
           "Sadece şekil önemlidir niyet gereksizdir",
@@ -64,7 +64,7 @@
       },
       "display": {
         "question_tr": "Welche Aussage über Form und inneren Sinn des Gottesdienstes stimmt?",
-        "explanation_tr": "Die Diyanet beschreibt die vorgeschriebene Form als unverzichtbar sowie Absicht und Aufrichtigkeit als Wesen und Geist des Gottesdienstes.",
+        "explanation_tr": "Nach der Koranauslegung (Tafsir) der Diyanet ist die äußere Form im Gottesdienst unverzichtbar; Absicht und Aufrichtigkeit sind sein Wesen und Geist.",
         "activity_type": "multiple_choice",
         "options_tr": [
           "Nur die äußere Form zählt; die Absicht ist unnötig",
@@ -122,7 +122,7 @@
     },
     "DEEN-U11-S07-004": {
       "source": {
-        "question_tr": "Challenge: Düzenli ibadet neyi destekleyebilir?",
+        "question_tr": "Düzenli ibadet neyi destekleyebilir?",
         "explanation_tr": "İbadetlerin eğitici yönleri sorumluluk ve düzen bilincini destekleyebilir.",
         "activity_type": "multiple_choice",
         "options_tr": [
@@ -137,7 +137,7 @@
         "correct_order": null
       },
       "display": {
-        "question_tr": "Herausforderung: Was kann regelmäßige Gottesverehrung fördern?",
+        "question_tr": "Was kann regelmäßige Gottesverehrung fördern?",
         "explanation_tr": "Gottesverehrung kann das Bewusstsein für Verantwortung und Ordnung stärken.",
         "activity_type": "multiple_choice",
         "options_tr": [
@@ -234,7 +234,7 @@
     "DEEN-U11-S07-007": {
       "source": {
         "question_tr": "Bir arkadaşın şekil ve ruh hakkında doğru bilgiyi soruyor. Hangisini söylersin?",
-        "explanation_tr": "Diyanet tefsiri ibadette şeklin vazgeçilmez niyet ve ihlasın ise öz ve ruh olduğunu belirtir.",
+        "explanation_tr": "Diyanet tefsirine göre ibadette şekil vazgeçilmezdir; niyet ve ihlas ise ibadetin özü ve ruhudur.",
         "activity_type": "scenario",
         "options_tr": [
           "Sadece şekil önemlidir niyet gereksizdir",
@@ -249,7 +249,7 @@
       },
       "display": {
         "question_tr": "Ein Freund fragt nach äußerer Form und innerem Sinn des Gottesdienstes. Was sagst du?",
-        "explanation_tr": "Die Diyanet beschreibt die vorgeschriebene Form als unverzichtbar sowie Absicht und Aufrichtigkeit als Wesen und Geist des Gottesdienstes.",
+        "explanation_tr": "Nach der Koranauslegung (Tafsir) der Diyanet ist die äußere Form im Gottesdienst unverzichtbar; Absicht und Aufrichtigkeit sind sein Wesen und Geist.",
         "activity_type": "scenario",
         "options_tr": [
           "Nur die äußere Form zählt; die Absicht ist unnötig",
@@ -344,21 +344,21 @@
     },
     "DEEN-U11-S07-010": {
       "source": {
-        "question_tr": "İpucu olmadan tamamla: Niyet ibadete bilinçli bir ___ kazandırır.",
+        "question_tr": "İpucu olmadan tamamla: Bir ibadeti Allah rızası için yapmaya kalpten karar vermeye ___ denir.",
         "explanation_tr": "Niyet kulluk davranışının bilinç ve yöneliş boyutunu güçlendirir.",
         "activity_type": "progressive_recall",
         "options_tr": null,
-        "correct_answer": "yöneliş",
+        "correct_answer": "niyet",
         "pairs": null,
         "items": null,
         "correct_order": null
       },
       "display": {
-        "question_tr": "Ergänze ohne Hinweis: Die Absicht gibt dem Gottesdienst eine bewusste ______.",
+        "question_tr": "Ergänze ohne Hinweis: Wenn man im Herzen beschließt, eine gottesdienstliche Handlung für Allahs Wohlgefallen zu verrichten, nennt man das ______.",
         "explanation_tr": "Die Absicht stärkt das Bewusstsein und die Ausrichtung bei der Gottesverehrung.",
         "activity_type": "progressive_recall",
         "options_tr": null,
-        "correct_answer": "Ausrichtung",
+        "correct_answer": "Absicht",
         "pairs": null,
         "items": null,
         "correct_order": null,
@@ -371,7 +371,7 @@
     },
     "DEEN-U11-S07-011": {
       "source": {
-        "question_tr": "İpucu olmadan tamamla: Temizlik bazı ibadetlere ___ niteliği taşır.",
+        "question_tr": "İpucu olmadan tamamla: Namazdan önce abdest almak ve temizlenmek, namaza ___ yapmaktır.",
         "explanation_tr": "Temizlik özellikle namaz gibi ibadetlerin hazırlığıyla bağlantılıdır.",
         "activity_type": "progressive_recall",
         "options_tr": null,
@@ -381,7 +381,7 @@
         "correct_order": null
       },
       "display": {
-        "question_tr": "Ergänze ohne Hinweis: Reinheit dient bei manchen gottesdienstlichen Handlungen als ______.",
+        "question_tr": "Ergänze ohne Hinweis: Wer vor dem Gebet die Gebetswaschung vollzieht und sich reinigt, trifft damit die ______ auf das Gebet.",
         "explanation_tr": "Reinheit gehört besonders zur Vorbereitung auf gottesdienstliche Handlungen wie das Gebet.",
         "activity_type": "progressive_recall",
         "options_tr": null,

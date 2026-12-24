@@ -525,11 +525,11 @@
         },
         {
           "left": "الوحي",
-          "right": "إبلاغ إلهي يميّز النبي عن المعرفة البشرية العادية"
+          "right": "إبلاغ إلهي يميّز النبي عن سائر الناس"
         },
         {
           "left": "الرسالة",
-          "right": "مهمة تبليغ الوحي إلى الناس"
+          "right": "مهمة تبليغ ما أنزل الله إلى الناس"
         }
       ],
       "explanation_ar": "يجمع القرآن بين بشرية الأنبياء وكونهم رسلًا يتلقون الوحي.",
@@ -543,7 +543,7 @@
         },
         {
           "left": "Vahiy",
-          "right": "Peygamberi sıradan bilgiden ayıran ilahî bildirim"
+          "right": "Peygamberi diğer insanlardan ayıran ilahî bildirim"
         },
         {
           "left": "Risalet",
@@ -697,16 +697,16 @@
     "DEEN-U08-S02-013": {
       "question_ar": "رتّب المفاهيم ترتيبًا منطقيًّا لفهم النبوة.",
       "items_ar": [
-        "يصطفي الله إنسانًا",
+        "يبلّغ النبي الوحي إلى الناس",
+        "يصطفي الله إنسانًا نبيًّا",
         "يوحي إليه",
-        "يكلفه بالرسالة",
-        "يبلّغ الرسول الوحي إلى الناس"
+        "يصبح الناس مسؤولين عن الرسالة التي سمعوها"
       ],
       "correct_order_ar": [
-        "يصطفي الله إنسانًا",
+        "يصطفي الله إنسانًا نبيًّا",
         "يوحي إليه",
-        "يكلفه بالرسالة",
-        "يبلّغ الرسول الوحي إلى الناس"
+        "يبلّغ النبي الوحي إلى الناس",
+        "يصبح الناس مسؤولين عن الرسالة التي سمعوها"
       ],
       "correct_answer_ar": null,
       "explanation_ar": "يلخّص هذا الترتيب أبعاد الاصطفاء والوحي والتبليغ في النبوة.",
@@ -715,16 +715,16 @@
       "source_options_tr": null,
       "source_pairs_tr": null,
       "source_items_tr": [
-        "Allah bir insanı seçer",
+        "Peygamber vahyi insanlara ulaştırır",
+        "Allah bir insanı peygamber olarak seçer",
         "Ona vahiy verir",
-        "Onu elçi olarak görevlendirir",
-        "Elçi vahyi insanlara ulaştırır"
+        "İnsanlar duydukları mesajdan sorumlu olur"
       ],
       "source_correct_order_tr": [
-        "Allah bir insanı seçer",
+        "Allah bir insanı peygamber olarak seçer",
         "Ona vahiy verir",
-        "Onu elçi olarak görevlendirir",
-        "Elçi vahyi insanlara ulaştırır"
+        "Peygamber vahyi insanlara ulaştırır",
+        "İnsanlar duydukları mesajdan sorumlu olur"
       ],
       "activity_type": "build_sequence",
       "source_ref": "Kur'an 2:253,285; 3:144; 4:136,163-165; 5:67; 16:36; 18:110; 21:7-8,25; 33:21,38-40; 34:28 (Diyanet/Kur'an Yolu); REQUIRES_EXPERT_VERIFICATION",
@@ -1648,7 +1648,7 @@
       "question_ar": "وفقًا للأحزاب 33:40، محمد ﷺ رسول الله و______ النبيين.",
       "options_ar": [
         "خاتم",
-        "ليس أول",
+        "أول",
         "معلّم",
         "ملك"
       ],
@@ -1658,7 +1658,7 @@
       "source_correct_answer_tr": "sonuncusudur",
       "source_options_tr": [
         "sonuncusudur",
-        "ilki değildir",
+        "ilkidir",
         "öğretmenidir",
         "kralıdır"
       ],
@@ -1944,13 +1944,13 @@
     "DEEN-U08-S05-014": {
       "question_ar": "رتّب المفاهيم لفهم رسالة محمد ﷺ.",
       "items_ar": [
-        "كلّفه الله بالرسالة",
+        "ينتفع المؤمنون بأسوته الحسنة",
         "أُنزل إليه الوحي",
         "بلّغ الوحي إلى الناس",
-        "ينتفع المؤمنون بأسوته الحسنة"
+        "اصطفاه الله رسولًا"
       ],
       "correct_order_ar": [
-        "كلّفه الله بالرسالة",
+        "اصطفاه الله رسولًا",
         "أُنزل إليه الوحي",
         "بلّغ الوحي إلى الناس",
         "ينتفع المؤمنون بأسوته الحسنة"
@@ -1962,13 +1962,13 @@
       "source_options_tr": null,
       "source_pairs_tr": null,
       "source_items_tr": [
-        "Allah onu elçi olarak görevlendirir",
+        "Müminler onun örnekliğinden yararlanır",
         "Ona vahiy gönderilir",
         "Vahyi insanlara tebliğ eder",
-        "Müminler onun örnekliğinden yararlanır"
+        "Allah onu elçi olarak seçer"
       ],
       "source_correct_order_tr": [
-        "Allah onu elçi olarak görevlendirir",
+        "Allah onu elçi olarak seçer",
         "Ona vahiy gönderilir",
         "Vahyi insanlara tebliğ eder",
         "Müminler onun örnekliğinden yararlanır"

@@ -124,7 +124,7 @@
     },
     "DEEN-U13-S01-004": {
       "source": {
-        "question_tr": "Temel kavram: ezan konusunda doğru ifade hangisidir?",
+        "question_tr": "Temel kavram: Ezanın amacı nedir?",
         "explanation_tr": "Ezan namaz vaktini ve topluluğu namaza çağırmayı ifade eder.",
         "activity_type": "multiple_choice",
         "options_tr": [
@@ -139,7 +139,7 @@
         "correct_order": null
       },
       "display": {
-        "question_tr": "Notion fondamentale : quel est le rôle de l’appel à la prière (adhân) ?",
+        "question_tr": "Notion fondamentale : quel est le but de l’appel à la prière (adhân) ?",
         "explanation_tr": "L’appel à la prière (adhân) annonce son horaire et invite la communauté à prier.",
         "activity_type": "multiple_choice",
         "options_tr": [
@@ -338,7 +338,7 @@
         "explanation_tr": "Diyanet Namaz İlmihali'nde öğle namazının farzı dört rekâttır.",
         "activity_type": "fill_blank",
         "options_tr": [
-          "vakti",
+          "üç",
           "beş",
           "dört",
           "iki"
@@ -353,7 +353,7 @@
         "explanation_tr": "Le guide de la prière de Diyanet indique que la prière obligatoire de midi (dhohr) comprend quatre rakʿât.",
         "activity_type": "fill_blank",
         "options_tr": [
-          "horaire",
+          "trois",
           "cinq",
           "quatre",
           "deux"
@@ -375,10 +375,10 @@
         "explanation_tr": "Namaza hazırlıkta necasetten taharet beden elbise ve yer temizliğini kapsar.",
         "activity_type": "fill_blank",
         "options_tr": [
-          "vakti",
-          "beş",
+          "sudan",
+          "renkten",
           "necasetten",
-          "iki"
+          "sesten"
         ],
         "correct_answer": "necasetten",
         "pairs": null,
@@ -390,10 +390,10 @@
         "explanation_tr": "Se préparer à la prière implique d’éliminer les impuretés matérielles du corps, des vêtements et du lieu de prière.",
         "activity_type": "fill_blank",
         "options_tr": [
-          "horaire",
-          "cinq",
+          "gouttes d’eau",
+          "couleurs",
           "impuretés matérielles",
-          "deux"
+          "sons"
         ],
         "correct_answer": "impuretés matérielles",
         "pairs": null,
@@ -412,10 +412,10 @@
         "explanation_tr": "Nisâ 4:103 namazın müminler üzerine vakitleri belirlenmiş bir görev olduğunu bildirir.",
         "activity_type": "fill_blank",
         "options_tr": [
-          "beş",
-          "iki",
+          "rengi",
+          "ücreti",
           "vakti",
-          "dört"
+          "mevsimi"
         ],
         "correct_answer": "vakti",
         "pairs": null,
@@ -427,10 +427,10 @@
         "explanation_tr": "La sourate An-Nisâ’ (4:103) précise que la prière est prescrite aux croyants à des moments déterminés.",
         "activity_type": "fill_blank",
         "options_tr": [
-          "cinq",
-          "deux",
+          "coloris",
+          "prix",
           "horaire",
-          "quatre"
+          "mois"
         ],
         "correct_answer": "horaire",
         "pairs": null,
@@ -449,7 +449,7 @@
         "explanation_tr": "Diyanet Namaz İlmihali'nde yatsı namazının farzı dört rekâttır.",
         "activity_type": "missing_item",
         "options_tr": [
-          "vakti",
+          "üç",
           "beş",
           "dört",
           "iki"
@@ -464,7 +464,7 @@
         "explanation_tr": "Le guide de la prière de Diyanet indique que la prière obligatoire du soir (‘ichâ’) comprend quatre rakʿât.",
         "activity_type": "missing_item",
         "options_tr": [
-          "horaire",
+          "trois",
           "cinq",
           "quatre",
           "deux"
@@ -486,10 +486,10 @@
         "explanation_tr": "Ezan namaz vaktini ve topluluğu namaza çağırmayı ifade eder.",
         "activity_type": "missing_item",
         "options_tr": [
-          "vakti",
-          "beş",
+          "vedayı",
+          "yasağı",
           "çağrıyı",
-          "iki"
+          "engeli"
         ],
         "correct_answer": "çağrıyı",
         "pairs": null,
@@ -501,10 +501,10 @@
         "explanation_tr": "L’appel à la prière (adhân) annonce son horaire et invite la communauté à prier.",
         "activity_type": "missing_item",
         "options_tr": [
-          "horaire",
-          "cinq",
+          "adieu",
+          "interdit",
           "appel",
-          "deux"
+          "obstacle"
         ],
         "correct_answer": "appel",
         "pairs": null,

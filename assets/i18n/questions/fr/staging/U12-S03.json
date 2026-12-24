@@ -136,13 +136,13 @@
     "DEEN-U12-S03-003": {
       "source": {
         "question_tr": "Şu kavramları doğru açıklamalarıyla eşleştir: Abdestte niyetin hükmü, Su kullanamama, Abdest ve Başı mesh.",
-        "explanation_tr": "Bu eşleştirme Mezhep farkı: niyet, Su kullanamama, Abdest ve Başı mesh kavramlarını temel anlamlarıyla ilişkilendirir.",
+        "explanation_tr": "Bu eşleştirme Abdestte niyetin hükmü, Su kullanamama, Abdest ve Başı mesh kavramlarını temel anlamlarıyla ilişkilendirir.",
         "activity_type": "matching",
         "options_tr": null,
         "correct_answer": null,
         "pairs": [
           {
-            "left": "Mezhep farkı: niyet",
+            "left": "Abdestte niyetin hükmü",
             "right": "Mezhepler arasında hüküm farklılığı vardır"
           },
           {
@@ -162,19 +162,19 @@
         "correct_order": null
       },
       "display": {
-        "question_tr": "Associe les notions à leur définition : intention, impossibilité d’utiliser l’eau, ablutions et essuyage de la tête.",
-        "explanation_tr": "Cette association relie chaque description ou situation à la notion correspondante.",
+        "question_tr": "Associe les notions à leur définition : statut de l’intention dans les ablutions, impossibilité d’utiliser l’eau, ablutions et essuyage de la tête.",
+        "explanation_tr": "Cette association relie à leur sens fondamental le statut de l’intention dans les ablutions, l’impossibilité d’utiliser l’eau, les ablutions et l’essuyage de la tête.",
         "activity_type": "matching",
         "options_tr": null,
         "correct_answer": null,
         "pairs": [
           {
-            "left": "Différences entre écoles : l’intention",
+            "left": "Le statut de l’intention dans les ablutions",
             "right": "La règle diffère selon les écoles juridiques"
           },
           {
             "left": "L’impossibilité d’utiliser l’eau",
-            "right": "La possibilité d’effectuer le tayammum"
+            "right": "La permission d’effectuer le tayammum"
           },
           {
             "left": "Les ablutions (wudû)",
@@ -182,7 +182,7 @@
           },
           {
             "left": "L’essuyage de la tête",
-            "right": "Passer les mains mouillées sur la tête"
+            "right": "Une obligation des ablutions prescrite dans Al-Mâ’ida 5:6"
           }
         ],
         "items": null,
@@ -490,14 +490,14 @@
     },
     "DEEN-U12-S03-010": {
       "source": {
-        "question_tr": "Eşleştirme: boşluğu tamamla: Teyemmüm temiz ___ veya toprak cinsinden bir şeyle yapılır.",
+        "question_tr": "Boşluğu tamamla: Teyemmüm temiz ___ veya toprak cinsinden bir şeyle yapılır.",
         "explanation_tr": "Diyanet fetvası teyemmümü temiz toprak veya toprak cinsinden bir şeyle yapılan hükmî temizlik olarak açıklar.",
         "activity_type": "fill_blank",
         "options_tr": [
-          "temizlik",
-          "yüz",
+          "yaprak",
+          "kumaş",
           "toprak",
-          "dirseklerle"
+          "kâğıt"
         ],
         "correct_answer": "toprak",
         "pairs": null,
@@ -505,14 +505,14 @@
         "correct_order": null
       },
       "display": {
-        "question_tr": "Association : complète : le tayammum se pratique avec de la ___ propre ou une matière de nature terreuse.",
+        "question_tr": "Complète : le tayammum se pratique à l’aide de ___ propre ou d’une matière de même nature.",
         "explanation_tr": "Une fatwa de Diyanet explique que le tayammum est une purification rituelle effectuée avec de la terre propre ou une matière de nature terreuse.",
         "activity_type": "fill_blank",
         "options_tr": [
-          "purification",
-          "visage",
+          "feuillage",
+          "tissu",
           "terre",
-          "les coudes"
+          "papier"
         ],
         "correct_answer": "terre",
         "pairs": null,
@@ -531,10 +531,10 @@
         "explanation_tr": "Abdest namazın kendisi değil namaza hazırlık sağlayan hükmî temizliktir.",
         "activity_type": "missing_item",
         "options_tr": [
-          "temizlik",
-          "yüz",
+          "engel",
+          "son",
           "hazırlık",
-          "dirseklerle"
+          "vekâlet"
         ],
         "correct_answer": "hazırlık",
         "pairs": null,
@@ -546,10 +546,10 @@
         "explanation_tr": "Les ablutions ne sont pas la prière elle-même ; elles constituent une purification rituelle qui y prépare.",
         "activity_type": "missing_item",
         "options_tr": [
-          "purification",
-          "visage",
+          "obstacle",
+          "conclusion",
           "préparation",
-          "les coudes"
+          "substitut"
         ],
         "correct_answer": "préparation",
         "pairs": null,

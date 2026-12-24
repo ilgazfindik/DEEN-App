@@ -134,13 +134,13 @@
     "DEEN-U12-S03-003": {
       "source": {
         "question_tr": "Şu kavramları doğru açıklamalarıyla eşleştir: Abdestte niyetin hükmü, Su kullanamama, Abdest ve Başı mesh.",
-        "explanation_tr": "Bu eşleştirme Mezhep farkı: niyet, Su kullanamama, Abdest ve Başı mesh kavramlarını temel anlamlarıyla ilişkilendirir.",
+        "explanation_tr": "Bu eşleştirme Abdestte niyetin hükmü, Su kullanamama, Abdest ve Başı mesh kavramlarını temel anlamlarıyla ilişkilendirir.",
         "activity_type": "matching",
         "options_tr": null,
         "correct_answer": null,
         "pairs": [
           {
-            "left": "Mezhep farkı: niyet",
+            "left": "Abdestte niyetin hükmü",
             "right": "Mezhepler arasında hüküm farklılığı vardır"
           },
           {
@@ -160,19 +160,19 @@
         "correct_order": null
       },
       "display": {
-        "question_tr": "Ordne Absicht, Wassermangel, Gebetswaschung und Kopfabstreichen zu.",
-        "explanation_tr": "Die rechtliche Einstufung der Reihenfolge bei der Gebetswaschung kann sich zwischen Rechtsschulen unterscheiden.",
+        "question_tr": "Ordne die Begriffe ihren Erklärungen zu: Einstufung der Absicht bei der Gebetswaschung, Wasser kann nicht verwendet werden, Gebetswaschung und Kopfabstreichen.",
+        "explanation_tr": "Diese Zuordnung verbindet die Einstufung der Absicht, die Verhinderung der Wassernutzung, die Gebetswaschung und das Kopfabstreichen mit ihrer grundlegenden Bedeutung.",
         "activity_type": "matching",
         "options_tr": null,
         "correct_answer": null,
         "pairs": [
           {
-            "left": "Unterschiede: Absicht",
-            "right": "Die Einzelheiten unterscheiden sich zwischen den Rechtsschulen"
+            "left": "Einstufung der Absicht bei der Gebetswaschung",
+            "right": "Die Rechtsschulen stufen sie unterschiedlich ein"
           },
           {
             "left": "Wasser kann nicht verwendet werden",
-            "right": "Erlaubnis zur rituellen Trockenreinigung"
+            "right": "Erlaubnis zur rituellen Trockenreinigung (Tayammum)"
           },
           {
             "left": "Gebetswaschung",
@@ -180,7 +180,7 @@
           },
           {
             "left": "Kopfabstreichen",
-            "right": "Den Kopf feucht abstreichen"
+            "right": "In Al-Maida 5:6 gebotene Pflicht der Gebetswaschung"
           }
         ],
         "items": null,
@@ -488,14 +488,14 @@
     },
     "DEEN-U12-S03-010": {
       "source": {
-        "question_tr": "Eşleştirme: boşluğu tamamla: Teyemmüm temiz ___ veya toprak cinsinden bir şeyle yapılır.",
+        "question_tr": "Boşluğu tamamla: Teyemmüm temiz ___ veya toprak cinsinden bir şeyle yapılır.",
         "explanation_tr": "Diyanet fetvası teyemmümü temiz toprak veya toprak cinsinden bir şeyle yapılan hükmî temizlik olarak açıklar.",
         "activity_type": "fill_blank",
         "options_tr": [
-          "temizlik",
-          "yüz",
+          "yaprak",
+          "kumaş",
           "toprak",
-          "dirseklerle"
+          "kâğıt"
         ],
         "correct_answer": "toprak",
         "pairs": null,
@@ -503,14 +503,14 @@
         "correct_order": null
       },
       "display": {
-        "question_tr": "Ergänze: Tayammum wird mit reiner ______ oder erdhaltigem Material durchgeführt.",
+        "question_tr": "Ergänze: Für Tayammum benutzt man reine ______ oder etwas, das zum Erdboden gehört.",
         "explanation_tr": "Die Diyanet erklärt die Trockenreinigung durch reine Erde oder erdhaltiges Material.",
         "activity_type": "fill_blank",
         "options_tr": [
-          "Reinigung",
-          "Gesicht",
+          "Blätter",
+          "Stoffe",
           "Erde",
-          "Ellenbogen"
+          "Papierstücke"
         ],
         "correct_answer": "Erde",
         "pairs": null,
@@ -529,10 +529,10 @@
         "explanation_tr": "Abdest namazın kendisi değil namaza hazırlık sağlayan hükmî temizliktir.",
         "activity_type": "missing_item",
         "options_tr": [
-          "temizlik",
-          "yüz",
+          "engel",
+          "son",
           "hazırlık",
-          "dirseklerle"
+          "vekâlet"
         ],
         "correct_answer": "hazırlık",
         "pairs": null,
@@ -540,14 +540,14 @@
         "correct_order": null
       },
       "display": {
-        "question_tr": "Welcher Begriff fehlt? Die Gebetswaschung ist nicht das Gebet selbst, sondern dient als ______ darauf.",
+        "question_tr": "Welcher Begriff fehlt? Die Gebetswaschung ist nicht das Gebet selbst, sondern dient ihm als ______.",
         "explanation_tr": "Die rituelle Reinigung durch Gebetswaschung bereitet auf das Gebet vor.",
         "activity_type": "missing_item",
         "options_tr": [
-          "Reinigung",
-          "Gesicht",
+          "Hindernis",
+          "Ende",
           "Vorbereitung",
-          "Ellenbogen"
+          "Ersatz"
         ],
         "correct_answer": "Vorbereitung",
         "pairs": null,

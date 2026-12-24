@@ -19,10 +19,10 @@
         "options_tr": [
           "Kıbleyi değiştirmeyi",
           "Vakti uzatmayı",
-          "Hangi namazı Allah için kıldığını bilinçle yöneltmeyi",
+          "Hangi namazı kıldığını bilerek Allah için namaza yönelmeyi",
           "Rekât sayısını rastgele seçmeyi"
         ],
-        "correct_answer": "Hangi namazı Allah için kıldığını bilinçle yöneltmeyi",
+        "correct_answer": "Hangi namazı kıldığını bilerek Allah için namaza yönelmeyi",
         "pairs": null,
         "items": null,
         "correct_order": null
@@ -34,10 +34,10 @@
         "options_tr": [
           "Modifier l’orientation de la prière",
           "Prolonger le temps imparti",
-          "Formuler consciemment l’intention d’accomplir une prière déterminée pour Allah",
+          "Se tourner vers la prière pour Allah en sachant quelle prière on accomplit",
           "Choisir au hasard le nombre de rakʿât"
         ],
-        "correct_answer": "Formuler consciemment l’intention d’accomplir une prière déterminée pour Allah",
+        "correct_answer": "Se tourner vers la prière pour Allah en sachant quelle prière on accomplit",
         "pairs": null,
         "items": null,
         "correct_order": null,
@@ -449,10 +449,10 @@
         "explanation_tr": "Abdest namaza hazırlığın hükmî temizlik boyutudur.",
         "activity_type": "fill_blank",
         "options_tr": [
-          "vakti",
-          "beş",
+          "vakit",
+          "kıble",
           "temizlik",
-          "iki"
+          "rekât"
         ],
         "correct_answer": "temizlik",
         "pairs": null,
@@ -464,10 +464,10 @@
         "explanation_tr": "Les ablutions apportent la purification rituelle requise pour se préparer à la prière.",
         "activity_type": "fill_blank",
         "options_tr": [
-          "horaire",
-          "cinq",
+          "durée",
+          "direction",
           "purification",
-          "deux"
+          "récitation"
         ],
         "correct_answer": "purification",
         "pairs": null,
@@ -483,13 +483,13 @@
     "DEEN-U13-S02-014": {
       "source": {
         "question_tr": "Boşluğu tamamla: Namazın uygulama ayrıntıları Hz. Peygamber'in ___ ile açıklanmıştır.",
-        "explanation_tr": "Din İşleri Yüksek Kurulu namazın genel hüküm ve rükünlerinin Kur'an ayrıntılarının Hz. Peygamber'in sünnetiyle belirlendiğini açıklar.",
+        "explanation_tr": "Din İşleri Yüksek Kurulu, namazın genel hüküm ve rükünlerinin Kur'an'la, ayrıntılarının ise Hz. Peygamber'in sünnetiyle belirlendiğini açıklar.",
         "activity_type": "fill_blank",
         "options_tr": [
-          "vakti",
-          "beş",
+          "rüyası",
+          "ticareti",
           "sünneti",
-          "iki"
+          "şiiri"
         ],
         "correct_answer": "sünneti",
         "pairs": null,
@@ -498,13 +498,13 @@
       },
       "display": {
         "question_tr": "Complète : les modalités détaillées de la prière sont expliquées dans la ___ du Prophète.",
-        "explanation_tr": "Selon le Haut Conseil des affaires religieuses, le Coran établit les prescriptions générales et les piliers de la prière, tandis que la Sunna du Prophète en précise les modalités.",
+        "explanation_tr": "Selon le Haut Conseil des affaires religieuses, le Coran établit les prescriptions générales et les piliers de la prière, tandis que la Sunna du Prophète en précise les détails.",
         "activity_type": "fill_blank",
         "options_tr": [
-          "horaire",
-          "cinq",
+          "rêverie",
+          "profession",
           "Sunna",
-          "deux"
+          "poésie"
         ],
         "correct_answer": "Sunna",
         "pairs": null,
