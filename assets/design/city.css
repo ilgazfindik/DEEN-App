@@ -1,0 +1,69 @@
+/* Ilnura city: the map and its card (city.js) */
+.cty{position:absolute;inset:0;z-index:2450;overflow:hidden;background:#6fbb72;color:#fff;font-family:var(--ds-font,"Nunito",system-ui,sans-serif);opacity:0;transition:opacity .22s}
+.cty.in{opacity:1}
+.cty *{box-sizing:border-box}
+.cty>canvas:not(.cty-map){position:absolute!important;inset:0;width:100%;height:100%;pointer-events:none;z-index:4}
+.cty-map{position:absolute;inset:0;width:100%;height:100%;touch-action:none;display:block}
+.cty-top{position:absolute;inset:0 0 auto;z-index:2;display:flex;align-items:center;gap:10px;padding:calc(env(safe-area-inset-top,0px) + 10px) 14px 30px;background:linear-gradient(rgba(8,18,60,.6),transparent);pointer-events:none}
+.cty-top>*{pointer-events:auto}
+.cty-back{width:44px;height:44px;flex:none;display:grid;place-items:center;border:0;border-radius:14px;background:rgba(16,28,72,.8);color:#fff}
+.cty-back svg{width:22px;height:22px}.cty[dir=rtl] .cty-back svg{transform:scaleX(-1)}
+.cty-ttl{flex:1;min-width:0}.cty-ttl h1{margin:0;font-size:19px;line-height:1.15;font-weight:900;text-shadow:0 1px 6px rgba(0,0,0,.5)}
+.cty-ttl small{font-size:13px;font-weight:700;color:#ffe7a8;text-shadow:0 1px 4px rgba(0,0,0,.6)}
+.cty-bal{display:flex;align-items:center;gap:6px;height:38px;padding:0 13px;border-radius:19px;background:rgba(16,28,72,.85);border:1.5px solid rgba(255,215,106,.55);font-size:16px}
+.cty-card{position:absolute;inset:auto 12px calc(env(safe-area-inset-bottom,0px) + 14px);z-index:3;display:flex;align-items:center;gap:12px;min-height:76px;padding:12px 14px;border-radius:22px;background:linear-gradient(180deg,#24407f,#13245a);border:1.5px solid rgba(255,215,106,.6);box-shadow:0 5px 0 #0b1740,0 14px 30px rgba(4,10,40,.4)}
+.cty-card.new{border-color:#ffd76a;box-shadow:0 5px 0 #0b1740,0 0 26px rgba(255,215,106,.45)}
+.cty-tip{margin:0;font-size:15px;line-height:1.4;color:#dbe5ff}
+.cty-tx{flex:1;min-width:0}.cty-tx b{display:block;font-size:18px;font-weight:900;color:#ffe7a8}.cty-tx p{margin:2px 0 0;font-size:15px;line-height:1.35;color:#e8eeff}
+.cty-build,.cty-go{flex:none;max-width:44%;min-height:52px;padding:6px 18px;border:0;border-radius:16px;font:900 16px/1.15 var(--ds-font,"Nunito",sans-serif);color:#3a2503;background:linear-gradient(180deg,#ffe9a8,#f0b23c);box-shadow:0 4px 0 #a86f14}
+.cty-build:active,.cty-go:active{transform:translateY(3px);box-shadow:0 1px 0 #a86f14}
+.cty-build span{display:flex;align-items:center;justify-content:center;gap:4px;margin-top:2px}
+.cty-go{color:#fff;background:linear-gradient(180deg,#7ea6ff,#3f66d8);box-shadow:0 4px 0 #20397f}
+@media(prefers-reduced-motion:reduce){.cty{transition:none}}
+
+/* the card that leads to the city, on the home page and in the Market */
+html body .cty-c{position:relative;display:block;width:100%;height:132px;padding:0;margin:0;border-radius:22px;border:1.5px solid #ffd76a;overflow:hidden;background:#6fbb72;color:#fff;text-align:start;box-shadow:0 4px 0 #0e2263;font-family:var(--ds-font,"Nunito",sans-serif)}
+html body #cityCard{margin:14px 0 0}
+.cty-c img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 45%}
+.cty-c::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 34%,rgba(8,18,60,.86))}
+.cty-c-tx{position:absolute;inset:auto 14px 11px;z-index:1;display:grid;gap:1px}
+.cty-c-tx b{font-size:19px;line-height:1.15;font-weight:900}.cty-c-tx small{font-size:14px;color:#dfe8ff;font-weight:700}
+.cty-c em{position:absolute;z-index:1;top:10px;inset-inline-end:10px;padding:4px 10px;border-radius:12px;background:rgba(16,28,72,.82);color:#ffe7a8;font:900 13px/1.2 var(--ds-font,"Nunito",sans-serif)}
+.cty-c:active{transform:translateY(2px);box-shadow:0 2px 0 #0e2263}
+
+.cty-ask{position:absolute;inset:0;z-index:5;display:flex;align-items:flex-end;padding:14px;background:rgba(6,12,40,.55)}
+.cty-ask-in{width:100%;max-height:88%;overflow-y:auto;padding:18px 16px calc(16px + env(safe-area-inset-bottom,0px));border-radius:26px;background:linear-gradient(180deg,#2b4a92,#13245a);border:1.5px solid #ffd76a;box-shadow:0 14px 40px rgba(4,10,40,.5)}
+.cty-ask small{font-size:15px;font-weight:900;color:#ffe7a8}.cty-ask h2{margin:6px 0 14px;font-size:20px;line-height:1.3;font-weight:900}
+.cty-o{display:block;width:100%;min-height:52px;margin:0 0 10px;padding:10px 14px;border-radius:16px;border:1.5px solid rgba(160,185,255,.5);background:rgba(10,20,64,.6);color:#fff;font:800 16px/1.3 var(--ds-font,"Nunito",sans-serif);text-align:start}
+.cty-o.ok{background:#1f7a55;border-color:#7fe9bb}.cty-o.no{background:#7a2f45;border-color:#ff8a97}
+.cty-ask p{margin:4px 2px 0;font-size:16px;font-weight:800;color:#ffe7a8}.cty-take{width:100%;max-width:none;margin-top:12px}
+.cty-tip b{color:#ffe7a8}
+
+.cty-give{display:grid;gap:8px;flex:none}.cty-give .cty-build{min-height:40px;max-width:none;padding:4px 14px}.cty-give .cty-build span{margin:0}.cty-build:disabled{filter:grayscale(.8);opacity:.6}
+.cty-bar{display:block;height:8px;margin-top:8px;border-radius:4px;background:rgba(6,14,50,.7);overflow:hidden}.cty-bar em{display:block;height:100%;background:linear-gradient(90deg,#4fb0a5,#a8e2d6)}
+.cty-ok{flex:none;max-width:34%;font-style:normal;font-weight:900;font-size:15px;color:#a8e2d6;text-align:center}
+.cty-bal[hidden]{display:none}
+
+.cty-side{position:absolute;top:calc(env(safe-area-inset-top,0px) + 62px);inset-inline-end:14px;z-index:2;display:grid;gap:8px}
+.cty-side button{width:44px;height:44px;display:grid;place-items:center;border:1.5px solid rgba(255,215,106,.5);border-radius:14px;background:rgba(16,28,72,.8);color:#ffe7a8;padding:0}
+.cty-side svg{width:23px;height:23px}.cty-side [aria-pressed=true] .off,.cty-side [aria-pressed=false] .on{display:none}.cty-side [aria-pressed=false]{color:#aebbe2}
+.cty-say{position:absolute;left:0;top:0;z-index:2;max-width:236px;padding:10px 13px;border-radius:16px;background:#fffaf0;color:#2a2140;font-size:15px;line-height:1.35;font-weight:800;box-shadow:0 6px 18px rgba(6,14,50,.35);pointer-events:none;opacity:0}
+.cty-say.in{opacity:1;animation:ctySay .22s ease-out}.cty-say::after{content:"";position:absolute;left:50%;bottom:-8px;margin-left:-8px;border:8px solid transparent;border-top-color:#fffaf0;border-bottom:0}
+@keyframes ctySay{from{opacity:0}to{opacity:1}}
+.cty-pet{width:74px;height:74px;flex:none;object-fit:contain;margin:-26px 0 0}.cty-chest{width:66px;height:62px;flex:none;object-fit:contain}
+.cty-card.hi .cty-tx p{font-size:16px;font-weight:800}.cty-left{font-style:normal;font-weight:900;color:#ffe7a8;white-space:nowrap}.cty-tx b .ds-pic{vertical-align:-.2em}
+
+.cty-two{display:grid;gap:7px;flex:none;max-width:46%}.cty-two button{max-width:none;min-height:40px;padding:5px 12px;font-size:15px}.cty-two .cty-build span{margin:0;white-space:nowrap}.cty-two .cty-ok{max-width:none}
+.cty-stars{color:#ffd257;font-size:15px;letter-spacing:1px;white-space:nowrap}.cty-stars i{font-style:normal;color:rgba(255,255,255,.25)}
+.cty-room{position:absolute;inset:0;z-index:6;display:grid;place-items:center;padding:calc(env(safe-area-inset-top,0px) + 14px) 14px calc(env(safe-area-inset-bottom,0px) + 14px);background:rgba(6,12,40,.6)}
+.cty-room-in{width:100%;max-width:430px;max-height:100%;overflow-y:auto;padding:22px 16px 18px;border-radius:28px;background:linear-gradient(180deg,#2b4a92,#13245a);border:1.5px solid #ffd76a;text-align:center;box-shadow:0 14px 40px rgba(4,10,40,.5)}
+.cty-room h2{margin:0 36px 6px;font-size:22px;font-weight:900;color:#ffe7a8}.cty-room p{margin:0 0 14px;font-size:16px;line-height:1.4}
+.cty-room-x{position:absolute;z-index:1;top:calc(env(safe-area-inset-top,0px) + 22px);inset-inline-end:22px;width:44px;height:44px;border:0;border-radius:50%;background:rgba(10,18,56,.85);color:#fff;font-size:26px;line-height:1}
+.cty-room-firin .cty-room-in{background:linear-gradient(180deg,#8a4f2a,#4a2715)}.cty-room-rasat .cty-room-in{background:radial-gradient(circle at 50% 30%,#2a3a86,#0b1236)}
+.cty-seq{display:flex;justify-content:center;gap:8px;margin:0 0 18px}.cty-seq span{width:66px;height:62px;display:grid;place-items:center;border-radius:16px;background:rgba(255,246,220,.16);border:2px dashed rgba(255,231,168,.6);font-size:26px;font-weight:900;color:#ffe7a8}.cty-seq span.ok{border-style:solid;border-color:#7fe9bb}.cty-seq svg{width:54px;height:50px}
+.cty-breads{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.cty-breads button{height:78px;border:0;border-radius:18px;background:linear-gradient(180deg,#fff3d6,#e8cf9d);box-shadow:0 4px 0 #a87b45;padding:0}.cty-breads button:active{transform:translateY(3px);box-shadow:0 1px 0 #a87b45}.cty-breads button:disabled{opacity:.6}.cty-breads svg{width:62px;height:58px}
+.cty-dots{display:flex;justify-content:center;gap:8px;margin-top:16px}.cty-dots b{width:12px;height:12px;border-radius:50%;background:rgba(255,255,255,.25)}.cty-dots b.ok{background:#7fe9bb}
+.cty-sky{display:block;width:100%;height:auto;border-radius:18px;background:rgba(4,8,30,.4)}.cty-sky g{cursor:pointer}
+.cty-book{margin:6px 0 16px;padding:22px 18px 12px;min-height:180px;display:flex;flex-direction:column;justify-content:space-between;border-radius:8px 18px 18px 8px;background:linear-gradient(90deg,#e9d6a8,#fff8e4 9%);color:#3a2a18;box-shadow:0 6px 0 #a3834c;text-align:start}.cty-book p{font-size:18px;line-height:1.5;font-weight:700}.cty-book small{text-align:center;color:#8a6b35;font-weight:800;font-size:14px}
+.cty-room .cty-build{max-width:none;width:100%}.cty-room-pay{font-size:19px!important;font-weight:900;color:#ffe7a8}
+.cty-people{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.cty-people>div{padding:12px 8px;border-radius:18px;background:rgba(8,16,52,.5);border:1.5px solid rgba(150,175,255,.25)}.cty-people>.on{background:linear-gradient(180deg,#4a70c8,#27428c);border-color:#ffd76a}.cty-people svg{width:64px;height:72px;display:block;margin:0 auto 6px}.cty-people b{display:block;font-size:15px;line-height:1.2;color:#ffe7a8}.cty-people small{display:block;margin-top:4px;font-size:13px;line-height:1.3;color:#e2eaff}

@@ -249,7 +249,7 @@
   let written=el.textContent=String(from);
   const step=now=>{
    if(!el.isConnected||el.textContent!==written){counting.delete(id);return}
-   const k=Math.min(1,(now-t0)/dur),before=written;written=el.textContent=k>=1?final:String(Math.round(from+(to-from)*ease(k)));
+   const k=Math.min(1,Math.max(0,(now-t0)/dur)),before=written;written=el.textContent=k>=1?final:String(Math.round(from+(to-from)*ease(k)));
    if(written!==before)sfx('tick');
    if(k<1)requestAnimationFrame(step);else counting.delete(id);
   };
@@ -911,7 +911,7 @@
   var a=document.querySelectorAll('[id$="Screen"].active'),ids=[];for(var i=0;i<a.length;i++)ids.push(a[i].id);
   var s=ids.join(' ');if(b.getAttribute('data-screen')!==s)b.setAttribute('data-screen',s);
   var rv=document.querySelector('#lesson #resultView.show');b.classList.toggle('deen-result-show',!!rv);
-  de.classList.toggle('deen-has-admin',!!document.getElementById('deenMobileAdminButton'));}
+  /* room is kept only for an admin button that really stands in the top corner */var ad=document.getElementById('deenMobileAdminButton'),ar=ad&&ad.getClientRects()[0];de.classList.toggle('deen-has-admin',!!(ar&&ar.top<120&&ar.width));}
  function q(){if(!queued){queued=true;(window.queueMicrotask||setTimeout)(sync)}}
  function start(){sync();new MutationObserver(function(ms){for(var i=0;i<ms.length;i++){var m=ms[i];
    if(m.type==='childList'){q();return}var t=m.target;if(t.id&&(/Screen$/.test(t.id)||t.id==='resultView')){q();return}}})

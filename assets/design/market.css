@@ -468,3 +468,7 @@ html body #learnScreen #learnScroll .app-header .stats .stat.lv-pill:not(#_){bor
 html body #learnScreen #learnScroll .app-header .stats .stat.gem-pill:not(#_){cursor:pointer;margin:0!important;border-start-end-radius:999px!important;border-end-end-radius:999px!important;padding-inline:9px 13px!important}
 html body #marketScreen .mk-back+.mk-title span{font-size:21px;line-height:1.1}html body #marketScreen .mk-offer-c svg:last-child{display:none}html body .app-header .stats .gem-pill svg{width:17px;height:17px;flex:none}
 html body .app-header .stats .lv-pill .lv-tx{display:none!important}
+
+/* small drawings used in place of emoji */
+.ds-pic{display:inline-block;width:1.25em;height:1.25em;vertical-align:-.27em;flex:none}
+.dcz-entry-pet{width:28px;height:28px;object-fit:contain;vertical-align:-8px;margin-inline-end:8px}

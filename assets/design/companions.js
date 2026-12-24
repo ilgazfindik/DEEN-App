@@ -319,11 +319,11 @@
  function tileHtml(it,a,m,t){
   const key=slotKey(it),sel=effId(key,a,m)===it.id,saved=wornId(key,a,m)===it.id,own=has(it.id);
   const th=it.slot?'<img src="'+esc(it.art[a])+'" alt="">':it.kind==='ac'?'<span class="dcz-ico">'+ICON[it.svg]+'</span>':it.kind==='bg'?'<span class="dcz-sw" data-dcz-bg="'+it.id+'"></span>':'<span class="dcz-ring" data-dcz-fr="'+it.id+'"></span>';
-  return '<button type="button" class="dcz-tile'+(sel?' sel':'')+(saved?' saved':'')+(own?'':' lock')+((it.reward||!seasonOpen(it))&&!own?' rw':'')+'" data-dcz="tile" data-id="'+esc(it.id)+'" aria-pressed="'+sel+'"><span class="dcz-th">'+th+(sel?'<i class="dcz-ck">✓</i>':'')+(own?'':it.reward?'<i class="dcz-pr dcz-rq">🔒 '+esc(reqText(it))+'</i>':!seasonOpen(it)?'<i class="dcz-pr dcz-rq">'+(it.season==='eid'?'🎉 ':'🌙 ')+esc(t.sl[it.season])+'</i>':(chestOnly(it)?'<i class="dcz-pr dcz-chest">🎁 '+esc(T().fromChest)+'</i>':'<i class="dcz-pr">'+GEM+'<b>'+Number(it.cost)+'</b></i>'))+(it.season?'<i class="dcz-sz" aria-hidden="true">'+(it.season==='eid'?'🎉':'🌙')+'</i>':'')+'</span><b>'+esc(itemName(it))+'</b></button>';
+  return '<button type="button" class="dcz-tile'+(sel?' sel':'')+(saved?' saved':'')+(own?'':' lock')+((it.reward||!seasonOpen(it))&&!own?' rw':'')+'" data-dcz="tile" data-id="'+esc(it.id)+'" aria-pressed="'+sel+'"><span class="dcz-th">'+th+(sel?'<i class="dcz-ck">✓</i>':'')+(own?'':it.reward?'<i class="dcz-pr dcz-rq">'+(window.DEEN_MARKET?.pics||String)('🔒')+' '+esc(reqText(it))+'</i>':!seasonOpen(it)?'<i class="dcz-pr dcz-rq">'+(it.season==='eid'?'🎉 ':'🌙 ')+esc(t.sl[it.season])+'</i>':(chestOnly(it)?'<i class="dcz-pr dcz-chest">🎁 '+esc(T().fromChest)+'</i>':'<i class="dcz-pr">'+GEM+'<b>'+Number(it.cost)+'</b></i>'))+(it.season?'<i class="dcz-sz" aria-hidden="true">'+(it.season==='eid'?'🎉':'🌙')+'</i>':'')+'</span><b>'+esc(itemName(it))+'</b></button>';
  }
  function animalTile(id,t,cur){
   const ok=unlocked(id),on=cur===id;
-  return '<button type="button" class="dcz-tile an'+(on?' sel':'')+(ok?'':' lock')+'" data-dcz="'+(ok?'pick':'lock')+'" data-id="'+id+'" aria-disabled="'+(ok?'false':'true')+'"><span class="dcz-th dcz-ath"><img src="'+avatarSrc(id)+'" alt=""'+(ok?'':' class="dcz-dim"')+'>'+(ok?'':'<b class="dcz-lk">🔒</b>')+'</span><b>'+esc(N(id))+'</b><small>'+esc(ok?(on?t.active:t.use):t.locked(LEVELS[id]))+'</small>'+(ok&&freshShown.includes(id)?'<em class="dcz-new">'+esc(t.fresh)+'</em>':'')+'</button>';
+  return '<button type="button" class="dcz-tile an'+(on?' sel':'')+(ok?'':' lock')+'" data-dcz="'+(ok?'pick':'lock')+'" data-id="'+id+'" aria-disabled="'+(ok?'false':'true')+'"><span class="dcz-th dcz-ath"><img src="'+avatarSrc(id)+'" alt=""'+(ok?'':' class="dcz-dim"')+'>'+(ok?'':'<b class="dcz-lk">'+(window.DEEN_MARKET?.pics||String)('🔒')+'</b>')+'</span><b>'+esc(N(id))+'</b><small>'+esc(ok?(on?t.active:t.use):t.locked(LEVELS[id]))+'</small>'+(ok&&freshShown.includes(id)?'<em class="dcz-new">'+esc(t.fresh)+'</em>':'')+'</button>';
  }
  /* ---- Outfit slots: save the current look (per animal) and wear it again with one tap ---- */
  const COMBO_KEYS=['bg','fr','ac','o:body','o:head','o:neck','o:hand'],COMBO_SLOTS=3;
@@ -475,7 +475,7 @@
   return true;
  }
  const entryKey=()=>(soonOn()?'s':((meta()?.fresh||[]).length?'f':'n'))+'|'+lang();
- const entryHtml=()=>'🐾 '+esc(T().room)+(soonOn()?'<i class="dcz-soonpill">'+esc(soonTx().tag)+'</i>':((meta()?.fresh||[]).length?' •':''));
+ const entryHtml=()=>'<img class="dcz-entry-pet" src="'+avatarSrc((app()?.profile?.companion)||'owl')+'" alt="">'+esc(T().room)+(soonOn()?'<i class="dcz-soonpill">'+esc(soonTx().tag)+'</i>':((meta()?.fresh||[]).length?' •':''));
  function open(which,opts){
   if(soonOn()&&!(opts&&opts.force===true))return openSoon();
   loadOutfits();
@@ -645,7 +645,7 @@
    const lock=!unlocked(id);
    card.classList.toggle('dcz-locked',lock);
    let tag=card.querySelector('.dcz-tag');
-   if(lock){if(!tag){tag=document.createElement('em');tag.className='dcz-tag';card.appendChild(tag)}const tt='🔒 '+T().lv(LEVELS[id]);if(tag.textContent!==tt)tag.textContent=tt}
+   if(lock){if(!tag){tag=document.createElement('em');tag.className='dcz-tag';card.appendChild(tag)}const tt=T().lv(LEVELS[id]);if(tag.dataset.t!==tt){tag.dataset.t=tt;tag.innerHTML=(window.DEEN_MARKET?.pics||String)('🔒')+' '+esc(tt)}}
    else tag?.remove();
   });
   try{swapAvatars()}catch(_){}

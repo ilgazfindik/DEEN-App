@@ -75,7 +75,7 @@
   const m=st?.streakMeta,show=!!(st&&scroll&&st.onboarded&&m.currentStreak>0&&m.lastStudyDate!==key());
   if(!show){el?.remove();return}
   const t=T(),fr=Number(m.streakFreeze)||0,can=fr<2&&(Number(st.currency)||0)>=FREEZE_COST;
-  const html='<div class="dsg-line"><b>'+esc(t.wait(m.currentStreak))+'</b><span>'+esc(fr>0?t.have(fr):t.none)+'</span></div>'+(fr<2?'<button type="button" class="dsg-mini" data-dsg="buy"'+(can?'':' disabled')+'>'+gem(esc(t.buy))+'</button>':'');
+  const html='<div class="dsg-line"><b>'+esc(t.wait(m.currentStreak))+'</b><span>'+(window.DEEN_MARKET?.pics||String)(esc(fr>0?t.have(fr):t.none))+'</span></div>'+(fr<2?'<button type="button" class="dsg-mini" data-dsg="buy"'+(can?'':' disabled')+'>'+gem(esc(t.buy))+'</button>':'');
   if(!el){el=document.createElement('div');el.id='dsStreakGuard';el.setAttribute('role','status');scroll.before(el)}
   else if(el.nextElementSibling!==scroll)scroll.before(el);
   if(el.dataset.sig!==html){el.dataset.sig=html;el.innerHTML=html}

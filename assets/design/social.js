@@ -135,14 +135,14 @@
   return src.filter(q=>q&&(q.activity_type==='multiple_choice'||q.activity_type==='true_false')&&Array.isArray(q.options_tr)&&q.options_tr.includes(q.correct_answer)&&!retired(q)&&!window.deenSensitive?.(q)&&plain(q))
    .sort((a,b)=>a.id<b.id?-1:1);
  }
- async function todays(){
+ async function todays(off=0){
   const p=pool(),l=lang(),day=dayKey();if(!p.length)return [];
   if(l!=='tr'){try{await window.DEEN_CONTENT_LOCALE?.preload?.(l)}catch(_){}}
   // The whole pool is dealt into days of five questions from five units, so a question returns only after all the others.
   const by=new Map();for(const q of p){const u=String(q.stage_id||'').slice(0,3);if(!by.has(u))by.set(u,[]);by.get(u).push(q)}
   for(const [u,l] of by)by.set(u,l.map(q=>[hash('ilnura:'+q.id),q]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]));
   const days=[];for(let d=0;;d++){const top=[...by].filter(x=>x[1].length).sort((a,b)=>b[1].length-a[1].length||hash(d+a[0])-hash(d+b[0])).slice(0,5);if(!top.length||(top.length<5&&days.length))break;days.push(top.map(x=>x[1].pop()))}
-  const out=[],units=new Set(),from=((dn(day)%days.length)+days.length)%days.length,mixed=days.slice(from).concat(days.slice(0,from)).flat();
+  const out=[],units=new Set(),from=(((dn(day)+off)%days.length)+days.length)%days.length,mixed=days.slice(from).concat(days.slice(0,from)).flat();
   for(const q of mixed){
    if(out.length>=5)break;const u=String(q.stage_id||'').slice(0,3);if(units.has(u))continue;
    let v={id:q.id,text:q.question_tr,options:q.options_tr.slice(),answer:q.correct_answer,note:q.explanation_tr||'',tf:q.activity_type==='true_false'};
@@ -169,7 +169,7 @@
  }
  function paintQ(){
   const t=T(),q=run.qs[run.i];
-  body('<div class="soc-dq-top"><span class="soc-dq-tag">☀ '+esc(t.dqTitle)+'</span><span class="soc-dq-dots">'+run.qs.map((_,k)=>'<i class="'+(k<run.marks.length?(run.marks[k]?'ok':'no'):k===run.i?'cur':'')+'"></i>').join('')+'</span></div>'+
+  body('<div class="soc-dq-top"><span class="soc-dq-tag">'+(window.DEEN_MARKET?.pics||String)('☀')+' '+esc(t.dqTitle)+'</span><span class="soc-dq-dots">'+run.qs.map((_,k)=>'<i class="'+(k<run.marks.length?(run.marks[k]?'ok':'no'):k===run.i?'cur':'')+'"></i>').join('')+'</span></div>'+
    '<h2 class="soc-dq-q">'+esc(q.text)+'</h2><div class="soc-dq-opts">'+q.options.map((o,k)=>'<button type="button" class="soc-opt" data-soc="pick" data-k="'+k+'">'+esc(o)+'</button>').join('')+'</div><div class="soc-dq-fb"></div>');
  }
  function pick(k){
@@ -190,7 +190,7 @@
   showDailyEnd(s,true);renderRow();
  }
  function showDailyEnd(s,fresh){
-  const t=T();const html='<div class="soc-dq-end"><div class="soc-dq-sun">☀</div><h2>'+esc(t.dqEnd(s.score))+'</h2><div class="soc-grid">'+grid(s.marks)+'</div>'+
+  const t=T();const html='<div class="soc-dq-end"><div class="soc-dq-sun">'+(window.DEEN_MARKET?.pics||String)('☀')+'</div><h2>'+esc(t.dqEnd(s.score))+'</h2><div class="soc-grid">'+grid(s.marks)+'</div>'+
    (fresh?'<p class="soc-xp">'+esc(t.dqXp(s.xp||0))+'</p>':'')+'<p class="soc-muted">'+esc(t.dqStreak(s.streak||1))+'</p>'+
    '<button type="button" class="soc-btn" data-soc="dqshare">'+esc(t.share)+'</button><p class="soc-muted small">'+esc(t.dqTomorrow)+'</p></div>';
   if(ov&&ov.classList.contains('soc-dq'))body(html);else overlay('soc-dq',html);
@@ -209,7 +209,10 @@
 
  /* ---------- Companion note after a lesson ---------- */
  let bubbleEl=null,lastLessons=null,lastStage='';
- function bubble(text,big){
+ // It never lies over an open page or a lesson: it waits (up to a minute) until the player is back.
+ const COVER='#lesson.active,dialog[open],.cty,.kl,.tes,.ib-page,.ib-stop,.soc-ov.on,.mko,.mk-sheet,.lv-sheet,.lv-up,.dcz,.ds-streak-moment,.dtour';
+ function bubble(text,big,tries=0){
+  if(document.querySelector(COVER)){if(tries<60)setTimeout(()=>bubble(text,big,tries+1),1000);return}
   bubbleEl?.remove();const st=stageInfo();
   bubbleEl=document.createElement('div');bubbleEl.className='soc-bubble'+(big?' big':'');bubbleEl.dir=lang()==='ar'?'rtl':'ltr';
   bubbleEl.innerHTML='<img class="soc-pet s'+st.stage+'" src="'+avatar()+'" alt=""><div class="soc-say"><b>'+esc(petName())+' · '+esc(st.name)+'</b><span>'+esc(text)+'</span></div>';
@@ -263,7 +266,9 @@
  }).observe(document.documentElement,{childList:true,subtree:true});
 
  /* ---------- Season (Hijri month) ---------- */
- const SEASON='deen_season_v1',STEPS=30,PER=60;
+ const SEASON='deen_season_v1',STEPS=30;
+ // The steps grow: ten easy ones for everybody, the last ones for somebody who studies through the month (4,500 XP in all).
+ const needAt=n=>n<=10?60*n:n<=20?600+150*(n-10):2100+240*(n-20);
  function hijri(d=new Date()){
   try{const f=new Intl.DateTimeFormat('en-u-ca-islamic-umalqura-nu-latn',{year:'numeric',month:'numeric',day:'numeric'}).formatToParts(d);
    const g=k=>Number(f.find(p=>p.type===k)?.value);const y=g('year'),m=g('month');if(!y||!m)throw 0;
@@ -275,25 +280,30 @@
  function season(){
   const h=hijri(),st=app(),xp=Number(st?.xp)||0;let s=read(SEASON,null);
   if(!s||s.key!==h.key){s={key:h.key,base:xp,claimed:[]};write(SEASON,s)}
-  const got=Math.max(0,xp-s.base);return {...h,xp:got,step:Math.min(STEPS,Math.floor(got/PER)),claimed:s.claimed||[]};
+  const got=Math.max(0,xp-s.base);const claimed=s.claimed||[];let step=Math.max(0,...claimed.map(Number));while(step<STEPS&&got>=needAt(step+1))step++;return {...h,xp:got,step,claimed};
  }
  const reward=n=>n===STEPS?{t:'spark',v:100,badge:true}:n%10===0?{t:'freeze',v:1}:n%5===0?{t:'spark',v:20}:{t:'spark',v:5};
- function claim(n){
-  const s=season(),st=app();if(!st||n>s.step||s.claimed.includes(n))return;
+ function pay1(n,st){
   const r=reward(n),m=st.streakMeta;
   if(r.t==='freeze'&&m&&(Number(m.streakFreeze)||0)<2)m.streakFreeze=(Number(m.streakFreeze)||0)+1;
   else st.currency=(Number(st.currency)||0)+(r.t==='freeze'?20:r.v);
-  const raw=read(SEASON,{});raw.claimed=[...(raw.claimed||[]),n];write(SEASON,raw);save();haptic('success');sound('reward');openSeason(true);renderRow();
+  const raw=read(SEASON,{});raw.claimed=[...(raw.claimed||[]),n];write(SEASON,raw);
  }
+ // One step, or everything that waits (n = 0).
+ function claim(n){
+  const s=season(),st=app();if(!st)return;const l=[];for(let k=1;k<=s.step;k++)if(!s.claimed.includes(k)&&(!n||k===n))l.push(k);
+  if(!l.length)return;l.forEach(k=>pay1(k,st));save();haptic('success');sound('reward');openSeason(true);renderRow();
+ }
+ const ALL={tr:'Hepsini al',en:'Claim all',de:'Alle holen',fr:'Tout prendre',ar:'استلم الكل'};
  function openSeason(keep){
   const t=T(),s=season(),sp=ov&&keep?ov.querySelector('.soc-body').scrollTop:0;
   const steps=[];for(let n=1;n<=STEPS;n++){const r=reward(n),can=n<=s.step,got=s.claimed.includes(n);
    const label=r.badge?t.sBadge+' + '+t.spark(r.v):r.t==='freeze'?t.freeze:t.spark(r.v);
-   steps.push('<div class="soc-step'+(can?' can':'')+(got?' got':'')+(n%5===0?' big':'')+'"><span class="soc-sn">'+n+'</span><span class="soc-sr">'+(r.badge?'🏅':r.t==='freeze'?'❄':'◆')+' '+esc(label)+'</span>'+
-    (got?'<span class="soc-sg">✓ '+esc(t.sGot)+'</span>':can?'<button type="button" class="soc-mini" data-soc="claim" data-n="'+n+'">'+esc(t.sClaim)+'</button>':'<span class="soc-lock">🔒</span>')+'<span class="soc-prem">✦</span></div>')}
-  const toNext=s.step<STEPS?PER-(s.xp%PER):0;
+   steps.push((window.DEEN_MARKET?.pics||String)('<div class="soc-step'+(can?' can':'')+(got?' got':'')+(n%5===0?' big':'')+'"><span class="soc-sn">'+n+'</span><span class="soc-sr">'+(r.badge?'🏅':r.t==='freeze'?'❄':'◆')+' '+esc(label)+'</span>'+
+    (got?'<span class="soc-sg">✓ '+esc(t.sGot)+'</span>':can?'<button type="button" class="soc-mini" data-soc="claim" data-n="'+n+'">'+esc(t.sClaim)+'</button>':'<span class="soc-lock">🔒</span>')+'<span class="soc-prem">✦</span></div>'))}
+  const toNext=s.step<STEPS?Math.max(1,needAt(s.step+1)-s.xp):0,wait=s.step-s.claimed.length;
   const html='<div class="soc-season"><div class="soc-sh"><span class="soc-moon">☾</span><div><h2>'+esc(t.sTitle(s.name))+'</h2><p class="soc-muted">'+esc(t.sSub(s.left))+'</p></div></div>'+
-   '<div class="soc-sbar"><i style="width:'+Math.round(s.step/STEPS*100)+'%"></i><span>'+s.step+' / '+STEPS+(toNext?' · '+esc(t.sNeed(toNext)):'')+'</span></div>'+
+   '<div class="soc-sbar"><i style="width:'+Math.round(s.step/STEPS*100)+'%"></i><span>'+s.step+' / '+STEPS+(toNext?' · '+esc(t.sNeed(toNext)):'')+'</span></div>'+(wait>1?'<button type="button" class="soc-btn soc-all" data-soc="claim" data-n="0">'+esc((ALL[lang()]||ALL.tr)+' ('+wait+')')+'</button>':'')+
    '<div class="soc-cols"><span>'+esc(t.sFree)+'</span><span class="soc-pcol">'+esc(t.sPrem)+'</span></div><div class="soc-steps">'+steps.join('')+'</div></div>';
   if(ov&&keep){body(html);ov.querySelector('.soc-body').scrollTop=sp}else overlay('soc-sea',html);
  }
@@ -361,7 +371,7 @@
   const t=T(),halkaTab=lgTab==='halka',r=((halkaTab?hboard:board)?.rows||[]).find(x=>x.pid===pid);if(!r)return paintLeague();
   const b=(a,l,c)=>'<button type="button" class="soc-btn'+(c?' '+c:' alt')+'" data-soc="'+a+'" data-p="'+esc(pid)+'">'+esc(l)+'</button>';
   body('<div class="soc-lg-in"><img class="soc-who" src="'+avatar(ANIMAL.tr[r.companion]?r.companion:'owl')+'" alt=""><h2>'+esc(r.hidden?t.anon:r.nickname)+'</h2>'+
-   (r.hidden?b('unhide',t.show):b('report',t.rep)+b('hide',t.hide))+(halkaTab&&hboard?.halka?.owner?b('kick',t.kick):'')+
+   (halkaTab&&!r.hidden&&window.DEEN_CITY?.visit?b('visit',window.DEEN_CITY.visitText(),'go'):'')+(r.hidden?b('unhide',t.show):b('report',t.rep)+b('hide',t.hide))+(halkaTab&&hboard?.halka?.owner?b('kick',t.kick):'')+
    '<button type="button" class="soc-link" data-soc="tab" data-t="'+lgTab+'">'+esc(t.back)+'</button></div>');
  }
  async function person(fn,args,thanks){
@@ -445,6 +455,7 @@
   else if(a==='hknew')halka('halka_create',{p_name:document.getElementById('socHkName')?.value||''});
   else if(a==='hkjoin')halka('halka_join',{p_code:document.getElementById('socHkCode')?.value||''});
   else if(a==='who')paintWho(b.dataset.p);
+  else if(a==='visit'){const id=b.dataset.p;b.disabled=true;window.DEEN_CITY.visit(id).then(ok=>{if(ok)closeOv();else b.disabled=false})}
   else if(a==='report')person('league_report',{p_pid:b.dataset.p},true);
   else if(a==='hide')person('league_hide',{p_pid:b.dataset.p,p_on:true});
   else if(a==='unhide')person('league_hide',{p_pid:b.dataset.p,p_on:false});
@@ -468,6 +479,6 @@
   document.addEventListener('visibilitychange',()=>{if(!document.hidden){tick();sync()}})};
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start,{once:true});else start();
 
- window.DEEN_SOCIAL=Object.freeze({version:'social-v1',openDaily,openLeague,openSeason,todays,season,stageInfo,sync,shareText:()=>{const s=dqToday();return s?shareText(s):''},
+ window.DEEN_SOCIAL=Object.freeze({version:'social-v1',openDaily,openLeague,openSeason,todays:()=>todays(),extra:()=>todays(61),rpc:async(fn,args)=>{if(webDev()||!navigator.onLine)return null;const c=await signedIn();if(!c)return null;try{const{data,error}=await c.rpc(fn,args||{});return error?null:data??true}catch(_){return null}},season,stageInfo,sync,shareText:()=>{const s=dqToday();return s?shareText(s):''},
   bubble,startQuest,questProgress,refresh:renderRow,close:closeOv,_setBoards:(a,b)=>{board=a;hboard=b},_paintLeague:paintLeague});
 })();

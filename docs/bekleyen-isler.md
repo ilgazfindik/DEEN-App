@@ -115,3 +115,15 @@ Açık kalanlar:
 - Düzeltildi: çocuk (8-12) profilinde cinsel konular sorulmuyor (`deenSensitive`), Günün Soruları'nda hiç yok; tur seviye sorusunu bekliyor; seviye testi doğru üniteyi açıyor; tekrar listesi günde en çok 15; tarih ileri geri alınca hediye tekrar alınmıyor; Ramazan/Bayram tesbihleri mevsiminde açılıyor; dersten önce ezber isteyen yeni bilgi kartla söyleniyor; eşleştirmede çift numarası; yarının altında konfeti, Pırıltı ve görev yok; sayılar yazıyla da kabul; ebeveyn süresi bitince bildirim yok; sure/Arapça dersleri ilk bitirişte göreve sayılıyor; XP yazısı. Test: `scripts/test-play-findings.cjs`.
 - Fâtiha, İhlâs, Kevser, Felak, Nâs: Ilnura'nın yazdığı sade anlatım gösteriliyor, Elmalılı aslı altında duruyor (`0297`, PLAIN). **Bir bilen kişi 25 cümleye bakmalı.**
 - Kalan öneri: 10. günden sonrası için yeni hedefler (sezon 11. günde doluyor, sıradan kıyafetler 7. günde bitiyor, 30. günde ~3.000 Pırıltı birikiyor).
+
+## 10. günden sonrası (dalda hazır, BUILD 9792puruz, yayın onayı bekliyor)
+- Beş görünüm pürüzü (BUILD 9792puruz): cami sahnesi karta kaynaştı, hayvan balonu açık sayfaların üstüne çıkmıyor, derste kısa mesaj altta, emoji yerine çizimler, Market Pırıltısı sağda. "Gece ve pirinç" sade tasarımı sahibi beğenmedi: oyunun canlı görünümü korunacak.
+- Külliye (`assets/design/kulliye.js`): 16 parça, 60-600 Pırıltı, toplam 4.600; her parçada kısa bilgi. Haftanın hedefleri (4 set dönüşümlü). Sezon 1.800 yerine 4.500 XP, "Hepsini al". Günlük hediye sahip olunan kıyafeti getirmez. Test: `scripts/test-long-goals.cjs`.
+
+## Ilnura Şehri (dalda, BUILD 9831sehir, yayın onayı bekliyor)
+- `assets/design/city.js`: eğik kuş bakışı harita (canvas), kaydırma ve yakınlaştırma, yürüyen hayvan ve insanlar, saate göre ışık. Meydan (6 yapı, baştan açık), Külliye (kulliye.js ile aynı ilerleme), Çarşı (6 yapı, 2 ünite sonra). Giriş: ana sayfada `#cityCard`, Market'te kart. Test: `scripts/test-city.cjs`.
+- Eklendi: Medrese (4 ünite), Liman (6), Has Bahçe (9), 30 yapı; günde bir saklı sandık ve soru; Ramazan ışıkları ve iftar sofrası, bayram flamaları; halkanın ortak camisi (kişi başı günde 50 Pırıltı, 9 aşama, 8.500); halkadaki arkadaşın şehrini gezme. Sunucu: `supabase/migrations/20261224_city.sql` (canlıya uygulandı, yalnız yeni tablo ve işlevler).
+- Şehirdeki 30 kısa bilgi ve külliyedeki 16 bilgi bir bilene okutulmalı.
+- Şehrin hayatı (`assets/design/city-life.js`): konuşan insanlar, günde bir komşu ricası (2-4 ders, 15 Pırıltı), mevsim ve hava, şehir sesleri (uygulamanın ses ayarına bağlı), mahalle tamamlama sandığı, resim paylaşma, hayvanın karşılaması ve hediye ev.
+- Şehrin devamı (`assets/design/city-extra.js`): yapı seviyeleri (3 yıldız), yapıdan ders ve rehberlere geçiş, girilen yerler (fırın, rasathane, kıraathane; günde bir kez 5'er Pırıltı), 12 kişilik sakinler albümü, hayvanlar, cuma / kandil / âşûrâ günleri (hesaplanan takvim, resmî takvimden bir gün farklı olabilir).
+- Sonraya kalan: yeni şehirler (Kudüs, Kurtuba, Buhara), yapıları taşıma ve süsleme.
