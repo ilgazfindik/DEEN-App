@@ -43,3 +43,12 @@ html body #cityCard{margin:14px 0 0}
 .cty-bar{display:block;height:8px;margin-top:8px;border-radius:4px;background:rgba(6,14,50,.7);overflow:hidden}.cty-bar em{display:block;height:100%;background:linear-gradient(90deg,#4fb0a5,#a8e2d6)}
 .cty-ok{flex:none;max-width:34%;font-style:normal;font-weight:900;font-size:15px;color:#a8e2d6;text-align:center}
 .cty-bal[hidden]{display:none}
+
+.cty-side{position:absolute;top:calc(env(safe-area-inset-top,0px) + 62px);inset-inline-end:14px;z-index:2;display:grid;gap:8px}
+.cty-side button{width:44px;height:44px;display:grid;place-items:center;border:1.5px solid rgba(255,215,106,.5);border-radius:14px;background:rgba(16,28,72,.8);color:#ffe7a8;padding:0}
+.cty-side svg{width:23px;height:23px}.cty-side [aria-pressed=true] .off,.cty-side [aria-pressed=false] .on{display:none}.cty-side [aria-pressed=false]{color:#aebbe2}
+.cty-say{position:absolute;left:0;top:0;z-index:2;max-width:236px;padding:10px 13px;border-radius:16px;background:#fffaf0;color:#2a2140;font-size:15px;line-height:1.35;font-weight:800;box-shadow:0 6px 18px rgba(6,14,50,.35);pointer-events:none;opacity:0}
+.cty-say.in{opacity:1;animation:ctySay .22s ease-out}.cty-say::after{content:"";position:absolute;left:50%;bottom:-8px;margin-left:-8px;border:8px solid transparent;border-top-color:#fffaf0;border-bottom:0}
+@keyframes ctySay{from{opacity:0}to{opacity:1}}
+.cty-pet{width:74px;height:74px;flex:none;object-fit:contain;margin:-26px 0 0}.cty-chest{width:66px;height:62px;flex:none;object-fit:contain}
+.cty-card.hi .cty-tx p{font-size:16px;font-weight:800}.cty-left{font-style:normal;font-weight:900;color:#ffe7a8;white-space:nowrap}.cty-tx b .ds-pic{vertical-align:-.2em}

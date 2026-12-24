@@ -120,7 +120,8 @@ Açık kalanlar:
 - Beş görünüm pürüzü (BUILD 9792puruz): cami sahnesi karta kaynaştı, hayvan balonu açık sayfaların üstüne çıkmıyor, derste kısa mesaj altta, emoji yerine çizimler, Market Pırıltısı sağda. "Gece ve pirinç" sade tasarımı sahibi beğenmedi: oyunun canlı görünümü korunacak.
 - Külliye (`assets/design/kulliye.js`): 16 parça, 60-600 Pırıltı, toplam 4.600; her parçada kısa bilgi. Haftanın hedefleri (4 set dönüşümlü). Sezon 1.800 yerine 4.500 XP, "Hepsini al". Günlük hediye sahip olunan kıyafeti getirmez. Test: `scripts/test-long-goals.cjs`.
 
-## Ilnura Şehri (dalda, BUILD 9810sehir, yayın onayı bekliyor)
+## Ilnura Şehri (dalda, BUILD 9820sehir, yayın onayı bekliyor)
 - `assets/design/city.js`: eğik kuş bakışı harita (canvas), kaydırma ve yakınlaştırma, yürüyen hayvan ve insanlar, saate göre ışık. Meydan (6 yapı, baştan açık), Külliye (kulliye.js ile aynı ilerleme), Çarşı (6 yapı, 2 ünite sonra). Giriş: ana sayfada `#cityCard`, Market'te kart. Test: `scripts/test-city.cjs`.
 - Eklendi: Medrese (4 ünite), Liman (6), Has Bahçe (9), 30 yapı; günde bir saklı sandık ve soru; Ramazan ışıkları ve iftar sofrası, bayram flamaları; halkanın ortak camisi (kişi başı günde 50 Pırıltı, 9 aşama, 8.500); halkadaki arkadaşın şehrini gezme. Sunucu: `supabase/migrations/20261224_city.sql` (canlıya uygulandı, yalnız yeni tablo ve işlevler).
 - Şehirdeki 30 kısa bilgi ve külliyedeki 16 bilgi bir bilene okutulmalı.
+- Şehrin hayatı (`assets/design/city-life.js`): konuşan insanlar, günde bir komşu ricası (2-4 ders, 15 Pırıltı), mevsim ve hava, şehir sesleri (uygulamanın ses ayarına bağlı), mahalle tamamlama sandığı, resim paylaşma, hayvanın karşılaması ve hediye ev.
