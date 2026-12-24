@@ -321,7 +321,7 @@
 
   function prepareSession(){
    const s=getSession();
-   if(!s||!Array.isArray(s.questions)||s.questions.length<2||s.index!==0||s.__v890Planned)return false;
+   if(!s||!Array.isArray(s.questions)||s.questions.length<2||s.index!==0||s.__v890Planned)return false;if(window.DEEN_STARTER_LESSON?.(s)){s.__v890Planned=true;s.__v862Planned=true;return false}
 
    const before=analyze(s.questions);
    const ordered=plan(s.questions,{final:!!s.final,review:!!s.review,macro:!!s.macroStage});

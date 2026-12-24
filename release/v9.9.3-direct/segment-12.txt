@@ -1,4 +1,3 @@
- function cleanup(scope,fn){bucket(scope).cleanups.add(fn);return fn}
  function end(scope){const b=scopes.get(scope);if(!b)return;for(const id of b.timers)clearTimeout(id);for(const id of b.frames)cancelAnimationFrame(id);for(const fn of [...b.cleanups])fn();scopes.delete(scope)}
  function endAll(){for(const scope of [...scopes.keys()])end(scope)}
  function classes(el,names,scope,ms){if(!el||motionOff())return;const list=names.split(' ');el.classList.remove(...list);el.classList.add(...list);const clear=cleanup(scope,()=>el.classList.remove(...list));later(scope,clear,ms)}
@@ -588,3 +587,5 @@ window.DEEN_GAMEPLAY_FEEL_VERSION='5.2.0';
       if(clean.length<=target)return clean;
       const ctx={
         out:[],used:new Set(),recent:new Set(state.lastReviewIds||[]),
+        typeCounts:{},conceptCounts:{},variantCounts:{},
+        profile:{support:false,stretch:false,challenge:false},reviewMode:true

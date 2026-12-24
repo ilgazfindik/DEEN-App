@@ -1,0 +1,29 @@
+/* The first minutes of a real player (automation is hidden from the page, because intro cards, guide and invitation stay away from it). */
+const http=require('http'),fs=require('fs'),path=require('path'),assert=require('assert');const {chromium}=require('playwright');
+const root=path.resolve(__dirname,'..');const types={'.js':'text/javascript','.mjs':'text/javascript','.html':'text/html','.css':'text/css','.json':'application/json','.txt':'text/plain','.png':'image/png','.webp':'image/webp','.svg':'image/svg+xml','.woff2':'font/woff2'};
+const srv=http.createServer((q,r)=>{let p=decodeURIComponent(q.url.split('?')[0]);if(p.endsWith('/'))p+='index.html';fs.readFile(path.join(root,p),(e,b)=>{if(e){r.writeHead(404);return r.end()}r.writeHead(200,{'content-type':types[path.extname(p)]||'application/octet-stream'});r.end(b)})});
+const st=o=>JSON.stringify({onboarded:true,placementAsked:true,xp:0,completed:[],mistakes:[],history:[],settings:{tourV1:true,onboardingLanguageConfirmed:true},profile:{name:'T',companion:'lion'},...o});
+async function open(base,b,s){const ctx=await b.newContext({serviceWorkers:'block',viewport:{width:390,height:844},locale:'tr-TR'});await ctx.route(u=>!String(u).startsWith(base),r=>r.abort());
+ await ctx.addInitScript(s=>{Object.defineProperty(Navigator.prototype,'webdriver',{get:()=>false});if(sessionStorage.getItem('s'))return;sessionStorage.setItem('s','1');localStorage.setItem('deen_app_language_v1','tr');localStorage.setItem('deen_v4_1_state',s)},s);
+ const pg=await ctx.newPage(),errs=[];pg.on('pageerror',e=>errs.push(e.message));await pg.goto(base);await pg.waitForSelector('#v5Return .v680-nba',{timeout:60000});await pg.waitForTimeout(4500);return{ctx,pg,errs}}
+const there=pg=>pg.evaluate(()=>Object.fromEntries(['socRow','cityCard','dsSaveCard'].map(i=>[i,!!document.getElementById(i)?.getClientRects().length])));
+(async()=>{await new Promise(r=>srv.listen(0,r));const base='http://127.0.0.1:'+srv.address().port+'/',b=await chromium.launch();
+ const run={
+ async 1(){// day one: a quiet home page, and a first lesson that asks what its cards have told
+  const a=await open(base,b,st({}));assert.deepStrictEqual(await there(a.pg),{socRow:false,cityCard:false,dsSaveCard:false},'quiet home page');
+  await a.pg.evaluate(()=>document.querySelectorAll('.dtour').forEach(x=>x.remove()));
+  await a.pg.evaluate(()=>[...document.querySelectorAll('#v5Return button')].find(x=>/MİNİ DERS/i.test(x.textContent)).click());await a.pg.waitForSelector('.ds-intro',{timeout:8000});await a.pg.waitForTimeout(1500);
+  assert.deepStrictEqual(await a.pg.evaluate(()=>session.questions.map(q=>q.id.slice(-3))),['P07','P03','P11','P01','P09'],'the first lesson keeps its order');
+  await a.pg.evaluate(()=>document.querySelector('.ds-intro-go').click());await a.pg.waitForTimeout(1800);
+  assert.strictEqual(await a.pg.evaluate(()=>/Bilgi zarfı/i.test(document.body.innerText)),false,'no second introduction');assert.deepStrictEqual(a.errs,[]);await a.ctx.close()},
+ async 2(){// after the first lesson: the invitation, then the city; no account card yet
+  const a=await open(base,b,st({xp:45,history:[{id:'U01-M01',at:Date.now()}],marketMeta:{lessonsDone:1}}));await a.pg.waitForSelector('.cty-inv',{timeout:15000});
+  const t=await there(a.pg);assert(t.cityCard&&!t.dsSaveCard&&!t.socRow,'city only '+JSON.stringify(t));
+  await a.pg.click('.cty-inv [data-i="1"]');await a.pg.waitForSelector('.cty',{timeout:8000});assert.strictEqual(await a.pg.locator('.cty-inv').count(),0);assert.deepStrictEqual(a.errs,[]);await a.ctx.close()},
+ async 3(){// two lessons: questions of the day; an experienced player has everything and is not invited again
+  let a=await open(base,b,st({xp:90,history:[{id:'U01-M01',at:Date.now()}],marketMeta:{lessonsDone:2,city:{hi:1,b:{ev:1}}}}));
+  assert.deepStrictEqual(await a.pg.evaluate(()=>[...document.querySelectorAll('#socRow [data-soc]')].map(x=>x.dataset.soc)),['daily'],'questions of the day only');await a.ctx.close();
+  a=await open(base,b,st({xp:4000,history:[{id:'U01-M01',at:Date.now()}],marketMeta:{city:{hi:1,b:{ev:1}}}}));
+  const k=await a.pg.evaluate(()=>[...document.querySelectorAll('#socRow [data-soc]')].map(x=>x.dataset.soc));assert(k.includes('daily')&&k.includes('season'),'all of it '+k);assert.strictEqual(await a.pg.locator('.cty-inv').count(),0);assert.deepStrictEqual(a.errs,[]);await a.ctx.close()}};
+ const only=process.argv[2];for(const k of Object.keys(run))if(!only||only===k){await run[k]();console.log('ok',k)}
+ await b.close();srv.close();console.log('PASS first visit')})().catch(e=>{console.error(e);process.exit(1)});

@@ -161,8 +161,10 @@
   render(2);
  }
 
- // Nothing is preselected. Going on without a choice keeps the texts as written (the adult wording).
+ // Nothing is preselected and the step cannot be passed over: the page before it moves on by itself, so a second tap on
+ // "continue" used to land here and quietly made a child an adult.
  function ageNext(){
+  if(LIVE&&!state.onboardingAgeChosen){const l=document.querySelector('#v998Onboarding .v998-list');if(l){l.classList.remove('is-error');void l.offsetWidth;l.classList.add('is-error')}try{toast?.(T('whyPick'))}catch(e){}return}
   if(!state.onboardingAgeChosen){state.learningProfile='adult';try{window.DEEN_AGE_PROFILE?.set?.('adult',{persist:false,refresh:false})}catch(e){}try{saveState()}catch(e){}}
   render(3);
  }

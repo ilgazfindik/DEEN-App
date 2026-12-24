@@ -457,3 +457,4 @@ function renderFillBlank(q,area){
      pointerGhost?.remove();
      pointerGhost=null;
      document.querySelectorAll('#lesson .v1040-fill-slot.drag-over').forEach(x=>x.classList.remove('drag-over'));
+   }

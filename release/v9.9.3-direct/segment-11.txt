@@ -224,3 +224,4 @@ const DEENFeel=(()=>{
  function bucket(scope){if(!scopes.has(scope))scopes.set(scope,{timers:new Set(),frames:new Set(),cleanups:new Set()});return scopes.get(scope)}
  function later(scope,fn,ms){const b=bucket(scope),id=setTimeout(()=>{b.timers.delete(id);fn()},ms);b.timers.add(id);return id}
  function frame(scope,fn){const b=bucket(scope),id=requestAnimationFrame(t=>{b.frames.delete(id);fn(t)});b.frames.add(id);return id}
+ function cleanup(scope,fn){bucket(scope).cleanups.add(fn);return fn}

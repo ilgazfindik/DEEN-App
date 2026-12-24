@@ -1,3 +1,15 @@
+.question-frame.v730-playful .option.selected,.question-frame.v730-playful .v710-decision.selected,.question-frame.v730-playful .v710-clue.selected,.question-frame.v730-playful .fill-choice.selected{border-color:#76ddc1!important;background:linear-gradient(180deg,#1d5b53,#174a46)!important;transform:translateY(-1px)}
+.question-frame.v730-playful .option-label,.question-frame.v730-playful .v710-decision,.question-frame.v730-playful .v710-clue{font-size:12px!important;line-height:1.3!important;font-weight:760!important}
+.question-frame.v730-playful .option-badge,.question-frame.v730-playful .fill-choice-badge{display:none!important}
+.question-frame.v730-playful .template-action{border-radius:15px!important;min-height:48px!important;font-size:9px!important;letter-spacing:.8px!important;background:linear-gradient(180deg,#64e1c1,#2ebda9)!important;color:#042a2d!important;box-shadow:0 4px 0 #0b796f!important}
+.question-frame.v730-playful .template-action:disabled{background:#183d45!important;color:#68868b!important;box-shadow:0 3px 0 #0b272e!important}
+.question-frame.v730-playful .v710-case{border-radius:18px!important;background:radial-gradient(circle at 90% 0,rgba(237,200,115,.12),transparent 35%),#172f35!important}
+.question-frame.v730-playful .v710-story{border-radius:18px!important;background:linear-gradient(180deg,#173a46,#112f3a)!important}
+.question-frame.v730-playful .v710-story-avatar{background:#1b6559!important;color:#dff7ed!important}
+.question-frame.v730-playful .v710-binary button{border-radius:18px!important;min-height:82px!important;font-size:18px!important}
+.question-frame.v730-playful .v710-word-chip{border-radius:15px!important;background:linear-gradient(180deg,#254b58,#193a45)!important;min-height:50px!important}
+.question-frame.v730-playful .v710-match-card{border-radius:15px!important;min-height:58px!important}
+.question-frame.v730-playful .v710-rapid{border-radius:17px!important}
 .question-frame.v730-playful .feedback-box{border-radius:18px!important}
 .question-frame.v730-playful .feedback-box:not(.bad){background:linear-gradient(180deg,rgba(21,75,62,.95),rgba(14,56,49,.98))!important;border-color:rgba(112,222,183,.45)!important}
 .question-frame.v730-playful .feedback-box.bad{background:linear-gradient(180deg,rgba(88,65,37,.92),rgba(58,48,34,.98))!important;border-color:rgba(229,184,102,.45)!important}
@@ -385,31 +397,3 @@ This placeholder preserves segment 18 in the fixed release manifest without rest
  }
  function analyzeSection(items){
   const q=(items||[]).map(normalizeQuestion),types=q.map(x=>x.type),counts={};types.forEach(t=>counts[t]=(counts[t]||0)+1);
-  let consecutiveRepeats=0;for(let i=1;i<types.length;i++)if(types[i]===types[i-1])consecutiveRepeats++;
-  return {count:q.length,uniqueTypes:Object.keys(counts).length,counts,consecutiveRepeats,diverse:consecutiveRepeats===0&&Object.keys(counts).length>=Math.min(6,q.length)};
- }
- function emit(name,detail){
-  const payload={version:VERSION,at:Date.now(),...detail};
-  try{document.dispatchEvent(new CustomEvent('deen:question:'+name,{detail:payload}))}catch(_){}
-  return payload;
- }
- function feedbackProfile(correct,streak){
-  if(!correct)return {tone:'coach',intensity:'soft',label:'Tekrar deneyelim'};
-  if(streak>=5)return {tone:'celebrate',intensity:'high',label:'Seri ×'+streak};
-  if(streak>=3)return {tone:'reward',intensity:'medium',label:'Harika seri!'};
-  return {tone:'reward',intensity:'light',label:'Doğru!'};
- }
- function createSession(pool,opts={}){
-  const questions=opts.keepOrder?(pool||[]).map(normalizeQuestion):buildSection(pool,{...opts,count:opts.count||Math.min(10,(pool||[]).length||10)});
-  const state={id:String(opts.id||('session_'+Date.now())),index:0,streak:0,bestStreak:0,correct:0,wrong:0,answers:[],startedAt:Date.now(),finishedAt:null};
-  const api={
-   questions,
-   state,
-   current:()=>questions[state.index]||null,
-   submit(response,extra={}){
-    const q=questions[state.index];if(!q)return {ok:false,reason:'finished'};
-    const result=grade(q,response),isCorrect=result.correct===true;
-    if(result.gradable){if(isCorrect){state.correct++;state.streak++;state.bestStreak=Math.max(state.bestStreak,state.streak)}else{state.wrong++;state.streak=0}}
-    const record={questionId:q.id,type:q.type,knowledgeKey:q.knowledgeKey,response:clone(response),correct:result.correct,gradable:result.gradable,elapsedMs:Number(extra.elapsedMs)||0,at:Date.now()};
-    state.answers.push(record);
-    const feedback=feedbackProfile(isCorrect,state.streak);

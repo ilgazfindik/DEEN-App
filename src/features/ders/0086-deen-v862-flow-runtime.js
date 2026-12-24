@@ -78,7 +78,7 @@
  function getSession(){let s=null;try{s=session}catch(_){try{s=window.session}catch(__){}}return s}
  function prepareSession(){
   const s=getSession();
-  if(!s||!Array.isArray(s.questions)||s.questions.length<2||s.index!==0||s.__v862Planned)return false;
+  if(!s||!Array.isArray(s.questions)||s.questions.length<2||s.index!==0||s.__v862Planned)return false;if(window.DEEN_STARTER_LESSON?.(s)){s.__v862Planned=true;s.__v862Planned=true;return false}
   const before=analyze(s.questions),ordered=plan(s.questions,{final:!!s.final,review:!!s.review,macro:!!s.macroStage});
   s.questions.splice(0,s.questions.length,...ordered);s.__v862Planned=true;
   const after=analyze(s.questions);s.questionFlow={version:VERSION,build:BUILD,before,after,types:s.questions.map(classify)};

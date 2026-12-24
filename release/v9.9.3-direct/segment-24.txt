@@ -1,3 +1,14 @@
+.v856-swipe-card.toward-no{border-color:rgba(220,127,145,.65);box-shadow:0 18px 38px rgba(0,0,0,.26),0 0 0 2px rgba(220,127,145,.07)}
+.v856-swipe-card.resolved-correct{border-color:#79dfbf;background:radial-gradient(circle at 50% 12%,rgba(103,229,194,.16),transparent 48%),linear-gradient(180deg,rgba(17,74,64,.99),rgba(7,44,41,.99));box-shadow:0 0 0 2px rgba(121,223,191,.10),0 18px 40px rgba(26,147,118,.15)}
+.v856-swipe-card.resolved-wrong{border-color:#d98798;background:radial-gradient(circle at 50% 12%,rgba(222,128,147,.11),transparent 48%),linear-gradient(180deg,rgba(73,38,47,.99),rgba(43,26,33,.99));animation:v856Wrong 300ms ease}
+.v856-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.v856-action{min-height:58px;border-radius:18px;border:1px solid rgba(91,140,151,.42);background:linear-gradient(180deg,rgba(9,38,48,.98),rgba(6,28,36,.99));color:#edf6f4;font:900 12px/1 Inter,system-ui,sans-serif;letter-spacing:.25px;display:flex;align-items:center;justify-content:center;gap:8px;box-shadow:inset 0 1px rgba(255,255,255,.025),0 8px 18px rgba(0,0,0,.15);transition:transform 120ms ease,border-color 160ms ease,background 160ms ease}
+.v856-action:not(:disabled):active{transform:scale(.97)}
+.v856-action.true{border-color:rgba(93,197,170,.42);color:#baf1df}.v856-action.false{border-color:rgba(190,109,127,.36);color:#efbdc6}
+.v856-action span{width:26px;height:26px;border-radius:9px;display:grid;place-items:center;background:rgba(255,255,255,.035);font-size:13px}
+.v856-action:disabled{opacity:.45}
+.v856-tf-tip{text-align:center;color:#698a90;font:800 7px/1.2 Inter,system-ui,sans-serif;letter-spacing:.7px}
+.v856-combo{align-self:center;margin-top:-2px;padding:7px 12px;border-radius:999px;border:1px solid rgba(232,203,118,.30);background:linear-gradient(180deg,rgba(48,42,24,.95),rgba(27,31,29,.96));color:#ead58d;font:950 8px/1 Inter,system-ui,sans-serif;letter-spacing:.65px;animation:v856Pop 760ms ease both}
 @keyframes v856Wrong{0%,100%{transform:translateX(0)}28%{transform:translateX(-4px)}62%{transform:translateX(4px)}}
 @keyframes v856Pop{0%{opacity:0;transform:translateY(5px) scale(.9)}25%,72%{opacity:1;transform:translateY(0) scale(1)}100%{opacity:0;transform:translateY(-4px) scale(.98)}}
 @media(max-width:390px){.v856-swipe-stage{min-height:220px}.v856-swipe-card{min-height:188px;padding:24px 18px;border-radius:24px}.v856-action{min-height:54px;border-radius:16px}}
@@ -420,20 +431,3 @@
   frame?.classList.remove('v860-listen-mode');
   if(!eligible(q)||!area)return false;
   rounds++;frame?.classList.remove('v852-card-mode','v859-mcq-mode');frame?.classList.add('v860-listen-mode');
-  const hint=document.getElementById('qType');if(hint)hint.textContent='Önce dinle · sonra doğru cevabı seç.';
-  const src=audioSource(q);area.innerHTML='';
-  const card=document.createElement('div');card.className='v860-audio-card';
-  const top=document.createElement('div');top.className='v860-audio-top';
-  const play=document.createElement('button');play.type='button';play.className='v860-play';play.setAttribute('aria-label','Ses kaydını oynat');play.textContent='▶';
-  const info=document.createElement('div');info.className='v860-audio-info';
-  const title=document.createElement('b');title.textContent=String(q.audio_title_tr||q.audio_label_tr||'Ses kaydını dinle');
-  const sub=document.createElement('span');sub.textContent=String(q.audio_hint_tr||'Kaydı istediğin kadar tekrar dinleyebilirsin.');info.append(title,sub);top.append(play,info);
-  const wave=document.createElement('div');wave.className='v860-wave';wave.setAttribute('aria-hidden','true');for(let i=0;i<18;i++)wave.append(document.createElement('i'));
-  const state=document.createElement('div');state.className='v860-audio-state';state.innerHTML='<span>DİNLEME DURUMU</span><b>ÖNCE SESİ DİNLE</b>';
-  card.append(top,wave,state);
-  const hear=document.createElement('div');hear.className='v860-hear-first';hear.textContent='SEÇENEKLER DİNLEDİKTEN SONRA AÇILIR';
-  const list=document.createElement('div');list.className='v860-list locked';
-  area.append(card,hear,list);
-  let heard=false,locked=false;
-  const setPlaying=on=>{play.classList.toggle('playing',on);wave.classList.toggle('playing',on);play.textContent=on?'Ⅱ':'▶';play.setAttribute('aria-label',on?'Ses kaydını duraklat':'Ses kaydını oynat')};
-  const unlock=()=>{if(heard)return;heard=true;list.classList.remove('locked');list.querySelectorAll('button').forEach(b=>b.disabled=false);state.classList.add('ready');state.querySelector('b').textContent='DİNLENDİ · SEÇEBİLİRSİN';hear.textContent='ŞİMDİ DOĞRU CEVABI SEÇ';try{document.dispatchEvent(new CustomEvent('deen:listen:unlocked',{detail:{version:VERSION,id:q.id||''}}))}catch(_){}};

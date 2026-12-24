@@ -1,3 +1,31 @@
+  let consecutiveRepeats=0;for(let i=1;i<types.length;i++)if(types[i]===types[i-1])consecutiveRepeats++;
+  return {count:q.length,uniqueTypes:Object.keys(counts).length,counts,consecutiveRepeats,diverse:consecutiveRepeats===0&&Object.keys(counts).length>=Math.min(6,q.length)};
+ }
+ function emit(name,detail){
+  const payload={version:VERSION,at:Date.now(),...detail};
+  try{document.dispatchEvent(new CustomEvent('deen:question:'+name,{detail:payload}))}catch(_){}
+  return payload;
+ }
+ function feedbackProfile(correct,streak){
+  if(!correct)return {tone:'coach',intensity:'soft',label:'Tekrar deneyelim'};
+  if(streak>=5)return {tone:'celebrate',intensity:'high',label:'Seri ×'+streak};
+  if(streak>=3)return {tone:'reward',intensity:'medium',label:'Harika seri!'};
+  return {tone:'reward',intensity:'light',label:'Doğru!'};
+ }
+ function createSession(pool,opts={}){
+  const questions=opts.keepOrder?(pool||[]).map(normalizeQuestion):buildSection(pool,{...opts,count:opts.count||Math.min(10,(pool||[]).length||10)});
+  const state={id:String(opts.id||('session_'+Date.now())),index:0,streak:0,bestStreak:0,correct:0,wrong:0,answers:[],startedAt:Date.now(),finishedAt:null};
+  const api={
+   questions,
+   state,
+   current:()=>questions[state.index]||null,
+   submit(response,extra={}){
+    const q=questions[state.index];if(!q)return {ok:false,reason:'finished'};
+    const result=grade(q,response),isCorrect=result.correct===true;
+    if(result.gradable){if(isCorrect){state.correct++;state.streak++;state.bestStreak=Math.max(state.bestStreak,state.streak)}else{state.wrong++;state.streak=0}}
+    const record={questionId:q.id,type:q.type,knowledgeKey:q.knowledgeKey,response:clone(response),correct:result.correct,gradable:result.gradable,elapsedMs:Number(extra.elapsedMs)||0,at:Date.now()};
+    state.answers.push(record);
+    const feedback=feedbackProfile(isCorrect,state.streak);
     emit('answered',{sessionId:state.id,record,feedback,streak:state.streak});
     if(result.gradable)emit(isCorrect?'correct':'incorrect',{sessionId:state.id,record,feedback,streak:state.streak});
     if(isCorrect&&state.streak>=3)emit('combo',{sessionId:state.id,streak:state.streak,feedback});
@@ -426,14 +454,3 @@
 .v856-swipe-label.no{right:18px;color:#efb0bc;border-color:rgba(224,128,146,.45);background:rgba(74,35,44,.9);transform:rotate(7deg) scale(.9)}
 .v856-swipe-card.toward-yes .v856-swipe-label.yes,.v856-swipe-card.toward-no .v856-swipe-label.no{opacity:1;transform:rotate(0) scale(1)}
 .v856-swipe-card.toward-yes{border-color:rgba(106,222,188,.66);box-shadow:0 18px 38px rgba(0,0,0,.26),0 0 0 2px rgba(106,222,188,.08)}
-.v856-swipe-card.toward-no{border-color:rgba(220,127,145,.65);box-shadow:0 18px 38px rgba(0,0,0,.26),0 0 0 2px rgba(220,127,145,.07)}
-.v856-swipe-card.resolved-correct{border-color:#79dfbf;background:radial-gradient(circle at 50% 12%,rgba(103,229,194,.16),transparent 48%),linear-gradient(180deg,rgba(17,74,64,.99),rgba(7,44,41,.99));box-shadow:0 0 0 2px rgba(121,223,191,.10),0 18px 40px rgba(26,147,118,.15)}
-.v856-swipe-card.resolved-wrong{border-color:#d98798;background:radial-gradient(circle at 50% 12%,rgba(222,128,147,.11),transparent 48%),linear-gradient(180deg,rgba(73,38,47,.99),rgba(43,26,33,.99));animation:v856Wrong 300ms ease}
-.v856-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.v856-action{min-height:58px;border-radius:18px;border:1px solid rgba(91,140,151,.42);background:linear-gradient(180deg,rgba(9,38,48,.98),rgba(6,28,36,.99));color:#edf6f4;font:900 12px/1 Inter,system-ui,sans-serif;letter-spacing:.25px;display:flex;align-items:center;justify-content:center;gap:8px;box-shadow:inset 0 1px rgba(255,255,255,.025),0 8px 18px rgba(0,0,0,.15);transition:transform 120ms ease,border-color 160ms ease,background 160ms ease}
-.v856-action:not(:disabled):active{transform:scale(.97)}
-.v856-action.true{border-color:rgba(93,197,170,.42);color:#baf1df}.v856-action.false{border-color:rgba(190,109,127,.36);color:#efbdc6}
-.v856-action span{width:26px;height:26px;border-radius:9px;display:grid;place-items:center;background:rgba(255,255,255,.035);font-size:13px}
-.v856-action:disabled{opacity:.45}
-.v856-tf-tip{text-align:center;color:#698a90;font:800 7px/1.2 Inter,system-ui,sans-serif;letter-spacing:.7px}
-.v856-combo{align-self:center;margin-top:-2px;padding:7px 12px;border-radius:999px;border:1px solid rgba(232,203,118,.30);background:linear-gradient(180deg,rgba(48,42,24,.95),rgba(27,31,29,.96));color:#ead58d;font:950 8px/1 Inter,system-ui,sans-serif;letter-spacing:.65px;animation:v856Pop 760ms ease both}

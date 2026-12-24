@@ -1,5 +1,3 @@
-        typeCounts:{},conceptCounts:{},variantCounts:{},
-        profile:{support:false,stretch:false,challenge:false},reviewMode:true
       };
       const slots=[
         {priority:true,role:'due'},
@@ -956,3 +954,9 @@
     s.onboarded=!!s.onboarded;
     s.premium=!!s.premium;
     // v6.3.3 persistence migration: durable spaced-repetition state.
+    s.stateVersion=Math.max(10,Number(s.stateVersion)||0);
+    delete s.__recoveredFromBackup;
+    return s;
+  }
+
+  const V570_BASE_MIGRATE=migrate;

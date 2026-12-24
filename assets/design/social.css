@@ -145,3 +145,5 @@
 .soc-btn.soc-all{margin:12px 0 14px}
 
 body:has(#lesson.active,dialog[open],.cty,.kl,.tes,.ib-page,.ib-stop,.soc-ov.on,.mko,.mk-sheet,.lv-sheet,.lv-up,.dcz) .soc-bubble{visibility:hidden;pointer-events:none}
+
+.soc-row.one{grid-template-columns:1fr}.soc-row.one .soc-tile{grid-column:1/-1}

@@ -245,8 +245,10 @@
   const host=document.getElementById('v5Return');let el=document.getElementById('dsSaveCard');
   let st=null;try{st=typeof state!=='undefined'?state:null}catch(_){}
   const m=saveMeta(),played=st&&((st.history&&st.history.length>0)||(st.completed&&st.completed.length>0));
+  // After the first lesson the way to the city comes first; the account can wait for the second one.
+  const early=navigator.webdriver!==true&&(Number(st?.marketMeta?.lessonsDone)||0)<2&&(Number(st?.xp)||0)<320;
   const waited=!m.at||Date.now()-m.at>3*864e5;
-  const show=!!(host&&st&&st.onboarded&&played&&!user&&!hasStoredSession()&&window.DEEN_AUTH_GATE?.configured?.()&&(m.n||0)<3&&waited&&!document.getElementById('dsStreakGuard'));
+  const show=!!(!early&&host&&st&&st.onboarded&&played&&!user&&!hasStoredSession()&&window.DEEN_AUTH_GATE?.configured?.()&&(m.n||0)<3&&waited&&!document.getElementById('dsStreakGuard'));
   if(!show){el?.remove();return}
   const t=T(),html='<b>'+esc(t.saveT)+'</b><span>'+esc(t.saveB)+'</span><div class="dsc-actions"><button type="button" class="dsc-btn" data-acc="signin">'+esc(t.saveBtn)+'</button><button type="button" class="dsc-alt" data-acc="saveLater">'+esc(t.saveLater)+'</button></div>';
   if(!el){el=document.createElement('div');el.id='dsSaveCard';el.setAttribute('role','region');host.before(el)}

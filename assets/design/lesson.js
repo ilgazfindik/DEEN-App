@@ -474,6 +474,8 @@
   // Wait while the stage's own intro card or a dialog is actually on screen (a hidden intro layer can stay in the DOM).
   const onScreen=e=>{if(!e)return false;const r=e.getBoundingClientRect(),c=getComputedStyle(e);return r.width>2&&r.height>2&&c.display!=='none'&&c.visibility!=='hidden'&&+c.opacity>0.05};
   if([...document.querySelectorAll('.v910-overlay, dialog[open]')].some(onScreen))return;
+  // One introduction is enough: a lesson that began with the cards of its stage does not open an envelope as well.
+  if(document.querySelector('.ds-intro')){done.set(s,{});return}
   const id=stageOf(s);if(!/^U\d\d-S\d\d$/.test(id))return;
   if(done.has(s))return;
   done.set(s,{});

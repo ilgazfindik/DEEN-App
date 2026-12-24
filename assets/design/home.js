@@ -644,7 +644,7 @@ window.DEEN_NATIVE_PLUGIN=window.DEEN_NATIVE_PLUGIN||function(name){
     if(!fbOn){fbOn=true;seen++;const bad=!!document.querySelector('#feedbackBox.bad,#feedbackBox.gf-bad');say(bad?t.cBad:t.cGood,bad?'oops':'happy')}
     return;
    }
-   if(fbOn){fbOn=false;if(seen>=3){say(t.cDone,'happy');clearInterval(tm);setTimeout(bye,2200);return}}
+   if(fbOn){fbOn=false;phase='';if(seen>=3){say(t.cDone,'happy');clearInterval(tm);setTimeout(bye,2200);return}}
    const chk=[...ls.querySelectorAll('button')].find(x=>vis(x)&&/kontrol|check|prüf|vérif|تحقق/i.test(x.textContent));
    const ph=chk&&!chk.disabled?'check':'pick';
    if(ph!==phase){phase=ph;say(ph==='check'?t.cCheck:t.cPick);sfx('coachPop')}

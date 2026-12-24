@@ -406,3 +406,4 @@
     raw.completedLessons=Math.max(0,Math.min(d.lessons,Number(raw.completedLessons)||0));
     raw.lessonScores=raw.lessonScores&&typeof raw.lessonScores==='object'?raw.lessonScores:{};
     raw.seenIds=Array.isArray(raw.seenIds)?raw.seenIds:[];
+    raw.lessonQuestionIds=raw.lessonQuestionIds&&typeof raw.lessonQuestionIds==='object'?raw.lessonQuestionIds:{};

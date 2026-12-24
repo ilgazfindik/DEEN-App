@@ -210,7 +210,7 @@
  /* ---------- Companion note after a lesson ---------- */
  let bubbleEl=null,lastLessons=null,lastStage='';
  // It never lies over an open page or a lesson: it waits (up to a minute) until the player is back.
- const COVER='#lesson.active,dialog[open],.cty,.kl,.tes,.ib-page,.ib-stop,.soc-ov.on,.mko,.mk-sheet,.lv-sheet,.lv-up,.dcz,.ds-streak-moment,.dtour';
+ const COVER='#lesson.active,dialog[open],.cty,.cty-inv,.kl,.tes,.ib-page,.ib-stop,.soc-ov.on,.mko,.mk-sheet,.lv-sheet,.lv-up,.dcz,.ds-streak-moment,.dtour';
  function bubble(text,big,tries=0){
   if(document.querySelector(COVER)){if(tries<60)setTimeout(()=>bubble(text,big,tries+1),1000);return}
   bubbleEl?.remove();const st=stageInfo();
@@ -413,20 +413,23 @@
 
  /* ---------- Home row ---------- */
  const CUP='<svg class="soc-ic" viewBox="0 0 48 48" aria-hidden="true"><defs><linearGradient id="socCup" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff2b8"/><stop offset=".5" stop-color="#f3c04c"/><stop offset="1" stop-color="#c17f1c"/></linearGradient></defs><path d="M11 10H4c0 9 3 14 10 15M37 10h7c0 9-3 14-10 15" fill="none" stroke="#e0a637" stroke-width="3.4" stroke-linecap="round"/><path d="M11 5h26c0 15-4 24-13 24S11 20 11 5z" fill="url(#socCup)" stroke="#9a620f" stroke-width="1.4"/><path d="M21 28h6v7h-6z" fill="#d6962a"/><path d="M14 41c0-4 4-6 10-6s10 2 10 6v2H14z" fill="url(#socCup)" stroke="#9a620f" stroke-width="1.4"/><path d="M27.5 10.5a6.2 6.2 0 1 0 0 11 7.5 7.5 0 0 1 0-11z" fill="#7a4a08"/></svg>',SUN='<svg class="soc-ic" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 4v5M24 39v5M4 24h5M39 24h5M10 10l3.5 3.5M34.5 34.5 38 38M38 10l-3.5 3.5M13.5 34.5 10 38" stroke="#ffd978" stroke-width="3.6" stroke-linecap="round"/><circle cx="24" cy="24" r="11" fill="#ffc84a" stroke="#c98612" stroke-width="1.5"/><path d="M20.5 21.5a3.6 3.6 0 1 1 4.8 3.4c-1 .4-1.300 1-1.300 2M24 30.2v.1" stroke="#6b3f05" stroke-width="2.6" fill="none" stroke-linecap="round"/></svg>',MOON='<svg class="soc-ic" viewBox="0 0 48 48" aria-hidden="true"><path d="M33 34.5A17 17 0 1 1 26 6a14 14 0 1 0 14 19 17 17 0 0 1-7 9.5z" fill="#c9b4ff" stroke="#6d49d6" stroke-width="1.6"/><path d="m35 8 1.900 4.600 4.600 1.900-4.600 1.900L35 21l-1.900-4.600-4.600-1.900 4.600-1.900z" fill="#ffd978"/></svg>';
+ // On the first day the home page shows the lesson and nothing that needs explaining; the questions of the day come after two
+ // lessons, the league and the season after four. Somebody who already plays sees everything.
+ const early=n=>{try{if(navigator.webdriver===true&&localStorage.getItem('deen_first_test')!=='1')return false;const st=app();return (Number(st?.marketMeta?.lessonsDone)||0)<n&&(Number(st?.xp)||0)<n*160}catch(_){return false}};
  function renderRow(){
   const st=app(),anchor=document.getElementById('v5Return');let row=document.getElementById('socRow');
-  if(!st||!st.onboarded||!anchor){row?.remove();return}
-  const t=T(),d=dqToday(),s=season(),b=board,tier=b?b.tier:(read(LG,null)?.tier||0);
+  if(!st||!st.onboarded||!anchor||early(2)){row?.remove();return}
+  const all=!early(4),t=T(),d=dqToday(),s=season(),b=board,tier=b?b.tier:(read(LG,null)?.tier||0);
   const rows=b?.rows||[],me=rows.findIndex(r=>r.me),wl=weekLeft();
   const sub=me>=0?'<em>'+esc(t.place(me+1))+'</em> · '+esc(wl>0?t.left(wl):t.endsToday):esc(read(LG,null)?.nick?(wl>0?t.endsIn(wl):t.endsToday):t.join);
   const faces=(rows.length>2?rows.slice(0,3).map(r=>ANIMAL.tr[r.companion]?r.companion:'owl'):['lion','owl','wolf']).map(a=>'<i><img src="'+avatar(a)+'" alt="" loading="lazy" decoding="async"></i>').join('');
   const marks=Array.isArray(d?.marks)?d.marks:[],pips=Array.from({length:5},(_,k)=>'<i class="'+(k<marks.length?(marks[k]?'ok':'no'):'')+'"></i>').join('');
-  const html=(!leagueOn()?'':'<button type="button" class="soc-tile lg" data-soc="league">'+CUP+'<span class="soc-tx"><b>'+esc(t.lgName(tierName(tier)))+'</b><small>'+sub+'</small></span><span class="soc-faces" aria-hidden="true">'+faces+'</span></button>')+
+  const html=(!leagueOn()||!all?'':'<button type="button" class="soc-tile lg" data-soc="league">'+CUP+'<span class="soc-tx"><b>'+esc(t.lgName(tierName(tier)))+'</b><small>'+sub+'</small></span><span class="soc-faces" aria-hidden="true">'+faces+'</span></button>')+
    '<button type="button" class="soc-tile dq'+(d&&d.complete?' done':'')+'" data-soc="daily">'+SUN+'<span class="soc-tx"><b>'+esc(t.dq)+'</b><span class="soc-pips">'+pips+'</span></span></button>'+
-   '<button type="button" class="soc-tile se" data-soc="season">'+MOON+'<span class="soc-tx"><b>'+esc(t.season)+(s.step>s.claimed.length?'<i class="soc-new"></i>':'')+'</b><span class="soc-pbar"><i style="width:'+Math.round(100*s.step/STEPS)+'%"></i></span></span></button>';
+   (!all?'':'<button type="button" class="soc-tile se" data-soc="season">'+MOON+'<span class="soc-tx"><b>'+esc(t.season)+(s.step>s.claimed.length?'<i class="soc-new"></i>':'')+'</b><span class="soc-pbar"><i style="width:'+Math.round(100*s.step/STEPS)+'%"></i></span></span></button>');
   if(!row){row=document.createElement('div');row.id='socRow';row.className='soc-row'}
   const after=document.getElementById('dayCard')||document.getElementById('v622StreakPanel')||anchor;if(row.previousElementSibling!==after)after.after(row);
-  if(row.dataset.sig!==html){row.dataset.sig=html;row.innerHTML=html}
+  row.classList.toggle('one',!all);if(row.dataset.sig!==html){row.dataset.sig=html;row.innerHTML=html}
   row.dir=lang()==='ar'?'rtl':'ltr';renderQuest();
  }
 

@@ -42,7 +42,7 @@
  // Only right after an onboarding that ended in this session.
  let was=null;
  function watch(){const st=app();if(!st)return;const on=!!st.onboarded;if(was===null){was=on;return}if(!on){was=false;return}if(was)return;
-  if(document.querySelector('.deen-onboard-liquid,#v998Onboarding.show,#v998Onboarding.active,dialog[open],#ilnura-veil'))return;was=true;
+  if(document.querySelector('.deen-onboard-liquid,#v998Onboarding.show,#v998Onboarding.active,dialog[open],#ilnura-veil,.cty'))return;/* never over a lesson that has begun */try{if(session)return}catch(_){}was=true;
   if(st.placementAsked||(st.history||[]).length||(st.completed||[]).length)return;i=right=asked=secOk=passed=0;ask()}
 
  // ---- Parents ----

@@ -295,3 +295,6 @@ html body:has(.dcz-room) #v5Toast{top:auto!important;bottom:calc(110px + env(saf
 
 /* In a lesson a short message comes at the bottom: at the top it covered the progress bar and the question. */
 html body:has(#lesson.active):not(:has(.dcz-room)) #v5Toast{top:auto!important;bottom:calc(16px + env(safe-area-inset-bottom,0px))!important}
+
+/* The cards before the questions: nothing may lie over their button. */
+html.ds-intro-open #v5Toast,html.ds-intro-open #toast,html.ds-intro-open .toast{opacity:0!important;pointer-events:none!important}
