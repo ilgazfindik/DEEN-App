@@ -18,7 +18,7 @@ const OUT=process.env.SHOTS,ONLY=process.argv[2]; // node test-long-goals.cjs 1|
  // 1. The külliye: pays first, in order, never without the Sparkles; readable on a small phone, in every language.
  if(!ONLY||ONLY==='1'){const{ctx,page,errors,ev,shot}=await open(Object.assign({},base,{placementAsked:true,currency:130}));
   assert.equal(await ev(()=>DEEN_KULLIYE.pieces.length),16);assert.deepEqual(await ev(()=>{const p=DEEN_KULLIYE.pieces.map(x=>x[1]);return p.every((x,i)=>!i||x>p[i-1])}),true);
-  await ev(()=>navigate('marketScreen'));await page.locator('[data-kulliye]').click();await page.waitForSelector('.kl.in');
+  await ev(()=>{navigate('marketScreen');DEEN_KULLIYE.open()});await page.waitForSelector('.kl.in');
   await page.locator('[data-kl="build"]').click();await page.waitForTimeout(1200);assert.deepEqual(await ev(()=>[state.currency,DEEN_KULLIYE.built()]),[70,1]);assert.match(await page.locator('.kl-info').textContent(),/Avlu yapıldı/);
   assert.equal(await page.locator('[data-kl="build"]').count(),0,'80 is more than 70');assert.match(await page.locator('.kl-next').textContent(),/10 Pırıltı/);assert.equal(await ev(()=>DEEN_KULLIYE.build()),false);assert.equal(await ev(()=>state.currency),70);
   await page.reload();await page.waitForFunction(()=>window.DEEN_BOOT?.isReady?.()&&window.DEEN_KULLIYE,null,{timeout:90000});await page.waitForTimeout(2500);assert.deepEqual(await ev(()=>[state.currency,DEEN_KULLIYE.built()]),[70,1],'kept after a reload');

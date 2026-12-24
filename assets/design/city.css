@@ -1,0 +1,32 @@
+/* Ilnura city: the map and its card (city.js) */
+.cty{position:absolute;inset:0;z-index:2450;overflow:hidden;background:#6fbb72;color:#fff;font-family:var(--ds-font,"Nunito",system-ui,sans-serif);opacity:0;transition:opacity .22s}
+.cty.in{opacity:1}
+.cty *{box-sizing:border-box}
+.cty>canvas:not(.cty-map){position:absolute!important;inset:0;width:100%;height:100%;pointer-events:none;z-index:4}
+.cty-map{position:absolute;inset:0;width:100%;height:100%;touch-action:none;display:block}
+.cty-top{position:absolute;inset:0 0 auto;z-index:2;display:flex;align-items:center;gap:10px;padding:calc(env(safe-area-inset-top,0px) + 10px) 14px 30px;background:linear-gradient(rgba(8,18,60,.6),transparent);pointer-events:none}
+.cty-top>*{pointer-events:auto}
+.cty-back{width:44px;height:44px;flex:none;display:grid;place-items:center;border:0;border-radius:14px;background:rgba(16,28,72,.8);color:#fff}
+.cty-back svg{width:22px;height:22px}.cty[dir=rtl] .cty-back svg{transform:scaleX(-1)}
+.cty-ttl{flex:1;min-width:0}.cty-ttl h1{margin:0;font-size:19px;line-height:1.15;font-weight:900;text-shadow:0 1px 6px rgba(0,0,0,.5)}
+.cty-ttl small{font-size:13px;font-weight:700;color:#ffe7a8;text-shadow:0 1px 4px rgba(0,0,0,.6)}
+.cty-bal{display:flex;align-items:center;gap:6px;height:38px;padding:0 13px;border-radius:19px;background:rgba(16,28,72,.85);border:1.5px solid rgba(255,215,106,.55);font-size:16px}
+.cty-card{position:absolute;inset:auto 12px calc(env(safe-area-inset-bottom,0px) + 14px);z-index:3;display:flex;align-items:center;gap:12px;min-height:76px;padding:12px 14px;border-radius:22px;background:linear-gradient(180deg,#24407f,#13245a);border:1.5px solid rgba(255,215,106,.6);box-shadow:0 5px 0 #0b1740,0 14px 30px rgba(4,10,40,.4)}
+.cty-card.new{border-color:#ffd76a;box-shadow:0 5px 0 #0b1740,0 0 26px rgba(255,215,106,.45)}
+.cty-tip{margin:0;font-size:15px;line-height:1.4;color:#dbe5ff}
+.cty-tx{flex:1;min-width:0}.cty-tx b{display:block;font-size:18px;font-weight:900;color:#ffe7a8}.cty-tx p{margin:2px 0 0;font-size:15px;line-height:1.35;color:#e8eeff}
+.cty-build,.cty-go{flex:none;max-width:44%;min-height:52px;padding:6px 18px;border:0;border-radius:16px;font:900 16px/1.15 var(--ds-font,"Nunito",sans-serif);color:#3a2503;background:linear-gradient(180deg,#ffe9a8,#f0b23c);box-shadow:0 4px 0 #a86f14}
+.cty-build:active,.cty-go:active{transform:translateY(3px);box-shadow:0 1px 0 #a86f14}
+.cty-build span{display:flex;align-items:center;justify-content:center;gap:4px;margin-top:2px}
+.cty-go{color:#fff;background:linear-gradient(180deg,#7ea6ff,#3f66d8);box-shadow:0 4px 0 #20397f}
+@media(prefers-reduced-motion:reduce){.cty{transition:none}}
+
+/* the card that leads to the city, on the home page and in the Market */
+html body .cty-c{position:relative;display:block;width:100%;height:132px;padding:0;margin:0;border-radius:22px;border:1.5px solid #ffd76a;overflow:hidden;background:#6fbb72;color:#fff;text-align:start;box-shadow:0 4px 0 #0e2263;font-family:var(--ds-font,"Nunito",sans-serif)}
+html body #cityCard{margin:14px 0 0}
+.cty-c img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 45%}
+.cty-c::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 34%,rgba(8,18,60,.86))}
+.cty-c-tx{position:absolute;inset:auto 14px 11px;z-index:1;display:grid;gap:1px}
+.cty-c-tx b{font-size:19px;line-height:1.15;font-weight:900}.cty-c-tx small{font-size:14px;color:#dfe8ff;font-weight:700}
+.cty-c em{position:absolute;z-index:1;top:10px;inset-inline-end:10px;padding:4px 10px;border-radius:12px;background:rgba(16,28,72,.82);color:#ffe7a8;font:900 13px/1.2 var(--ds-font,"Nunito",sans-serif)}
+.cty-c:active{transform:translateY(2px);box-shadow:0 2px 0 #0e2263}

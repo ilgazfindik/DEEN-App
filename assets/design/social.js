@@ -210,7 +210,7 @@
  /* ---------- Companion note after a lesson ---------- */
  let bubbleEl=null,lastLessons=null,lastStage='';
  // It never lies over an open page or a lesson: it waits (up to a minute) until the player is back.
- const COVER='#lesson.active,dialog[open],.kl,.tes,.ib-page,.ib-stop,.soc-ov.on,.mko,.mk-sheet,.lv-sheet,.lv-up,.dcz,.ds-streak-moment,.dtour';
+ const COVER='#lesson.active,dialog[open],.cty,.kl,.tes,.ib-page,.ib-stop,.soc-ov.on,.mko,.mk-sheet,.lv-sheet,.lv-up,.dcz,.ds-streak-moment,.dtour';
  function bubble(text,big,tries=0){
   if(document.querySelector(COVER)){if(tries<60)setTimeout(()=>bubble(text,big,tries+1),1000);return}
   bubbleEl?.remove();const st=stageInfo();

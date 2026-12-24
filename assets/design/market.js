@@ -529,7 +529,9 @@
    return '<button type="button" class="mk-boost'+(s.off?' off':'')+(s.on?' on':'')+'" data-boost="'+b.k+'" data-r="'+b.r+'" aria-label="'+esc(L[b.k])+'"><span class="mk-boost-ic">'+b.icon+'</span><b>'+esc(v[b.k])+'</b>'+
     (s.tag?'<em>'+esc(s.tag)+'</em>':'')+'<span class="mk-price">'+GEM+'<b>'+b.price+'</b></span></button>'}).join('')+'</div></section>';
  }
- const kulliyeHtml=()=>{try{return window.DEEN_KULLIYE?DEEN_KULLIYE.card(GEM):''}catch(_){return ''}};
+ // The city; the külliye stands in it as a quarter of its own.
+ const kulliyeHtml=()=>{try{return window.DEEN_CITY?DEEN_CITY.card():''}catch(_){return ''}};
+ document.addEventListener('deen:city-closed',()=>{if(isActive())render()});
  document.addEventListener('deen:kulliye-closed',()=>{if(isActive())render()});
  // Three doors to the pages with the things that are kept: animals and outfits, tesbihs, tesbih backgrounds.
  function collectionHtml(){
@@ -808,7 +810,7 @@
    sec.addEventListener('click',e=>{
     if(e.target.closest('[data-back]')){haptic('select');setTab('deals',true);return}
     const go=e.target.closest('[data-go]');if(go){haptic('select');setTab(go.dataset.go,true);return}
-    if(e.target.closest('[data-kulliye]')){haptic('tap');DEEN_KULLIYE.open();return}
+    if(e.target.closest('[data-city]')){haptic('tap');DEEN_CITY.open();return}
     if(e.target.closest('[data-guide]')){haptic('tap');openGuide();return}
     const pet=e.target.closest('.mk-pet');if(pet){outfitAnimal=pet.dataset.pet;haptic('select');render();return}
     const pk=e.target.closest('[data-pack]');if(pk){haptic('tap');if(pk.disabled)return;const r=buyPack();if(r.error){toast(r.error);return}haptic('success');toast(r.msg);render();openFreeChest(r.chest);return}

@@ -83,7 +83,7 @@
  function busyNow(o){try{if(session)return true}catch(_){}
   if(document.querySelector('.ib-page,.tes'))return true;if(!app()?.onboarded||document.querySelector('.deen-onboard-liquid,#ilnura-veil'))return true;
   // An open Quran exercise, a chest or a sheet gets up to five minutes to be finished.
-  let open=!!document.querySelector('dialog[open],.mko,.kl,.soc-ov.on,.mk-sheet,.lv-sheet,.dcz');try{const v=window.DEEN_QURAN_PATHS?.status?.().view;if(document.getElementById('leagueScreen')?.classList.contains('active')&&v&&v!=='home')open=true}catch(_){}
+  let open=!!document.querySelector('dialog[open],.mko,.kl,.cty,.soc-ov.on,.mk-sheet,.lv-sheet,.dcz');try{const v=window.DEEN_QURAN_PATHS?.status?.().view;if(document.getElementById('leagueScreen')?.classList.contains('active')&&v&&v!=='home')open=true}catch(_){}
   return open&&o<300}
  function drawStop(){const X=x(),h='<div class="ib-in"><div class="ib-sp"></div>'+art('avatar')+'<h1 class="ib-c">'+esc(X.h)+'</h1><p class="ib-c ib-m">'+esc(fill(X.s,{n:Math.round(used().s/60)}))+'</p><div class="ib-sp"></div><div class="ib-two"><button type="button" class="ib-b alt" data-st="times">'+esc(X.times)+'</button><button type="button" class="ib-b alt" data-st="tes">'+esc(X.tes)+'</button></div><button type="button" class="ib-b alt" data-st="par">'+esc(X.par)+'</button></div>';
   if(!stop){stop=document.createElement('div');stop.id='ibStop';stop.className='ib-stop';stop.setAttribute('role','dialog');stop.setAttribute('aria-modal','true');(document.getElementById('phone')||document.body).append(stop);
