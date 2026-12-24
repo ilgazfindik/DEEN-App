@@ -125,6 +125,7 @@
   if(k==='close'){hap('tap');close()}else if(k==='build'){if(!busy)build()}else if(k==='lesson'){hap('tap');close();try{navigate('learnScreen')}catch(_){}}}
  const flash=id=>{const g=el?.querySelector('.kl-scene [data-p="'+id+'"]');if(g&&!reduced())g.classList.add('tapped')};
  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&el){e.stopPropagation();close()}},true);
+ document.addEventListener('deen:navigated',()=>{if(el)close()});
  // The card on the Market page.
  function card(gem){const L=t(),n=meta().n,nx=P[n];
   return '<section class="mk-sec"><button type="button" class="mk-kl" data-kulliye="1" aria-label="'+esc(L.card)+'"><span class="mk-kl-art">'+uniq(scene(n,phase(),true),'c')+'</span><span class="mk-kl-tx"><b>'+esc(L.card)+'</b><i class="mk-bar"><em style="width:'+Math.round(100*n/P.length)+'%"></em></i><small>'+(nx?esc(L.next+': '+name(nx[0]))+' · '+gem+nx[1]:'✓ '+esc(L.done))+'</small></span><em class="mk-kl-n" dir="ltr">'+n+'/'+P.length+'</em></button></section>'}
