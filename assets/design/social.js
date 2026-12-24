@@ -135,14 +135,14 @@
   return src.filter(q=>q&&(q.activity_type==='multiple_choice'||q.activity_type==='true_false')&&Array.isArray(q.options_tr)&&q.options_tr.includes(q.correct_answer)&&!retired(q)&&!window.deenSensitive?.(q)&&plain(q))
    .sort((a,b)=>a.id<b.id?-1:1);
  }
- async function todays(){
+ async function todays(off=0){
   const p=pool(),l=lang(),day=dayKey();if(!p.length)return [];
   if(l!=='tr'){try{await window.DEEN_CONTENT_LOCALE?.preload?.(l)}catch(_){}}
   // The whole pool is dealt into days of five questions from five units, so a question returns only after all the others.
   const by=new Map();for(const q of p){const u=String(q.stage_id||'').slice(0,3);if(!by.has(u))by.set(u,[]);by.get(u).push(q)}
   for(const [u,l] of by)by.set(u,l.map(q=>[hash('ilnura:'+q.id),q]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]));
   const days=[];for(let d=0;;d++){const top=[...by].filter(x=>x[1].length).sort((a,b)=>b[1].length-a[1].length||hash(d+a[0])-hash(d+b[0])).slice(0,5);if(!top.length||(top.length<5&&days.length))break;days.push(top.map(x=>x[1].pop()))}
-  const out=[],units=new Set(),from=((dn(day)%days.length)+days.length)%days.length,mixed=days.slice(from).concat(days.slice(0,from)).flat();
+  const out=[],units=new Set(),from=(((dn(day)+off)%days.length)+days.length)%days.length,mixed=days.slice(from).concat(days.slice(0,from)).flat();
   for(const q of mixed){
    if(out.length>=5)break;const u=String(q.stage_id||'').slice(0,3);if(units.has(u))continue;
    let v={id:q.id,text:q.question_tr,options:q.options_tr.slice(),answer:q.correct_answer,note:q.explanation_tr||'',tf:q.activity_type==='true_false'};
@@ -478,6 +478,6 @@
   document.addEventListener('visibilitychange',()=>{if(!document.hidden){tick();sync()}})};
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start,{once:true});else start();
 
- window.DEEN_SOCIAL=Object.freeze({version:'social-v1',openDaily,openLeague,openSeason,todays,season,stageInfo,sync,shareText:()=>{const s=dqToday();return s?shareText(s):''},
+ window.DEEN_SOCIAL=Object.freeze({version:'social-v1',openDaily,openLeague,openSeason,todays:()=>todays(),extra:()=>todays(61),season,stageInfo,sync,shareText:()=>{const s=dqToday();return s?shareText(s):''},
   bubble,startQuest,questProgress,refresh:renderRow,close:closeOv,_setBoards:(a,b)=>{board=a;hboard=b},_paintLeague:paintLeague});
 })();
