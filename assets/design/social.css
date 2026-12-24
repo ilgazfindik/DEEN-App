@@ -143,3 +143,5 @@
 @media (prefers-reduced-motion:reduce){.soc-pet,.soc-dq-sun,.soc-res.up{animation:none}.soc-ov,.soc-panel,.soc-bubble{transition:none}}
 
 .soc-btn.soc-all{margin:12px 0 14px}
+
+body:has(#lesson.active,dialog[open],.kl,.tes,.ib-page,.ib-stop,.soc-ov.on,.mko,.mk-sheet,.lv-sheet,.lv-up,.dcz) .soc-bubble{visibility:hidden;pointer-events:none}

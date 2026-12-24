@@ -169,7 +169,7 @@
  }
  function paintQ(){
   const t=T(),q=run.qs[run.i];
-  body('<div class="soc-dq-top"><span class="soc-dq-tag">☀ '+esc(t.dqTitle)+'</span><span class="soc-dq-dots">'+run.qs.map((_,k)=>'<i class="'+(k<run.marks.length?(run.marks[k]?'ok':'no'):k===run.i?'cur':'')+'"></i>').join('')+'</span></div>'+
+  body('<div class="soc-dq-top"><span class="soc-dq-tag">'+(window.DEEN_MARKET?.pics||String)('☀')+' '+esc(t.dqTitle)+'</span><span class="soc-dq-dots">'+run.qs.map((_,k)=>'<i class="'+(k<run.marks.length?(run.marks[k]?'ok':'no'):k===run.i?'cur':'')+'"></i>').join('')+'</span></div>'+
    '<h2 class="soc-dq-q">'+esc(q.text)+'</h2><div class="soc-dq-opts">'+q.options.map((o,k)=>'<button type="button" class="soc-opt" data-soc="pick" data-k="'+k+'">'+esc(o)+'</button>').join('')+'</div><div class="soc-dq-fb"></div>');
  }
  function pick(k){
@@ -190,7 +190,7 @@
   showDailyEnd(s,true);renderRow();
  }
  function showDailyEnd(s,fresh){
-  const t=T();const html='<div class="soc-dq-end"><div class="soc-dq-sun">☀</div><h2>'+esc(t.dqEnd(s.score))+'</h2><div class="soc-grid">'+grid(s.marks)+'</div>'+
+  const t=T();const html='<div class="soc-dq-end"><div class="soc-dq-sun">'+(window.DEEN_MARKET?.pics||String)('☀')+'</div><h2>'+esc(t.dqEnd(s.score))+'</h2><div class="soc-grid">'+grid(s.marks)+'</div>'+
    (fresh?'<p class="soc-xp">'+esc(t.dqXp(s.xp||0))+'</p>':'')+'<p class="soc-muted">'+esc(t.dqStreak(s.streak||1))+'</p>'+
    '<button type="button" class="soc-btn" data-soc="dqshare">'+esc(t.share)+'</button><p class="soc-muted small">'+esc(t.dqTomorrow)+'</p></div>';
   if(ov&&ov.classList.contains('soc-dq'))body(html);else overlay('soc-dq',html);
@@ -209,7 +209,10 @@
 
  /* ---------- Companion note after a lesson ---------- */
  let bubbleEl=null,lastLessons=null,lastStage='';
- function bubble(text,big){
+ // It never lies over an open page or a lesson: it waits (up to a minute) until the player is back.
+ const COVER='#lesson.active,dialog[open],.kl,.tes,.ib-page,.ib-stop,.soc-ov.on,.mko,.mk-sheet,.lv-sheet,.lv-up,.dcz,.ds-streak-moment,.dtour';
+ function bubble(text,big,tries=0){
+  if(document.querySelector(COVER)){if(tries<60)setTimeout(()=>bubble(text,big,tries+1),1000);return}
   bubbleEl?.remove();const st=stageInfo();
   bubbleEl=document.createElement('div');bubbleEl.className='soc-bubble'+(big?' big':'');bubbleEl.dir=lang()==='ar'?'rtl':'ltr';
   bubbleEl.innerHTML='<img class="soc-pet s'+st.stage+'" src="'+avatar()+'" alt=""><div class="soc-say"><b>'+esc(petName())+' · '+esc(st.name)+'</b><span>'+esc(text)+'</span></div>';
@@ -296,8 +299,8 @@
   const t=T(),s=season(),sp=ov&&keep?ov.querySelector('.soc-body').scrollTop:0;
   const steps=[];for(let n=1;n<=STEPS;n++){const r=reward(n),can=n<=s.step,got=s.claimed.includes(n);
    const label=r.badge?t.sBadge+' + '+t.spark(r.v):r.t==='freeze'?t.freeze:t.spark(r.v);
-   steps.push('<div class="soc-step'+(can?' can':'')+(got?' got':'')+(n%5===0?' big':'')+'"><span class="soc-sn">'+n+'</span><span class="soc-sr">'+(r.badge?'🏅':r.t==='freeze'?'❄':'◆')+' '+esc(label)+'</span>'+
-    (got?'<span class="soc-sg">✓ '+esc(t.sGot)+'</span>':can?'<button type="button" class="soc-mini" data-soc="claim" data-n="'+n+'">'+esc(t.sClaim)+'</button>':'<span class="soc-lock">🔒</span>')+'<span class="soc-prem">✦</span></div>')}
+   steps.push((window.DEEN_MARKET?.pics||String)('<div class="soc-step'+(can?' can':'')+(got?' got':'')+(n%5===0?' big':'')+'"><span class="soc-sn">'+n+'</span><span class="soc-sr">'+(r.badge?'🏅':r.t==='freeze'?'❄':'◆')+' '+esc(label)+'</span>'+
+    (got?'<span class="soc-sg">✓ '+esc(t.sGot)+'</span>':can?'<button type="button" class="soc-mini" data-soc="claim" data-n="'+n+'">'+esc(t.sClaim)+'</button>':'<span class="soc-lock">🔒</span>')+'<span class="soc-prem">✦</span></div>'))}
   const toNext=s.step<STEPS?Math.max(1,needAt(s.step+1)-s.xp):0,wait=s.step-s.claimed.length;
   const html='<div class="soc-season"><div class="soc-sh"><span class="soc-moon">☾</span><div><h2>'+esc(t.sTitle(s.name))+'</h2><p class="soc-muted">'+esc(t.sSub(s.left))+'</p></div></div>'+
    '<div class="soc-sbar"><i style="width:'+Math.round(s.step/STEPS*100)+'%"></i><span>'+s.step+' / '+STEPS+(toNext?' · '+esc(t.sNeed(toNext)):'')+'</span></div>'+(wait>1?'<button type="button" class="soc-btn soc-all" data-soc="claim" data-n="0">'+esc((ALL[lang()]||ALL.tr)+' ('+wait+')')+'</button>':'')+

@@ -116,5 +116,6 @@ Açık kalanlar:
 - Fâtiha, İhlâs, Kevser, Felak, Nâs: Ilnura'nın yazdığı sade anlatım gösteriliyor, Elmalılı aslı altında duruyor (`0297`, PLAIN). **Bir bilen kişi 25 cümleye bakmalı.**
 - Kalan öneri: 10. günden sonrası için yeni hedefler (sezon 11. günde doluyor, sıradan kıyafetler 7. günde bitiyor, 30. günde ~3.000 Pırıltı birikiyor).
 
-## 10. günden sonrası (dalda hazır, BUILD 9791kulliye, yayın onayı bekliyor)
+## 10. günden sonrası (dalda hazır, BUILD 9792puruz, yayın onayı bekliyor)
+- Beş görünüm pürüzü (BUILD 9792puruz): cami sahnesi karta kaynaştı, hayvan balonu açık sayfaların üstüne çıkmıyor, derste kısa mesaj altta, emoji yerine çizimler, Market Pırıltısı sağda. "Gece ve pirinç" sade tasarımı sahibi beğenmedi: oyunun canlı görünümü korunacak.
 - Külliye (`assets/design/kulliye.js`): 16 parça, 60-600 Pırıltı, toplam 4.600; her parçada kısa bilgi. Haftanın hedefleri (4 set dönüşümlü). Sezon 1.800 yerine 4.500 XP, "Hepsini al". Günlük hediye sahip olunan kıyafeti getirmez. Test: `scripts/test-long-goals.cjs`.

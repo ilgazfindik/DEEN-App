@@ -292,3 +292,6 @@ html body #v5Toast{z-index:2147483600!important;pointer-events:none;top:calc(8px
 
 /* In the companion room the buttons are at the top, so its messages stay at the bottom */
 html body:has(.dcz-room) #v5Toast{top:auto!important;bottom:calc(110px + env(safe-area-inset-bottom,0px))!important}
+
+/* In a lesson a short message comes at the bottom: at the top it covered the progress bar and the question. */
+html body:has(#lesson.active):not(:has(.dcz-room)) #v5Toast{top:auto!important;bottom:calc(16px + env(safe-area-inset-bottom,0px))!important}
