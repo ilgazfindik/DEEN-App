@@ -47,7 +47,7 @@
  const HF=(()=>{try{return new Intl.DateTimeFormat('en-u-ca-islamic-umalqura-nu-latn',{day:'numeric',month:'numeric'})}catch(_){return null}})();
  const hijri=d=>{if(!HF)return[0,0];try{const p=HF.formatToParts(d),v=k=>Number(p.find(x=>x.type===k)?.value);return[v('month'),v('day')]}catch(_){return[0,0]}};
  // A holy night is the evening before its day.
- function special(d=new Date()){const n=new Date(d);n.setDate(n.getDate()+1);const [m,k]=hijri(n),[tm,td]=hijri(d);let night='';if(m===3&&k===12)night='mevlid';else if(m===7&&k===27)night='mirac';else if(m===8&&k===15)night='berat';else if(m===9&&k===27)night='kadir';else if(m===7&&k<=7&&n.getDay()===5)night='regaib';return{night,asure:tm===1&&td===10,friday:d.getDay()===5}}
+ function special(d=new Date()){const n=new Date(d);n.setDate(n.getDate()+1);const [m,k]=hijri(n),[tm,td]=hijri(d);let night='';if(m===3&&k===12)night='mevlid';else if(m===7&&k===27)night='mirac';else if(m===8&&k===15)night='berat';else if(m===9&&k===27)night='kadir';else if(m===7&&k<=7&&n.getDay()===5)night='regaib';return{night,ram:tm===9?td:0,eid:tm===10&&td<=3,asure:tm===1&&td===10,friday:d.getDay()===5}}
 
  // ---- Drawings: animals, the ashura pot ----
  const ART={
@@ -76,5 +76,5 @@
   try{b.querySelector('.cty-room-x').focus({preventScroll:true})}catch(_){}}
  function album({host,L,lang,met,hap,rtl}){const b=document.createElement('div');b.className='cty-room cty-album';b.dir=rtl?'rtl':'ltr';b.setAttribute('role','dialog');b.setAttribute('aria-modal','true');b.setAttribute('aria-label',L.album);
   b.innerHTML='<button type="button" class="cty-room-x" data-r="x" aria-label="'+esc(L.close)+'">×</button><div class="cty-room-in"><h2>'+esc(L.album)+'</h2><p>'+esc(L.met(met.length,RES.length))+(met.length<RES.length?' · '+esc(L.hint):'')+'</p><div class="cty-people">'+RES.map(r=>{const on=met.includes(r[0]),n=NAMES[lang][r[0]];return '<div class="'+(on?'on':'')+'">'+face(on?r:['','#4a5a93','#5d6da6','#3c4a80',r[4]])+'<b>'+esc(on?n[0]:'?')+'</b><small>'+esc(on?n[1]:L.nomet)+'</small></div>'}).join('')+'</div></div>';host.append(b);b.addEventListener('click',e=>{if(e.target===b||e.target.closest('[data-r="x"]')){hap('tap');b.remove()}});try{b.querySelector('.cty-room-x').focus({preventScroll:true})}catch(_){}}
- window.DEEN_CITY_EXTRA=Object.freeze({version:'city-extra-1',words:T,link:LINK,enterable:ENTER,go,over,people:RES.map(r=>r[0]),face:id=>face(RES.find(r=>r[0]===id)||RES[0]),look:Object.fromEntries(RES.map(r=>[r[0],r.slice(1)])),names:NAMES,special,art:ART,enter,album});
+ window.DEEN_CITY_EXTRA=Object.freeze({version:'city-extra-1',words:T,link:LINK,enterable:ENTER,go,over,people:RES.map(r=>r[0]),face:id=>face(RES.find(r=>r[0]===id)||RES[0]),look:Object.fromEntries(RES.map(r=>[r[0],r.slice(1)])),names:NAMES,special,art:ART,enter,album,bread});
 })();
