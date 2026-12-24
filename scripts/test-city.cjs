@@ -3,7 +3,7 @@
 const {chromium}=require('playwright'),http=require('node:http'),fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict');
 const root=path.resolve(__dirname,'..'),mime={'.html':'text/html','.js':'text/javascript','.json':'application/json','.css':'text/css','.webp':'image/webp','.png':'image/png','.svg':'image/svg+xml','.woff2':'font/woff2','.txt':'text/plain','.mp3':'audio/mpeg'};
 const server=http.createServer((q,r)=>{let p=path.join(root,decodeURIComponent(q.url.split('?')[0]));if(p.endsWith('/'))p+='index.html';fs.readFile(p,(e,b)=>{if(e){r.writeHead(404);return r.end()}r.writeHead(200,{'content-type':mime[path.extname(p)]||'application/octet-stream'});r.end(b)})});
-const OUT=process.env.SHOTS,ONLY=process.argv[2]; // node test-city.cjs 1|2|3|4|5|6|7|8|9|10|11|12 runs one part
+const OUT=process.env.SHOTS,ONLY=process.argv[2]; // node test-city.cjs 1|2|3|4|5|6|7|8|9|10|11|12|13 runs one part
 (async()=>{
  await new Promise(r=>server.listen(0,'127.0.0.1',r));const url='http://127.0.0.1:'+server.address().port+'/index.html';
  const browser=await chromium.launch({args:['--no-sandbox']});
@@ -175,5 +175,11 @@ const OUT=process.env.SHOTS,ONLY=process.argv[2]; // node test-city.cjs 1|2|3|4|
   const L=await ev(()=>{const Z=DEEN_CITY_PUZZLE,W=Object.values(Z.words);return{keys:new Set(W.map(x=>Object.keys(x).sort().join())).size,q:W.every(x=>Z.riddles.every(k=>x.q[k]?.length===3&&x.q[k].every(Boolean))),g:Z.glossary.every(x=>x.length===11&&x.every(Boolean)),t:new Set([...Array(20).keys()].map(Z.tile)).size}});assert.deepEqual(L,{keys:1,q:true,g:true,t:20});
   for(const l of['en','de','fr','ar']){const n=await ev(async l=>{localStorage.setItem('deen_app_language_v1',l);DEEN_CITY.puzzle.words();const r=DEEN_CITY.story.room(),n=r.info().length;return[n,r.querySelectorAll('.pz-grid button').length>35,[...r.querySelectorAll('.pz-grid button')].every(b=>[...b.textContent].length===1)]},l);assert.ok(n[0]>=3,l);assert.deepEqual(n.slice(1),[true,true],l)}
   assert.deepEqual(errors,[]);await ctx.close()}
+// 13. The first visit the way a new player makes it: from the card on the home page, in the evening, with the network answering late.
+ if(!ONLY||ONLY==='13'){const{ctx,page,errors,ev}=await open(Object.assign({},base,{placementAsked:true,currency:0}),{},'2027-04-07T21:30:00');const w=t=>page.waitForTimeout(t),tap=s=>page.locator(s).first().dispatchEvent('click'),card=()=>page.locator('.cty-card').textContent();
+  await page.waitForSelector('#cityCard');await ev(()=>document.getElementById('cityCard').click());await w(2500);assert.match(await card(),/Selâmün aleyküm QA/,'the companion speaks first');await w(2500);assert.match(await card(),/Selâmün aleyküm QA/,'and is not talked over');
+  for(let i=0;i<3;i++){await tap('[data-c="hi"]');await w(300)}assert.match(await card(),/Hediye/);await tap('[data-c="build"]');await w(2800);assert.deepEqual(await ev(()=>[DEEN_CITY.built(),state.currency]),[['ev'],0]);await ev(()=>{DEEN_CITY.select('');});
+  await page.waitForFunction(()=>DEEN_CITY.ready());await ev(()=>DEEN_CITY.cam({x:(23.6-20)*26,y:43*13,s:1}));await w(200);const p=await ev(()=>{const c=DEEN_CITY.cam(),b=document.querySelector('.cty-map').getBoundingClientRect(),x=(24.6-19.8)*26,y=(24.6+19.8)*13;return[(x-c.x)*c.s+b.width/2+b.left,(y-c.y)*c.s+b.height/2+b.top]});await page.mouse.click(...p);await w(400);assert.match(await card(),/çeşme|Pırıltı/,'the map answers a finger');
+  await ev(()=>{DEEN_CITY.close()});await w(400);await ev(()=>document.getElementById('cityCard').click());await w(1500);assert.match(await card(),/Hikâyeye başla/,'welcomed once, then the story');assert.deepEqual(errors,[]);await ctx.close()}
  await browser.close();server.close();console.log('PASS: the Ilnura city');
 })().catch(e=>{console.error(e);process.exit(1)});
