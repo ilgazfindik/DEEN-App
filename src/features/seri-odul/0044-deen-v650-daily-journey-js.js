@@ -26,7 +26,7 @@
   }
   function reviewSessions(date=day()){return todayHistory(date).filter(h=>!!h.review)}
   function dueCount(){
-    try{const eligible=new Set(window.DEEN_ADAPTIVE?.eligible?.()||[]),now=Date.now();return Object.entries(state.reviewSchedule||{}).filter(([id,r])=>eligible.has(id)&&Number(r?.nextReview)>0&&Number(r.nextReview)<=now).length}catch(e){return 0}
+    try{window.DEEN_ADAPTIVE?.balance?.();const eligible=new Set(window.DEEN_ADAPTIVE?.eligible?.()||[]),now=Date.now();return Object.entries(state.reviewSchedule||{}).filter(([id,r])=>eligible.has(id)&&Number(r?.nextReview)>0&&Number(r.nextReview)<=now).length}catch(e){return 0}
   }
   function reviewPlanCount(){try{return Number(window.DEEN_ADAPTIVE?.plan?.('quick',null,5)?.summary?.count)||0}catch(e){return 0}}
   function pendingFinal(){

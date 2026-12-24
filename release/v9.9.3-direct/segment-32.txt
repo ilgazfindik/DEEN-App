@@ -1,3 +1,4 @@
+.v998-radio{width:24px;height:24px;border:2px solid #577884;border-radius:50%;display:grid;place-items:center}.selected .v998-radio{border-color:#8cebd0;background:#8cebd0;color:#06232a}.selected .v998-radio:after{content:"✓";font-size:15px;font-weight:1000}
 .v998-animal-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:17px}
 .v998-animal{position:relative;border:1px solid #355b66;border-radius:18px;color:#fff;text-align:center;cursor:pointer}
 .v998-animal:before{inset:0;background:radial-gradient(circle at 50% 32%,rgba(122,210,193,.20),transparent 42%);pointer-events:none}

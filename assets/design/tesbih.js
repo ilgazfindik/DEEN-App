@@ -345,16 +345,17 @@ return function(kind,W,H,p,n){
  const skin=id=>SKINS.find(s=>s.id===id)||SKINS[0];
  function earnNow(s){const st=app();if(!s.earn)return 0;
   if(s.earn.k==='level'){try{return window.DEEN_LEVEL?DEEN_LEVEL.level().n:1}catch(_){return 1}}
-  if(s.earn.k==='event')return 0;
+  if(s.earn.k==='event'){try{const v=window.DEEN_COMPANIONS_SEASON?.();return v&&v.id===(s.id==='ramazan'?'ramadan':'eid')?1:0}catch(_){return 0}}
   if(s.earn.k==='lessons')return Array.isArray(st.history)?st.history.length:0;
-  return Math.max(Number(st.streak)||0,Number(st.bestStreak)||0,Number(st.longestStreak)||0,Number(st.streakMeta&&st.streakMeta.best)||0)}
+  return Math.max(Number(st.streak)||0,Number(st.bestStreak)||0,Number(st.longestStreak)||0,Number(st.streakMeta&&st.streakMeta.longestStreak)||0,Number(st.streakMeta&&st.streakMeta.best)||0)}
  function owned(id){const m=meta(),s=skin(id);if(m.owned.includes(id))return true;if(s.earn&&earnNow(s)>=s.earn.n){m.owned.push(id);save();return true}return false}
  function buy(id){const s=skin(id),L=t(),st=app();if(!s||s.earn||owned(id))return{error:L.owned};
   if((Number(st.currency)||0)<s.p)return{error:L.need};
   st.currency=Math.max(0,(Number(st.currency)||0)-s.p);const m=meta();m.owned.push(id);m.skin=id;
   try{const mm=st.marketMeta;if(mm&&Array.isArray(mm.history)){mm.history.push({at:Date.now(),tesbih:id,price:s.p});mm.history=mm.history.slice(-60)}}catch(_){}
   save(true);try{updateUI()}catch(_){}refresh();return{ok:true,msg:L.bought}}
- function earnLabel(s){const L=t();return !s.earn?'':s.earn.k==='level'?L.earnLv(s.earn.n):s.earn.k==='lessons'?L.earnLs(s.earn.n):s.earn.k==='event'?L.earnEv:L.earnSt(s.earn.n)}
+ const EVW={tr:{ramazan:'Ramazan ayında açılır',bayram:'Bayramda açılır'},en:{ramazan:'Opens in Ramadan',bayram:'Opens at Eid'},de:{ramazan:'Öffnet sich im Ramadan',bayram:'Öffnet sich zum Eid-Fest'},fr:{ramazan:'S’ouvre pendant le Ramadan',bayram:'S’ouvre à l’Aïd'},ar:{ramazan:'تُفتح في رمضان',bayram:'تُفتح في العيد'}};
+ function earnLabel(s){const L=t();return !s.earn?'':s.earn.k==='level'?L.earnLv(s.earn.n):s.earn.k==='lessons'?L.earnLs(s.earn.n):s.earn.k==='event'?((EVW[lang()]||EVW.tr)[s.id]||L.earnEv):L.earnSt(s.earn.n)}
  function use(id){if(!owned(id))return false;meta().skin=id;sprite(id);save(true);refresh();return true}
 // Country flags for the imame (free). Simplified 30x30 drawings, clipped to a circle.
 const STAR=(cx,cy,r,f)=>{let p='';for(let i=0;i<10;i++){const a=-Math.PI/2+i*Math.PI/5,q=i%2?r*.4:r;p+=(i?'L':'M')+(cx+q*Math.cos(a)).toFixed(2)+' '+(cy+q*Math.sin(a)).toFixed(2)}return '<path d="'+p+'Z" fill="'+f+'"/>'};
@@ -749,7 +750,7 @@ function openSkins(tab){const L=t();tab=tab==='bg'||tab==='flag'?tab:'beads';
   document.addEventListener('visibilitychange',()=>{if(document.hidden)save(true)});
  }
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',install,{once:true});else install();
- window.DEEN_TESBIH=Object.freeze({version:'tesbih-3',open,close,count:()=>count(),state:()=>{const m=meta(),c=cur();return{flag:m.flag,z:m.z,n:m.n,step:m.step,round:m.round,target:c.target,skin:m.skin,owned:m.owned.slice(),today:m.day.n,view:m.view,bg:m.bg,bgs:m.bgs.slice()}},
+ window.DEEN_TESBIH=Object.freeze({version:'tesbih-3',owned,open,close,count:()=>count(),state:()=>{const m=meta(),c=cur();return{flag:m.flag,z:m.z,n:m.n,step:m.step,round:m.round,target:c.target,skin:m.skin,owned:m.owned.slice(),today:m.day.n,view:m.view,bg:m.bg,bgs:m.bgs.slice()}},
   earnText:id=>earnLabel(skin(id)),skins:()=>SKINS.map(s=>({id:s.id,r:s.r,price:s.p,earn:s.earn?Object.assign({},s.earn):null,name:t().names[s.id],owned:owned(s.id),inUse:meta().skin===s.id})),buy,use,art,only:()=>t().only,presets:PRESETS.slice(),
   bgs:()=>BGS.map(b=>({id:b.id,r:b.r,price:b.p,free:b.free,name:bgName(b.id),owned:bgOwned(b.id),inUse:meta().bg===b.id})),buyBg,useBg,bgArt,bgOnly:()=>t().bgOnly,flags:()=>FLAG_IDS.map(id=>({id,name:flagName(id),inUse:meta().flag===id})),useFlag,openLooks:tab=>{open();openSkins(tab)}});
 })();

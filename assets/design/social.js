@@ -126,23 +126,25 @@
  /* ---------- Daily Question ---------- */
  const DQ='deen_daily_q_v1';
  const hash=s=>{let h=2166136261;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}return h>>>0};
- const retired=id=>{try{return !!window.deenRetired?.(id)}catch(_){return false}};
+ const retired=q=>{try{return !!window.DEEN_RETIRED_IDS?.has(q.id)}catch(_){return false}};
  function pool(){
   let src=[];try{src=window.DEEN_BASE_QUESTIONS||(typeof QUESTIONS!=='undefined'?QUESTIONS:[])}catch(_){}
   // Everyone gets the same questions, beginners included: easy ones only, understandable without having seen a unit, and
   // not about chapter and verse numbers.
   const plain=q=>q.difficulty==='easy'&&!/ünite|bu derste|Ilnura|Temel kavram:|Mâtür|Eş'ar|mezhep|\d+[:.]\s?\d|\d+\.\s?[âa]yet/i.test(q.question_tr+' '+q.options_tr.join(' '));
-  return src.filter(q=>q&&(q.activity_type==='multiple_choice'||q.activity_type==='true_false')&&Array.isArray(q.options_tr)&&q.options_tr.includes(q.correct_answer)&&!retired(q.id)&&plain(q))
+  return src.filter(q=>q&&(q.activity_type==='multiple_choice'||q.activity_type==='true_false')&&Array.isArray(q.options_tr)&&q.options_tr.includes(q.correct_answer)&&!retired(q)&&!window.deenSensitive?.(q)&&plain(q))
    .sort((a,b)=>a.id<b.id?-1:1);
  }
  async function todays(){
   const p=pool(),l=lang(),day=dayKey();if(!p.length)return [];
   if(l!=='tr'){try{await window.DEEN_CONTENT_LOCALE?.preload?.(l)}catch(_){}}
-  let seed=hash('ilnura:'+day);const out=[],used=new Set(),units=new Set();
-  for(let tries=0;out.length<5&&tries<400;tries++){
-   seed=(Math.imul(seed,1664525)+1013904223)>>>0;const q=p[seed%p.length];
-   if(used.has(q.id))continue;used.add(q.id);
-   const u=String(q.stage_id||'').slice(0,3);if(units.has(u)&&tries<200)continue;
+  // The whole pool is dealt into days of five questions from five units, so a question returns only after all the others.
+  const by=new Map();for(const q of p){const u=String(q.stage_id||'').slice(0,3);if(!by.has(u))by.set(u,[]);by.get(u).push(q)}
+  for(const [u,l] of by)by.set(u,l.map(q=>[hash('ilnura:'+q.id),q]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]));
+  const days=[];for(let d=0;;d++){const top=[...by].filter(x=>x[1].length).sort((a,b)=>b[1].length-a[1].length||hash(d+a[0])-hash(d+b[0])).slice(0,5);if(!top.length||(top.length<5&&days.length))break;days.push(top.map(x=>x[1].pop()))}
+  const out=[],units=new Set(),from=((dn(day)%days.length)+days.length)%days.length,mixed=days.slice(from).concat(days.slice(0,from)).flat();
+  for(const q of mixed){
+   if(out.length>=5)break;const u=String(q.stage_id||'').slice(0,3);if(units.has(u))continue;
    let v={id:q.id,text:q.question_tr,options:q.options_tr.slice(),answer:q.correct_answer,note:q.explanation_tr||'',tf:q.activity_type==='true_false'};
    if(l!=='tr'){let tq=null;try{tq=window.DEEN_CONTENT_LOCALE?.translateQuestion?.(q)}catch(_){}
     if(!tq||!Array.isArray(tq.options_tr)||!tq.options_tr.includes(tq.correct_answer)||tq.question_tr===q.question_tr)continue;

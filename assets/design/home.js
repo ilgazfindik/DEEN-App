@@ -429,10 +429,10 @@ window.DEEN_NATIVE_PLUGIN=window.DEEN_NATIVE_PLUGIN||function(name){
   const m=modal(),sheet=m&&m.querySelector('.sheet');if(!sheet)return;
   const L=t(),st=app(),prem=!!st.premium,e=Math.max(0,Math.min(MAX,Number(st.energy)||0));
   const intent=window.__v624EnergyIntent&&Date.now()-(window.__v624EnergyIntent.at||0)<120000?window.__v624EnergyIntent:null;
-  const need=intent&&!prem&&e<(intent.cost||0);
+  const need=intent&&!prem&&e<(intent.cost||0),cost=need?intent.cost:3;
   const title=prem?L.premium:e<=0?L.empty:need?L.low:L.title;
-  const stage=intent&&(()=>{try{return (STAGES.find(s=>s.id===intent.stageId)||{}).title||''}catch(_){return ''}})();
-  const M=window.DEEN_MARKET,price=(M&&M.boosts||[]).find(b=>b.k==='energy')?.price||0,low=!prem&&e<3;
+  const stage=intent&&(()=>{try{return intent.title||(STAGES.find(s=>s.id===intent.stageId)||{}).title||''}catch(_){return ''}})();
+  const M=window.DEEN_MARKET,price=(M&&M.boosts||[]).find(b=>b.k==='energy')?.price||0,low=!prem&&e<cost;
   sheet.className='sheet ds-energy';sheet.setAttribute('role','dialog');sheet.setAttribute('aria-modal','true');sheet.setAttribute('aria-label',title);
   sheet.dir=lang()==='ar'?'rtl':'ltr';
   sheet.innerHTML='<button type="button" class="ds-en-x" aria-label="'+esc(L.close)+'">×</button>'+
@@ -440,7 +440,7 @@ window.DEEN_NATIVE_PLUGIN=window.DEEN_NATIVE_PLUGIN||function(name){
    (need&&stage?'<p class="ds-en-need">'+esc(L.need(stage,intent.cost))+'</p>':'')+
    (prem?'<div class="ds-en-count"><b>∞</b></div><p class="ds-en-note">'+esc(L.premiumOn)+'</p>':
     '<div class="ds-en-count"><b>'+e+'</b><span>/ '+MAX+'</span></div><div class="ds-en-bar"><i style="width:'+Math.round(e/MAX*100)+'%"></i></div>'+
-    '<p class="ds-en-next" id="dsEnNext">'+esc(e>=MAX?L.full:L.next(countdown()))+'</p>'+(low?'<p class="ds-en-wait">'+esc(L.wait(3-e,(3-e)*5))+'</p>':'')+
+    '<p class="ds-en-next" id="dsEnNext">'+esc(e>=MAX?L.full:L.next(countdown()))+'</p>'+(low?'<p class="ds-en-wait">'+esc(L.wait(cost-e,(cost-e)*5))+'</p>':'')+
     '<p class="ds-en-note">'+esc(L.every)+' '+esc(L.faith)+'</p>')+
    '<div class="ds-en-actions">'+(!prem&&e<MAX&&price&&(Number(st.currency)||0)>=price?'<button type="button" class="ds-en-btn fill" data-act="fill">'+BOLT+'<span>'+esc(L.fill(price))+'</span></button>':'')+
     (low?'<p class="ds-en-more">'+esc(L.more)+'</p><div class="ds-en-two"><button type="button" class="ds-en-btn alt" data-act="review">'+esc(L.rev)+'</button><button type="button" class="ds-en-btn alt" data-act="quran">'+esc(L.kur)+'</button></div>':'')+(prem?'':(e<MAX&&window.__DEEN_DEV_MODE__===true?'<button type="button" class="ds-en-btn ad" data-act="ad">'+BOLT+'<span>'+esc(L.ad)+'</span></button><small class="ds-en-adnote">'+esc(L.adNote)+'</small>':'')+
@@ -536,9 +536,12 @@ window.DEEN_NATIVE_PLUGIN=window.DEEN_NATIVE_PLUGIN||function(name){
  };
  const done=()=>{try{if(localStorage.getItem(KEY)==='1')return true}catch(_){}const s=app();return !!(s&&s.settings&&s.settings.tourV1)};
  const markDone=()=>{try{localStorage.setItem(KEY,'1')}catch(_){}const s=app();if(s){s.settings=s.settings||{};s.settings.tourV1=true;try{saveState()}catch(_){}}};
- const fresh=()=>{const s=app();if(!s||!s.onboarded)return null;const c=s.completed;const n=Array.isArray(c)?c.length:Object.keys(c||{}).length;return n===0&&!(Number(s.xp)>0)};
+ const fresh=()=>{const s=app();if(!s||!s.onboarded)return null;const c=s.completed;const n=s.placedUnits&&!(s.history||[]).length?0:Array.isArray(c)?c.length:Object.keys(c||{}).length;/* units opened by the level question are not lessons done */return n===0&&!(Number(s.xp)>0)};
  const vis=e=>{if(!e||!e.getClientRects().length)return false;const r=e.getBoundingClientRect(),c=getComputedStyle(e);return r.width>0&&r.height>0&&c.visibility!=='hidden'&&c.display!=='none'};
- const busy=()=>!!document.querySelector('dialog[open],.sub-welcome,.deen-onboard-liquid,[class*="onboard"][class*="overlay"]:not([hidden]),#deenOnboarding:not([hidden])')||!vis(document.getElementById('learnScreen'))||(window.DEEN_BOOT&&window.DEEN_BOOT.isReady&&!window.DEEN_BOOT.isReady());
+ const lessonOpen=()=>{try{return !!session}catch(_){return false}};
+ // The level question comes right after the onboarding: the guide waits until it is answered.
+ const levelAsked=()=>{const s=app();return !window.DEEN_PLACEMENT||!s||!!s.placementAsked};
+ const busy=()=>lessonOpen()||!!document.querySelector('dialog[open],.ib-page,.ds-intro,.sub-welcome,.deen-onboard-liquid,[class*="onboard"][class*="overlay"]:not([hidden]),#deenOnboarding:not([hidden])')||!vis(document.getElementById('learnScreen'))||(window.DEEN_BOOT&&window.DEEN_BOOT.isReady&&!window.DEEN_BOOT.isReady());
  let root=null,steps=[],idx=0,lessonTip=false;
  const q=s=>document.querySelector(s);
  function buildSteps(){
@@ -649,13 +652,13 @@ window.DEEN_NATIVE_PLUGIN=window.DEEN_NATIVE_PLUGIN||function(name){
  }
  // Automated test browsers (navigator.webdriver) never get the guide unless deen_tour_test=1, so it cannot block other tests.
  const auto=(()=>{try{return navigator.webdriver===true&&localStorage.getItem('deen_tour_test')!=='1'}catch(_){return false}})();
- let tries=0;
+ let tries=0,calm=0;
  const poll=auto?0:setInterval(()=>{
   if(++tries>600||root)return tries>600&&clearInterval(poll);
   if(done())return clearInterval(poll);
   const f=fresh();if(f===null)return;
   if(f===false){markDone();return clearInterval(poll)}
-  if(!busy()){clearInterval(poll);setTimeout(()=>{if(!busy())start(false);else{tries=0;}},700)}
+  if(!busy()&&(levelAsked()||++calm>8))setTimeout(()=>{if(!root&&!done()&&!busy()){clearInterval(poll);start(false)}},700);
  },1000);
  window.DEEN_TOUR={start:()=>start(true),reset:()=>{try{localStorage.removeItem(KEY)}catch(_){}const s=app();if(s&&s.settings)delete s.settings.tourV1}};
 })();

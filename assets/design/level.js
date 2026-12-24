@@ -12,23 +12,23 @@
  const ODD_SP=15;
  const T={
   tr:{level:'Seviye',lv:n=>'Seviye '+n,toNext:(n,x)=>(n)+'. seviyeye '+x+' XP',path:'Seviye yolu',how:'XP nasıl kazanılır?',
-   ways:['Ders bitir: 10–20 XP','Hatasız ders: ek XP','Tekrar yap: 5–10 XP','Günlük hedefini tamamla: ek XP'],note:'XP yalnızca öğrenmeyi ölçer. İbadetlere puan verilmez.',
+   ways:['Ders bitir: 100 XP’ye kadar','Hatasız ders: ek XP','Tekrar yap: 40–45 XP','Günlük hedefini tamamla: ek XP'],note:'XP yalnızca öğrenmeyi ölçer. İbadetlere puan verilmez.',
    up:'SEVİYE ATLADIN',cont:'Devam et',next:(n,r)=>n+'. seviyede: '+r,now:'Şimdi',got:'Alındı',sp:n=>'+'+n+' Pırıltı',chest:r=>({rare:'Ender',epic:'Nadir'}[r])+' sandık',
    animal:a=>({lion:'Aslan',cat:'Kedi',wolf:'Kurt',owl:'Baykuş',turtle:'Kaplumbağa',eagle:'Kartal'}[a])+' açıldı',frame:'Nur çerçevesi',close:'Kapat'},
   en:{level:'Level',lv:n=>'Level '+n,toNext:(n,x)=>x+' XP to level '+n,path:'Level path',how:'How to earn XP',
-   ways:['Finish a lesson: 10–20 XP','No mistakes: bonus XP','Review: 5–10 XP','Reach your daily goal: bonus XP'],note:'XP only measures learning. Worship is never scored.',
+   ways:['Finish a lesson: up to 100 XP','No mistakes: bonus XP','Review: 40–45 XP','Reach your daily goal: bonus XP'],note:'XP only measures learning. Worship is never scored.',
    up:'LEVEL UP',cont:'Continue',next:(n,r)=>'Level '+n+': '+r,now:'Now',got:'Claimed',sp:n=>'+'+n+' Sparkles',chest:r=>({rare:'Rare',epic:'Epic'}[r])+' chest',
    animal:a=>({lion:'Lion',cat:'Cat',wolf:'Wolf',owl:'Owl',turtle:'Turtle',eagle:'Eagle'}[a])+' unlocked',frame:'Nur frame',close:'Close'},
   de:{level:'Level',lv:n=>'Level '+n,toNext:(n,x)=>'Noch '+x+' XP bis Level '+n,path:'Level-Weg',how:'So verdienst du XP',
-   ways:['Lektion abschließen: 10–20 XP','Fehlerfrei: Extra-XP','Wiederholen: 5–10 XP','Tagesziel erreichen: Extra-XP'],note:'XP misst nur das Lernen. Gebete werden nie bewertet.',
+   ways:['Lektion abschließen: bis zu 100 XP','Fehlerfrei: Extra-XP','Wiederholen: 40–45 XP','Tagesziel erreichen: Extra-XP'],note:'XP misst nur das Lernen. Gebete werden nie bewertet.',
    up:'NEUES LEVEL',cont:'Weiter',next:(n,r)=>'Level '+n+': '+r,now:'Jetzt',got:'Erhalten',sp:n=>'+'+n+' Funkeln',chest:r=>({rare:'Seltene',epic:'Epische'}[r])+' Truhe',
    animal:a=>({lion:'Löwe',cat:'Katze',wolf:'Wolf',owl:'Eule',turtle:'Schildkröte',eagle:'Adler'}[a])+' freigeschaltet',frame:'Nur-Rahmen',close:'Schließen'},
   fr:{level:'Niveau',lv:n=>'Niveau '+n,toNext:(n,x)=>'Encore '+x+' XP jusqu’au niveau '+n,path:'Chemin des niveaux',how:'Comment gagner de l’XP',
-   ways:['Termine une leçon : 10–20 XP','Sans faute : XP bonus','Révision : 5–10 XP','Objectif du jour atteint : XP bonus'],note:'L’XP mesure seulement l’apprentissage. Les actes d’adoration ne sont jamais notés.',
+   ways:['Termine une leçon : jusqu’à 100 XP','Sans faute : XP bonus','Révision : 40–45 XP','Objectif du jour atteint : XP bonus'],note:'L’XP mesure seulement l’apprentissage. Les actes d’adoration ne sont jamais notés.',
    up:'NIVEAU SUPÉRIEUR',cont:'Continuer',next:(n,r)=>'Niveau '+n+' : '+r,now:'Maintenant',got:'Reçu',sp:n=>'+'+n+' Éclats',chest:r=>'Coffre '+({rare:'rare',epic:'épique'}[r]),
    animal:a=>({lion:'Lion',cat:'Chat',wolf:'Loup',owl:'Hibou',turtle:'Tortue',eagle:'Aigle'}[a])+' débloqué',frame:'Cadre Nur',close:'Fermer'},
   ar:{level:'المستوى',lv:n=>'المستوى '+n,toNext:(n,x)=>x+' نقطة للمستوى '+n,path:'طريق المستويات',how:'كيف تكسب النقاط؟',
-   ways:['أنهِ درسًا: 10–20 نقطة','بلا أخطاء: نقاط إضافية','المراجعة: 5–10 نقاط','حقق هدفك اليومي: نقاط إضافية'],note:'النقاط تقيس التعلّم فقط. لا تُحتسب العبادات بالنقاط.',
+   ways:['أنهِ درسًا: حتى 100 نقطة','بلا أخطاء: نقاط إضافية','المراجعة: 40–45 نقاط','حقق هدفك اليومي: نقاط إضافية'],note:'النقاط تقيس التعلّم فقط. لا تُحتسب العبادات بالنقاط.',
    up:'ارتقيت مستوى',cont:'متابعة',next:(n,r)=>'المستوى '+n+': '+r,now:'الآن',got:'أُخذت',sp:n=>'+'+n+' بريق',chest:r=>'صندوق '+({rare:'نادر',epic:'ملحمي'}[r]),
    animal:a=>({lion:'الأسد',cat:'القطة',wolf:'الذئب',owl:'البومة',turtle:'السلحفاة',eagle:'النسر'}[a])+' متاح',frame:'إطار النور',close:'إغلاق'}
  };

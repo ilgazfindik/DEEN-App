@@ -631,6 +631,17 @@ window.DEEN_ONBOARDING_ANIMAL_CARDS={version:'10.7.0',ids:['lion','wolf','owl','
     const indicator=card.querySelector('.v1017-choice-indicator');
     if(indicator)indicator.textContent='✓';
   }
+  // Both cards of a pair carry the same number, so which belongs to which stays visible; when all are found the right column
+  // moves so that every pair sits side by side.
+  function markPairs(){
+    const left=[...document.querySelectorAll('#lesson .v1017-left .v1017-card')],right=[...document.querySelectorAll('#lesson .v1017-right .v1017-card')];
+    left.forEach((l,i)=>{if(!l.classList.contains('matched'))return;const want=norm(expectedRight(descriptor(l)));const r=right.find(c=>c.classList.contains('matched')&&norm(descriptor(c)?.text)===want&&(!c.dataset.dsPair||c.dataset.dsPair===String(i+1)));
+      l.dataset.dsPair=String(i+1);if(r)r.dataset.dsPair=String(i+1);
+      for(const c of [l,r])c?.querySelector('.v1017-choice-indicator')?.setAttribute('data-n',String(i+1))});
+    if(!left.length||left.some(l=>!l.classList.contains('matched')))return;
+    const from=new Map(right.map(r=>[r,r.getBoundingClientRect().top]));right.forEach(r=>{if(r.dataset.dsPair)r.style.setProperty('order',r.dataset.dsPair,'important')});
+    try{if(!matchMedia('(prefers-reduced-motion: reduce)').matches)right.forEach(r=>{const dy=from.get(r)-r.getBoundingClientRect().top;if(dy)r.animate([{translate:'0 '+dy+'px'},{translate:'0 0'}],{duration:320,easing:'cubic-bezier(.3,1.2,.5,1)'})})}catch(_){}
+  }
 
   function setIndicatorNeutral(card){
     if(!card||card.classList.contains('matched'))return;
@@ -676,6 +687,7 @@ window.DEEN_ONBOARDING_ANIMAL_CARDS={version:'10.7.0',ids:['lion','wolf','owl','
       const selected=findCard(s.selected);
       if(selected&&!selected.disabled)selected.classList.add('selected');
     }
+    markPairs();
 
     updateFooter(s);
     document.documentElement.dataset.deenMatchingInteraction='dom-state-v1057';
@@ -740,6 +752,7 @@ window.DEEN_ONBOARDING_ANIMAL_CARDS={version:'10.7.0',ids:['lion','wolf','owl','
 
     paintMatched(leftCard);
     paintMatched(rightCard);
+    markPairs();
     updateFooter(s);
     document.documentElement.dataset.deenMatchingLast='correct';
 
@@ -1222,49 +1235,3 @@ window.DEEN_ONBOARDING_ANIMAL_CARDS={version:'10.7.0',ids:['lion','wolf','owl','
 }
 
 #lesson .question-frame.v1017-match-screen .v1017-count{
-  transition:transform .18s ease,color .18s ease!important;
-}
-
-#lesson .question-frame.v1017-match-screen .v1017-card:disabled{
-  cursor:default!important;
-}
-
-@keyframes v1060MatchSelect{
-  0%{transform:scale(.985)}
-  55%{transform:scale(1.018)}
-  100%{transform:translateY(-1px) scale(1)}
-}
-
-@keyframes v1060IndicatorPulse{
-  from{box-shadow:inset 0 0 0 5px #123f40,0 0 0 0 rgba(124,230,191,.20)}
-  to{box-shadow:inset 0 0 0 5px #123f40,0 0 0 7px rgba(124,230,191,.035)}
-}
-
-@keyframes v1060MatchSuccess{
-  0%{transform:scale(.97)}
-  55%{transform:scale(1.028)}
-  100%{transform:scale(1)}
-}
-
-@keyframes v1060CheckPop{
-  0%{transform:scale(.55);opacity:.3}
-  65%{transform:scale(1.16);opacity:1}
-  100%{transform:scale(1);opacity:1}
-}
-
-@keyframes v1060WrongClean{
-  0%,100%{transform:translateX(0)}
-  22%{transform:translateX(-5px)}
-  50%{transform:translateX(4px)}
-  76%{transform:translateX(-2px)}
-}
-
-@keyframes v1060MeterShine{
-  0%,30%{left:-36%;opacity:0}
-  48%{opacity:.85}
-  70%,100%{left:108%;opacity:0}
-}
-
-@media(prefers-reduced-motion:reduce){
-  #lesson .question-frame.v1017-match-screen .v1017-card.selected,
-  #lesson .question-frame.v1017-match-screen .v1017-card.selected .v1017-choice-indicator,

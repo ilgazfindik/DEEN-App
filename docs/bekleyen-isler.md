@@ -110,3 +110,8 @@ Açık kalanlar:
 - Türkçe meal yalnız Fâtiha, İhlâs, Kevser, Felak ve Nâs'ta (Elmalılı 1935-1938 aslı, kamu malı). Diğer 23 surenin sadeleştirilmiş meali dosyalardan çıkarıldı (`withheld`, `scripts/build-surah-pack.mjs` KEEP_TR). İzin gelince ya da asıl metin eklenince geri açılır. Test: `scripts/test-withheld-meal.cjs`.
 - Bakılacak: Arapça arayüzdeki et-Tefsîru'l-Müyesser metninin (Kral Fahd Kompleksi) kullanım şartı.
 - Bekleyen: destek e-postası, `visual-regression` referanslarının yenilenmesi.
+
+## Üç ajanın oyun testi (24 Aralık 2026, BUILD 9782oyuncu)
+- Düzeltildi: çocuk (8-12) profilinde cinsel konular sorulmuyor (`deenSensitive`), Günün Soruları'nda hiç yok; tur seviye sorusunu bekliyor; seviye testi doğru üniteyi açıyor; tekrar listesi günde en çok 15; tarih ileri geri alınca hediye tekrar alınmıyor; Ramazan/Bayram tesbihleri mevsiminde açılıyor; dersten önce ezber isteyen yeni bilgi kartla söyleniyor; eşleştirmede çift numarası; yarının altında konfeti, Pırıltı ve görev yok; sayılar yazıyla da kabul; ebeveyn süresi bitince bildirim yok; sure/Arapça dersleri ilk bitirişte göreve sayılıyor; XP yazısı. Test: `scripts/test-play-findings.cjs`.
+- Fâtiha, İhlâs, Kevser, Felak, Nâs: Ilnura'nın yazdığı sade anlatım gösteriliyor, Elmalılı aslı altında duruyor (`0297`, PLAIN). **Bir bilen kişi 25 cümleye bakmalı.**
+- Kalan öneri: 10. günden sonrası için yeni hedefler (sezon 11. günde doluyor, sıradan kıyafetler 7. günde bitiyor, 30. günde ~3.000 Pırıltı birikiyor).

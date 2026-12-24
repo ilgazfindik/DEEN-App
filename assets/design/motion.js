@@ -86,7 +86,7 @@
   if(celebrated===view.dataset.dsRun)return;
   view.dataset.dsRun=celebrated=String(Date.now());
   restart(view.querySelector('.ds-end-mascot'),'ds-end-mascot');
-  setTimeout(()=>confetti(document.getElementById('lesson')||document.body),420);
+  const ls=lessonSession(),n=ls?.questions?.length||0;if(!n||(Number(ls.correct)||0)/n>=.5)setTimeout(()=>confetti(document.getElementById('lesson')||document.body),420); // no party below the pass mark
   // One pop per stat tile as it lands (motion.css: XP 300 ms, correct 400 ms, combo 500 ms).
   [380,480,580].forEach(ms=>setTimeout(()=>sfx('pop'),scale()?ms:0));
  }
@@ -517,7 +517,8 @@
   const y=new Date();y.setDate(y.getDate()-1);const yIso=isoDay(y);
   const last=Number(remember.get('ds-streak-last'));remember.set('ds-streak-last',String(cur));
   if(cur>=1&&(meta.freezeDates||[]).includes(yIso)&&remember.get('ds-freeze-seen')!==yIso){remember.set('ds-freeze-seen',yIso);streakMoment(cur,cur,'freeze');return true}
-  if(last>=2&&cur<last&&cur<=1){streakMoment(last,cur,'lost');return true}
+  let quest=false;try{quest=!!localStorage.getItem('deen_streak_quest_v1')}catch(_){}
+  if(!quest&&last>=2&&cur<last&&cur<=1){streakMoment(last,cur,'lost');return true}
   return false;
  }
  // The drawn chest replaces the CSS one (the weekly chest is seen from the other side). A ready

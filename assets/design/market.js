@@ -48,7 +48,7 @@
    animalsNote:'Yol arkadaşları seviye atlayınca açılır. Ender ve üstü sandıklardan daha erken de çıkabilir.',lvl:n=>'Seviye '+n,chances:'Bir eşyanın nadirlik olasılığı',inside:'İçinden önce Pırıltı, sonra kıyafetler çıkar; Ender ve üstü sandıklarda yol arkadaşı da çıkabilir.',
    outfitFor:'Kimin için?',outfitDesc:'Yol arkadaşının giyebileceği kıyafet.',animalDesc:'Yeni bir yol arkadaşı.',giftDesc:'Her gün bir küçük hediye.',
    guideTx:{common:'Kolayca bulunur.',rare:'Daha az çıkar.',epic:'Az bulunur, özel parçalar.',legendary:'En değerli ve en zor bulunan.'},
-   honest:'Pırıltı yalnızca öğrenerek kazanılır; gerçek parayla satılmaz. Sandıkların olasılıkları açıkça gösterilir.',
+   honest:'Pırıltı derslerden ve günlük ödüllerden kazanılır; gerçek parayla satılmaz. Sandıkların olasılıkları açıkça gösterilir.',
    balance:'Pırıltın',close:'Kapat',buy:'Satın al',discount:'İNDİRİM',animal:{lion:'Aslan',cat:'Kedi',wolf:'Kurt',owl:'Baykuş',turtle:'Kaplumbağa',eagle:'Kartal'}},
   en:{guaranteeL:r=>'At least 1 '+({rare:'Rare',epic:'Epic',legendary:'Legendary'}[r])+' item guaranteed',earnL:n=>'+'+n+' Sparkles',earnWhy:'Lesson finished',earnPerfect:'No mistakes!',earnCap:'You collected all of today’s lesson Sparkles.',open:'OPEN',need:'Not enough Sparkles',newL:'NEW!',dupe:n=>'Already yours · +'+n+' Sparkles',left:n=>n+' left',spName:'Sparkles',done:'Done',got:'Your rewards',wardrobeSoon:'Outfits were added to the Animal Room; wear them once it opens.',wardrobeAdded:'Outfits were added to your wardrobe.',newAnimal:'New companion!',animalChance:'Companion chance',giftDone:'You took today’s gift. Come back tomorrow!',tomorrow:'TOMORROW',tapNext:'Tap to continue',tab:'Shop',title:'Shop',deals:'Daily Gift',refresh:'Refreshes in',chests:'Chests',animals:'Companions',outfits:'Outfits',guide:'Rarity',
    free:'FREE',gift:'Daily gift',chest:r=>({common:'Common',rare:'Rare',epic:'Epic',legendary:'Legendary'}[r])+' Chest',
@@ -98,7 +98,7 @@
  let OUTFITS=[];let outfitsLoading=null;
  function loadOutfits(){
   if(outfitsLoading)return outfitsLoading;
-  outfitsLoading=fetch('assets/companions/outfits.json').then(r=>r.ok?r.json():null).then(j=>{OUTFITS=(j&&Array.isArray(j.items)?j.items:[]).filter(o=>o&&o.art&&Number(o.cost)>0&&!o.season);if(isActive())render()}).catch(()=>{});
+  outfitsLoading=fetch('assets/companions/outfits.json').then(r=>r.ok?r.json():null).then(j=>{OUTFITS=(j&&Array.isArray(j.items)?j.items:[]).filter(o=>o&&o.art&&Number(o.cost)>0&&!o.season&&!o.reward);if(isActive())render()}).catch(()=>{});
   return outfitsLoading;
  }
  const outName=o=>(o.name&&(o.name[lang()]||o.name.tr))||o.id;
@@ -227,7 +227,7 @@
   const opens=it.kind==='chest'||it.kind==='gift',giftTaken=it.kind==='gift'&&giftClaimed();
   const price=it.kind==='gift'?esc(giftTaken?L.tomorrow:L.free):it.kind==='animal'?esc(unlocked(it.a)?PET[lang()][0]:L.lvl(LVL(it.a))):GEM+'<b>'+priceOf(it)+'</b>';
   const guar=it.kind==='chest'&&it.guarantee?'<div class="mk-guar" data-r="'+it.guarantee+'">★ '+esc(L.guaranteeL(it.guarantee))+'</div>':'';
-  const animalOdds=it.kind==='chest'&&it.animal?'<div class="mk-odd mk-odd-pet"><span>'+esc(L.animalChance)+'</span><i><em style="width:'+Math.round(it.animal*100)+'%"></em></i><b>'+pct(Math.round(it.animal*100))+'</b></div>':'';
+  const animalOdds=it.kind==='chest'&&it.animal&&ANIMALS.some(a=>!unlocked(a))?'<div class="mk-odd mk-odd-pet"><span>'+esc(L.animalChance)+'</span><i><em style="width:'+Math.round(it.animal*100)+'%"></em></i><b>'+pct(Math.round(it.animal*100))+'</b></div>':'';
   s.innerHTML=('<div class="mk-sheet-back"></div><div class="mk-sheet-card" data-r="'+r+'"><button type="button" class="mk-sheet-x" aria-label="'+esc(L.close)+'">×</button>'+
    '<div class="mk-sheet-art" data-r="'+r+'"><span class="mk-sheet-rays"></span>'+big+'</div><span class="mk-rar big" data-r="'+r+'">'+esc(L.rar[r])+'</span>'+
    '<h3>'+esc(nameOf(it))+'</h3><p>'+esc(desc)+'</p>'+odds+
@@ -247,7 +247,14 @@
  // ---- Buying and opening chests ----
  const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
  function mmeta(){const st=app();const m=st.marketMeta=st.marketMeta&&typeof st.marketMeta==='object'?st.marketMeta:{};if(!Array.isArray(m.history))m.history=[];return m}
- const giftClaimed=()=>{try{return mmeta().gift===today()}catch(_){return false}};
+ // Daily rewards look at "not before the last day it was claimed", so moving the device's date back and forth gives nothing
+ // twice. A date far in the future (a wrong clock, put right later) is healed without a reward, a few times at most.
+ const usedDay=d=>{if(!d)return false;const t=today();if(d<=t)return d===t;return true};
+ function healDays(mm){const f=new Date();f.setDate(f.getDate()+2);const lim=f.getFullYear()+'-'+String(f.getMonth()+1).padStart(2,'0')+'-'+String(f.getDate()).padStart(2,'0'),t=today(),late=d=>typeof d==='string'&&d>lim;
+  if(!(late(mm.gift)||late(mm.cal&&mm.cal.last)||late(mm.day&&mm.day.date)||late(mm.earn&&mm.earn.date))||(Number(mm.heals)||0)>=3)return;
+  mm.heals=(Number(mm.heals)||0)+1;if(late(mm.gift))mm.gift=t;if(late(mm.cal&&mm.cal.last))mm.cal.last=t;if(late(mm.day&&mm.day.date))mm.day.date=t;if(late(mm.earn&&mm.earn.date))mm.earn.date=t;
+  if(Number(mm.packWeek)>weekKey())mm.packWeek=weekKey();if(mm.premMonth>month())mm.premMonth=month()}
+ const giftClaimed=()=>{try{const mm=mmeta();healDays(mm);return usedDay(mm.gift)}catch(_){return false}};
  function cmeta(){const st=app();const m=st.companionMeta=st.companionMeta&&typeof st.companionMeta==='object'?st.companionMeta:{};if(!Array.isArray(m.items))m.items=[];if(!Array.isArray(m.owned))m.owned=[];if(!Array.isArray(m.seen))m.seen=[];if(!m.eq||typeof m.eq!=='object')m.eq={};try{window.DEEN_OUTFIT_MIGRATE&&window.DEEN_OUTFIT_MIGRATE(m)}catch(_){}return m}
  const rand=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
  const pick=l=>l[Math.floor(Math.random()*l.length)];
@@ -380,20 +387,22 @@
   const fresh=hist.filter(h=>Number(h.at)>mm.paidAt);if(!fresh.length)return;
   mm.paidAt=Math.max(...fresh.map(h=>Number(h.at)||0));
   try{countLessons(fresh)}catch(_){}
-  const e=mm.earn=mm.earn&&mm.earn.date===today()?mm.earn:{date:today(),n:0};
+  const e=mm.earn=mm.earn&&usedDay(mm.earn.date)?mm.earn:{date:today(),n:0};
   let gain=0,perfect=false;
   e.r=Number(e.r)||0;
-  for(const h of fresh){if((Number(h.total)||0)<5)continue;const rev=!!h.review||h.stage==='SMART';if(rev&&e.r>=REVIEW_PAID)continue;let g=LESSON_SP;if(h.perfect){g+=PERFECT_SP;perfect=true}g=Math.min(g,DAILY_SP_CAP-e.n-gain);if(g>0){gain+=g;if(rev)e.r++}}
+  for(const h of fresh){if((Number(h.total)||0)<5||failed(h))continue;const rev=!!h.review||h.stage==='SMART';if(rev&&e.r>=REVIEW_PAID)continue;let g=LESSON_SP;if(h.perfect){g+=PERFECT_SP;perfect=true}g=Math.min(g,DAILY_SP_CAP-e.n-gain);if(g>0){gain+=g;if(rev)e.r++}}
   const capped=e.n+gain>=DAILY_SP_CAP;
   if(gain>0){e.n+=gain;st.currency=Math.max(0,(Number(st.currency)||0)+gain)}
   try{saveState()}catch(_){}try{updateUI()}catch(_){}
+  if(fresh.every(failed)){earnChip(0,false,false,true);return}
   if(gain>0||fresh.some(h=>(Number(h.total)||0)>=5))earnChip(gain,perfect,capped&&gain===0);
  }
- function earnChip(n,perfect,capped){
+ const HALF={tr:'Soruların yarısını bilince Pırıltı kazanırsın',en:'Get half of the questions right to earn Sparkles',de:'Ab der Hälfte richtiger Antworten gibt es Funkeln',fr:'Avec la moitié de bonnes réponses, tu gagnes des Éclats',ar:'أجب عن نصف الأسئلة لتكسب اللمعات'};
+ function earnChip(n,perfect,capped,low){
   const L=t(),host=document.getElementById('resultView')||document.getElementById('lesson');if(!host)return;
   host.querySelector('.mk-earn')?.remove();
-  const el=document.createElement('div');el.className='mk-earn'+(capped?' capped':'');el.setAttribute('role','status');if(lang()==='ar')el.dir='rtl';
-  el.innerHTML=capped?'<span>'+esc(L.earnCap)+'</span>':GEM+'<b>'+esc(L.earnL(n))+'</b><small>'+esc(perfect?L.earnPerfect:L.earnWhy)+'</small>';
+  const el=document.createElement('div');el.className='mk-earn'+(capped||low?' capped':'');el.setAttribute('role','status');if(lang()==='ar')el.dir='rtl';
+  el.innerHTML=low?'<span>'+esc(HALF[lang()]||HALF.tr)+'</span>':capped?'<span>'+esc(L.earnCap)+'</span>':GEM+'<b>'+esc(L.earnL(n))+'</b><small>'+esc(perfect?L.earnPerfect:L.earnWhy)+'</small>';
   // Under the result's numbers (in the page flow); it stays on the result screen.
   const grid=host.querySelector('.result-grid');if(grid)grid.after(el);else host.append(el);
  }
@@ -638,10 +647,16 @@
  const chestOf=r=>CHESTS.find(c=>c.r===r)||CHESTS[0];
  const chestImg=r=>'<img src="assets/design/market/chest-'+r+'.webp" alt="" loading="lazy" decoding="async">';
  const month=()=>today().slice(0,7);
- function dayStats(){const mm=mmeta();return mm.day&&mm.day.date===today()?mm.day:(mm.day={date:today(),n:0,perfect:0,q:{}})}
+ function dayStats(){const mm=mmeta();healDays(mm);return mm.day&&usedDay(mm.day.date)?mm.day:(mm.day={date:today(),n:0,perfect:0,q:{}})}
  const lessonsDone=()=>Number(mmeta().lessonsDone)||0;
+ // Half of the answers right is a pass; below it a lesson gives no Sparkles and does not count for quests.
+ const failed=h=>{const n=Number(h.total)||0;return n>0&&Number.isFinite(Number(h.correct))&&Number(h.correct)/n<.5};
+ // Surah and Arabic lessons keep no question history: the first time each is finished counts like a lesson.
+ function sideLesson(first){if(!first)return 0;const st=app(),mm=mmeta();countLessons([{total:5,correct:5,perfect:false}]);
+  const e=mm.earn=mm.earn&&usedDay(mm.earn.date)?mm.earn:{date:today(),n:0},g=Math.max(0,Math.min(LESSON_SP,DAILY_SP_CAP-(Number(e.n)||0)));
+  if(g){e.n=(Number(e.n)||0)+g;st.currency=Math.max(0,(Number(st.currency)||0)+g)}return g}
  // Counts finished lessons (5+ questions) for quests and chest slots; called with the lessons payLessons just found.
- function countLessons(fresh){const mm=mmeta(),d=dayStats();for(const h of fresh){if((Number(h.total)||0)<5)continue;mm.lessonsDone=lessonsDone()+1;d.n++;if(h.perfect)d.perfect++}}
+ function countLessons(fresh){const mm=mmeta(),d=dayStats();for(const h of fresh){if((Number(h.total)||0)<5||failed(h))continue;mm.lessonsDone=lessonsDone()+1;d.n++;if(h.perfect)d.perfect++}}
  // A reward from quests, the calendar, levels or the Premium shelf.
  function give(rw,src){
   const st=app(),L=y(),mm=mmeta();
@@ -661,7 +676,7 @@
  const packValue=()=>chestOf('rare').price+FREEZE_PRICE+XP_PRICE*2;
  function buyPack(){
   const st=app(),L=y(),mm=mmeta(),w=weekKey();
-  if(mm.packWeek===w)return{error:L.packGot};
+  if(Number(mm.packWeek)>=w)return{error:L.packGot};
   if((Number(st.currency)||0)<PACK_PRICE)return{error:x().need};
   st.currency=Math.max(0,(Number(st.currency)||0)-PACK_PRICE);mm.packWeek=w;
   give({k:'freeze'});give({k:'xp',n:PACK_XP_MIN});
@@ -673,9 +688,9 @@
   const have=q.by==='perfect'?d.perfect:d.n;if(have<q.need)return null;
   d.q[id]=1;const msg=give(q.rw,'quest');saveAll();return msg;
  }
- function calState(){const mm=mmeta(),c=mm.cal=mm.cal&&typeof mm.cal==='object'?mm.cal:{n:0,last:''};return{n:Number(c.n)||0,ready:c.last!==today(),c}}
+ function calState(){const mm=mmeta(),c=mm.cal=mm.cal&&typeof mm.cal==='object'?mm.cal:{n:0,last:''};healDays(mm);return{n:Number(c.n)||0,ready:!usedDay(c.last),c}}
  function claimCal(){const s=calState();if(!s.ready)return null;const rw=CAL[s.n%7];s.c.n=s.n+1;s.c.last=today();const msg=give(rw,'calendar');saveAll();return msg}
- function premChestTaken(){return mmeta().premMonth===month()}
+ function premChestTaken(){return String(mmeta().premMonth||'')>=month()}
  function claimPrem(){if(!isPrem()||premChestTaken())return null;mmeta().premMonth=month();const msg=give({k:'chest',r:'epic'},'premium');saveAll();return msg}
  const slotLeft=s=>Math.max(0,(SLOT_NEED[s.r]||1)-(lessonsDone()-(Number(s.base)||0)));
  async function openSlot(i){
@@ -686,9 +701,9 @@
  async function openFreeChest(r){const res=await buyChest({...chestOf(r),free:true});if(res&&!res.error)return openChest(res);
   // The chest could not be opened (its contents did not load): its value is given in Sparkles instead of being lost.
   const st=app();st.currency=(Number(st.currency)||0)+(chestOf(r).price||0);saveAll();render();toast(y().rwSp(chestOf(r).price||0))}
- function earnToday(){const mm=mmeta();return mm.earn&&mm.earn.date===today()?Number(mm.earn.n)||0:0}
+ function earnToday(){const mm=mmeta();return mm.earn&&usedDay(mm.earn.date)?Number(mm.earn.n)||0:0}
  function offerHtml(){
-  const L=y(),got=mmeta().packWeek===weekKey();
+  const L=y(),got=Number(mmeta().packWeek)>=weekKey();
   return '<section class="mk-sec"><div class="mk-offer'+(got?' got':'')+'"><span class="mk-offer-c">'+chestImg('rare')+SHIELD+XP2+'</span><span class="mk-offer-tx"><b>'+esc(L.pack)+'</b><small>'+esc(got?L.packGot:L.packOnce+' · '+weekLeft())+'</small></span>'+
    (got?'<span class="mk-offer-ok">✓</span>':'<button type="button" class="mk-price" data-pack="1" aria-label="'+esc(L.pack+': '+L.packD+', '+PACK_PRICE)+'"><s>'+packValue()+'</s>'+GEM+'<b>'+PACK_PRICE+'</b></button>')+'</div></section>';
  }
@@ -811,5 +826,5 @@
  // bar is first drawn, so it is drawn once with all five tabs.
  try{ensure()}catch(_){}
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',install,{once:true});else install();
- window.DEEN_MARKET=Object.freeze({version:'market-7',tabs:TABS.slice(),tab:()=>tab,setTab,quests:QUESTS.map(q=>q.id),claimQuest,calendar:CAL.slice(),claimCal,calState:()=>{const c=calState();return{n:c.n,ready:c.ready}},slots:()=>(mmeta().slots||[]).map(s=>({r:s.r,left:slotLeft(s)})),openSlot,giveReward:(rw,src)=>{const m=give(rw,src);saveAll();return m},buyPack,packPrice:PACK_PRICE,claimPrem,lessonsDone,dayStats:()=>Object.assign({},dayStats()),boosts:BOOSTS.map(b=>({k:b.k,price:b.price})),buyBoost,boostLeft,showcase:()=>showcase(),payLessons,earning:{lesson:LESSON_SP,perfect:PERFECT_SP,cap:DAILY_SP_CAP},gift:Object.assign({},GIFT),roll:c=>roll(c),buyChest,openChest,isOpening:()=>!!opening,rarities:RARITY.slice(),animalRarity:Object.assign({},ANIMAL_RARITY),chests:CHESTS.map(c=>({...c,odds:c.odds.slice()})),outfitRarity,render,waiting,open:k=>{k=VIEW_ALIAS[k]||k;if(!k||typeof k!=='string')k='deals';if(TABS.includes(k)){if(isActive()&&timer)setTab(k);else{tab=k;wantTab=true}}try{navigate('marketScreen')}catch(_){}}});
+ window.DEEN_MARKET=Object.freeze({version:'market-7',tabs:TABS.slice(),tab:()=>tab,setTab,quests:QUESTS.map(q=>q.id),claimQuest,calendar:CAL.slice(),claimCal,sideLesson,calState:()=>{const c=calState();return{n:c.n,ready:c.ready}},slots:()=>(mmeta().slots||[]).map(s=>({r:s.r,left:slotLeft(s)})),openSlot,giveReward:(rw,src)=>{const m=give(rw,src);saveAll();return m},buyPack,packPrice:PACK_PRICE,claimPrem,lessonsDone,dayStats:()=>Object.assign({},dayStats()),boosts:BOOSTS.map(b=>({k:b.k,price:b.price})),buyBoost,boostLeft,showcase:()=>showcase(),payLessons,earning:{lesson:LESSON_SP,perfect:PERFECT_SP,cap:DAILY_SP_CAP},gift:Object.assign({},GIFT),roll:c=>roll(c),buyChest,openChest,isOpening:()=>!!opening,rarities:RARITY.slice(),animalRarity:Object.assign({},ANIMAL_RARITY),chests:CHESTS.map(c=>({...c,odds:c.odds.slice()})),outfitRarity,render,waiting,open:k=>{k=VIEW_ALIAS[k]||k;if(!k||typeof k!=='string')k='deals';if(TABS.includes(k)){if(isActive()&&timer)setTab(k);else{tab=k;wantTab=true}}try{navigate('marketScreen')}catch(_){}}});
 })();

@@ -103,6 +103,7 @@ html body #lesson #quizView .question-frame.v1017-match-screen #answerArea .v101
 html body #lesson #quizView .question-frame.v1017-match-screen #answerArea .v1017-card .v1017-choice-indicator{position:relative!important}
 html body #lesson #quizView .question-frame.v1017-match-screen #answerArea .v1017-card.selected:not(.matched):not(.wrong) .v1017-choice-indicator::before{content:"";position:absolute;inset:-2px;border-radius:50%;background:radial-gradient(circle,#4a3a16 0 32%,#f2cf84 36% 100%);box-shadow:0 0 12px rgba(242,207,132,.6)}
 html body #lesson #quizView .question-frame.v1017-match-screen #answerArea .v1017-card.matched:not(.wrong) .v1017-choice-indicator::before{content:"✓";position:absolute;inset:-2px;border-radius:50%;display:grid;place-items:center;background:#7fe9bb;color:#07382c;font:900 15px/1 var(--ds-font);box-shadow:0 0 12px rgba(127,233,187,.45);animation:dsTickPop calc(320ms*var(--ds-m-s)) var(--ds-spring)}
+html body #lesson #quizView .question-frame.v1017-match-screen #answerArea .v1017-card.matched[data-ds-pair]:not(.wrong) .v1017-choice-indicator::before{content:attr(data-n)}
 html body #lesson #quizView .question-frame.v1017-match-screen #answerArea .v1017-card.matched .v1017-card-label{opacity:1!important;color:#dffbee!important}
 html body #lesson #quizView .question-frame.v1017-match-screen #answerArea .v1017-card.matched{opacity:1!important}
 /* room for the glow at the sides, and the progress bar ends before the energy chip */

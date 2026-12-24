@@ -1294,3 +1294,4 @@ html:lang(ur){
     check:()=>({
       locked:document.documentElement.dataset.deenTypographyLocked==='1',
       font:getComputedStyle(document.body).fontFamily,
+      typography:!!document.getElementById('deen-v1089-multilingual-typography-css'),

@@ -291,7 +291,7 @@
     if(!qs.length){
       sheet('Doğrulanmış medya gerekiyor','<p>Bu mini ders yalnızca doğrulanmış DiyanetTV medya sistemiyle çalışır.</p><p>Medya hazır değilken soru oturumu başlamaz, enerji harcanmaz ve yapay/TTS Arapça telaffuz kullanılmaz.</p>'+list('Öğrenme yoluna dön',"closeSheet();navigate('learnScreen')",'←'));return;
     }
-    if(!state.premium&&state.energy<d.energy){if(window.DEEN_V624)DEEN_V624.pendingStage=id;showEnergy();return}
+    if(!state.premium&&state.energy<d.energy){if(window.DEEN_V624)DEEN_V624.pendingStage=id;window.__v624EnergyIntent={title:d.title||'',cost:d.energy,at:Date.now()};showEnergy();return}
     if(!state.premium)state.energy-=d.energy;
     // Show exactly the questions that are recorded as seen. A second, separate selection can differ from the first (the ranking
     // has a random part); the player then met the recorded ones never and the shown ones again in later lessons.

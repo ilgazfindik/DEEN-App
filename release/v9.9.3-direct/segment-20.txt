@@ -1,3 +1,20 @@
+    if(e?.type==='unit_complete'||e?.type==='section_complete')setTimeout(()=>{const d=document.querySelector('dialog.v623-ceremony[open]');if(!d)return;d.classList.add('v670-grand');const k=d.querySelector('.v623-kicker');if(k)k.dataset.v670Tier=e.type==='section_complete'?'USTALIK SANDIĞI':'BÜYÜK SANDIK';const note=d.querySelector('.v623-stage-note');if(note&&!/SIRADAKİ HEDEF/i.test(note.textContent||'')){const html=note.innerHTML.replace(/<b>Sıradaki adım:<\/b>/i,'<b>SIRADAKİ HEDEF:</b>');note.innerHTML=html}},0);
+  });
+  document.addEventListener('deen:profile-rendered',()=>{try{const f=document.querySelector('#profileScreenBody .v5-footer-note');if(f)f.innerHTML='DEEN 6.7.0 · Reward Presentation<br>XP ve Pırıltı yalnız öğrenme sistemini oyunlaştırır; ibadet puanlanmaz.'}catch(e){}});
+  window.DEEN_REWARD_PRESENTATION={version:VERSION,openDaily:()=>openReward('daily'),openWeekly:()=>openReward('weekly'),nextTarget:(kind='daily')=>nextTarget(kind),status:()=>({daily:safe(status().dailyChest),weekly:safe(status().weeklyChest),lastReveal:state.rewardPresentationMeta?.lastReveal||null})};
+  window.DEEN_REWARD_PRESENTATION_QA={version:VERSION,dialogState:()=>{const d=document.querySelector('dialog.v670-reward[open]');return d?{open:true,opened:d.querySelector('.v670-card')?.classList.contains('opened'),tier:d.querySelector('.v670-tier')?.textContent,title:d.querySelector('h2')?.textContent,loot:[...d.querySelectorAll('.v670-loot-item')].map(x=>x.textContent.trim()),next:d.querySelector('.v670-next b')?.textContent}: {open:false}},grandState:()=>{const d=document.querySelector('dialog.v623-ceremony[open]');return d?{open:true,unified:d.classList.contains('v670-grand'),tier:d.querySelector('.v623-kicker')?.dataset?.v670Tier||null,metric:d.querySelector('.v623-metric strong')?.textContent}: {open:false}}};
+  try{saveState()}catch(e){}
+})();
+</script>
+
+
+<style id="deen-v680-next-best-action-css">
+/* DEEN v6.8.0 — Session Start / End + Next-Best-Action Loop */
+.v680-nba{padding:19px 18px 17px!important;border-color:#4f7678!important;background:
+ radial-gradient(circle at 88% 7%,rgba(238,210,143,.13),transparent 27%),
+ linear-gradient(145deg,rgba(12,55,61,.99),rgba(7,31,40,.99))!important}
+.v680-nba .v680-top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.v680-nba .v680-kicker{font-size:8px;letter-spacing:1.3px;font-weight:950;color:#a8e8da}
 .v680-nba .v680-badge{flex:0 0 auto;min-width:62px;min-height:32px;padding:0 10px;border-radius:999px;border:1px solid rgba(238,210,143,.27);background:rgba(67,52,26,.48);display:grid;place-items:center;color:#f1dda8;font-size:9px;font-weight:950;letter-spacing:.65px}
 .v680-nba h1{font-size:27px!important;line-height:1.08!important;margin:9px 0 7px!important;letter-spacing:-.45px!important}
 .v680-nba>p{font-size:12px!important;line-height:1.48!important;color:#c5d8d8!important;margin:0 0 11px!important}
@@ -267,18 +284,3 @@ function renderHome(){
    if(state.releaseCandidateMeta&&typeof state.releaseCandidateMeta==='object'){state.releaseCandidateMeta.featureFreeze=false;state.releaseCandidateMeta.version=VERSION;}
    if(state.productPolicy&&typeof state.productPolicy==='object')state.productPolicy.version=VERSION;
  }
- function modeFor(q){
-   if(!q)return'fallback';
-   if(q.activity_type==='matching'&&Array.isArray(q.pairs))return'native_matching';
-   if(q.activity_type==='build_sequence'&&Array.isArray(q.items))return'word_builder';
-   if(q.activity_type==='error_spotting'&&Array.isArray(q.options_tr))return'bug_hunt';
-   if(q.activity_type==='scenario'&&Array.isArray(q.options_tr))return'branch_scenario';
-   if((q.activity_type==='listening_select'||q.activity_type==='listening_meaning')&&q.asset_requirement)return'listen_pick';
-   if(q.activity_type==='fill_blank'&&Array.isArray(q.options_tr))return'native_fill';
-   if(q.activity_type==='next_word')return'word_choice';
-   if((q.activity_type==='speed_review'||(session?.review&&q.activity_type==='true_false'))&&Array.isArray(q.options_tr)&&q.options_tr.length===2)return'rapid_recall';
-   if(q.activity_type==='true_false'&&Array.isArray(q.options_tr)&&q.options_tr.length===2)return'binary';
-   if(Array.isArray(q.options_tr))return'choice_cards';
-   return q.activity_type==='progressive_recall'?'typed_recall':'fallback';
- }
- function setMode(mode,q){const f=document.querySelector('.question-frame');if(f)f.dataset.v710Mode=mode;const meta=document.getElementById('qMeta'),type=document.getElementById('qType');const labels={drag_match:['SÜRÜKLE & EŞLEŞTİR','Bir kavramı açıklamasının üzerine sürükle. Dokunarak eşleştirme de çalışır.'],word_builder:['KELİME BLOKLARI','Parçaları doğru sıraya kur. İstersen dokun, istersen sürükle.'],bug_hunt:['HATA AVI','Şüpheli ifadeyi incele ve hatayı açıklayan ipucuna dokun.'],branch_scenario:['KARAR ANI','Durumu oku, bir yol seç ve kararını kilitle.'],listen_pick:['DİNLE & SEÇ','Yalnız doğrulanmış kaydı dinleyip doğru kartı seç.'],word_choice:['KELİME SEÇ','Eksik parçayı kelime bankasından tamamla.'],rapid_recall:['HIZLI HATIRLAMA','Daha önce gördüğün bilgiyi hızlıca çağır. Süre dolsa da cevaplayabilirsin.'],binary:['HIZLI KONTROL','İki seçenekten birini seç.'],choice_cards:['CEVAP KARTLARI','Harf ezberleme yok; doğrudan anlamı olan kartı seç.'],typed_recall:['AKTİF HATIRLAMA','Cevabı seçenek görmeden kendin üret.']};if(labels[mode]){if(meta)meta.textContent=labels[mode][0];if(type)type.textContent=labels[mode][1]}

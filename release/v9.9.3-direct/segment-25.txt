@@ -1,3 +1,21 @@
+  if(!src){play.disabled=true;state.classList.add('error');state.querySelector('b').textContent='SES KAYDI BAĞLI DEĞİL';sub.textContent='Bu soru yayınlanmadan önce onaylı bir ses dosyası bağlanmalı.'}
+  else{
+   audio=new Audio();audio.preload='metadata';audio.src=src;
+   audio.addEventListener('playing',()=>{setPlaying(true);plays++;clearTimeout(unlockTimer);unlockTimer=setTimeout(unlock,550);try{document.dispatchEvent(new CustomEvent('deen:listen:play',{detail:{version:VERSION,id:q.id||'',plays}}))}catch(_){}});
+   audio.addEventListener('pause',()=>setPlaying(false));audio.addEventListener('ended',()=>{setPlaying(false);unlock()});
+   audio.addEventListener('error',()=>{setPlaying(false);play.disabled=true;state.classList.add('error');state.querySelector('b').textContent='SES YÜKLENEMEDİ';sub.textContent='Ses kaynağını kontrol et.'});
+   play.onclick=async()=>{if(!audio)return;if(!audio.paused){audio.pause();return}try{await audio.play()}catch(err){state.classList.add('error');state.querySelector('b').textContent='OYNATMA BAŞLATILAMADI';console.error('DEEN listen audio',err)}};
+  }
+  q.options_tr.forEach((opt,idx)=>{
+   const b=document.createElement('button');b.type='button';b.className='option v860-choice';b.disabled=!heard;
+   const num=document.createElement('span');num.className='v860-choice-num';num.textContent=String(idx+1);
+   const label=document.createElement('span');label.className='option-label';label.textContent=String(opt);
+   const arrow=document.createElement('span');arrow.className='v860-choice-arrow';arrow.textContent='›';b.append(num,label,arrow);list.append(b);
+   b.onclick=e=>{
+    e.preventDefault();e.stopPropagation();if(!heard||locked||document.getElementById('feedback')?.classList.contains('show'))return;locked=true;answers++;stopAudio();
+    const value=String(opt),correct=norm(value)===norm(q.correct_answer);if(correct)correctAnswers++;haptic(correct);
+    try{submitAnswer(value,b)}catch(err){locked=false;console.error('DEEN listen submit',err);return}
+    list.classList.add('resolved');const ft=document.getElementById('feedbackTitle');
     if(correct){if(ft)ft.textContent='✓ DOĞRU DUYDUN';advanceTimer=setTimeout(()=>{const btn=document.getElementById('continueBtn');if(btn&&!btn.disabled&&document.getElementById('feedback')?.classList.contains('show')){autoAdvanced++;btn.click()}},1100)}
     else if(ft)ft.textContent='Bir kez daha dinleyelim';
     try{document.dispatchEvent(new CustomEvent('deen:listen:answered',{detail:{version:VERSION,id:q.id||'',correct,choice:value,plays}}))}catch(_){}
@@ -465,32 +483,3 @@
    ],
    explanation_tr:'Bu eşleştirme, bölüm boyunca tekrar edilen Kur’an, peygamber, ibadet ve ahlak kavramlarını birlikte hatırlatır.',
    source_reference:'DEEN U01 mevcut kavram çerçevesi',source_evidence_note:'U01-S06-007, U01-S06-009, U01-S06-011 ve önceki U01 aşamalarındaki mevcut kavram açıklamalarını eşleştirme biçiminde toplar.',source_urls:[],
-   terminology_note:'Yalnızca mevcut kavram rollerini tekrar eder; yeni dinî ayrıntı eklemez.'
-  },
-  {
-   id:'DEEN-U01-S06-016',stage_id:TARGET,unit_id:'U01',type:'odd_one_out',question_type:'odd_one_out',activity_type:'odd_one_out',difficulty:2,
-   topic:'Müslüman kimliği ve rehberlik',concept_id:'u01-s06-guidance-basics',
-   question_tr:'Üç ifade bu ünitedeki bilgilerle uyumlu. Hangisi uyumlu değildir?',
-   options_tr:[
-    'Kur’an Müslümanlar için rehberdir.',
-    'Peygamberin hayatı davranışlar için örnek olabilir.',
-    'Müslüman olmak belirli bir soydan gelmeyi gerektirir.',
-    'İslam günlük hayatla da ilişki kurar.'
-   ],
-   correct_answer:'Müslüman olmak belirli bir soydan gelmeyi gerektirir.',
-   explanation_tr:'Bu ünitede Müslüman kimliğinin belirli bir soy veya millete bağlı olmadığı özellikle vurgulanıyor.',
-   source_reference:'DEEN U01-S06 mevcut içerik',source_evidence_note:'U01-S06-002, U01-S06-005, U01-S06-007 ve U01-S06-009 içindeki mevcut bilgileri hata avı formatında karşılaştırır.',source_urls:[],
-   terminology_note:'Yeni hüküm eklemez; mevcut bölüm ifadelerinden doğru-yanlış ayrımı yaptırır.'
-  },
-  {
-   id:'DEEN-U01-S06-017',stage_id:TARGET,unit_id:'U01',type:'multiple_choice',question_type:'multiple_choice',activity_type:'multiple_choice',difficulty:2,
-   topic:'Kur’an ve günlük rehberlik',concept_id:'u01-s06-guidance-basics',
-   question_tr:'“Kur’an yalnızca geçmiş olayları anlatan bir tarih kitabıdır.” ifadesindeki eksikliği en iyi hangi seçenek açıklar?',
-   options_tr:[
-    'Kur’an aynı zamanda inanç ve yaşam konusunda rehberlik eder.',
-    'Kur’an sadece belirli bir millete hitap eder.',
-    'Kur’an yalnızca ezberlenmek için vardır.',
-    'Kur’an günlük davranışlarla hiçbir bağ kurmaz.'
-   ],
-   correct_answer:'Kur’an aynı zamanda inanç ve yaşam konusunda rehberlik eder.',
-   explanation_tr:'Bölümde Kur’an yalnızca geçmişe ait bilgi olarak değil, Müslümanlar için rehber olarak ele alınıyor.',

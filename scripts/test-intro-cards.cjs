@@ -12,12 +12,12 @@ const server=http.createServer((q,r)=>{let p=path.join(root,decodeURIComponent(q
  const ids=await page.evaluate(()=>[DEEN_INTRO_CARDS.stages,DEEN_FIVE_STAGE.all().map(d=>d.id)]);assert.ok(ids[0].every(x=>ids[1].includes(x)),'every introduction belongs to a real stage');
  for(let u=1;u<=30;u++)assert.ok(ids[0].includes('U'+String(u).padStart(2,'0')+'-M01'),'unit '+u+' starts with facts');
  await page.evaluate(()=>startMacroStage('U01-M01'));await page.waitForSelector('.ds-intro');await page.waitForTimeout(700);
- assert.equal(await page.locator('.ds-intro li').count(),3);
+ const cards=await page.locator('.ds-intro li').count();assert.ok(cards>=3&&cards<=4);const told=await page.locator('.ds-intro li').first().textContent();
  const box=await page.locator('.ds-intro-go').boundingBox();assert.ok(box&&box.y+box.height<=640,'the button is reachable on a small phone');
  await page.locator('.ds-intro-go').click();await page.waitForSelector('.ds-intro',{state:'detached'});
  await page.evaluate(()=>{session.correct=session.questions.length;session.index=session.questions.length-1;showResult()});await page.waitForSelector('#dsResultHome',{timeout:5000});
  await page.waitForTimeout(1500);await page.locator('#dsResultHome').click();await page.waitForFunction(()=>!session,null,{timeout:5000});
  await page.evaluate(()=>document.querySelectorAll('dialog[open]').forEach(d=>d.close()));
- await page.evaluate(()=>startMacroStage('U01-M01'));await page.waitForTimeout(500);assert.equal(await page.locator('.ds-intro').count(),0,'shown once');
+ await page.evaluate(()=>startMacroStage('U01-M01'));await page.waitForTimeout(500);assert.ok(!(await page.locator('.ds-intro li p').allTextContents()).some(x=>told.endsWith(x)),'the stage facts are shown once; later lessons only tell what they ask anew');
  assert.deepEqual(errors,[]);await browser.close();server.close();console.log('PASS: introduction cards ('+ids[0].length+' stages) and the way home from the result');
 })().catch(e=>{console.error(e);process.exit(1)});
