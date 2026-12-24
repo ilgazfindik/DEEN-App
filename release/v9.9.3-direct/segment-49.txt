@@ -1,6 +1,3 @@
-        step('3','Anlamını öğren','Doğrulanmış meal ve kısa bağlam notuyla anlamı kur.')+
-        step('4','Hatırla','Kelimeler ve parçalar aşamalı olarak gizlenir.')+
-        step('5','Ezberden tamamla','Başlangıç ipucundan sonra devamını zihninden getir.')+
       '</div>'+
       '<div class="deen-quran-pending">İçerik paketi henüz doğrulama aşamasında. Öğrenme motoru hazır; ayet/meal/ses bağlandığında bu adımlar aktif olacak.</div>'
     );
@@ -1195,3 +1192,10 @@
             '<div class="deen-quran-surah-foot">'+
               '<span>'+esc(when(item.lastStudiedAt))+'</span>'+
               '<em>'+(item.status==='not_started'?'Başla':'Ayet '+item.currentAyah+' →')+'</em>'+
+            '</div>'+
+          '</button>'
+        ).join('')+
+      '</div>'+
+      '<div class="deen-quran-library-note">Arapça metin, meal ve ses kaynakları ayrı izlenir; uzman release onayı admin doğrulama hattında yönetilir.</div>'
+    );
+    document.documentElement.dataset.deenQuranLibrary='v10919';

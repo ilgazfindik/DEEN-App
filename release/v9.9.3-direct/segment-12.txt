@@ -1,3 +1,17 @@
+ function cleanup(scope,fn){bucket(scope).cleanups.add(fn);return fn}
+ function end(scope){const b=scopes.get(scope);if(!b)return;for(const id of b.timers)clearTimeout(id);for(const id of b.frames)cancelAnimationFrame(id);for(const fn of [...b.cleanups])fn();scopes.delete(scope)}
+ function endAll(){for(const scope of [...scopes.keys()])end(scope)}
+ function classes(el,names,scope,ms){if(!el||motionOff())return;const list=names.split(' ');el.classList.remove(...list);el.classList.add(...list);const clear=cleanup(scope,()=>el.classList.remove(...list));later(scope,clear,ms)}
+ function counter(el,to,format=n=>String(n),scope='result',duration=620,from=0){
+  if(!el)return;const old=counts.get(el);if(old)old.cancel();let cancelled=false;const write=n=>{if(el.nodeType===3)el.nodeValue=format(n);else el.textContent=format(n)};
+  const cancel=()=>{cancelled=true;write(to);counts.delete(el)};counts.set(el,{cancel});cleanup(scope,cancel);
+  if(motionOff()||from===to){cancel();return}write(from);let start=null;
+  const tick=now=>{if(cancelled)return;if(start===null)start=now;const p=Math.min(1,(now-start)/duration),e=1-Math.pow(1-p,3);write(Math.round(from+(to-from)*e));if(p<1)frame(scope,tick);else{counts.delete(el);cancelled=true}};frame(scope,tick);
+ }
+ function numberText(el,scope){if(!el)return;const text=el.firstChild;if(!text||text.nodeType!==3)return;const str=text.nodeValue,match=str.match(/^(\s*[+%]?)(\d+)(.*)$/);if(match)counter(text,Number(match[2]),n=>match[1]+n+match[3],scope)}
+ function particles(host,count,scope,tone='teal',duration=380){
+  if(motionOff()||!host)return null;count=Math.min(count,scope==='question'?5:scope==='result'?8:15);
+  const wrap=document.createElement('span');wrap.className='gf-particles gf-'+tone;wrap.setAttribute('aria-hidden','true');
   for(let i=0;i<count;i++){const p=document.createElement('i');p.className='gf-particle';const angle=(i/count)*Math.PI*2;p.style.setProperty('--gx',Math.cos(angle)*26+'px');p.style.setProperty('--gy',Math.sin(angle)*24+'px');p.style.setProperty('--gr',i*37+'deg');p.style.setProperty('--gd',duration+'ms');wrap.append(p)}host.append(wrap);live+=count;totalCreated+=count;let removed=false;
   const remove=cleanup(scope,()=>{if(removed)return;removed=true;wrap.remove();live-=count});later(scope,remove,duration+40);return wrap;
  }
@@ -574,38 +588,3 @@ window.DEEN_GAMEPLAY_FEEL_VERSION='5.2.0';
       if(clean.length<=target)return clean;
       const ctx={
         out:[],used:new Set(),recent:new Set(state.lastReviewIds||[]),
-        typeCounts:{},conceptCounts:{},variantCounts:{},
-        profile:{support:false,stretch:false,challenge:false},reviewMode:true
-      };
-      const slots=[
-        {priority:true,role:'due'},
-        {priority:true,cog:['recall','application'],role:'mistake'},
-        {types:['matching','fill_blank','missing_item','progressive_recall','build_sequence'],role:'retrieve'},
-        {cog:['application'],types:['scenario','error_spotting','multiple_choice'],role:'apply'},
-        {priority:true,role:'weak'},
-        {cog:['recall','application'],role:'mixed'},
-        {diff:['medium','hard','easy'],priority:true,role:'finish'}
-      ].slice(0,target);
-      for(const slot of slots){
-        const q=this.pick(clean,slot,ctx);
-        if(!q)continue;
-        ctx.out.push(q);ctx.used.add(q.id);
-        ctx.typeCounts[q.activity_type]=(ctx.typeCounts[q.activity_type]||0)+1;
-        ctx.conceptCounts[q.concept_id]=(ctx.conceptCounts[q.concept_id]||0)+1;
-        if(q.variant_group_id)ctx.variantCounts[q.variant_group_id]=(ctx.variantCounts[q.variant_group_id]||0)+1;
-      }
-      while(ctx.out.length<target){
-        const q=this.pick(clean,{priority:true},ctx);
-        if(!q)break;
-        ctx.out.push(q);ctx.used.add(q.id);
-        ctx.typeCounts[q.activity_type]=(ctx.typeCounts[q.activity_type]||0)+1;
-        ctx.conceptCounts[q.concept_id]=(ctx.conceptCounts[q.concept_id]||0)+1;
-      }
-      return this.repairSequence(ctx.out,clean,target,{challenge:false,support:false,stretch:false});
-    }
-  };
-
-  window.DEEN_LESSON_COMPOSER=V530;
-
-  // Replace only the lesson composition strategy. Finals remain untouched.
-  chooseQuestions=function(stageId){

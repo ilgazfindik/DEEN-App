@@ -53,7 +53,7 @@
   if(!free){if((Number(st.currency)||0)<COST)return false;st.currency-=COST}
   const yest=shift(key(),-1);
   for(let d=shift(info.last,1);dn(d)<=dn(yest);d=shift(d,1))if(!m.freezeDates.includes(d))m.freezeDates.push(d);
-  m.freezeDates=m.freezeDates.slice(-30);
+  m.freezeDates=m.freezeDates.slice(-30);try{localStorage.setItem('ds-freeze-seen',yest)}catch(_){} // bought back, not saved by a freeze
   m.currentStreak=info.value;m.lastStudyDate=yest;st.streak=info.value;
   if(free)ls.set(FREE,key());
   ls.set(GUARD,JSON.stringify({v:info.value,last:yest}));
@@ -127,6 +127,7 @@
    const xp=award(first?FIRST:AGAIN);
    try{study()}catch(_){}
    try{daily().lessons=(Number(daily().lessons)||0)+1}catch(_){}
+   try{window.DEEN_MARKET?.sideLesson?.(first)}catch(_){}
    try{saveState()}catch(_){}try{updateUI()}catch(_){}
    try{toast(LANGS[lang()](xp))}catch(_){}
    return xp;

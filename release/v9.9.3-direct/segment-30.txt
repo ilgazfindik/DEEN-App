@@ -1,3 +1,9 @@
+  function normalize(){
+   const data=store();let changed=false;
+   for(const [stageId,entry] of Object.entries(data)){
+    if(!TARGETS.includes(stageId)||!entry||typeof entry!=='object'){delete data[stageId];changed=true;continue}
+    const learnedAt=Number(entry.learnedAt)||Date.now();entry.learnedAt=learnedAt;entry.stageId=stageId;entry.checkpoints=entry.checkpoints&&typeof entry.checkpoints==='object'?entry.checkpoints:{};
+    for(const key of Object.keys(CHECKPOINTS)){
      const base=checkpointTemplate(key,learnedAt),current=entry.checkpoints[key];
      entry.checkpoints[key]={...base,...(current&&typeof current==='object'?current:{})};
      entry.checkpoints[key].dueAt=base.dueAt;entry.checkpoints[key].total=base.total;
@@ -420,5 +426,3 @@
   const issues=[];if(qs.length!==84)issues.push('u01_count:'+qs.length);if(!ensure()?.settings)issues.push('settings');if(typeof speak!=='function')issues.push('speak');
   lastAudit={version:VERSION,build:BUILD,pass:issues.length===0,totalU01:qs.length,narratable:narratable.length,mediaProtected:media.length,issues,speechApi:supported(),profile:profile(),settings:{...ensure().settings,narrationRate:ensure().settings.narrationRate},buttons:{question:questionButtons,feedback:feedbackButtons},events:{speaks,stops},lastVoice,lastError,at:Date.now()};return JSON.parse(JSON.stringify(lastAudit))
  }
- ensure();try{saveState()}catch(_){}setTimeout(()=>{try{refresh();lastAudit=audit()}catch(e){lastError=String(e?.message||e)}},160);
- window.DEEN_NARRATION={version:VERSION,build:BUILD,supported,questionText,feedbackText,speakQuestion:()=>speak(questionText(),{kind:'question'}),speakFeedback:()=>speak(feedbackText(),{kind:'feedback'}),stop,setSetting,setRate,refresh,audit,check:()=>lastAudit||audit()};

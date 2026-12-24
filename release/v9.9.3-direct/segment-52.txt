@@ -1,3 +1,25 @@
+  border:1px solid rgba(103,209,181,.2);border-radius:999px;background:#103239;color:#8ddbc5;
+  font:850 8px/1 var(--deen-font-ui,Inter,system-ui,sans-serif)
+}
+.deen-srs-card{
+  padding:16px;border:1px solid rgba(87,146,147,.21);border-radius:19px;
+  background:linear-gradient(180deg,#0d3037,#09262e)
+}
+.deen-srs-kicker{
+  color:#84c8b7;font:850 8px/1.2 var(--deen-font-ui,Inter,system-ui,sans-serif);letter-spacing:.55px
+}
+.deen-srs-card h2{margin:7px 0 5px;color:#effaf7;font:900 19px/1.2 var(--deen-font-ui,Inter,system-ui,sans-serif)}
+.deen-srs-card p{margin:0;color:#809d9a;font:650 9.5px/1.5 var(--deen-font-ui,Inter,system-ui,sans-serif)}
+.deen-srs-prompt{
+  margin-top:14px;padding:20px 12px;border:1px dashed rgba(105,191,172,.2);border-radius:15px;
+  background:#071f27;text-align:center
+}
+.deen-srs-prompt strong{display:block;color:#deefeb;font-size:12px}
+.deen-srs-prompt span{display:block;margin-top:7px;color:#64817f;font-size:8.5px;line-height:1.45}
+.deen-srs-arabic{
+  margin-top:14px;padding:17px 11px;border:1px solid rgba(108,198,177,.15);border-radius:15px;
+  background:#071f27;color:#fff;text-align:center;direction:rtl;
+  font-family:"Noto Naskh Arabic","Amiri","Scheherazade New",serif;font-size:28px;line-height:1.8
 }
 .deen-srs-meta{
   display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:11px
@@ -499,11 +521,11 @@
       options:['Doğurmadı ve doğurulmadı','Geldi ve gitti','Uyudu ve uyandı','Yürüdü ve durdu']
     },
     'ikhlas:4':{
-      text:'Bu ayetin mealinde Allah’a hiçbir küfüv olmadığı ifade edilir.',
+      text:'Bu ayetin mealinde Allah’a hiçbir denk olmadığı ifade edilir.',
       source:{provider:'Vikikaynak',edition:'Muhammed Hamdi Yazır, 1938',reference:'İhlâs 4. ayet',url:"https://tr.wikisource.org/wiki/Kur%27an/%C4%B0hl%C3%A2s_Suresi"},
       question:'Bu ayetin mealinde hangi fikir ifade ediliyor?',
-      correct:'Ona hiçbir küfüv olmadığı',
-      options:['Ona hiçbir küfüv olmadığı','Bir günün uzunluğu','Bir yolun yönü','Bir mevsimin gelişi']
+      correct:'Ona hiçbir denk olmadığı',
+      options:['Ona hiçbir denk olmadığı','Bir günün uzunluğu','Bir yolun yönü','Bir mevsimin gelişi']
     }
   };
 
@@ -1019,15 +1041,3 @@
     wrapped.__deenWbwWrapped=true;
     DEEN_QURAN.dashboardRender=wrapped;
     DEEN_QURAN.render=wrapped;
-    window.leagueView=wrapped;
-    try{leagueView=wrapped}catch(_){}
-  }
-  document.addEventListener('deen:navigated',()=>{
-    if(document.querySelector('.screen.active')?.id==='leagueScreen')setTimeout(injectDashboard,0);
-  });
-  if(document.querySelector('.screen.active')?.id==='leagueScreen')setTimeout(injectDashboard,0);
-})();
-</script>
-
-
-<style id="deen-v10928-quran-goals-progress-css">

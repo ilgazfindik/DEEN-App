@@ -116,6 +116,17 @@
     const indicator=card.querySelector('.v1017-choice-indicator');
     if(indicator)indicator.textContent='✓';
   }
+  // Both cards of a pair carry the same number, so which belongs to which stays visible; when all are found the right column
+  // moves so that every pair sits side by side.
+  function markPairs(){
+    const left=[...document.querySelectorAll('#lesson .v1017-left .v1017-card')],right=[...document.querySelectorAll('#lesson .v1017-right .v1017-card')];
+    left.forEach((l,i)=>{if(!l.classList.contains('matched'))return;const want=norm(expectedRight(descriptor(l)));const r=right.find(c=>c.classList.contains('matched')&&norm(descriptor(c)?.text)===want&&(!c.dataset.dsPair||c.dataset.dsPair===String(i+1)));
+      l.dataset.dsPair=String(i+1);if(r)r.dataset.dsPair=String(i+1);
+      for(const c of [l,r])c?.querySelector('.v1017-choice-indicator')?.setAttribute('data-n',String(i+1))});
+    if(!left.length||left.some(l=>!l.classList.contains('matched')))return;
+    const from=new Map(right.map(r=>[r,r.getBoundingClientRect().top]));right.forEach(r=>{if(r.dataset.dsPair)r.style.setProperty('order',r.dataset.dsPair,'important')});
+    try{if(!matchMedia('(prefers-reduced-motion: reduce)').matches)right.forEach(r=>{const dy=from.get(r)-r.getBoundingClientRect().top;if(dy)r.animate([{translate:'0 '+dy+'px'},{translate:'0 0'}],{duration:320,easing:'cubic-bezier(.3,1.2,.5,1)'})})}catch(_){}
+  }
 
   function setIndicatorNeutral(card){
     if(!card||card.classList.contains('matched'))return;
@@ -161,6 +172,7 @@
       const selected=findCard(s.selected);
       if(selected&&!selected.disabled)selected.classList.add('selected');
     }
+    markPairs();
 
     updateFooter(s);
     document.documentElement.dataset.deenMatchingInteraction='dom-state-v1057';
@@ -225,6 +237,7 @@
 
     paintMatched(leftCard);
     paintMatched(rightCard);
+    markPairs();
     updateFooter(s);
     document.documentElement.dataset.deenMatchingLast='correct';
 

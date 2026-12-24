@@ -117,6 +117,16 @@
     if(!rows.length)return{score:0,units:0,weak:0,due:0};
     return{score:Math.round(rows.reduce((a,b)=>a+b.score,0)/rows.length),units:rows.length,weak:rows.reduce((a,b)=>a+b.weak,0),due:rows.reduce((a,b)=>a+b.due,0)};
   }
+  // Every new question falls due the next day, so a daily learner's list grew without end (180 after a month). Once a day the
+  // list is balanced: the fifteen that need it most stay due, the others are spread over the following days.
+  const DUE_MAX=15;
+  function balance640(){
+    const today=day();if(!state?.reviewSchedule||state.adaptiveReviewMeta?.balanced===today)return;
+    ensureAdaptive();state.adaptiveReviewMeta.balanced=today;const now=now640();
+    const rows=Object.entries(state.reviewSchedule).filter(([,r])=>Number(r?.nextReview)>0&&Number(r.nextReview)<=now);if(rows.length<=DUE_MAX)return;
+    const wrong=new Set(state.mistakes||[]),need=([id,r])=>(wrong.has(id)?100:0)+((r.recent||[]).slice(-3).some(v=>!v)?50:0)+Math.max(0,10-(Number(r.stability)||0))+jitter640(id,'balance');
+    rows.map(x=>[need(x),x]).sort((a,b)=>b[0]-a[0]).slice(DUE_MAX).forEach(([,x],i)=>{x[1].nextReview=now+DAY640*(1+Math.floor(i/DUE_MAX))});
+  }
   function questionSignals(q,conceptMap){
     const r=state.reviewSchedule?.[q.id],c=conceptMap.get(qUnit(q)+'|'+(q.concept_id||'uncategorized'));
     const u=qUnit(q),fp=firstPassIds(u),now=now640(),due=!!(r&&Number(r.nextReview)>0&&Number(r.nextReview)<=now),mistake=!!state.mistakes?.includes(q.id),recentWrong=!!r?.recent?.slice?.(-3).some(v=>!v),stability=finite640(r?.stability,0,0,60),reserved=hasPedagogyHistory640(u)&&!r&&!fp.has(q.id)&&completedStages().has(q.stage_id),overdueDays=due?Math.min(14,Math.max(0,(now-Number(r.nextReview||now))/DAY640)):0;
@@ -159,6 +169,7 @@
   }
   function plan(mode='smart',unit=null,target=null){
     if(typeof mode!=='string')mode='smart';
+    try{balance640()}catch(_){}
     const size=Math.max(1,Math.min(10,Number(target)||(mode==='quick'?5:7))),concepts=conceptRows(unit),cmap=new Map(concepts.map(c=>[c.key,c]));
     let qs=QUESTIONS.filter(q=>allowed640(q)&&(!unit||qUnit(q)===unit));
     const now=now640();
@@ -176,6 +187,8 @@
     for(const x of rows){if(selected.length>=size)break;take(x)}
     // Relax only type/variant constraints if the filtered mode has too few candidates; never relax future-stage or reserved caps.
     for(const x of rows){if(selected.length>=size)break;if(ids.has(x.q.id)||x.sig.reserved&&selected.filter(z=>z.sig.reserved).length>=maxReserved)continue;const cid=x.q.concept_id||'uncategorized';if((conceptCounts[cid]||0)>=3)continue;selected.push(x);ids.add(x.q.id);conceptCounts[cid]=(conceptCounts[cid]||0)+1}
+    // Early on there are few concepts: rather a third question of one than a shorter list.
+    for(const x of rows){if(selected.length>=size)break;if(ids.has(x.q.id)||x.sig.reserved)continue;selected.push(x);ids.add(x.q.id)}
     repairTypes(selected,rows,size,maxReserved);
     const final=selected.slice(0,size),summary={mode,unit,target:size,count:final.length,due:final.filter(x=>x.sig.due).length,mistakes:final.filter(x=>x.sig.mistake).length,reserved:final.filter(x=>x.sig.reserved).length,concepts:new Set(final.map(x=>x.q.concept_id)).size,activityTypes:new Set(final.map(x=>x.q.activity_type)).size,weakConcepts:concepts.filter(c=>c.score<60).length};
     return{version:VERSION,createdAt:now640(),summary,questions:final.map(x=>({...x.q,_adaptive:{score:Number(x.score.toFixed(2)),reason:x.reason,signals:x.sig}}))};
@@ -192,7 +205,7 @@
       sheet('Tekrar listen hazır değil','<p>Bu listede henüz soru yok. Yeni bir ders tamamladığında tekrar planın oluşur.</p>'+primary('Öğrenmeye dön',"closeSheet();navigate('learnScreen')"));return;
     }
     if(window.DEEN_APP_LOCALE?.get?.()==='ar'){const translated=window.DEEN_ARABIC_PILOT?.translateBatch?.(p.questions);if(!translated)return;p.questions=translated}
-    refillEnergy();const cost=mode==='quick'?0:3;if(!state.premium&&state.energy<cost){showEnergy();return}if(!state.premium)state.energy-=cost;
+    refillEnergy();const cost=mode==='quick'?0:3;if(!state.premium&&state.energy<cost){window.__v624EnergyIntent={cost,at:Date.now()};showEnergy();return}if(!state.premium)state.energy-=cost;
     state.lastReviewIds=p.questions.map(q=>q.id);rememberPlan(p);
     const before=unit?unitMastery(unit):globalMastery();
     session={stage:{id:'SMART',title:mode==='quick'?'Hızlı Tekrar':'Adaptif Akıllı Tekrar',xp:45,energy:cost},questions:p.questions,index:0,correct:0,combo:0,bestCombo:0,review:true,adaptiveReview:true,adaptiveMode:mode,adaptiveUnit:unit,adaptivePlan:clone640(p.summary),adaptiveMasteryBefore:clone640(before),startedAt:Date.now(),v5responses:[],lessonComposer:{version:VERSION,mode:'adaptive-review'}};
@@ -271,7 +284,7 @@
   function futureLeakage(ids){
     const bad=[];for(const id of ids||[]){const q=QMAP?.get?.(id)||QUESTIONS.find(x=>x.id===id);if(!q||!allowed640(q))bad.push(id)}return bad;
   }
-  window.DEEN_ADAPTIVE={version:VERSION,stateVersion:STATE_VERSION,concepts:(u=null)=>clone640(conceptRows(u)),unit:u=>clone640(unitMastery(u)),global:()=>clone640(globalMastery()),plan:(mode='smart',u=null,target=null)=>clone640(plan(mode,u,target)),eligible:(u=null)=>QUESTIONS.filter(q=>allowed640(q)&&(!u||qUnit(q)===u)).map(q=>q.id),start:(mode='smart',u=null)=>startSmartReview(mode,u),futureLeakage};
+  window.DEEN_ADAPTIVE={balance:balance640,version:VERSION,stateVersion:STATE_VERSION,concepts:(u=null)=>clone640(conceptRows(u)),unit:u=>clone640(unitMastery(u)),global:()=>clone640(globalMastery()),plan:(mode='smart',u=null,target=null)=>clone640(plan(mode,u,target)),eligible:(u=null)=>QUESTIONS.filter(q=>allowed640(q)&&(!u||qUnit(q)===u)).map(q=>q.id),start:(mode='smart',u=null)=>startSmartReview(mode,u),futureLeakage};
   window.DEEN_ADAPTIVE_QA={version:VERSION,conceptCount:(u=null)=>conceptRows(u).length,plan:(mode='smart',u=null,target=null)=>{const p=plan(mode,u,target);return{summary:p.summary,ids:p.questions.map(q=>q.id),types:p.questions.map(q=>q.activity_type),concepts:p.questions.map(q=>q.concept_id),reasons:p.questions.map(q=>q._adaptive.reason),reservedConcepts:p.questions.filter(q=>q._adaptive.signals.reserved).map(q=>q.concept_id),leakage:futureLeakage(p.questions.map(q=>q.id))}},unit:u=>clone640(unitMastery(u)),state:()=>clone640(state.adaptiveReviewMeta),canReview:id=>{const q=QMAP?.get?.(id)||QUESTIONS.find(x=>x.id===id);return !!q&&allowed640(q)},learnedConcepts:u=>[...learnedConceptSet640(u)]};
   ensureAdaptive();saveState();setTimeout(()=>{try{updateUI()}catch(e){console.warn('V6.4.1 init',e)}},80);
 })();

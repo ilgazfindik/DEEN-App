@@ -1,3 +1,34 @@
+   pool.splice(pool.indexOf(pick),1);
+  }
+  return out.map(x=>x.q);
+ }
+ function getSession(){let s=null;try{s=session}catch(_){try{s=window.session}catch(__){}}return s}
+ function prepareSession(){
+  const s=getSession();if(!s||!Array.isArray(s.questions)||s.questions.length<2||s.index!==0||s.__v873Planned)return false;
+  const before=orch()?.analyze?.(s.questions)||null,ordered=balancedPlan(s.questions);s.questions.splice(0,s.questions.length,...ordered);
+  s.__v873Planned=true;s.__v862Planned=true;const after=orch()?.analyze?.(s.questions)||null;
+  s.questionFlow={version:VERSION,build:BUILD,before,after,types:s.questions.map(classify)};
+  lastPlan={stage:s.stage?.id||'',lessonNo:s.lessonNo||null,final:!!s.final,review:!!s.review,before,after,types:[...s.questionFlow.types],at:Date.now()};plans++;
+  try{document.documentElement.dataset.deenQuestionFlow='balanced';document.dispatchEvent(new CustomEvent('deen:flow:balanced',{detail:{version:VERSION,...lastPlan}}))}catch(_){}
+  return true;
+ }
+ let lifecycleInstalled=false;
+ function onQuestionRendering(){
+  // v8.9.0 is the newer session planner. Keep v8.7.3 as a fallback/public planner only.
+  if(typeof window.DEEN_TODDLER_DOPAMINE_ENGINE?.prepareSession==='function')return false;
+  return prepareSession();
+ }
+ function install(){
+  const o=orch();if(!o)return false;o.plan=balancedPlan;
+  if(!lifecycleInstalled){
+   document.addEventListener('deen:question-rendering',onQuestionRendering);
+   lifecycleInstalled=true;
+  }
+  document.documentElement.dataset.deenFlowBalance='ready';return true;
+ }
+ function audit(){
+  let qs=[];try{if(Array.isArray(QUESTIONS))qs=QUESTIONS}catch(_){}if(!qs.length&&Array.isArray(window.QUESTIONS))qs=window.QUESTIONS;
+  const stages=['U01-S01','U01-S02','U01-S03','U01-S04','U01-S05','U01-S06','U01-S07'];
   const result=stages.map(id=>{const pool=qs.filter(q=>String(q?.stage_id||q?.stageId||'')===id),ordered=balancedPlan(pool),a=orch()?.analyze?.(ordered)||null;return{id,count:pool.length,uniqueTypes:a?.uniqueTypes||0,immediateRepeats:a?.immediateRepeats??null,twoBackRepeats:a?.twoBackRepeats??null}});
   return{version:VERSION,build:BUILD,ready:!!qs.length,pass:result.every(x=>x.immediateRepeats===0||x.immediateRepeats===null),stages:result};
  }
@@ -680,57 +711,3 @@
   function plan(items,opts={}){
    const src=Array.isArray(items)?items.filter(Boolean):[];
    if(src.length<2)return[...src];
-
-   const pool=src.map((q,i)=>({
-    q,i,
-    type:classify(q),
-    family:getFamily(classify(q)),
-    concept:String(q?.concept_id||q?.knowledgeKey||q?.skill||'').trim(),
-    difficulty:difficulty(q),
-    isToddlerType:!!TODDLER_TYPES[classify(q)]
-   }));
-
-   const out=[];
-   const lastConceptPos=new Map();
-   const conceptTypes=new Map();
-   const typeUse={};
-   const recentTypes=[]; // Son 5 tip - tekrar önleme
-   const recentFamilies=[]; // Son 5 aile - aile tekrarı önleme
-
-   while(pool.length){
-    const pos=out.length;
-    const total=src.length;
-    const last=out.at(-1);
-    const prev=out.at(-2);
-
-    let candidates=[...pool];
-
-    // KURAL 1: ASLA aynı tip üst üste (immediate repeat prevention)
-    if(last){
-     const noImmediate=candidates.filter(x=>x.type!==last.type);
-     if(noImmediate.length)candidates=noImmediate;
-    }
-
-    // KURAL 2: 2 adım önceki tipten kaçın
-    if(prev){
-     const noTwoBack=candidates.filter(x=>x.type!==prev.type);
-     if(noTwoBack.length)candidates=noTwoBack;
-    }
-
-    // KURAL 3: Aynı aileden kaçın (eğer alternatif varsa)
-    if(last){
-     const noSameFamily=candidates.filter(x=>x.family!==last.family||x.family==='other');
-     if(noSameFamily.length)candidates=noSameFamily;
-    }
-
-    // KURAL 4: Son 5 soruda kullanılan tiplerden kaçın
-    if(recentTypes.length>=3){
-     const noRecent=candidates.filter(x=>!recentTypes.includes(x.type));
-     if(noRecent.length)candidates=noRecent;
-    }
-
-    // KURAL 5: Kavram spacing (aynı kavram en az 3 soru sonra)
-    const spacedConcept=candidates.filter(x=>{
-     if(!x.concept)return true;
-     if(!lastConceptPos.has(x.concept))return true;
-     return pos-lastConceptPos.get(x.concept)>=3;

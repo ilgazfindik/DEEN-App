@@ -26,11 +26,11 @@
       options:['Doğurmadı ve doğurulmadı','Geldi ve gitti','Uyudu ve uyandı','Yürüdü ve durdu']
     },
     'ikhlas:4':{
-      text:'Bu ayetin mealinde Allah’a hiçbir küfüv olmadığı ifade edilir.',
+      text:'Bu ayetin mealinde Allah’a hiçbir denk olmadığı ifade edilir.',
       source:{provider:'Vikikaynak',edition:'Muhammed Hamdi Yazır, 1938',reference:'İhlâs 4. ayet',url:"https://tr.wikisource.org/wiki/Kur%27an/%C4%B0hl%C3%A2s_Suresi"},
       question:'Bu ayetin mealinde hangi fikir ifade ediliyor?',
-      correct:'Ona hiçbir küfüv olmadığı',
-      options:['Ona hiçbir küfüv olmadığı','Bir günün uzunluğu','Bir yolun yönü','Bir mevsimin gelişi']
+      correct:'Ona hiçbir denk olmadığı',
+      options:['Ona hiçbir denk olmadığı','Bir günün uzunluğu','Bir yolun yönü','Bir mevsimin gelişi']
     }
   };
 

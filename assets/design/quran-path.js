@@ -133,9 +133,9 @@
   const rows=C()?.getSurah?.(sid)||[],tr=window.DEEN_QURAN_LEARNING_TRANSLATION,t=T[code],old=code==='ar'?PACK()?.muyassarOlder?.[sid]:null;
   return rows.map(r=>{
    const n=r.ayah_number,text=String(r.arabic?.text||'');
-   let meal='';try{meal=(code==='tr'||code==='en')?(tr?.get?.(r)?.text||''):old?.[n-1]?.ms||''}catch(_){}
+   let meal='',plain=false;try{const got=(code==='tr'||code==='en')?tr?.get?.(r):null;plain=!!got?.plain;meal=(code==='tr'||code==='en')?(got?.text||''):old?.[n-1]?.ms||''}catch(_){}
    meal=tidyMeal(meal,code);
-   const gr=old?.[n-1]?.msGroup,hint=meal?(code==='ar'?x().srcAr+(gr?' · '+x().grp(gr[0],gr[1]):''):t.source):'';
+   const gr=old?.[n-1]?.msGroup,hint=meal?(code==='ar'?x().srcAr+(gr?' · '+x().grp(gr[0],gr[1]):''):plain?'Kısaca anlamı · sade anlatım':t.source):'';
    const audio=r.recitation?.verification_status==='production_ready'&&r.recitation?.rights_status==='cleared'?r.recitation.audio_url:'';
    return {id:sid+':'+n,num:n,glyph:text,name:meal,hint,audio,parts:text.split(/\s+/).filter(w=>ARABIC.test(w))};
   }).filter(x=>x.glyph);
@@ -590,7 +590,7 @@
 
  // Where every text and recording comes from; shown in the language of the app.
  const SRCS={
-  tr:{link:'Kaynaklar ve teşekkürler',title:'Kaynaklar',intro:'Bu bölümdeki Kur’an metni ve mealler telifsiz kaynaklardan, olduğu gibi alınır. Hiçbiri bizim tarafımızdan değiştirilmez.',
+  tr:{link:'Kaynaklar ve teşekkürler',title:'Kaynaklar',intro:'Bu bölümdeki Kur’an metni ve mealler telifsiz kaynaklardan, olduğu gibi alınır. Fâtiha, İhlâs, Kevser, Felak ve Nâs’ta bir de Ilnura’nın yazdığı sade anlatım gösterilir; aslı ayetin altında durur.',
    rows:[['Arapça metin','Tanzil Projesi · Osmanî yazım · tanzil.net · CC BY 3.0, değiştirilmeden ve kaynağı belirtilerek'],['Arapça tefsir (Arapça arayüz)','Et-Tefsîru’l-Müyesser · Arapça · sure tanıtımı ayıklanmış, tefsir metni değiştirilmemiştir. Birkaç ayet birlikte açıklanabilir.'],['Türkçe meal','Elmalılı Hamdi Yazır, “Hak Dini Kur’an Dili” (1935-1938), aslı · kamu malı. Fâtiha, İhlâs, Kevser, Felak ve Nâs surelerinde; diğerlerine daha sonra eklenecek.'],['İngilizce meal','Marmaduke Pickthall (1930) · kamu malı'],['Yeni 12 sure — okuyuş','okuyan','Wikimedia Commons kayıtları; sure kartındaki “Sureyi dinle” düğmesi internetten çalar.'],['Diğer sureler — okuyuş','Ayet ayet kayıtlar bu uygulama için hazırlanmıştır.'],['Kontrol','Arapça metnin her ayeti bağımsız bir baskıyla (Kemenag) harf harf karşılaştırılır; her değişiklikte otomatik olarak yeniden denetlenir.']],
    note:'Hata görürsen lütfen bildir. Bu uygulama bir hocanın yerine geçmez; mealler yalnızca anlamı kavramak içindir.',close:'Kapat'},
   en:{link:'Sources and credits',title:'Sources',intro:'The Quran text and translations in this section come from free-to-use sources and are used as published. None of them is edited by us.',

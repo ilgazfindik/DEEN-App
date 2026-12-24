@@ -1,3 +1,38 @@
+        typeCounts:{},conceptCounts:{},variantCounts:{},
+        profile:{support:false,stretch:false,challenge:false},reviewMode:true
+      };
+      const slots=[
+        {priority:true,role:'due'},
+        {priority:true,cog:['recall','application'],role:'mistake'},
+        {types:['matching','fill_blank','missing_item','progressive_recall','build_sequence'],role:'retrieve'},
+        {cog:['application'],types:['scenario','error_spotting','multiple_choice'],role:'apply'},
+        {priority:true,role:'weak'},
+        {cog:['recall','application'],role:'mixed'},
+        {diff:['medium','hard','easy'],priority:true,role:'finish'}
+      ].slice(0,target);
+      for(const slot of slots){
+        const q=this.pick(clean,slot,ctx);
+        if(!q)continue;
+        ctx.out.push(q);ctx.used.add(q.id);
+        ctx.typeCounts[q.activity_type]=(ctx.typeCounts[q.activity_type]||0)+1;
+        ctx.conceptCounts[q.concept_id]=(ctx.conceptCounts[q.concept_id]||0)+1;
+        if(q.variant_group_id)ctx.variantCounts[q.variant_group_id]=(ctx.variantCounts[q.variant_group_id]||0)+1;
+      }
+      while(ctx.out.length<target){
+        const q=this.pick(clean,{priority:true},ctx);
+        if(!q)break;
+        ctx.out.push(q);ctx.used.add(q.id);
+        ctx.typeCounts[q.activity_type]=(ctx.typeCounts[q.activity_type]||0)+1;
+        ctx.conceptCounts[q.concept_id]=(ctx.conceptCounts[q.concept_id]||0)+1;
+      }
+      return this.repairSequence(ctx.out,clean,target,{challenge:false,support:false,stretch:false});
+    }
+  };
+
+  window.DEEN_LESSON_COMPOSER=V530;
+
+  // Replace only the lesson composition strategy. Finals remain untouched.
+  chooseQuestions=function(stageId){
     return V530.compose(stageId);
   };
 
@@ -921,51 +956,3 @@
     s.onboarded=!!s.onboarded;
     s.premium=!!s.premium;
     // v6.3.3 persistence migration: durable spaced-repetition state.
-    s.stateVersion=Math.max(10,Number(s.stateVersion)||0);
-    delete s.__recoveredFromBackup;
-    return s;
-  }
-
-  const V570_BASE_MIGRATE=migrate;
-  migrate=function(s,existing=true){
-    return sanitizeState(V570_BASE_MIGRATE(safeObj(s),existing));
-  };
-
-  const V570_BASE_SAVE=saveState;
-  saveState=function(){
-    // Admin full reset must not resurrect deleted progress on pagehide/beforeunload.
-    if(window.__DEEN_FULL_RESET_PENDING__===true)return false;
-    try{
-      state=sanitizeState(state);
-      const raw=JSON.stringify(state);
-      if(raw.length>MAX_BACKUP_BYTES){
-        console.warn('DEEN state is unusually large:',raw.length);
-      }
-      storageSet(LAST_GOOD_KEY,raw);
-      storageSet(PRIMARY_KEY,raw);
-      return true;
-    }catch(e){
-      console.error('DEEN save failed',e);
-      try{V570_BASE_SAVE()}catch(_){}
-      return false;
-    }
-  };
-
-  // If boot recovered a corrupt primary save from last-good, immediately heal primary storage.
-  if(state.__recoveredFromBackup){
-    delete state.__recoveredFromBackup;
-    state=migrate(state,true);
-    saveState();
-    setTimeout(()=>toast('Kayıt kurtarıldı. Son sağlam ilerleme geri yüklendi.'),50);
-  }else{
-    state=migrate(state,true);
-    saveState();
-  }
-
-  // Stronger import validation and sanitization.
-  importProgress=async function(file){
-    if(!file)return;
-    try{
-      if(Number(file.size)>MAX_BACKUP_BYTES)throw Error('Too large');
-      const text=await file.text();
-      const p=JSON.parse(text),candidate=p?.state||p;

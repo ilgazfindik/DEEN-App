@@ -1,3 +1,32 @@
+   terminology_note:'Yalnızca mevcut kavram rollerini tekrar eder; yeni dinî ayrıntı eklemez.'
+  },
+  {
+   id:'DEEN-U01-S06-016',stage_id:TARGET,unit_id:'U01',type:'odd_one_out',question_type:'odd_one_out',activity_type:'odd_one_out',difficulty:2,
+   topic:'Müslüman kimliği ve rehberlik',concept_id:'u01-s06-guidance-basics',
+   question_tr:'Üç ifade bu ünitedeki bilgilerle uyumlu. Hangisi uyumlu değildir?',
+   options_tr:[
+    'Kur’an Müslümanlar için rehberdir.',
+    'Peygamberin hayatı davranışlar için örnek olabilir.',
+    'Müslüman olmak belirli bir soydan gelmeyi gerektirir.',
+    'İslam günlük hayatla da ilişki kurar.'
+   ],
+   correct_answer:'Müslüman olmak belirli bir soydan gelmeyi gerektirir.',
+   explanation_tr:'Bu ünitede Müslüman kimliğinin belirli bir soy veya millete bağlı olmadığı özellikle vurgulanıyor.',
+   source_reference:'DEEN U01-S06 mevcut içerik',source_evidence_note:'U01-S06-002, U01-S06-005, U01-S06-007 ve U01-S06-009 içindeki mevcut bilgileri hata avı formatında karşılaştırır.',source_urls:[],
+   terminology_note:'Yeni hüküm eklemez; mevcut bölüm ifadelerinden doğru-yanlış ayrımı yaptırır.'
+  },
+  {
+   id:'DEEN-U01-S06-017',stage_id:TARGET,unit_id:'U01',type:'multiple_choice',question_type:'multiple_choice',activity_type:'multiple_choice',difficulty:2,
+   topic:'Kur’an ve günlük rehberlik',concept_id:'u01-s06-guidance-basics',
+   question_tr:'“Kur’an yalnızca geçmiş olayları anlatan bir tarih kitabıdır.” ifadesindeki eksikliği en iyi hangi seçenek açıklar?',
+   options_tr:[
+    'Kur’an aynı zamanda inanç ve yaşam konusunda rehberlik eder.',
+    'Kur’an sadece belirli bir millete hitap eder.',
+    'Kur’an yalnızca ezberlenmek için vardır.',
+    'Kur’an günlük davranışlarla hiçbir bağ kurmaz.'
+   ],
+   correct_answer:'Kur’an aynı zamanda inanç ve yaşam konusunda rehberlik eder.',
+   explanation_tr:'Bölümde Kur’an yalnızca geçmişe ait bilgi olarak değil, Müslümanlar için rehber olarak ele alınıyor.',
    source_reference:'DEEN U01-S06 mevcut içerik',source_evidence_note:'U01-S06-007 içindeki mevcut kazanımı hızlı seçim formatında yeniden ölçer.',source_urls:[],
    terminology_note:'Mevcut bölüm içeriğini yeniden ölçer; yeni dinî hüküm eklemez.'
   }
@@ -612,34 +641,3 @@
    });
    const pick=candidates[0]||pool[0];out.push(pick);typeUse[pick.type]=(typeUse[pick.type]||0)+1;
    if(pick.concept){lastConceptPos.set(pick.concept,pos);const set=conceptTypes.get(pick.concept)||new Set();set.add(pick.type);conceptTypes.set(pick.concept,set)}
-   pool.splice(pool.indexOf(pick),1);
-  }
-  return out.map(x=>x.q);
- }
- function getSession(){let s=null;try{s=session}catch(_){try{s=window.session}catch(__){}}return s}
- function prepareSession(){
-  const s=getSession();if(!s||!Array.isArray(s.questions)||s.questions.length<2||s.index!==0||s.__v873Planned)return false;
-  const before=orch()?.analyze?.(s.questions)||null,ordered=balancedPlan(s.questions);s.questions.splice(0,s.questions.length,...ordered);
-  s.__v873Planned=true;s.__v862Planned=true;const after=orch()?.analyze?.(s.questions)||null;
-  s.questionFlow={version:VERSION,build:BUILD,before,after,types:s.questions.map(classify)};
-  lastPlan={stage:s.stage?.id||'',lessonNo:s.lessonNo||null,final:!!s.final,review:!!s.review,before,after,types:[...s.questionFlow.types],at:Date.now()};plans++;
-  try{document.documentElement.dataset.deenQuestionFlow='balanced';document.dispatchEvent(new CustomEvent('deen:flow:balanced',{detail:{version:VERSION,...lastPlan}}))}catch(_){}
-  return true;
- }
- let lifecycleInstalled=false;
- function onQuestionRendering(){
-  // v8.9.0 is the newer session planner. Keep v8.7.3 as a fallback/public planner only.
-  if(typeof window.DEEN_TODDLER_DOPAMINE_ENGINE?.prepareSession==='function')return false;
-  return prepareSession();
- }
- function install(){
-  const o=orch();if(!o)return false;o.plan=balancedPlan;
-  if(!lifecycleInstalled){
-   document.addEventListener('deen:question-rendering',onQuestionRendering);
-   lifecycleInstalled=true;
-  }
-  document.documentElement.dataset.deenFlowBalance='ready';return true;
- }
- function audit(){
-  let qs=[];try{if(Array.isArray(QUESTIONS))qs=QUESTIONS}catch(_){}if(!qs.length&&Array.isArray(window.QUESTIONS))qs=window.QUESTIONS;
-  const stages=['U01-S01','U01-S02','U01-S03','U01-S04','U01-S05','U01-S06','U01-S07'];

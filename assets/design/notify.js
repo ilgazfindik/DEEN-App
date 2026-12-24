@@ -92,6 +92,7 @@
  }
  function fill(s,v){return String(s).replace(/\{(\w)\}/g,(_,k)=>v[k]!=null?String(v[k]):'')}
  // The plan: a pure function of the time, the app state and the settings (tests call it directly).
+ const limitOver=now=>{try{const P=window.DEEN_PLACEMENT;return !!P&&P.limit()>0&&P.time().over>=0&&Math.abs(now-Date.now())<DAY}catch(_){return false}};
  function plan(now,st,c,l){
   c=c||cfg();l=l||lang();if(!c.on)return [];
   const L=M[l]||M.tr,today=dkey(now),studied=!!(st&&st.streakMeta&&st.streakMeta.lastStudyDate===today);
@@ -99,15 +100,17 @@
   const streak=liveStreak(st,today),usual=c.smart?usualTime(st,now):null,H=usual?usual.h:c.hour,Mi=usual?usual.m:0;
   const ws=weekStats(st,now);vars.d=ws.d;vars.x=ws.x;const giftToday=!!(st&&st.marketMeta&&st.marketMeta.gift===today),out=[];
   const pick=(list,i)=>list[((i%list.length)+list.length)%list.length];
+  // The parents' daily time is used up: nothing more invites the child back today. A streak freeze in hand: no "ends tonight".
+  const stopped=limitOver(now),frozen=Number(st&&st.streakMeta&&st.streakMeta.streakFreeze)>0;
   for(let d=0;d<14;d++){
-   const day=[],add=(kind,t,msg,extra)=>{if(t<=now+60000)return;day.push({kind,at:t,title:fill(msg[0],vars),body:fill(msg[1],vars),extra})};
+   const day=[],add=(kind,t,msg,extra)=>{if(t<=now+60000||(stopped&&d===0))return;day.push({kind,at:t,title:fill(msg[0],vars),body:fill(msg[1],vars),extra})};
    const away=d>=3; // the app has not been opened since: thin out
    if(away){
     if(d===3||d===5){if(c.types.daily)add('daily',at(now,d,H,Mi),pick(L.daily,d),{screen:'learnScreen'})}
     else if(d===7||d===13)add('miss',at(now,d,H,Mi),L.miss[0],{screen:'learnScreen'});
    }else{
     // streak rescue: tonight when today is not done yet; tomorrow when today is done (the streak is at stake again)
-    if(c.types.rescue&&((d===0&&!studied&&streak>=2)||(d===1&&studied&&streak>=2)))add('rescue',at(now,d,RESCUE_H),[L.rescue[0][0].replace('{n}',streak),L.rescue[0][1]],{screen:'learnScreen'});
+    if(c.types.rescue&&!frozen&&((d===0&&!studied&&streak>=2)||(d===1&&studied&&streak>=2)))add('rescue',at(now,d,RESCUE_H),[L.rescue[0][0].replace('{n}',streak),L.rescue[0][1]],{screen:'learnScreen'});
     if(c.types.daily&&!(d===0&&studied)){const t=at(now,d,H,Mi);if(!day.some(x=>x.kind==='rescue'&&Math.abs(x.at-t)<90*60000))add('daily',t,pick(L.daily,d+new Date(now).getDate()),{screen:'learnScreen'})}
     if(c.types.gift&&!(d===0&&giftToday))add('gift',at(now,d,GIFT_H),L.gift[0],{screen:'marketScreen'});
    }
@@ -124,7 +127,7 @@
   // energy full: once, within two days, on a day that still has room
   if(c.types.energy&&st&&!st.premium&&Number(st.energy)<30){
    const last=Number.isFinite(st.lastEnergyAt)?st.lastEnergyAt:now;let t=last+(30-Number(st.energy))*300000;
-   if(t>now+15*60000&&t<now+2*DAY&&out.filter(x=>dkey(x.at)===dkey(t)).length<2)out.push({kind:'energy',at:t,title:fill(L.energy[0][0],vars),body:fill(L.energy[0][1],vars),extra:{screen:'learnScreen'}});
+   if(t>now+15*60000&&t<now+2*DAY&&!(stopped&&dkey(t)===today)&&out.filter(x=>dkey(x.at)===dkey(t)).length<2)out.push({kind:'energy',at:t,title:fill(L.energy[0][0],vars),body:fill(L.energy[0][1],vars),extra:{screen:'learnScreen'}});
   }
   return out.sort((x,y)=>x.at-y.at).map((x,i)=>({...x,id:BASE+i}));
  }

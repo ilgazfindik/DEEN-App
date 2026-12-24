@@ -192,6 +192,7 @@
   if(seasonCache.k!==k)seasonCache={k,v:seasonFor(d)};
   return seasonCache.v;
  }
+ window.DEEN_COMPANIONS_SEASON=season;
  const seasonOpen=it=>(it.id!=='fr_premium'||!(window.DEEN_SUBSCRIBE&&DEEN_SUBSCRIBE.shown)||DEEN_SUBSCRIBE.shown())&&(!it.season||adminAll()||(season()&&season().id===it.season));
  /* Rewards: an item with reward:{type,n} cannot be bought; it opens when the player reaches the goal (best streak, level or lessons done). */
  function rewardValue(r){

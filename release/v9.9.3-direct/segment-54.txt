@@ -1,3 +1,11 @@
+  const qstate=()=>DEEN_QURAN?.ensureState?.()||state?.quranJourney||null;
+  const validDate=v=>typeof v==='string'&&Number.isFinite(Date.parse(v));
+
+  function repairReviewQueue(){
+    const q=qstate();
+    if(!q)return {changed:false,before:0,after:0};
+    q.review=q.review&&typeof q.review==='object'?q.review:{queue:[],legacyQueue:[],history:[]};
+    q.review.queue=Array.isArray(q.review.queue)?q.review.queue:[];
     q.review.legacyQueue=Array.isArray(q.review.legacyQueue)?q.review.legacyQueue:[];
 
     const before=q.review.queue.length;
@@ -424,4 +432,3 @@ const IDS=['fatiha','ikhlas','falaq','nas','kafirun','nasr','masad','fil','quray
 function plan(){const q=DEEN_QURAN.ensureState();q.personalPlan=q.personalPlan&&typeof q.personalPlan==='object'?q.personalPlan:{active:true,dailyMinutes:5,weeklyDays:3,newAyahs:1,targetSurahs:['ikhlas','falaq','nas']};q.personalPlan.targetSurahs=Array.isArray(q.personalPlan.targetSurahs)?q.personalPlan.targetSurahs.filter(x=>IDS.includes(x)):['ikhlas'];return q.personalPlan}
 function setPreset(k){const p=plan();if(k==='calm')Object.assign(p,{active:true,dailyMinutes:5,weeklyDays:3,newAyahs:1});if(k==='balanced')Object.assign(p,{active:true,dailyMinutes:10,weeklyDays:5,newAyahs:1});if(k==='intensive')Object.assign(p,{active:true,dailyMinutes:15,weeklyDays:7,newAyahs:2});DEEN_QURAN.setGoal?.('dailyMinutes',p.dailyMinutes);DEEN_QURAN.setGoal?.('weeklyDays',p.weeklyDays);DEEN_QURAN.setGoal?.('dailyAyahs',p.newAyahs);DEEN_QURAN.persistState?.();redraw();return p}
 function nextNew(){const q=DEEN_QURAN.ensureState(),p=plan();for(const id of p.targetSurahs){const s=q.progress?.surahs?.[id];for(const [n,a] of Object.entries(s?.ayahs||{}))if(!a.completedAt&&DEEN_QURAN_CONTENT?.getAyah?.(id,Number(n)))return{kind:'new',id,n:Number(n),title:id+' · Ayet '+n}}return null}
-function today(){const p=plan(),due=DEEN_QURAN_SRS?.dueItems?.(true)||[],tasks=[];if(due.length)tasks.push({kind:'review',count:due.length,title:due.length+' tekrar bekliyor'});const n=nextNew();if(n)tasks.push(n);tasks.push({kind:'words',title:'Sık Kur’an kelimelerinden kısa tekrar'});return{minutes:p.dailyMinutes,weeklyDays:p.weeklyDays,newAyahs:p.newAyahs,tasks:tasks.slice(0,3)}}

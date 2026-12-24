@@ -184,10 +184,10 @@
 
  function modes(s,T){
   const items=[
-   {mode:'mistakes',icon:'target',tone:'coral',title:T.mistakes,meta:T.q(s.mistakes),desc:T.mistakesDesc,count:s.mistakes},
+   {mode:'mistakes',icon:'target',tone:'coral',title:T.mistakes,meta:T.q(s.mistakes)+' · '+T.energy(3),desc:T.mistakesDesc,count:s.mistakes},
    {mode:'weak',icon:'bolt',tone:'amber',title:T.weak,meta:T.c(s.weak.length)+' · '+T.energy(3),desc:T.weakDesc,count:s.weak.length},
    {mode:'quick',icon:'book',tone:'mint',title:T.quick,meta:T.q(Math.min(5,s.quick.count||0))+' · '+T.free,desc:T.quickDesc,count:s.quick.count||0},
-   {mode:'due',icon:'refresh',tone:'sky',title:T.due,meta:T.q(s.dueLesson),desc:T.dueDesc,count:s.dueLesson}
+   {mode:'due',icon:'refresh',tone:'sky',title:T.due,meta:T.q(s.dueLesson)+' · '+T.energy(3),desc:T.dueDesc,count:s.dueLesson}
   ];
   return '<h2 class="dsr-section">'+esc(T.modes)+'</h2><div class="dsr-modes">'+items.map(it=>{
    const off=!it.count;

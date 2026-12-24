@@ -1,3 +1,38 @@
+    raw.lessonQuestionIds=raw.lessonQuestionIds&&typeof raw.lessonQuestionIds==='object'?raw.lessonQuestionIds:{};
+    raw.lessonConcepts=raw.lessonConcepts&&typeof raw.lessonConcepts==='object'?raw.lessonConcepts:{};
+    raw.totalLessons=d.lessons;
+    state.macroStageMeta[d.id]=raw;
+    return raw;
+  }
+  function pool(d){
+    const seen=new Set();
+    return d.legacyIds.flatMap(id=>poolFor(id)).filter(q=>{
+      if(!q||seen.has(q.id))return false;
+      seen.add(q.id);
+      return !(typeof audioBlocked==='function'&&audioBlocked(q))&&!deenRetired(q);
+    });
+  }
+  function phaseList(d){
+    if(d.kind==='challenge'||d.role==='USTALAŞ') return PHASES.mastery;
+    if(d.kind==='audio'||d.role==='DİNLE') return PHASES.listen;
+    if(d.role==='ÖĞREN') return PHASES.learn;
+    if(d.role==='ANLA') return PHASES.understand;
+    if(d.role==='UYGULA') return PHASES.apply;
+    if(d.role==='HATIRLA') return d.lessons>=4?PHASES.recall4:PHASES.recall3;
+    return PHASES.learn;
+  }
+  function profile(d,lessonNo){
+    const arr=phaseList(d);
+    return arr[Math.max(0,Math.min(arr.length-1,(Number(lessonNo)||1)-1))]||arr[0];
+  }
+  function dueReview(q){
+    const r=state.reviewSchedule?.[q.id];
+    return !!(r&&Number(r.nextReview||0)<=Date.now());
+  }
+  function weakness(q){
+    let w=0;
+    if(state.mistakes?.includes(q.id))w+=3;
+    const r=state.reviewSchedule?.[q.id];
     if(r){
       w+=Math.min(2,Number(r.wrongCount||0)*.6);
       if(dueReview(q))w+=1.4;
@@ -450,7 +485,7 @@
     if(!qs.length){
       sheet('Doğrulanmış medya gerekiyor','<p>Bu mini ders yalnızca doğrulanmış DiyanetTV medya sistemiyle çalışır.</p><p>Medya hazır değilken soru oturumu başlamaz, enerji harcanmaz ve yapay/TTS Arapça telaffuz kullanılmaz.</p>'+list('Öğrenme yoluna dön',"closeSheet();navigate('learnScreen')",'←'));return;
     }
-    if(!state.premium&&state.energy<d.energy){if(window.DEEN_V624)DEEN_V624.pendingStage=id;showEnergy();return}
+    if(!state.premium&&state.energy<d.energy){if(window.DEEN_V624)DEEN_V624.pendingStage=id;window.__v624EnergyIntent={title:d.title||'',cost:d.energy,at:Date.now()};showEnergy();return}
     if(!state.premium)state.energy-=d.energy;
     // Show exactly the questions that are recorded as seen. A second, separate selection can differ from the first (the ranking
     // has a random part); the player then met the recorded ones never and the shown ones again in later lessons.
@@ -535,34 +570,3 @@
     const host=document.getElementById('v5ResultExtra');if(!host||!s?.macroStage||!row)return;host.querySelector('.v633-debrief')?.remove();
     const d=s.macroDef,m=window.DEEN_FIVE_STAGE?.meta?.(d.id),passed=row.lastScore>=70,nextNo=Math.min(d.lessons,(Number(m?.completedLessons)||0)+1),next=window.DEEN_PEDAGOGY?.profile?.(d.id,nextNo),types=Object.keys(row.activityCounts||{}).filter(k=>k!=='unknown').length,wrong=row.wrongIds.length;
     const box=document.createElement('div');box.className='v633-debrief';box.innerHTML=`<div class="head"><b>${esc(row.profileTitle||'Mini ders')} · öğrenme özeti</b><span>HAFIZA PLANI AKTİF</span></div><div class="v633-debrief-grid"><div><strong>${types}</strong><small>ETKİNLİK TÜRÜ</small></div><div><strong>${wrong}</strong><small>TEKRAR ÖNCELİĞİ</small></div><div><strong>${row.review.durable}/${row.questionIds.length}</strong><small>KALICI PLAN</small></div></div><p>${passed?(m?.completedLessons>=d.lessons?'Bu macro aşama tamamlandı; bir sonraki düğüm artık açılabilir.':`Sıradaki mini ders: <span class="next">${esc(next?.title||'sonraki adım')}</span>.`):'Aynı atanmış soru seti korunur; tekrar denemesi yeni first-pass içeriği tüketmez.'}</p>`;host.append(box);
-  }
-  let v633PendingResult=null;
-  document.addEventListener('deen:lesson-result-before',e=>{
-    const s=e?.detail?.session;
-    if(!s?.macroStage){v633PendingResult=null;return}
-    const total=s.questions?.length||0;
-    const pct=total?Math.round((s.correct||0)/total*100):0;
-    v633PendingResult={s,pct};
-  });
-  document.addEventListener('deen:lesson-result',()=>{
-    const pending=v633PendingResult;v633PendingResult=null;
-    if(!pending)return;
-    try{
-      const row=record(pending.s,pending.pct);
-      debrief(pending.s,row);
-      saveState();
-    }catch(e){console.warn('V6.3.3 debrief',e)}
-  });
-  document.addEventListener('deen:state-saving',()=>{
-    ensureTelemetry();
-    for(const r of Object.values(state.reviewSchedule||{})){
-      if(!r||typeof r!=='object')continue;
-      const st=Number(r.stability);r.stability=Number.isFinite(st)?Math.max(0,Math.min(60,st)):0;
-      if(!Number.isFinite(Number(r.nextReview)))r.nextReview=0;
-    }
-  });
-  window.DEEN_RETENTION_QA={
-    version:'6.3.3',
-    snapshot:id=>clone633(state.reviewSchedule?.[id]||null),
-    telemetry:()=>clone633(ensureTelemetry()),
-    intervalDays:id=>{const r=state.reviewSchedule?.[id];return r&&r.lastSeen&&r.nextReview?Math.max(0,(r.nextReview-r.lastSeen)/DAY):0}
