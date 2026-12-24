@@ -14,11 +14,11 @@ jobs:
     runs-on: ubuntu-24.04
     # Chromium installation on hosted runners occasionally takes 10+ minutes.
     timeout-minutes: 60
-    # Every test still runs; the two halves only run side by side.
+    # Every test still runs; the parts only run side by side.
     strategy:
       fail-fast: false
       matrix:
-        part: [app, arabic]
+        part: [app, city, arabic]
     permissions:
       contents: read
     steps:
@@ -96,6 +96,11 @@ jobs:
           node scripts/test-native-tabbar-bridge.cjs
           node scripts/test-info-envelope.cjs
           node scripts/test-chest-tap-open.cjs
+      - name: Exercise the market, the city and the newer pages
+        if: matrix.part == 'city'
+        env:
+          DEEN_QA_OUTPUT: ${{ runner.temp }}/deen-qa
+        run: |
           node scripts/test-market.cjs
           node scripts/test-market-boosts.cjs
           node scripts/test-market-level.cjs
