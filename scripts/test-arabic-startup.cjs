@@ -17,7 +17,7 @@ const sleep=ms=>new Promise(r=>setTimeout(r,ms));
  await page.waitForSelector('#v998Onboarding');await page.waitForFunction(()=>window.DEEN_BOOT?.status().phase==='onboarding');
  assert.equal(await page.evaluate(()=>DEEN_APP_LOCALE.get()),'ar');assert.equal(await page.locator('.v9912-authbtn').count(),0);
  if(await page.locator('[onclick="onboarding(1)"]').count())await page.locator('[onclick="onboarding(1)"]').click();await page.locator('#v998Name').fill('اختبار');await page.locator('[onclick="DEEN_PREMIUM_ONBOARDING.nameNext()"]').click();
- assert.equal(await page.locator('#v998Onboarding h1').innerText(),'اختر أسلوب التعلّم الأنسب لك');
+ assert.equal(await page.locator('#v998Onboarding h1').innerText(),'كم عمرك؟');
  for(const id of ['child','teen','adult'])await page.locator('[onclick="DEEN_PREMIUM_ONBOARDING.age(\''+id+'\')"]').click();
  await page.locator('#v998Onboarding .v998-primary').click();assert.equal(await page.locator('[data-animal]').count(),6);
  await page.locator('[data-animal="cat"]').click();await page.locator('#v998Onboarding .v998-primary').click();

@@ -22,7 +22,7 @@
   tahlil:{ar:'لَا إِلٰهَ إِلَّا اللّٰهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ',rd:{tr:'Lâ ilâhe illallâhü vahdehû lâ şerîke leh, lehü’l-mülkü ve lehü’l-hamdü ve hüve alâ külli şey’in kadîr',x:'La ilaha illallahu wahdahu la sharika lah, lahul-mulku wa lahul-hamdu wa huwa ala kulli shay’in qadir'},sh:{tr:'Lâ ilâhe illallâhü vahdeh',ar:'لَا إِلٰهَ إِلَّا اللّٰهُ وَحْدَهُ',x:'La ilaha illallahu wahdah'},mn:{tr:'Allah’tan başka ilâh yoktur. O tektir, ortağı yoktur. Mülk O’nundur, hamd O’nadır ve O’nun her şeye gücü yeter.',en:'There is no god but Allah alone, without partner. His is the dominion, His is the praise, and He has power over all things.',de:'Es gibt keinen Gott außer Allah allein, Er hat keinen Partner. Sein ist die Herrschaft, Sein ist das Lob, und Er hat Macht über alle Dinge.',fr:'Il n’y a de dieu qu’Allah, seul, sans associé. À Lui la royauté, à Lui la louange, et Il est capable de toute chose.'},t:1},
   tevhid:{ar:'لَا إِلٰهَ إِلَّا اللّٰهُ',rd:{tr:'Lâ ilâhe illallah',x:'La ilaha illallah'},mn:{tr:'Allah’tan başka ilah yoktur.',en:'There is no god but Allah.',de:'Es gibt keinen Gott außer Allah.',fr:'Il n’y a de dieu qu’Allah.'},t:100},
   istigfar:{ar:'أَسْتَغْفِرُ اللّٰهَ',rd:{tr:'Estağfirullah',x:'Astaghfirullah'},mn:{tr:'Allah’tan bağışlanma dilerim.',en:'I seek Allah’s forgiveness.',de:'Ich bitte Allah um Vergebung.',fr:'Je demande pardon à Allah.'},t:100},
-  salavat:{ar:'اللّٰهُمَّ صَلِّ عَلَى مُحَمَّدٍ',rd:{tr:'Allâhümme salli alâ Muhammed',x:'Allahumma salli ala Muhammad'},mn:{tr:'Allah’ım, Muhammed’e salât eyle.',en:'O Allah, send blessings upon Muhammad.',de:'O Allah, segne Muhammad.',fr:'Ô Allah, prie sur Muhammad.'},t:100}
+  salavat:{ar:'اللّٰهُمَّ صَلِّ عَلَى مُحَمَّدٍ',rd:{tr:'Allâhümme salli alâ Muhammed',x:'Allahumma salli ala Muhammad'},mn:{tr:'Allah’ım, Hz. Muhammed’e rahmet ve esenlik ver.',en:'O Allah, send blessings upon Muhammad.',de:'O Allah, segne Muhammad.',fr:'Ô Allah, prie sur Muhammad.'},t:100}
  };
  const PRESETS=['tesbihat','subhan','hamd','akbar','tevhid','istigfar','salavat'];
  const SEQ=['subhan','hamd','akbar','tahlil'],LAST=SEQ.length-1;
@@ -569,7 +569,7 @@ function StrandView(cv,onHit,axis){let g=cv.getContext('2d');const V=axis==='v';
     for(let i=0;i<N;i++){const b=O[i],u=((i+b.o)%N+N)%N/N,a=Math.PI/2+G+u*(Math.PI*2-2*G)+idle;drawBead(g,sk,CX+RX*Math.cos(a),CY+RY*Math.sin(a),R,b.rot)}
     imame(g,sk,CX,CY+RY+R*.2,R,pend.a*.2+idle*3,t)}}}
  // ---- Screen ----
- let el=null,view=null,raf=0,lastT=0;
+ let el=null,view=null,raf=0,lastT=0,wake=0;
  function counterHtml(){const m=meta(),c=cur(),L=t();
   const seg=m.z==='tesbihat'?SEQ.map((_,i)=>'<i class="'+(i<m.step?'on':i===m.step?'now':'')+'"></i>').join(''):'';
   return {n:m.n,target:c.target,seg,round:m.z==='tesbihat'?'':L.round(m.round)}}
@@ -613,7 +613,7 @@ function paintBgNow(pr){if(!el)return;const m=meta(),box=el.querySelector('.tes-
  im.src=url;(im.decode?im.decode():Promise.reject()).then(swap,()=>{im.onload=swap;if(im.complete)swap()})}
  const blocked=()=>!!(el&&el.querySelector('.tes-done:not([hidden])'));
  // A count: the view drops a bead (unless the finger already pulled it) and the light tick comes when it lands.
- function count(o){
+ function count(o){wake=performance.now();
   const m=meta(),c=cur(),L=t();if(blocked())return;
   m.n++;m.day.n++;if(view){if(!(o&&o.dragged))view.pull()}
   const nEl=el&&el.querySelector('.tes-n');if(nEl&&nEl.animate&&!reduced()){try{nEl.animate([{transform:'scale(1.14)'},{transform:'scale(1)'}],{duration:180,easing:'ease-out'})}catch(_){}}
@@ -665,10 +665,10 @@ function paintBgNow(pr){if(!el)return;const m=meta(),box=el.querySelector('.tes-
   const pad=el.querySelector('.tes-pad');let hold=0,held=false,sx=0,sy=0;
   makeView();
   const at=e=>{const cv=el.querySelector('.tes-cv'),r=cv.getBoundingClientRect();return[(e.clientX-r.left)*cv.width/r.width,(e.clientY-r.top)*cv.height/r.height]};
-  pad.addEventListener('pointerdown',e=>{held=false;clearTimeout(hold);sx=e.clientX;sy=e.clientY;try{pad.setPointerCapture(e.pointerId)}catch(_){}
+  pad.addEventListener('pointerdown',e=>{wake=performance.now();held=false;clearTimeout(hold);sx=e.clientX;sy=e.clientY;try{pad.setPointerCapture(e.pointerId)}catch(_){}
    hold=setTimeout(()=>{held=true;if(view&&view.dragging())view.dragEnd();resetCount()},800);
    const p=at(e);if(view&&!blocked()&&view.canDrag(p[0],p[1]))view.dragStart(p[0],p[1])});
-  pad.addEventListener('pointermove',e=>{if(Math.abs(e.clientX-sx)+Math.abs(e.clientY-sy)>14)clearTimeout(hold);if(view&&view.dragging()){const p=at(e);view.dragMove(p[0],p[1])}});
+  pad.addEventListener('pointermove',e=>{wake=performance.now();if(Math.abs(e.clientX-sx)+Math.abs(e.clientY-sy)>14)clearTimeout(hold);if(view&&view.dragging()){const p=at(e);view.dragMove(p[0],p[1])}});
   // A drag that moved counts every bead it passed; a still touch counts one.
   const up=()=>{clearTimeout(hold);if(held){held=false;return}if(view&&view.dragging()){const r=view.dragEnd();if(r==='tap'){count();return}const n=Number(r)||0;for(let i=0;i<n;i++)count({dragged:true});return}count()};
   pad.addEventListener('pointerup',up);pad.addEventListener('pointercancel',()=>{clearTimeout(hold);if(view&&view.dragging())view.dragEnd()});
@@ -689,8 +689,8 @@ function paintBgNow(pr){if(!el)return;const m=meta(),box=el.querySelector('.tes-
 function place(){const c=el&&el.querySelector('.tes-cnt');if(!c||!view)return;const a=view.anchor&&view.anchor();
  const L=a?(a.axis==='v'?a.x+10:a.x)+'px':'',Tp=a?(a.axis==='v'?a.y:a.y+8)+'px':'';if(c.style.left!==L)c.style.left=L;if(c.style.top!==Tp)c.style.top=Tp}
 function makeView(){if(!el)return;const cv=el.querySelector('.tes-cv'),m=meta();const hit=s=>hap('tick');view=m.view==='ring'?RingView(cv,hit):StrandView(cv,hit,m.view==='row'?'h':'v');sprite(m.skin);fit();place();
-  window.removeEventListener('resize',fit);window.addEventListener('resize',fit);cancelAnimationFrame(raf);lastT=performance.now();
-  let fitAt=0;const loop=now=>{if(!view||!el)return;const dt=Math.min(.033,(now-lastT)/1000);lastT=now;if(!document.hidden){if(now-fitAt>700){fitAt=now;fit()}for(let k=0;k<3;k++)view.step(dt/3,k===2)}raf=requestAnimationFrame(loop)};raf=requestAnimationFrame(loop)}
+  window.removeEventListener('resize',fit);window.addEventListener('resize',fit);cancelAnimationFrame(raf);lastT=wake=performance.now();
+  let fitAt=0;const loop=now=>{if(!view||!el)return;/* nobody touches the beads: twenty frames a second are enough */if(now-wake>5000&&now-lastT<48){raf=requestAnimationFrame(loop);return}const dt=Math.min(.033,(now-lastT)/1000);lastT=now;if(!document.hidden){if(now-fitAt>700){fitAt=now;fit()}for(let k=0;k<3;k++)view.step(dt/3,k===2)}raf=requestAnimationFrame(loop)};raf=requestAnimationFrame(loop)}
  function refresh(){if(el)paint();refreshEntries()}
  // ---- Sheets: dhikr list, looks ----
  let sheet=null;

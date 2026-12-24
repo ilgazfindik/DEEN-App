@@ -101,6 +101,20 @@ function startStageBase(id){
  renderQuestion();
  if(arabic)pilot.decorate?.();
 }
+/* Answers given in the learner's own words. A circumflex, a hyphen or one slipped letter does not make a known word wrong; an
+   answer that is a whole sentence cannot be compared letter by letter at all, so the learner looks at it and says. */
+const deenPlain=x=>String(x??'').toLocaleLowerCase('tr-TR').replace(/ı/g,'i').normalize('NFKD').replace(/[\u0300-\u036f]/g,'').replace(/ß/g,'ss').replace(/[\s\-‐-―.,;:!?'"“”‘’()«»،؛؟_]+/g,'');
+function deenNear(a,b){a=deenPlain(a);b=deenPlain(b);if(!a||!b)return false;if(a===b)return true;if(Math.min(a.length,b.length)<6||Math.abs(a.length-b.length)>1||/\d/.test(a+b))return false;
+ let i=0;while(i<a.length&&a[i]===b[i])i++;return a.slice(i+1)===b.slice(i+1)||a.slice(i+1)===b.slice(i)||a.slice(i)===b.slice(i+1)}
+const deenOpenAnswer=q=>!q.options_tr&&(String(q.correct_answer||'').trim().split(/\s+/).length>4||/;/.test(String(q.correct_answer||'')));
+const DEEN_SELF={tr:{think:'Önce aklından cevapla, sonra bak.',show:'Cevabı göster',ans:'Cevap',same:'Senin cevabın da aynı anlama geliyor mu?',knew:'Bildim',no:'Bilemedim',yes:'Evet, aynı',not:'Hayır'},en:{think:'Answer in your mind first, then look.',show:'Show the answer',ans:'Answer',same:'Does your answer mean the same?',knew:'I knew it',no:'I didn’t know',yes:'Yes, the same',not:'No'},de:{think:'Antworte zuerst im Kopf, dann schau nach.',show:'Antwort zeigen',ans:'Antwort',same:'Bedeutet deine Antwort dasselbe?',knew:'Gewusst',no:'Nicht gewusst',yes:'Ja, dasselbe',not:'Nein'},fr:{think:'Réponds d’abord dans ta tête, puis regarde.',show:'Voir la réponse',ans:'Réponse',same:'Ta réponse veut-elle dire la même chose ?',knew:'Je savais',no:'Je ne savais pas',yes:'Oui, pareil',not:'Non'},ar:{think:'أجب في ذهنك أولًا، ثم انظر.',show:'أظهر الجواب',ans:'الجواب',same:'هل لجوابك المعنى نفسه؟',knew:'عرفتها',no:'لم أعرفها',yes:'نعم، المعنى نفسه',not:'لا'}};
+const deenSelfText=()=>{let l='tr';try{l=window.DEEN_APP_LOCALE?.get?.()||'tr'}catch(_){}return DEEN_SELF[l]||DEEN_SELF.tr};
+function deenSelfCheck(area,q,done,own){const t=deenSelfText(),box=document.createElement('div');box.className='self-check';box.setAttribute('role','group');
+ const a=document.createElement('p');a.className='self-answer';const k=document.createElement('small');k.textContent=t.ans;const v=document.createElement('b');v.textContent=q.correct_answer;a.append(k,v);box.append(a);
+ if(own){const m=document.createElement('p');m.className='self-ask';m.textContent=t.same;box.append(m)}
+ const row=document.createElement('div');row.className='self-row';for(const [ok,label] of [[true,own?t.yes:t.knew],[false,own?t.not:t.no]]){const b=document.createElement('button');b.type='button';b.className='self-btn '+(ok?'yes':'no');b.textContent=label;b.onclick=()=>{if(document.getElementById('feedback').classList.contains('show'))return;row.querySelectorAll('button').forEach(x=>x.disabled=true);b.classList.add('on');done(ok)};row.append(b)}
+ box.append(row);area.append(box);try{box.scrollIntoView({block:'nearest'})}catch(_){}}
+function deenRecall(q,area){const t=deenSelfText(),p=document.createElement('p');p.className='self-think';p.textContent=t.think;const b=document.createElement('button');b.type='button';b.className='self-show';b.textContent=t.show;b.onclick=()=>{p.remove();b.remove();deenSelfCheck(area,q,ok=>completeQuestion(ok,q),false)};area.append(p,b)}
 function normalize(s){return (s||'').toLocaleLowerCase('tr-TR').trim().replace(/[.,;:!?\'"“”‘’()]/g,'').replace(/\s+/g,' ')}
 
 function iconForQuestion(q){
@@ -314,6 +328,7 @@ function renderQuestionBase(){
  if((q.activity_type==='listening_select'||q.activity_type==='listening_meaning')&&q.asset_requirement){renderAudioPanel(q,area)}
  if(q.activity_type==='matching'&&Array.isArray(q.pairs)){renderMatching(q,area);return}
  if(q.activity_type==='build_sequence'&&Array.isArray(q.items)&&Array.isArray(q.correct_order)){renderSequence(q,area);return}
+ if(deenOpenAnswer(q)&&!(q.activity_type==='matching'||q.activity_type==='build_sequence')&&String(q.correct_answer||'').trim()){deenRecall(q,area);return}
  if(isFillBlankQuestion(q)){renderFillBlank(q,area);return}
  if(!q.options_tr){
    const inp=document.createElement('input');inp.className='answer-input';inp.placeholder=q.activity_type==='progressive_recall'?'Hatırladığın cevabı yaz…':'Cevabını yaz…';area.appendChild(inp);
@@ -357,104 +372,3 @@ function renderFillBlank(q,area){
    if(frame)frame.dataset.deenFillRenderer='core09-v1041';
 
    const currentSentenceEl=()=>frame?.querySelector('.deen-character-question-text')||document.getElementById('questionText');
-   const source=String(q.question_tr||q.prompt_tr||q.question||'').trim();
-   let selected=null;
-   let slot=null;
-   let cta=null;
-   let grid=null;
-   let pointerGhost=null;
-   let pointerDrag=null;
-
-   function feedbackOpen(){
-     return document.getElementById('feedback')?.classList.contains('show');
-   }
-
-   function renderInlineSlot(value='',status=''){
-     const sentenceEl=currentSentenceEl();
-     if(!sentenceEl)return null;
-     const match=source.match(/_{3,}/);
-     if(!match){sentenceEl.textContent=source;return null}
-
-     const before=source.slice(0,match.index);
-     const after=source.slice(match.index+match[0].length);
-     sentenceEl.textContent='';
-     sentenceEl.appendChild(document.createTextNode(before));
-
-     const nextSlot=document.createElement('span');
-     nextSlot.className='v1039-fill-slot v1040-fill-slot';
-     nextSlot.dataset.filled=value?'1':'0';
-     nextSlot.setAttribute('aria-label',value?'Seçilen kelime: '+value:'Boşluk');
-     if(status)nextSlot.classList.add(status);
-
-     if(value){
-       const word=document.createElement('span');
-       word.className='v1040-fill-slot-word';
-       word.textContent=value;
-       nextSlot.appendChild(word);
-       nextSlot.classList.add('v1040-slot-pop');
-     }else{
-       const placeholder=document.createElement('span');
-       placeholder.className='v1040-fill-slot-placeholder';
-       placeholder.textContent='\u00A0\u00A0\u00A0\u00A0';
-       nextSlot.appendChild(placeholder);
-     }
-
-     nextSlot.addEventListener('click',()=>{
-       if(!feedbackOpen()&&selected)clearSelection();
-     });
-
-     nextSlot.addEventListener('dragover',e=>{
-       if(feedbackOpen())return;
-       e.preventDefault();
-       if(e.dataTransfer)e.dataTransfer.dropEffect='move';
-       nextSlot.classList.add('drag-over');
-     });
-     nextSlot.addEventListener('dragleave',()=>nextSlot.classList.remove('drag-over'));
-     nextSlot.addEventListener('drop',e=>{
-       if(feedbackOpen())return;
-       e.preventDefault();
-       nextSlot.classList.remove('drag-over');
-       const valueFromDrag=String(e.dataTransfer?.getData('text/plain')||'');
-       if(!valueFromDrag)return;
-       const btn=[...grid.querySelectorAll('.v1039-fill-chip')].find(x=>x.dataset.value===valueFromDrag);
-       if(btn)selectWord(valueFromDrag,btn,'drag');
-     });
-
-     sentenceEl.appendChild(nextSlot);
-     sentenceEl.appendChild(document.createTextNode(after));
-     return nextSlot;
-   }
-
-   function clearChipStates(){
-     grid?.querySelectorAll('.fill-choice').forEach(x=>x.classList.remove('selected','dragging'));
-   }
-
-   function clearSelection(){
-     clearChipStates();
-     selected=null;
-     slot=renderInlineSlot();
-     if(cta)cta.disabled=true;
-   }
-
-   function selectWord(value,button,sourceType='tap'){
-     if(feedbackOpen()||!button)return;
-     clearChipStates();
-     button.classList.add('selected');
-     selected={value,button,source:sourceType};
-     slot=renderInlineSlot(value);
-     if(slot){
-       slot.dataset.source=sourceType;
-       slot.classList.add('filled');
-     }
-     if(cta){
-       cta.disabled=false;
-       cta.textContent='Kontrol Et';
-     }
-     try{navigator.vibrate?.(sourceType==='drag'?12:7)}catch(_){}
-   }
-
-   function removePointerGhost(){
-     pointerGhost?.remove();
-     pointerGhost=null;
-     document.querySelectorAll('#lesson .v1040-fill-slot.drag-over').forEach(x=>x.classList.remove('drag-over'));
-   }

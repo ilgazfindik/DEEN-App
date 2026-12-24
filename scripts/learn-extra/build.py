@@ -222,6 +222,39 @@ def translate_unit(mod, qs, lang, rows):
     return out
 
 
+# Corrections of the review of December 2026 (two independent readers and a referee, see docs/bekleyen-isler.md): whole new
+# values per question and language, laid over the authored rows after the ids and translations are in place.
+FIXES = json.loads((UNITS_DIR.parent / 'fixes.json').read_text(encoding='utf-8')) if (UNITS_DIR.parent / 'fixes.json').exists() else {}
+
+
+def apply_fixes(qs, tr):
+    for q in qs:
+        fix = FIXES.get(q['id'])
+        if not fix:
+            continue
+        q.update(fix['tr'])
+        if q['options_tr']:
+            assert q['correct_answer'] in q['options_tr'] and len(set(q['options_tr'])) == len(q['options_tr']), q['id']
+        for lang in LANGS:
+            entry = tr[lang].get(q['id'])
+            if entry is None:
+                continue
+            new = fix[lang]
+            if lang == 'ar':
+                for k in ('question', 'correct_answer', 'options', 'pairs'):
+                    entry['source_%s_tr' % k] = q[k + '_tr' if k in ('question', 'options') else k]
+                for k, v in new.items():
+                    entry[(k[:-3] if k.endswith('_tr') else k) + '_ar'] = v
+                options, correct = entry.get('options_ar'), entry['correct_answer_ar']
+            else:
+                src, show = entry[0]['source'], entry[0]['display']
+                src.update({k: q[k] for k in src if k in q})
+                show.update({k: v for k, v in new.items() if k in show})
+                options, correct = show['options_tr'], show['correct_answer']
+            if options:
+                assert correct in options and len(options) == len(q['options_tr']) == len(set(options)), (q['id'], lang)
+
+
 def main():
     allq = []
     plus = []
@@ -235,6 +268,7 @@ def main():
             for lang in LANGS:
                 if lang in data:
                     tr[lang].update(translate_unit(mod, qs, lang, data[lang]))
+        apply_fixes(qs, tr)
         print(mod.UNIT, len(qs), 'questions;', 'by stage', {s: sum(1 for q in qs if q['stage_id'].endswith('S%02d' % s)) for s in range(1, 8)})
         allq.extend(qs)
         if hasattr(mod, 'SECTION'):

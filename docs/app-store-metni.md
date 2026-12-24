@@ -54,7 +54,7 @@ Gizlilik Politikası: https://ilgazfindik.github.io/DEEN-App/legal/privacy.html
 
 **Promotional text:** 30 units, thousands of questions and a first step into the Quran. Learn the basics of Islam in a few playful minutes a day. All religious lessons are free.
 
-**Keywords:** islam,quran,muslim,prayer,salah,wudu,dua,arabic,prophet,ramadan,zakat,hajj,kids,deen
+**Keywords:** islam,quran,muslim,prayer,salah,wudu,dua,arabic,prophet,ramadan,zakat,hajj,deen
 
 **Description:**
 
@@ -94,7 +94,7 @@ Privacy Policy: https://ilgazfindik.github.io/DEEN-App/legal/privacy.html
 
 **Werbetext:** 30 Einheiten, Tausende Fragen und ein erster Schritt zum Koran. Lerne die Grundlagen des Islam spielerisch in wenigen Minuten am Tag. Alle Lektionen sind gratis.
 
-**Schlüsselwörter:** islam,koran,muslim,gebet,wudu,dua,arabisch,prophet,ramadan,zakat,hadsch,kinder,glaube
+**Schlüsselwörter:** islam,koran,muslim,gebet,wudu,dua,arabisch,prophet,ramadan,zakat,hadsch,glaube
 
 **Beschreibung:**
 
@@ -134,7 +134,7 @@ Datenschutzerklärung: https://ilgazfindik.github.io/DEEN-App/legal/privacy.html
 
 **Texte promotionnel :** 30 unités, des milliers de questions et un premier pas vers le Coran. Apprends les bases de l’islam en quelques minutes par jour. Toutes les leçons sont gratuites.
 
-**Mots-clés :** islam,coran,musulman,prière,ablutions,dua,arabe,prophète,ramadan,zakat,hajj,enfants,foi
+**Mots-clés :** islam,coran,musulman,prière,ablutions,dua,arabe,prophète,ramadan,zakat,hajj,foi
 
 **Description :**
 
@@ -174,7 +174,7 @@ Politique de confidentialité : https://ilgazfindik.github.io/DEEN-App/legal/pri
 
 **النص الترويجي:** ٣٠ وحدة وآلاف الأسئلة وخطوة أولى نحو القرآن. تعلّم أساسيات الإسلام في دقائق ممتعة كل يوم. جميع الدروس الدينية مجانية.
 
-**الكلمات المفتاحية:** إسلام,قرآن,صلاة,وضوء,دعاء,عربي,نبي,رمضان,زكاة,حج,أطفال,أذكار,أسماء الله
+**الكلمات المفتاحية:** إسلام,قرآن,صلاة,وضوء,دعاء,عربي,نبي,رمضان,زكاة,حج,أذكار,أسماء الله
 
 **الوصف:**
 

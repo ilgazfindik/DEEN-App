@@ -14,7 +14,7 @@ const OUT=process.env.SHOTS,ONLY=process.argv[2]; // node test-play-findings.cjs
   const page=await ctx.newPage(),errors=[];page.on('pageerror',e=>errors.push(e.message));if(time)await page.clock.install({time:new Date(time)});
   await page.goto(url);await page.waitForFunction(()=>window.DEEN_BOOT?.isReady?.()&&window.DEEN_MARKET&&window.DEEN_SOCIAL&&window.DEEN_PLACEMENT&&window.DEEN_TOUR&&window.DEEN_ADAPTIVE&&window.DEEN_LEVEL,null,{timeout:90000});await page.waitForTimeout(3500);
   return{ctx,page,errors,ev:(f,a)=>page.evaluate(f,a),shot:n=>OUT&&page.screenshot({path:path.join(OUT,n+'.png')})}};
- const base={onboarded:true,energy:30,xp:0,profile:{name:'QA',companion:'cat',learningProfile:'child'},settings:{language:'tr'}};
+ const base={onboarded:true,energy:30,xp:0,profile:{name:'QA',companion:'cat'},learningProfile:'child',settings:{language:'tr'}};
 
  // 1. A new learner: level question, then the guide, then the chosen unit.
  if(!ONLY||ONLY==='1'){const{ctx,page,errors,ev,shot}=await open(base,{deen_tour_test:'1',deen_intro_test:'1'});
@@ -37,7 +37,7 @@ const OUT=process.env.SHOTS,ONLY=process.argv[2]; // node test-play-findings.cjs
   const r=await ev(async()=>{const o={};
    o.num=[deenSameNumber('yirmi üç','23'),deenSameNumber('Yirmi üç ','23'),deenSameNumber('twenty-three','23'),deenSameNumber('23','yirmi üç'),deenSameNumber('yirmi dört','23'),deenSameNumber('kalp','23')];
    const all=DEEN_BASE_QUESTIONS.concat(window.DEEN_EXTRA_QUESTIONS||[]);o.sens=all.filter(q=>deenSensitive(q)).length;
-   o.child=all.filter(q=>deenSensitive(q)&&!deenRetired(q)).length;state.profile.learningProfile='adult';o.adult=all.filter(q=>deenSensitive(q)&&!deenRetired(q)).length;state.profile.learningProfile='child';
+   o.child=all.filter(q=>deenSensitive(q)&&!deenRetired(q)).length;state.learningProfile='adult';o.adult=all.filter(q=>deenSensitive(q)&&!deenRetired(q)).length;state.learningProfile='child';
    const now=Date.now();state.reviewSchedule={};state.completed=[...new Set(DEEN_BASE_QUESTIONS.map(q=>q.stage_id))];DEEN_BASE_QUESTIONS.slice(0,200).forEach((q,i)=>{state.reviewSchedule[q.id]={lastSeen:now-9e7,correctCount:1,wrongCount:0,nextReview:now-1000-i,stability:1,recent:[i%20?1:0]}});
    state.mistakes=[DEEN_BASE_QUESTIONS[150].id];if(state.adaptiveReviewMeta)delete state.adaptiveReviewMeta.balanced;DEEN_ADAPTIVE.balance();
    const due=Object.entries(state.reviewSchedule).filter(([,x])=>x.nextReview<=now);o.due=due.length;o.keepsWrong=due.some(([id])=>id===state.mistakes[0]);o.far=Math.max(...Object.values(state.reviewSchedule).map(x=>x.nextReview))-now;

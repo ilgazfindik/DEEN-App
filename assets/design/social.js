@@ -277,8 +277,10 @@
    return {key:y+'-'+m,name:nm,left:left||1};
   }catch(_){const n=new Date(d.getFullYear(),d.getMonth()+1,1);return {key:'g'+d.getFullYear()+'-'+(d.getMonth()+1),name:d.toLocaleDateString(lang(),{month:'long'}),left:Math.max(1,Math.round((n-d)/864e5))}}
  }
+ // Worked out once a day and language: it needs dozens of date formatters, and the home page asks every second and a half.
+ let hj=null;const month=()=>{const k=new Date().toDateString()+lang();if(!hj||hj.k!==k)hj={k,v:hijri()};return hj.v};
  function season(){
-  const h=hijri(),st=app(),xp=Number(st?.xp)||0;let s=read(SEASON,null);
+  const h=month(),st=app(),xp=Number(st?.xp)||0;let s=read(SEASON,null);
   if(!s||s.key!==h.key){s={key:h.key,base:xp,claimed:[]};write(SEASON,s)}
   const got=Math.max(0,xp-s.base);const claimed=s.claimed||[];let step=Math.max(0,...claimed.map(Number));while(step<STEPS&&got>=needAt(step+1))step++;return {...h,xp:got,step,claimed};
  }
@@ -417,6 +419,7 @@
  // lessons, the league and the season after four. Somebody who already plays sees everything.
  const early=n=>{try{if(navigator.webdriver===true&&localStorage.getItem('deen_first_test')!=='1')return false;const st=app();return (Number(st?.marketMeta?.lessonsDone)||0)<n&&(Number(st?.xp)||0)<n*160}catch(_){return false}};
  function renderRow(){
+  if(document.querySelector('#lesson.active,.cty'))return;
   const st=app(),anchor=document.getElementById('v5Return');let row=document.getElementById('socRow');
   if(!st||!st.onboarded||!anchor||early(2)){row?.remove();return}
   const all=!early(4),t=T(),d=dqToday(),s=season(),b=board,tier=b?b.tier:(read(LG,null)?.tier||0);

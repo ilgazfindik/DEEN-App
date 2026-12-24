@@ -202,7 +202,9 @@
    on:()=>!shut2(),words:()=>L(),play:(g,o)=>g==='stack'?stack(o):game(g,o),frame,box:c=>box(c),block,dialog:(who,text,end)=>{const b=box('cty-dlg');b.innerHTML='<div class="cty-face">'+face(who)+'</div><div class="cty-dlg-tx"><b>'+esc(person(who))+'</b><p>'+esc(text)+'</p></div><button type="button" class="cty-build" data-g="next">'+esc(L().next)+'</button>';C.snd('pop');b.addEventListener('click',e=>{if(e.target.closest('[data-g]')){C.hap('tap');shut();end?.()}});b.querySelector('button').focus({preventScroll:true})},face,ST,WL,busy:()=>!!room,shut,begin,book,act,show,built,site,left,state:()=>({...S(),step:step()?.k||'',game:step()?.g||''}),room:()=>room,
    // the line at the foot of the screen while nothing is selected
    card(){const s=S(),l=L();if(shut2())return'';if(s.c<0)return'<div class="cty-tx"><b>'+esc(l.t)+'</b><p>'+esc(l.intro)+'</p></div><button type="button" class="cty-build" data-c="story" data-do="begin">'+esc(l.start)+'</button>';
-    const p=step();if(p.k==='lesson'&&left()===0){advanceQuiet();return this.card()}const n=p.k==='find'?' '+l.found(s.got.length,p.spots.length):p.k==='lesson'?' · '+C.leftText(left()):'';
+    const p=step();if(p.k==='lesson'&&left()===0){advanceQuiet();return this.card()}
+    // Everything found, and the city was closed before the story went on: it goes on now.
+    if(p.k==='find'&&s.got.length>=p.spots.length&&!found){advanceQuiet();return this.card()}const n=p.k==='find'?' '+l.found(s.got.length,p.spots.length):p.k==='lesson'?' · '+C.leftText(left()):'';
     const k=p.k==='talk'||p.k==='choice'?['act',l.talk]:p.k==='game'?['act',l.play]:p.k==='stack'?['act',l.buildIt]:p.k==='lesson'?['lesson',l.lesson]:['show',l.show];
     return'<div class="cty-tx"><small class="cty-ch">'+esc((s.c>=BOOK1?l.sea+' · ':l.ch(s.c+1)+' · ')+l.c[s.c].t)+'</small><p class="cty-goal">'+esc(tx()[0])+'<b>'+esc(n)+'</b></p></div><button type="button" class="'+(k[0]==='act'?'cty-build':'cty-go')+'" data-c="'+(k[0]==='lesson'?'lesson':'story')+'" data-do="'+k[0]+'">'+esc(k[1])+'</button>'},
    click(k){if(k==='begin'){C.hap('tap');begin()}else if(k==='show'){C.hap('tap');show()}else if(k==='act'){C.hap('tap');const a=target();if(step().k==='stack'){show();act()}else if(a){show();reach(a,act)}}else if(k==='book'){C.hap('tap');book()}},
@@ -217,7 +219,8 @@
    tap(mx,my){if(room)return true;const p=step();if(!p||shut2())return false;for(const o of this.items()){const[x,y]=C.P(...o.at);if(Math.hypot(mx-x,my-y+(o.pic?6:22))<Math.max(o.pic?20:27,24/C.cam().s)){C.hap('select');if(p.k==='find')reach(o.at,()=>pick(o));else reach(o.at,act);return true}}return false},
    tick(){if(pend&&(!C.hero()?.path.length||performance.now()>pend.t)){const f=pend.f;pend=null;f()}}};
   function advanceQuiet(){const s=S();s.s++;s.got=[];C.save();C.layout()}
-  function pick(o){const s=S(),p=step();if(p?.k!=='find'||s.got.includes(o.i))return;s.got.push(o.i);C.snd('pop');C.hap('success');C.save();if(o.who)C.speak(o.at,person(o.who)+': '+L().yes);if(s.got.length>=p.spots.length)setTimeout(()=>{if(C.el()&&step()===p)advance()},o.who?1500:500);else C.panel()}
+  let found=false;
+  function pick(o){const s=S(),p=step();if(p?.k!=='find'||s.got.includes(o.i))return;s.got.push(o.i);C.snd('pop');C.hap('success');C.save();if(o.who)C.speak(o.at,person(o.who)+': '+L().yes);if(s.got.length>=p.spots.length){found=true;setTimeout(()=>{found=false;if(C.el()&&step()===p)advance()},o.who?1500:500)}else C.panel()}
  }
  window.DEEN_CITY_STORY=Object.freeze({version:'city-story-1',plan:PLAN,book1:BOOK1,letters:WORDS,words:T,attach});
 })();

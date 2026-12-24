@@ -388,7 +388,9 @@
   const st=app();const hist=Array.isArray(st.history)?st.history:[];if(!hist.length)return;
   const mm=mmeta();
   if(!mm.paidAt){mm.paidAt=Number(hist[hist.length-1].at)||Date.now();return} // first run: older lessons are not paid
-  const fresh=hist.filter(h=>Number(h.at)>mm.paidAt);if(!fresh.length)return;
+  // The clock was ahead for a while: the mark goes back, and lessons dated in the future are not paid twice.
+  const now=Date.now();if(mm.paidAt>now+6e4)mm.paidAt=Math.min(now,(Number(hist[hist.length-1].at)||now)-1);
+  const fresh=hist.filter(h=>Number(h.at)>mm.paidAt&&Number(h.at)<=now+6e4);if(!fresh.length)return;
   mm.paidAt=Math.max(...fresh.map(h=>Number(h.at)||0));
   try{countLessons(fresh)}catch(_){}
   const e=mm.earn=mm.earn&&usedDay(mm.earn.date)?mm.earn:{date:today(),n:0};

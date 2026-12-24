@@ -298,3 +298,12 @@ html body:has(#lesson.active):not(:has(.dcz-room)) #v5Toast{top:auto!important;b
 
 /* The cards before the questions: nothing may lie over their button. */
 html.ds-intro-open #v5Toast,html.ds-intro-open #toast,html.ds-intro-open .toast{opacity:0!important;pointer-events:none!important}
+
+/* Answers in the learner's own words: look, then say whether you knew it. */
+.self-think{margin:6px 0 14px;text-align:center;font-size:17px;font-weight:700;color:#dfe7ff}
+.self-show,.self-btn{min-height:56px;border:0;border-radius:18px;font:inherit;font-size:18px;font-weight:900;color:#3a2300;background:linear-gradient(180deg,#ffe49a,#f3b63f);box-shadow:0 4px 0 #94600f;cursor:pointer}
+.self-show{display:block;width:100%}.self-show:active,.self-btn:active{transform:translateY(3px);box-shadow:0 1px 0 #94600f}
+.self-check{display:grid;gap:12px;margin-top:12px;animation:ctySay .22s ease-out}.self-answer{margin:0;padding:14px 16px;border-radius:18px;border:2px solid #ffd76a;background:linear-gradient(180deg,#2b4a92,#172b66);color:#fff}
+.self-answer small{display:block;margin-bottom:4px;font-size:14px;font-weight:800;color:#ffe7a8}.self-answer b{font-size:18px;line-height:1.400;font-weight:800}
+.self-ask{margin:0;text-align:center;font-size:17px;font-weight:800;color:#fff}.self-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.self-btn.yes{color:#04301f;background:linear-gradient(180deg,#8df0c0,#3fcf93);box-shadow:0 4px 0 #1b7a52}.self-btn.no{color:#fff;background:linear-gradient(180deg,#5871b8,#364d92);box-shadow:0 4px 0 #1b2a5c}.self-btn:disabled{opacity:.55}.self-btn.on{opacity:1}

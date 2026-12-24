@@ -1,3 +1,26 @@
+    if(cur.type==='review'){
+      if(st.reviewAvailable)return{kind:'review',label:st.warmupFirst&&!st.lessons?'5 SORULUK ISINMA':'5 SORULUK HATIRLAMA',action:"startSmartReview('quick')",title:st.warmupFirst&&!st.lessons?'Önce hafızanı ısıt.':'Şimdi bilgiyi sabitle.',detail:st.due?`${st.due} tekrar vadesi geldi; kısa plan en önemlileri seçer.`:'5 soruluk adaptif tekrar, bugünkü öğrenmeyi hafızada tutmaya yardım eder.'};
+      if(st.nextLearning)return{kind:'lesson',label:'DERSLE DEVAM ET',action:st.nextLearning.action,title:'Tekrar planı dersinden sonra oluşacak.',detail:st.nextLearning.title+' · '+st.nextLearning.detail};
+      return{kind:'empty',label:'ÖĞRENME YOLUNA DÖN',action:'DEEN_SHOW_PATH()',title:'Tekrar planı için önce öğrenme geçmişi gerekiyor.',detail:'İlk öğrenme oturumundan sonra kişisel hafıza planın oluşur.'};
+    }
+    if(st.nextLearning)return{kind:st.nextLearning.kind,label:st.nextLearning.kind==='final'?'FİNALE GİR':'SIRADAKİ MİNİ DERS',action:st.nextLearning.action,title:st.nextLearning.kind==='final'?st.nextLearning.title:'Bugünkü yeni öğrenmeye devam et.',detail:st.nextLearning.title+' · '+st.nextLearning.detail};
+    if(st.reviewAvailable)return{kind:'review',label:'HIZLI TEKRAR',action:"startSmartReview('quick')",title:'Yeni içerik tamamlandı.',detail:'Bugün kısa bir tekrar yaparak hafızanı canlı tutabilirsin.'};
+    return{kind:'done',label:'YOLA DÖN',action:'DEEN_SHOW_PATH()',title:'Bugünkü öğrenme hazır.',detail:'Kaldığın noktadan devam edebilirsin.'};
+  }
+  function evaluate(date=day(),notify=true){
+    ensureJourney();const st=status(date),r=rec(date);if(!st.complete||r.claimed)return{claimed:false,status:st};
+    r.claimed=true;r.claimedAt=Date.now();if(!state.dailyJourneyMeta.claimedDates.includes(date))state.dailyJourneyMeta.claimedDates.push(date);
+    const xp=typeof award==='function'?award(r.xpReward):(state.xp=(state.xp||0)+r.xpReward,r.xpReward);state.currency=(state.currency||0)+r.sparklesReward;
+    const row={date,at:r.claimedAt,progressionSessions:st.progressionUnique,reviewSessions:st.reviewSessions,xp,sparkles:r.sparklesReward};state.dailyJourneyMeta.history=[...state.dailyJourneyMeta.history,row].slice(-120);
+    if(notify&&typeof toast==='function')toast(`Günlük yolculuk tamamlandı · +${xp} XP · +${r.sparklesReward} Pırıltı`);
+    try{saveState()}catch(e){}return{claimed:true,reward:{xp,sparkles:r.sparklesReward},status:status(date)};
+  }
+  function journeyHtml(){
+    const st=status(),ss=steps(st),act=nextAction(st),q=window.DEEN_RETENTION?.daily?.()||{done:0},weekly=window.DEEN_RETENTION?.weekly?.()||{days:0,goal:5};
+    const completed=st.complete,headline=completed?'Bugünün yolculuğu tamamlandı.':act.title;
+    const copy=completed?'Yeni öğrenme ve hatırlama hedefin tamam. Bugün daha fazla oturum yapman gerekmiyor.':act.detail;
+    const stepHtml=ss.map((x,i)=>`<div class="v650-step ${x.done?'done':x.current?'current':''}"><i>${x.done?'✓':i+1}</i><b>${esc(x.label)}</b><small>${esc(x.small)}</small></div>`).join('');
+    const cta=completed?primary('ÖĞRENME YOLUNA DÖN',"navigate('learnScreen')"):primary(act.label,act.action);
     return `<section class="lp-return v650-journey ${completed?'v650-complete':''}"><div class="v650-head"><div><span class="v5-kicker">BUGÜNKÜ YOLCULUK</span></div><div class="v650-plan-badge">${st.done}/${st.total}</div></div><h1>${esc(headline)}</h1><p>${esc(copy)}</p><div class="v650-steps" style="--v650-count:${Math.max(1,ss.length)}">${stepHtml}</div>${cta}<div class="v650-foot"><span>Görevler <b>${q.done||0}/3</b></span><span>Haftalık ritim <b>${Math.min(weekly.days||0,weekly.goal||5)}/${weekly.goal||5}</b></span>${st.due?`<span><b>${st.due}</b> tekrar</span>`:''}</div><div class="v650-soft">Ödüller yalnız öğrenme oturumları içindir; ibadetin kendisi puanlanmaz. Günlük plan bittikten sonra devam etmek isteğe bağlıdır.</div></section>`;
   }
   document.addEventListener('deen:return-card-rendered',()=>{try{evaluate(day(),false);const host=$('v5Return');if(host){host.innerHTML=journeyHtml();const stats=$('v5Stats');if(stats?.parentNode&&stats.nextElementSibling!==host)stats.after(host);const streak=$('v622StreakPanel');if(streak?.parentNode&&host.nextElementSibling!==streak)host.after(streak)}}catch(e){console.warn('V6.5.1 daily journey render',e)}});
@@ -242,15 +265,3 @@
   function meta(kind,c){
     if(kind==='daily')return{tier:'KÜÇÜK SANDIK',title:c.claimed?'Günlük sandık açıldı':c.ready?'Günlük sandığın hazır':'Günlük sandık',sub:c.claimed?'Bugünün görev ödülü daha önce toplandı.':c.ready?'3 görev mührü ve Bugünkü Yolculuk tamamlandı.':'3 görev mührü + tamamlanmış Bugünkü Yolculuk gerekir.',medium:false,progress:`${Math.min(Number(c.seals)||0,3)}/3 mühür`,pct:Math.min(100,(Number(c.seals)||0)/3*100)};
     return{tier:'ORTA SANDIK',title:c.claimed?'Haftalık sandık açıldı':c.ready?'Haftalık ritim ödülü hazır':'Haftalık ritim sandığı',sub:c.claimed?'Bu haftanın ödülü daha önce toplandı.':c.ready?'5 farklı günde Daily Journey tamamlandı.':'5 farklı günde Bugünkü Yolculuk tamamla.',medium:true,progress:`${Math.min(Number(c.days)||0,5)}/5 gün`,pct:Math.min(100,(Number(c.days)||0)/5*100)};
-  }
-  function rewardsFor(kind,c,claimedResult){
-    const r=safe(claimedResult?.reward||c.reward);
-    if(kind==='daily')return[{icon:'◇',value:Number(r.sparkles)||0,label:'PIRILTI',key:'sparkles'}];
-    return[{icon:'XP',value:Number(r.xp)||0,label:'BONUS XP',key:'xp'},{icon:'◇',value:Number(r.sparkles)||0,label:'PIRILTI',key:'sparkles'},{icon:'❄',value:Number(r.freeze)||0,label:'SERİ KORUMA',key:'freeze'}];
-  }
-  function animateNumber(el,target){target=Math.max(0,Math.round(Number(target)||0));if(off()||target<2){el.textContent='+'+target;return}const start=performance.now(),dur=520;const tick=t=>{const p=Math.min(1,Math.max(0,(t-start)/dur)),e=1-Math.pow(1-p,3);el.textContent='+'+Math.round(target*e);if(p<1)requestAnimationFrame(tick)};requestAnimationFrame(tick)}
-  function renderLoot(host,items){host.style.setProperty('--cols',String(Math.max(1,items.length)));host.innerHTML=items.map((x,i)=>`<div class="v670-loot-item" style="--delay:${i*100}ms"><div class="v670-loot-icon">${esc670(x.icon)}</div><strong data-reward="${esc670(x.key)}">+0</strong><small>${esc670(x.label)}</small></div>`).join('');setTimeout(()=>items.forEach(x=>{const el=host.querySelector(`[data-reward="${x.key}"]`);if(el)animateNumber(el,x.value)}),off()?0:260)}
-  function openReward(kind){
-    closeExisting(); const st=status(),c=safe(kind==='weekly'?st.weeklyChest:st.dailyChest),m=meta(kind,c),claimed=!!c.claimed,ready=!!c.ready,next=nextTarget(kind);
-    const d=document.createElement('dialog');d.className='v670-reward';d.setAttribute('aria-labelledby','v670Title');
-    d.innerHTML=`<div class="v670-card ${m.medium?'medium':''} ${claimed?'claimed opened':''}"><div class="v670-glow"></div><div class="v670-rings"></div><button class="v670-close" aria-label="Kapat">×</button><div class="v670-tier">${m.tier}</div><h2 id="v670Title">${esc670(m.title)}</h2><p class="v670-sub">${esc670(m.sub)}</p><div class="v670-chest-stage"><div class="v670-rays"></div><div class="v670-chest"><div class="v670-chest-lid"></div><div class="v670-chest-base"></div><div class="v670-chest-band"></div><div class="v670-lock"></div></div><div class="v670-sparks"><i>✦</i><i>✦</i><i>✦</i><i>✦</i><i>✦</i><i>✦</i></div></div><div class="v670-progress"><div class="v670-progress-row"><span>${kind==='daily'?'Görev mühürleri':'Tamamlanmış günler'}</span><b>${esc670(m.progress)}</b></div><div class="v670-track"><i style="--pct:${m.pct}%"></i></div></div><button class="v670-open" ${(!ready||claimed)?'disabled':''}>${claimed?'DAHA ÖNCE AÇILDI':ready?'SANDIĞI AÇ':'SANDIK HENÜZ KİLİTLİ'}</button><div class="v670-reveal"><div class="v670-loot"></div><div class="v670-next"><div class="v670-next-icon">${esc670(next.icon)}</div><div><b>${esc670(next.title)}</b><small>${esc670(next.copy)}</small></div></div><button class="v670-continue">${next.action==='weekly'?'HAFTALIK SANDIĞA GEÇ':'YOLCULUĞA DÖN'}</button></div><div class="v670-safety">Ödül öğrenme ve hatırlama davranışına aittir; ibadetin kendisi puanlanmaz. Premium dini içeriği kilitlemez.</div></div>`;

@@ -1,3 +1,21 @@
+.question-frame.v730-playful #questionIcon{display:none!important}
+.question-frame.v730-playful #qStage{display:block!important;width:100%!important;font-size:8px!important;color:#77989f!important;letter-spacing:1.15px!important;margin:0 0 6px!important;text-align:center!important}
+.question-frame.v730-playful #qMeta{display:flex!important;align-items:center;gap:5px;width:max-content!important;max-width:100%!important;margin:0 auto 9px!important;padding:5px 8px!important;border:1px solid rgba(125,214,194,.22);border-radius:999px;background:rgba(14,59,65,.5);font-size:7px!important;letter-spacing:.8px!important;color:#a8e6d7!important}
+.v730-presenter{display:grid;grid-template-columns:78px minmax(0,1fr);gap:10px;align-items:end;margin:0 0 10px;position:relative}
+.v730-avatar-wrap{height:86px;display:flex;align-items:flex-end;justify-content:center;position:relative}
+.v730-avatar-wrap:after{content:'';position:absolute;left:10px;right:10px;bottom:0;height:16px;border-radius:50%;background:rgba(0,0,0,.22);filter:blur(7px)}
+.v730-avatar{width:74px;height:82px;position:relative;z-index:1;filter:drop-shadow(0 8px 9px rgba(0,0,0,.2));transform-origin:50% 90%}
+.v730-avatar svg{display:block;width:100%;height:100%;overflow:visible}
+.v730-bubble{position:relative;min-height:68px;border:1px solid rgba(131,199,190,.3);border-radius:18px 18px 18px 7px;background:linear-gradient(180deg,rgba(25,65,72,.96),rgba(15,48,57,.98));padding:11px 12px 10px;box-shadow:0 8px 22px rgba(0,0,0,.12)}
+.v730-bubble:before{content:'';position:absolute;left:-8px;bottom:12px;width:15px;height:15px;background:#10343d;border-left:1px solid rgba(131,199,190,.3);border-bottom:1px solid rgba(131,199,190,.3);transform:rotate(45deg);border-radius:0 0 0 4px}
+.v730-speaker{display:block;font-size:7px;letter-spacing:1px;font-weight:950;color:#efcc7c;margin-bottom:4px;text-transform:uppercase}
+.v730-line{display:block;font-size:12px;line-height:1.38;font-weight:740;color:#edf8f6}
+.question-frame.v730-playful #questionText{font-family:inherit!important;font-size:clamp(18px,5.1vw,23px)!important;line-height:1.17!important;text-align:left!important;letter-spacing:-.25px!important;margin:6px 0 7px!important;max-width:none!important;color:#fff!important}
+.question-frame.v730-playful #qType{font-size:9px!important;line-height:1.4!important;color:#91adb3!important;text-align:left!important;margin:0 0 12px!important}
+.question-frame.v730-playful #answerArea{gap:9px!important}
+.question-frame.v730-playful .options,.question-frame.v730-playful .v710-decisions,.question-frame.v730-playful .v710-clues{gap:8px!important}
+.question-frame.v730-playful .option,.question-frame.v730-playful .v710-decision,.question-frame.v730-playful .v710-clue,.question-frame.v730-playful .fill-choice{border-radius:16px!important;border-color:rgba(99,147,156,.36)!important;background:linear-gradient(180deg,rgba(21,59,69,.98),rgba(13,43,52,.98))!important;min-height:54px!important;box-shadow:0 3px 0 rgba(4,24,30,.65)!important}
+.question-frame.v730-playful .option:nth-child(2n),.question-frame.v730-playful .v710-decision:nth-child(2n){background:linear-gradient(180deg,rgba(38,54,75,.96),rgba(25,42,61,.98))!important;border-color:rgba(142,148,220,.28)!important}
 .question-frame.v730-playful .option.selected,.question-frame.v730-playful .v710-decision.selected,.question-frame.v730-playful .v710-clue.selected,.question-frame.v730-playful .fill-choice.selected{border-color:#76ddc1!important;background:linear-gradient(180deg,#1d5b53,#174a46)!important;transform:translateY(-1px)}
 .question-frame.v730-playful .option-label,.question-frame.v730-playful .v710-decision,.question-frame.v730-playful .v710-clue{font-size:12px!important;line-height:1.3!important;font-weight:760!important}
 .question-frame.v730-playful .option-badge,.question-frame.v730-playful .fill-choice-badge{display:none!important}
@@ -353,47 +371,3 @@ This placeholder preserves segment 18 in the fixed release manifest without rest
   if(q.type===TYPES.FILL_BLANK&&(q.answer===undefined||q.answer===null||(Array.isArray(q.answer)&&!q.answer.length)))errors.push('missing_answer');
   if(q.type===TYPES.MATCH){const pairs=q.pairs||q.answer;if(!Array.isArray(pairs)||pairs.length<2)errors.push('missing_pairs')}
   if(q.type===TYPES.SEQUENCE&&!Array.isArray(q.answer||q.sequence))errors.push('missing_sequence');
-  if(q.type===TYPES.PRONUNCIATION&&!String(q.targetText??q.answer??'').trim())errors.push('missing_target_text');
-  return {valid:errors.length===0,errors,question:q};
- }
- function sameValue(a,b){return normText(optionValue(a))===normText(optionValue(b))}
- function canonicalPairs(v){
-  if(!v)return[];
-  if(Array.isArray(v))return v.map(x=>Array.isArray(x)?[normText(x[0]),normText(x[1])]:[normText(x?.left??x?.key),normText(x?.right??x?.value)]).sort((a,b)=>a[0].localeCompare(b[0],'tr'));
-  if(typeof v==='object')return Object.entries(v).map(([k,val])=>[normText(k),normText(val)]).sort((a,b)=>a[0].localeCompare(b[0],'tr'));
-  return[];
- }
- function grade(input,response){
-  const q=normalizeQuestion(input);
-  if(q.type===TYPES.PRONUNCIATION)return {gradable:false,correct:null,reason:'speech_engine_required'};
-  let correct=false;
-  if([TYPES.MCQ,TYPES.CARD,TYPES.SCENARIO,TYPES.ODD_ONE_OUT,TYPES.LISTEN_SELECT].includes(q.type)) correct=sameValue(response,q.answer);
-  else if(q.type===TYPES.TRUE_FALSE) correct=Boolean(response)===q.answer;
-  else if(q.type===TYPES.FILL_BLANK){const accepted=Array.isArray(q.answer)?q.answer:[q.answer];correct=accepted.some(a=>normText(a)===normText(response))}
-  else if(q.type===TYPES.SEQUENCE){const expected=q.answer||q.sequence||[],got=Array.isArray(response)?response:[];correct=expected.length===got.length&&expected.every((x,i)=>sameValue(x,got[i]))}
-  else if(q.type===TYPES.MATCH){const expected=canonicalPairs(q.pairs||q.answer),got=canonicalPairs(response);correct=expected.length===got.length&&expected.every((p,i)=>p[0]===got[i]?.[0]&&p[1]===got[i]?.[1])}
-  return {gradable:true,correct,answer:clone(q.answer??q.pairs??q.sequence??null)};
- }
- function shuffle(a,rng=Math.random){const out=[...a];for(let i=out.length-1;i>0;i--){const j=Math.floor(rng()*(i+1));[out[i],out[j]]=[out[j],out[i]]}return out}
- function buildSection(pool,opts={}){
-  const count=Math.max(1,Number(opts.count)||10),rng=typeof opts.rng==='function'?opts.rng:Math.random;
-  let items=(Array.isArray(pool)?pool:[]).map(normalizeQuestion);
-  if(Array.isArray(opts.allowedTypes)&&opts.allowedTypes.length){const allowed=new Set(opts.allowedTypes);items=items.filter(q=>allowed.has(q.type))}
-  items=shuffle(items,rng);
-  const out=[],usedTypeCount={};
-  while(items.length&&out.length<count){
-   const last=out.at(-1)?.type,prev=out.at(-2)?.type;
-   let candidates=items.filter(q=>q.type!==last&&q.type!==prev);
-   if(!candidates.length)candidates=items.filter(q=>q.type!==last);
-   if(!candidates.length)candidates=items;
-   candidates.sort((a,b)=>(usedTypeCount[a.type]||0)-(usedTypeCount[b.type]||0));
-   const min=usedTypeCount[candidates[0]?.type]||0;
-   const best=candidates.filter(q=>(usedTypeCount[q.type]||0)===min);
-   const pick=best[Math.floor(rng()*best.length)]||candidates[0];
-   out.push(pick);usedTypeCount[pick.type]=(usedTypeCount[pick.type]||0)+1;
-   items.splice(items.indexOf(pick),1);
-  }
-  return out;
- }
- function analyzeSection(items){
-  const q=(items||[]).map(normalizeQuestion),types=q.map(x=>x.type),counts={};types.forEach(t=>counts[t]=(counts[t]||0)+1);

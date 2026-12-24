@@ -1,3 +1,51 @@
+  unit:[[392,0,.36],[493.88,.10,.35],[587.33,.20,.36],[783.99,.40,.42]],
+  section:[[392,0,.38],[523.25,.13,.36],[659.25,.26,.36],[783.99,.43,.44],[1046.5,.62,.40]],
+  gold:[[440,0,.34],[554.37,.11,.35],[659.25,.24,.38],[880,.40,.44],[1108.73,.61,.43]],
+  level:[[392,0,.15],[493.88,.09,.16],[659.25,.18,.18],[783.99,.29,.24]],
+  reward:[[523.25,0,.13],[698.46,.09,.19]]
+ };
+ function enabled(){return !!state.settings.sound&&!document.hidden}
+ function ensure(){if(context)return context;const Audio=window.AudioContext||window.webkitAudioContext;if(!Audio)return null;context=new Audio();stats.contexts++;master=context.createGain();master.gain.value=.245;master.connect(context.destination);return context}
+ function unlock(){if(!enabled())return;try{const c=ensure();if(!c)return;unlocked=true;if(c.state==='suspended')Promise.resolve(c.resume()).catch(()=>{})}catch(_){}}
+ function release(group){if(group.released)return;group.released=true;clearTimeout(group.timer);for(const voice of group.voices){try{voice.o.onended=null;voice.o.stop();voice.o.disconnect();voice.g.disconnect()}catch(_){}voices.delete(voice)}group.voices.clear();try{group.gain.disconnect()}catch(_){}groups.delete(group)}
+ function fade(group){if(group.closing)return;group.closing=true;try{const t=context.currentTime;group.gain.gain.cancelScheduledValues(t);group.gain.gain.setTargetAtTime(0,t,.008);for(const v of group.voices)v.o.stop(t+.035)}catch(_){release(group)}}
+ function stop(){serial++;for(const g of [...groups])release(g)}
+ function schedule(kind,token){
+  if(!enabled()||token!==serial||!context||context.state==='suspended')return false;
+  const notes=motifs[kind]||motifs.reward,c=context,t=c.currentTime+.004;
+  for(const g of [...groups])if(kind!=='click'||g.kind==='click')fade(g);
+  if(voices.size+notes.length>16)return false;
+  const gain=c.createGain();gain.gain.value=kind==='click'?.24:kind==='wrong'?.55:1;gain.connect(master);
+  const group={gain,voices:new Set(),kind,closing:false,released:false,timer:0};groups.add(group);
+  for(const [hz,delay,duration]of notes){
+   const o=c.createOscillator(),g=c.createGain(),at=t+delay;o.type=kind==='wrong'||kind==='click'?'sine':'triangle';o.frequency.setValueAtTime(hz,at);
+   g.gain.setValueAtTime(.0001,at);g.gain.exponentialRampToValueAtTime(.10/Math.sqrt(notes.length),at+.008);g.gain.exponentialRampToValueAtTime(.0001,at+duration);
+   o.connect(g);g.connect(gain);const voice={o,g};group.voices.add(voice);voices.add(voice);stats.oscillators++;
+   o.onended=()=>{try{o.disconnect();g.disconnect()}catch(_){}voices.delete(voice);group.voices.delete(voice);if(!group.voices.size)release(group)};
+   o.start(at);o.stop(at+duration+.01);
+  }
+  stats.played++;stats.maxVoices=Math.max(stats.maxVoices,voices.size);
+  group.timer=setTimeout(()=>release(group),Math.ceil(Math.max(...notes.map(n=>n[1]+n[2]))*1000)+250);return true;
+ }
+ function play(kind='click'){
+  if(!enabled())return false;const now=Date.now();if(now-lastAt<65&&(kind==='click'||kind===lastKind))return false;
+  if(kind==='click'&&now-lastAt<160)return false;lastAt=now;lastKind=kind;
+  if(kind==='correct'){kind=['correct','correct2','correct3'][variation++%3]}
+  const token=++serial;
+  try{const c=ensure();if(!c)return false;if(c.state==='suspended'){Promise.resolve(c.resume()).then(()=>schedule(kind,token)).catch(()=>{});return true}return schedule(kind,token)}catch(_){return false}
+ }
+ function settingsChanged(){if(!enabled())stop()}
+ return {play,unlock,stop,settingsChanged,diagnostics:()=>({...stats,activeVoices:voices.size,activeGroups:groups.size,unlocked}),patterns:()=>Object.fromEntries(Object.entries(motifs).map(([k,v])=>[k,{notes:v.length,duration:Math.max(...v.map(n=>n[1]+n[2]))}]))};
+})();
+window.DEENSound=DEENSound;
+
+/* Finite, scoped effects. No persistent frame loops; all visual rewards read committed state. */
+const DEENFeel=(()=>{
+ const scopes=new Map(),counts=new WeakMap(),headerValues=new Map();let live=0,totalCreated=0;
+ function bucket(scope){if(!scopes.has(scope))scopes.set(scope,{timers:new Set(),frames:new Set(),cleanups:new Set()});return scopes.get(scope)}
+ function later(scope,fn,ms){const b=bucket(scope),id=setTimeout(()=>{b.timers.delete(id);fn()},ms);b.timers.add(id);return id}
+ function frame(scope,fn){const b=bucket(scope),id=requestAnimationFrame(t=>{b.frames.delete(id);fn(t)});b.frames.add(id);return id}
+ function cleanup(scope,fn){bucket(scope).cleanups.add(fn);return fn}
  function end(scope){const b=scopes.get(scope);if(!b)return;for(const id of b.timers)clearTimeout(id);for(const id of b.frames)cancelAnimationFrame(id);for(const fn of [...b.cleanups])fn();scopes.delete(scope)}
  function endAll(){for(const scope of [...scopes.keys()])end(scope)}
  function classes(el,names,scope,ms){if(!el||motionOff())return;const list=names.split(' ');el.classList.remove(...list);el.classList.add(...list);const clear=cleanup(scope,()=>el.classList.remove(...list));later(scope,clear,ms)}
@@ -504,88 +552,3 @@ window.DEEN_GAMEPLAY_FEEL_VERSION='5.2.0';
         typeCounts:{},conceptCounts:{},variantCounts:{},profile,reviewMode:false
       };
       const desiredDiversity=Math.min(target===10?5:3,new Set(pool.map(q=>q.activity_type)).size);
-      const hardAvailable=profile.challenge&&pool.some(q=>q.difficulty==='hard');
-      for(let si=0;si<slots.length;si++){
-        const slot={...slots[si]};
-        const distinct=Object.keys(ctx.typeCounts).length;
-        const remaining=slots.length-si;
-        const diversityNeeded=desiredDiversity-distinct;
-        if(diversityNeeded>=remaining)slot.newType=true;
-        if(hardAvailable&&si===slots.length-1&&!ctx.out.some(q=>q.difficulty==='hard'))slot.forceHard=true;
-
-        let q=this.pick(pool,slot,ctx);
-        if(!q)q=this.pick(pool,{newType:slot.newType,forceHard:slot.forceHard},ctx);
-        if(!q)break;
-        ctx.out.push(q);ctx.used.add(q.id);
-        ctx.typeCounts[q.activity_type]=(ctx.typeCounts[q.activity_type]||0)+1;
-        ctx.conceptCounts[q.concept_id]=(ctx.conceptCounts[q.concept_id]||0)+1;
-        if(q.variant_group_id)ctx.variantCounts[q.variant_group_id]=(ctx.variantCounts[q.variant_group_id]||0)+1;
-      }
-      while(ctx.out.length<target){
-        const q=this.pick(pool,{priority:true},ctx);
-        if(!q)break;
-        ctx.out.push(q);ctx.used.add(q.id);
-        ctx.typeCounts[q.activity_type]=(ctx.typeCounts[q.activity_type]||0)+1;
-        ctx.conceptCounts[q.concept_id]=(ctx.conceptCounts[q.concept_id]||0)+1;
-        if(q.variant_group_id)ctx.variantCounts[q.variant_group_id]=(ctx.variantCounts[q.variant_group_id]||0)+1;
-      }
-      return this.repairSequence(ctx.out,pool,target,profile);
-    },
-    repairSequence(out,pool,target,profile){
-      const arr=[...out];
-      const ids=new Set(arr.map(q=>q.id));
-      const typeCounts=()=>arr.reduce((m,q)=>(m[q.activity_type]=(m[q.activity_type]||0)+1,m),{});
-      const desired=Math.min(target===10?5:3,new Set(pool.map(q=>q.activity_type)).size);
-
-      // Guarantee minimum activity diversity when the stage pool supports it.
-      let guard=0;
-      while(new Set(arr.map(q=>q.activity_type)).size<desired&&guard++<12){
-        const present=new Set(arr.map(q=>q.activity_type));
-        const candidates=pool.filter(q=>!ids.has(q.id)&&!present.has(q.activity_type));
-        if(!candidates.length)break;
-        const q=weightedChoice(candidates,x=>Math.max(.01,weight(x)));
-        const tc=typeCounts();
-        let idx=-1;
-        for(let i=arr.length-1;i>=1;i--)if(tc[arr[i].activity_type]>1){idx=i;break}
-        if(idx<0)break;
-        ids.delete(arr[idx].id);arr[idx]=q;ids.add(q.id);
-      }
-
-      // Challenge lessons must contain a hard item when the source pool has one.
-      if(profile.challenge&&pool.some(q=>q.difficulty==='hard')&&!arr.some(q=>q.difficulty==='hard')){
-        const candidates=pool.filter(q=>q.difficulty==='hard'&&!ids.has(q.id));
-        if(candidates.length){
-          const q=weightedChoice(candidates,x=>Math.max(.01,weight(x)));
-          const tc=typeCounts();
-          let idx=-1;
-          for(let i=arr.length-1;i>=1;i--)if(arr[i].difficulty!=='hard'&&tc[arr[i].activity_type]>1){idx=i;break}
-          if(idx<0)idx=arr.length-1;
-          ids.delete(arr[idx].id);arr[idx]=q;ids.add(q.id);
-        }
-      }
-
-      // Reorder the selected set so no interaction type appears 3 times consecutively.
-      // This preserves the chosen questions (and therefore weakness/difficulty priorities)
-      // while distributing dominant activity types more naturally.
-      const grouped={};
-      arr.forEach(q=>(grouped[q.activity_type]??=[]).push(q));
-      const reordered=[];
-      while(reordered.length<arr.length){
-        const last=reordered[reordered.length-1]?.activity_type;
-        const prev=reordered[reordered.length-2]?.activity_type;
-        const blocked=(last&&prev&&last===prev)?last:null;
-        let types=Object.keys(grouped).filter(t=>grouped[t].length&&t!==blocked);
-        if(!types.length)types=Object.keys(grouped).filter(t=>grouped[t].length);
-        types.sort((a,b)=>grouped[b].length-grouped[a].length);
-        const chosen=types[0];
-        reordered.push(grouped[chosen].shift());
-      }
-      return reordered;
-    },
-    reviewCompose(pool,target){
-      const clean=[...pool].filter(q=>!audioBlocked(q)&&!deenRetired(q));
-      if(clean.length<=target)return clean;
-      const ctx={
-        out:[],used:new Set(),recent:new Set(state.lastReviewIds||[]),
-        typeCounts:{},conceptCounts:{},variantCounts:{},
-        profile:{support:false,stretch:false,challenge:false},reviewMode:true
