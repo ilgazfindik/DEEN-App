@@ -126,11 +126,12 @@ Açık kalanlar:
 - Şehirdeki 30 kısa bilgi ve külliyedeki 16 bilgi bir bilene okutulmalı.
 - Şehrin hayatı (`assets/design/city-life.js`): konuşan insanlar, günde bir komşu ricası (2-4 ders, 15 Pırıltı), mevsim ve hava, şehir sesleri (uygulamanın ses ayarına bağlı), mahalle tamamlama sandığı, resim paylaşma, hayvanın karşılaması ve hediye ev.
 - Şehrin devamı (`assets/design/city-extra.js`): yapı seviyeleri (3 yıldız), yapıdan ders ve rehberlere geçiş, girilen yerler (fırın, rasathane, kıraathane; günde bir kez 5'er Pırıltı), 12 kişilik sakinler albümü, hayvanlar, cuma / kandil / âşûrâ günleri (hesaplanan takvim, resmî takvimden bir gün farklı olabilir).
-- Sonraya kalan: yeni şehirler (Kudüs, Kurtuba, Buhara), yapıları taşıma ve süsleme.
+- Sonraya kalan: yeni şehirler (Kudüs, Kurtuba, Buhara).
 
 ## Sırada (Build 163 sonrası)
 - Dalda: İngilizcede "Recitation hazır" yerine "Recitation ready".
 - `visual-regression` referans resimleri yenilenecek (33 ekranın 19'u eski tasarıma göre).
 - Hocaya okutulacak 117 metin: https://claude.ai/artifact/Aum1QVP1LiXjys5J8VpLg8 (sahibi paylaşacak).
-- Dalda (BUILD 9850bugun, yayın onayı bekliyor): şehrin hikâyesi "Kayıp Vakıf Defteri" (`assets/design/city-story.js`): 7 bölüm (son 3'ü "Denizcinin Haritası", liman açılınca); konuşma, seçimli konuşma, haritada arama, 7 bulmaca (boru, terazi, ayna, ekmek paylaştırma), taş taş inşa oyunu, toplam 5 ders. Yeni yapılar: su terazisi, yel değirmeni, ışık kulesi, vakıf evi. Test: `scripts/test-city.cjs 6`. Defterin 4 sayfası hoca listesine eklenecek.
+- Dalda (BUILD 9860duzen, yayın onayı bekliyor): şehrin hikâyesi "Kayıp Vakıf Defteri" (`assets/design/city-story.js`): 7 bölüm (son 3'ü "Denizcinin Haritası", liman açılınca); konuşma, seçimli konuşma, haritada arama, 7 bulmaca (boru, terazi, ayna, ekmek paylaştırma), taş taş inşa oyunu, toplam 5 ders. Yeni yapılar: su terazisi, yel değirmeni, ışık kulesi, vakıf evi. Test: `scripts/test-city.cjs 6`. Defterin 4 sayfası hoca listesine eklenecek.
 - "Bugün" menüsü (`assets/design/city-more.js`): günün inşaatı (herkese aynı yapı, halka sıralaması; `city_daily_score`, canlıda), fırın dükkânı ve sadaka taşı, yol arkadaşının evi (18 eşya), Ramazan günlüğü (30 gün, 15 kandile bayram sandığı; ilk kullanım Şubat 2027). Test: `scripts/test-city.cjs 7`.
+- Şehri düzenleme (`assets/design/city-edit.js`): yapıları taşıma (iskele, gemi, fener hariç), 13 süs (10-60 Pırıltı, en fazla 60 tane, kaldırınca tam iade). Yol, su, külliye, hikâye yerleri ve kapalı mahalleler boş kalır. Arkadaşın şehrini gezen, yapıları eski yerlerinde görür (sunucuya düzen gönderilmiyor). Test: `scripts/test-city.cjs 9`.
