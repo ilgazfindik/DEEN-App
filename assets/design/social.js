@@ -138,16 +138,19 @@
  async function todays(){
   const p=pool(),l=lang(),day=dayKey();if(!p.length)return [];
   if(l!=='tr'){try{await window.DEEN_CONTENT_LOCALE?.preload?.(l)}catch(_){}}
-  // The whole pool is walked in a fixed mixed order, five a day, so a question returns only after all the others.
-  const mixed=p.map(q=>[hash('ilnura:'+q.id),q]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]),out=[],from=dn(day)*5;
-  for(let k=0;out.length<5&&k<mixed.length;k++){
-   const q=mixed[(((from+k)%mixed.length)+mixed.length)%mixed.length];
+  // The whole pool is dealt into days of five questions from five units, so a question returns only after all the others.
+  const by=new Map();for(const q of p){const u=String(q.stage_id||'').slice(0,3);if(!by.has(u))by.set(u,[]);by.get(u).push(q)}
+  for(const [u,l] of by)by.set(u,l.map(q=>[hash('ilnura:'+q.id),q]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]));
+  const days=[];for(let d=0;;d++){const top=[...by].filter(x=>x[1].length).sort((a,b)=>b[1].length-a[1].length||hash(d+a[0])-hash(d+b[0])).slice(0,5);if(!top.length||(top.length<5&&days.length))break;days.push(top.map(x=>x[1].pop()))}
+  const out=[],units=new Set(),from=((dn(day)%days.length)+days.length)%days.length,mixed=days.slice(from).concat(days.slice(0,from)).flat();
+  for(const q of mixed){
+   if(out.length>=5)break;const u=String(q.stage_id||'').slice(0,3);if(units.has(u))continue;
    let v={id:q.id,text:q.question_tr,options:q.options_tr.slice(),answer:q.correct_answer,note:q.explanation_tr||'',tf:q.activity_type==='true_false'};
    if(l!=='tr'){let tq=null;try{tq=window.DEEN_CONTENT_LOCALE?.translateQuestion?.(q)}catch(_){}
     if(!tq||!Array.isArray(tq.options_tr)||!tq.options_tr.includes(tq.correct_answer)||tq.question_tr===q.question_tr)continue;
     v={id:q.id,text:tq.question_tr,options:tq.options_tr.slice(),answer:tq.correct_answer,note:(tq.explanation_tr&&tq.explanation_tr!==q.explanation_tr)?tq.explanation_tr:'',tf:v.tf}}
    if(!v.tf){let s=hash(day+q.id);v.options=v.options.map(o=>[o,(s=(Math.imul(s,1103515245)+12345)>>>0)]).sort((a,b)=>a[1]-b[1]).map(x=>x[0])}
-   out.push(v);
+   units.add(u);out.push(v);
   }
   return out;
  }

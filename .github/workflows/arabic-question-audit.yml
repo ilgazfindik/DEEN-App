@@ -97,6 +97,7 @@ jobs:
           node scripts/test-question-report.cjs
           node scripts/test-sales-off.cjs
           node scripts/test-social.cjs
+          node scripts/test-play-findings.cjs
           node scripts/test-ibadet.cjs
           node scripts/test-no-zoom.cjs
           node scripts/test-withheld-meal.cjs
