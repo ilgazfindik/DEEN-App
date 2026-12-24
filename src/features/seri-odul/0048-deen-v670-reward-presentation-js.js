@@ -31,7 +31,7 @@
     if(kind==='daily')return[{icon:'◇',value:Number(r.sparkles)||0,label:'PIRILTI',key:'sparkles'}];
     return[{icon:'XP',value:Number(r.xp)||0,label:'BONUS XP',key:'xp'},{icon:'◇',value:Number(r.sparkles)||0,label:'PIRILTI',key:'sparkles'},{icon:'❄',value:Number(r.freeze)||0,label:'SERİ KORUMA',key:'freeze'}];
   }
-  function animateNumber(el,target){target=Math.max(0,Math.round(Number(target)||0));if(off()||target<2){el.textContent='+'+target;return}const start=performance.now(),dur=520;const tick=t=>{const p=Math.min(1,(t-start)/dur),e=1-Math.pow(1-p,3);el.textContent='+'+Math.round(target*e);if(p<1)requestAnimationFrame(tick)};requestAnimationFrame(tick)}
+  function animateNumber(el,target){target=Math.max(0,Math.round(Number(target)||0));if(off()||target<2){el.textContent='+'+target;return}const start=performance.now(),dur=520;const tick=t=>{const p=Math.min(1,Math.max(0,(t-start)/dur)),e=1-Math.pow(1-p,3);el.textContent='+'+Math.round(target*e);if(p<1)requestAnimationFrame(tick)};requestAnimationFrame(tick)}
   function renderLoot(host,items){host.style.setProperty('--cols',String(Math.max(1,items.length)));host.innerHTML=items.map((x,i)=>`<div class="v670-loot-item" style="--delay:${i*100}ms"><div class="v670-loot-icon">${esc670(x.icon)}</div><strong data-reward="${esc670(x.key)}">+0</strong><small>${esc670(x.label)}</small></div>`).join('');setTimeout(()=>items.forEach(x=>{const el=host.querySelector(`[data-reward="${x.key}"]`);if(el)animateNumber(el,x.value)}),off()?0:260)}
   function openReward(kind){
     closeExisting(); const st=status(),c=safe(kind==='weekly'?st.weeklyChest:st.dailyChest),m=meta(kind,c),claimed=!!c.claimed,ready=!!c.ready,next=nextTarget(kind);

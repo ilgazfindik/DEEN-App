@@ -249,7 +249,7 @@
   let written=el.textContent=String(from);
   const step=now=>{
    if(!el.isConnected||el.textContent!==written){counting.delete(id);return}
-   const k=Math.min(1,(now-t0)/dur),before=written;written=el.textContent=k>=1?final:String(Math.round(from+(to-from)*ease(k)));
+   const k=Math.min(1,Math.max(0,(now-t0)/dur)),before=written;written=el.textContent=k>=1?final:String(Math.round(from+(to-from)*ease(k)));
    if(written!==before)sfx('tick');
    if(k<1)requestAnimationFrame(step);else counting.delete(id);
   };
