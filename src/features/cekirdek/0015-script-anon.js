@@ -1114,7 +1114,7 @@ function sound(kind){if(!state.settings.sound)return false;return DEENSound.play
 function toast(text){const t=$('v5Toast');if(!t)return;const d=$('v5Sheet');(d?.open?d:$('phone')).append(t);t.textContent=text;t.classList.add('show');clearTimeout(toast.timer);toast.timer=setTimeout(()=>t.classList.remove('show'),3200)}
 function bar(p){p=Math.min(100,Math.max(0,p));return `<div class="v5-bar" role="progressbar" aria-label="İlerleme" aria-valuenow="${Math.round(p)}" aria-valuemin="0" aria-valuemax="100"><i style="width:${p}%"></i></div>`}
 function primary(label,action){return `<button class="v5-primary" onclick="${action}">${label}</button>`}
-function list(label,action,right='→',extra=''){return `<button class="v5-listbtn ${extra}" onclick="${action}"><span>${label}</span><b>${right}</b></button>`}
+function list(label,action,right='→',extra=''){return `<button class="v5-listbtn ${extra}" onclick="${action}"><span>${label}</span><b>${right==='→'&&deenLang()==='ar'?'←':right}</b></button>`}
 function heading(k,title,sub=''){return `<div class="v5-kicker">${k}</div><h1 class="v5-title">${title}</h1><p class="v5-muted">${sub}</p>`}
 function metrics(a){return '<div class="v5-metricrow">'+a.map(([n,s])=>`<span>${n}<small>${s}</small></span>`).join('')+'</div>'}
 let sheetFocus;function sheet(title,body){$('v5Sheet').classList.toggle('deen-intro-dialog',String(body).includes('deen-stage-intro'));$('v5SheetTitle').textContent=title;$('v5SheetBody').innerHTML=body;if(!$('v5Sheet').open){sheetFocus=document.activeElement;$('v5Sheet').showModal()}$('v5Sheet').scrollTop=0}

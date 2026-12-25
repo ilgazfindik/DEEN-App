@@ -1,3 +1,18 @@
+   'ANLA':['match','puzzle_complete','odd_one_out','scenario'],
+   'UYGULA':['happy_path','drag_drop_place','scenario','color_shape_sort'],
+   'HATIRLA':['fill_blank','sequence','sticker_reward','match'],
+   'DİNLE':['listen_point','listen_select','emote_choice'],
+   'USTALAŞ':['puzzle_complete','happy_path','scenario','match','sticker_reward']
+  };
+
+  let plans=0,lastPlan=null,noRepeatStreak=0;
+
+  // Soru tipini sınıflandır
+  function classify(q){
+   try{
+    if(window.DEEN_LESSON_ORCHESTRATOR?.classify){
+     const orchClass=window.DEEN_LESSON_ORCHESTRATOR.classify(q);
+     if(orchClass)return orchClass;
     }
    }catch(_){}
 

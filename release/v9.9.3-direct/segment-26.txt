@@ -1,3 +1,10 @@
+   options_tr:['saygı','kabalık','alay','umursamazlık'],fill_choices:['saygı','kabalık','alay','umursamazlık'],correct_answer:'saygı',
+   explanation_tr:'Ünitedeki Selin örneğinde yanlış bilgiyi düzeltirken küçümsememek saygılı bir tutum olarak ele alınıyor.',
+   source_reference:'DEEN U01-S04 mevcut içerik',source_evidence_note:'U01-S04-014 içindeki örneği boşluk doldurma formatında yeniden ölçer.',source_urls:[],
+   terminology_note:'Yeni bir dinî hüküm eklemez; mevcut davranış örneğini farklı formatta ölçer.'
+  }
+ ];
+ let installed=false,added=0,beforeCount=0,afterCount=0,attempts=0;
  function bank(){let q=[];try{if(Array.isArray(QUESTIONS))q=QUESTIONS}catch(_){};if(!q.length&&Array.isArray(window.QUESTIONS))q=window.QUESTIONS;return Array.isArray(q)?q:null}
  function install(){
   attempts++;const q=bank();if(!q)return false;
@@ -626,14 +633,3 @@
   },
   'DEEN-U01-S07-007':{
    options_tr:[
-    'Allah’ın mesajını ileten ve yaşamıyla insanlara örnek olan peygamber.',
-    'Sadece geçmiş olayları anlatan tarihî bir kişi.',
-    'Yalnızca toplumsal kurallar koyan siyasi bir lider.',
-    'Sadece kendi dönemindeki insanlara bilgi veren bir öğretici.'
-   ],
-   correct_answer:'Allah’ın mesajını ileten ve yaşamıyla insanlara örnek olan peygamber.'
-  }
- };
- let ready=false,attempts=0,changed=0,found=0;
- function bank(){let q=[];try{if(Array.isArray(QUESTIONS))q=QUESTIONS}catch(_){};if(!q.length&&Array.isArray(window.QUESTIONS))q=window.QUESTIONS;return Array.isArray(q)?q:null}
- function apply(){

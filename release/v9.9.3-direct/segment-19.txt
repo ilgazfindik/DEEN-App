@@ -108,22 +108,24 @@
   function wr(key=week()){econ();return state.retentionEconomy.weekly[key]??=( {claimed:false,readyNotified:false,migratedLegacy:false} )}
   function addLedger(type,id,reward){econ();state.retentionEconomy.ledger.push({at:Date.now(),date:day(),type,id,...reward});state.retentionEconomy.ledger=state.retentionEconomy.ledger.slice(-MAX_LEDGER)}
   function hasReview(){try{return (window.DEEN_ADAPTIVE?.plan?.('quick',null,5)?.summary?.count||0)>0}catch(e){return Object.keys(state.reviewSchedule||{}).length>0||!!state.mistakes?.length}}
-  function questLabel(id,target){return({correct:`${target} doğru cevap`,answers:`${target} soru cevapla`,combo:`${target} doğru seri`,review:'1 adaptif tekrar',perfect:'1 kusursuz ders'}[id]||id)}
+  function questLabel(id,target){return({correct:`${target} doğru cevap`,answers:`${target} soru cevapla`,combo:`${target} doğru seri`,review:'1 adaptif tekrar',perfect:'1 kusursuz ders',l1:deenL("1 ders bitir","Finish 1 lesson","1 Lektion abschließen","Termine 1 leçon","أنهِ درسًا واحدًا"),pf:deenL("Bir dersi hatasız bitir","Finish a lesson with no mistakes","Eine Lektion fehlerfrei abschließen","Termine une leçon sans faute","أنهِ درسًا بلا أخطاء"),l3:deenL("3 ders bitir","Finish 3 lessons","3 Lektionen abschließen","Termine 3 leçons","أنهِ 3 دروس")}[id]||id)}
   function makeQuest(id,target){return{id,target,label:questLabel(id,target),reward:0}}
   function freshQuestSet(date){
-    const g=Math.max(1,Math.min(3,Number(state.dailyGoal)||2)),i=g-1,p=[makeQuest('correct',[8,10,12][i]),makeQuest('answers',[12,16,20][i]),makeQuest('combo',[3,4,5][i])];
-    if(hasReview())p.push(makeQuest('review',1));if((state.history||[]).filter(h=>!h.review).length>=2)p.push(makeQuest('perfect',1));return ordered(p,hash(date+'|DEEN|660')).slice(0,3);
+    return [makeQuest('l1',1),makeQuest('pf',1),makeQuest('l3',3)];
   }
+  // The day has one list of tasks: the same three on the home page, in the market and in the profile.
+  const ONE_LIST='l1,pf,l3';
   function activeDaily(d){return ['correct','answers','reviews','xp','perfect','bestCombo'].some(k=>num(d[k])>0)||num(d.lessons)>0||(d.claimedQuestIds||[]).length>0||d.allQuestsClaimed===true}
   window.daily=function(date=day()){
     const d=BASE_DAILY(date);
     if(!activeDaily(d) && (!d.v660QuestSet || !Array.isArray(d.questSet) || d.questSet.some(q=>q?.id==='lessons'))){d.questSet=freshQuestSet(date);d.v660QuestSet=true;d.claimedQuestIds=[];d.allQuestsClaimed=false;}
+    if(date===day()&&(d.questSet||[]).map(q=>q&&q.id).join()!==ONE_LIST){d.questSet=freshQuestSet(date);const r=state.retentionEconomy?.daily?.[date];if(r&&!r.chestClaimed)r.questDoneIds=[]}
     return d;
   };
   function progressionCount(date=day()){try{return window.DEEN_DAILY_JOURNEY?.progressionKeys?.(date)?.length||0}catch(e){return 0}}
-  function qvalue(q,d,date){if(q.id==='correct')return num(d.correct);if(q.id==='answers')return num(d.answers);if(q.id==='combo')return num(d.bestCombo);if(q.id==='review')return num(d.reviews);if(q.id==='perfect')return num(d.perfect);if(q.id==='lessons')return progressionCount(date);return 0}
+  function qvalue(q,d,date){if(q.id==='correct')return num(d.correct);if(q.id==='answers')return num(d.answers);if(q.id==='combo')return num(d.bestCombo);if(q.id==='review')return num(d.reviews);if(q.id==='perfect')return num(d.perfect);if(q.id==='l1'||q.id==='l3')return num(d.lessons);if(q.id==='pf')return num(d.perfect);if(q.id==='lessons')return progressionCount(date);return 0}
   function questStatus(date=day()){
-    const d=daily(date),r=er(date),rows=(d.questSet||[]).map(q=>{const value=qvalue(q,d,date);return{...q,value,done:value>=q.target,sealed:r.questDoneIds.includes(q.id)}});
+    const d=daily(date),r=er(date),rows=(d.questSet||[]).map(q=>{q={...q,label:questLabel(q.id,q.target)};const value=qvalue(q,d,date);return{...q,value,done:value>=q.target,sealed:r.questDoneIds.includes(q.id)}});
     const done=r.questDoneIds.length,complete=rows.length===3&&rows.every(x=>x.done);return{date,rows,seals:done,done,complete,all:complete,allBonus:r.chestClaimed,chestClaimed:r.chestClaimed};
   }
   function journeyComplete(date=day()){try{return !!window.DEEN_DAILY_JOURNEY?.status?.(date)?.complete}catch(e){return false}}
@@ -264,5 +266,3 @@
     return{icon:'✓',title:'Haftalık ritim tamamlandı',copy:'Yeni haftada sayaç yeniden başlar; dini içerik erişimi bu ödül sistemine bağlı değildir.',action:null};
   }
   function meta(kind,c){
-    if(kind==='daily')return{tier:'KÜÇÜK SANDIK',title:c.claimed?'Günlük sandık açıldı':c.ready?'Günlük sandığın hazır':'Günlük sandık',sub:c.claimed?'Bugünün görev ödülü daha önce toplandı.':c.ready?'3 görev mührü ve Bugünkü Yolculuk tamamlandı.':'3 görev mührü + tamamlanmış Bugünkü Yolculuk gerekir.',medium:false,progress:`${Math.min(Number(c.seals)||0,3)}/3 mühür`,pct:Math.min(100,(Number(c.seals)||0)/3*100)};
-    return{tier:'ORTA SANDIK',title:c.claimed?'Haftalık sandık açıldı':c.ready?'Haftalık ritim ödülü hazır':'Haftalık ritim sandığı',sub:c.claimed?'Bu haftanın ödülü daha önce toplandı.':c.ready?'5 farklı günde Daily Journey tamamlandı.':'5 farklı günde Bugünkü Yolculuk tamamla.',medium:true,progress:`${Math.min(Number(c.days)||0,5)}/5 gün`,pct:Math.min(100,(Number(c.days)||0)/5*100)};

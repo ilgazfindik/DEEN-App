@@ -1,3 +1,10 @@
+   if(q.answer===undefined||q.answer===null||q.answer==='')errors.push('missing_answer');
+  }
+  if(q.type===TYPES.TRUE_FALSE&&typeof q.answer!=='boolean')errors.push('answer_must_be_boolean');
+  if(q.type===TYPES.FILL_BLANK&&(q.answer===undefined||q.answer===null||(Array.isArray(q.answer)&&!q.answer.length)))errors.push('missing_answer');
+  if(q.type===TYPES.MATCH){const pairs=q.pairs||q.answer;if(!Array.isArray(pairs)||pairs.length<2)errors.push('missing_pairs')}
+  if(q.type===TYPES.SEQUENCE&&!Array.isArray(q.answer||q.sequence))errors.push('missing_sequence');
+  if(q.type===TYPES.PRONUNCIATION&&!String(q.targetText??q.answer??'').trim())errors.push('missing_target_text');
   return {valid:errors.length===0,errors,question:q};
  }
  function sameValue(a,b){return normText(optionValue(a))===normText(optionValue(b))}
@@ -450,24 +457,3 @@
  }
  // v10.3.2: fill-blank rendering is owned by segment-09.
  // Keep the old v855 implementation only as a diagnostic compatibility bridge.
- function nativeFill(q,area){
-  if(typeof oldFill==='function')return oldFill(q,area);
-  return false;
- }
- function onBeforeRender(){
-  clearTimeout(advanceTimer);
-  document.querySelector('.question-frame')?.classList.remove('v855-fill-mode');
- }
- document.addEventListener('deen:question-rendering',onBeforeRender);
- window.DEEN_FILL_BLANK_MINIGAME={
-  version:'10.3.2-CORE-BRIDGE',
-  build:'9132v855retired1',
-  render:nativeFill,
-  eligible,
-  check:()=>({
-   version:'10.3.2-CORE-BRIDGE',
-   build:'9132v855retired1',
-   ready:typeof oldFill==='function',
-   retired:true,
-   owner:'segment-09',
-   legacyActive:!!document.querySelector('.v855-fill-wrap'),

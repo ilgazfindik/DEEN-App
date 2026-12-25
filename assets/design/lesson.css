@@ -316,3 +316,23 @@ html[data-deen-text-direction=rtl] body :is(.deen-character-question-text,.quest
 html[data-deen-text-direction=rtl] body #lesson#lesson :is(.deen-character-question-bubble,.deen-character-question-text){text-align:right!important}
 html[data-deen-text-direction=rtl] body #lesson .v9945-correct-answer{flex-direction:row-reverse!important;justify-content:flex-start!important}
 @media(max-height:720px){html body #lesson#lesson #quizView #feedback.show{max-height:70%!important}}
+/* Arabic: the pages that kept the left-to-right order run from the right: bars fill, rows start and arrows point the Arabic way. */
+html[data-deen-text-direction=rtl] body :is(#v998Onboarding,#v5Sheet #v5SheetBody,#lesson .lesson-head,#lesson #resultView,#reviewScreen,.v998-shell){direction:rtl}
+html[data-deen-text-direction=rtl] body :is(.v998-back,.lesson-head .back,.lesson-head [aria-label="رجوع"],#lessonClose,.dsr-back svg){transform:scaleX(-1)}
+html[data-deen-text-direction=rtl] body .v998-primary::after{content:'←'!important}
+html[data-deen-text-direction=rtl] body .v998-primary span{margin-left:22px;margin-right:46px}
+html[data-deen-text-direction=rtl] body .v998-primary::after{margin-right:auto;margin-left:22px}
+html[data-deen-text-direction=rtl] body #v5SheetBody .v5-listbtn>span{text-align:right;flex:1}
+html[data-deen-text-direction=rtl] body #lesson#lesson#lesson :is(.lesson-head,.lesson-head-center,.lesson-progress-row,.lesson-prog){direction:rtl!important}
+html[data-deen-text-direction=rtl] body #lesson .lesson-head .close{transform:scaleX(-1)}
+html:is([data-deen-app-locale=de]) body .bottomnav .navbtn{font-size:10.5px!important;letter-spacing:-.02em}
+html:is([data-deen-app-locale=de]) body .bottomnav .navbtn{padding-inline:0!important}
+html:is([data-deen-app-locale=de]) body .bottomnav .navbtn span{max-width:none!important;overflow:visible!important;letter-spacing:-.02em}
+/* German and French words are long: they shrink or break with a hyphen instead of running out of their box. */
+html:is([lang=de],[lang=fr],[data-deen-app-locale=de],[data-deen-app-locale=fr]) body :is(#marketScreen,#reviewScreen,#profileScreen) :is(b,strong,small,h2,h3,h4,p,span){hyphens:auto;-webkit-hyphens:auto;overflow-wrap:break-word}
+html[data-deen-text-direction=rtl] body #lesson .lesson-prog i{transform-origin:right center!important}
+/* The one-line head of the newer question pages (leave button, bar, energy) is mirrored as a whole. */
+html[data-deen-text-direction=rtl] body #lesson#lesson #v9914ExitLesson{left:auto!important;right:var(--ds-rtl-edge,12px)!important;transform:scaleX(-1)}
+html[data-deen-text-direction=rtl] body #lesson#lesson #v9916MiniEnergy{right:auto!important;left:var(--ds-rtl-edge,12px)!important}
+html[data-deen-text-direction=rtl] body #lesson#lesson .v910-phasebar{transform:scaleX(-1)}
+html[data-deen-text-direction=rtl] body #lesson#lesson#lesson .question-frame #v9914MiniProgress{left:92px!important;right:64px!important;width:auto!important;transform:scaleX(-1)!important}

@@ -1,3 +1,7 @@
+.v860-choice.option:not(:disabled):active{transform:scale(.985)}
+.v860-choice-num{position:absolute;left:11px;top:50%;transform:translateY(-50%);width:28px;height:28px;border-radius:10px;display:grid;place-items:center;border:1px solid rgba(98,207,183,.24);background:rgba(18,67,68,.76);color:#a8ead6;font:950 9px/1 Inter,system-ui,sans-serif}
+.v860-choice-arrow{position:absolute;right:14px;top:50%;transform:translateY(-50%);color:#587d83;font:900 15px/1 Inter,system-ui,sans-serif}
+.v860-choice.option.correct{border-color:#79dfc0!important;background:linear-gradient(180deg,rgba(18,77,65,.98),rgba(8,48,43,.99))!important;animation:v860Good 420ms cubic-bezier(.2,.75,.25,1)}
 .v860-choice.option.wrong{border-color:#d88695!important;background:linear-gradient(180deg,rgba(76,40,49,.98),rgba(46,27,34,.99))!important;animation:v860Wrong 300ms ease}
 .v860-list.resolved .v860-choice.option:not(.correct):not(.wrong){opacity:.5}
 .v860-hear-first{margin:8px 0 2px;text-align:center;color:#6e8c91;font:850 7px/1 Inter,system-ui,sans-serif;letter-spacing:.6px}
@@ -458,10 +462,3 @@
    id:'DEEN-U01-S04-022',stage_id:TARGET,unit_id:'U01',type:'fill_blank',question_type:'fill_blank',activity_type:'fill_blank',difficulty:2,
    topic:'Saygılı iletişim',concept_id:'u01-values-in-action',
    question_tr:'Yanlış bir bilgiyi karşıdaki kişiyi küçümsemeden düzeltmek, iletişimde ___ değerini öne çıkarır.',
-   options_tr:['saygı','kabalık','alay','umursamazlık'],fill_choices:['saygı','kabalık','alay','umursamazlık'],correct_answer:'saygı',
-   explanation_tr:'Ünitedeki Selin örneğinde yanlış bilgiyi düzeltirken küçümsememek saygılı bir tutum olarak ele alınıyor.',
-   source_reference:'DEEN U01-S04 mevcut içerik',source_evidence_note:'U01-S04-014 içindeki örneği boşluk doldurma formatında yeniden ölçer.',source_urls:[],
-   terminology_note:'Yeni bir dinî hüküm eklemez; mevcut davranış örneğini farklı formatta ölçer.'
-  }
- ];
- let installed=false,added=0,beforeCount=0,afterCount=0,attempts=0;

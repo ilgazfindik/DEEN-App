@@ -1,3 +1,13 @@
+@media(prefers-reduced-motion:reduce){#v5Sheet.deen-intro-dialog{animation:none}}
+</style>
+<!-- deen-v993-release-guard retired: DEEN_BOOT owns build identity. -->
+</body></html>
+
+<style id="deen-v730-playful-learning-css">
+/* DEEN v7.3 — Playful Learning U01 pilot. The learning interaction is playful; worship itself is not scored. */
+.question-frame.v730-playful{--p:#71dfc4;--p2:#d8be75;--p3:#9d95ef;background:radial-gradient(circle at 92% 2%,rgba(113,223,196,.12),transparent 28%),linear-gradient(180deg,#0b2832 0%,#081f29 100%);border-color:rgba(88,177,164,.34)!important;padding-top:18px!important}
+.question-frame.v730-playful .question-ornament{opacity:.3}
+.question-frame.v730-playful #questionIcon{display:none!important}
 .question-frame.v730-playful #qStage{display:block!important;width:100%!important;font-size:8px!important;color:#77989f!important;letter-spacing:1.15px!important;margin:0 0 6px!important;text-align:center!important}
 .question-frame.v730-playful #qMeta{display:flex!important;align-items:center;gap:5px;width:max-content!important;max-width:100%!important;margin:0 auto 9px!important;padding:5px 8px!important;border:1px solid rgba(125,214,194,.22);border-radius:999px;background:rgba(14,59,65,.5);font-size:7px!important;letter-spacing:.8px!important;color:#a8e6d7!important}
 .v730-presenter{display:grid;grid-template-columns:78px minmax(0,1fr);gap:10px;align-items:end;margin:0 0 10px;position:relative}
@@ -364,10 +374,3 @@ This placeholder preserves segment 18 in the fixed release manifest without rest
   if(!q.prompt&&q.type!==TYPES.PRONUNCIATION)errors.push('missing_prompt');
   if([TYPES.MCQ,TYPES.CARD,TYPES.SCENARIO,TYPES.ODD_ONE_OUT,TYPES.LISTEN_SELECT].includes(q.type)){
    if(q.options.length<2)errors.push('not_enough_options');
-   if(q.answer===undefined||q.answer===null||q.answer==='')errors.push('missing_answer');
-  }
-  if(q.type===TYPES.TRUE_FALSE&&typeof q.answer!=='boolean')errors.push('answer_must_be_boolean');
-  if(q.type===TYPES.FILL_BLANK&&(q.answer===undefined||q.answer===null||(Array.isArray(q.answer)&&!q.answer.length)))errors.push('missing_answer');
-  if(q.type===TYPES.MATCH){const pairs=q.pairs||q.answer;if(!Array.isArray(pairs)||pairs.length<2)errors.push('missing_pairs')}
-  if(q.type===TYPES.SEQUENCE&&!Array.isArray(q.answer||q.sequence))errors.push('missing_sequence');
-  if(q.type===TYPES.PRONUNCIATION&&!String(q.targetText??q.answer??'').trim())errors.push('missing_target_text');
