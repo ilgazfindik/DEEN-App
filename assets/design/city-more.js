@@ -57,17 +57,85 @@
   const lamps=d=>'<div class="cty-lamps">'+Array.from({length:30},(_,i)=>'<span class="'+(ram().d.includes(i+1)?'on':'')+(i+1===d?' now':'')+'"><svg viewBox="0 0 24 34" aria-hidden="true"><path d="M12 0v6" stroke="#d9a33c" stroke-width="2"/><path d="M6 8h12l4 8-4 12H6L2 16z" fill="var(--f)" stroke="#d9a33c" stroke-width="2"/><path d="M8 30h8" stroke="#d9a33c" stroke-width="3"/></svg><small>'+(i+1)+'</small></span>').join('')+'</div>';
   // ---- The menu ----
   const list=()=>{const l=[],m=M(),b=m.b||{},s=story.state();if(rday()||eidBox())l.push(['ram',L().ram,eidBox()?L().eid:ram().d.includes(rday())?L().ramDone:L().ramS(rday()),eidBox()||!ram().d.includes(rday()),'<path d="M8 6h8l3 6-3 9H8l-3-9zM12 2v4" fill="#ffe28a" stroke="#d9a33c" stroke-width="1.800"/>']);
+   if(C.fest())l.push(['ift',C.plus().words().ift,C.plus().fed()?C.plus().words().iftDone:C.plus().words().iftS(C.plus().guests()),!C.plus().fed()&&C.plus().guests()>=4,'<path d="M2 13h20v3H2zM5 16v5M19 16v5" fill="#d9a33c" stroke="#a87b45" stroke-width="1.800"/><path d="M7 12q0-5 5-5t5 5z" fill="#fff4d2" stroke="#b78a3e" stroke-width="1.400"/>']);
    if(s.c>=1)l.push(['daily',L().daily,today('daily')?L().best(m.daily.best):L().dailyS,!today('daily'),'<path d="M4 21v-6h16v6zM6 15V9h12v6zM8 9l4-6 4 6z" fill="#f2cf8d" stroke="#a87b45" stroke-width="1.600"/>']);
    if(C.biz().ready())l.push(['biz',C.biz().title(),C.biz().sub(),C.biz().shifts()>0,'<path d="M3 9l2-5h14l2 5v2a3 3 0 0 1-6 0 3 3 0 0 1-6 0 3 3 0 0 1-6 0z" fill="#e2574c"/><path d="M5 13.500h14V21H5z" fill="#fbeccb"/><path d="M8 21v-5h4v5z" fill="#7a4e2a"/><circle cx="16" cy="17" r="2.600" fill="#dfe6ef" stroke="#7487a6"/>']);
    if(s.c>=0)l.push(['puz',C.puzzle().title(),C.puzzle().sub(),C.puzzle().left()>0,'<path d="M4 4h6q-1-3 2-3t2 3h6v6q3-1 3 2t-3 2v6h-6q1 3-2 3t-2-3H4v-6q-3 1-3-2t3-2z" fill="#8fe0a8" stroke="#2f9a68" stroke-width="1.400"/>']);
    if(b.ev)l.push(['home',L().home,L().homeS,false,'<path d="M3 12l9-8 9 8v9H3z" fill="#e98a67" stroke="#a84631" stroke-width="1.600"/><path d="M9.500 21v-6h5v6z" fill="#7a4e2a"/>']);
    if(s.c>=0)l.push(['book',story.words().book,story.words().found(Math.min(s.c,4),4),false,'<path d="M12 6q-4-2.500-9-1.500v14q5-1 9 1.500 4-2.500 9-1.500v-14q-5-1-9 1.500zM12 6v14" fill="#fff4d2" stroke="#b78a3e" stroke-width="1.600"/>']);
+   if(Object.keys(b).length)l.push(['shop',C.plus().words().shop,C.plus().words().shopS,false,'<path d="M12 13v8" stroke="#2f9a68" stroke-width="2.400"/><circle cx="12" cy="5" r="3.200" fill="#ff9fb8"/><circle cx="7.500" cy="9" r="3.200" fill="#ff9fb8"/><circle cx="16.500" cy="9" r="3.200" fill="#ff9fb8"/><circle cx="12" cy="12" r="3.200" fill="#ff9fb8"/><circle cx="12" cy="8.800" r="2.300" fill="#ffd257"/>']);
    if(Object.keys(b).length)l.push(['edit',window.DEEN_CITY_EDIT.words[C.lang()].edit,window.DEEN_CITY_EDIT.words[C.lang()].editS,false,'<path d="M3 21h18M5 18v-6l5-4 5 4v6zM17 3v8M13 7h8" fill="#8fd0c4" stroke="#8fd0c4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>']);
    {const Q=window.DEEN_CITY_WORLD.words[C.lang()],r=C.rankNow();if(Object.keys(b).length)l.push(['rank',Q.title,Q.lv(r)+' · '+Q.n[r-1],false,'<path d="M12 2l3 6 6.500 1-4.700 4.600 1.100 6.400L12 17l-5.900 3 1.100-6.400L2.500 9 9 8z" fill="#ffd257" stroke="#c98f2d" stroke-width="1.400"/>'])}
    l.push(['album',L().album,'',false,'<circle cx="9" cy="8.500" r="3.500" fill="#8fd0c4"/><path d="M2.500 20q.5-7 6.500-7t6.500 7z" fill="#8fd0c4"/><circle cx="17" cy="9.500" r="2.800" fill="#c5b3ff"/><path d="M16 20q.5-5-1.500-6.500 7-1 7 6.500z" fill="#c5b3ff"/>'],['share',L().share,'',false,'<path d="M12 15V4M7.500 8L12 3.500 16.500 8M5 12v7.500h14V12" fill="none" stroke="#9fd3ff" stroke-width="2.400" stroke-linecap="round" stroke-linejoin="round"/>']);return l};
   function menu(){const b=story.box('cty-room cty-menu');b.innerHTML=head(L().menu)+list().map(x=>'<button type="button" class="cty-mi" data-c="more" data-do="'+x[0]+'"><svg viewBox="0 0 24 24" aria-hidden="true">'+x[4]+'</svg><span><b>'+esc(x[1])+'</b>'+(x[2]?'<small>'+esc(x[2])+'</small>':'')+'</span>'+(x[3]?'<i></i>':'')+'</button>').join('')+'</div>';X(b)}
-  function open(k,v){C.hap('tap');story.shut();if(k==='menu')menu();else if(k==='daily')daily();else if(k==='biz')C.biz().page();else if(k==='work')C.biz().work(v);else if(k==='puz')C.puzzle().page();else if(k==='hint')C.puzzle().hint();else if(k==='quit')C.puzzle().quit();else if(k==='home')home();else if(k==='ram')ramadan();else if(k==='book')story.book();else if(k==='album')C.album();else if(k==='share')C.share();else if(k==='edit')C.edit();else if(k==='rank')C.rank()}
+  function open(k,v){C.hap('tap');story.shut();if(k==='menu')menu();else if(k==='daily')daily();else if(k==='biz')C.biz().page();else if(k==='work')C.biz().work(v);else if(k==='puz')C.puzzle().page();else if(k==='hint')C.puzzle().hint();else if(k==='quit')C.puzzle().quit();else if(k==='home')home();else if(k==='ram')ramadan();else if(k==='ift')C.plus().iftar();else if(k==='shop')C.plus().shop();else if(k==='book')story.book();else if(k==='album')C.album();else if(k==='share')C.share();else if(k==='edit')C.edit();else if(k==='rank')C.rank()}
   return{open,dot:()=>list().some(x=>x[3]),list:()=>list().map(x=>x[0]),layers,today}
  }
  window.DEEN_CITY_MORE=Object.freeze({version:'city-more-1',words:T,ramadan:RT,attach});
+})();
+
+/* More to do in the city (city-plus-1): the shop for decorations at the place that was tapped, buildings that take a few
+   lessons, the iftar table and the drummer in Ramadan, and a hand for a friend's city. */
+(()=>{
+ 'use strict';
+ if(window.DEEN_CITY_PLUS)return;
+ const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ const T={
+  tr:{shop:'Süs dükkânı',shopS:'Ağaç, fener, çiçek ve daha fazlası',shopI:'Buraya ne koyalım?',close:'Kapat',
+   start:(b,n)=>b+' için inşaat başladı! '+n+' ders çöz, bitsin.',going:'İnşaat sürüyor',left:n=>n+' ders sonra hazır',note:n=>'Büyük yapı: '+n+' derste biter.',ready:b=>b+' tamamlandı!',homeReady:b=>b+' bitti, gel gör!',
+   ift:'İftar sofrası',iftS:n=>n+' / 4 misafir oturdu',iftI:'Bugün bitirdiğin her ders için sofraya bir misafir oturur.',iftGo:'Sofrayı kur',iftDone:'Bugünkü sofra kuruldu. Allah kabul etsin!',
+   mani:['Davulumla geldim yine, bereket dolsun evine. Haydi komşum, kalk sahura!','Işıklar yandı bir bir, sahur vakti geldi, bil. Bir lokma da olsa ye!','Ay gökte ince gümüş, komşular sahura kalkmış. Sen de uyan, geç kalma!'],mahya:['HOŞ GELDİN RAMAZAN','PAYLAŞ, BEREKETLENSİN','SEV, SEVİL','İYİLİK YAP'],
+   help:'Yardım et',helpI:n=>'Rüzgâr yaprak dağıtmış. 3 yığına dokunup topla · '+n+' / 3',helpOk:'Eline sağlık! +10 Pırıltı',helpToday:'Bu şehre bugün yardım ettin. Yarın yine gel.',helpMax:'Bugün 5 arkadaşına yardım ettin. Yarın yine gel.',helpNo:'Şu an gönderilemedi. Biraz sonra yeniden dene.',helped:(a,n)=>a+' şehrine yardım etti! +'+n+' Pırıltı',and:' ve '},
+  en:{shop:'Decoration shop',shopS:'Trees, lanterns, flowers and more',shopI:'What shall we put here?',close:'Close',
+   start:(b,n)=>b+': work has begun! Finish '+n+(n>1?' lessons':' lesson')+' to complete it.',going:'Under construction',left:n=>'Ready after '+n+(n>1?' lessons':' lesson'),note:n=>'A big building: it takes '+n+(n>1?' lessons.':' lesson.'),ready:b=>b+' is finished!',homeReady:b=>b+' is ready, come and see!',
+   ift:'Iftar table',iftS:n=>n+' / 4 guests are here',iftI:'For every lesson you finish today, one guest sits down.',iftGo:'Set the table',iftDone:'Today’s table was set. May it be accepted!',
+   mani:['My drum is here once more, may blessings fill your home. Up for suhoor, neighbour!','One by one the lights go on, suhoor time has come. Eat a bite, even a small one!','The moon is thin and silver, the neighbours are awake. Do not be late!'],mahya:['WELCOME RAMADAN','SHARE AND BE BLESSED','LOVE AND BE LOVED','DO GOOD'],
+   help:'Help out',helpI:n=>'The wind has scattered leaves. Tap the 3 piles · '+n+' / 3',helpOk:'Well done! +10 Sparkles',helpToday:'You helped here today. Come back tomorrow.',helpMax:'You helped 5 friends today. Come back tomorrow.',helpNo:'It could not be sent now. Try again a little later.',helped:(a,n)=>a+' helped in your city! +'+n+' Sparkles',and:' and '},
+  de:{shop:'Schmuckladen',shopS:'Bäume, Laternen, Blumen und mehr',shopI:'Was stellen wir hier auf?',close:'Schließen',
+   start:(b,n)=>b+': Der Bau hat begonnen! Noch '+n+(n>1?' Lektionen':' Lektion')+', dann ist es fertig.',going:'Im Bau',left:n=>'Fertig nach '+n+(n>1?' Lektionen':' Lektion'),note:n=>'Großes Gebäude: dauert '+n+(n>1?' Lektionen.':' Lektion.'),ready:b=>b+' ist fertig!',homeReady:b=>b+' ist fertig, schau es dir an!',
+   ift:'Iftar-Tafel',iftS:n=>n+' / 4 Gäste sind da',iftI:'Für jede Lektion von heute setzt sich ein Gast an den Tisch.',iftGo:'Tisch decken',iftDone:'Die Tafel von heute war gedeckt. Möge es angenommen werden!',
+   mani:['Meine Trommel ist wieder da, Segen komme in dein Haus. Auf zum Suhur, Nachbar!','Ein Licht nach dem anderen geht an, es ist Zeit für den Suhur. Iss etwas, auch wenn es wenig ist!','Der Mond ist schmal und silbern, die Nachbarn sind schon wach. Komm nicht zu spät!'],mahya:['WILLKOMMEN RAMADAN','TEILEN BRINGT SEGEN','LIEBE UND FRIEDEN','TU GUTES'],
+   help:'Helfen',helpI:n=>'Der Wind hat Laub verstreut. Tippe auf die 3 Haufen · '+n+' / 3',helpOk:'Gut gemacht! +10 Funkeln',helpToday:'Hier hast du heute schon geholfen. Komm morgen wieder.',helpMax:'Du hast heute 5 Freunden geholfen. Komm morgen wieder.',helpNo:'Gerade nicht möglich. Versuch es etwas später noch einmal.',helped:(a,n)=>'Hilfe in deiner Stadt von '+a+'! +'+n+' Funkeln',and:' und '},
+  fr:{shop:'Boutique de décorations',shopS:'Arbres, lanternes, fleurs et plus encore',shopI:'Que mettons-nous ici ?',close:'Fermer',
+   start:(b,n)=>b+' : les travaux ont commencé ! Encore '+n+(n>1?' leçons':' leçon')+' pour finir.',going:'En construction',left:n=>'Prêt après '+n+(n>1?' leçons':' leçon'),note:n=>'Grand bâtiment : il faut '+n+(n>1?' leçons.':' leçon.'),ready:b=>b+' : c’est terminé !',homeReady:b=>b+' : c’est prêt, viens voir !',
+   ift:'Table de l’iftar',iftS:n=>n+' / 4 invités sont là',iftI:'À chaque leçon terminée aujourd’hui, un invité s’assoit.',iftGo:'Mettre la table',iftDone:'La table d’aujourd’hui a été mise. Qu’elle soit acceptée !',
+   mani:['Mon tambour est de retour, que ta maison soit bénie. Debout pour le souhour, voisin !','Les lumières s’allument une à une, c’est l’heure du souhour. Mange, même une bouchée !','La lune est fine et argentée, les voisins sont levés. Ne sois pas en retard !'],mahya:['BIENVENUE RAMADAN','PARTAGER EST BÉNI','AIME ET SOIS AIMÉ','FAIS LE BIEN'],
+   help:'Aider',helpI:n=>'Le vent a dispersé des feuilles. Touche les 3 tas · '+n+' / 3',helpOk:'Bravo ! +10 Éclats',helpToday:'Tu as déjà aidé ici aujourd’hui. Reviens demain.',helpMax:'Tu as aidé 5 amis aujourd’hui. Reviens demain.',helpNo:'Envoi impossible pour le moment. Réessaie un peu plus tard.',helped:(a,n)=>'De l’aide dans ta ville : '+a+' ! +'+n+' Éclats',and:' et '},
+  ar:{shop:'متجر الزينة',shopS:'أشجار وفوانيس وأزهار والمزيد',shopI:'ماذا نضع هنا؟',close:'إغلاق',
+   start:(b,n)=>'بدأ بناء '+b+'! '+(n===1?'أكمل درسًا واحدًا':n===2?'أكمل درسين':'أكمل '+n+' دروس')+' ليكتمل.',going:'البناء مستمر',left:n=>'يكتمل بعد '+(n===1?'درس واحد':n===2?'درسين':n+' دروس'),note:n=>'مبنى كبير: يكتمل في '+(n===1?'درس واحد':n===2?'درسين':n+' دروس')+'.',ready:b=>'اكتمل بناء '+b+'!',homeReady:b=>b+': اكتمل البناء، تعال وانظر!',
+   ift:'مائدة الإفطار',iftS:n=>'الضيوف: '+n+' / 4',iftI:'مع كل درس تنهيه اليوم يجلس ضيف إلى المائدة.',iftGo:'جهّز المائدة',iftDone:'جُهّزت مائدة اليوم. تقبّل الله!',
+   mani:['عدت بطبلي من جديد، ملأ الله بيتك بركة. قم إلى السحور يا جار!','أضاءت البيوت واحدًا بعد آخر، حان وقت السحور. كُل ولو لقمة!','الهلال رفيع كالفضة، والجيران استيقظوا. لا تتأخر!'],mahya:['أهلًا رمضان','شارك تزدد بركة','أحبّ تُحَبّ','افعل الخير'],
+   help:'ساعِد',helpI:n=>'بعثرت الريح الأوراق. المس الأكوام الثلاثة · '+n+' / 3',helpOk:'أحسنت! +10 بريق',helpToday:'ساعدت هنا اليوم. عد غدًا.',helpMax:'ساعدت 5 أصدقاء اليوم. عد غدًا.',helpNo:'تعذّر الإرسال الآن. حاول بعد قليل.',helped:(a,n)=>'ساعدك في مدينتك: '+a+'! +'+n+' بريق',and:' و '}};
+ // How many lessons a building takes: small ones stand at once.
+ const work=p=>p>=400?3:p>=300?2:p>=240?1:0,SEATS=['ev','firin','sahaf','saat'],PILES=[[20,22.900],[26.200,21.400],[17.300,17.900]],HK='deen_city_help_v1';
+ function attach(C,story){
+  const L=()=>T[C.lang()]||T.tr,M=()=>C.meta();
+  const head=t=>'<button type="button" class="cty-room-x" data-g="x" aria-label="'+esc(L().close)+'">×</button><div class="cty-room-in"><h2>'+esc(t)+'</h2>';
+  const X=(b,f)=>{b.addEventListener('click',e=>{if(e.target===b||e.target.closest('[data-g="x"]')){C.hap('tap');story.shut();C.panel();return}f?.(e)});b.querySelector('button')?.focus({preventScroll:true})};
+  // ---- Work in progress: {id:{b:lessons at the start,n:lessons it takes}} ----
+  const wip=()=>{const m=M();if(C.guest())return{};if(!m.wip||typeof m.wip!=='object'||Array.isArray(m.wip))m.wip={};return m.wip};
+  const left=id=>{const w=wip()[id];return w&&typeof w==='object'?Math.max(0,Math.min(3,Number(w.n)||1)-Math.max(0,C.lessons()-(Number(w.b)||0))):null};
+  const done=()=>Object.keys(wip()).filter(id=>left(id)===0&&!M().b[id]);
+  // ---- The shop ----
+  function shop(at){const E=window.DEEN_CITY_EDIT,W=E.words[C.lang()],b=story.box('cty-room cty-shop');b.innerHTML=head(L().shop)+'<p>'+esc(at?L().shopI:L().shopS)+'</p><div class="cty-goods">'+E.kinds.map(k=>'<button type="button" data-k="'+k[0]+'"'+(C.bal()<k[1]?' class="poor"':'')+'><span>'+C.art(k[0])+'</span><b>'+esc(W.k[k[0]])+'</b><em>'+C.gem()+k[1]+'</em></button>').join('')+'</div><p class="cty-small" aria-live="polite"></p></div>';
+   X(b,e=>{const k=e.target.closest('[data-k]');if(!k)return;const q=E.kinds.find(x=>x[0]===k.dataset.k);if(C.bal()<q[1]){C.hap('error');b.querySelector('.cty-small').textContent=W.poor;return}story.shut();C.editor().plant(q[0],at||C.center())})}
+  // ---- Iftar ----
+  const fed=()=>String(M().ift||'')>=C.day(),guests=()=>fed()?4:Math.min(4,C.learned());
+  function iftar(){const n=guests(),b=story.box('cty-room cty-ift');b.innerHTML=head(L().ift)+'<div class="cty-seats">'+SEATS.map((id,i)=>'<span class="'+(i<n?'on':'')+'">'+(i<n?C.face(id):'<i>?</i>')+'</span>').join('')+'</div><p><b>'+esc(L().iftS(n))+'</b></p><p>'+esc(fed()?L().iftDone:L().iftI)+'</p>'+(fed()?'':n>=4?'<button type="button" class="cty-build" data-g="set">'+esc(L().iftGo)+' +10 '+C.gem()+'</button>':'<button type="button" class="cty-go" data-g="les">'+esc(C.lessonWord())+'</button>')+'</div>';
+   X(b,e=>{if(e.target.closest('[data-g="les"]')){story.shut();C.toLesson()}else if(e.target.closest('[data-g="set"]')&&!fed()&&guests()>=4){M().ift=C.day();C.reward({k:'sp',n:10});C.save();C.hap('success');C.snd('reward');C.confetti();C.panel();iftar()}})}
+  // ---- A hand for a friend ----
+  const mine=()=>{try{const v=JSON.parse(localStorage.getItem(HK)||'null');return v&&v.d===C.day()&&Array.isArray(v.l)?v:{d:C.day(),l:[]}}catch(_){return{d:C.day(),l:[]}}};
+  let hand=null;const reset=()=>{hand=null};
+  function helpCard(){const g=C.guest();if(!g?.pid)return'';if(hand)return'<div class="cty-tx"><p>'+esc(L().helpI(hand.got.length))+'</p></div>';return mine().l.includes(g.pid)?'<div class="cty-tx"><p>'+esc(L().helpToday)+'</p></div>':'<button type="button" class="cty-build" data-c="help">'+esc(L().help)+'</button>'}
+  function helpStart(){const g=C.guest();if(!g?.pid||hand||mine().l.includes(g.pid))return;hand={got:[],busy:false};C.hap('tap');C.snd('pop');C.fly(21.500,21,1,600);C.panel()}
+  const piles=()=>hand?PILES.map((at,i)=>({at,i})).filter(p=>!hand.got.includes(p.i)):[];
+  function helpTap(mx,my){if(!hand||hand.busy)return false;for(const p of piles()){const [x,y]=C.P(...p.at);if(Math.hypot(mx-x,my-y+8)<Math.max(30,26/C.cam().s)){hand.got.push(p.i);C.hap('success');C.snd('correct');if(hand.got.length>=3)send();C.panel();return true}}return false}
+  async function send(){const g=C.guest(),h=hand;h.busy=true;const r=await C.net('city_help',{p_pid:g.pid});if(hand!==h)return;hand=null;const v=mine();
+   if(r?.ok||r?.why==='today'){if(!v.l.includes(g.pid)){v.l.push(g.pid);try{localStorage.setItem(HK,JSON.stringify(v))}catch(_){}}}
+   if(r?.ok){C.give(10);C.save();C.snd('reward');C.confetti();C.toast(L().helpOk)}else C.toast(r?.why==='today'?L().helpToday:r?.why==='enough'?L().helpMax:L().helpNo);if(C.guest()===g)C.panel()}
+  // What friends have done here since the last visit.
+  async function thanks(){const r=await C.net('city_helped');const l=(Array.isArray(r?.names)?r.names:[]).filter(x=>typeof x==='string').slice(0,10);if(!l.length||C.guest())return;const n=l.length*5;C.give(n);C.save();C.snd('reward');C.toast(L().helped(l.length>2?l.slice(0,2).join(', ')+' +'+(l.length-2):l.join(L().and),n))}
+  return{words:L,work,wip,left,done,shop,iftar,fed,guests,reset,helpCard,helpStart,helpTap,piles,thanks,mani:i=>L().mani[i%L().mani.length],mahya:()=>{const l=L().mahya;return l[C.hash('mahya:'+C.day())%l.length]}}
+ }
+ window.DEEN_CITY_PLUS=Object.freeze({version:'city-plus-1',words:T,work,attach});
 })();
