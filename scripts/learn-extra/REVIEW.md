@@ -139,7 +139,7 @@ Kaynak: Diyanet İşleri Başkanlığı ilmihali ve Din İşleri Yüksek Kurulu 
 - Açıklama: Kadr Suresi, Kur’an’ın Kadir Gecesi’nde indirildiğini bildirir.
 
 **DEEN-U01-S06-X002** · Akıllı Tekrar · multiple_choice
-- Soru: Hz. Peygamber’e ilk iman eden kişi kimdir?
+- Soru: Kaynakların çoğuna göre Hz. Peygamber’e ilk iman eden kişi kimdir?
 - Seçenekler: Hz. Hatice | Hz. Ömer | Hz. Hamza | Hz. Osman
 - Doğru cevap: Hz. Hatice
 - Açıklama: Birçok kaynağa göre ilk iman eden Hz. Hatice’dir; ardından Ebû Bekir, Ali ve Zeyd iman etmiştir (TDV).
@@ -280,7 +280,7 @@ Kaynak: Diyanet İşleri Başkanlığı ilmihali ve Din İşleri Yüksek Kurulu 
 - Soru: Doğru mu, yanlış mı? Hadise göre Müslüman, diğer insanların elinden ve dilinden güvende olduğu kimsedir.
 - Seçenekler: Doğru | Yanlış
 - Doğru cevap: Doğru
-- Açıklama: Buhârî ve Müslim’de geçen hadise göre Müslüman, dilinden ve elinden insanların güvende olduğu kimsedir.
+- Açıklama: Hadis, Buhârî ve Müslim’de “Müslümanların” güvende olduğu kimse diye geçer; Ahmed b. Hanbel’in Müsned’indeki rivayette ise “insanların” denir.
 
 **DEEN-U01-S06-X008** · Akıllı Tekrar · true_false
 - Soru: Doğru mu, yanlış mı? Hadise göre “din samimiyettir (nasihattir)”.
@@ -767,7 +767,7 @@ Kaynak: Diyanet İşleri Başkanlığı ilmihali ve Din İşleri Yüksek Kurulu 
 - Açıklama: Lokman 31/13’te Hz. Lokman oğluna Allah’a ortak koşmamasını öğütler ve şirkin büyük bir zulüm olduğunu bildirir.
 
 **DEEN-U02-S05-X004** · İman Hayata Nasıl Yansır? · multiple_choice
-- Soru: Hz. Lokman’ın oğluna Allah’a ortak koşmamasını öğütlediği âyet hangi suredir?
+- Soru: Bir babanın oğluna “Yavrucuğum! Allah’a ortak koşma; çünkü şirk büyük bir zulümdür” diye öğüt verdiği âyet hangi surededir?
 - Seçenekler: Kehf | Meryem | Yûsuf | Lokman
 - Doğru cevap: Lokman
 - Açıklama: Lokman Suresi’nin 13. âyetinde bu öğüt yer alır.
@@ -791,7 +791,7 @@ Kaynak: Diyanet İşleri Başkanlığı ilmihali ve Din İşleri Yüksek Kurulu 
 - Açıklama: Riya, ibadet ve iyiliği insanlara gösterme niyetiyle yapmaktır; ihlasa aykırıdır.
 
 **DEEN-U02-S01-X008** · Allah'a İman Nedir? · multiple_choice
-- Soru: Enʻâm Suresi’nde Hz. İbrahim’in gece gördüğü ve önce “Rabbim bu mu?” dediği ilk gök cismi hangisidir?
+- Soru: Enʻâm Suresi’nde Hz. İbrahim, gök cisimlerinin ilah olamayacağını gösterirken geceleyin ilk olarak hangi gök cismini görür?
 - Seçenekler: Bulut | Yıldız | Güneş | Ay
 - Doğru cevap: Yıldız
 - Açıklama: Enʻâm 76-78’de sırayla yıldız, ay ve güneş geçer; her biri batınca İbrahim bunların ilah olamayacağını gösterir.
@@ -1094,7 +1094,7 @@ Kaynak: Diyanet İşleri Başkanlığı ilmihali ve Din İşleri Yüksek Kurulu 
 - Açıklama: Âyette “Bilesiniz ki kalpler ancak Allah’ı anmakla huzur bulur” buyrulur (Ra‘d 13:28).
 
 **DEEN-U02-S05-X012** · İman Hayata Nasıl Yansır? · scenario
-- Soru: Ahmet bir hata yaptı ve “Allah beni artık asla affetmez” diye ümitsizliğe düştü. Hangi âyet ona yol gösterir?
+- Soru: Ahmet bir hata yaptı ve “Allah beni artık asla affetmez” diye ümitsizliğe düştü. Aşağıdaki sözlerden yalnız biri Kur’an’da geçer ve ona yol gösterir. Hangisi?
 - Seçenekler: “Allah hiçbir günahı bağışlamaz” | “Allah yalnızca hiç hata yapmayanları sever” | “Tevbe etmenin hiçbir faydası yoktur” | “Allah’ın rahmetinden ümit kesmeyin; Allah bütün günahları bağışlar”
 - Doğru cevap: “Allah’ın rahmetinden ümit kesmeyin; Allah bütün günahları bağışlar”
 - Açıklama: Zümer Suresi’nde Allah, kendilerine karşı aşırı giden kullarına rahmetinden ümit kesmemelerini, O’nun bütün günahları bağışlayacağını bildirir (Zümer 39:53).
@@ -1222,8 +1222,8 @@ Kaynak: Diyanet İşleri Başkanlığı ilmihali ve Din İşleri Yüksek Kurulu 
 
 **DEEN-U03-S01-X004** · Şehadet Nedir? · multiple_choice
 - Soru: “Bil ki Allah’tan başka ilah yoktur” hitabı hangi surede geçer?
-- Seçenekler: Kureyş Suresi | Asr Suresi | Fil Suresi | Muhammed Suresi 19. âyet
-- Doğru cevap: Muhammed Suresi 19. âyet
+- Seçenekler: Kureyş Suresi | Asr Suresi | Fil Suresi | Muhammed Suresi
+- Doğru cevap: Muhammed Suresi
 - Açıklama: Muhammed 19’da “Bil ki Allah’tan başka ilah yoktur” buyrulur.
 
 **DEEN-U03-S01-X005** · Şehadet Nedir? · true_false
@@ -1264,8 +1264,8 @@ Kaynak: Diyanet İşleri Başkanlığı ilmihali ve Din İşleri Yüksek Kurulu 
 
 **DEEN-U03-S02-X006** · Anlamını Öğren · multiple_choice
 - Soru: Ahzâb 33:40’a göre Hz. Muhammed hangi sıfatla anılır?
-- Seçenekler: Peygamberlerin sonuncusu (hâtemü’l-enbiyâ) | İlk peygamber | Allah’ın oğlu | Melek
-- Doğru cevap: Peygamberlerin sonuncusu (hâtemü’l-enbiyâ)
+- Seçenekler: Peygamberlerin sonuncusu (hâtemü’n-nebiyyîn) | İlk peygamber | Allah’ın oğlu | Melek
+- Doğru cevap: Peygamberlerin sonuncusu (hâtemü’n-nebiyyîn)
 - Açıklama: Ahzâb 33:40: Muhammed ... Allah’ın elçisi ve peygamberlerin sonuncusudur.
 
 **DEEN-U03-S04-X001** · Şehadeti Oluştur · progressive_recall
@@ -1291,7 +1291,7 @@ Kaynak: Diyanet İşleri Başkanlığı ilmihali ve Din İşleri Yüksek Kurulu 
 - Açıklama: Namazın oturuşunda Tahiyyat’ın sonunda şehadet kelimeleri okunur.
 
 **DEEN-U03-S05-X001** · Ne Söylediğini Anla · scenario
-- Soru: Bir arkadaşın “Peygamber de Allah gibi dua edilir” diyor. Ne söylersin?
+- Soru: Bir arkadaşın “Allah’a dua edildiği gibi Peygamber’e de dua edilir” diyor. Ne söylersin?
 - Seçenekler: Peygamber melektir | Doğru, ona da ibadet edilir | Peygamber Allah’ın kulu ve elçisidir; ibadet ve dua yalnızca Allah’adır | Peygamber Allah’ın ortağıdır
 - Doğru cevap: Peygamber Allah’ın kulu ve elçisidir; ibadet ve dua yalnızca Allah’adır
 - Açıklama: Şehadet, Hz. Muhammed’in kul ve elçi olduğunu bildirir; ibadet yalnızca Allah’a yapılır.
@@ -1318,7 +1318,7 @@ Kaynak: Diyanet İşleri Başkanlığı ilmihali ve Din İşleri Yüksek Kurulu 
 - Soru: “Şehadeti yalnızca dille söylemek yeterlidir, kalbin inanması gerekmez.” ifadesindeki hata hangi seçenekle düzeltilir?
 - Seçenekler: Şehadet sadece ezbere bilinir | Kalple tasdik ve dille ikrar birlikte gerekir | Yalnızca bir kez söylemek yeter | Şehadet yalnızca yazılarak getirilir
 - Doğru cevap: Kalple tasdik ve dille ikrar birlikte gerekir
-- Açıklama: İmanın esası kalple tasdik, dille ikrardır.
+- Açıklama: İmanın özü kalbin tasdikidir; dille ikrar bu inancı açığa vurur. Kalp inanmadan yalnızca dille söylemek iman sayılmaz.
 
 **DEEN-U03-S06-X001** · Akıllı Tekrar · speed_review
 - Soru: Hızlı tekrar: Kelime-i şehadet kaç bölümden oluşur?
@@ -1333,16 +1333,16 @@ Kaynak: Diyanet İşleri Başkanlığı ilmihali ve Din İşleri Yüksek Kurulu 
 - Açıklama: Eşhedü, “şahitlik ederim” anlamındadır.
 
 **DEEN-U03-S06-X003** · Akıllı Tekrar · speed_review
-- Soru: Hızlı tekrar: Ezanda şehadet cümleleri kaç kez okunur?
+- Soru: Hızlı tekrar: Hanefî mezhebine göre ezanda şehadet cümlelerinin her biri kaç kez okunur?
 - Seçenekler: Hiç okunmaz | Bir kez | İkişer kez | Üçer kez
 - Doğru cevap: İkişer kez
-- Açıklama: Ezanda her iki şehadet cümlesi ikişer kez okunur.
+- Açıklama: Hanefî mezhebine göre ezanda her iki şehadet cümlesi ikişer kez okunur.
 
 **DEEN-U03-S07-X001** · Şehadet Challenge · multiple_choice
-- Soru: İmanın iki yönü hangileridir?
+- Soru: İmanın yaygın tarifinde birlikte anılan iki unsur hangileridir?
 - Seçenekler: Sadece kalple saklamak | Kalple tasdik ve dille ikrar | Sadece yazı ile | Sadece dille söylemek
 - Doğru cevap: Kalple tasdik ve dille ikrar
-- Açıklama: İman, kalple tasdik ve dille ikrardır.
+- Açıklama: İman yaygın olarak “kalple tasdik, dille ikrar” diye tarif edilir. İmanın özü kalbin tasdikidir; dille ikrar bu inancı açıkça söylemektir.
 
 **DEEN-U03-S07-X002** · Şehadet Challenge · scenario
 - Soru: Bir arkadaşına şehadetin neden “tanıklık” olduğunu anlatacaksın. En uygun açıklama hangisidir?
@@ -1406,9 +1406,9 @@ Kaynak: Diyanet İşleri Başkanlığı ilmihali ve Din İşleri Yüksek Kurulu 
 
 **DEEN-U03-S04-X005** · Şehadeti Oluştur · multiple_choice
 - Soru: Kelime-i şehadet ile kelime-i tevhid arasındaki temel fark hangi seçenekte doğru verilmiştir?
-- Seçenekler: Şehadet yalnızca namaz vakitlerini bildirir | Şehadet, Hz. Muhammed’in elçiliğine tanıklığı da açıkça içerir | İkisi de peygamberliği reddeder | Tevhid Allah’ın birliğini reddeder
-- Doğru cevap: Şehadet, Hz. Muhammed’in elçiliğine tanıklığı da açıkça içerir
-- Açıklama: Kelime-i tevhid Allah’ın birliğini, kelime-i şehadet ise buna ek olarak Hz. Muhammed’in elçiliğini de ifade eder.
+- Seçenekler: Şehadet yalnızca namaz vakitlerini bildirir | Şehadet, “eşhedü” (şahitlik ederim) sözüyle tanıklığı açıkça dile getirir | İkisi de peygamberliği reddeder | Tevhid Allah’ın birliğini reddeder
+- Doğru cevap: Şehadet, “eşhedü” (şahitlik ederim) sözüyle tanıklığı açıkça dile getirir
+- Açıklama: Kelime-i tevhid de kelime-i şehadet de Allah’ın birliğini ve Hz. Muhammed’in elçiliğini bildirir. Kelime-i şehadette ayrıca “eşhedü” (şahitlik ederim) denir; böylece kişi inancına tanıklık ettiğini açıkça söyler.
 
 **DEEN-U03-S04-X006** · Şehadeti Oluştur · multiple_choice
 - Soru: Bir kişi Allah’ın birliğini kabul edip Hz. Muhammed’in peygamberliğini reddederse şehadetin hangi kısmını kabul etmemiş olur?
@@ -1795,7 +1795,7 @@ Kaynak: Diyanet İşleri Başkanlığı ilmihali ve Din İşleri Yüksek Kurulu 
 - Açıklama: Hac, Mekke ve çevresinde yerine getirilir.
 
 **DEEN-U04-S05-X001** · Hangisi Hangi Şart? · multiple_choice
-- Soru: İslam’ın beş şartı hangi kaynağa dayanan meşhur hadisle açıklanır?
+- Soru: İslam’ın beş şartı hangi meşhur hadisle açıklanır?
 - Seçenekler: Yalnızca mirası anlatan hadis | Sadece savaş hukukunu anlatan hadis | İslam’ın beş esas üzerine kurulduğunu bildiren hadis | Sadece ticareti anlatan hadis
 - Doğru cevap: İslam’ın beş esas üzerine kurulduğunu bildiren hadis
 - Açıklama: Beş esas, “İslam beş şey üzerine kurulmuştur” hadisiyle açıklanır (Buhârî, Müslim).
@@ -1834,13 +1834,13 @@ Kaynak: Diyanet İşleri Başkanlığı ilmihali ve Din İşleri Yüksek Kurulu 
 - Soru: Safa ile Merve arasında gidip gelmeye ne denir?
 - Seçenekler: Arafat vakfesi | İhram | Tavaf | Sa’y
 - Doğru cevap: Sa’y
-- Açıklama: Safa ile Merve arasında yedi defa gidip gelmeye sa’y denir.
+- Açıklama: Safa ile Merve arasında, dört gidiş ve üç dönüş olmak üzere toplam yedi kez yürümeye sa’y denir.
 
 **DEEN-U04-S06-X002** · Akıllı Tekrar · multiple_choice
 - Soru: Hacda Arafat’ta belirli zamanda bulunmanın adı nedir?
 - Seçenekler: Şeytan taşlama | Vakfe | Sa’y | Tavaf
 - Doğru cevap: Vakfe
-- Açıklama: Arafat’ta belirli zamanda bulunmaya vakfe denir; hacın en önemli rüknüdür.
+- Açıklama: Arafat’ta belirli zamanda bulunmaya vakfe denir; haccın en önemli rüknüdür.
 
 **DEEN-U04-S07-X001** · Beş Şart Challenge · multiple_choice
 - Soru: İslam’ın beş şartından hangisi bedenî ibadettir?
@@ -1864,7 +1864,7 @@ Kaynak: Diyanet İşleri Başkanlığı ilmihali ve Din İşleri Yüksek Kurulu 
 - Soru: Hac ibadeti Müslümanlara hangi ortaklığı hatırlatır?
 - Seçenekler: Maddi zenginlik | Soyla ayrıcalık | Ümmet bilinci ve eşitlik | Irk üstünlüğü
 - Doğru cevap: Ümmet bilinci ve eşitlik
-- Açıklama: Hacda herkes aynı ihramla aynı yerde bulunur; bu ümmet bilincini ve eşitliği hatırlatır.
+- Açıklama: Hacda farklı ülke, dil ve renkten Müslümanlar aynı yerde, aynı ibadeti yan yana yapar; bu, ümmet bilincini ve eşitliği hatırlatır.
 
 **DEEN-U04-S01-X004** · Beş Şartı Tanı · multiple_choice
 - Soru: Aşağıdakilerden hangisi günlük beş vakit namazdan biri değildir?
@@ -1904,7 +1904,7 @@ Kaynak: Diyanet İşleri Başkanlığı ilmihali ve Din İşleri Yüksek Kurulu 
 
 **DEEN-U04-S02-X006** · Şehadet ve Namaz · multiple_choice
 - Soru: Zekât Tevbe Suresi’ne göre kaç sınıfa verilebilir?
-- Seçenekler: Üç | Sekiz | Beş | Oniki
+- Seçenekler: Üç | Sekiz | Beş | On iki
 - Doğru cevap: Sekiz
 - Açıklama: Tevbe 60’ta zekâtın verileceği sekiz sınıf sayılır.
 
@@ -1981,10 +1981,10 @@ Kaynak: Diyanet İşleri Başkanlığı ilmihali ve Din İşleri Yüksek Kurulu 
 - Açıklama: Tavaf, Kâbe etrafında yedi defa dönülerek yapılır.
 
 **DEEN-U04-S05-X005** · Hangisi Hangi Şart? · multiple_choice
-- Soru: Safa ile Merve arasındaki sa’y kaç defa gidip gelinerek yapılır?
-- Seçenekler: Yedi defa | İki defa | Dokuz defa | Dört defa
-- Doğru cevap: Yedi defa
-- Açıklama: Sa’y, Safa ile Merve arasında yedi defa gidip gelinerek yapılır.
+- Soru: Safa ile Merve arasındaki sa’y toplam kaç şavttan (tek yönlü yürüyüşten) oluşur?
+- Seçenekler: Yedi | İki | Dokuz | Dört
+- Doğru cevap: Yedi
+- Açıklama: Sa’y Safa’da başlar, Merve’de biter. Dört gidiş ve üç dönüş olmak üzere toplam yedi şavttır.
 
 **DEEN-U04-S05-X006** · Hangisi Hangi Şart? · multiple_choice
 - Soru: Kâbe’nin köşesinde bulunan ve tavafın başladığı yer kabul edilen siyah taş hangisidir?
@@ -2000,9 +2000,9 @@ Kaynak: Diyanet İşleri Başkanlığı ilmihali ve Din İşleri Yüksek Kurulu 
 
 **DEEN-U04-S05-X008** · Hangisi Hangi Şart? · multiple_choice
 - Soru: Hanefî mezhebinde umre hangi hükme sahiptir?
-- Seçenekler: Vaciptir | Farzdır | Sünnet-i müekkede | Haramdır
+- Seçenekler: Mekruhtur | Farzdır | Sünnet-i müekkede | Haramdır
 - Doğru cevap: Sünnet-i müekkede
-- Açıklama: Hanefîlere göre umre sünnet-i müekkededir; hac ise farzdır.
+- Açıklama: Hanefî mezhebinde tercih edilen görüşe göre ömürde bir kez umre yapmak sünnet-i müekkededir; hac ise gücü yetene farzdır.
 
 **DEEN-U04-S06-X004** · Akıllı Tekrar · multiple_choice
 - Soru: Hacda şeytan taşlamaya ne ad verilir?
@@ -2024,8 +2024,8 @@ Kaynak: Diyanet İşleri Başkanlığı ilmihali ve Din İşleri Yüksek Kurulu 
 
 **DEEN-U04-S07-X004** · Beş Şart Challenge · multiple_choice
 - Soru: Hac ibadetinin farz oluşu hangi surede bildirilir?
-- Seçenekler: Fil Suresi | Nas Suresi | Kureyş Suresi | Âl-i İmrân Suresi 97. âyet
-- Doğru cevap: Âl-i İmrân Suresi 97. âyet
+- Seçenekler: Fil Suresi | Nas Suresi | Kureyş Suresi | Âl-i İmrân Suresi
+- Doğru cevap: Âl-i İmrân Suresi
 - Açıklama: Âl-i İmrân 97’de güç yetirenlere haccın farz olduğu bildirilir.
 
 **DEEN-U04-S07-X005** · Beş Şart Challenge · multiple_choice
@@ -2076,7 +2076,7 @@ Kaynak: Diyanet İşleri Başkanlığı ilmihali ve Din İşleri Yüksek Kurulu 
 - Soru: İmanın tarifinde dille ikrarın yanında hangisi yer alır?
 - Seçenekler: Yalnızca ezberlemek | Yalnızca duymak | Kalple tasdik | Yalnızca bilmek
 - Doğru cevap: Kalple tasdik
-- Açıklama: İman, kalple tasdik ve dille ikrardan oluşur.
+- Açıklama: İman yaygın olarak kalple tasdik ve dille ikrar diye tarif edilir. İmanın özü kalbin tasdikidir; dille ikrar bu inancın söze dökülmesidir.
 
 **DEEN-U05-S05-X001** · Günlük Hayatta Kavramlar · true_false
 - Soru: Doğru mu, yanlış mı? Şirk, Allah’a ortak koşmaktır.
@@ -2284,7 +2284,7 @@ Kaynak: Diyanet İşleri Başkanlığı ilmihali ve Din İşleri Yüksek Kurulu 
 
 **DEEN-U05-S03-X006** · Kavramları Ayır · multiple_choice
 - Soru: Nifak ne demektir?
-- Seçenekler: Yolculukta oruç tutmamak | Kalpte inanıp dilde inkâr etmek | Ibadeti geç yapmak | Dilde iman iddia edip kalpte inanmamak
+- Seçenekler: Yolculukta oruç tutmamak | Kalpte inanıp dilde inkâr etmek | İbadeti geç yapmak | Dilde iman iddia edip kalpte inanmamak
 - Doğru cevap: Dilde iman iddia edip kalpte inanmamak
 - Açıklama: Nifak, dilde inanmış görünüp kalpte inanmamaktır; böyle kişiye münafık denir.
 
@@ -2328,7 +2328,7 @@ Kaynak: Diyanet İşleri Başkanlığı ilmihali ve Din İşleri Yüksek Kurulu 
 - Soru: Hadise göre biri neye ulaşmadıkça gerçek anlamda iman etmiş olmaz?
 - Seçenekler: Şehir değiştirmedikçe | Mal biriktirmedikçe | Çok konuşmadıkça | Kendisi için sevdiğini kardeşi için de sevmedikçe
 - Doğru cevap: Kendisi için sevdiğini kardeşi için de sevmedikçe
-- Açıklama: Hadise göre kişi, kendisi için sevdiğini kardeşi için de sevmedikçe iman etmiş olmaz (Buhârî, Müslim).
+- Açıklama: Hadise göre kişi, kendisi için sevdiğini kardeşi için de sevmedikçe gerçek anlamda iman etmiş olmaz (Buhârî, Müslim). Burada kastedilen imanın olgunluğudur; bunu başaramayan kişi dinden çıkmış sayılmaz.
 
 **DEEN-U05-S06-X005** · Kısım Öncesi Akıllı Tekrar · multiple_choice
 - Soru: Nisâ 136’da müminlere hangi çağrıda bulunulur?
@@ -2337,10 +2337,10 @@ Kaynak: Diyanet İşleri Başkanlığı ilmihali ve Din İşleri Yüksek Kurulu 
 - Açıklama: Nisâ 136’da müminler Allah’a, Peygamberine ve indirilen kitaplara iman etmeye çağrılır.
 
 **DEEN-U05-S06-X006** · Kısım Öncesi Akıllı Tekrar · multiple_choice
-- Soru: Bakara 260’ta Hz. İbrahim, ölüleri nasıl dirilttiğini görmek isteyerek neyi arzu etmiştir?
+- Soru: Bakara 260’ta Hz. İbrahim, Allah’ın ölüleri nasıl dirilttiğini görmek isterken neyi arzu etmiştir?
 - Seçenekler: Daha çok mal | Kalbinin yatışmasını (itmi’nân) | Uzun ömür | Başka bir şehir
 - Doğru cevap: Kalbinin yatışmasını (itmi’nân)
-- Açıklama: Hz. İbrahim, “kalbim mutmain olsun diye” ölüleri nasıl dirilttiğini göstermesini istemiştir (Bakara 260).
+- Açıklama: Hz. İbrahim, Allah’tan ölüleri nasıl dirilttiğini göstermesini “kalbim mutmain olsun diye” istemiştir (Bakara 260).
 
 **DEEN-U05-S07-X006** · İman Esasları Challenge · multiple_choice
 - Soru: Tahkikî iman ile taklidî iman arasındaki fark nedir?
@@ -2448,21 +2448,21 @@ Kaynak: Diyanet İşleri Başkanlığı ilmihali ve Din İşleri Yüksek Kurulu 
 
 **DEEN-U06-S01-X003** · Melekler Kimdir? · multiple_choice
 - Soru: Kur’an’a göre meleklerin sayısı hakkında hangisi doğrudur?
-- Seçenekler: Sayıları yalnızca yedidir | Sayıları hiç bilinmez ama yoktur | Sayıları insanlardan azdır | Rabbinin ordularını ancak kendisi bilir
+- Seçenekler: Sayıları yalnızca yedidir | Sayıları insanlar tarafından tek tek sayılmıştır | Sayıları insanlardan azdır | Rabbinin ordularını ancak kendisi bilir
 - Doğru cevap: Rabbinin ordularını ancak kendisi bilir
 - Açıklama: Müddessir 31’de “Rabbinin ordularını O’ndan başkası bilmez” buyrulur.
 
 **DEEN-U06-S01-X004** · Melekler Kimdir? · multiple_choice
 - Soru: Kur’an’a göre kıyamet günü Rabbinin arşını kaç melek taşıyacaktır?
-- Seçenekler: Dört | Oniki | Sekiz | İki
+- Seçenekler: Dört | On iki | Sekiz | İki
 - Doğru cevap: Sekiz
 - Açıklama: Hâkka 17’de o gün Rabbinin arşını onların üstünde sekiz meleğin taşıyacağı bildirilir.
 
 **DEEN-U06-S01-X005** · Melekler Kimdir? · multiple_choice
 - Soru: Müddessir Suresi’ne göre cehennemin bekçileri kaç melektir?
-- Seçenekler: Onbir | On dokuz | Kırk | Yedi
+- Seçenekler: On bir | On dokuz | Kırk | Yedi
 - Doğru cevap: On dokuz
-- Açıklama: Müddessir 30’da cehennem üzerinde ondokuz meleğin görevli olduğu bildirilir.
+- Açıklama: Müddessir 30-31’de cehennem üzerinde on dokuz meleğin görevli olduğu bildirilir.
 
 **DEEN-U06-S02-X004** · Meleklerin Özellikleri · multiple_choice
 - Soru: Fâtır Suresi’ne göre melekler nasıl tanıtılır?
@@ -2477,10 +2477,10 @@ Kaynak: Diyanet İşleri Başkanlığı ilmihali ve Din İşleri Yüksek Kurulu 
 - Açıklama: Kehf 50’de İblis’in cinlerden olduğu bildirilir.
 
 **DEEN-U06-S02-X006** · Meleklerin Özellikleri · multiple_choice
-- Soru: Hadise göre melekler, cinler ve insan nelerden yaratılmıştır?
+- Soru: Kur’an ve hadislere göre melekler, cinler ve insan nelerden yaratılmıştır?
 - Seçenekler: Hepsi topraktan | Melekler nurdan, cinler ateşten, insan topraktan | Melekler ateşten, cinler nurdan | Hepsi sudan
 - Doğru cevap: Melekler nurdan, cinler ateşten, insan topraktan
-- Açıklama: Hadise göre melekler nurdan, cinler ateşten, Âdem topraktan yaratılmıştır (Müslim).
+- Açıklama: Hadise göre melekler nurdan, cinler ateşten, Âdem ise “size anlatılan şeyden” yaratılmıştır (Müslim). Kur’an, onun topraktan yaratıldığını bildirir (Âl-i İmrân 59).
 
 **DEEN-U06-S02-X007** · Meleklerin Özellikleri · multiple_choice
 - Soru: Meleklerle ilgili hangisi doğrudur?
@@ -2504,7 +2504,7 @@ Kaynak: Diyanet İşleri Başkanlığı ilmihali ve Din İşleri Yüksek Kurulu 
 - Soru: Hz. Peygamber, Cebrâil’i asıl suretinde kaç defa görmüştür?
 - Seçenekler: İki defa | Yüz defa | Hiç görmemiştir | Her gün
 - Doğru cevap: İki defa
-- Açıklama: Necm 13-14 ve hadislere göre Cebrâil’i asıl suretinde iki defa görmüştür.
+- Açıklama: Tekvîr 23, Necm 13-14 ve hadislere göre Hz. Peygamber, Cebrâil’i asıl suretinde iki defa görmüştür; ikincisi Sidretü’l-Müntehâ’nın yanındadır.
 
 **DEEN-U06-S03-X006** · Cebrâil ve Vahiy · multiple_choice
 - Soru: Bakara Suresi’nde Hz. Îsâ’yı destekleyen “Rûhu’l-Kudüs” genellikle kim olarak anlaşılır?
@@ -2538,7 +2538,7 @@ Kaynak: Diyanet İşleri Başkanlığı ilmihali ve Din İşleri Yüksek Kurulu 
 
 **DEEN-U06-S04-X005** · Kur'an'da Meleklerin Görevleri · multiple_choice
 - Soru: Bakara Suresi’ne göre Allah, meleklere Hz. Âdem için ne emretmiştir?
-- Seçenekler: Onu korumalarını yasaklamayı | Onu dışlamalarını | Secde etmelerini | Ona öğretmenlik etmelerini
+- Seçenekler: Ondan uzak durmalarını | Onu dışlamalarını | Secde etmelerini | Ona öğretmenlik etmelerini
 - Doğru cevap: Secde etmelerini
 - Açıklama: Bakara 34’te meleklere Âdem’e secde etmeleri emredilir; İblis hariç hepsi secde eder.
 
@@ -2564,7 +2564,7 @@ Kaynak: Diyanet İşleri Başkanlığı ilmihali ve Din İşleri Yüksek Kurulu 
 - Soru: Hadise göre köpek veya canlı resmi bulunan eve ne olur?
 - Seçenekler: Evin rızkı artar | Melekler orada konaklar | Melekler (rahmet melekleri) girmez | Melekler orada zikreder
 - Doğru cevap: Melekler (rahmet melekleri) girmez
-- Açıklama: Hadise göre köpek veya canlı resmi bulunan eve rahmet melekleri girmez (Buhârî).
+- Açıklama: Hadise göre köpek veya canlı resmi bulunan eve melekler girmez (Buhârî, Müslim). Âlimler burada rahmet meleklerinin kastedildiğini, koruyucu meleklerin insandan ayrılmadığını söyler. Av, bekçi ve çoban köpeklerini bu hükmün dışında tutan âlimler vardır.
 
 **DEEN-U06-S05-X004** · Meleklere İmanın Anlamı · multiple_choice
 - Soru: Mirac olayında Hz. Peygamber’e gösterilen, her gün çok sayıda meleğin ibadet ettiği yer neresidir?
@@ -2606,12 +2606,12 @@ Kaynak: Diyanet İşleri Başkanlığı ilmihali ve Din İşleri Yüksek Kurulu 
 - Soru: Fecr Suresi’ne göre kıyamet gününde melekler nasıl gelir?
 - Seçenekler: Yeryüzünden yükselerek | Tek tek ve gizlice | Dağınık olarak | Saf saf dizilmiş olarak
 - Doğru cevap: Saf saf dizilmiş olarak
-- Açıklama: Fecr 22’de Rabbin ve melekler saf saf geleceği bildirilir.
+- Açıklama: Fecr 22’de, Rabbinin emri geldiğinde meleklerin saf saf dizileceği bildirilir.
 
 **DEEN-U06-S06-X005** · Yanlış Anlamaları Düzelt · multiple_choice
 - Soru: Hadise göre biri “âmin” dediğinde melekler ne yapar?
-- Seçenekler: O da “âmin” der | Susar | Gökyüzüne çekilir | Yazıdan çıkarır
-- Doğru cevap: O da “âmin” der
+- Seçenekler: Onlar da “âmin” der | Susarlar | Gökyüzüne çekilirler | Oradan ayrılırlar
+- Doğru cevap: Onlar da “âmin” der
 - Açıklama: Hadise göre imam ve cemaat “âmin” deyince melekler de âmin der; âmini meleklere denk gelenin günahları bağışlanır (Buhârî).
 
 **DEEN-U06-S06-X006** · Yanlış Anlamaları Düzelt · multiple_choice
@@ -2671,10 +2671,10 @@ Kaynak: Diyanet İşleri Başkanlığı ilmihali ve Din İşleri Yüksek Kurulu 
 - Açıklama: Mushaftaki son sure Nas Suresi’dir.
 
 **DEEN-U07-S02-X001** · Tevrat, İncil, Zebur ve Sahifeler · multiple_choice
-- Soru: Kur’an’da âyetlerin bir araya gelerek oluşturduğu bölüm nedir?
+- Soru: Kur’an’ın, Fâtiha ve Bakara gibi kendine ait adı olan 114 bölümünden her birine ne denir?
 - Seçenekler: Sure | Rükû | Cüz | Hizip
 - Doğru cevap: Sure
-- Açıklama: Âyetlerden oluşan bölümlere sure denir.
+- Açıklama: Kur’an’ın kendine ait adı olan 114 bölümünden her birine sure denir.
 
 **DEEN-U07-S02-X002** · Tevrat, İncil, Zebur ve Sahifeler · multiple_choice
 - Soru: Kur’an’ın 30 eşit bölüme ayrılmış kısımlarına ne denir?
@@ -2704,7 +2704,7 @@ Kaynak: Diyanet İşleri Başkanlığı ilmihali ve Din İşleri Yüksek Kurulu 
 - Soru: Kur’an’da adı geçen büyük kitaplardan biri olmayan hangisidir?
 - Seçenekler: Veda | Tevrat | İncil | Zebur
 - Doğru cevap: Veda
-- Açıklama: Kur’an’da Tevrat, Zebur, İncil ve Kur’an anılır; “Veda” bir kitap adı değildir.
+- Açıklama: Kur’an’da Tevrat, Zebur, İncil ve Kur’an anılır; “Veda” ise Hinduizm’in kutsal metinlerinin adıdır ve Kur’an’da geçmez.
 
 **DEEN-U07-S04-X002** · İlahi Kitapların Ortak Kaynağı · multiple_choice
 - Soru: Kur’an’ın temel konularından biri hangisidir?
@@ -2764,7 +2764,7 @@ Kaynak: Diyanet İşleri Başkanlığı ilmihali ve Din İşleri Yüksek Kurulu 
 - Soru: “Mekkî” sure ne demektir?
 - Seçenekler: Yalnızca Kâbe hakkındaki sure | Mekke’de okunan sure | Mekke’de yazılan sure | Hicretten önce inen sure
 - Doğru cevap: Hicretten önce inen sure
-- Açıklama: Mekkî sureler, çoğunlukla hicretten önce inen surelerdir.
+- Açıklama: Yaygın tanıma göre hicretten önce inen surelere Mekkî, hicretten sonra inenlere Medenî denir.
 
 **DEEN-U07-S02-X003** · Tevrat, İncil, Zebur ve Sahifeler · multiple_choice
 - Soru: Aşağıdakilerden hangisi Medenî bir suredir?
@@ -2815,9 +2815,9 @@ Kaynak: Diyanet İşleri Başkanlığı ilmihali ve Din İşleri Yüksek Kurulu 
 - Açıklama: Furkan, “hakkı bâtıldan ayıran” anlamıyla Kur’an’ın adlarındandır.
 
 **DEEN-U07-S03-X008** · Kur'an'ın Konumu · multiple_choice
-- Soru: Kur’an, kendisi hakkında şüphe edenlere hangi çağrıda bulunur?
-- Seçenekler: Onu yakmalarını | Ondan uzak durmalarını | Benzeri bir sure getirmelerini ister | Onu ezberlemelerini
-- Doğru cevap: Benzeri bir sure getirmelerini ister
+- Soru: Kur’an, kendisi hakkında şüphe edenlerden ne yapmalarını ister?
+- Seçenekler: Onu yakmalarını | Ondan uzak durmalarını | Benzeri bir sure getirmelerini | Onu ezberlemelerini
+- Doğru cevap: Benzeri bir sure getirmelerini
 - Açıklama: Bakara 23’te şüphe edenlerden Kur’an’ın benzeri bir sure getirmeleri istenir.
 
 **DEEN-U07-S04-X003** · İlahi Kitapların Ortak Kaynağı · multiple_choice
@@ -2870,7 +2870,7 @@ Kaynak: Diyanet İşleri Başkanlığı ilmihali ve Din İşleri Yüksek Kurulu 
 
 **DEEN-U07-S05-X007** · Kur'an'ın Rehberliği ve Korunması · multiple_choice
 - Soru: Bazı surelerin başındaki “Elif-Lâm-Mîm” gibi harflere ne denir?
-- Seçenekler: Hurûf-ı mukatta‘a | Hurûf-ı tehecci | Rükû | Hizip
+- Seçenekler: Hurûf-ı mukatta‘a | Secâvend | Rükû | Hizip
 - Doğru cevap: Hurûf-ı mukatta‘a
 - Açıklama: Surelerin başındaki bu harf gruplarına hurûf-ı mukatta‘a denir.
 
@@ -2902,11 +2902,11 @@ Kaynak: Diyanet İşleri Başkanlığı ilmihali ve Din İşleri Yüksek Kurulu 
 - Soru: Hadis-i kudsî hangi özelliğiyle diğer hadislerden ayrılır?
 - Seçenekler: Yalnızca duayla ilgili olması | Kur’an’ın bir suresi olması | Anlamının Allah’a, ifadesinin Hz. Peygamber’e ait olması | Hiç senedi bulunmaması
 - Doğru cevap: Anlamının Allah’a, ifadesinin Hz. Peygamber’e ait olması
-- Açıklama: Hadis-i kudsîde mana Allah’tandır, lafız Hz. Peygamber’e aittir.
+- Açıklama: Âlimlerin çoğuna göre hadis-i kudsîde mana Allah’tandır, lafız Hz. Peygamber’e aittir.
 
 **DEEN-U07-S06-X005** · Yanlış Anlamaları Düzelt · multiple_choice
 - Soru: Kütüb-i Sitte kaç hadis kitabından oluşur?
-- Seçenekler: Üç | Altı | Dokuz | Oniki
+- Seçenekler: Üç | Altı | Dokuz | On iki
 - Doğru cevap: Altı
 - Açıklama: Kütüb-i Sitte, altı temel hadis kitabını ifade eder.
 
@@ -3006,7 +3006,7 @@ Kaynak: Diyanet İşleri Başkanlığı ilmihali ve Din İşleri Yüksek Kurulu 
 - Soru: Ulü’l-azm peygamberlerden biri hangisidir?
 - Seçenekler: Hz. Zülkarneyn | Hz. Lokman | Hz. Hızır | Hz. Nuh
 - Doğru cevap: Hz. Nuh
-- Açıklama: Ulü’l-azm peygamberler Nuh, İbrahim, Mûsâ, Îsâ ve Muhammed’dir.
+- Açıklama: Yaygın görüşe göre ulü’l-azm peygamberler Nuh, İbrahim, Mûsâ, Îsâ ve Muhammed’dir.
 
 **DEEN-U08-S03-X004** · Tebliğ, Müjde ve Uyarı · multiple_choice
 - Soru: Hz. İbrahim hangi özelliğiyle tevhid mücadelesinin örnek isimlerindendir?
@@ -3166,7 +3166,7 @@ Kaynak: Diyanet İşleri Başkanlığı ilmihali ve Din İşleri Yüksek Kurulu 
 
 **DEEN-U08-S02-X006** · Peygamberlerin İnsan Oluşu ve Vahiy · multiple_choice
 - Soru: Enbiyâ 69’a göre Hz. İbrahim ateşe atıldığında ateşe ne söylenmiştir?
-- Seçenekler: “Ey ateş, yak” | “Ey ateş, söndür” | “Ey ateş, İbrahim’e karşı serin ve selâmet ol” | “Ey ateş, bekle”
+- Seçenekler: “Ey ateş, yak” | “Ey ateş, sön” | “Ey ateş, İbrahim’e karşı serin ve selâmet ol” | “Ey ateş, bekle”
 - Doğru cevap: “Ey ateş, İbrahim’e karşı serin ve selâmet ol”
 - Açıklama: Enbiyâ 69’da ateşe “İbrahim’e karşı serin ve selâmet ol” denir.
 
@@ -3213,7 +3213,7 @@ Kaynak: Diyanet İşleri Başkanlığı ilmihali ve Din İşleri Yüksek Kurulu 
 - Açıklama: Neml Suresi’nde Süleyman’ın Sebe melikesine mektup gönderdiği anlatılır.
 
 **DEEN-U08-S04-X006** · Ortak Çağrı ve İman Birliği · multiple_choice
-- Soru: Kehf Suresi’nde Hz. Mûsâ’nın ilim öğrenmek için yolculuk yaptığı kişi genellikle kimdir?
+- Soru: Kehf Suresi’nde Hz. Mûsâ’nın ilim öğrenmek için yanına gittiği kişi kimdir?
 - Seçenekler: Hârût | Zülkarneyn | Hızır olarak bilinen salih kul | Lokman
 - Doğru cevap: Hızır olarak bilinen salih kul
 - Açıklama: Kehf 60-82’de Mûsâ’nın ilim öğrenmek için yolculuk yaptığı salih kul, rivayetlerde Hızır diye anılır.
@@ -3255,10 +3255,10 @@ Kaynak: Diyanet İşleri Başkanlığı ilmihali ve Din İşleri Yüksek Kurulu 
 - Açıklama: Ankebût 14’te Nuh’un kavmi arasında bin yıldan elli yıl eksik kaldığı bildirilir.
 
 **DEEN-U08-S07-X007** · Peygamberlere İman Ustalığı · multiple_choice
-- Soru: Ulü’l-azm peygamberlerin sayısı kaçtır?
+- Soru: Yaygın görüşe göre ulü’l-azm peygamberlerin sayısı kaçtır?
 - Seçenekler: Üç | Beş | Yedi | On
 - Doğru cevap: Beş
-- Açıklama: Ulü’l-azm peygamberler Nuh, İbrahim, Musa, Îsâ ve Muhammed’dir.
+- Açıklama: Yaygın görüşe göre ulü’l-azm peygamberler beş tanedir: Nuh, İbrahim, Musa, Îsâ ve Muhammed.
 
 ## U09 — ahiret_gunune_iman (100 soru)
 
@@ -3378,7 +3378,7 @@ Kaynak: Diyanet İşleri Başkanlığı ilmihali ve Din İşleri Yüksek Kurulu 
 
 **DEEN-U09-S07-X002** · Ahiret İmanı Ustalığı · multiple_choice
 - Soru: Ahirette amel defterinin verilmesi hangi düşünceyi pekiştirir?
-- Seçenekler: Dünyada sorumluluk bulunmadığını | Davranışların kayda geçtiği ve hesabın bulunduğu inancını | İnsanların hiçbir davranışının önemsiz olduğunu | Yalnızca sözlerin önemli olduğunu
+- Seçenekler: Dünyada sorumluluk bulunmadığını | Davranışların kayda geçtiği ve hesabın bulunduğu inancını | İnsan davranışlarının önemsiz olduğunu | Yalnızca sözlerin önemli olduğunu
 - Doğru cevap: Davranışların kayda geçtiği ve hesabın bulunduğu inancını
 - Açıklama: Amel defteri, davranışların kayda geçtiği ve hesabın olacağı inancını pekiştirir.
 
@@ -3389,7 +3389,7 @@ Kaynak: Diyanet İşleri Başkanlığı ilmihali ve Din İşleri Yüksek Kurulu 
 - Açıklama: İslam, dünya ve ahiret dengesini gözeten sorumlu bir hayatı öğütler.
 
 **DEEN-U09-S01-X003** · Ahiret Gününe İman Nedir? · multiple_choice
-- Soru: Kur’an’ın 75. suresi hangisidir ve kıyametle ilgilidir?
+- Soru: Kur’an’ın kıyametle ilgili olan 75. suresi hangisidir?
 - Seçenekler: Kıyâme Suresi | Mülk Suresi | Duhâ Suresi | Kevser Suresi
 - Doğru cevap: Kıyâme Suresi
 - Açıklama: 75. sure Kıyâme Suresi’dir ve kıyamet gününü anlatır.
@@ -3428,7 +3428,7 @@ Kaynak: Diyanet İşleri Başkanlığı ilmihali ve Din İşleri Yüksek Kurulu 
 - Soru: Kur’an’da kıyamet öncesinde yeryüzüne yayılacağı bildirilen kavim hangisidir?
 - Seçenekler: Yecüc ve Mecüc | Medyen | Kureyş | Âd ve Semûd
 - Doğru cevap: Yecüc ve Mecüc
-- Açıklama: Kehf 94 ve Enbiyâ 96’da Yecüc ve Mecüc’ün yayılacağı bildirilir.
+- Açıklama: Enbiyâ 96’da Yecüc ve Mecüc’ün önünün açılacağı ve her tepeden akın edecekleri bildirilir. Kehf 94’te ise onların yeryüzünde bozgunculuk yaptığı anlatılır.
 
 **DEEN-U09-S02-X008** · Ölüm ve Dünya Hayatının Sonu · multiple_choice
 - Soru: Neml 82’de kıyamet öncesinde yerden çıkarılacağı bildirilen varlık hangisidir?
@@ -3504,9 +3504,9 @@ Kaynak: Diyanet İşleri Başkanlığı ilmihali ve Din İşleri Yüksek Kurulu 
 
 **DEEN-U09-S05-X004** · Ahiret Bilincinin Hayata Etkisi · multiple_choice
 - Soru: Hadise göre insanlar arasında kıyamette ilk hüküm verilecek konu hangisidir?
-- Seçenekler: Ticaret ortaklıkları | Komşuluk ilişkileri | Misafirlik | Kan davaları (insanlar arasındaki kan dâvâları)
-- Doğru cevap: Kan davaları (insanlar arasındaki kan dâvâları)
-- Açıklama: Hadise göre insanlar arasında kıyamette ilk hüküm verilecek konu kan davalarıdır (Buhârî, Müslim).
+- Seçenekler: Ticaret ortaklıkları | Komşuluk ilişkileri | Misafirlik | Haksız yere dökülen kan
+- Doğru cevap: Haksız yere dökülen kan
+- Açıklama: Hadise göre kıyamet günü insanlar arasında ilk hüküm verilecek konu, haksız yere dökülen kandır; bu, insan hayatının ne kadar değerli olduğunu gösterir (Buhârî, Müslim).
 
 **DEEN-U09-S05-X005** · Ahiret Bilincinin Hayata Etkisi · multiple_choice
 - Soru: İsrâ 79’da Hz. Peygamber’e vaat edilen makam hangisidir?
@@ -3557,7 +3557,7 @@ Kaynak: Diyanet İşleri Başkanlığı ilmihali ve Din İşleri Yüksek Kurulu 
 - Açıklama: Ehl-i sünnet’e göre cennet ve cehennem yaratılmıştır ve ebedîdir.
 
 **DEEN-U09-S07-X004** · Ahiret İmanı Ustalığı · multiple_choice
-- Soru: Hadise göre kul kıyamette hangi konuda sorgulanmadan yerinden ayrılamaz?
+- Soru: Hadise göre kul, kıyamet günü nelerden sorulmadan yerinden ayrılamaz?
 - Seçenekler: Yalnızca adından | Yalnızca dilinden | Ömrünü, ilmini, malını ve bedenini nasıl kullandığından | Yalnızca yaşından
 - Doğru cevap: Ömrünü, ilmini, malını ve bedenini nasıl kullandığından
 - Açıklama: Hadise göre kul ömrünü, ilmini, malını ve bedenini nerede kullandığından sorulmadan yerinden ayrılamaz (Tirmizî).
@@ -3875,15 +3875,15 @@ Kaynak: Diyanet İşleri Başkanlığı ilmihali ve Din İşleri Yüksek Kurulu 
 
 **DEEN-U10-S03-X001** · İnsan İradesi ve Sorumluluk · multiple_choice
 - Soru: İnsanın seçme ve karar verme gücü hangi kavramla ilişkilidir?
-- Seçenekler: Küllî irade | Berzah | Cüz’î irade | Mizan
+- Seçenekler: İmsak | Berzah | Cüz’î irade | Mizan
 - Doğru cevap: Cüz’î irade
 - Açıklama: İnsanın sınırlı seçme gücüne cüz’î irade denir.
 
 **DEEN-U10-S03-X002** · İnsan İradesi ve Sorumluluk · multiple_choice
-- Soru: Allah’ın sınırsız irade ve dilemesi hangi kavramla anlatılır?
+- Soru: Eş‘arî âlimler, Allah’ın her şeyi kuşatan iradesini hangi kavramla anlatmıştır?
 - Seçenekler: Cüz’î irade | Küllî irade | İmsak | Ba’s
 - Doğru cevap: Küllî irade
-- Açıklama: Allah’ın sınırsız iradesine küllî irade denir.
+- Açıklama: Eş‘arîler, her şeyi kuşattığı için Allah’ın iradesine küllî irade demiştir. Mâtürîdîler ise Allah’ın iradesine ilâhî ve ezelî irade der; küllî ve cüz’î irade terimlerini insanın iradesi için kullanır.
 
 **DEEN-U10-S04-X001** · Çaba, Tedbir ve Tevekkül · multiple_choice
 - Soru: Kader inancı insanın tedbir almasını gereksiz kılar mı?
@@ -3949,7 +3949,7 @@ Kaynak: Diyanet İşleri Başkanlığı ilmihali ve Din İşleri Yüksek Kurulu 
 - Soru: Kader inancına göre her şeyin yazılı olduğu kitaba ne ad verilir?
 - Seçenekler: Amel defteri | Sahife-i Kıraat | Levh-i Mahfûz | Mushaf
 - Doğru cevap: Levh-i Mahfûz
-- Açıklama: Ehl-i sünnete göre Allah’ın ilmi, Levh-i Mahfûz’da yazılıdır (Bürûc 21-22).
+- Açıklama: Levh-i Mahfûz, Allah’ın bilip takdir ettiği her şeyin yazılı olduğu kitaptır. Bu ad Bürûc 85:22’de geçer; başa gelenlerin önceden bir kitapta yazılı olduğu ise Hadîd 57:22’de bildirilir.
 
 **DEEN-U10-S01-X003** · Kader ve Kazaya İman Nedir? · multiple_choice
 - Soru: Kamer 49’a göre Allah her şeyi nasıl yaratmıştır?
@@ -4060,13 +4060,13 @@ Kaynak: Diyanet İşleri Başkanlığı ilmihali ve Din İşleri Yüksek Kurulu 
 - Açıklama: Musibet anında “Biz Allah’a aidiz ve O’na döneceğiz” denir (Bakara 156).
 
 **DEEN-U10-S04-X007** · Çaba, Tedbir ve Tevekkül · multiple_choice
-- Soru: Cibril hadisinde kader hakkında ne bildirilir?
+- Soru: Âmentü’de kader hakkında ne söylenir?
 - Seçenekler: Yalnızca şerri Allah’tandır | Hiçbiri Allah’tan değildir | Hayrıyla ve şerriyle Allah’tandır | Yalnızca hayrı Allah’tandır
 - Doğru cevap: Hayrıyla ve şerriyle Allah’tandır
-- Açıklama: Cibril hadisinde “kadere, hayrıyla ve şerriyle iman etmen” sayılır.
+- Açıklama: Âmentü’de kadere, hayrın da şerrin de Allah’tan olduğuna iman edildiği söylenir. Cibril hadisinde de “kadere, hayrına ve şerrine iman etmen” sayılır (Müslim).
 
 **DEEN-U10-S04-X008** · Çaba, Tedbir ve Tevekkül · multiple_choice
-- Soru: A‘râf 172’de Allah, ruhlara ne sormuştur?
+- Soru: A‘râf 172’ye göre Allah, Âdemoğullarına ne sormuştur?
 - Seçenekler: “Ben sizin Rabbiniz değil miyim?” | “Namaz kılacak mısınız?” | “Hacca gidecek misiniz?” | “Kim yarattı sizi?”
 - Doğru cevap: “Ben sizin Rabbiniz değil miyim?”
 - Açıklama: A‘râf 172’de “Ben sizin Rabbiniz değil miyim?” diye sorulur; “Evet” cevabı verilir.
@@ -4096,8 +4096,8 @@ Kaynak: Diyanet İşleri Başkanlığı ilmihali ve Din İşleri Yüksek Kurulu 
 - Açıklama: Yâsîn 82’de Allah bir şeyi dilediğinde ona “Ol” der ve olur.
 
 **DEEN-U10-S05-X008** · Musibet, Sabır ve Denge · multiple_choice
-- Soru: Tekvîr 29’a göre insan neyi dileyebilir?
-- Seçenekler: Allah’tan bağımsız her şeyi | Allah dilediği sürece dileyebilir | Sadece geleceği | Hiçbir şeyi
+- Soru: Tekvîr 29’a göre insanın dilemesi hakkında hangisi doğrudur?
+- Seçenekler: Allah’tan bağımsız her şeyi dileyebilir | Allah dilediği sürece dileyebilir | Sadece geleceği dileyebilir | Hiçbir şeyi dileyemez
 - Doğru cevap: Allah dilediği sürece dileyebilir
 - Açıklama: Tekvîr 29’da “Allah dilemedikçe siz dileyemezsiniz” buyrulur.
 
@@ -4111,7 +4111,7 @@ Kaynak: Diyanet İşleri Başkanlığı ilmihali ve Din İşleri Yüksek Kurulu 
 - Soru: Hadise göre uğursuzluğa inanmak (tıyere) nasıl değerlendirilir?
 - Seçenekler: Sevap sayılmıştır | Mubah sayılmıştır | Şirk sayılmıştır | Farz sayılmıştır
 - Doğru cevap: Şirk sayılmıştır
-- Açıklama: Hadislerde tıyere (uğursuzluğa inanma) şirk olarak nitelenmiş ve kader inancına aykırı görülmüştür (Ebû Dâvûd, Tirmizî).
+- Açıklama: Hadiste tıyere (uğursuzluğa inanma) şirk olarak nitelenmiştir (Ebû Dâvûd, Tirmizî). Çünkü fayda da zarar da ancak Allah’ın dilemesiyle olur; bir şeyin kendiliğinden uğursuzluk getirdiğine inanmak tevhide ve kader inancına aykırıdır.
 
 **DEEN-U10-S06-X004** · Yanlış Anlamaları Düzelt · multiple_choice
 - Soru: Müslim’deki hadise göre Hz. Peygamber, kuvvetli mümin hakkında ne buyurmuştur?
@@ -4135,11 +4135,11 @@ Kaynak: Diyanet İşleri Başkanlığı ilmihali ve Din İşleri Yüksek Kurulu 
 - Soru: Şûrâ 30’a göre insanın başına gelen musibetler neyin sonucu olabilir?
 - Seçenekler: Hiçbir şeyin | Ellerinin kazandığı şeylerin | Yalnızca yıldızların | Yalnızca tesadüfün
 - Doğru cevap: Ellerinin kazandığı şeylerin
-- Açıklama: Şûrâ 30’da başa gelen musibetlerin çoğunlukla insanların kazandıklarından olduğu bildirilir; Allah çoğunu affeder.
+- Açıklama: Şûrâ 30’da başa gelen musibetlerin insanların kendi elleriyle yaptıkları yüzünden olduğu, Allah’ın çoğunu da affettiği bildirilir. Ama her sıkıntı bir ceza değildir; sıkıntılar imtihan da olabilir (Bakara 2:155).
 
 **DEEN-U10-S06-X008** · Yanlış Anlamaları Düzelt · multiple_choice
 - Soru: İnsanın dinen sorumlu tutulmasının kader inancıyla uyumunu sağlayan temel kavram nedir?
-- Seçenekler: Cüz’î irade | Berzah | Mizan | Küllî irade
+- Seçenekler: Cüz’î irade | Berzah | Mizan | Mikat
 - Doğru cevap: Cüz’î irade
 - Açıklama: İnsan, Allah’ın verdiği cüz’î iradesiyle tercih yaptığı için sorumludur.
 
@@ -4296,7 +4296,7 @@ Kaynak: Diyanet İşleri Başkanlığı ilmihali ve Din İşleri Yüksek Kurulu 
 - Soru: Boşluğu tamamla: Talâk 65:3’e göre kim Allah’a tevekkül ederse, Allah ona ___.
 - Seçenekler: yeter | yük olur | darılır | uzak durur
 - Doğru cevap: yeter
-- Açıklama: Talâk 65:3, Allah’a güvenip dayananların Allah’ın yardım ve desteğiyle yetineceklerini bildirir (Talâk 65:3).
+- Açıklama: Talâk 65:3’te, kim Allah’a tevekkül ederse Allah’ın ona yeteceği bildirilir.
 
 **DEEN-U10-S04-X011** · Çaba, Tedbir ve Tevekkül · multiple_choice
 - Soru: Hicret sırasında Hz. Peygamber’in Sevr mağarasında gizlenmesi ve yolu bilen bir rehber tutması neyi gösterir?
@@ -4406,7 +4406,7 @@ Kaynak: Diyanet İşleri Başkanlığı ilmihali ve Din İşleri Yüksek Kurulu 
 - Açıklama: Zâriyât 51:58’de “Şüphesiz rızık veren, güç ve kuvvet sahibi olan Allah’tır” buyrulur; insan ise rızık için çalışmakla yükümlüdür (Zâriyât 51:58).
 
 **DEEN-U10-S06-X013** · Yanlış Anlamaları Düzelt · multiple_choice
-- Soru: Âl-i İmrân 3:145’e göre hiçbir kimse ne zaman ölür?
+- Soru: Âl-i İmrân 3:145’e göre bir insan ne zaman ölür?
 - Seçenekler: İstediği zaman | Ancak Allah’ın izniyle, vakti belirlenmiş bir yazıya göre | Tamamen tesadüfen | Başkalarının kararıyla
 - Doğru cevap: Ancak Allah’ın izniyle, vakti belirlenmiş bir yazıya göre
 - Açıklama: Âl-i İmrân 3:145’te hiçbir kimsenin Allah’ın izni olmadan ölmeyeceği ve bunun vakti belirlenmiş bir yazı olduğu bildirilir (Âl-i İmrân 3:145).
@@ -4488,7 +4488,7 @@ Kaynak: Diyanet İşleri Başkanlığı ilmihali ve Din İşleri Yüksek Kurulu 
 - Soru: Doğru mu, yanlış mı? Dua da bir ibadettir.
 - Seçenekler: Doğru | Yanlış
 - Doğru cevap: Doğru
-- Açıklama: Hadislerde dua, ibadetin özü (ta kendisi) olarak nitelenir (Tirmizî, Ebû Dâvûd).
+- Açıklama: Hz. Peygamber “Dua ibadetin ta kendisidir” buyurmuştur (Tirmizî, Ebû Dâvûd).
 
 **DEEN-U11-S01-X006** · İbadet Nedir? · multiple_choice
 - Soru: Hadise göre sadakayı gizli verenin durumu nasıl anlatılır?
@@ -4527,7 +4527,7 @@ Kaynak: Diyanet İşleri Başkanlığı ilmihali ve Din İşleri Yüksek Kurulu 
 - Açıklama: Müslim’deki hadis: “Allah sizin suretlerinize ve mallarınıza bakmaz; kalplerinize ve amellerinize bakar.”
 
 **DEEN-U11-S02-X005** · Niyet ve İhlas · multiple_choice
-- Soru: Beyyine 98:5’e göre Müslümanlar Allah’a nasıl kulluk etmekle emrolunmuştur?
+- Soru: Beyyine 98:5’e göre Allah’a nasıl kulluk edilmesi emredilmiştir?
 - Seçenekler: Yalnızca bayramlarda | Dini yalnızca kendi görüşlerine göre yaşayarak | Dini yalnız O’na has kılarak | Yalnızca kalabalık içinde
 - Doğru cevap: Dini yalnız O’na has kılarak
 - Açıklama: Beyyine 98:5, kulluğun dini yalnız Allah’a has kılarak, ihlâsla yapılmasını emreder.
@@ -4561,7 +4561,7 @@ Kaynak: Diyanet İşleri Başkanlığı ilmihali ve Din İşleri Yüksek Kurulu 
 - Açıklama: Farz, yapılması kesin olarak emredilen hükümdür; terk eden günahkâr olur.
 
 **DEEN-U11-S03-X004** · Kavramları Eşleştir · missing_item
-- Soru: Eksik kavramı seç: Oruç “Ey iman edenler! Oruç size farz kılındı” diye başlayan Bakara suresinin ___ . âyetinde bildirilir.
+- Soru: Eksik kavramı seç: “Ey iman edenler! Oruç size farz kılındı” buyruğu Bakara suresinin ___. âyetinde bildirilir.
 - Seçenekler: 45 | 255 | 183 | 1
 - Doğru cevap: 183
 - Açıklama: Bakara 2:183, orucun müminlere farz kılındığını ve amacının takva olduğunu bildirir.
@@ -4631,7 +4631,7 @@ Kaynak: Diyanet İşleri Başkanlığı ilmihali ve Din İşleri Yüksek Kurulu 
 - Açıklama: Zekât, belirli bir miktara (nisap) ulaşan mal varlığı olan kişiye farzdır.
 
 **DEEN-U11-S05-X005** · Bildiklerini Kullan · multiple_choice
-- Soru: Duaya başlarken hangi söz ve ardından salavat müstehaptır?
+- Soru: Duaya başlarken hangisini yapmak müstehaptır?
 - Seçenekler: Dua etmeyi ertelemek | Yüksek sesle bağırmak | Dua sırasında susmak | Allah’a hamd ve Peygamber’e salavatla başlamak
 - Doğru cevap: Allah’a hamd ve Peygamber’e salavatla başlamak
 - Açıklama: Duaya Allah’a hamd ve Peygamber’e salavatla başlamak adaptandır.
@@ -4712,10 +4712,10 @@ Kaynak: Diyanet İşleri Başkanlığı ilmihali ve Din İşleri Yüksek Kurulu 
 - Açıklama: Bakara 2:256: “Dinde zorlama yoktur.” İnanç ve ibadet kişinin iradesiyle olur.
 
 **DEEN-U11-S05-X006** · Bildiklerini Kullan · true_false
-- Soru: Doğru mu, yanlış mı? Kul hakkı, hak sahibi helal etmedikçe bağışlanmaz.
+- Soru: Doğru mu, yanlış mı? Kul hakkı yalnızca tövbe etmekle düşmez; hakkı sahibine ödemek veya ondan helallik almak da gerekir.
 - Seçenekler: Doğru | Yanlış
 - Doğru cevap: Doğru
-- Açıklama: Allah hakkı tövbeyle bağışlanabilir; kul hakkı ise ancak hak sahibine ödenir veya o helal ederse affedilir.
+- Açıklama: Kul hakkına giren kişi tövbe eder, ayrıca hakkı sahibine geri verir veya ondan helallik ister.
 
 **DEEN-U11-S07-X003** · Ünite Challenge · true_false
 - Soru: Doğru mu, yanlış mı? Hz. Peygamber’in devamlı yaptığı, nadiren terk ettiği sünnete sünnet-i müekkede denir.
@@ -5046,8 +5046,8 @@ Kaynak: Diyanet İşleri Başkanlığı ilmihali ve Din İşleri Yüksek Kurulu 
 
 **DEEN-U11-S07-X007** · Ünite Challenge · multiple_choice
 - Soru: Müslim’deki hadise göre kıyamet günü hakkında ilk hüküm verilecekler arasında, ilim öğrenip Kur’an okuduğu hâlde bunu “âlim desinler” diye yapan kişi için ne bildirilir?
-- Seçenekler: En yüksek dereceyle ödüllendirilir | Ameli gösteriş için olduğundan karşılığını dünyada almış sayılır ve cehenneme atılır | Niyeti hiç sorulmaz | Sadece ilmi kadar sevap alır
-- Doğru cevap: Ameli gösteriş için olduğundan karşılığını dünyada almış sayılır ve cehenneme atılır
+- Seçenekler: En yüksek dereceyle ödüllendirilir | Ameli gösteriş için olduğundan karşılığını dünyada almış sayılır ve ahirette sevap kazanamaz | Niyeti hiç sorulmaz | Sadece ilmi kadar sevap alır
+- Doğru cevap: Ameli gösteriş için olduğundan karşılığını dünyada almış sayılır ve ahirette sevap kazanamaz
 - Açıklama: Hadiste şehit, âlim ve cömert görünen üç kişinin amellerini gösteriş için yaptıkları için cezalandırılacağı bildirilir; bu, riyanın ameli boşa çıkardığını gösterir (Müslim).
 
 **DEEN-U11-S07-X008** · Ünite Challenge · multiple_choice
@@ -5083,19 +5083,19 @@ Kaynak: Diyanet İşleri Başkanlığı ilmihali ve Din İşleri Yüksek Kurulu 
 - Açıklama: Müslim’de geçen hadis temizliğin imandaki yerini vurgular.
 
 **DEEN-U12-S01-X002** · Temizlik ve Taharet · multiple_choice
-- Soru: “Allah, çokça tövbe edenleri ve temizlenenleri sever” âyeti hangi suredir?
+- Soru: “Allah, çokça tövbe edenleri ve temizlenenleri sever” âyeti hangi surededir?
 - Seçenekler: Bakara (2:222) | İhlâs (112:1) | Asr (103:1) | Nas (114:1)
 - Doğru cevap: Bakara (2:222)
-- Açıklama: Bakara 2:222 tövbe edenleri ve temizlenenleri sevdiğini bildirir.
+- Açıklama: Bakara 2:222, Allah’ın çokça tövbe edenleri ve temizlenenleri sevdiğini bildirir.
 
 **DEEN-U12-S01-X003** · Temizlik ve Taharet · fill_blank
-- Soru: Boşluğu tamamla: Küçük hâdesten (abdestsizlikten) temizlenmek için ___ alınır.
+- Soru: Boşluğu tamamla: Küçük hadesten (abdestsizlikten) temizlenmek için ___ alınır.
 - Seçenekler: abdest | fidye | gusül | teyemmüm
 - Doğru cevap: abdest
 - Açıklama: Küçük hades abdestle, büyük hades guslle giderilir.
 
 **DEEN-U12-S01-X004** · Temizlik ve Taharet · fill_blank
-- Soru: Boşluğu tamamla: Büyük hâdesten (cünüplük gibi) temizlenmek için ___ alınır.
+- Soru: Boşluğu tamamla: Büyük hadesten (cünüplük gibi) temizlenmek için ___ alınır.
 - Seçenekler: gusül | mesh | abdest | sünnet
 - Doğru cevap: gusül
 - Açıklama: Cünüplük, hayız ve nifas hâllerinden temizlenmek için boy abdesti (gusül) gerekir.
@@ -5119,7 +5119,7 @@ Kaynak: Diyanet İşleri Başkanlığı ilmihali ve Din İşleri Yüksek Kurulu 
 - Açıklama: Hadise göre denizin suyu temizdir ve temizleyicidir (Ebû Dâvûd, Tirmizî).
 
 **DEEN-U12-S02-X001** · Abdestin Temeli · multiple_choice
-- Soru: Abdestin nasıl alınacağını bildiren âyet (5:6) hangi suredir?
+- Soru: Abdestin nasıl alınacağını bildiren âyet (5:6) hangi surededir?
 - Seçenekler: Mâide | Bakara | Kevser | Fâtiha
 - Doğru cevap: Mâide
 - Açıklama: Mâide 5:6 abdestin farzlarını bildirir; aynı âyette gusül ve teyemmüm de geçer.
@@ -5163,7 +5163,7 @@ Kaynak: Diyanet İşleri Başkanlığı ilmihali ve Din İşleri Yüksek Kurulu 
 **DEEN-U12-S03-X001** · Abdest Adımlarını Tanı · matching
 - Soru: Hanefî mezhebine göre aşağıdaki hükümleri sayı veya süreleriyle eşleştir: Abdestin farzları, Gusülün farzları, Mukim için mest üzerine mesh ve Yolcu için mest üzerine mesh.
 - Eşleşmeler: Abdestin farzları → Dört tanedir; Gusülün farzları → Üç tanedir; Mukim için mest üzerine mesh → Bir gün bir gece; Yolcu için mest üzerine mesh → Üç gün üç gece
-- Açıklama: Hanefî mezhebine göre abdestin 4, gusülün 3 farzı vardır; mesh süresi mukimde 1 gün 1 gece, yolcuda 3 gün 3 gecedir. Diğer mezheplerde gusülün farzları ve mesh süresi farklıdır.
+- Açıklama: Hanefî mezhebine göre abdestin 4, gusülün 3 farzı vardır; mesh süresi mukimde 1 gün 1 gece, yolcuda 3 gün 3 gecedir. Farzların sayısı öteki mezheplerde değişir; mesh süresi Şâfiî ve Hanbelîlerde aynıdır, Mâlikîlerde ise belirli bir süre yoktur.
 
 **DEEN-U12-S03-X002** · Abdest Adımlarını Tanı · matching
 - Soru: Aşağıdaki durumları sonuçlarıyla eşleştir: Yellenme (gaz çıkması), Terlemek, Cünüplük ve Su bulunamaması.
@@ -5186,7 +5186,7 @@ Kaynak: Diyanet İşleri Başkanlığı ilmihali ve Din İşleri Yüksek Kurulu 
 - Soru: Aşağıdakilerden hangisi gusül gerektirir?
 - Seçenekler: Terlemek | Uyumak | Yellenme | Cünüplük
 - Doğru cevap: Cünüplük
-- Açıklama: Cünüplük, hayız ve nifas gusül gerektirir; diğerleri sadece abdesti bozar.
+- Açıklama: Cünüplük, hayız ve nifas gusül gerektirir. Yellenmek ve derin uyku yalnız abdesti bozar, terlemek ise abdesti de bozmaz.
 
 **DEEN-U12-S04-X001** · Teyemmüm ve Kolaylık · true_false
 - Soru: Doğru mu, yanlış mı? Hanefî mezhebine göre teyemmümde eller temiz toprağa vurulup yüz ve kollar meshedilir.
@@ -5259,7 +5259,7 @@ Kaynak: Diyanet İşleri Başkanlığı ilmihali ve Din İşleri Yüksek Kurulu 
 - Açıklama: Cünüplük büyük hadestir; gusül gerekir.
 
 **DEEN-U12-S06-X002** · Akıllı Tekrar · speed_review
-- Soru: Hızlı tekrar: Aşağıdakilerden hangisi abdesti bozmaz?
+- Soru: Hızlı tekrar: Hanefî mezhebine göre aşağıdakilerden hangisi abdesti bozmaz?
 - Seçenekler: Ağız dolusu kusmak | Yellenme | Derin uyku | Terlemek
 - Doğru cevap: Terlemek
 - Açıklama: Terleme abdesti bozmaz.
@@ -5284,8 +5284,8 @@ Kaynak: Diyanet İşleri Başkanlığı ilmihali ve Din İşleri Yüksek Kurulu 
 
 **DEEN-U12-S03-X006** · Abdest Adımlarını Tanı · matching
 - Soru: Aşağıdaki kavramları anlamlarıyla eşleştir: Hades-i asgar, Hades-i ekber, Necaset ve Mest.
-- Eşleşmeler: Hades-i asgar → Abdestle giderilen küçük hades; Hades-i ekber → Gusülle giderilen büyük hades; Necaset → Beden, elbise veya yerdeki görünür pislik; Mest → Ayağı topuklarla birlikte örten, üzerine mesh edilebilen deri çorap
-- Açıklama: Hades abdestsiz veya guslü gerektiren hâldir; necaset ise görünür pisliktir. Mest de abdestte ayakların yıkanması yerine meshedilebilen bir örtüdür.
+- Eşleşmeler: Hades-i asgar → Abdestle giderilen küçük hades; Hades-i ekber → Gusülle giderilen büyük hades; Necaset → Beden, elbise veya yerdeki, dinen pis sayılan madde; Mest → Ayağı topuklarla birlikte örten, üzerine mesh edilebilen deri çorap
+- Açıklama: Hades, abdestsizlik veya guslü gerektiren hâldir (hükmî kirlilik); necaset ise idrar ve kan gibi dinen pis sayılan maddelerdir (maddî kirlilik). Mest de abdestte ayakların yıkanması yerine meshedilebilen bir örtüdür.
 
 **DEEN-U12-S03-X007** · Abdest Adımlarını Tanı · matching
 - Soru: Aşağıdaki abdest sünnetlerini anlamlarıyla eşleştir: Mazmaza, İstinşak, Teslis ve Misvak.
@@ -5322,7 +5322,7 @@ Kaynak: Diyanet İşleri Başkanlığı ilmihali ve Din İşleri Yüksek Kurulu 
 - Açıklama: Hayız ve nifas hâlinin bitmesinden sonra namaz ve benzeri ibadetler için gusül abdesti alınır.
 
 **DEEN-U12-S04-X007** · Teyemmüm ve Kolaylık · true_false
-- Soru: Doğru mu, yanlış mı? Abdestsiz kimse Kur’an-ı Kerim’in yazılı sayfalarına (mushafa) dokunamaz.
+- Soru: Doğru mu, yanlış mı? Hanefî mezhebine göre abdestsiz kimse Kur’an-ı Kerim’in yazılı sayfalarına (mushafa) doğrudan dokunamaz.
 - Seçenekler: Doğru | Yanlış
 - Doğru cevap: Doğru
 - Açıklama: Hanefî mezhebine göre mushafa dokunmak için abdestli olmak gerekir.
@@ -5436,10 +5436,10 @@ Kaynak: Diyanet İşleri Başkanlığı ilmihali ve Din İşleri Yüksek Kurulu 
 - Açıklama: Teyemmüm, şartları oluştuğunda namaz gibi ibadetler için abdest veya gusül yerine geçer.
 
 **DEEN-U12-S04-X009** · Teyemmüm ve Kolaylık · multiple_choice
-- Soru: Teyemmümde yüz ve ellerin mesh edilmesi hangi işleme aittir?
+- Soru: Temiz toprağa vurulan ellerle yüzün ve kolların mesh edilmesi hangi işleme aittir?
 - Seçenekler: Gusül | Tavaf | Teyemmüm | Normal abdest
 - Doğru cevap: Teyemmüm
-- Açıklama: Yüzün ve ellerin temiz toprakla mesh edilmesi teyemmümdür.
+- Açıklama: Hanefî mezhebine göre teyemmüm, yüzün ve dirseklerle birlikte kolların temiz toprakla mesh edilmesidir.
 
 **DEEN-U12-S05-X009** · Ortak Temel ve Farklar · multiple_choice
 - Soru: Abdestte yüzün sınırları genel olarak neresidir?
@@ -5479,9 +5479,9 @@ Kaynak: Diyanet İşleri Başkanlığı ilmihali ve Din İşleri Yüksek Kurulu 
 
 **DEEN-U12-S07-X006** · Ünite Challenge · multiple_choice
 - Soru: Gusül gerektiren hâllerden biri hangisidir?
-- Seçenekler: Yemek yemek | Cinsel ilişki veya meni gelmesi gibi fıkhen belirlenen hâller | Saç taramak | Tırnak kesmek
-- Doğru cevap: Cinsel ilişki veya meni gelmesi gibi fıkhen belirlenen hâller
-- Açıklama: Cünüplük gibi fıkhen belirlenen hâller gusül gerektirir.
+- Seçenekler: Yemek yemek | Cünüplük | Saç taramak | Tırnak kesmek
+- Doğru cevap: Cünüplük
+- Açıklama: Cünüplük gusül gerektirir. Kadınlarda hayız ve nifas sona erince de gusül alınır.
 
 **DEEN-U12-S07-X007** · Ünite Challenge · multiple_choice
 - Soru: Temizlik ile iman arasındaki ilişkiyi anlatan meşhur hadis ifadesi hangisidir?
@@ -5492,7 +5492,7 @@ Kaynak: Diyanet İşleri Başkanlığı ilmihali ve Din İşleri Yüksek Kurulu 
 ## U13 — namaza_hazirlik (88 soru)
 
 **DEEN-U13-S01-X001** · Namaza Hazırlık · multiple_choice
-- Soru: Namaza başlamadan önce yerine getirilmesi gereken şartlar kaç tanedir?
+- Soru: Hanefî mezhebine göre namaza başlamadan önce yerine getirilmesi gereken şartlar kaç tanedir?
 - Seçenekler: On iki | İki | Altı | Üç
 - Doğru cevap: Altı
 - Açıklama: Namazın dışındaki farzlar (şartlar) altıdır: hadesten taharet, necasetten taharet, setr-i avret, istikbal-i kıble, vakit ve niyet.
@@ -5625,7 +5625,7 @@ Kaynak: Diyanet İşleri Başkanlığı ilmihali ve Din İşleri Yüksek Kurulu 
 - Soru: Namaz kılmak üzere kalktın ve elbisenin diz kapaklarını açıkta bıraktığını fark ettin. Ne yaparsın?
 - Seçenekler: Elbiseyi düzeltip avret yerlerini örttükten sonra namaza dururum | Yalnızca ellerimi örterim | Namazı bırakırım ve hiç kılmam | Namaza dururum, namazın içinde düzeltirim
 - Doğru cevap: Elbiseyi düzeltip avret yerlerini örttükten sonra namaza dururum
-- Açıklama: Setr-i avret namazın şartıdır; erkekte diz kapakları avrettir ve namazdan önce örtülmesi gerekir.
+- Açıklama: Setr-i avret namazın şartıdır. Hanefî mezhebine göre erkekte diz kapakları da avrettir ve namazdan önce örtülmesi gerekir.
 
 **DEEN-U13-S04-X004** · Hazırlık Senaryoları · error_spotting
 - Soru: “Vakit girmeden önce de farz namaz kılınabilir.” ifadesindeki hata hangi seçenekle düzeltilir?
@@ -5668,10 +5668,10 @@ Kaynak: Diyanet İşleri Başkanlığı ilmihali ve Din İşleri Yüksek Kurulu 
 - Açıklama: Vaktinde kılınan namaz edâ, vakti geçtikten sonra kılınan namaz kazâdır.
 
 **DEEN-U13-S05-X005** · Beş Vakit · scenario
-- Soru: Sabah namazı vaktinde uyuyakaldın ve güneş doğmuş. Ne yapmalısın?
+- Soru: Sabah namazı vaktinde uyuyakaldın ve güneş yeni doğmuş. Hanefî mezhebine göre ne yapmalısın?
 - Seçenekler: Hiç kılmam, yatsıda bir arada kılarım | Yalnızca sünnetini kılarım | Bir hafta sonra kılarım | Kerahat vakti çıkınca sabah namazını kaza etmeliyim
 - Doğru cevap: Kerahat vakti çıkınca sabah namazını kaza etmeliyim
-- Açıklama: Vakti kaçırılan farz namaz geciktirmeden kaza edilir; ancak güneş doğduktan sonraki kerahat vaktinin (yaklaşık 45-50 dakika) çıkması beklenir.
+- Açıklama: Vakti kaçırılan farz namaz geciktirmeden kaza edilir. Hanefî mezhebine göre güneş doğduktan sonraki kerahat vaktinin (yaklaşık 45-50 dakika) çıkması beklenir.
 
 **DEEN-U13-S05-X006** · Beş Vakit · multiple_choice
 - Soru: Günlük farz namazlar sırasıyla hangi sıradadır?
@@ -5692,7 +5692,7 @@ Kaynak: Diyanet İşleri Başkanlığı ilmihali ve Din İşleri Yüksek Kurulu 
 - Açıklama: Buhârî ve Müslim’deki hadise göre cemaatle namaz, tek başına kılınan namazdan 27 derece üstündür.
 
 **DEEN-U13-S06-X003** · Akıllı Tekrar · speed_review
-- Soru: Hızlı tekrar: “Namazı kılın, zekâtı verin, rükû edenlerle beraber rükû edin” ayeti hangi suredir?
+- Soru: Hızlı tekrar: “Namazı kılın, zekâtı verin, rükû edenlerle beraber rükû edin” ayeti hangi surededir?
 - Seçenekler: Kevser | Bakara | İhlâs | Fâtiha
 - Doğru cevap: Bakara
 - Açıklama: Bakara 2:43 namazı, zekâtı ve cemaatle rükûyu emreder.
@@ -5755,19 +5755,19 @@ Kaynak: Diyanet İşleri Başkanlığı ilmihali ve Din İşleri Yüksek Kurulu 
 - Açıklama: Sabah namazının sünneti iki rekâttır ve sünnetlerin en kuvvetlisidir.
 
 **DEEN-U13-S03-X008** · Şartları Eşleştir · multiple_choice
-- Soru: Öğle vaktinde kılınan ilk sünnet namazı kaç rekâttır?
+- Soru: Hanefî mezhebine göre öğle namazının farzından önce kılınan ilk sünnet kaç rekâttır?
 - Seçenekler: İki | Üç | Altı | Dört
 - Doğru cevap: Dört
 - Açıklama: Öğle namazının farzından önce dört, farzdan sonra iki rekât sünnet kılınır.
 
 **DEEN-U13-S03-X009** · Şartları Eşleştir · multiple_choice
-- Soru: İkindi vaktinde kılınan sünnet namazı kaç rekâttır?
+- Soru: Hanefî mezhebine göre ikindi namazının farzından önce kılınan sünnet kaç rekâttır?
 - Seçenekler: Üç | İki | Sekiz | Dört
 - Doğru cevap: Dört
 - Açıklama: İkindi namazının farzından önce dört rekât (gayrimüekked) sünnet kılınır.
 
 **DEEN-U13-S04-X008** · Hazırlık Senaryoları · multiple_choice
-- Soru: Akşam vaktinin ardından kılınan sünnet namazı kaç rekâttır?
+- Soru: Akşam namazının farzından sonra kılınan sünnet namazı kaç rekâttır?
 - Seçenekler: Bir | Dört | İki | Üç
 - Doğru cevap: İki
 - Açıklama: Akşam namazının farzından sonra iki rekât sünnet kılınır.
@@ -5797,7 +5797,7 @@ Kaynak: Diyanet İşleri Başkanlığı ilmihali ve Din İşleri Yüksek Kurulu 
 - Açıklama: Bayram namazı kılındıktan sonra imam hutbe okur; bu, cuma namazından farklıdır.
 
 **DEEN-U13-S05-X009** · Beş Vakit · true_false
-- Soru: Doğru mu, yanlış mı? Mezarlıkta namaz kılmak mekruhtur.
+- Soru: Doğru mu, yanlış mı? Hanefî mezhebine göre mezarlıkta, kabirlerin arasında namaz kılmak mekruhtur.
 - Seçenekler: Doğru | Yanlış
 - Doğru cevap: Doğru
 - Açıklama: Namaz kılınacak yerin temiz ve huzurlu olması istenir; mezarlıkta namaz kılmaktan sakınılır.
@@ -5818,7 +5818,7 @@ Kaynak: Diyanet İşleri Başkanlığı ilmihali ve Din İşleri Yüksek Kurulu 
 - Soru: Doğru mu, yanlış mı? Kadının namazda yüzü ve elleri avret yerinden sayılmaz.
 - Seçenekler: Doğru | Yanlış
 - Doğru cevap: Doğru
-- Açıklama: Kadının namazda yüzü ve elleri dışında kalan bedeni örtülmelidir; yüz ve eller açık olabilir.
+- Açıklama: Kadının namazda yüzü ve elleri açık olabilir. Hanefî mezhebinde tercih edilen görüşe göre ayakları da böyledir; bedeninin geri kalanı örtülür.
 
 **DEEN-U13-S01-X009** · Namaza Hazırlık · true_false
 - Soru: Doğru mu, yanlış mı? Namaz kılmak için seccade bulunması şarttır.
@@ -5863,10 +5863,10 @@ Kaynak: Diyanet İşleri Başkanlığı ilmihali ve Din İşleri Yüksek Kurulu 
 - Açıklama: Ezan, Hz. Peygamber’den öğretilen şekliyle Arapça okunur.
 
 **DEEN-U13-S04-X011** · Hazırlık Senaryoları · true_false
-- Soru: Doğru mu, yanlış mı? Namazın şartları namazın dışında, farzları ise namazın içinde yerine getirilir.
+- Soru: Doğru mu, yanlış mı? Namazın şartları namazın dışında, rükünleri ise namazın içinde yerine getirilir.
 - Seçenekler: Doğru | Yanlış
 - Doğru cevap: Doğru
-- Açıklama: Abdest, kıble ve vakit gibi şartlar namazdan önce sağlanır; kıyam, rükû ve secde gibi farzlar namazın içindedir.
+- Açıklama: Abdest, kıble ve vakit gibi şartlar namazdan önce sağlanır; kıyam, rükû ve secde gibi rükünler namazın içindedir. Şartlar da rükünler de namazın farzlarındandır.
 
 **DEEN-U13-S03-X011** · Şartları Eşleştir · multiple_choice
 - Soru: Cuma namazı hangi vakitte kılınır?
@@ -6096,7 +6096,7 @@ Kaynak: Diyanet İşleri Başkanlığı ilmihali ve Din İşleri Yüksek Kurulu 
 - Soru: Boşluğu tamamla: Hanefî mezhebine göre namazda bir vacip unutulursa ___ secdesi yapılır.
 - Seçenekler: şükür | sehiv | tilavet | cenaze
 - Doğru cevap: sehiv
-- Açıklama: Hanefî mezhebine göre namazdaki bir vacibin unutulması hâlinde sehiv secdesi yapılır. Şâfiî ve Hanbelî mezheplerinde "vacip" ayrı bir kategori değildir; bu hükümler sünnet/rükün ayrımıyla farklı ele alınır.
+- Açıklama: Hanefî mezhebine göre namazdaki bir vacibin unutulması hâlinde sehiv secdesi yapılır. Hanbelî mezhebinde de namazın vacipleri vardır; Şâfiî mezhebinde ise namazda ayrı bir "vacip" kategorisi yoktur, konu rükün ve sünnet ayrımıyla ele alınır.
 
 **DEEN-U14-S03-X001** · Rekâtı Kur · matching
 - Soru: Aşağıdaki hareketleri anlamlarıyla eşleştir: Kıyam, Rükû, Secde ve Ka’de.
@@ -6206,7 +6206,7 @@ Kaynak: Diyanet İşleri Başkanlığı ilmihali ve Din İşleri Yüksek Kurulu 
 - Soru: Hızlı tekrar: Hanefî mezhebine göre namazda bir vacip unutulursa ne yapılır?
 - Seçenekler: Namaz baştan başlanır | Hiçbir şey yapılmaz | Sehiv secdesi | Kaza orucu tutulur
 - Doğru cevap: Sehiv secdesi
-- Açıklama: Hanefî mezhebine göre unutulan vacip için sehiv secdesi yapılır. Şâfiî ve Hanbelî mezheplerinde "vacip" ayrı bir kategori değildir; bu hükümler sünnet/rükün ayrımıyla farklı ele alınır.
+- Açıklama: Hanefî mezhebine göre unutulan vacip için sehiv secdesi yapılır. Hanbelî mezhebinde de namazın vacipleri vardır; Şâfiî mezhebinde ise namazda ayrı bir "vacip" kategorisi yoktur, konu rükün ve sünnet ayrımıyla ele alınır.
 
 **DEEN-U14-S07-X001** · Ünite Challenge · multiple_choice
 - Soru: Dört rekâtlı bir farz namazın son iki rekâtında ne okunur?
@@ -6221,7 +6221,7 @@ Kaynak: Diyanet İşleri Başkanlığı ilmihali ve Din İşleri Yüksek Kurulu 
 - Açıklama: Hanefîlere göre yolcu dört rekâtlı farzı iki rekât kılar. Diğer mezheplerde yolculukta namazı kısaltmak (kasr) bir ruhsattır; dört rekât kılmak da caizdir.
 
 **DEEN-U14-S03-X006** · Rekâtı Kur · matching
-- Soru: Aşağıdaki namaz bölümlerini anlamlarıyla eşleştir: Tahiyyat, Salavat, Kunut duası ve Tadil-i erkân.
+- Soru: Hanefî mezhebine göre aşağıdaki namaz bölümlerini anlamlarıyla eşleştir: Tahiyyat, Salavat, Kunut duası ve Tadil-i erkân.
 - Eşleşmeler: Tahiyyat → Namazda her oturuşta okunan dua; Salavat → Son oturuşta Peygamberimize okunan dua; Kunut duası → Vitir namazının üçüncü rekâtında okunan dua; Tadil-i erkân → Rükû ve secdede organların yerleşip bir an durması
 - Açıklama: Namazda tahiyyat ve salavat oturuşlarda, kunut duası vitirde okunur; tadil-i erkân ise hareketleri sükûnetle yapmaktır.
 
@@ -6290,10 +6290,10 @@ Kaynak: Diyanet İşleri Başkanlığı ilmihali ve Din İşleri Yüksek Kurulu 
 - Açıklama: Erkekler secdede karınlarını uyluklarından, kollarını yanlarından uzak tutar ve dirseklerini yere koymaz.
 
 **DEEN-U14-S03-X009** · Rekâtı Kur · true_false
-- Soru: Doğru mu, yanlış mı? Erkekler iftitah tekbirinde ellerini kulak hizasına kaldırır.
+- Soru: Doğru mu, yanlış mı? Hanefî mezhebine göre erkekler iftitah tekbirinde ellerini kulak hizasına kaldırır.
 - Seçenekler: Doğru | Yanlış
 - Doğru cevap: Doğru
-- Açıklama: Erkekler namaza başlarken tekbir alırken ellerinin parmak uçlarını kulak hizasına kaldırır.
+- Açıklama: Hanefî mezhebine göre erkekler namaza başlarken tekbir alırken ellerinin parmak uçlarını kulak hizasına kaldırır. Mâlikî ve Şâfiî mezheplerinde eller omuz hizasına kaldırılır.
 
 **DEEN-U14-S04-X010** · Namaz İçinde Akış · true_false
 - Soru: Doğru mu, yanlış mı? Rükûda ve secdede en az üç defa tesbih okumak sünnettir.
@@ -6514,7 +6514,7 @@ Kaynak: Diyanet İşleri Başkanlığı ilmihali ve Din İşleri Yüksek Kurulu 
 - Soru: Eksik kavramı seç: Sahuru ___ yapmak müstehaptır.
 - Seçenekler: öğleden sonra | imsaktan hemen önce | gece yarısından önce | bayram günü
 - Doğru cevap: imsaktan hemen önce
-- Açıklama: Sahuru geciktirmek (imsaktan hemen önce yapmak) sünnettir; sahurda bereket vardır (Buhârî, Müslim).
+- Açıklama: Sahuru geciktirip imsaktan hemen önce yapmak müstehaptır; sahurda bereket vardır (Buhârî, Müslim).
 
 **DEEN-U15-S03-X005** · İmsak ve İftar · fill_blank
 - Soru: Boşluğu tamamla: Oruç ___ ezanıyla (güneşin batmasıyla) açılır.
@@ -6523,7 +6523,7 @@ Kaynak: Diyanet İşleri Başkanlığı ilmihali ve Din İşleri Yüksek Kurulu 
 - Açıklama: İftar, güneşin batmasıyla (akşam ezanı) yapılır.
 
 **DEEN-U15-S04-X001** · Oruçlu Günlük Hayat · true_false
-- Soru: Doğru mu, yanlış mı? Oruçluyken kan vermek orucu bozmaz.
+- Soru: Doğru mu, yanlış mı? Diyanet’e göre oruçluyken kan vermek orucu bozmaz.
 - Seçenekler: Doğru | Yanlış
 - Doğru cevap: Doğru
 - Açıklama: Diyanet’e göre kan vermek orucu bozmaz; zayıf düşme riski varsa kaçınılır.
@@ -6541,10 +6541,10 @@ Kaynak: Diyanet İşleri Başkanlığı ilmihali ve Din İşleri Yüksek Kurulu 
 - Açıklama: Kasten ağız dolusu kusmak orucu bozar; kendiliğinden kusmak bozmaz.
 
 **DEEN-U15-S04-X004** · Oruçlu Günlük Hayat · scenario
-- Soru: Sahura kalkamadın ve imsak vakti girdi. Oruç tutabilir misin?
+- Soru: Sahura kalkamadın ve imsak vakti girdi; henüz bir şey yiyip içmedin. Hanefî mezhebine göre o günün Ramazan orucunu tutabilir misin?
 - Seçenekler: Evet, niyet edip orucumu tutarım | Ancak yatsıdan sonra tutarım | Hayır, o gün oruç tutamam | Sahursuz oruç geçerli değildir
 - Doğru cevap: Evet, niyet edip orucumu tutarım
-- Açıklama: Sahur orucun şartı değil sünnetidir; sahursuz da oruç tutulur.
+- Açıklama: Sahur orucun şartı değil sünnetidir; sahursuz da oruç tutulur. Hanefîlere göre imsaktan sonra bir şey yiyip içmemiş kişi, öğleden bir süre öncesine kadar Ramazan orucuna niyet edebilir. Şâfiîlere göre ise geceden niyet etmek gerekir.
 
 **DEEN-U15-S04-X005** · Oruçlu Günlük Hayat · scenario
 - Soru: Oruçsuz bir arkadaşın yanında yemek yiyor. Sen oruçlusun. Ne yaparsın?
@@ -6632,12 +6632,12 @@ Kaynak: Diyanet İşleri Başkanlığı ilmihali ve Din İşleri Yüksek Kurulu 
 - Soru: Doğru mu, yanlış mı? Ramazan Bayramı’nın ilk günü oruç tutmak dinen yasaktır.
 - Seçenekler: Doğru | Yanlış
 - Doğru cevap: Doğru
-- Açıklama: Ramazan ve Kurban bayramlarının birinci günlerinde oruç tutmak yasaklanmıştır.
+- Açıklama: Ramazan Bayramı’nın birinci gününde ve Kurban Bayramı’nın dört gününde oruç tutmak yasaktır.
 
 **DEEN-U15-S04-X007** · Oruçlu Günlük Hayat · multiple_choice
 - Soru: Ramazan ayının başlangıcı hangisine göre belirlenir?
-- Seçenekler: Havaların ısınmasına | Hilal (yeni ay) | Yılın ilk gününe | Güneşin doğuş saatine
-- Doğru cevap: Hilal (yeni ay)
+- Seçenekler: Havaların ısınmasına | Hilale (yeni aya) | Yılın ilk gününe | Güneşin doğuş saatine
+- Doğru cevap: Hilale (yeni aya)
 - Açıklama: Ramazan, hilalin görülmesi veya hesapla belirlenmesiyle başlar; takvimin hilale dayandığı bildirilir.
 
 **DEEN-U15-S02-X007** · Ramazan ve Takva · multiple_choice
@@ -6677,7 +6677,7 @@ Kaynak: Diyanet İşleri Başkanlığı ilmihali ve Din İşleri Yüksek Kurulu 
 - Açıklama: Hz. Peygamber pazartesi ve perşembe günleri oruç tutardı ve bu günlerde amellerin Allah’a arz edildiğini bildirmiştir.
 
 **DEEN-U15-S06-X005** · Akıllı Tekrar · multiple_choice
-- Soru: Hadise göre oruçlunun ağız kokusu Allah katında neye benzetilir?
+- Soru: Hadise göre oruçlunun ağız kokusu Allah katında nasıldır?
 - Seçenekler: Misk kokusundan daha güzeldir | Hiçbir önemi yoktur | Sirke kokusu gibidir | Gül suyundan daha kötüdür
 - Doğru cevap: Misk kokusundan daha güzeldir
 - Açıklama: Hadise göre oruçlunun ağız kokusu Allah katında misk kokusundan daha güzeldir (Buhârî, Müslim).
@@ -6701,7 +6701,7 @@ Kaynak: Diyanet İşleri Başkanlığı ilmihali ve Din İşleri Yüksek Kurulu 
 - Açıklama: Hz. Peygamber iftarı taze hurmayla, bulamazsa kuru hurmayla, o da yoksa su ile açardı (Ebû Dâvûd, Tirmizî).
 
 **DEEN-U15-S05-X009** · Mazeret ve Kaza · true_false
-- Soru: Doğru mu, yanlış mı? Oruçlu kişi, abdestte ağıza ve buruna su verirken mübalağa yapmaz.
+- Soru: Doğru mu, yanlış mı? Oruçlu kişi, abdestte ağza ve buruna su verirken mübalağa yapmaz.
 - Seçenekler: Doğru | Yanlış
 - Doğru cevap: Doğru
 - Açıklama: Boğaza su kaçıp orucu bozma tehlikesi bulunduğundan oruçlu kimse abdestte ağza ve buruna aşırı su çekmez.
@@ -6731,10 +6731,10 @@ Kaynak: Diyanet İşleri Başkanlığı ilmihali ve Din İşleri Yüksek Kurulu 
 - Açıklama: Yolcuya oruç ruhsatı, zorluğu giderme ve kolaylık ilkesine dayanır.
 
 **DEEN-U15-S02-X010** · Ramazan ve Takva · multiple_choice
-- Soru: Oruçlu kişinin unutarak yiyip içmesi durumunda genel hüküm nedir?
+- Soru: Hanefî mezhebine göre oruçlu kişinin unutarak yiyip içmesi durumunda hüküm nedir?
 - Seçenekler: Kefaret her durumda gerekir | Orucu kesin bozulur | Gusül gerekir | Orucu bozulmaz; hatırlayınca devam eder
 - Doğru cevap: Orucu bozulmaz; hatırlayınca devam eder
-- Açıklama: Unutarak yiyip içmek orucu bozmaz; hatırlayınca oruca devam edilir.
+- Açıklama: Hanefîlerin de içinde olduğu çoğunluğa göre unutarak yiyip içmek orucu bozmaz; hatırlayınca oruca devam edilir. Mâlikîlere göre ise Ramazan orucunda kaza gerekir.
 
 **DEEN-U15-S03-X009** · İmsak ve İftar · multiple_choice
 - Soru: Ramazan ayının her yıl miladi takvimde farklı mevsimlere gelmesinin sebebi nedir?
@@ -6984,9 +6984,9 @@ Kaynak: Diyanet İşleri Başkanlığı ilmihali ve Din İşleri Yüksek Kurulu 
 - Açıklama: Hanefîlere göre altın ve gümüş, takı olarak kullanılsa da nisaba ulaşınca zekâta tabidir; diğer mezheplerde farklı görüş vardır (Diyanet).
 
 **DEEN-U16-S02-X014** · Nisap ve Oran · missing_item
-- Soru: Eksik kavramı seç: Satmak amacıyla alınan ___ de yıl sonunda değeri üzerinden zekâta tabidir.
-- Seçenekler: giyecekler | ticaret malları | ev eşyaları | şahsi kitaplar
-- Doğru cevap: ticaret malları
+- Soru: Eksik kavramı seç: Satmak amacıyla alınıp elde tutulan mala ___ denir; bunun zekâtı yıl sonunda değeri üzerinden verilir.
+- Seçenekler: temel ihtiyaç | ticaret malı | emanet mal | define
+- Doğru cevap: ticaret malı
 - Açıklama: Ticaret malları yıl dolduğunda piyasa değeri üzerinden kırkta bir oranında zekâta tabidir.
 
 **DEEN-U16-S03-X001** · Zekâtı Kimler Alır? · multiple_choice
@@ -7129,14 +7129,14 @@ Kaynak: Diyanet İşleri Başkanlığı ilmihali ve Din İşleri Yüksek Kurulu 
 - Açıklama: Zekâtın, gerekli hale gelince geciktirilmeden verilmesi gerekir; hak sahiplerinin hakkıdır.
 
 **DEEN-U16-S04-X011** · Zekât Hesabı · true_false
-- Soru: Doğru mu, yanlış mı? Nisaba ulaşmış kişi, yıl dolmadan zekâtını önceden verebilir.
+- Soru: Doğru mu, yanlış mı? Hanefî mezhebine göre nisaba ulaşmış kişi, yıl dolmadan zekâtını önceden verebilir.
 - Seçenekler: Doğru | Yanlış
 - Doğru cevap: Doğru
 - Açıklama: Nisaba malik olan kişinin zekâtını yıl dolmadan peşin vermesi caizdir (Hanefî, Diyanet).
 
 **DEEN-U16-S04-X012** · Zekât Hesabı · matching
-- Soru: Malları zekât oranlarıyla eşleştir: Banka birikimi, Yağmurla sulanan buğday, Masrafla sulanan sebze ve Kırk koyun.
-- Eşleşmeler: Banka birikimi → Kırkta bir; Yağmurla sulanan buğday → Onda bir; Masrafla sulanan sebze → Yirmide bir; Kırk koyun → Bir koyun
+- Soru: Malları zekât oranlarıyla eşleştir: Banka birikimi, Yağmurla sulanan buğday, Masrafla sulanan arpa ve Kırk koyun.
+- Eşleşmeler: Banka birikimi → Kırkta bir; Yağmurla sulanan buğday → Onda bir; Masrafla sulanan arpa → Yirmide bir; Kırk koyun → Bir koyun
 - Açıklama: Malın türüne göre zekât oranı değişir.
 
 **DEEN-U16-S04-X013** · Zekât Hesabı · multiple_choice
@@ -7152,7 +7152,7 @@ Kaynak: Diyanet İşleri Başkanlığı ilmihali ve Din İşleri Yüksek Kurulu 
 - Açıklama: Muhtaç öğrenci, fakir sınıfına girdiği için zekât alabilir.
 
 **DEEN-U16-S04-X015** · Zekât Hesabı · missing_item
-- Soru: Eksik kavramı seç: Altının zekâtı altın olarak verilebileceği gibi ___ olarak da verilebilir.
+- Soru: Eksik kavramı seç: Hanefî mezhebine göre altının zekâtı altın olarak verilebileceği gibi ___ olarak da verilebilir.
 - Seçenekler: değeri kadar para | yalnızca hayvan | yarısı kadar ekmek | yalnızca gümüş
 - Doğru cevap: değeri kadar para
 - Açıklama: Hanefîlere göre zekâtın değeri (kıymeti) de verilebilir.
@@ -7227,13 +7227,13 @@ Kaynak: Diyanet İşleri Başkanlığı ilmihali ve Din İşleri Yüksek Kurulu 
 - Soru: Komşunun evinde yemek olmadığını öğrendin. Ne yaparsın?
 - Seçenekler: İmkânım ölçüsünde yemek paylaşırım | Yardım etmek için bayramı beklerim | Herkese anlatırım | Görmezden gelirim
 - Doğru cevap: İmkânım ölçüsünde yemek paylaşırım
-- Açıklama: Hadis: “Komşusu açken tok yatan bizden değildir.” (Hâkim, Taberânî)
+- Açıklama: Hz. Peygamber, komşusu açken tok yatan kimsenin olgun mümin olmadığını bildirmiştir (Hâkim, Taberânî).
 
 **DEEN-U16-S05-X012** · Sadaka ve İnfak · error_spotting
 - Soru: “Sadaka sadece para vererek yapılabilir.” ifadesindeki hata hangi seçenekle düzeltilir?
 - Seçenekler: Güler yüz, güzel söz ve yoldan bir engeli kaldırmak da sadakadır | Sadaka sadece altın ile yapılır | Sadaka yalnızca zekâttır | Sadaka sadece bayramda olur
 - Doğru cevap: Güler yüz, güzel söz ve yoldan bir engeli kaldırmak da sadakadır
-- Açıklama: Hadislerde güzel söz, güler yüz ve yoldan eziyet veren şeyi kaldırmak sadaka olarak sayılır (Buhârî, Müslim).
+- Açıklama: Hadislerde güzel söz, güler yüz ve yoldan eziyet veren şeyi kaldırmak sadaka olarak sayılır (Buhârî, Müslim, Tirmizî).
 
 **DEEN-U16-S05-X013** · Sadaka ve İnfak · error_spotting
 - Soru: “Hadise göre alan el veren elden üstündür.” ifadesindeki hata hangi seçenekle düzeltilir?
@@ -7314,7 +7314,7 @@ Kaynak: Diyanet İşleri Başkanlığı ilmihali ve Din İşleri Yüksek Kurulu 
 - Açıklama: Temel ihtiyaçlar zekâta tabi değildir.
 
 **DEEN-U16-S06-X010** · Akıllı Tekrar · multiple_choice
-- Soru: Arkasından bir çeşme ya da okul yaptırmak hangi sadaka türüne örnektir?
+- Soru: İnsanların uzun yıllar faydalanacağı bir çeşme ya da okul yaptırmak hangi sadaka türüne örnektir?
 - Seçenekler: Kefaret | Öşür | Sadaka-i câriye | Fitre
 - Doğru cevap: Sadaka-i câriye
 - Açıklama: İnsanların faydalanmaya devam ettiği eserler sadaka-i câriyedir.
@@ -7344,9 +7344,9 @@ Kaynak: Diyanet İşleri Başkanlığı ilmihali ve Din İşleri Yüksek Kurulu 
 - Açıklama: Usul ve füru dışında kalan muhtaç akrabaya zekât vermek caizdir ve sevabı daha fazladır.
 
 **DEEN-U16-S07-X003** · Ünite Challenge · scenario
-- Soru: Bir çiftçi buğdayını yağmur suyuyla, domatesini ise ücretli sulama ile yetiştirdi. Öşür oranları nedir?
-- Seçenekler: Buğdayda onda bir, domateste yirmide bir | İkisinde de kırkta bir | Buğdayda yirmide bir, domateste onda bir | İkisinde de hiç öşür yok
-- Doğru cevap: Buğdayda onda bir, domateste yirmide bir
+- Soru: Bir çiftçi buğdayını yağmur suyuyla, arpasını ise ücretli sulama ile yetiştirdi. Öşür oranları nedir?
+- Seçenekler: Buğdayda onda bir, arpada yirmide bir | İkisinde de kırkta bir | Buğdayda yirmide bir, arpada onda bir | İkisinde de hiç öşür yok
+- Doğru cevap: Buğdayda onda bir, arpada yirmide bir
 - Açıklama: Yağmurla sulananda onda bir, masrafla sulananda yirmide bir verilir.
 
 **DEEN-U16-S07-X004** · Ünite Challenge · error_spotting
@@ -7405,7 +7405,7 @@ Kaynak: Diyanet İşleri Başkanlığı ilmihali ve Din İşleri Yüksek Kurulu 
 - Açıklama: Amellerde niyet esastır; riya sevabı yok eder (Bakara 2:264).
 
 **DEEN-U16-S07-X014** · Ünite Challenge · true_false
-- Soru: Doğru mu, yanlış mı? Nisaba sahip olan kişi, yılı dolmadan önce zekâtını verirse bu geçerlidir.
+- Soru: Doğru mu, yanlış mı? Hanefî mezhebine göre nisaba sahip olan kişi, yılı dolmadan önce zekâtını verirse bu geçerlidir.
 - Seçenekler: Doğru | Yanlış
 - Doğru cevap: Doğru
 - Açıklama: Zekâtı yıl dolmadan önce vermek caizdir.
@@ -7784,7 +7784,7 @@ Kaynak: Diyanet İşleri Başkanlığı ilmihali ve Din İşleri Yüksek Kurulu 
 - Soru: Aşağıdakilerden hangisi haccın hikmetlerinden biridir?
 - Seçenekler: Ticari kazancı artırmak | Yeni ülkeler görmek için tatil yapmak | İnsanlar arasında üstünlük kurmak | Farklı ülkelerden Müslümanların kardeşliğini ve eşitliğini hissettirmesi
 - Doğru cevap: Farklı ülkelerden Müslümanların kardeşliğini ve eşitliğini hissettirmesi
-- Açıklama: Hacda herkes aynı sade kıyafetle aynı yerde bulunur; bu, eşitlik ve kardeşliği hatırlatır.
+- Açıklama: Hacda zengin fakir herkes sade kıyafetlerle aynı yerde bulunur; bu, eşitlik ve kardeşliği hatırlatır.
 
 **DEEN-U17-S01-X014** · Hac Nedir? · true_false
 - Soru: Doğru mu, yanlış mı? Hadise göre kabul edilen bir hacla kişi annesinden doğduğu gün gibi günahlarından arınır.
@@ -7826,7 +7826,7 @@ Kaynak: Diyanet İşleri Başkanlığı ilmihali ve Din İşleri Yüksek Kurulu 
 - Soru: “Lebbeyk Allahümme lebbeyk” diye başlayan söze ne ad verilir?
 - Seçenekler: Tekbir | Ezan | Tesbih | Telbiye
 - Doğru cevap: Telbiye
-- Açıklama: Telbiye, ihrama girerken ve ihram boyunca söylenen “Buyur Allah’ım, buyur!” anlamındaki sözdür.
+- Açıklama: Telbiye, ihrama girerken ve sonrasında söylenen “Buyur Allah’ım, buyur!” anlamındaki sözdür.
 
 **DEEN-U17-S02-X007** · İhram ve Mikat · multiple_choice
 - Soru: Aşağıdakilerden hangisi ihramlıya yasaktır?
@@ -7903,7 +7903,7 @@ Kaynak: Diyanet İşleri Başkanlığı ilmihali ve Din İşleri Yüksek Kurulu 
 - Soru: Sa’y hangi iki tepe arasında yapılır?
 - Seçenekler: Mina ile Müzdelife | Arafat ile Mina | Safa ile Merve | Uhud ile Sevr
 - Doğru cevap: Safa ile Merve
-- Açıklama: Sa’y, Safa ile Merve tepeleri arasında yedi kez gidip gelmektir.
+- Açıklama: Sa’y, Safa ile Merve tepeleri arasında dört gidiş, üç dönüş olmak üzere yedi kez yürümektir.
 
 **DEEN-U17-S03-X006** · Haccın Adımları · multiple_choice
 - Soru: Sa’y, hangi annenin su arayışını hatırlatır?
@@ -7913,7 +7913,7 @@ Kaynak: Diyanet İşleri Başkanlığı ilmihali ve Din İşleri Yüksek Kurulu 
 
 **DEEN-U17-S03-X007** · Haccın Adımları · matching
 - Soru: Mekânları hacdaki görevleriyle eşleştir: Arafat, Müzdelife, Mina ve Safa ile Merve.
-- Eşleşmeler: Arafat → Arefe günü vakfe yapılan yer; Müzdelife → Bayram gecesi vakfe yapılan yer; Mina → Şeytan taşlanan yer; Safa ile Merve → Sa’y yapılan tepeler
+- Eşleşmeler: Arafat → Arefe günü vakfe yapılan yer; Müzdelife → Bayram sabahı vakfe yapılan yer; Mina → Şeytan taşlanan yer; Safa ile Merve → Sa’y yapılan tepeler
 - Açıklama: Hac bu mekânlar arasında belirli bir sırayla yapılır.
 
 **DEEN-U17-S03-X008** · Haccın Adımları · matching
@@ -8044,9 +8044,9 @@ Kaynak: Diyanet İşleri Başkanlığı ilmihali ve Din İşleri Yüksek Kurulu 
 
 **DEEN-U17-S04-X016** · Hac Yolculuğu · error_spotting
 - Soru: “Sa’y, Kâbe’nin etrafında yedi kez dönmektir.” ifadesindeki hata hangi seçenekle düzeltilir?
-- Seçenekler: Sa’y, şeytan taşlamaktır | Sa’y, Arafat’ta beklemektir | Sa’y, zemzem içmektir | Sa’y, Safa ile Merve arasında yedi kez gidip gelmektir
-- Doğru cevap: Sa’y, Safa ile Merve arasında yedi kez gidip gelmektir
-- Açıklama: Kâbe’nin etrafında dönmek tavaftır; sa’y Safa ile Merve arasında yapılır.
+- Seçenekler: Sa’y, şeytan taşlamaktır | Sa’y, Arafat’ta beklemektir | Sa’y, zemzem içmektir | Sa’y, Safa ile Merve arasında yedi kez yürümektir
+- Doğru cevap: Sa’y, Safa ile Merve arasında yedi kez yürümektir
+- Açıklama: Kâbe’nin etrafında dönmek tavaftır; sa’y Safa ile Merve arasında dört gidiş, üç dönüş olarak yapılır.
 
 **DEEN-U17-S05-X001** · Umre ve Kurban · multiple_choice
 - Soru: Umre nedir?
@@ -8142,7 +8142,7 @@ Kaynak: Diyanet İşleri Başkanlığı ilmihali ve Din İşleri Yüksek Kurulu 
 - Soru: Eksik kavramı seç: Adak kurbanının etini ___ yiyemez; tamamı fakirlere verilir.
 - Seçenekler: adayan kişi | komşu yoksullar | yolcular | fakirler
 - Doğru cevap: adayan kişi
-- Açıklama: Adak kurbanının eti adayan kişiye ve bakmakla yükümlü olduğu kimselere yenmez; fakirlere verilir.
+- Açıklama: Hanefî mezhebine göre adak kurbanının etinden adayan kişi, eşi, anne babası, dede ve nineleri, çocukları ve torunları ile dinen zengin sayılanlar yiyemez; et fakirlere verilir.
 
 **DEEN-U17-S06-X001** · Akıllı Tekrar · speed_review
 - Soru: Hızlı tekrar: Haccın farzlarından biri hangisidir?
@@ -8172,7 +8172,7 @@ Kaynak: Diyanet İşleri Başkanlığı ilmihali ve Din İşleri Yüksek Kurulu 
 - Soru: Doğru mu, yanlış mı? Umre yalnızca Zilhicce ayında yapılabilir.
 - Seçenekler: Doğru | Yanlış
 - Doğru cevap: Yanlış
-- Açıklama: Umre yılın her zamanında yapılabilir; yalnızca arefe ve bayram günlerinde yapılması mekruhtur.
+- Açıklama: Umre yılın her zamanında yapılabilir; Hanefî mezhebine göre yalnızca arefe günü ve Kurban Bayramı günlerinde yapılması mekruhtur.
 
 **DEEN-U17-S06-X006** · Akıllı Tekrar · true_false
 - Soru: Doğru mu, yanlış mı? Telbiye ihrama girerken söylenir.
@@ -8217,7 +8217,7 @@ Kaynak: Diyanet İşleri Başkanlığı ilmihali ve Din İşleri Yüksek Kurulu 
 - Açıklama: Hanefîlere göre kurbanın vakti Kurban Bayramı’nın ilk üç günüdür; Şâfiîlere göre dördüncü gün de kesilebilir.
 
 **DEEN-U17-S07-X001** · Ünite Challenge · scenario
-- Soru: Fatma Hanım Zilhicce’den önce Mekke’ye gidip umre yaptı, ihramdan çıktı, sonra hac için yeniden ihrama girdi. Hangi haccı yapmıştır?
+- Soru: Fatma Hanım hac aylarından Zilkade’de Mekke’ye gidip umre yaptı, ihramdan çıktı ve Mekke’de kaldı; aynı yıl hac için yeniden ihrama girdi. Hangi haccı yapmıştır?
 - Seçenekler: Temettu | Bedel | İfrad | Kıran
 - Doğru cevap: Temettu
 - Açıklama: Aynı mevsimde önce umre, sonra ayrı ihramla hac temettu haccıdır; şükür kurbanı gerekir.
@@ -8268,14 +8268,14 @@ Kaynak: Diyanet İşleri Başkanlığı ilmihali ve Din İşleri Yüksek Kurulu 
 - Açıklama: Kokusuz yıkanmak ihramlıya yasak değildir; av, tırnak kesmek ve koku yasaktır.
 
 **DEEN-U17-S07-X010** · Ünite Challenge · multiple_choice
-- Soru: Haccda herkesin aynı sade ihram kıyafetini giymesi en çok neyi hatırlatır?
+- Soru: Hacda erkeklerin aynı sade ihram örtüsüne bürünmesi en çok neyi hatırlatır?
 - Seçenekler: Allah katında insanların eşitliğini | Zenginlerin üstünlüğünü | Moda ve süslenmeyi | Ülkeler arası rekabeti
 - Doğru cevap: Allah katında insanların eşitliğini
 - Açıklama: İhram, makam ve servet farklarını kaldırarak eşitliği ve ahireti hatırlatır.
 
 **DEEN-U17-S07-X011** · Ünite Challenge · matching
 - Soru: Hac çeşitlerini açıklamalarıyla eşleştir: İfrad, Temettu, Kıran ve Bedel.
-- Eşleşmeler: İfrad → Yalnızca hac için ihram; Temettu → Önce umre, sonra ayrı ihramla hac; Kıran → Umre ve hac tek ihramla; Bedel → Gücü yetmeyen adına yapılan hac
+- Eşleşmeler: İfrad → Yalnızca hac için ihram; Temettu → Önce umre, sonra ayrı ihramla hac; Kıran → Umre ve hac tek ihramla; Bedel → Bizzat gidemeyen kişi adına yapılan hac
 - Açıklama: Hac farklı biçimlerde yapılabilir.
 
 **DEEN-U17-S07-X012** · Ünite Challenge · matching
@@ -8808,7 +8808,7 @@ Kaynak: Diyanet İşleri Başkanlığı ilmihali ve Din İşleri Yüksek Kurulu 
 - Açıklama: Cenaze namazı ayakta kılınır; rükû, secde ve oturuş yoktur.
 
 **DEEN-U18-S03-X009** · Vitir, Teravih ve Cenaze · matching
-- Soru: Cenaze namazındaki tekbirleri sonrasında okunanlarla eşleştir: Birinci tekbir, İkinci tekbir, Üçüncü tekbir ve Dördüncü tekbir.
+- Soru: Hanefî mezhebine göre cenaze namazındaki tekbirleri sonrasında okunanlarla eşleştir: Birinci tekbir, İkinci tekbir, Üçüncü tekbir ve Dördüncü tekbir.
 - Eşleşmeler: Birinci tekbir → Sübhâneke; İkinci tekbir → Salli ve Bârik duaları; Üçüncü tekbir → Cenaze duası; Dördüncü tekbir → Selam
 - Açıklama: Cenaze namazının her tekbirinden sonra belirli bir okuma vardır.
 
@@ -8838,7 +8838,7 @@ Kaynak: Diyanet İşleri Başkanlığı ilmihali ve Din İşleri Yüksek Kurulu 
 - Soru: Hanefî mezhebine göre cenaze namazının farzları hangileridir?
 - Seçenekler: Rükû ve secde | Kur’an’dan uzun sure okumak | Ezan ve kamet | Dört tekbir ve kıyam (ayakta durmak)
 - Doğru cevap: Dört tekbir ve kıyam (ayakta durmak)
-- Açıklama: Hanefî mezhebine göre cenaze namazının farzları dört tekbir ve ayakta durmaktır. Şâfiî ve Hanbelîlerde niyet, Fâtiha, salavat, ölü için dua ve selam da rükündür.
+- Açıklama: Hanefî mezhebine göre cenaze namazının farzları dört tekbir ve ayakta durmaktır. Şâfiî ve Hanbelîlerde Fâtiha, salavat, ölü için dua ve selam da rükündür.
 
 **DEEN-U18-S04-X001** · Yolculuk ve Kaza · multiple_choice
 - Soru: Diyanet’e göre kişinin namazda yolcu (misafir) sayılması için yaklaşık kaç kilometrelik bir yolculuğa çıkması gerekir?
@@ -8892,7 +8892,7 @@ Kaynak: Diyanet İşleri Başkanlığı ilmihali ve Din İşleri Yüksek Kurulu 
 - Soru: Boşluğu tamamla: Hanefî mezhebine göre namazda bir vacip yanılarak terk edilince yapılan secdeye ___ secdesi denir.
 - Seçenekler: şükür | sehiv | tilavet | tahiyyat
 - Doğru cevap: sehiv
-- Açıklama: Sehiv secdesi, namazdaki yanılmaları telafi eder. Şâfiî ve Hanbelî mezheplerinde "vacip" ayrı bir kategori değildir; bu hükümler sünnet/rükün ayrımıyla farklı ele alınır.
+- Açıklama: Sehiv secdesi, namazdaki yanılmaları telafi eder. Bu secdeyi gerektiren durumlar diğer mezheplerde farklı ele alınır.
 
 **DEEN-U18-S04-X010** · Yolculuk ve Kaza · progressive_recall
 - Soru: İpucu olmadan tamamla: Secde âyeti okunduğunda veya duyulduğunda yapılan secdeye ___ secdesi denir.
@@ -8923,7 +8923,7 @@ Kaynak: Diyanet İşleri Başkanlığı ilmihali ve Din İşleri Yüksek Kurulu 
 - Açıklama: Kasr yalnızca dört rekâtlı farzlarda uygulanır.
 
 **DEEN-U18-S04-X015** · Yolculuk ve Kaza · error_spotting
-- Soru: “Kılınamayan bütün sünnet namazlar da kaza edilmek zorundadır.” ifadesindeki hata hangi seçenekle düzeltilir?
+- Soru: Hanefî mezhebine göre “Kılınamayan bütün sünnet namazlar da kaza edilmek zorundadır.” ifadesindeki hata hangi seçenekle düzeltilir?
 - Seçenekler: Sünnetler farzdan önce iki kez kılınır | Sünnet kılınmazsa farz da geçersiz olur | Sünnetler kaza edilmez; yalnız sabahın sünneti o gün öğleden önce farzla birlikte kılınabilir | Sünnetler yalnızca cuma günü kaza edilir
 - Doğru cevap: Sünnetler kaza edilmez; yalnız sabahın sünneti o gün öğleden önce farzla birlikte kılınabilir
 - Açıklama: Hanefîlere göre sünnetlerin kazası yoktur; sabah namazının sünneti istisnadır.
@@ -9001,8 +9001,8 @@ Kaynak: Diyanet İşleri Başkanlığı ilmihali ve Din İşleri Yüksek Kurulu 
 
 **DEEN-U18-S05-X012** · Nafile Namazlar · scenario
 - Soru: Kerem gece ibadetini sevmek istiyor ama sabah namazını kaçırmaktan korkuyor. En dengeli tutum hangisi?
-- Seçenekler: Hiç uyumamak | Gece ibadetini tamamen bırakmak | Gücü ölçüsünde, yatsıdan sonra veya erken kalkarak kısa bir teheccüd kılmak | Sabah namazını feda etmek
-- Doğru cevap: Gücü ölçüsünde, yatsıdan sonra veya erken kalkarak kısa bir teheccüd kılmak
+- Seçenekler: Hiç uyumamak | Gece ibadetini tamamen bırakmak | Gücü ölçüsünde, yatsıdan sonra veya erken kalkarak kısa bir gece namazı kılmak | Sabah namazını feda etmek
+- Doğru cevap: Gücü ölçüsünde, yatsıdan sonra veya erken kalkarak kısa bir gece namazı kılmak
 - Açıklama: Nafile ibadette devamlılık ve denge esastır; “Allah’a en sevimli amel az da olsa devamlı olanıdır.” (Buhârî)
 
 **DEEN-U18-S05-X013** · Nafile Namazlar · error_spotting
@@ -9041,10 +9041,10 @@ Kaynak: Diyanet İşleri Başkanlığı ilmihali ve Din İşleri Yüksek Kurulu 
 - Açıklama: Cenaze namazı dört tekbirlidir.
 
 **DEEN-U18-S06-X003** · Akıllı Tekrar · speed_review
-- Soru: Hızlı tekrar: Yolcu yatsının farzını kaç rekât kılar?
+- Soru: Hızlı tekrar: Hanefî mezhebine göre yolcu yatsının farzını kaç rekât kılar?
 - Seçenekler: İki | Bir | Dört | Üç
 - Doğru cevap: İki
-- Açıklama: Yolcu dört rekâtlı farzları iki kılar.
+- Açıklama: Hanefî mezhebine göre yolcu dört rekâtlı farzları iki rekât kılar.
 
 **DEEN-U18-S06-X004** · Akıllı Tekrar · speed_review
 - Soru: Hızlı tekrar: Hanefîlere göre vitir kaç rekâttır?
@@ -9163,8 +9163,8 @@ Kaynak: Diyanet İşleri Başkanlığı ilmihali ve Din İşleri Yüksek Kurulu 
 - Açıklama: Namazların hükümleri farklıdır.
 
 **DEEN-U18-S07-X012** · Ünite Challenge · matching
-- Soru: Namazları rekât sayılarıyla eşleştir: Cumanın farzı, Vitir (Hanefî), Yolcunun öğle farzı ve Teravih (Hanefî).
-- Eşleşmeler: Cumanın farzı → 2 rekât; Vitir (Hanefî) → 3 rekât; Yolcunun öğle farzı → 2 rekât kısaltılmış; Teravih (Hanefî) → 20 rekât
+- Soru: Namazları rekât sayılarıyla eşleştir: Cumanın farzı, Vitir (Hanefî), Öğlenin farzı ve Teravih (Hanefî).
+- Eşleşmeler: Cumanın farzı → 2 rekât; Vitir (Hanefî) → 3 rekât; Öğlenin farzı → 4 rekât; Teravih (Hanefî) → 20 rekât
 - Açıklama: Rekât sayıları namaza göre değişir.
 
 **DEEN-U18-S07-X013** · Ünite Challenge · scenario
@@ -9606,11 +9606,11 @@ Kaynak: Diyanet İşleri Başkanlığı ilmihali ve Din İşleri Yüksek Kurulu 
 - Soru: “Âyet” kelimesi sözlükte ne anlama gelir?
 - Seçenekler: Mektup | İşaret, delil | Kalem | Şarkı
 - Doğru cevap: İşaret, delil
-- Açıklama: Âyet sözlükte işaret ve delil demektir; Kur’an’ın her bir cümlesine âyet denir.
+- Açıklama: Âyet sözlükte işaret ve delil demektir; Kur’an surelerini oluşturan, başı ve sonu belli bölümlerin her birine de âyet denir.
 
 **DEEN-U19-S02-X009** · Sure, Âyet, Cüz · matching
 - Soru: Kavramları anlamlarıyla eşleştir: Sure, Âyet, Cüz ve Mushaf.
-- Eşleşmeler: Sure → Kur’an’ın bölümlerinden her biri; Âyet → Surelerin içindeki her bir cümle; Cüz → Yaklaşık 20 sayfalık bölüm; Mushaf → Kitap haline getirilmiş Kur’an
+- Eşleşmeler: Sure → Kur’an’ın bölümlerinden her biri; Âyet → Sureleri oluşturan, başı ve sonu belli kısımlardan her biri; Cüz → Yaklaşık 20 sayfalık bölüm; Mushaf → Kitap haline getirilmiş Kur’an
 - Açıklama: Kur’an sure, âyet ve cüzlere ayrılır.
 
 **DEEN-U19-S02-X010** · Sure, Âyet, Cüz · fill_blank
@@ -9659,7 +9659,7 @@ Kaynak: Diyanet İşleri Başkanlığı ilmihali ve Din İşleri Yüksek Kurulu 
 - Soru: Kur’an hangi halife döneminde tek bir mushafta bir araya getirilmiştir?
 - Seçenekler: Muâviye | Hz. Ebû Bekir | Hz. Ali | Hz. Osman’dan sonra Emevîler
 - Doğru cevap: Hz. Ebû Bekir
-- Açıklama: Yemâme savaşında pek çok hafızın şehit olması üzerine Hz. Ebû Bekir Kur’an’ı mushaf halinde topladırdı.
+- Açıklama: Yemâme savaşında pek çok hafızın şehit olması üzerine Hz. Ebû Bekir Kur’an’ı mushaf halinde toplattı.
 
 **DEEN-U19-S03-X004** · Kur’an’ın Korunması · multiple_choice
 - Soru: Kur’an’ın çoğaltılıp farklı şehirlere gönderilmesi hangi halife döneminde olmuştur?
@@ -9700,7 +9700,7 @@ Kaynak: Diyanet İşleri Başkanlığı ilmihali ve Din İşleri Yüksek Kurulu 
 - Soru: Boşluğu tamamla: Kur’an’ın toplanmasına, ___ savaşında birçok hafızın şehit olması vesile oldu.
 - Seçenekler: Uhud | Yemâme | Hendek | Bedir
 - Doğru cevap: Yemâme
-- Açıklama: Hz. Ömer’in önerisiyle Hz. Ebû Bekir, Yemâme savaşından sonra Kur’an’ı topladırdı.
+- Açıklama: Hz. Ömer’in önerisiyle Hz. Ebû Bekir, Yemâme savaşından sonra Kur’an’ı toplattı.
 
 **DEEN-U19-S03-X011** · Kur’an’ın Korunması · progressive_recall
 - Soru: İpucu olmadan tamamla: Sayfaları bir araya getirilmiş, kitap haline gelmiş Kur’an’a ___ denir.
@@ -9710,7 +9710,7 @@ Kaynak: Diyanet İşleri Başkanlığı ilmihali ve Din İşleri Yüksek Kurulu 
 **DEEN-U19-S03-X012** · Kur’an’ın Korunması · progressive_recall
 - Soru: İpucu olmadan tamamla: Kur’an’ın benzerinin getirilememesi özelliğine ___ denir.
 - Doğru cevap: i’câz
-- Açıklama: Bakara 2:23’te Kur’an’ın bir suresinin benzerini getirmeleri için meydan okunur; buna i’câz (mucizelik) denir.
+- Açıklama: Bakara 2:23’te Kur’an’ın bir suresinin benzerini getirmeleri için inkârcılara meydan okunur. Kur’an’ın benzerinin getirilememesine i’câz (mucizelik) denir.
 
 **DEEN-U19-S03-X013** · Kur’an’ın Korunması · multiple_choice
 - Soru: Bakara 23’te inkârcılara nasıl bir meydan okuma yapılır?
@@ -9744,7 +9744,7 @@ Kaynak: Diyanet İşleri Başkanlığı ilmihali ve Din İşleri Yüksek Kurulu 
 
 **DEEN-U19-S04-X004** · Kur’an’la Yaşamak · scenario
 - Soru: Camide Kur’an okunurken arkadaşın seninle konuşmak istiyor. Ne yaparsın?
-- Seçenekler: Telefonla müzik açarım | Okuyanı alay ederim | Sonra konuşmayı önerip Kur’an’ı dinlerim | Yüksek sesle konuşurum
+- Seçenekler: Telefonla müzik açarım | Okuyanla alay ederim | Sonra konuşmayı önerip Kur’an’ı dinlerim | Yüksek sesle konuşurum
 - Doğru cevap: Sonra konuşmayı önerip Kur’an’ı dinlerim
 - Açıklama: A’râf 7:204: “Kur’an okunduğu zaman onu dinleyin ve susun.”
 
@@ -9860,7 +9860,7 @@ Kaynak: Diyanet İşleri Başkanlığı ilmihali ve Din İşleri Yüksek Kurulu 
 - Açıklama: Kullanılamayacak durumdaki mushaflar saygıyla değerlendirilir; Diyanet’e göre temiz bir yere gömülebilir.
 
 **DEEN-U19-S05-X008** · Kur’an’ın Edebi · scenario
-- Soru: Kur’an okurken kenarında secde işareti olan bir âyet okudun. Ne yaparsın?
+- Soru: Kur’an okurken kenarında secde işareti olan bir âyet okudun. Hanefî mezhebine göre ne yaparsın?
 - Seçenekler: Tilavet secdesi yaparım | Sayfayı atlarım | Okumayı bırakırım | Bir şey yapmam gerekmez
 - Doğru cevap: Tilavet secdesi yaparım
 - Açıklama: Secde âyetini okuyan ve dinleyen tilavet secdesi yapar.
@@ -10003,10 +10003,10 @@ Kaynak: Diyanet İşleri Başkanlığı ilmihali ve Din İşleri Yüksek Kurulu 
 - Açıklama: Hanefîlere göre cünüp kişi gusletmeden Kur’an okumaz.
 
 **DEEN-U19-S07-X004** · Ünite Challenge · error_spotting
-- Soru: “İlk inen sure Fatiha’dır.” ifadesindeki hata hangi seçenekle düzeltilir?
+- Soru: “İlk inen âyetler Fatiha Suresi’nin âyetleridir.” ifadesindeki hata hangi seçenekle düzeltilir?
 - Seçenekler: İlk vahiy Medine’de gelmiştir | İlk inen sure Nas’tır | İlk inen âyetler Alak Suresi’nin ilk beş âyetidir | İlk vahiy yazılı bir kitap halinde geldi
 - Doğru cevap: İlk inen âyetler Alak Suresi’nin ilk beş âyetidir
-- Açıklama: Fatiha mushafın ilk suresidir ama ilk inen âyetler Alak’tandır.
+- Açıklama: İlk inen âyetler Alak Suresi’nin ilk beş âyetidir. Fatiha ise mushafın ilk suresidir ve bütün hâlinde inen ilk sure olduğu belirtilir.
 
 **DEEN-U19-S07-X005** · Ünite Challenge · error_spotting
 - Soru: “Namazda Kur’an’ın Türkçe meali okunabilir.” ifadesindeki hata hangi seçenekle düzeltilir?
@@ -10270,7 +10270,7 @@ Kaynak: Diyanet İşleri Başkanlığı ilmihali ve Din İşleri Yüksek Kurulu 
 - Soru: Türkiye’de yaygın olan mushaflarda bir cüz yaklaşık kaç sayfadır?
 - Seçenekler: 20 | 100 | 50 | 5
 - Doğru cevap: 20
-- Açıklama: Her cüz yirmi sayfa olduğu için günde bir cüz okuyan, bir ayda hatmi tamamlar.
+- Açıklama: Her cüz yaklaşık yirmi sayfadır. Kur’an 30 cüz olduğu için günde bir cüz okuyan, otuz günde hatmi tamamlar.
 
 **DEEN-U19-S03-X022** · Kur’an’ın Korunması · multiple_choice
 - Soru: Hz. Peygamber’in vefat ettiği yıl Ramazan’da Cebrâil ile Kur’an’ı karşılıklı okuması kaç kez olmuştur?
@@ -10298,8 +10298,8 @@ Kaynak: Diyanet İşleri Başkanlığı ilmihali ve Din İşleri Yüksek Kurulu 
 
 **DEEN-U19-S04-X024** · Kur’an’la Yaşamak · multiple_choice
 - Soru: Fâtır Suresi’ne göre Allah’ın kitabını okuyan, namaz kılan ve infak edenler ne umabilir?
-- Seçenekler: Dünyada hiç sıkıntı görmemeyi | Herkesten zengin olmayı | Hiç yaşlanmamayı | Asla zarar etmeyecek bir kazanç
-- Doğru cevap: Asla zarar etmeyecek bir kazanç
+- Seçenekler: Dünyada hiç sıkıntı görmemeyi | Herkesten zengin olmayı | Hiç yaşlanmamayı | Asla zarar etmeyecek bir kazancı
+- Doğru cevap: Asla zarar etmeyecek bir kazancı
 - Açıklama: Âyet, Kur’an’la yaşamayı kârlı bir ticarete benzetir. (Kur’an 35:29)
 
 **DEEN-U19-S04-X025** · Kur’an’la Yaşamak · true_false
@@ -10356,7 +10356,7 @@ Kaynak: Diyanet İşleri Başkanlığı ilmihali ve Din İşleri Yüksek Kurulu 
 - Açıklama: Lokmân oğluna önce Allah’a ortak koşmamasını öğütlemiştir. (Kur’an 31:13)
 
 **DEEN-U19-S06-X016** · Akıllı Tekrar · true_false
-- Soru: Doğru mu, yanlış mı? Secde âyetini okuyan kişinin tilavet secdesi yapması gerekir.
+- Soru: Doğru mu, yanlış mı? Hanefî mezhebine göre secde âyetini okuyan kişinin tilavet secdesi yapması gerekir.
 - Seçenekler: Doğru | Yanlış
 - Doğru cevap: Doğru
 - Açıklama: Hanefî mezhebinde tilavet secdesi vaciptir; secde âyetini işiten de yapar.
@@ -10373,7 +10373,7 @@ Kaynak: Diyanet İşleri Başkanlığı ilmihali ve Din İşleri Yüksek Kurulu 
 - Soru: Fatiha Suresi namazda ne zaman okunur?
 - Seçenekler: Yalnızca ilk rekâtta | Hiç okunmaz | Her rekâtta | Yalnızca cuma günleri
 - Doğru cevap: Her rekâtta
-- Açıklama: Fatiha namazın her rekâtında okunur.
+- Açıklama: Fatiha namazın her rekâtında okunur. Hanefî mezhebine göre imama uyan kişi ise Fatiha okumaz, imamın okuması yeterlidir.
 
 **DEEN-U20-S01-X003** · Fatiha · multiple_choice
 - Soru: Fatiha’nın başında hamdin kime ait olduğu bildirilir?
@@ -10575,7 +10575,7 @@ Kaynak: Diyanet İşleri Başkanlığı ilmihali ve Din İşleri Yüksek Kurulu 
 **DEEN-U20-S03-X008** · Mekke’den Dersler · matching
 - Soru: Sureleri anlattıklarıyla eşleştir: Fil, Kureyş, Kevser ve Tebbet.
 - Eşleşmeler: Fil → Ebrehe’nin ordusu; Kureyş → Kış ve yaz yolculukları; Kevser → Bol nimet ve namaz-kurban; Tebbet → Ebû Leheb’in sonu
-- Açıklama: Bu sureler Mekke dönemindeki olaylara ve kişilere değinir.
+- Açıklama: Bu sureler Mekke’yle ilgili olaylara, kişilere ve nimetlere değinir.
 
 **DEEN-U20-S03-X009** · Mekke’den Dersler · matching
 - Soru: Sureleri âyet sayılarıyla eşleştir: Kevser, İhlâs, Felak ve Nas.
@@ -10595,7 +10595,7 @@ Kaynak: Diyanet İşleri Başkanlığı ilmihali ve Din İşleri Yüksek Kurulu 
 - Açıklama: Kureyş 106:3: Bu evin (Kâbe’nin) Rabbine ibadet etsinler.
 
 **DEEN-U20-S03-X012** · Mekke’den Dersler · progressive_recall
-- Soru: İpucu olmadan tamamla: “Şüphesiz biz sana ___ verdik” âyeti Kevser Suresi’nin ilk âyetidir.
+- Soru: İpucu olmadan tamamla: Kur’an’ın en kısa suresi “Şüphesiz biz sana ___ verdik” âyetiyle başlar.
 - Doğru cevap: Kevser’i
 - Açıklama: Kevser 108:1. Kevser, bol hayır ve cennette bir ırmak olarak açıklanır.
 
@@ -10671,7 +10671,7 @@ Kaynak: Diyanet İşleri Başkanlığı ilmihali ve Din İşleri Yüksek Kurulu 
 - Açıklama: Mâûn 107:7: Küçük yardımları (mâûn) engelleyenler kınanır.
 
 **DEEN-U20-S04-X011** · Hayata Dair Mesajlar · scenario
-- Soru: Farklı inançtaki bir arkadaşın, birlikte kendi ibadetini yapmanı istiyor. Kâfirûn Suresi’nin mesajına uygun tutum hangisidir?
+- Soru: Farklı inançtaki bir arkadaşın, kendi dininin ibadetine senin de katılmanı istiyor. Kâfirûn Suresi’nin mesajına uygun tutum hangisidir?
 - Seçenekler: Onunla kavga ederim | Ona saygılı davranır ama kendi inancımdan taviz vermem | Onu aşağılarım | İnancımı bırakırım
 - Doğru cevap: Ona saygılı davranır ama kendi inancımdan taviz vermem
 - Açıklama: Kâfirûn Suresi inançta karışıklığı reddederken “Sizin dininiz size, benim dinim bana” der.
@@ -10891,7 +10891,7 @@ Kaynak: Diyanet İşleri Başkanlığı ilmihali ve Din İşleri Yüksek Kurulu 
 
 **DEEN-U20-S07-X004** · Ünite Challenge · error_spotting
 - Soru: “Felak Suresi’nde gecenin Rabbine sığınılır.” ifadesindeki hata hangi seçenekle düzeltilir?
-- Seçenekler: Felak Suresi’nde sabahın Rabbine sığınılır | Felak’te insanların Rabbine sığınılır | Felak’te denizin Rabbine sığınılır | Felak’te kimseye sığınılmaz
+- Seçenekler: Felak Suresi’nde sabahın Rabbine sığınılır | Felak’ta insanların Rabbine sığınılır | Felak’ta denizin Rabbine sığınılır | Felak’ta kimseye sığınılmaz
 - Doğru cevap: Felak Suresi’nde sabahın Rabbine sığınılır
 - Açıklama: Felak 113:1: Sabahın Rabbine sığınırım.
 
@@ -10945,10 +10945,10 @@ Kaynak: Diyanet İşleri Başkanlığı ilmihali ve Din İşleri Yüksek Kurulu 
 - Açıklama: Hz. Peygamber yatarken üç sureyi okuyup avuçlarına üflerdi (Buhârî).
 
 **DEEN-U20-S07-X014** · Ünite Challenge · true_false
-- Soru: Doğru mu, yanlış mı? Fatiha namazın her rekâtında okunur.
+- Soru: Doğru mu, yanlış mı? Tek başına namaz kılan kişi, namazın her rekâtında Fatiha okur.
 - Seçenekler: Doğru | Yanlış
 - Doğru cevap: Doğru
-- Açıklama: Fatiha namazın her rekâtında okunur.
+- Açıklama: Fatiha namazın her rekâtında okunur. Hanefî mezhebine göre imama uyan kişi ise Fatiha okumaz, imamın okuması yeterlidir.
 
 **DEEN-U20-S01-X015** · Fatiha · multiple_choice
 - Soru: Fatiha için kullanılan “es-Seb‘u’l-mesânî” ifadesi ne demektir?
@@ -11098,12 +11098,12 @@ Kaynak: Diyanet İşleri Başkanlığı ilmihali ve Din İşleri Yüksek Kurulu 
 - Soru: Doğru mu, yanlış mı? Kâria Suresi’ne göre tartıları hafif gelenin varacağı yer “hâviye”dir.
 - Seçenekler: Doğru | Yanlış
 - Doğru cevap: Doğru
-- Açıklama: Surede hâviye kızgın bir ateş olarak açıklanır; tartısı ağır gelen ise hoşnut bir hayattadır. (Kur’an 101:8-9)
+- Açıklama: Surede hâviye kızgın bir ateş olarak açıklanır; tartısı ağır gelen ise hoşnut bir hayattadır. (Kur’an 101:6-11)
 
 **DEEN-U20-S04-X025** · Hayata Dair Mesajlar · progressive_recall
 - Soru: İpucu olmadan tamamla: Hümeze Suresi’nde malıyla böbürlenenin atılacağı ateşin adı ___ olarak geçer.
 - Doğru cevap: Hutame
-- Açıklama: Sure, hutameyi “Allah’ın tutuşturulmuş ateşi” diye açıklar. (Kur’an 104:4)
+- Açıklama: Sure, hutameyi “Allah’ın tutuşturulmuş ateşi” diye açıklar. (Kur’an 104:4-6)
 
 **DEEN-U20-S05-X017** · Umut ve Teselli · multiple_choice
 - Soru: Duhâ Suresi, Hz. Peygamber’in çocukluğuyla ilgili hangi nimeti hatırlatır?
@@ -11377,7 +11377,7 @@ Kaynak: Diyanet İşleri Başkanlığı ilmihali ve Din İşleri Yüksek Kurulu 
 **DEEN-U21-S02-X008** · Güvenilir Genç · matching
 - Soru: Kişileri Hz. Peygamber’le yakınlıklarıyla eşleştir: Âmine, Abdullah, Abdülmuttalib ve Ebû Tâlib.
 - Eşleşmeler: Âmine → Annesi; Abdullah → Babası; Abdülmuttalib → Dedesi; Ebû Tâlib → Amcası
-- Açıklama: Hz. Peygamber’in çocukluğunda yanında olan aile büyükleri.
+- Açıklama: Hz. Peygamber’in babası Abdullah o doğmadan vefat etti; annesi Âmine’nin vefatından sonra ona önce dedesi Abdülmuttalib, ardından amcası Ebû Tâlib sahip çıktı.
 
 **DEEN-U21-S02-X009** · Güvenilir Genç · matching
 - Soru: Hz. Peygamber’in çocuklarını bilgileriyle eşleştir: Kâsım, Fâtıma, Zeyneb ve İbrahim.
@@ -11473,7 +11473,7 @@ Kaynak: Diyanet İşleri Başkanlığı ilmihali ve Din İşleri Yüksek Kurulu 
 - Açıklama: Erkam b. Ebi’l-Erkam’ın evidir.
 
 **DEEN-U21-S03-X011** · İlk Vahiy ve Davet · fill_blank
-- Soru: Boşluğu tamamla: İlk iman eden kişi Hz. ___ dir.
+- Soru: Boşluğu tamamla: Hz. Peygamber’e ilk iman eden kişi Hz. ___ olmuştur.
 - Seçenekler: Ömer | Hatice | Osman | Hamza
 - Doğru cevap: Hatice
 - Açıklama: Hz. Hatice ilk iman edendir.
@@ -11572,7 +11572,7 @@ Kaynak: Diyanet İşleri Başkanlığı ilmihali ve Din İşleri Yüksek Kurulu 
 - Açıklama: Mi‘râc gecesi beş vakit namaz farz kılınmıştır (Buhârî).
 
 **DEEN-U21-S04-X014** · Zorluk Yılları · progressive_recall
-- Soru: İpucu olmadan tamamla: Hz. Bilâl işkence altında “___, ehad” diyerek Allah’ın birliğini haykırdı.
+- Soru: İpucu olmadan tamamla: Hz. Bilâl işkence altında, “(Allah) birdir” anlamına gelen “___” sözünü tekrarlayarak Allah’ın birliğini haykırdı.
 - Doğru cevap: Ehad
 - Açıklama: Ehad, “bir” demektir.
 
@@ -11853,7 +11853,7 @@ Kaynak: Diyanet İşleri Başkanlığı ilmihali ve Din İşleri Yüksek Kurulu 
 
 **DEEN-U21-S01-X018** · Doğumu ve Çocukluğu · multiple_choice
 - Soru: Fil Suresi’ne göre Allah filli ordunun üzerine neleri gönderdi?
-- Seçenekler: Başka bir orduyu | Sürü sürü kuşları (ebâbîl) | Bir deprem | Şiddetli bir seli
+- Seçenekler: Başka bir orduyu | Sürü sürü kuşları (ebâbîl) | Bir depremi | Şiddetli bir seli
 - Doğru cevap: Sürü sürü kuşları (ebâbîl)
 - Açıklama: Fil Suresi’nde Allah’ın ordunun üzerine sürü sürü kuşlar gönderdiği ve onların pişmiş çamurdan taşlar attığı bildirilir. (Fil 105:3-4)
 
@@ -12007,7 +12007,7 @@ Kaynak: Diyanet İşleri Başkanlığı ilmihali ve Din İşleri Yüksek Kurulu 
 - Açıklama: Müşrikler İsrâ’yı alaya alırken Hz. Ebû Bekir “O söylüyorsa doğrudur” dedi ve “Sıddîk” (çok doğrulayan) diye anıldı. (TDV İslâm Ansiklopedisi)
 
 **DEEN-U21-S05-X017** · Hicret · multiple_choice
-- Soru: Sevr mağarasındaki Hz. Peygamber’e ve babasına yiyecek hazırlayıp kuşağını ikiye bölerek azık bağlayan kimdir?
+- Soru: Sevr mağarasındaki Hz. Peygamber ile Hz. Ebû Bekir’e yiyecek hazırlayan ve kuşağını ikiye bölerek azık torbasını bağlayan kimdir?
 - Seçenekler: Hz. Ebû Bekir’in kızı Esmâ | Hz. Fâtıma | Hz. Halîme | Hz. Sümeyye
 - Doğru cevap: Hz. Ebû Bekir’in kızı Esmâ
 - Açıklama: Esmâ, azık torbasını bağlamak için kuşağını ikiye böldüğü için “Zâtü’n-nitâkayn” (iki kuşaklı) diye anılmıştır. (Buhârî)
@@ -12235,10 +12235,10 @@ Kaynak: Diyanet İşleri Başkanlığı ilmihali ve Din İşleri Yüksek Kurulu 
 - Açıklama: Bakara 2:144 ile kıble Mescid-i Aksâ’dan Kâbe’ye çevrildi.
 
 **DEEN-U22-S02-X004** · İbadetlerin Kuruluşu · multiple_choice
-- Soru: Namaz kılınırken kıblenin değiştiği haberinin geldiği mescit hangisidir?
+- Soru: Hz. Peygamber namaz kıldırırken kıblenin değiştiği rivayet edilen ve adı “iki kıbleli mescit” anlamına gelen mescit hangisidir?
 - Seçenekler: Mescid-i Kıbleteyn | Mescid-i Aksâ | Mescid-i Haram | Kuba Mescidi
 - Doğru cevap: Mescid-i Kıbleteyn
-- Açıklama: Kıbleteyn “iki kıble” demektir; cemaat namazın ortasında yönünü Kâbe’ye çevirdi.
+- Açıklama: Rivayete göre Hz. Peygamber burada namaz kıldırırken kıble değişti ve cemaatle birlikte Kâbe’ye yöneldi. Haber Kuba’daki Müslümanlara ise sabah namazında ulaştı.
 
 **DEEN-U22-S02-X005** · İbadetlerin Kuruluşu · multiple_choice
 - Soru: Ramazan orucu hicretin kaçıncı yılında farz kılındı?
@@ -12410,7 +12410,7 @@ Kaynak: Diyanet İşleri Başkanlığı ilmihali ve Din İşleri Yüksek Kurulu 
 
 **DEEN-U22-S04-X006** · Antlaşma ve Fetih · multiple_choice
 - Soru: Mekke’nin fethinde Hz. Peygamber kendisine yıllarca eziyet eden Mekkelilere nasıl davrandı?
-- Seçenekler: Mallarını el koydu | Genel af ilan etti | Hepsini cezalandırdı | Hepsini sürgün etti
+- Seçenekler: Mallarına el koydu | Genel af ilan etti | Hepsini cezalandırdı | Hepsini sürgün etti
 - Doğru cevap: Genel af ilan etti
 - Açıklama: “Bugün size kınama yok; gidiniz, serbestsiniz” diyerek affetti.
 
@@ -12516,8 +12516,8 @@ Kaynak: Diyanet İşleri Başkanlığı ilmihali ve Din İşleri Yüksek Kurulu 
 
 **DEEN-U22-S05-X008** · Veda ve Vefat · multiple_choice
 - Soru: Hz. Peygamber’in kabri nerededir?
-- Seçenekler: Medine’de, Mescid-i Nebevî’nin yanında | Taif’te | Mekke’de, Kâbe’nin içinde | Kudüs’te
-- Doğru cevap: Medine’de, Mescid-i Nebevî’nin yanında
+- Seçenekler: Medine’de, bugünkü Mescid-i Nebevî’nin içinde | Taif’te | Mekke’de, Kâbe’nin içinde | Kudüs’te
+- Doğru cevap: Medine’de, bugünkü Mescid-i Nebevî’nin içinde
 - Açıklama: Hz. Âişe’nin odasına defnedildi; bugün Mescid-i Nebevî’nin içindedir.
 
 **DEEN-U22-S05-X009** · Veda ve Vefat · true_false
@@ -12563,9 +12563,9 @@ Kaynak: Diyanet İşleri Başkanlığı ilmihali ve Din İşleri Yüksek Kurulu 
 - Açıklama: Hadiste bu alanın cennet bahçelerinden bir bahçe olduğu bildirilir (Buhârî).
 
 **DEEN-U22-S05-X016** · Veda ve Vefat · matching
-- Soru: Veda Hutbesi’nin mesajlarını eşleştir: Canlar ve mallar, Üstünlük, Kadınlar ve Din.
+- Soru: Veda Haccı’nda bildirilen mesajları eşleştir: Canlar ve mallar, Üstünlük, Kadınlar ve Din.
 - Eşleşmeler: Canlar ve mallar → Dokunulmazdır; Üstünlük → Takvadadır; Kadınlar → Haklarına riayet edilir; Din → Kemale ermiştir
-- Açıklama: Veda Hutbesi temel insan haklarını özetler.
+- Açıklama: İlk üç mesaj Veda Hutbesi’ndendir; dinin kemale erdiğini ise Veda Haccı sırasında inen âyet bildirir (Mâide 5:3).
 
 **DEEN-U22-S06-X001** · Akıllı Tekrar · speed_review
 - Soru: Hızlı tekrar: İlk büyük zafer hangi savaştır?
@@ -12653,7 +12653,7 @@ Kaynak: Diyanet İşleri Başkanlığı ilmihali ve Din İşleri Yüksek Kurulu 
 
 **DEEN-U22-S07-X003** · Ünite Challenge · scenario
 - Soru: Bedir esirlerinin okuma yazma öğreterek serbest kalabilmesi neyi gösterir?
-- Seçenekler: Esirlerin önemsiz olduğunu | İslam’ın ilme ve eğitime verdiği değeri | Okuma yazmanın gereksiz olduğunu | Savaşın tek amacın olduğunu
+- Seçenekler: Esirlerin önemsiz olduğunu | İslam’ın ilme ve eğitime verdiği değeri | Okuma yazmanın gereksiz olduğunu | Savaşın tek amaç olduğunu
 - Doğru cevap: İslam’ın ilme ve eğitime verdiği değeri
 - Açıklama: Fidye olarak eğitimi kabul etmek, ilmin önemini gösterir.
 
@@ -12680,7 +12680,7 @@ Kaynak: Diyanet İşleri Başkanlığı ilmihali ve Din İşleri Yüksek Kurulu 
 - Açıklama: Fetih 48:18.
 
 **DEEN-U22-S07-X008** · Ünite Challenge · progressive_recall
-- Soru: İpucu olmadan tamamla: Uhud’da şehit düşen Hz. Peygamber’in amcası Hz. ___ dır.
+- Soru: İpucu olmadan tamamla: Hz. Peygamber’in Uhud’da şehit düşen amcası Hz. ___’dır.
 - Doğru cevap: Hamza
 - Açıklama: Hz. Hamza “şehitlerin efendisi” olarak anılır.
 
@@ -12874,7 +12874,7 @@ Kaynak: Diyanet İşleri Başkanlığı ilmihali ve Din İşleri Yüksek Kurulu 
 - Açıklama: Tebük Seferi Bizans’a karşı düzenlendi; çatışma olmadan dönüldü ve bölgedeki bazı topluluklarla antlaşmalar yapıldı. (TDV İslâm Ansiklopedisi)
 
 **DEEN-U22-S04-X022** · Antlaşma ve Fetih · fill_blank
-- Soru: Boşluğu tamamla: Hicretin dokuzuncu yılında Arap kabileleri heyetler hâlinde Medine’ye gelip Müslüman olduğu için bu yıla ___ Yılı denir.
+- Soru: Boşluğu tamamla: Hicretin dokuzuncu yılında pek çok Arap kabilesi Medine’ye temsilciler gönderip Müslüman olduğunu bildirdiği için bu yıla ___ Yılı denir.
 - Seçenekler: Heyetler (Senetü’l-vüfûd) | Kıtlık | Fil | Hüzün
 - Doğru cevap: Heyetler (Senetü’l-vüfûd)
 - Açıklama: Mekke’nin fethinden sonra pek çok kabile Medine’ye heyet göndererek İslam’ı kabul etti. (TDV İslâm Ansiklopedisi)
@@ -12922,7 +12922,7 @@ Kaynak: Diyanet İşleri Başkanlığı ilmihali ve Din İşleri Yüksek Kurulu 
 - Açıklama: Hz. Peygamber hicretten sonra yalnızca bir kez, Veda Haccı’nı yapmıştır. (Buhârî)
 
 **DEEN-U22-S05-X023** · Veda ve Vefat · missing_item
-- Soru: Eksik kavramı seç: Hz. Ebû Bekir’in vefat günü okuduğu âyette “Muhammed ancak bir ___dir; ondan önce de peygamberler gelip geçmiştir” buyrulur.
+- Soru: Eksik kavramı seç: Hz. Peygamber’in vefat ettiği gün Hz. Ebû Bekir’in okuduğu âyette “Muhammed ancak bir ___dir; ondan önce de peygamberler gelip geçmiştir” buyrulur.
 - Seçenekler: hükümdar | ilah | melek | peygamber
 - Doğru cevap: peygamber
 - Açıklama: Hz. Ebû Bekir, Hz. Peygamber’in vefatıyla sarsılan Müslümanlara bu âyeti okudu. (Âl-i İmrân 3:144; Buhârî)
@@ -13085,7 +13085,7 @@ Kaynak: Diyanet İşleri Başkanlığı ilmihali ve Din İşleri Yüksek Kurulu 
 
 **DEEN-U23-S01-X012** · Âdem ve Nuh · multiple_choice
 - Soru: Kur’an’a göre Hz. Âdem neyden yaratıldı?
-- Seçenekler: Nurdan | Ateşten | Sudan buhardan | Topraktan
+- Seçenekler: Nurdan | Ateşten | Buhardan | Topraktan
 - Doğru cevap: Topraktan
 - Açıklama: Âl-i İmrân 3:59: Allah onu topraktan yarattı.
 
@@ -13123,7 +13123,7 @@ Kaynak: Diyanet İşleri Başkanlığı ilmihali ve Din İşleri Yüksek Kurulu 
 - Soru: En’âm Suresi’ne göre Hz. İbrahim yıldızın, ayın ve güneşin batışını görünce ne dedi?
 - Seçenekler: “Bunlara tapalım.” | “Bunlar hiç batmaz.” | “Ben batanları sevmem.” | “Bunlar benim rabbimdir.”
 - Doğru cevap: “Ben batanları sevmem.”
-- Açıklama: En’âm 6:76-79: Batıp kaybolanın ilah olamayacağını göstererek tevhide ulaştı.
+- Açıklama: En’âm 6:76-79: Hz. İbrahim, batıp kaybolanın ilah olamayacağını kavmine göstererek onları tevhide çağırdı.
 
 **DEEN-U23-S02-X005** · İbrahim’in Teslimiyeti · multiple_choice
 - Soru: Kur’an’da putperest olarak anılan Hz. İbrahim’in babasının adı nedir?
@@ -13319,10 +13319,10 @@ Kaynak: Diyanet İşleri Başkanlığı ilmihali ve Din İşleri Yüksek Kurulu 
 - Açıklama: Yûnus 10:90-92: Firavun boğulurken iman ettiğini söyledi ama vakit geçmişti.
 
 **DEEN-U23-S04-X010** · Musa ve Firavun · true_false
-- Soru: Doğru mu, yanlış mı? Hz. Musa Mısır’dan kaçınca Medyen’e gitti ve orada Hz. Şuayb’ın kızıyla evlendi.
+- Soru: Doğru mu, yanlış mı? Hz. Musa Mısır’dan ayrılınca Medyen’e gitti ve orada hayvanlarını suladığı iki kızdan biriyle evlendi.
 - Seçenekler: Doğru | Yanlış
 - Doğru cevap: Doğru
-- Açıklama: Kasas 28:22-28. Gelenekte o yaşlı kişinin Hz. Şuayb olduğu kabul edilir.
+- Açıklama: Kasas 28:22-28. Kur’an kızların yaşlı babasının adını vermez; yaygın anlatıma göre Hz. Şuayb’dır, farklı görüşte olan âlimler de vardır.
 
 **DEEN-U23-S04-X011** · Musa ve Firavun · scenario
 - Soru: Allah, Hz. Musa ve Harun’u zalim Firavun’a gönderirken nasıl konuşmalarını emretti?
@@ -13346,7 +13346,7 @@ Kaynak: Diyanet İşleri Başkanlığı ilmihali ve Din İşleri Yüksek Kurulu 
 - Soru: Boşluğu tamamla: Hz. Musa elini koynuna sokup çıkarınca eli ___ çıkardı.
 - Seçenekler: yeşil | kapkara | bembeyaz | kan kırmızı
 - Doğru cevap: bembeyaz
-- Açıklama: Tâhâ 20:22: Elini koynuna sok, kusursuz bembeyaz çıksın.
+- Açıklama: Kasas 28:32: Elini koynuna sok, kusursuz bembeyaz çıksın.
 
 **DEEN-U23-S04-X015** · Musa ve Firavun · progressive_recall
 - Soru: İpucu olmadan tamamla: Allah ile konuştuğu için Hz. Musa’ya ___ denir.
@@ -13584,7 +13584,7 @@ Kaynak: Diyanet İşleri Başkanlığı ilmihali ve Din İşleri Yüksek Kurulu 
 **DEEN-U23-S07-X011** · Ünite Challenge · matching
 - Soru: Peygamberleri gönderildikleri kavimlerle eşleştir: Hûd, Sâlih, Şuayb ve Musa.
 - Eşleşmeler: Hûd → Âd kavmi; Sâlih → Semûd kavmi; Şuayb → Medyen halkı; Musa → Firavun ve İsrailoğulları
-- Açıklama: Her peygamber kendi kavmine gönderildi.
+- Açıklama: Önceki peygamberler kendi kavimlerine gönderildi; son peygamber Hz. Muhammed ise bütün insanlığa gönderildi. (Sebe 34:28)
 
 **DEEN-U23-S07-X012** · Ünite Challenge · matching
 - Soru: Kitapları peygamberleriyle eşleştir: Tevrat, Zebur, İncil ve Kur’an.
@@ -13592,7 +13592,7 @@ Kaynak: Diyanet İşleri Başkanlığı ilmihali ve Din İşleri Yüksek Kurulu 
 - Açıklama: Dört büyük ilahi kitap.
 
 **DEEN-U23-S07-X013** · Ünite Challenge · scenario
-- Soru: Büyükannen uzun süredir hasta ve zaman zaman umutsuzluğa düşüyor. Ona hangi peygamberin kıssasını anlatırsın?
+- Soru: Büyükannen uzun süredir hasta ve zaman zaman umutsuzluğa düşüyor. Ona hangisini anlatırsın?
 - Seçenekler: Fil ordusunu | Hz. Eyyûb’un sabrını | Firavun’un sonunu | Kârûn’un hazinelerini
 - Doğru cevap: Hz. Eyyûb’un sabrını
 - Açıklama: Eyyûb ağır hastalığa sabretti ve Allah’a dua etti; Allah da ona şifa verdi (Enbiyâ 21:83-84).
@@ -13822,7 +13822,7 @@ Kaynak: Diyanet İşleri Başkanlığı ilmihali ve Din İşleri Yüksek Kurulu 
 - Soru: Hızlı tekrar: Tevrat hangi peygambere indirilmiştir?
 - Seçenekler: Hz. Musa | Hz. Nuh | Hz. İsa | Hz. Davud
 - Doğru cevap: Hz. Musa
-- Açıklama: Tevrat Hz. Musa’ya, Zebur Hz. Davud’a, İncil Hz. İsa’ya indirilmiştir. (Mâide 5:44)
+- Açıklama: Tevrat Hz. Musa’ya, Zebur Hz. Davud’a, İncil Hz. İsa’ya indirilmiştir. (İsrâ 17:2; Nisâ 4:163; Mâide 5:46)
 
 **DEEN-U23-S06-X014** · Akıllı Tekrar · speed_review
 - Soru: Hızlı tekrar: Hz. Yahya’nın babası olan peygamber kimdir?
@@ -13912,7 +13912,7 @@ Kaynak: Diyanet İşleri Başkanlığı ilmihali ve Din İşleri Yüksek Kurulu 
 - Soru: Sahabeyi görüp onlardan öğrenen nesle ne denir?
 - Seçenekler: Tâbiûn | Muhacir | Ensar | Hulefâ
 - Doğru cevap: Tâbiûn
-- Açıklama: Tâbiûn, sahabeyi görüp onlardan ilim alan sonraki nesildir.
+- Açıklama: Tâbiûn, sahabeden en az biriyle görüşmüş Müslümanların neslidir.
 
 **DEEN-U24-S01-X003** · Sahabe Kimdir? · multiple_choice
 - Soru: İlk dört halifeye birlikte ne ad verilir?
@@ -14057,9 +14057,9 @@ Kaynak: Diyanet İşleri Başkanlığı ilmihali ve Din İşleri Yüksek Kurulu 
 - Açıklama: Hz. Ömer hicreti takvimin başlangıcı olarak belirledi.
 
 **DEEN-U24-S02-X013** · Dört Halife · progressive_recall
-- Soru: İpucu olmadan tamamla: Hz. Ebû Bekir’in lakabı ___ dir.
+- Soru: İpucu olmadan tamamla: Hz. Ebû Bekir’in “çok doğrulayan” anlamına gelen lakabı ___ olarak bilinir.
 - Doğru cevap: Sıddîk
-- Açıklama: Sıddîk, çok doğrulayan demektir.
+- Açıklama: Hz. Ebû Bekir, Mi’râc başta olmak üzere Hz. Peygamber’in haberlerini tereddütsüz doğruladığı için Sıddîk diye anılır.
 
 **DEEN-U24-S02-X014** · Dört Halife · multiple_choice
 - Soru: Tebük seferinde malının tamamını getiren ve “Ailene ne bıraktın?” sorusuna “Allah’ı ve Resulünü” diyen sahabe kimdir?
@@ -14289,7 +14289,7 @@ Kaynak: Diyanet İşleri Başkanlığı ilmihali ve Din İşleri Yüksek Kurulu 
 - Soru: Doğru mu, yanlış mı? Şifâ binti Abdullah okuma yazma bilen ve bunu başkalarına öğreten bir sahabe hanımdı.
 - Seçenekler: Doğru | Yanlış
 - Doğru cevap: Doğru
-- Açıklama: Hz. Peygamber, Şifâ’dan eşi Hafsa’ya yazı öğretmesini istemiştir (Ebû Dâvûd).
+- Açıklama: Şifâ, Hz. Peygamber’in eşi Hz. Hafsa’ya yazı yazmayı öğretmiştir (Ebû Dâvûd).
 
 **DEEN-U24-S05-X009** · Sahabe Hanımlar · scenario
 - Soru: Esmâ binti Ebû Bekir, Ebû Cehil tokat atmasına rağmen hicret edenlerin yerini söylemedi. Bu bize ne öğretir?
@@ -14316,8 +14316,8 @@ Kaynak: Diyanet İşleri Başkanlığı ilmihali ve Din İşleri Yüksek Kurulu 
 - Açıklama: Nüseybe binti Kâ‘b, Ümmü Umâre diye anılır.
 
 **DEEN-U24-S05-X013** · Sahabe Hanımlar · progressive_recall
-- Soru: İpucu olmadan tamamla: Hz. Âişe’nin en belirgin özelliği ___ idi.
-- Doğru cevap: ilmi
+- Soru: İpucu olmadan tamamla: Pek çok hadis rivayet eden ve sahabeye öğretmenlik yapan, Hz. Ebû Bekir’in kızı olan Peygamber eşi Hz. ___ idi.
+- Doğru cevap: Âişe
 - Açıklama: Hz. Âişe çok sayıda hadis rivayet etmiş, sahabeye öğretmenlik yapmıştır.
 
 **DEEN-U24-S05-X014** · Sahabe Hanımlar · matching
@@ -14405,9 +14405,9 @@ Kaynak: Diyanet İşleri Başkanlığı ilmihali ve Din İşleri Yüksek Kurulu 
 
 **DEEN-U24-S06-X012** · Akıllı Tekrar · error_spotting
 - Soru: “Hz. Osman’a iki şehir kurduğu için Zinnûreyn denir.” ifadesindeki hata hangi seçenekle düzeltilir?
-- Seçenekler: İki dil bildiği için | Hz. Osman Peygamber’in iki kızıyla evlendiği için Zinnûreyn diye anılır | İki kez halife seçildiği için | İki savaş kazandığı için
-- Doğru cevap: Hz. Osman Peygamber’in iki kızıyla evlendiği için Zinnûreyn diye anılır
-- Açıklama: Rukıyye ve Ümmü Gülsüm ile evlendi.
+- Seçenekler: İki dil bildiği için | Hz. Peygamber’in iki kızıyla evlendiği için | İki kez halife seçildiği için | İki savaş kazandığı için
+- Doğru cevap: Hz. Peygamber’in iki kızıyla evlendiği için
+- Açıklama: Hz. Osman, Hz. Peygamber’in kızları Rukıyye ve (onun vefatından sonra) Ümmü Gülsüm ile evlendi.
 
 **DEEN-U24-S07-X001** · Ünite Challenge · scenario
 - Soru: Okulda su sebili bozulmuş, herkes zorlanıyor. Hz. Osman’ın hangi davranışı burada örnek olabilir?
@@ -14840,7 +14840,7 @@ Kaynak: Diyanet İşleri Başkanlığı ilmihali ve Din İşleri Yüksek Kurulu 
 - Açıklama: Örneğin “1447 H.” hicrî yılı gösterir; “M.” ise miladi yıldır.
 
 **DEEN-U25-S01-X010** · Hicrî Takvim · progressive_recall
-- Soru: İpucu olmadan tamamla: Ay’ın hareketine dayanan takvime ___ takvim denir.
+- Soru: İpucu olmadan tamamla: Ay’ın hareketine dayanan ve adını Arapça “ay” anlamındaki kelimeden alan takvime ___ takvim denir.
 - Doğru cevap: kamerî
 - Açıklama: Kamer, Arapçada ay demektir.
 
@@ -15003,9 +15003,9 @@ Kaynak: Diyanet İşleri Başkanlığı ilmihali ve Din İşleri Yüksek Kurulu 
 - Açıklama: Kesin tarihi bildirilmemiştir; Müslümanlar onu son on gecede arar.
 
 **DEEN-U25-S03-X010** · Ramazan ve Kadir Gecesi · missing_item
-- Soru: Eksik kavramı seç: Kadr suresine göre o gece ___ doğuşuna kadar bir esenliktir.
-- Seçenekler: öğle vaktine | ertesi akşamın | güneşin batışına | tan yerinin
-- Doğru cevap: tan yerinin
+- Soru: Eksik kavramı seç: Kadr suresine göre o gece ___ kadar bir esenliktir.
+- Seçenekler: öğle vaktine | ertesi akşama | güneşin batışına | tan yerinin ağarmasına
+- Doğru cevap: tan yerinin ağarmasına
 - Açıklama: Kadr 97:5: O gece tan yerinin ağarmasına kadar bir esenliktir.
 
 **DEEN-U25-S03-X011** · Ramazan ve Kadir Gecesi · fill_blank
@@ -15083,7 +15083,7 @@ Kaynak: Diyanet İşleri Başkanlığı ilmihali ve Din İşleri Yüksek Kurulu 
 - Soru: Hadise göre salih amellerin Allah’a en sevimli olduğu günler hangileridir?
 - Seçenekler: Muharrem’in son on günü | Şevval’in son on günü | Safer’in ilk on günü | Zilhicce’nin ilk on günü
 - Doğru cevap: Zilhicce’nin ilk on günü
-- Açıklama: “Salih amellerin Allah’a bu on günden daha sevimli olduğu günler yoktur.” (Buhârî)
+- Açıklama: “Salih amellerin Allah’a bu on günden daha sevimli olduğu günler yoktur.” (Ebû Dâvûd, Tirmizî; benzeri Buhârî)
 
 **DEEN-U25-S04-X010** · Mübarek Gün ve Geceler · true_false
 - Soru: Doğru mu, yanlış mı? Cuma, Müslümanların haftalık bayramı gibidir.
@@ -15147,7 +15147,7 @@ Kaynak: Diyanet İşleri Başkanlığı ilmihali ve Din İşleri Yüksek Kurulu 
 - Soru: Bayram günlerinde oruç tutmak hakkında hüküm nedir?
 - Seçenekler: Bayramda iki gün oruç gerekir | Ramazan Bayramı’nın 1. günü ve Kurban Bayramı’nın 4 günü oruç tutulmaz | Bayramda oruç farzdır | Bayram orucu Ramazan’dan sevaplıdır
 - Doğru cevap: Ramazan Bayramı’nın 1. günü ve Kurban Bayramı’nın 4 günü oruç tutulmaz
-- Açıklama: Hz. Peygamber iki bayram gününde oruç tutmayı yasakladı (Buhârî).
+- Açıklama: Hz. Peygamber iki bayram gününde oruç tutmayı yasakladı (Buhârî). Kurban Bayramı’nın sonraki üç gününü de kapsayan teşrik günleri için “yeme, içme ve Allah’ı anma günleridir” buyurdu (Müslim).
 
 **DEEN-U25-S05-X005** · Bayramlar ve Özel Oruçlar · multiple_choice
 - Soru: Hadise göre Ramazan’dan sonra Şevval’de kaç gün oruç tutan bütün yılı oruçlu geçirmiş gibi olur?
@@ -15186,7 +15186,7 @@ Kaynak: Diyanet İşleri Başkanlığı ilmihali ve Din İşleri Yüksek Kurulu 
 - Açıklama: Ramazan Bayramı, Ramazan orucunun tamamlanmasının sevincidir.
 
 **DEEN-U25-S05-X011** · Bayramlar ve Özel Oruçlar · missing_item
-- Soru: Eksik kavramı seç: Bakara 185’e göre orucu tamamlayınca Allah’ı ___ için tekbir getiririz.
+- Soru: Eksik kavramı seç: Bakara 185’e göre orucu tamamlayınca, bizi ___ için Allah’ı tekbirle yüceltiriz.
 - Seçenekler: zengin ettiği | yorduğu | meşhur ettiği | doğru yola ilettiği
 - Doğru cevap: doğru yola ilettiği
 - Açıklama: Bakara 2:185: Sizi doğru yola ilettiği için Allah’ı tekbir edesiniz diye.
@@ -15805,7 +15805,7 @@ Kaynak: Diyanet İşleri Başkanlığı ilmihali ve Din İşleri Yüksek Kurulu 
 - Açıklama: “Bizi aldatan bizden değildir.” (Müslim)
 
 **DEEN-U26-S02-X010** · Doğruluk ve Emanet · fill_blank
-- Soru: Boşluğu tamamla: Hz. Peygamber’in güvenilirliği yüzünden aldığı lakap: el-___.
+- Soru: Boşluğu tamamla: Hz. Peygamber’in güvenilirliği sebebiyle aldığı lakap: el-___.
 - Seçenekler: Sıddîk | Hamîd | Emîn | Fârûk
 - Doğru cevap: Emîn
 - Açıklama: Emîn, güvenilir demektir.
@@ -16043,7 +16043,7 @@ Kaynak: Diyanet İşleri Başkanlığı ilmihali ve Din İşleri Yüksek Kurulu 
 - Soru: İnsanlar arasında bozgunculuk için laf taşımaya ne denir?
 - Seçenekler: Tebessüm | Nasihat | Koğuculuk (nemîme) | İkram
 - Doğru cevap: Koğuculuk (nemîme)
-- Açıklama: “Koğucu cennete giremez.” (Buhârî)
+- Açıklama: “Koğucu cennete giremez.” (Buhârî) Bu söz ciddi bir uyarıdır; laf taşıyan kişi bundan vazgeçip tövbe etmelidir.
 
 **DEEN-U26-S05-X007** · Dilin Ahlakı · multiple_choice
 - Soru: Bakara 83’te insanlara nasıl konuşulması emredilir?
@@ -16434,7 +16434,7 @@ Kaynak: Diyanet İşleri Başkanlığı ilmihali ve Din İşleri Yüksek Kurulu 
 - Açıklama: Firavun gibi azgın birine bile yumuşak söz söylenmesi emredilmiştir. (Tâhâ 20:44)
 
 **DEEN-U26-S05-X019** · Dilin Ahlakı · multiple_choice
-- Soru: Müslim’deki hadise göre kişiye yalancı olarak ne yeter?
+- Soru: Müslim’deki hadise göre kişiye yalan olarak ne yeter?
 - Seçenekler: Çok kitap okuması | Herkese selam vermesi | Az konuşması | Her duyduğunu anlatması
 - Doğru cevap: Her duyduğunu anlatması
 - Açıklama: “Her duyduğunu anlatması, kişiye yalan olarak yeter.” (Müslim)
@@ -16449,7 +16449,7 @@ Kaynak: Diyanet İşleri Başkanlığı ilmihali ve Din İşleri Yüksek Kurulu 
 - Soru: Doğru mu, yanlış mı? Hadise göre laf taşıyan (koğucu) kimse cennete giremez.
 - Seçenekler: Doğru | Yanlış
 - Doğru cevap: Doğru
-- Açıklama: Hz. Peygamber “Koğucu cennete giremez” buyurmuştur. (Buhârî, Müslim)
+- Açıklama: Hz. Peygamber “Koğucu cennete giremez” buyurmuştur. (Buhârî, Müslim) Bu ciddi bir uyarıdır; Ehl-i sünnet’e göre günahkâr mümin cennetten sonsuza dek mahrum kalmaz, ama tövbe etmelidir.
 
 **DEEN-U26-S05-X022** · Dilin Ahlakı · true_false
 - Soru: Doğru mu, yanlış mı? Hadise göre zan, sözün en yalanıdır.
@@ -16533,7 +16533,7 @@ Kaynak: Diyanet İşleri Başkanlığı ilmihali ve Din İşleri Yüksek Kurulu 
 - Soru: Doğru mu, yanlış mı? Müslim’deki hadise göre kalbinde zerre kadar kibir bulunan kişi cennete giremez.
 - Seçenekler: Doğru | Yanlış
 - Doğru cevap: Doğru
-- Açıklama: “Kalbinde zerre miktarı kibir bulunan kimse cennete girmez.” (Müslim)
+- Açıklama: “Kalbinde zerre miktarı kibir bulunan kimse cennete girmez.” (Müslim) Bu ciddi bir uyarıdır; Ehl-i sünnet’e göre günahkâr mümin cennetten sonsuza dek mahrum kalmaz, ama kibri bırakıp tövbe etmelidir.
 
 **DEEN-U26-S07-X019** · Ünite Challenge · error_spotting
 - Soru: “Âl-i İmrân 3:159’a göre Hz. Peygamber kaba ve katı kalpli olsaydı insanlar etrafında daha çok toplanırdı.” ifadesindeki hata hangi seçenekle düzeltilir?
@@ -16757,7 +16757,7 @@ Kaynak: Diyanet İşleri Başkanlığı ilmihali ve Din İşleri Yüksek Kurulu 
 - Soru: Doğru mu, yanlış mı? Müslüman olmayan komşunun da komşuluk hakkı vardır.
 - Seçenekler: Doğru | Yanlış
 - Doğru cevap: Doğru
-- Açıklama: Komşuluk hakkı her komşuyu kapsar; Abdullah b. Amr, Yahudi komşusuna da kurbandan ikram ettirmiştir (Tirmizî).
+- Açıklama: Komşuluk hakkı her komşuyu kapsar; Abdullah b. Amr, evinde koyun kesildiğinde Yahudi komşusuna da ikram edilip edilmediğini sormuştur (Tirmizî).
 
 **DEEN-U27-S03-X008** · Komşuluk · true_false
 - Soru: Doğru mu, yanlış mı? Gece geç saatte yüksek sesle müzik açıp komşuları rahatsız etmek komşuluk hakkına uygundur.
@@ -16819,8 +16819,8 @@ Kaynak: Diyanet İşleri Başkanlığı ilmihali ve Din İşleri Yüksek Kurulu 
 
 **DEEN-U27-S04-X004** · Selam, Ziyaret ve Misafir · multiple_choice
 - Soru: Zâriyât suresine göre misafirleri gelince Hz. İbrahim ne yaptı?
-- Seçenekler: Onları kapıdan çevirdi | Onlara hiçbir şey ikram etmedi | Hemen gidip onlara semiz bir buzağı kızartıp getirdi | Onlardan para istedi
-- Doğru cevap: Hemen gidip onlara semiz bir buzağı kızartıp getirdi
+- Seçenekler: Onları kapıdan çevirdi | Onlara hiçbir şey ikram etmedi | Hemen gidip onlara semiz bir buzağı getirdi | Onlardan para istedi
+- Doğru cevap: Hemen gidip onlara semiz bir buzağı getirdi
 - Açıklama: Zâriyât 51:26–27: Ailesine gitti, semiz bir buzağı getirip onlara sundu.
 
 **DEEN-U27-S04-X005** · Selam, Ziyaret ve Misafir · multiple_choice
@@ -17290,7 +17290,7 @@ Kaynak: Diyanet İşleri Başkanlığı ilmihali ve Din İşleri Yüksek Kurulu 
 - Soru: Doğru mu, yanlış mı? Müslim’deki kudsî hadiste Allah, kıyamet günü “Hastalandım da beni ziyaret etmedin” buyurarak hasta ziyaretinin önemini anlatır.
 - Seçenekler: Doğru | Yanlış
 - Doğru cevap: Doğru
-- Açıklama: Hadisin devamında hastayı ziyaret edenin Allah’ı onun yanında bulacağı bildirilir. (Müslim)
+- Açıklama: Allah hastalanmaz; bu söz, hasta kulunu ziyaret etmenin değerini anlatır. Hadisin devamında hastayı ziyaret edenin Allah’ı onun yanında bulacağı bildirilir. (Müslim)
 
 **DEEN-U27-S04-X022** · Selam, Ziyaret ve Misafir · true_false
 - Soru: Doğru mu, yanlış mı? Hz. Peygamber hasta ziyaretinde “Zararı yok, inşallah günahlardan temizlenmeye vesiledir” derdi.
@@ -17341,7 +17341,7 @@ Kaynak: Diyanet İşleri Başkanlığı ilmihali ve Din İşleri Yüksek Kurulu 
 - Açıklama: Hz. Peygamber Mekke’den gelenlerle Medineli Müslümanları kardeş ilan etti. (TDV İslâm Ansiklopedisi)
 
 **DEEN-U27-S05-X023** · Topluma Faydalı Olmak · missing_item
-- Soru: Eksik kavramı seç: Hucurât 49:13’e göre Allah insanları milletler ve kabileler hâlinde yarattı ki birbirinizle ___.
+- Soru: Eksik kavramı seç: Hucurât 49:13’e göre Allah sizi milletlere ve kabilelere ayırdı ki birbirinizle ___.
 - Seçenekler: alay edesiniz | küsesiniz | savaşasınız | tanışasınız
 - Doğru cevap: tanışasınız
 - Açıklama: Âyete göre farklılıklar tanışmak içindir; Allah katında en değerli olan takvası en ileri olandır. (Hucurât 49:13)
@@ -17413,7 +17413,7 @@ Kaynak: Diyanet İşleri Başkanlığı ilmihali ve Din İşleri Yüksek Kurulu 
 - Açıklama: Hz. Peygamber parmaklarını birleştirerek “Ben ve o kıyamet günü böyle geliriz” buyurdu. (Müslim)
 
 **DEEN-U27-S07-X018** · Ünite Challenge · true_false
-- Soru: Doğru mu, yanlış mı? Hz. Peygamber torunu Ümâme’yi kucağında taşıyarak namaz kıldığı olmuştur.
+- Soru: Doğru mu, yanlış mı? Hz. Peygamber’in, torunu Ümâme’yi kucağında taşıyarak namaz kıldığı olmuştur.
 - Seçenekler: Doğru | Yanlış
 - Doğru cevap: Doğru
 - Açıklama: Hz. Peygamber secdeye varınca Ümâme’yi yere bırakır, kalkınca yeniden kucağına alırdı. (Buhârî, Müslim)
@@ -17470,10 +17470,10 @@ Kaynak: Diyanet İşleri Başkanlığı ilmihali ve Din İşleri Yüksek Kurulu 
 - Soru: Dinin hoş görmediği, yapılmaması daha iyi olan şeylere ne denir?
 - Seçenekler: Mubah | Farz | Mekruh | Sünnet
 - Doğru cevap: Mekruh
-- Açıklama: Mekruh, haram kadar kesin olmasa da kaçınılması tavsiye edilen şeydir.
+- Açıklama: Mekruh, haram kadar kesin olmasa da dinin hoş görmediği şeydir. Hanefî mezhebinde harama yakın olanına tahrîmen mekruh, helale yakın olanına tenzîhen mekruh denir.
 
 **DEEN-U28-S01-X007** · Helal ve Haram Nedir? · true_false
-- Soru: Doğru mu, yanlış mı? Âlimlere göre eşyada asıl olan mubahlıktır; bir şeyin haram olması için delil gerekir.
+- Soru: Doğru mu, yanlış mı? Âlimlerin çoğuna göre eşyada asıl olan mubahlıktır; bir şeyin haram olması için delil gerekir.
 - Seçenekler: Doğru | Yanlış
 - Doğru cevap: Doğru
 - Açıklama: Bakara 2:29: Yeryüzünde ne varsa hepsini sizin için yaratan O’dur.
@@ -17552,7 +17552,7 @@ Kaynak: Diyanet İşleri Başkanlığı ilmihali ve Din İşleri Yüksek Kurulu 
 - Soru: Mâide 96’ya göre neyin avı helal kılınmıştır?
 - Seçenekler: Denizin | Hiçbir şeyin | Sadece yırtıcıların | Sadece kuşların
 - Doğru cevap: Denizin
-- Açıklama: Mâide 5:96: Deniz avı ve onun yiyeceği size helal kılındı.
+- Açıklama: Mâide 5:96: Deniz avı ve onun yiyeceği size helal kılındı. Hanefî mezhebine göre deniz hayvanlarından yalnız balık türleri yenir.
 
 **DEEN-U28-S02-X007** · Yiyecek ve İçecekler · true_false
 - Soru: Doğru mu, yanlış mı? Akıtılmış kanı yemek veya içmek haramdır.
@@ -17628,7 +17628,7 @@ Kaynak: Diyanet İşleri Başkanlığı ilmihali ve Din İşleri Yüksek Kurulu 
 - Soru: Hadise göre rüşvet veren ve alan hakkında ne bildirilmiştir?
 - Seçenekler: Sevap kazandıkları | Cömert sayıldıkları | Allah’ın lanetine uğradıkları | Hiçbir sorumlulukları olmadığı
 - Doğru cevap: Allah’ın lanetine uğradıkları
-- Açıklama: “Rüşvet veren de alan da lanetlenmiştir.” (Ebû Dâvûd, Tirmizî)
+- Açıklama: “Allah’ın laneti rüşvet verenin ve alanın üzerinedir.” (İbn Mâce)
 
 **DEEN-U28-S03-X006** · Helal Kazanç · multiple_choice
 - Soru: Hadise göre doğru ve güvenilir tüccar kıyamet günü kimlerle beraberdir?
@@ -17831,7 +17831,7 @@ Kaynak: Diyanet İşleri Başkanlığı ilmihali ve Din İşleri Yüksek Kurulu 
 - Açıklama: Hz. Peygamber aşırılığı yasakladı; “Ben de oruç tutar, açarım; uyur, kalkarım” buyurdu (Buhârî).
 
 **DEEN-U28-S05-X010** · Zaman ve Ölçülülük · missing_item
-- Soru: Eksik kavramı seç: Asr suresine göre iman edip salih amel işleyenler dışında insan ___.
+- Soru: Eksik kavramı seç: Asr suresine göre iman edip salih amel işleyen, birbirine hakkı ve sabrı tavsiye edenler dışında insan ___.
 - Seçenekler: kazançtadır | zengindir | ziyandadır | güvendedir
 - Doğru cevap: ziyandadır
 - Açıklama: Asr 103:2–3.
@@ -17843,7 +17843,7 @@ Kaynak: Diyanet İşleri Başkanlığı ilmihali ve Din İşleri Yüksek Kurulu 
 - Açıklama: Buhârî’de geçen hadis.
 
 **DEEN-U28-S05-X012** · Zaman ve Ölçülülük · progressive_recall
-- Soru: İpucu olmadan tamamla: Zamana yemin ederek başlayan sure ___ suresidir.
+- Soru: İpucu olmadan tamamla: Zamana yemin ederek başlayan ve insanın ziyanda olduğunu bildiren üç âyetlik sure ___ suresidir.
 - Doğru cevap: Asr
 - Açıklama: Asr 103:1.
 
@@ -18160,7 +18160,7 @@ Kaynak: Diyanet İşleri Başkanlığı ilmihali ve Din İşleri Yüksek Kurulu 
 
 **DEEN-U28-S04-X019** · Günlük Hayat Adabı · multiple_choice
 - Soru: Hz. Peygamber uykudan uyanınca ne diyerek Allah’a hamd ederdi?
-- Seçenekler: “Keşke hiç uyanmasaydım.” | “Bugün çok yorgunum.” | “Bizi öldürdükten sonra dirilten Allah’a hamdolsun; dönüş O’nadır.” | “Önce telefonuma bakayım.”
+- Seçenekler: “Bugün hiç kalkmak istemiyorum.” | “Bugün çok yorgunum.” | “Bizi öldürdükten sonra dirilten Allah’a hamdolsun; dönüş O’nadır.” | “Önce telefonuma bakayım.”
 - Doğru cevap: “Bizi öldürdükten sonra dirilten Allah’a hamdolsun; dönüş O’nadır.”
 - Açıklama: Hz. Peygamber uyanınca “Elhamdülillâhillezî ahyânâ ba‘de mâ emâtenâ ve ileyhi’n-nüşûr” derdi. (Buhârî)
 
@@ -18398,7 +18398,7 @@ Kaynak: Diyanet İşleri Başkanlığı ilmihali ve Din İşleri Yüksek Kurulu 
 
 **DEEN-U29-S01-X014** · Dua Nedir? · error_spotting
 - Soru: “İstediğim şey hemen olmadıysa duam boşa gitmiştir.” ifadesindeki hata hangi seçenekle düzeltilir?
-- Seçenekler: Dua hiç kabul olmaz | Dua boşa gitmez; ya verilir, ya ahirete saklanır ya da bir kötülük uzaklaştırılır | Dua sadece zenginlerin kabul olur | Dua sadece hemen kabul olur
+- Seçenekler: Dua hiç kabul olmaz | Dua boşa gitmez; ya verilir, ya ahirete saklanır ya da bir kötülük uzaklaştırılır | Sadece zenginlerin duası kabul olur | Dua sadece hemen kabul olur
 - Doğru cevap: Dua boşa gitmez; ya verilir, ya ahirete saklanır ya da bir kötülük uzaklaştırılır
 - Açıklama: Ahmed b. Hanbel’de geçen hadis.
 
@@ -18863,7 +18863,7 @@ Kaynak: Diyanet İşleri Başkanlığı ilmihali ve Din İşleri Yüksek Kurulu 
 - Açıklama: Âl-i İmrân 3:191.
 
 **DEEN-U29-S07-X007** · Ünite Challenge · progressive_recall
-- Soru: İpucu olmadan tamamla: Güzel bir şey görünce “___” denir.
+- Soru: İpucu olmadan tamamla: Güzel bir şey görünce, Kehf suresinde geçen ve “Allah’ın dilediği olur” anlamına gelen “___” sözü söylenir.
 - Doğru cevap: Mâşâallah
 - Açıklama: Kehf 18:39.
 
@@ -18897,7 +18897,7 @@ Kaynak: Diyanet İşleri Başkanlığı ilmihali ve Din İşleri Yüksek Kurulu 
 - Soru: Kardeşin seni kızdırdı ve ona beddua etmek istiyorsun. Ne yaparsın?
 - Seçenekler: Herkese onu kötülerim | Ağır bir beddua ederim | Ona da beddua etmesini söylerim | Sakinleşip onun ve kendim için hayır duası ederim
 - Doğru cevap: Sakinleşip onun ve kendim için hayır duası ederim
-- Açıklama: Hz. Peygamber kişinin yakınlarına beddua etmesini yasakladı (Müslim).
+- Açıklama: Hz. Peygamber kişinin kendisine, çocuklarına ve malına beddua etmesini yasakladı (Müslim). Kardeşimize de beddua değil, hayır dua ederiz.
 
 **DEEN-U29-S07-X014** · Ünite Challenge · true_false
 - Soru: Doğru mu, yanlış mı? Gecenin son üçte biri duanın kabulü umulan vakitlerdendir.
@@ -19052,7 +19052,7 @@ Kaynak: Diyanet İşleri Başkanlığı ilmihali ve Din İşleri Yüksek Kurulu 
 - Soru: “Rabbim! Beni yalnız bırakma, sen vârislerin en hayırlısısın” diye dua eden peygamber kimdir?
 - Seçenekler: Hz. Sâlih | Hz. Zekeriyyâ | Hz. Nuh | Hz. Musa
 - Doğru cevap: Hz. Zekeriyyâ
-- Açıklama: Allah duasını kabul etmiş ve ona Hz. Yahyâ’yı vermiştir. (Kur’an 21:89)
+- Açıklama: Allah duasını kabul etmiş ve ona Hz. Yahyâ’yı vermiştir. (Kur’an 21:89-90)
 
 **DEEN-U29-S02-X024** · Kur’an’dan Dualar · multiple_choice
 - Soru: Mağaraya sığınan gençler (Ashâb-ı Kehf) Allah’tan ne istemiştir?
@@ -19130,7 +19130,7 @@ Kaynak: Diyanet İşleri Başkanlığı ilmihali ve Din İşleri Yüksek Kurulu 
 - Soru: Yemeğe başlarken besmeleyi unutan kişi hatırlayınca ne der?
 - Seçenekler: “Sübhâne Rabbiye’l-azîm” | “Es-selâmü aleyküm” | “Lebbeyk Allâhümme lebbeyk” | “Bismillâhi evvelehû ve âhirahû”
 - Doğru cevap: “Bismillâhi evvelehû ve âhirahû”
-- Açıklama: Bu söz “Başında da sonunda da Allah’ın adıyla” demektir. (Tirmizî)
+- Açıklama: Bu söz “Başında da sonunda da Allah’ın adıyla” demektir. (Ebû Dâvûd; benzer lafızla Tirmizî)
 
 **DEEN-U29-S05-X017** · Duanın Adabı · multiple_choice
 - Soru: Hadise göre uzun yolculukta ellerini açıp dua eden kişinin duasına ne engel olmuştur?
@@ -19160,7 +19160,7 @@ Kaynak: Diyanet İşleri Başkanlığı ilmihali ve Din İşleri Yüksek Kurulu 
 - Soru: Hızlı tekrar: “Rabbim, beni yalnız bırakma” diye dua eden peygamber kimdir?
 - Seçenekler: Hz. Zekeriyyâ | Hz. İsa | Hz. İbrahim | Hz. Dâvûd
 - Doğru cevap: Hz. Zekeriyyâ
-- Açıklama: Allah ona Hz. Yahyâ’yı müjdelemiştir. (Kur’an 21:89)
+- Açıklama: Allah duasını kabul edip ona Hz. Yahyâ’yı vermiştir. (Kur’an 21:89-90)
 
 **DEEN-U29-S06-X015** · Akıllı Tekrar · true_false
 - Soru: Doğru mu, yanlış mı? Mescide girerken “Allah’ım, bana rahmet kapılarını aç” diye dua edilir.
@@ -19302,7 +19302,7 @@ Kaynak: Diyanet İşleri Başkanlığı ilmihali ve Din İşleri Yüksek Kurulu 
 - Soru: “El-Gaffâr” ne demektir?
 - Seçenekler: Günahları çokça bağışlayan | Çok güçlü olan | Çok yüksek olan | Çok zengin olan
 - Doğru cevap: Günahları çokça bağışlayan
-- Açıklama: Zümer 39:53: Allah bütün günahları bağışlar; O Gafûr’dur, Rahîm’dir.
+- Açıklama: Tâhâ 20:82’de Allah, tövbe edip iman eden ve iyi işler yapan kimseyi çokça bağışladığını bildirir.
 
 **DEEN-U30-S02-X004** · Merhamet ve Bağış · multiple_choice
 - Soru: Tövbeleri çokça kabul eden anlamındaki isim hangisidir?
@@ -19702,11 +19702,11 @@ Kaynak: Diyanet İşleri Başkanlığı ilmihali ve Din İşleri Yüksek Kurulu 
 - Soru: ““El-Gaffâr” hiç bağışlamayan demektir.” ifadesindeki hata hangi seçenekle düzeltilir?
 - Seçenekler: El-Gaffâr rızık veren demektir | “El-Gaffâr” günahları çokça bağışlayan demektir | El-Gaffâr şekil veren demektir | El-Gaffâr çok güçlü demektir
 - Doğru cevap: “El-Gaffâr” günahları çokça bağışlayan demektir
-- Açıklama: Zümer 39:53.
+- Açıklama: El-Gaffâr ismi, Allah’ın tövbe edenleri çokça bağışladığını bildirir. (Tâhâ 20:82)
 
 **DEEN-U30-S06-X012** · Akıllı Tekrar · error_spotting
 - Soru: ““Er-Rahmân” ismi insanlara tek başına ad olarak verilir.” ifadesindeki hata hangi seçenekle düzeltilir?
-- Seçenekler: “Er-Rahmân” yalnızca Allah’ın ismidir; insanlara “Abdurrahman” denir | Er-Rahmân bir peygamber adıdır | Er-Rahmân bir sure adıdır | Er-Rahmân bir melek adıdır
+- Seçenekler: “Er-Rahmân” yalnızca Allah’ın ismidir; insanlara “Abdurrahman” denir | Er-Rahmân bir peygamber adıdır | Er-Rahmân bir şehir adıdır | Er-Rahmân bir melek adıdır
 - Doğru cevap: “Er-Rahmân” yalnızca Allah’ın ismidir; insanlara “Abdurrahman” denir
 - Açıklama: İsrâ 17:110: İster Allah deyin, ister Rahmân deyin.
 
@@ -19723,7 +19723,7 @@ Kaynak: Diyanet İşleri Başkanlığı ilmihali ve Din İşleri Yüksek Kurulu 
 - Açıklama: Zümer 39:53: Allah’ın rahmetinden ümit kesmeyin.
 
 **DEEN-U30-S07-X003** · Ünite Challenge · multiple_choice
-- Soru: Âyetü’l-kürsî hangi suredir?
+- Soru: Âyetü’l-kürsî hangi surededir?
 - Seçenekler: Âl-i İmrân | Bakara | Nisâ | Mâide
 - Doğru cevap: Bakara
 - Açıklama: Bakara 2:255.
@@ -20001,7 +20001,7 @@ Kaynak: Diyanet İşleri Başkanlığı ilmihali ve Din İşleri Yüksek Kurulu 
 
 **DEEN-U30-S04-X034** · İlim ve Kudret · multiple_choice
 - Soru: Allah’ın hangi ismi “azamet sahibi, pek ulu olan” anlamına gelir?
-- Seçenekler: El-Berr | Zü’l-celâli ve’l-ikrâm | El-Azîm | El-Hâdî
+- Seçenekler: El-Berr | El-Mucîb | El-Azîm | El-Hâdî
 - Doğru cevap: El-Azîm
 - Açıklama: “El-Azîm” ismi “azamet sahibi, pek ulu olan” anlamına gelir. (Kur’an 2:255)
 
@@ -20079,6 +20079,6 @@ Kaynak: Diyanet İşleri Başkanlığı ilmihali ve Din İşleri Yüksek Kurulu 
 - Açıklama: “En-Nûr” ismi “gökleri ve yeri aydınlatan” anlamına gelir. (Kur’an 24:35)
 
 **DEEN-U30-S07-X018** · Ünite Challenge · progressive_recall
-- Soru: İpucu olmadan tamamla: “tek olan, ortağı bulunmayan” anlamındaki isim ___ ismidir.
+- Soru: İpucu olmadan tamamla: Ra’d 13:16’da “Kahhâr” ismiyle birlikte geçen, “tek olan, ortağı bulunmayan” anlamındaki isim ___ ismidir.
 - Doğru cevap: El-Vâhid
 - Açıklama: “El-Vâhid” ismi “tek olan, ortağı bulunmayan” anlamına gelir. (Kur’an 13:16)

@@ -69,7 +69,7 @@
  function decorateStreak(){
   const a=current(),body=document.getElementById('v5SheetBody');if(!a||!body||document.getElementById('v994StreakCompanion'))return false;
   const streak=Number(state?.streakMeta?.currentStreak??state?.streak??0)||0;
-  body.insertAdjacentHTML('afterbegin','<div class="v994-streak-companion" id="v994StreakCompanion"><span class="animal" aria-hidden="true">'+a.emoji+'</span><div><b>'+esc(a.name)+' seninle · '+streak+' günlük seri</b><small>'+esc(a.trait)+' · Bugün de küçük bir adım yeter.</small></div></div>');
+  body.insertAdjacentHTML('afterbegin','<div class="v994-streak-companion" id="v994StreakCompanion"><span class="animal" aria-hidden="true">'+a.emoji+'</span><div><b>'+esc(window.DEEN_SOCIAL?.petName?.()||a.name)+' · '+esc(deenL("Seri: {n} gün","Streak: {n} days","Serie: {n} Tage","Série : {n} jours","السلسلة: {n} يوم").replace('{n}',streak))+'</b><small>'+esc(deenL("Bugün de küçük bir adım yeter.","A small step is enough today.","Heute genügt ein kleiner Schritt.","Un petit pas suffit aujourd’hui.","خطوة صغيرة تكفي اليوم."))+'</small></div></div>');
   return true;
  }
  function reaction(){

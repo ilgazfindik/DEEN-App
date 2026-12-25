@@ -370,7 +370,7 @@
     "DEEN-U11-S01-011": {
       "source": {
         "question_tr": "Boşluğu tamamla: Belirli ibadetlerin uygulamasında Kur'an ve ___ temel kaynaktır.",
-        "explanation_tr": "İbadetlerin genel hükümleri vahiyde uygulama ayrıntıları Hz. Peygamber'in sünnetinde açıklanır.",
+        "explanation_tr": "İbadetlerin genel hükümleri Kur'an'da bildirilir; uygulama ayrıntıları ise Hz. Peygamber'in sünnetinde açıklanır.",
         "activity_type": "fill_blank",
         "options_tr": [
           "gelenek",
@@ -385,7 +385,7 @@
       },
       "display": {
         "question_tr": "Complete the sentence: The Quran and ___ are the main sources for practising prescribed acts of worship.",
-        "explanation_tr": "The general rulings of worship are explained in revelation, and details of practice in the Prophet's Sunnah.",
+        "explanation_tr": "The general rulings of worship are stated in the Quran, and details of practice are explained in the Prophet's Sunnah.",
         "activity_type": "fill_blank",
         "options_tr": [
           "custom",
@@ -912,7 +912,7 @@
     },
     "DEEN-U11-S02-012": {
       "source": {
-        "question_tr": "Niyet hakkında yapılan yanlış genellemeyi hangi ifade düzeltir?",
+        "question_tr": "“Niyetin ibadette hiçbir önemi yoktur.” ifadesi yanlıştır. Niyet ibadette ne yapar?",
         "explanation_tr": "Niyet kulluk davranışının bilinç ve yöneliş boyutunu güçlendirir.",
         "activity_type": "error_spotting",
         "options_tr": [
@@ -927,7 +927,7 @@
         "correct_order": null
       },
       "display": {
-        "question_tr": "Which statement corrects the mistaken generalisation about intention?",
+        "question_tr": "The statement “Intention has no importance in worship” is wrong. What does intention do in worship?",
         "explanation_tr": "Intention strengthens the awareness and orientation involved in acts of devotion.",
         "activity_type": "error_spotting",
         "options_tr": [
@@ -987,7 +987,7 @@
     "DEEN-U11-S02-014": {
       "source": {
         "question_tr": "Boşluğu tamamla: İbadette belirlenmiş şekil ile niyet ve ___ birlikte önem taşır.",
-        "explanation_tr": "Diyanet tefsiri ibadette şeklin vazgeçilmez niyet ve ihlasın ise öz ve ruh olduğunu belirtir.",
+        "explanation_tr": "Diyanet tefsirine göre ibadette şekil vazgeçilmezdir; niyet ve ihlas ise ibadetin özü ve ruhudur.",
         "activity_type": "fill_blank",
         "options_tr": [
           "gösteriş",
@@ -1131,7 +1131,7 @@
           },
           {
             "left": "Sincerity",
-            "right": "Turning to Allah sincerely"
+            "right": "Turning to Allah with a pure heart"
           }
         ],
         "items": null,
@@ -1500,7 +1500,7 @@
     },
     "DEEN-U11-S03-010": {
       "source": {
-        "question_tr": "Eşleştirme: boşluğu tamamla: Dua kulun Allah'a ___ ifade eder.",
+        "question_tr": "Boşluğu tamamla: Dua kulun Allah'a ___ ifade eder.",
         "explanation_tr": "Dua kulun Allah'a yönelişinin temel ifadelerinden biridir.",
         "activity_type": "fill_blank",
         "options_tr": [
@@ -1515,7 +1515,7 @@
         "correct_order": null
       },
       "display": {
-        "question_tr": "Matching: Complete the sentence: Supplication expresses the servant's ___ to Allah.",
+        "question_tr": "Complete the sentence: Supplication expresses the servant's ___ to Allah.",
         "explanation_tr": "Supplication is a main expression of a servant turning to Allah.",
         "activity_type": "fill_blank",
         "options_tr": [
@@ -1834,7 +1834,7 @@
     "DEEN-U11-S04-005": {
       "source": {
         "question_tr": "Ortak temele göre ibadetlerin nasıl yapılacağı hangi yolla öğrenilir?",
-        "explanation_tr": "İbadetlerin genel hükümleri vahiyde uygulama ayrıntıları Hz. Peygamber'in sünnetinde açıklanır.",
+        "explanation_tr": "İbadetlerin genel hükümleri Kur'an'da bildirilir; uygulama ayrıntıları ise Hz. Peygamber'in sünnetinde açıklanır.",
         "activity_type": "scenario",
         "options_tr": [
           "Kişinin istediği gibi yeni biçimler üretmesiyle",
@@ -1849,7 +1849,7 @@
       },
       "display": {
         "question_tr": "According to the shared foundation, how is the way to perform acts of worship learned?",
-        "explanation_tr": "The general rulings of worship are explained in revelation, and details of practice in the Prophet's Sunnah.",
+        "explanation_tr": "The general rulings of worship are stated in the Quran, and details of practice are explained in the Prophet's Sunnah.",
         "activity_type": "scenario",
         "options_tr": [
           "By inventing new forms however one wishes",
@@ -2018,8 +2018,8 @@
     },
     "DEEN-U11-S04-010": {
       "source": {
-        "question_tr": "İbadetin kaynağı hakkında yapılan yanlış genellemeyi hangi ifade düzeltir?",
-        "explanation_tr": "İbadetlerin genel hükümleri vahiyde uygulama ayrıntıları Hz. Peygamber'in sünnetinde açıklanır.",
+        "question_tr": "“İbadetlerin nasıl yapılacağını herkes kendisi belirler.” ifadesi yanlıştır. İbadetlerin nasıl yapılacağı hangi yolla öğrenilir?",
+        "explanation_tr": "İbadetlerin genel hükümleri Kur'an'da bildirilir; uygulama ayrıntıları ise Hz. Peygamber'in sünnetinde açıklanır.",
         "activity_type": "error_spotting",
         "options_tr": [
           "Kişinin istediği gibi yeni biçimler üretmesiyle",
@@ -2033,8 +2033,8 @@
         "correct_order": null
       },
       "display": {
-        "question_tr": "Which statement corrects the mistaken generalisation about the source of worship?",
-        "explanation_tr": "The general rulings of worship are explained in revelation, and details of practice in the Prophet's Sunnah.",
+        "question_tr": "The statement “Everyone decides for themselves how acts of worship are performed” is wrong. How is the way to perform acts of worship learned?",
+        "explanation_tr": "The general rulings of worship are stated in the Quran, and details of practice are explained in the Prophet's Sunnah.",
         "activity_type": "error_spotting",
         "options_tr": [
           "By inventing new forms however one wishes",
@@ -2204,7 +2204,7 @@
     "DEEN-U11-S04-015": {
       "source": {
         "question_tr": "Doğru mu, yanlış mı? Belirli şekli olan ibadetler tamamen kişisel tercihle yeniden tasarlanabilir.",
-        "explanation_tr": "İbadetlerin genel hükümleri vahiyde uygulama ayrıntıları Hz. Peygamber'in sünnetinde açıklanır.",
+        "explanation_tr": "İbadetlerin genel hükümleri Kur'an'da bildirilir; uygulama ayrıntıları ise Hz. Peygamber'in sünnetinde açıklanır.",
         "activity_type": "true_false",
         "options_tr": [
           "Doğru",
@@ -2217,7 +2217,7 @@
       },
       "display": {
         "question_tr": "True or false? Acts of worship with prescribed forms can be redesigned entirely according to personal preference.",
-        "explanation_tr": "The general rulings of worship are explained in revelation, and details of practice in the Prophet's Sunnah.",
+        "explanation_tr": "The general rulings of worship are stated in the Quran, and details of practice are explained in the Prophet's Sunnah.",
         "activity_type": "true_false",
         "options_tr": [
           "True",
@@ -2269,7 +2269,7 @@
     },
     "DEEN-U11-S05-001": {
       "source": {
-        "question_tr": "İpucu olmadan tamamla: Oruç yalnız açlık değil kulluk ve ___ bilinciyle ilişkilidir.",
+        "question_tr": "İpucu olmadan tamamla: Bakara 2:183’e göre oruç, müminlerin ___ sahibi olması için farz kılınmıştır.",
         "explanation_tr": "Oruç kulluk bilinci yanında takva sabır ve sorumluluk eğitimiyle ilişkilendirilir.",
         "activity_type": "progressive_recall",
         "options_tr": null,
@@ -2279,11 +2279,11 @@
         "correct_order": null
       },
       "display": {
-        "question_tr": "Complete without a hint: Fasting is connected not only with hunger but also with awareness of devotion and ___.",
-        "explanation_tr": "Fasting is linked to learning mindfulness of Allah, patience and responsibility alongside awareness of devotion.",
+        "question_tr": "Complete without a hint: According to Al-Baqarah 2:183, fasting was made obligatory so that believers may attain ___.",
+        "explanation_tr": "Fasting is linked to learning taqwa (mindfulness of Allah), patience and responsibility alongside awareness of devotion.",
         "activity_type": "progressive_recall",
         "options_tr": null,
-        "correct_answer": "mindfulness of Allah",
+        "correct_answer": "taqwa (mindfulness of Allah)",
         "pairs": null,
         "items": null,
         "correct_order": null,
@@ -2296,7 +2296,7 @@
     },
     "DEEN-U11-S05-002": {
       "source": {
-        "question_tr": "İpucu olmadan tamamla: İbadet bilinci güzel ___ desteklemelidir.",
+        "question_tr": "İpucu olmadan tamamla: İbadet bilinci, kişinin huy ve davranışlarını, yani güzel ___ desteklemelidir.",
         "explanation_tr": "Diyanet kaynakları ibadetin bireysel ve ahlaki eğitici işlevine dikkat çeker.",
         "activity_type": "progressive_recall",
         "options_tr": null,
@@ -2306,7 +2306,7 @@
         "correct_order": null
       },
       "display": {
-        "question_tr": "Complete without a hint: Awareness of worship should support ___.",
+        "question_tr": "Complete without a hint: Awareness of worship should support a person's manners and behaviour, that is, their ___.",
         "explanation_tr": "Diyanet's sources draw attention to worship's role in personal and moral education.",
         "activity_type": "progressive_recall",
         "options_tr": null,
@@ -2377,7 +2377,7 @@
     },
     "DEEN-U11-S05-005": {
       "source": {
-        "question_tr": "İpucu olmadan tamamla: İbadet bilgisi ___ kaynaklardan öğrenilmelidir.",
+        "question_tr": "İpucu olmadan tamamla: İbadet bilgisi, güvenebileceğimiz, yani ___ kaynaklardan öğrenilmelidir.",
         "explanation_tr": "İbadet bilgisi güvenilir kaynaklarla öğrenilmeli ve farklılıklar doğru bağlamda ele alınmalıdır.",
         "activity_type": "progressive_recall",
         "options_tr": null,
@@ -2387,7 +2387,7 @@
         "correct_order": null
       },
       "display": {
-        "question_tr": "Complete without a hint: Knowledge of worship should be learned from ___ sources.",
+        "question_tr": "Complete without a hint: Knowledge of worship should be learned from sources we can trust, that is, from ___ sources.",
         "explanation_tr": "Knowledge of worship should be learned through reliable sources, and differences should be considered in their proper context.",
         "activity_type": "progressive_recall",
         "options_tr": null,
@@ -2420,15 +2420,15 @@
       },
       "display": {
         "question_tr": "Which principle about fasting is correct?",
-        "explanation_tr": "Fasting is linked to learning mindfulness of Allah, patience and responsibility alongside awareness of devotion.",
+        "explanation_tr": "Fasting is linked to learning taqwa (mindfulness of Allah), patience and responsibility alongside awareness of devotion.",
         "activity_type": "scenario",
         "options_tr": [
           "Only going hungry",
           "Only social visibility",
-          "Devotion, mindfulness of Allah, patience and responsibility",
+          "Devotion, taqwa (mindfulness of Allah), patience and responsibility",
           "Stopping everyday life completely"
         ],
-        "correct_answer": "Devotion, mindfulness of Allah, patience and responsibility",
+        "correct_answer": "Devotion, taqwa (mindfulness of Allah), patience and responsibility",
         "pairs": null,
         "items": null,
         "correct_order": null,
@@ -2499,10 +2499,10 @@
         "options_tr": [
           "Seeking people's approval",
           "Prioritising showing off",
-          "Turning to Allah sincerely",
+          "Turning to Allah with a pure heart",
           "Focusing only on outward appearance"
         ],
-        "correct_answer": "Turning to Allah sincerely",
+        "correct_answer": "Turning to Allah with a pure heart",
         "pairs": null,
         "items": null,
         "correct_order": null,
@@ -2605,15 +2605,15 @@
       },
       "display": {
         "question_tr": "Which option corrects the main mistake in 'Fasting is only about going hungry'?",
-        "explanation_tr": "Fasting is linked to learning mindfulness of Allah, patience and responsibility alongside awareness of devotion.",
+        "explanation_tr": "Fasting is linked to learning taqwa (mindfulness of Allah), patience and responsibility alongside awareness of devotion.",
         "activity_type": "error_spotting",
         "options_tr": [
           "Only going hungry",
           "Only social visibility",
-          "Devotion, mindfulness of Allah, patience and responsibility",
+          "Devotion, taqwa (mindfulness of Allah), patience and responsibility",
           "Stopping everyday life completely"
         ],
-        "correct_answer": "Devotion, mindfulness of Allah, patience and responsibility",
+        "correct_answer": "Devotion, taqwa (mindfulness of Allah), patience and responsibility",
         "pairs": null,
         "items": null,
         "correct_order": null,
@@ -2790,15 +2790,15 @@
       },
       "display": {
         "question_tr": "Which statement about fasting is correct? Choose the most comprehensive correct statement.",
-        "explanation_tr": "Fasting is linked to learning mindfulness of Allah, patience and responsibility alongside awareness of devotion.",
+        "explanation_tr": "Fasting is linked to learning taqwa (mindfulness of Allah), patience and responsibility alongside awareness of devotion.",
         "activity_type": "multiple_choice",
         "options_tr": [
           "Only going hungry",
           "Only social visibility",
-          "Devotion, mindfulness of Allah, patience and responsibility",
+          "Devotion, taqwa (mindfulness of Allah), patience and responsibility",
           "Stopping everyday life completely"
         ],
-        "correct_answer": "Devotion, mindfulness of Allah, patience and responsibility",
+        "correct_answer": "Devotion, taqwa (mindfulness of Allah), patience and responsibility",
         "pairs": null,
         "items": null,
         "correct_order": null,
@@ -2849,7 +2849,7 @@
     "DEEN-U11-S06-002": {
       "source": {
         "question_tr": "Hızlı tekrar: İbadette şekil ile anlam arasındaki en dengeli ifade hangisidir?",
-        "explanation_tr": "Diyanet tefsiri ibadette şeklin vazgeçilmez niyet ve ihlasın ise öz ve ruh olduğunu belirtir.",
+        "explanation_tr": "Diyanet tefsirine göre ibadette şekil vazgeçilmezdir; niyet ve ihlas ise ibadetin özü ve ruhudur.",
         "activity_type": "speed_review",
         "options_tr": [
           "Sadece şekil önemlidir niyet gereksizdir",
@@ -3034,7 +3034,7 @@
     "DEEN-U11-S06-007": {
       "source": {
         "question_tr": "Doğru mu, yanlış mı? İbadette belirlenmiş şekil ile niyet arasında hiçbir bağ yoktur.",
-        "explanation_tr": "Diyanet tefsiri ibadette şeklin vazgeçilmez niyet ve ihlasın ise öz ve ruh olduğunu belirtir.",
+        "explanation_tr": "Diyanet tefsirine göre ibadette şekil vazgeçilmezdir; niyet ve ihlas ise ibadetin özü ve ruhudur.",
         "activity_type": "true_false",
         "options_tr": [
           "Doğru",
@@ -3295,7 +3295,7 @@
     },
     "DEEN-U11-S07-001": {
       "source": {
-        "question_tr": "Challenge: temizlik neden ibadet bölümünde önemlidir?",
+        "question_tr": "Temizlik ibadetler açısından neden önemlidir?",
         "explanation_tr": "Temizlik özellikle namaz gibi ibadetlerin hazırlığıyla bağlantılıdır.",
         "activity_type": "multiple_choice",
         "options_tr": [
@@ -3310,7 +3310,7 @@
         "correct_order": null
       },
       "display": {
-        "question_tr": "Challenge: Why is cleanliness important in the unit on worship?",
+        "question_tr": "Why is cleanliness important for acts of worship?",
         "explanation_tr": "Cleanliness is connected especially with preparation for acts of worship such as prayer.",
         "activity_type": "multiple_choice",
         "options_tr": [
@@ -3333,7 +3333,7 @@
     "DEEN-U11-S07-002": {
       "source": {
         "question_tr": "Şekil ve ruh konusunda doğru ifade hangisidir?",
-        "explanation_tr": "Diyanet tefsiri ibadette şeklin vazgeçilmez niyet ve ihlasın ise öz ve ruh olduğunu belirtir.",
+        "explanation_tr": "Diyanet tefsirine göre ibadette şekil vazgeçilmezdir; niyet ve ihlas ise ibadetin özü ve ruhudur.",
         "activity_type": "multiple_choice",
         "options_tr": [
           "Sadece şekil önemlidir niyet gereksizdir",
@@ -3406,7 +3406,7 @@
     },
     "DEEN-U11-S07-004": {
       "source": {
-        "question_tr": "Challenge: Düzenli ibadet neyi destekleyebilir?",
+        "question_tr": "Düzenli ibadet neyi destekleyebilir?",
         "explanation_tr": "İbadetlerin eğitici yönleri sorumluluk ve düzen bilincini destekleyebilir.",
         "activity_type": "multiple_choice",
         "options_tr": [
@@ -3421,7 +3421,7 @@
         "correct_order": null
       },
       "display": {
-        "question_tr": "Challenge: What can regular worship support?",
+        "question_tr": "What can regular worship support?",
         "explanation_tr": "The educational aspects of worship can support awareness of responsibility and order.",
         "activity_type": "multiple_choice",
         "options_tr": [
@@ -3518,7 +3518,7 @@
     "DEEN-U11-S07-007": {
       "source": {
         "question_tr": "Bir arkadaşın şekil ve ruh hakkında doğru bilgiyi soruyor. Hangisini söylersin?",
-        "explanation_tr": "Diyanet tefsiri ibadette şeklin vazgeçilmez niyet ve ihlasın ise öz ve ruh olduğunu belirtir.",
+        "explanation_tr": "Diyanet tefsirine göre ibadette şekil vazgeçilmezdir; niyet ve ihlas ise ibadetin özü ve ruhudur.",
         "activity_type": "scenario",
         "options_tr": [
           "Sadece şekil önemlidir niyet gereksizdir",
@@ -3628,21 +3628,21 @@
     },
     "DEEN-U11-S07-010": {
       "source": {
-        "question_tr": "İpucu olmadan tamamla: Niyet ibadete bilinçli bir ___ kazandırır.",
+        "question_tr": "İpucu olmadan tamamla: Bir ibadeti Allah rızası için yapmaya kalpten karar vermeye ___ denir.",
         "explanation_tr": "Niyet kulluk davranışının bilinç ve yöneliş boyutunu güçlendirir.",
         "activity_type": "progressive_recall",
         "options_tr": null,
-        "correct_answer": "yöneliş",
+        "correct_answer": "niyet",
         "pairs": null,
         "items": null,
         "correct_order": null
       },
       "display": {
-        "question_tr": "Complete without a hint: Intention gives worship a conscious ___.",
+        "question_tr": "Complete without a hint: Deciding in the heart to perform an act of worship for Allah's sake is called ___.",
         "explanation_tr": "Intention strengthens the awareness and orientation involved in acts of devotion.",
         "activity_type": "progressive_recall",
         "options_tr": null,
-        "correct_answer": "orientation",
+        "correct_answer": "intention",
         "pairs": null,
         "items": null,
         "correct_order": null,
@@ -3655,7 +3655,7 @@
     },
     "DEEN-U11-S07-011": {
       "source": {
-        "question_tr": "İpucu olmadan tamamla: Temizlik bazı ibadetlere ___ niteliği taşır.",
+        "question_tr": "İpucu olmadan tamamla: Namazdan önce abdest almak ve temizlenmek, namaza ___ yapmaktır.",
         "explanation_tr": "Temizlik özellikle namaz gibi ibadetlerin hazırlığıyla bağlantılıdır.",
         "activity_type": "progressive_recall",
         "options_tr": null,
@@ -3665,7 +3665,7 @@
         "correct_order": null
       },
       "display": {
-        "question_tr": "Complete without a hint: Cleanliness serves as ___ for some acts of worship.",
+        "question_tr": "Complete without a hint: Performing ablution and cleaning oneself before prayer is ___ for prayer.",
         "explanation_tr": "Cleanliness is connected especially with preparation for acts of worship such as prayer.",
         "activity_type": "progressive_recall",
         "options_tr": null,
@@ -3710,7 +3710,7 @@
       },
       "display": {
         "question_tr": "Match these concepts with their correct descriptions: Sincerity, Fasting, Supplication, and Worship and good character.",
-        "explanation_tr": "Diyanet's commentary states that form is indispensable in worship, while intention and sincerity are its essence and spirit.",
+        "explanation_tr": "This matching links Sincerity, Fasting, Supplication, and Worship and good character with their basic meanings.",
         "activity_type": "matching",
         "options_tr": null,
         "correct_answer": null,

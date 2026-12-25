@@ -58,7 +58,7 @@ html body #lesson .question-frame.v9945-feedback-mode.ds-choice-frame :is(.v960-
 /* The sheet is compact on phones so the picked answer stays visible above it. It fits a 5-line
    explanation (84px cut most explanations mid-sentence); anything longer scrolls inside it. */
 @media(max-width:499px){html body #lesson #quizView .question-frame.ds-choice-frame>#feedback.show{gap:8px!important;padding:12px 16px calc(14px + env(safe-area-inset-bottom,0px))!important}
-html body #lesson .question-frame.ds-choice-frame #feedback.show #feedbackBox{max-height:min(140px,24vh)!important;overflow-y:auto!important;-webkit-overflow-scrolling:touch}
+html body #lesson .question-frame.ds-choice-frame #feedback.show #feedbackBox{max-height:min(230px,34vh)!important;overflow-y:auto!important;-webkit-overflow-scrolling:touch}
 html body #lesson .question-frame.ds-choice-frame #feedback.show #feedbackTitle{font-size:19px!important;margin:0 0 2px!important}
 html body #lesson .question-frame.ds-choice-frame #feedback.show #feedbackText{font-size:13px!important;line-height:1.35!important}
 html body #lesson .question-frame.ds-choice-frame #feedback.show #continueBtn{min-height:50px!important}}

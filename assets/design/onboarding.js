@@ -41,8 +41,9 @@
    for(const [i,pet] of ['lion','cat','owl','eagle','turtle'].entries()){const s=document.createElement('span');s.className='ds-ob-crew-pet ds-ob-crew-'+i;const im=new Image();im.alt='';im.decoding='async';im.src='assets/companions/'+pet+'/'+pet+'_avatar.png';s.append(im);crew.append(s)}
    copy.before(crew);
   }
-  // The first screen the learner sees says which school and sources the lessons follow.
-  if(copy&&step<=1){
+  // The welcome screen says which school and sources the lessons follow; the page that asks for a name asks for a name
+  // only (the same note stands in Settings › About and in the terms).
+  if(copy&&step===0){
    const notes=window.DEEN_MADHHAB_NOTE;let l='tr';try{l=window.DEEN_APP_LOCALE?.get?.()||localStorage.getItem('deen_app_language_v1')||'tr'}catch(_){}
    const text=notes&&(notes[l]||notes.tr);let n=root.querySelector('.ds-ob-madhhab');
    if(text&&!n){n=document.createElement('p');n.className='ds-ob-madhhab';copy.after(n)}

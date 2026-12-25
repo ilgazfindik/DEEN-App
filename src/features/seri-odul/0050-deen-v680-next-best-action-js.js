@@ -21,8 +21,8 @@
     if(due>0&&j.reviewAvailable)return{kind:'optional_review',source:'optional',title:'Bugünkü plan tamam.',detail:`İstersen ${Math.min(5,due)} soruluk kısa bir tekrar daha yapabilirsin.`,label:'İSTEĞE BAĞLI TEKRAR',action:"startSmartReview('quick')",reason:'Günlük hedef tamamlandı · ekstra oturum zorunlu değil',optional:true,gold:false};
     // The plan is done and no review waits: the button starts the next lesson for those who want to go on.
     const nl=j.nextLearning;
-    if(nl?.action)return{kind:'done',source:'optional',title:'Bugünlük tamam.',detail:'Öğrenme ve hatırlama hedefin tamamlandı. Devam etmek tamamen isteğe bağlı.',label:nl.kind==='final'?'FİNALE GİR':'SIRADAKİ MİNİ DERS',action:nl.action,reason:'Günlük hedef tamamlandı',optional:true,gold:false};
-    return{kind:'done',source:'optional',title:'Bugünlük tamam.',detail:'Öğrenme ve hatırlama hedefin tamamlandı. Devam etmek tamamen isteğe bağlı.',label:'ÖĞRENME YOLUNA DÖN',action:'DEEN_SHOW_PATH()',reason:'Günlük hedef tamamlandı',optional:true,gold:false};
+    if(nl?.action)return{kind:'done',source:'optional',title:'Bugünlük tamam.',detail:'Bugünkü hedefin tamam! İstersen devam edebilirsin.',label:nl.kind==='final'?'FİNALE GİR':'SIRADAKİ MİNİ DERS',action:nl.action,reason:'Günlük hedef tamamlandı',optional:true,gold:false};
+    return{kind:'done',source:'optional',title:'Bugünlük tamam.',detail:'Bugünkü hedefin tamam! İstersen devam edebilirsin.',label:'ÖĞRENME YOLUNA DÖN',action:'DEEN_SHOW_PATH()',reason:'Günlük hedef tamamlandı',optional:true,gold:false};
   }
   // Shows the path itself: on the home page "go to the path" would otherwise do nothing.
   window.DEEN_SHOW_PATH=()=>{navigate('learnScreen');setTimeout(()=>document.getElementById('v5Paths')?.scrollIntoView({block:'start',behavior:state.settings?.reducedMotion?'auto':'smooth'}),60)};

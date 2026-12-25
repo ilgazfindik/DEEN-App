@@ -88,7 +88,7 @@
     "DEEN-U12-S02-003": {
       "source": {
         "question_tr": "Gusül konusunda doğru ifade hangisidir?",
-        "explanation_tr": "Gusül büyük hükmî kirlilik hâllerinden çıkmak için bütün bedenin yıkanmasıyla yapılan temizliktir.",
+        "explanation_tr": "Gusül, büyük hükmî kirlilik hâllerinden çıkmak için ağız ve burun dâhil bütün bedenin yıkanmasıdır.",
         "activity_type": "multiple_choice",
         "options_tr": [
           "Sadece ellerin mesh edilmesi",
@@ -103,7 +103,7 @@
       },
       "display": {
         "question_tr": "Quelle affirmation concernant le ghusl est correcte ?",
-        "explanation_tr": "Le ghusl (bain rituel complet) est une purification qui consiste à laver tout le corps pour sortir d’un état d’impureté rituelle majeure.",
+        "explanation_tr": "Le ghusl (bain rituel complet) consiste à laver tout le corps, y compris la bouche et le nez, pour sortir d’un état d’impureté rituelle majeure.",
         "activity_type": "multiple_choice",
         "options_tr": [
           "Essuyer uniquement les mains",
@@ -261,7 +261,7 @@
     "DEEN-U12-S02-008": {
       "source": {
         "question_tr": "Bir arkadaşın gusül hakkında doğru bilgiyi soruyor. Hangisini söylersin?",
-        "explanation_tr": "Gusül büyük hükmî kirlilik hâllerinden çıkmak için bütün bedenin yıkanmasıyla yapılan temizliktir.",
+        "explanation_tr": "Gusül, büyük hükmî kirlilik hâllerinden çıkmak için ağız ve burun dâhil bütün bedenin yıkanmasıdır.",
         "activity_type": "scenario",
         "options_tr": [
           "Sadece ellerin mesh edilmesi",
@@ -276,7 +276,7 @@
       },
       "display": {
         "question_tr": "Un ami demande des précisions sur le ghusl. Que lui réponds-tu ?",
-        "explanation_tr": "Le ghusl (bain rituel complet) est une purification qui consiste à laver tout le corps pour sortir d’un état d’impureté rituelle majeure.",
+        "explanation_tr": "Le ghusl (bain rituel complet) consiste à laver tout le corps, y compris la bouche et le nez, pour sortir d’un état d’impureté rituelle majeure.",
         "activity_type": "scenario",
         "options_tr": [
           "Essuyer uniquement les mains",
@@ -408,7 +408,7 @@
     },
     "DEEN-U12-S02-012": {
       "source": {
-        "question_tr": "Abdestte kollar hakkında yapılan yanlış genellemeyi hangi ifade düzeltir?",
+        "question_tr": "“Abdestte kolları bileklere kadar yıkamak yeterlidir.” ifadesi yanlıştır. Kollar nasıl yıkanır?",
         "explanation_tr": "Ayette kolların dirseklerle birlikte yıkanması emredilir.",
         "activity_type": "error_spotting",
         "options_tr": [
@@ -423,7 +423,7 @@
         "correct_order": null
       },
       "display": {
-        "question_tr": "Quelle proposition corrige une idée erronée concernant les bras pendant les ablutions ?",
+        "question_tr": "L’affirmation « Pendant les ablutions, il suffit de laver les bras jusqu’aux poignets » est fausse. Comment lave-t-on les bras ?",
         "explanation_tr": "Le verset prescrit de laver les bras, coudes compris.",
         "activity_type": "error_spotting",
         "options_tr": [
@@ -446,13 +446,13 @@
     "DEEN-U12-S02-013": {
       "source": {
         "question_tr": "Boşluğu tamamla: Gusül bütün ___ yıkanmasıyla yapılan hükmî temizliktir.",
-        "explanation_tr": "Gusül büyük hükmî kirlilik hâllerinden çıkmak için bütün bedenin yıkanmasıyla yapılan temizliktir.",
+        "explanation_tr": "Gusül, büyük hükmî kirlilik hâllerinden çıkmak için ağız ve burun dâhil bütün bedenin yıkanmasıdır.",
         "activity_type": "fill_blank",
         "options_tr": [
-          "temizlik",
-          "yüz",
+          "ellerin",
+          "ayakların",
           "bedenin",
-          "dirseklerle"
+          "yüzün"
         ],
         "correct_answer": "bedenin",
         "pairs": null,
@@ -461,13 +461,13 @@
       },
       "display": {
         "question_tr": "Complète : le ghusl purifie rituellement en lavant tout le ___.",
-        "explanation_tr": "Le ghusl (bain rituel complet) est une purification qui consiste à laver tout le corps pour sortir d’un état d’impureté rituelle majeure.",
+        "explanation_tr": "Le ghusl (bain rituel complet) consiste à laver tout le corps, y compris la bouche et le nez, pour sortir d’un état d’impureté rituelle majeure.",
         "activity_type": "fill_blank",
         "options_tr": [
-          "purification",
-          "visage",
+          "bras",
+          "pied",
           "corps",
-          "les coudes"
+          "visage"
         ],
         "correct_answer": "corps",
         "pairs": null,

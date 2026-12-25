@@ -295,3 +295,44 @@ html body:has(.dcz-room) #v5Toast{top:auto!important;bottom:calc(110px + env(saf
 
 /* In a lesson a short message comes at the bottom: at the top it covered the progress bar and the question. */
 html body:has(#lesson.active):not(:has(.dcz-room)) #v5Toast{top:auto!important;bottom:calc(16px + env(safe-area-inset-bottom,0px))!important}
+
+/* The cards before the questions: nothing may lie over their button. */
+html.ds-intro-open #v5Toast,html.ds-intro-open #toast,html.ds-intro-open .toast{opacity:0!important;pointer-events:none!important}
+
+/* Answers in the learner's own words: look, then say whether you knew it. */
+.self-think{margin:6px 0 14px;text-align:center;font-size:17px;font-weight:700;color:#dfe7ff}
+.self-show,.self-btn{min-height:56px;border:0;border-radius:18px;font:inherit;font-size:18px;font-weight:900;color:#3a2300;background:linear-gradient(180deg,#ffe49a,#f3b63f);box-shadow:0 4px 0 #94600f;cursor:pointer}
+.self-show{display:block;width:100%}.self-show:active,.self-btn:active{transform:translateY(3px);box-shadow:0 1px 0 #94600f}
+.self-check{display:grid;gap:12px;margin-top:12px;animation:ctySay .22s ease-out}.self-answer{margin:0;padding:14px 16px;border-radius:18px;border:2px solid #ffd76a;background:linear-gradient(180deg,#2b4a92,#172b66);color:#fff}
+.self-answer small{display:block;margin-bottom:4px;font-size:14px;font-weight:800;color:#ffe7a8}.self-answer b{font-size:18px;line-height:1.400;font-weight:800}
+.self-ask{margin:0;text-align:center;font-size:17px;font-weight:800;color:#fff}.self-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.self-btn.yes{color:#04301f;background:linear-gradient(180deg,#8df0c0,#3fcf93);box-shadow:0 4px 0 #1b7a52}.self-btn.no{color:#fff;background:linear-gradient(180deg,#5871b8,#364d92);box-shadow:0 4px 0 #1b2a5c}.self-btn:disabled{opacity:.55}.self-btn.on{opacity:1}
+
+/* Arabic: the layout stays, but every line of text runs in its own direction, so blanks, points and numbers fall where they belong. */
+html[data-deen-text-direction=rtl] body :is(p,h1,h2,h3,h4,li,small,strong,b,span,div,button,label,td,summary):not([dir=ltr]):not([dir=ltr] *){unicode-bidi:plaintext}
+html[data-deen-text-direction=rtl] body :is(.deen-character-question-text,.question-text,#questionText,#feedbackBox p){text-align:right!important}
+/* Short phones: the reward of a lesson must not lie on the button below it. */
+@media(max-height:720px){html body #lesson #resultView.show .mk-earn{margin-top:4px!important;padding:5px 12px 5px 8px}html body #lesson #resultView.show .mk-earn small{display:none}html body #lesson #resultView.show>#v994ResultCompanion img{max-height:104px!important;width:auto!important}html body #lesson #resultView.show>#resultPct{font-size:54px!important;line-height:1!important}html body #lesson #resultView.show{gap:8px!important;overflow-y:auto!important}}
+html[data-deen-text-direction=rtl] body #lesson#lesson :is(.deen-character-question-bubble,.deen-character-question-text){text-align:right!important}
+html[data-deen-text-direction=rtl] body #lesson .v9945-correct-answer{flex-direction:row-reverse!important;justify-content:flex-start!important}
+@media(max-height:720px){html body #lesson#lesson #quizView #feedback.show{max-height:70%!important}}
+/* Arabic: the pages that kept the left-to-right order run from the right: bars fill, rows start and arrows point the Arabic way. */
+html[data-deen-text-direction=rtl] body :is(#v998Onboarding,#v5Sheet #v5SheetBody,#lesson .lesson-head,#lesson #resultView,#reviewScreen,.v998-shell){direction:rtl}
+html[data-deen-text-direction=rtl] body :is(.v998-back,.lesson-head .back,.lesson-head [aria-label="رجوع"],#lessonClose,.dsr-back svg){transform:scaleX(-1)}
+html[data-deen-text-direction=rtl] body .v998-primary::after{content:'←'!important}
+html[data-deen-text-direction=rtl] body .v998-primary span{margin-left:22px;margin-right:46px}
+html[data-deen-text-direction=rtl] body .v998-primary::after{margin-right:auto;margin-left:22px}
+html[data-deen-text-direction=rtl] body #v5SheetBody .v5-listbtn>span{text-align:right;flex:1}
+html[data-deen-text-direction=rtl] body #lesson#lesson#lesson :is(.lesson-head,.lesson-head-center,.lesson-progress-row,.lesson-prog){direction:rtl!important}
+html[data-deen-text-direction=rtl] body #lesson .lesson-head .close{transform:scaleX(-1)}
+html:is([data-deen-app-locale=de]) body .bottomnav .navbtn{font-size:10.5px!important;letter-spacing:-.02em}
+html:is([data-deen-app-locale=de]) body .bottomnav .navbtn{padding-inline:0!important}
+html:is([data-deen-app-locale=de]) body .bottomnav .navbtn span{max-width:none!important;overflow:visible!important;letter-spacing:-.02em}
+/* German and French words are long: they shrink or break with a hyphen instead of running out of their box. */
+html:is([lang=de],[lang=fr],[data-deen-app-locale=de],[data-deen-app-locale=fr]) body :is(#marketScreen,#reviewScreen,#profileScreen) :is(b,strong,small,h2,h3,h4,p,span){hyphens:auto;-webkit-hyphens:auto;overflow-wrap:break-word}
+html[data-deen-text-direction=rtl] body #lesson .lesson-prog i{transform-origin:right center!important}
+/* The one-line head of the newer question pages (leave button, bar, energy) is mirrored as a whole. */
+html[data-deen-text-direction=rtl] body #lesson#lesson #v9914ExitLesson{left:auto!important;right:var(--ds-rtl-edge,12px)!important;transform:scaleX(-1)}
+html[data-deen-text-direction=rtl] body #lesson#lesson #v9916MiniEnergy{right:auto!important;left:var(--ds-rtl-edge,12px)!important}
+html[data-deen-text-direction=rtl] body #lesson#lesson .v910-phasebar{transform:scaleX(-1)}
+html[data-deen-text-direction=rtl] body #lesson#lesson#lesson .question-frame #v9914MiniProgress{left:92px!important;right:64px!important;width:auto!important;transform:scaleX(-1)!important}

@@ -726,7 +726,7 @@
           },
           {
             "left": "Vahiy",
-            "right": "Peygamberi sıradan bilgiden ayıran ilahî bildirim"
+            "right": "Peygamberi diğer insanlardan ayıran ilahî bildirim"
           },
           {
             "left": "Risalet",
@@ -749,7 +749,7 @@
           },
           {
             "left": "Revelation",
-            "right": "Divine communication distinguishing a prophet from ordinary knowledge"
+            "right": "Divine communication that sets a prophet apart from other people"
           },
           {
             "left": "Messengership",
@@ -782,7 +782,7 @@
         "correct_order": null
       },
       "display": {
-        "question_tr": "What fact about Muhammad does Ali Imran 3:144 remind us of?",
+        "question_tr": "What fact about Muhammad does Al Imran 3:144 remind us of?",
         "explanation_tr": "The verse emphasises that Muhammad is a messenger and human, mortal like the messengers before him.",
         "activity_type": "multiple_choice",
         "options_tr": [
@@ -972,16 +972,16 @@
         "correct_answer": null,
         "pairs": null,
         "items": [
-          "Allah bir insanı seçer",
+          "Peygamber vahyi insanlara ulaştırır",
+          "Allah bir insanı peygamber olarak seçer",
           "Ona vahiy verir",
-          "Onu elçi olarak görevlendirir",
-          "Elçi vahyi insanlara ulaştırır"
+          "İnsanlar duydukları mesajdan sorumlu olur"
         ],
         "correct_order": [
-          "Allah bir insanı seçer",
+          "Allah bir insanı peygamber olarak seçer",
           "Ona vahiy verir",
-          "Onu elçi olarak görevlendirir",
-          "Elçi vahyi insanlara ulaştırır"
+          "Peygamber vahyi insanlara ulaştırır",
+          "İnsanlar duydukları mesajdan sorumlu olur"
         ]
       },
       "display": {
@@ -992,16 +992,16 @@
         "correct_answer": null,
         "pairs": null,
         "items": [
-          "Allah chooses a human",
+          "The prophet conveys the revelation to people",
+          "Allah chooses a human as a prophet",
           "He gives him revelation",
-          "He appoints him as a messenger",
-          "The messenger conveys revelation to humanity"
+          "People become responsible for the message they have heard"
         ],
         "correct_order": [
-          "Allah chooses a human",
+          "Allah chooses a human as a prophet",
           "He gives him revelation",
-          "He appoints him as a messenger",
-          "The messenger conveys revelation to humanity"
+          "The prophet conveys the revelation to people",
+          "People become responsible for the message they have heard"
         ],
         "stage_title": "The Humanity of Prophets and Revelation",
         "topic": "Prophethood"
@@ -1177,7 +1177,7 @@
         "options_tr": [
           "Al-Ma'idah 5:67",
           "Al-Kahf 18:110",
-          "Ali Imran 3:144",
+          "Al Imran 3:144",
           "Al-Ahzab 33:21"
         ],
         "correct_answer": "Al-Ma'idah 5:67",
@@ -1887,7 +1887,7 @@
       },
       "display": {
         "question_tr": "Match verses about belief in the prophets to their main messages.",
-        "explanation_tr": "This matching links Al-Baqarah 2:285, Al-Anbiya 21:25 and An-Nisa 4:164 with their basic meanings.",
+        "explanation_tr": "These three verses distinguish between belief in the prophets, their shared message and the limits of our knowledge.",
         "activity_type": "matching",
         "options_tr": null,
         "correct_answer": null,
@@ -2045,7 +2045,7 @@
       },
       "display": {
         "question_tr": "According to An-Nahl 16:36, messengers called people to 'worship Allah and avoid ______'.",
-        "explanation_tr": "The verse summarises the call to tawhid of messengers sent to every community through this description.",
+        "explanation_tr": "With these words, the verse summarises the call to tawhid made by the messengers sent to every community.",
         "activity_type": "missing_item",
         "options_tr": [
           "false gods",
@@ -2262,7 +2262,7 @@
         "activity_type": "fill_blank",
         "options_tr": [
           "sonuncusudur",
-          "ilki değildir",
+          "ilkidir",
           "öğretmenidir",
           "kralıdır"
         ],
@@ -2277,7 +2277,7 @@
         "activity_type": "fill_blank",
         "options_tr": [
           "the last",
-          "not the first",
+          "the first",
           "the teacher",
           "the king"
         ],
@@ -2350,12 +2350,12 @@
         "explanation_tr": "The verse reminds us that Muhammad is a messenger and mortal like earlier messengers.",
         "activity_type": "scenario",
         "options_tr": [
-          "Ali Imran 3:144",
+          "Al Imran 3:144",
           "Al-Ahzab 33:21",
           "Al-Baqarah 2:285",
           "An-Nisa 4:165"
         ],
-        "correct_answer": "Ali Imran 3:144",
+        "correct_answer": "Al Imran 3:144",
         "pairs": null,
         "items": null,
         "correct_order": null,
@@ -2540,7 +2540,7 @@
       },
       "display": {
         "question_tr": "Match verses about Muhammad to their main messages.",
-        "explanation_tr": "This matching links Al-Kahf 18:110, Al-Ahzab 33:21 and Al-Ahzab 33:40 with their basic meanings.",
+        "explanation_tr": "These verses explain from different angles that Muhammad is human, a messenger who sets an example and the last of the prophets.",
         "activity_type": "matching",
         "options_tr": null,
         "correct_answer": null,
@@ -2673,13 +2673,13 @@
         "correct_answer": null,
         "pairs": null,
         "items": [
-          "Allah onu elçi olarak görevlendirir",
+          "Müminler onun örnekliğinden yararlanır",
           "Ona vahiy gönderilir",
           "Vahyi insanlara tebliğ eder",
-          "Müminler onun örnekliğinden yararlanır"
+          "Allah onu elçi olarak seçer"
         ],
         "correct_order": [
-          "Allah onu elçi olarak görevlendirir",
+          "Allah onu elçi olarak seçer",
           "Ona vahiy gönderilir",
           "Vahyi insanlara tebliğ eder",
           "Müminler onun örnekliğinden yararlanır"
@@ -2693,15 +2693,15 @@
         "correct_answer": null,
         "pairs": null,
         "items": [
-          "Allah appoints him as a messenger",
+          "Believers benefit from his example",
           "Revelation is sent to him",
-          "He conveys revelation to humanity",
-          "Believers benefit from his example"
+          "He conveys the revelation to people",
+          "Allah chooses him as a messenger"
         ],
         "correct_order": [
-          "Allah appoints him as a messenger",
+          "Allah chooses him as a messenger",
           "Revelation is sent to him",
-          "He conveys revelation to humanity",
+          "He conveys the revelation to people",
           "Believers benefit from his example"
         ],
         "stage_title": "Muhammad and Messengership",
@@ -2728,7 +2728,7 @@
         "correct_order": null
       },
       "display": {
-        "question_tr": "What important message concerning tawhid does Ali Imran 3:144 give about Muhammad?",
+        "question_tr": "What important message concerning tawhid does Al Imran 3:144 give about Muhammad?",
         "explanation_tr": "The verse reminds us that he is a messenger and a mortal human, emphasising devotion to Allah and religion.",
         "activity_type": "multiple_choice",
         "options_tr": [
@@ -2950,12 +2950,12 @@
         "explanation_tr": "The verse reminds us that Muhammad is a messenger and mortal like earlier messengers.",
         "activity_type": "scenario",
         "options_tr": [
-          "Ali Imran 3:144",
+          "Al Imran 3:144",
           "Al-Ahzab 33:40",
           "Saba 34:28",
           "Al-Baqarah 2:285"
         ],
-        "correct_answer": "Ali Imran 3:144",
+        "correct_answer": "Al Imran 3:144",
         "pairs": null,
         "items": null,
         "correct_order": null,
@@ -3140,7 +3140,7 @@
       },
       "display": {
         "question_tr": "Match each incorrect claim about prophets to its correction.",
-        "explanation_tr": "This matching links each description or situation with the correct concept.",
+        "explanation_tr": "These three errors are corrected by distinguishing the humanity of prophets, the limits of the source and the call to tawhid.",
         "activity_type": "matching",
         "options_tr": null,
         "correct_answer": null,
@@ -3512,7 +3512,7 @@
       },
       "display": {
         "question_tr": "Match the sources, information and conclusions in the unit on belief in the prophets.",
-        "explanation_tr": "This matching links Al-Baqarah 2:285, Al-Ma'idah 5:67 and Al-Ahzab 33:40 with their basic meanings.",
+        "explanation_tr": "Mastering the unit requires matching verses with the correct concepts, not only memorising them.",
         "activity_type": "matching",
         "options_tr": null,
         "correct_answer": null,

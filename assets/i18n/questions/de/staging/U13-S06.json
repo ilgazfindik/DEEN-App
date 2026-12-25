@@ -49,7 +49,7 @@
     "DEEN-U13-S06-002": {
       "source": {
         "question_tr": "Hızlı tekrar: Farz namazların rekât sayıları ve kılınış şekilleri nasıl belirlenmiştir?",
-        "explanation_tr": "Din İşleri Yüksek Kurulu namazın genel hüküm ve rükünlerinin Kur'an ayrıntılarının Hz. Peygamber'in sünnetiyle belirlendiğini açıklar.",
+        "explanation_tr": "Din İşleri Yüksek Kurulu, namazın genel hükümlerinin ve rükünlerinin Kur'an'la, ayrıntılarının ise Hz. Peygamber'in sünnetiyle belirlendiğini açıklar.",
         "activity_type": "speed_review",
         "options_tr": [
           "Her toplumun kendi tercihine göre",
@@ -63,8 +63,8 @@
         "correct_order": null
       },
       "display": {
-        "question_tr": "Schnellwiederholung: Worauf beruhen die Rakʿa-Zahlen und die Ausführung der Pflichtgebete?",
-        "explanation_tr": "Der Hohe Rat für Religionsangelegenheiten erläutert: Die allgemeinen Gebetsvorschriften beruhen auf dem Koran, während die Einzelheiten durch die Sunna des Propheten Muhammad vermittelt werden.",
+        "question_tr": "Schnellwiederholung: Wie wurden die Rakʿa-Zahlen und die Ausführung der Pflichtgebete festgelegt?",
+        "explanation_tr": "Der Hohe Rat für Religionsangelegenheiten erläutert: Die allgemeinen Vorschriften und die Grundbestandteile (Säulen) des Gebets sind durch den Koran festgelegt, die Einzelheiten durch die Sunna des Propheten Muhammad.",
         "activity_type": "speed_review",
         "options_tr": [
           "Nach der freien Entscheidung jeder Gemeinschaft",
@@ -128,10 +128,10 @@
         "options_tr": [
           "Kıbleyi değiştirmeyi",
           "Vakti uzatmayı",
-          "Hangi namazı Allah için kıldığını bilinçle yöneltmeyi",
+          "Hangi namazı kıldığını bilerek Allah için namaza yönelmeyi",
           "Rekât sayısını rastgele seçmeyi"
         ],
-        "correct_answer": "Hangi namazı Allah için kıldığını bilinçle yöneltmeyi",
+        "correct_answer": "Hangi namazı kıldığını bilerek Allah için namaza yönelmeyi",
         "pairs": null,
         "items": null,
         "correct_order": null
@@ -143,10 +143,10 @@
         "options_tr": [
           "Die Qibla zu ändern",
           "Die Gebetszeit zu verlängern",
-          "Sich bewusst darauf auszurichten, welches Gebet man für Allah verrichtet",
+          "Sich im Wissen, welches Gebet man verrichtet, für Allah dem Gebet zuzuwenden",
           "Die Anzahl der Rakʿa zufällig festzulegen"
         ],
-        "correct_answer": "Sich bewusst darauf auszurichten, welches Gebet man für Allah verrichtet",
+        "correct_answer": "Sich im Wissen, welches Gebet man verrichtet, für Allah dem Gebet zuzuwenden",
         "pairs": null,
         "items": null,
         "correct_order": null,
@@ -234,7 +234,7 @@
     "DEEN-U13-S06-007": {
       "source": {
         "question_tr": "Doğru mu, yanlış mı? Farz namazların rekât sayıları kişilerin serbest tercihine bırakılmıştır.",
-        "explanation_tr": "Din İşleri Yüksek Kurulu namazın genel hüküm ve rükünlerinin Kur'an ayrıntılarının Hz. Peygamber'in sünnetiyle belirlendiğini açıklar.",
+        "explanation_tr": "Din İşleri Yüksek Kurulu, namazın genel hükümlerinin ve rükünlerinin Kur'an'la, ayrıntılarının ise Hz. Peygamber'in sünnetiyle belirlendiğini açıklar.",
         "activity_type": "true_false",
         "options_tr": [
           "Doğru",
@@ -247,7 +247,7 @@
       },
       "display": {
         "question_tr": "Richtig oder falsch? Die Zahl der Rakʿa in den Pflichtgebeten kann jede Person frei bestimmen.",
-        "explanation_tr": "Der Hohe Rat für Religionsangelegenheiten erläutert: Die allgemeinen Gebetsvorschriften beruhen auf dem Koran, während die Einzelheiten durch die Sunna des Propheten Muhammad vermittelt werden.",
+        "explanation_tr": "Der Hohe Rat für Religionsangelegenheiten erläutert: Die allgemeinen Vorschriften und die Grundbestandteile (Säulen) des Gebets sind durch den Koran festgelegt, die Einzelheiten durch die Sunna des Propheten Muhammad.",
         "activity_type": "true_false",
         "options_tr": [
           "Richtig",
@@ -303,10 +303,10 @@
         "explanation_tr": "Niyet ibadeti bilinçli olarak Allah'a yöneltme ve kılınacak namazı belirleme boyutudur.",
         "activity_type": "fill_blank",
         "options_tr": [
-          "vakti",
-          "beş",
+          "ilgisizliği",
+          "isteksizliği",
           "yönelişi",
-          "iki"
+          "itirazı"
         ],
         "correct_answer": "yönelişi",
         "pairs": null,
@@ -314,14 +314,14 @@
         "correct_order": null
       },
       "display": {
-        "question_tr": "Ergänze: Die Gebetsabsicht drückt eine bewusste ______ auf das Gebet aus.",
+        "question_tr": "Ergänze: Die Gebetsabsicht drückt beim Gebet eine bewusste ______ aus.",
         "explanation_tr": "Die Gebetsabsicht (Niyya) bedeutet, sich bewusst Allah zuzuwenden und sich darüber klar zu sein, welches Gebet man verrichtet.",
         "activity_type": "fill_blank",
         "options_tr": [
-          "Gebetszeit",
-          "fünf",
+          "Gleichgültigkeit",
+          "Unlust",
           "Ausrichtung",
-          "zwei"
+          "Ablehnung"
         ],
         "correct_answer": "Ausrichtung",
         "pairs": null,
@@ -340,7 +340,7 @@
         "explanation_tr": "Diyanet Namaz İlmihali'nde sabah namazının farzı iki rekât olarak öğretilir.",
         "activity_type": "fill_blank",
         "options_tr": [
-          "vakti",
+          "üç",
           "beş",
           "iki",
           "dört"
@@ -355,7 +355,7 @@
         "explanation_tr": "Das Gebetshandbuch der Diyanet nennt zwei Rakʿa für das Morgen-Pflichtgebet.",
         "activity_type": "fill_blank",
         "options_tr": [
-          "Gebetszeit",
+          "drei",
           "fünf",
           "zwei",
           "vier"

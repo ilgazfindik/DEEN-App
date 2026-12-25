@@ -14,6 +14,11 @@ jobs:
     runs-on: ubuntu-24.04
     # Chromium installation on hosted runners occasionally takes 10+ minutes.
     timeout-minutes: 60
+    # Every test still runs; the parts only run side by side.
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [app, city, arabic]
     permissions:
       contents: read
     steps:
@@ -51,6 +56,7 @@ jobs:
           npx playwright install --with-deps chromium
           npx playwright install chrome
       - name: Exercise real application with disposable profiles
+        if: matrix.part == 'app'
         env:
           DEEN_QA_OUTPUT: ${{ runner.temp }}/deen-qa
         run: |
@@ -90,6 +96,11 @@ jobs:
           node scripts/test-native-tabbar-bridge.cjs
           node scripts/test-info-envelope.cjs
           node scripts/test-chest-tap-open.cjs
+      - name: Exercise the market, the city and the newer pages
+        if: matrix.part == 'city'
+        env:
+          DEEN_QA_OUTPUT: ${{ runner.temp }}/deen-qa
+        run: |
           node scripts/test-market.cjs
           node scripts/test-market-boosts.cjs
           node scripts/test-market-level.cjs
@@ -100,6 +111,7 @@ jobs:
           node scripts/test-play-findings.cjs
           node scripts/test-long-goals.cjs
           node scripts/test-city.cjs
+          node scripts/test-first-visit.cjs
           node scripts/test-ibadet.cjs
           node scripts/test-no-zoom.cjs
           node scripts/test-withheld-meal.cjs
@@ -124,6 +136,11 @@ jobs:
           node scripts/test-pose-swap.cjs
           node scripts/test-companion-images.mjs
           node scripts/test-no-biased-shuffle.mjs
+      - name: Exercise the Arabic paths with disposable profiles
+        if: matrix.part == 'arabic'
+        env:
+          DEEN_QA_OUTPUT: ${{ runner.temp }}/deen-qa
+        run: |
           node scripts/test-arabic-v2-question-engine-chrome.cjs
           node scripts/test-arabic-pack-a-chrome.cjs
           node scripts/test-arabic-pack-b-chrome.cjs
@@ -162,5 +179,5 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: deen-arabic-runtime-evidence
+          name: deen-arabic-runtime-evidence-${{ matrix.part }}
           path: ${{ runner.temp }}/deen-qa

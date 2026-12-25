@@ -251,7 +251,7 @@
    const c=el('div','dac-card');box.append(c);
    if(ITEMS&&s.kind==='new'){
     const it=ITEMS[s.id];
-    if(it.num){c.append(el('span','dac-num',String(it.num)),arText(el('div','dac-ayah'),it.glyph));if(it.name)c.append(el('div','dac-meal',it.name));if(it.hint)c.append(el('div','dac-src',it.hint))}
+    if(it.num){c.append(el('span','dac-num',String(it.num)),arText(el('div','dac-ayah'),it.glyph));if(it.read)c.append(el('div','dac-read',it.read));if(it.name)c.append(el('div','dac-meal',it.name));if(it.hint)c.append(el('div','dac-src',it.hint))}
     else{c.append(arText(el('div','dac-big'+sizeClass(it.glyph)),it.glyph),el('div','dac-name',it.name));if(it.hint)c.append(el('div','dac-tip',it.hint))}
     if(it.audio){const b=el('button','dac-hear');b.type='button';b.innerHTML=ICON.speak;b.dataset.label=it.audioLabel||L.listen;if(it.audioPause)b.dataset.pause=it.audioPause;b.append(el('span','',b.dataset.label));b.addEventListener('click',()=>playUrl(it.audio,b));c.append(b);if(it.audioCredit)c.append(el('div','dac-src',it.audioCredit))}
     if(!it.num&&(it.parts||[]).length>1)c.append(arText(el('div','dac-parts'),it.parts.join('  +  ')));

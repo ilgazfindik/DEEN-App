@@ -99,7 +99,7 @@
         "correct_order": null
       },
       "display": {
-        "question_tr": "Ordne die zwei Niederwerfungen, das Sitzen dazwischen, die rechtliche Einordnung der Fatiha und Qiyam zu.",
+        "question_tr": "Ordne die Begriffe ihren Erklärungen zu: Zwei Niederwerfungen, Sitzen zwischen den Niederwerfungen, rechtliche Einordnung der Fatiha und Qiyam.",
         "explanation_tr": "Diese Zuordnung verbindet jede Beschreibung oder Situation mit dem passenden Begriff.",
         "activity_type": "matching",
         "options_tr": null,
@@ -118,8 +118,8 @@
             "right": "Es gibt Unterschiede in den Einzelheiten zwischen den Rechtsschulen"
           },
           {
-            "left": "Qiyam (Stehen)",
-            "right": "Das Stehen während des Gebets"
+            "left": "Qiyam",
+            "right": "Dass im Gebet steht, wer dazu in der Lage ist"
           }
         ],
         "items": null,
@@ -161,7 +161,7 @@
       },
       "display": {
         "question_tr": "Ordne Ruhe und Besonnenheit, Niederwerfung bei Krankheit, Eröffnungstakbir und Ruku zu.",
-        "explanation_tr": "Innerhalb einer Rakʿa folgt zwischen den beiden Niederwerfungen ein kurzer Sitzteil.",
+        "explanation_tr": "Diese Zuordnung verbindet Ruhe und Besonnenheit, die Niederwerfung bei gesundheitlicher Einschränkung, den Eröffnungstakbir und Ruku mit ihrer grundlegenden Bedeutung.",
         "activity_type": "matching",
         "options_tr": null,
         "correct_answer": null,
@@ -179,7 +179,7 @@
             "right": "Der Takbir zu Beginn des Gebets"
           },
           {
-            "left": "Ruku (Verbeugung)",
+            "left": "Ruku",
             "right": "Sich auf vorgeschriebene Weise verbeugen"
           }
         ],
@@ -381,10 +381,10 @@
         "explanation_tr": "Kur'an rükû ve secdeyi kulluk bağlamında zikreder.",
         "activity_type": "fill_blank",
         "options_tr": [
-          "iftitah",
-          "ayakta",
+          "oturmayı",
+          "ayakta durmayı",
           "kapanmayı",
-          "okumayı"
+          "yaslanmayı"
         ],
         "correct_answer": "kapanmayı",
         "pairs": null,
@@ -396,10 +396,10 @@
         "explanation_tr": "Der Koran nennt Verbeugung und Niederwerfung im Zusammenhang mit der Anbetung Allahs.",
         "activity_type": "fill_blank",
         "options_tr": [
-          "Eröffnung",
-          "Stehen",
+          "hinzusetzen",
+          "anzulehnen",
           "niederzuwerfen",
-          "Rezitation"
+          "umzudrehen"
         ],
         "correct_answer": "niederzuwerfen",
         "pairs": null,
@@ -418,10 +418,10 @@
         "explanation_tr": "Namazın rekât akışında iki secde arasında oturuş vardır.",
         "activity_type": "fill_blank",
         "options_tr": [
-          "iftitah",
-          "ayakta",
+          "yürüyüş",
+          "konuşma",
           "oturuş",
-          "okumayı"
+          "uyku"
         ],
         "correct_answer": "oturuş",
         "pairs": null,
@@ -433,10 +433,10 @@
         "explanation_tr": "Innerhalb einer Rakʿa folgt zwischen den beiden Niederwerfungen ein kurzer Sitzteil.",
         "activity_type": "fill_blank",
         "options_tr": [
-          "Eröffnung",
-          "Stehen",
+          "Gehen",
+          "Gespräch",
           "Sitzen",
-          "Rezitation"
+          "Schlafen"
         ],
         "correct_answer": "Sitzen",
         "pairs": null,
@@ -455,10 +455,10 @@
         "explanation_tr": "Kıyam gücü yeten kişinin farz namazda ayakta durmasıyla ilgili namaz rüknüdür.",
         "activity_type": "fill_blank",
         "options_tr": [
-          "iftitah",
-          "okumayı",
+          "oturarak",
+          "eğilerek",
           "ayakta",
-          "eğilme"
+          "uzanarak"
         ],
         "correct_answer": "ayakta",
         "pairs": null,
@@ -470,10 +470,10 @@
         "explanation_tr": "Qiyam bezeichnet das Stehen als Gebetsbestandteil für Personen, die dazu in der Lage sind.",
         "activity_type": "fill_blank",
         "options_tr": [
-          "Eröffnung",
-          "Rezitation",
+          "Sitzen",
+          "Liegen",
           "Stehen",
-          "Verbeugung"
+          "Verbeugen"
         ],
         "correct_answer": "Stehen",
         "pairs": null,
@@ -488,14 +488,14 @@
     },
     "DEEN-U14-S03-010": {
       "source": {
-        "question_tr": "Eşleştirme: boşluğu tamamla: Bir rekâtta ___ secde yapılır.",
+        "question_tr": "Boşluğu tamamla: Bir rekâtta ___ secde yapılır.",
         "explanation_tr": "Namazın yerleşik sünnet uygulamasında her rekâtta iki secde bulunur.",
         "activity_type": "fill_blank",
         "options_tr": [
-          "iftitah",
-          "ayakta",
+          "bir",
+          "üç",
           "iki",
-          "okumayı"
+          "dört"
         ],
         "correct_answer": "iki",
         "pairs": null,
@@ -503,14 +503,14 @@
         "correct_order": null
       },
       "display": {
-        "question_tr": "Zuordnung: Ergänze: In einer Rakʿa gibt es ______ Niederwerfungen.",
+        "question_tr": "Ergänze: Die Zahl der Niederwerfungen in einer Rakʿa ist ______.",
         "explanation_tr": "Nach der überlieferten Gebetspraxis umfasst jede Rakʿa zwei Niederwerfungen.",
         "activity_type": "fill_blank",
         "options_tr": [
-          "Eröffnung",
-          "Stehen",
+          "eins",
+          "drei",
           "zwei",
-          "Rezitation"
+          "vier"
         ],
         "correct_answer": "zwei",
         "pairs": null,
@@ -529,10 +529,10 @@
         "explanation_tr": "Din İşleri Yüksek Kurulu Hanefî ve Şâfiî yaklaşımlarda kıraat ve Fâtiha hükmünün teknik sınıflandırmasında fark bulunduğunu belirtir.",
         "activity_type": "missing_item",
         "options_tr": [
-          "iftitah",
-          "ayakta",
+          "düşmanlık",
+          "tam birlik",
           "farklılık",
-          "okumayı"
+          "ilgisizlik"
         ],
         "correct_answer": "farklılık",
         "pairs": null,
@@ -540,14 +540,14 @@
         "correct_order": null
       },
       "display": {
-        "question_tr": "Wähle den fehlenden Begriff: Bei der rechtlichen Einordnung der Fatiha bestehen zwischen den Rechtsschulen ______.",
+        "question_tr": "Wähle den fehlenden Begriff: Bei der rechtlichen Einordnung der Fatiha gibt es zwischen den Rechtsschulen ______.",
         "explanation_tr": "Der Hohe Rat für Religionsangelegenheiten weist auf Unterschiede zwischen hanafitischer und schafiitischer Rechtsschule bei der rechtlichen Einordnung der Koranrezitation und der Fatiha hin.",
         "activity_type": "missing_item",
         "options_tr": [
-          "Eröffnung",
-          "Stehen",
+          "Feindschaft",
+          "völlige Einigkeit",
           "Unterschiede",
-          "Rezitation"
+          "Gleichgültigkeit"
         ],
         "correct_answer": "Unterschiede",
         "pairs": null,

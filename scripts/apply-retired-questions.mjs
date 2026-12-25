@@ -10,7 +10,7 @@ const { ids } = JSON.parse(readFileSync(root + 'scripts/learn-extra/retired.json
 if (new Set(ids).size !== ids.length) throw new Error('duplicate ids in retired.json');
 
 const START = '/*DEEN_RETIRED_START*/', END = '/*DEEN_RETIRED_END*/';
-const block = `${START}window.DEEN_RETIRED_IDS=new Set(${JSON.stringify([...ids].sort())});window.deenRetired=q=>window.DEEN_RETIRED_IDS.has(q&&q.id);${END}`;
+const block = `${START}window.DEEN_RETIRED_IDS=new Set(${JSON.stringify([...ids].sort())});window.deenRetired=q=>window.DEEN_RETIRED_IDS.has(q&&q.id)||window.deenAdultOnly(q);${END}`;
 const esc = (s) => s.replace(/[*/]/g, '\\$&');
 const re = new RegExp(esc(START) + '[\\s\\S]*?' + esc(END));
 

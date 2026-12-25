@@ -11,7 +11,7 @@ const server=http.createServer((req,res)=>{let p=path.join(root,decodeURICompone
  let browser;try{browser=await chromium.launch({channel:'chrome',headless:true,args:['--no-sandbox','--disable-dev-shm-usage']})}catch(_){browser=await chromium.launch({headless:true,args:['--no-sandbox']})}
  const ctx=await browser.newContext({viewport:{width:393,height:852},serviceWorkers:'block',isMobile:true,hasTouch:true});
  await ctx.addInitScript(()=>{if(sessionStorage.getItem('qa-seeded'))return;sessionStorage.setItem('qa-seeded','1');localStorage.setItem('deen_app_language_v1','tr');
-  localStorage.setItem('deen_v4_1_state',JSON.stringify({onboarded:true,energy:30,xp:400,currency:50,history:[],profile:{name:'QA',companion:'cat'},settings:{language:'tr',onboardingLanguageConfirmed:true},completed:['U01-S01']}))});
+  localStorage.setItem('deen_v4_1_state',JSON.stringify({onboarded:true,learningProfile:'adult',energy:30,xp:400,currency:50,history:[],profile:{name:'QA',companion:'cat'},settings:{language:'tr',onboardingLanguageConfirmed:true},completed:['U01-S01']}))});
  // Supabase stub: a signed-in session and the league/halka functions.
  await ctx.addInitScript(()=>{window.__rpc=[];let halka=null;
   const fake={auth:{getSession:async()=>({data:{session:window.__out?null:{user:{id:'u1',email:'a@b.c'}}}}),onAuthStateChange(){return {data:{subscription:{unsubscribe(){}}}}}},from:()=>({insert:async()=>({error:null}),select:()=>({limit:async()=>({data:[],error:null})})}),

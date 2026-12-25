@@ -46,7 +46,7 @@ async function leaks(pg){
  const langs=(process.argv[2]&&!process.argv[2].startsWith('--')?process.argv[2]:'en,de,fr,ar').split(',');let total=0;
  for(const lang of langs){
   const ctx=await b.newContext({serviceWorkers:'block',viewport:{width:390,height:844}}),pg=await ctx.newPage();pg.on('pageerror',()=>{});
-  await pg.addInitScript(l=>{if(sessionStorage.getItem('s'))return;sessionStorage.setItem('s','1');localStorage.setItem('deen_app_language_v1',l);localStorage.setItem('deen_v4_1_state',JSON.stringify({onboarded:true,xp:420,name:'T',completed:[],mistakes:[],settings:{},profile:{name:'T',companion:'owl'},currency:80,streak:5,streakMeta:{lastStudyDate:null,currentStreak:5,longestStreak:9,streakFreeze:1,weeklyActivity:{},freezeDates:[]}}))},lang);
+  await pg.addInitScript(l=>{if(sessionStorage.getItem('s'))return;sessionStorage.setItem('s','1');localStorage.setItem('deen_app_language_v1',l);localStorage.setItem('deen_v4_1_state',JSON.stringify({onboarded:true,learningProfile:'adult',xp:420,name:'T',completed:[],mistakes:[],settings:{},profile:{name:'T',companion:'owl'},currency:80,streak:5,streakMeta:{lastStudyDate:null,currentStreak:5,longestStreak:9,streakFreeze:1,weeklyActivity:{},freezeDates:[]}}))},lang);
   await pg.goto(base,{waitUntil:'load'});await pg.waitForSelector('#v5Return .v680-nba',{timeout:60000});
   if(lang==='de')await pg.waitForFunction(()=>window.DEEN_GERMAN_UI,null,{timeout:30000}).catch(()=>{});
   await pg.waitForTimeout(2500);

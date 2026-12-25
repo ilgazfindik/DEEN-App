@@ -34,7 +34,7 @@ for(const it of cat.items)assert.deepEqual(Object.keys(it.art).sort(),[...A].sor
  let browser;try{browser=await chromium.launch({channel:'chrome',headless:true,args:['--no-sandbox','--disable-dev-shm-usage']})}catch(_){browser=await chromium.launch({headless:true,args:['--no-sandbox']})}
  const ctx=await browser.newContext({viewport:{width:393,height:852},serviceWorkers:'block'});
  await ctx.addInitScript(()=>{if(sessionStorage.getItem('s'))return;sessionStorage.setItem('s','1');localStorage.setItem('deen_app_language_v1','tr');
-  localStorage.setItem('deen_v4_1_state',JSON.stringify({onboarded:true,energy:30,xp:420,currency:77,profile:{name:'QA',companion:'owl'},settings:{language:'tr',onboardingLanguageConfirmed:true},completed:[],mistakes:[],
+  localStorage.setItem('deen_v4_1_state',JSON.stringify({onboarded:true,learningProfile:'adult',energy:30,xp:420,currency:77,profile:{name:'QA',companion:'owl'},settings:{language:'tr',onboardingLanguageConfirmed:true},completed:[],mistakes:[],
    companionMeta:{owned:['owl'],seen:[],eq:{},items:['ot_thobe_kufi_vest_brown','ot_jacket_1','ot_thobe_blue','ot_thobe_brown_vest'],outfit:{owl:{body:'ot_jacket_2'},cat:{body:'ot_thobe_kufi_bow'}},combos:{owl:[{k:{'o:body':'ot_thobe_kufi_glasses'}},null]}}}))});
  const page=await ctx.newPage();const errors=[];page.on('pageerror',e=>errors.push(e.message));
  await page.goto(url);await page.waitForSelector('.navbtn',{timeout:90000});await page.waitForTimeout(2500);

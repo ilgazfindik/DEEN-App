@@ -13,7 +13,7 @@
   "translations": {
     "DEEN-U13-S07-001": {
       "source": {
-        "question_tr": "Challenge: namaza hazırlıkta abdestin görevi nedir?",
+        "question_tr": "Namaza hazırlıkta abdestin görevi nedir?",
         "explanation_tr": "Abdest namaza hazırlığın hükmî temizlik boyutudur.",
         "activity_type": "multiple_choice",
         "options_tr": [
@@ -28,7 +28,7 @@
         "correct_order": null
       },
       "display": {
-        "question_tr": "Défi : quel est le rôle des ablutions dans la préparation à la prière ?",
+        "question_tr": "Quel est le rôle des ablutions dans la préparation à la prière ?",
         "explanation_tr": "Les ablutions apportent la purification rituelle requise pour se préparer à la prière.",
         "activity_type": "multiple_choice",
         "options_tr": [
@@ -50,8 +50,8 @@
     },
     "DEEN-U13-S07-002": {
       "source": {
-        "question_tr": "Challenge: Farz namazların rekât sayıları neye dayanarak belirlenmiştir?",
-        "explanation_tr": "Din İşleri Yüksek Kurulu namazın genel hüküm ve rükünlerinin Kur'an ayrıntılarının Hz. Peygamber'in sünnetiyle belirlendiğini açıklar.",
+        "question_tr": "Farz namazların rekât sayıları neye dayanarak belirlenmiştir?",
+        "explanation_tr": "Din İşleri Yüksek Kurulu, namazın genel hükümlerinin ve rükünlerinin Kur'an'la, ayrıntılarının ise Hz. Peygamber'in sünnetiyle belirlendiğini açıklar.",
         "activity_type": "multiple_choice",
         "options_tr": [
           "Her toplumun kendi tercihine göre",
@@ -65,8 +65,8 @@
         "correct_order": null
       },
       "display": {
-        "question_tr": "Défi : Sur quelle base le nombre de rakʿât des prières obligatoires a-t-il été fixé ?",
-        "explanation_tr": "Selon le Haut Conseil des affaires religieuses, le Coran établit les prescriptions générales et les piliers de la prière, tandis que la Sunna du Prophète en précise les modalités.",
+        "question_tr": "Sur quelle base le nombre de rakʿât des prières obligatoires a-t-il été fixé ?",
+        "explanation_tr": "Le Haut Conseil des affaires religieuses explique que les prescriptions générales et les piliers de la prière sont établis par le Coran, et ses détails par la Sunna du Prophète.",
         "activity_type": "multiple_choice",
         "options_tr": [
           "Selon les préférences de chaque communauté",
@@ -124,31 +124,31 @@
     },
     "DEEN-U13-S07-004": {
       "source": {
-        "question_tr": "Challenge: Namaz niyeti neyi ifade eder?",
+        "question_tr": "Namaz niyeti neyi ifade eder?",
         "explanation_tr": "Niyet ibadeti bilinçli olarak Allah'a yöneltme ve kılınacak namazı belirleme boyutudur.",
         "activity_type": "multiple_choice",
         "options_tr": [
           "Kıbleyi değiştirmeyi",
           "Vakti uzatmayı",
-          "Hangi namazı Allah için kıldığını bilinçle yöneltmeyi",
+          "Hangi namazı kıldığını bilerek Allah için namaza yönelmeyi",
           "Rekât sayısını rastgele seçmeyi"
         ],
-        "correct_answer": "Hangi namazı Allah için kıldığını bilinçle yöneltmeyi",
+        "correct_answer": "Hangi namazı kıldığını bilerek Allah için namaza yönelmeyi",
         "pairs": null,
         "items": null,
         "correct_order": null
       },
       "display": {
-        "question_tr": "Défi : qu’exprime l’intention de prier ?",
+        "question_tr": "Qu’exprime l’intention de prier ?",
         "explanation_tr": "L’intention consiste à orienter consciemment son adoration vers Allah en déterminant la prière que l’on va accomplir.",
         "activity_type": "multiple_choice",
         "options_tr": [
           "Modifier l’orientation de la prière",
           "Prolonger le temps imparti",
-          "Formuler consciemment l’intention d’accomplir une prière déterminée pour Allah",
+          "Se tourner vers Allah dans la prière en sachant quelle prière on accomplit",
           "Choisir au hasard le nombre de rakʿât"
         ],
-        "correct_answer": "Formuler consciemment l’intention d’accomplir une prière déterminée pour Allah",
+        "correct_answer": "Se tourner vers Allah dans la prière en sachant quelle prière on accomplit",
         "pairs": null,
         "items": null,
         "correct_order": null,
@@ -236,7 +236,7 @@
     "DEEN-U13-S07-007": {
       "source": {
         "question_tr": "Bir arkadaşın, farz namazların rekât sayılarının neye dayanarak belirlendiğini soruyor. Ne söylersin?",
-        "explanation_tr": "Din İşleri Yüksek Kurulu namazın genel hüküm ve rükünlerinin Kur'an ayrıntılarının Hz. Peygamber'in sünnetiyle belirlendiğini açıklar.",
+        "explanation_tr": "Din İşleri Yüksek Kurulu, namazın genel hükümlerinin ve rükünlerinin Kur'an'la, ayrıntılarının ise Hz. Peygamber'in sünnetiyle belirlendiğini açıklar.",
         "activity_type": "scenario",
         "options_tr": [
           "Her toplumun kendi tercihine göre",
@@ -251,7 +251,7 @@
       },
       "display": {
         "question_tr": "Un ami te demande d’où vient le nombre de rakʿât des prières. Que lui réponds-tu ?",
-        "explanation_tr": "Selon le Haut Conseil des affaires religieuses, le Coran établit les prescriptions générales et les piliers de la prière, tandis que la Sunna du Prophète en précise les modalités.",
+        "explanation_tr": "Le Haut Conseil des affaires religieuses explique que les prescriptions générales et les piliers de la prière sont établis par le Coran, et ses détails par la Sunna du Prophète.",
         "activity_type": "scenario",
         "options_tr": [
           "Selon les préférences de chaque communauté",
@@ -420,7 +420,7 @@
           },
           {
             "left": "Örtünme",
-            "right": "Namazda örtülmesi gereken yerlerin örtülmesi temel şarttır; ayrıntılar mezheplere göre ele alınabilir"
+            "right": "Namazda avret yerlerini kapatmak"
           }
         ],
         "items": null,
@@ -428,7 +428,7 @@
       },
       "display": {
         "question_tr": "Associe à leur définition : cinq prières quotidiennes, prière de l’après-midi, direction de la prière et couverture du corps.",
-        "explanation_tr": "Selon le Haut Conseil des affaires religieuses, le Coran établit les prescriptions générales et les piliers de la prière, tandis que la Sunna du Prophète en précise les modalités.",
+        "explanation_tr": "Cet exercice relie les cinq prières quotidiennes, la prière obligatoire de l’après-midi, la direction de la prière et la couverture du corps à leur sens fondamental.",
         "activity_type": "matching",
         "options_tr": null,
         "correct_answer": null,
@@ -447,7 +447,7 @@
           },
           {
             "left": "La couverture du corps",
-            "right": "Couvrir les parties du corps requises est une condition fondamentale de la prière ; les détails se précisent selon les écoles juridiques"
+            "right": "Couvrir les parties du corps à cacher (awra) pendant la prière"
           }
         ],
         "items": null,
@@ -465,7 +465,7 @@
         "explanation_tr": "Diyanet Namaz İlmihali'nde akşam namazının farzı üç rekâttır.",
         "activity_type": "fill_blank",
         "options_tr": [
-          "vakti",
+          "dört",
           "beş",
           "üç",
           "iki"
@@ -480,7 +480,7 @@
         "explanation_tr": "Le guide de la prière de Diyanet indique que la prière obligatoire du coucher du soleil (maghrib) comprend trois rakʿât.",
         "activity_type": "fill_blank",
         "options_tr": [
-          "horaire",
+          "quatre",
           "cinq",
           "trois",
           "deux"

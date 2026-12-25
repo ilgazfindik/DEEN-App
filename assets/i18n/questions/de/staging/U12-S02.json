@@ -86,7 +86,7 @@
     "DEEN-U12-S02-003": {
       "source": {
         "question_tr": "Gusül konusunda doğru ifade hangisidir?",
-        "explanation_tr": "Gusül büyük hükmî kirlilik hâllerinden çıkmak için bütün bedenin yıkanmasıyla yapılan temizliktir.",
+        "explanation_tr": "Gusül, büyük hükmî kirlilik hâllerinden çıkmak için ağız ve burun dâhil bütün bedenin yıkanmasıdır.",
         "activity_type": "multiple_choice",
         "options_tr": [
           "Sadece ellerin mesh edilmesi",
@@ -101,7 +101,7 @@
       },
       "display": {
         "question_tr": "Welche Aussage zur rituellen Ganzkörperwaschung stimmt?",
-        "explanation_tr": "Die rituelle Ganzkörperwaschung (Ghusl) reinigt bei einem Zustand großer ritueller Unreinheit durch Waschen des gesamten Körpers.",
+        "explanation_tr": "Die rituelle Ganzkörperwaschung (Ghusl) bedeutet, den gesamten Körper einschließlich Mund und Nase zu waschen, um den Zustand großer ritueller Unreinheit zu beenden.",
         "activity_type": "multiple_choice",
         "options_tr": [
           "Nur die Hände abstreichen",
@@ -259,7 +259,7 @@
     "DEEN-U12-S02-008": {
       "source": {
         "question_tr": "Bir arkadaşın gusül hakkında doğru bilgiyi soruyor. Hangisini söylersin?",
-        "explanation_tr": "Gusül büyük hükmî kirlilik hâllerinden çıkmak için bütün bedenin yıkanmasıyla yapılan temizliktir.",
+        "explanation_tr": "Gusül, büyük hükmî kirlilik hâllerinden çıkmak için ağız ve burun dâhil bütün bedenin yıkanmasıdır.",
         "activity_type": "scenario",
         "options_tr": [
           "Sadece ellerin mesh edilmesi",
@@ -274,7 +274,7 @@
       },
       "display": {
         "question_tr": "Ein Freund fragt nach der rituellen Ganzkörperwaschung. Was sagst du?",
-        "explanation_tr": "Die rituelle Ganzkörperwaschung (Ghusl) reinigt bei einem Zustand großer ritueller Unreinheit durch Waschen des gesamten Körpers.",
+        "explanation_tr": "Die rituelle Ganzkörperwaschung (Ghusl) bedeutet, den gesamten Körper einschließlich Mund und Nase zu waschen, um den Zustand großer ritueller Unreinheit zu beenden.",
         "activity_type": "scenario",
         "options_tr": [
           "Nur die Hände abstreichen",
@@ -406,7 +406,7 @@
     },
     "DEEN-U12-S02-012": {
       "source": {
-        "question_tr": "Abdestte kollar hakkında yapılan yanlış genellemeyi hangi ifade düzeltir?",
+        "question_tr": "“Abdestte kolları bileklere kadar yıkamak yeterlidir.” ifadesi yanlıştır. Kollar nasıl yıkanır?",
         "explanation_tr": "Ayette kolların dirseklerle birlikte yıkanması emredilir.",
         "activity_type": "error_spotting",
         "options_tr": [
@@ -421,7 +421,7 @@
         "correct_order": null
       },
       "display": {
-        "question_tr": "Welche Aussage korrigiert den Irrtum über die Arme bei der Gebetswaschung?",
+        "question_tr": "Die Aussage „Bei der Gebetswaschung genügt es, die Arme bis zu den Handgelenken zu waschen“ ist falsch. Wie werden die Arme gewaschen?",
         "explanation_tr": "Der Vers ordnet an, die Arme einschließlich der Ellenbogen zu waschen.",
         "activity_type": "error_spotting",
         "options_tr": [
@@ -444,13 +444,13 @@
     "DEEN-U12-S02-013": {
       "source": {
         "question_tr": "Boşluğu tamamla: Gusül bütün ___ yıkanmasıyla yapılan hükmî temizliktir.",
-        "explanation_tr": "Gusül büyük hükmî kirlilik hâllerinden çıkmak için bütün bedenin yıkanmasıyla yapılan temizliktir.",
+        "explanation_tr": "Gusül, büyük hükmî kirlilik hâllerinden çıkmak için ağız ve burun dâhil bütün bedenin yıkanmasıdır.",
         "activity_type": "fill_blank",
         "options_tr": [
-          "temizlik",
-          "yüz",
+          "ellerin",
+          "ayakların",
           "bedenin",
-          "dirseklerle"
+          "yüzün"
         ],
         "correct_answer": "bedenin",
         "pairs": null,
@@ -458,14 +458,14 @@
         "correct_order": null
       },
       "display": {
-        "question_tr": "Ergänze: Bei der rituellen Ganzkörperwaschung wird der gesamte ______ gewaschen.",
-        "explanation_tr": "Die rituelle Ganzkörperwaschung (Ghusl) reinigt bei einem Zustand großer ritueller Unreinheit durch Waschen des gesamten Körpers.",
+        "question_tr": "Ergänze: Beim Ghusl wird der gesamte ______ gewaschen.",
+        "explanation_tr": "Die rituelle Ganzkörperwaschung (Ghusl) bedeutet, den gesamten Körper einschließlich Mund und Nase zu waschen, um den Zustand großer ritueller Unreinheit zu beenden.",
         "activity_type": "fill_blank",
         "options_tr": [
-          "Reinigung",
-          "Gesicht",
+          "Arm",
+          "Fuß",
           "Körper",
-          "Ellenbogen"
+          "Kopf"
         ],
         "correct_answer": "Körper",
         "pairs": null,

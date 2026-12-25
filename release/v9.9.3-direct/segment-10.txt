@@ -1,3 +1,106 @@
+   if(frame)frame.dataset.deenFillRenderer='core09-v1041';
+
+   const currentSentenceEl=()=>frame?.querySelector('.deen-character-question-text')||document.getElementById('questionText');
+   const source=String(q.question_tr||q.prompt_tr||q.question||'').trim();
+   let selected=null;
+   let slot=null;
+   let cta=null;
+   let grid=null;
+   let pointerGhost=null;
+   let pointerDrag=null;
+
+   function feedbackOpen(){
+     return document.getElementById('feedback')?.classList.contains('show');
+   }
+
+   function renderInlineSlot(value='',status=''){
+     const sentenceEl=currentSentenceEl();
+     if(!sentenceEl)return null;
+     const match=source.match(/_{3,}/);
+     if(!match){sentenceEl.textContent=source;return null}
+
+     const before=source.slice(0,match.index);
+     const after=source.slice(match.index+match[0].length);
+     sentenceEl.textContent='';
+     sentenceEl.appendChild(document.createTextNode(before));
+
+     const nextSlot=document.createElement('span');
+     nextSlot.className='v1039-fill-slot v1040-fill-slot';
+     nextSlot.dataset.filled=value?'1':'0';
+     nextSlot.setAttribute('aria-label',value?'Seçilen kelime: '+value:'Boşluk');
+     if(status)nextSlot.classList.add(status);
+
+     if(value){
+       const word=document.createElement('span');
+       word.className='v1040-fill-slot-word';
+       word.textContent=value;
+       nextSlot.appendChild(word);
+       nextSlot.classList.add('v1040-slot-pop');
+     }else{
+       const placeholder=document.createElement('span');
+       placeholder.className='v1040-fill-slot-placeholder';
+       placeholder.textContent='\u00A0\u00A0\u00A0\u00A0';
+       nextSlot.appendChild(placeholder);
+     }
+
+     nextSlot.addEventListener('click',()=>{
+       if(!feedbackOpen()&&selected)clearSelection();
+     });
+
+     nextSlot.addEventListener('dragover',e=>{
+       if(feedbackOpen())return;
+       e.preventDefault();
+       if(e.dataTransfer)e.dataTransfer.dropEffect='move';
+       nextSlot.classList.add('drag-over');
+     });
+     nextSlot.addEventListener('dragleave',()=>nextSlot.classList.remove('drag-over'));
+     nextSlot.addEventListener('drop',e=>{
+       if(feedbackOpen())return;
+       e.preventDefault();
+       nextSlot.classList.remove('drag-over');
+       const valueFromDrag=String(e.dataTransfer?.getData('text/plain')||'');
+       if(!valueFromDrag)return;
+       const btn=[...grid.querySelectorAll('.v1039-fill-chip')].find(x=>x.dataset.value===valueFromDrag);
+       if(btn)selectWord(valueFromDrag,btn,'drag');
+     });
+
+     sentenceEl.appendChild(nextSlot);
+     sentenceEl.appendChild(document.createTextNode(after));
+     return nextSlot;
+   }
+
+   function clearChipStates(){
+     grid?.querySelectorAll('.fill-choice').forEach(x=>x.classList.remove('selected','dragging'));
+   }
+
+   function clearSelection(){
+     clearChipStates();
+     selected=null;
+     slot=renderInlineSlot();
+     if(cta)cta.disabled=true;
+   }
+
+   function selectWord(value,button,sourceType='tap'){
+     if(feedbackOpen()||!button)return;
+     clearChipStates();
+     button.classList.add('selected');
+     selected={value,button,source:sourceType};
+     slot=renderInlineSlot(value);
+     if(slot){
+       slot.dataset.source=sourceType;
+       slot.classList.add('filled');
+     }
+     if(cta){
+       cta.disabled=false;
+       cta.textContent='Kontrol Et';
+     }
+     try{navigator.vibrate?.(sourceType==='drag'?12:7)}catch(_){}
+   }
+
+   function removePointerGhost(){
+     pointerGhost?.remove();
+     pointerGhost=null;
+     document.querySelectorAll('#lesson .v1040-fill-slot.drag-over').forEach(x=>x.classList.remove('drag-over'));
    }
 
    function startPointerDrag(e,button,value){
@@ -182,7 +285,8 @@
    const value=inp.value.trim();
    /* typed Arabic answers: harakat, tatweel, alef/hamza forms, ta marbuta, alef maqsura and a case-ending alif do not decide the answer */
    const arFold=x=>normalize(x).normalize('NFKD').replace(/[\u064B-\u065F\u0670\u06D6-\u06ED\u0640]/g,'').replace(/[إأآٱ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').replace(/[«»،؛؟]/g,'').replace(/\s+/g,' ').trim().split(' ').map(w=>w.length>3&&w.endsWith('ا')?w.slice(0,-1):w).join(' ');
-   const correct=normalize(value)===normalize(q.correct_answer)||deenSameNumber(value,q.correct_answer)||(/[\u0600-\u06FF]/.test(String(q.correct_answer||''))&&arFold(value)===arFold(q.correct_answer));
+   const correct=normalize(value)===normalize(q.correct_answer)||deenSameNumber(value,q.correct_answer)||(/[\u0600-\u06FF]/.test(String(q.correct_answer||''))&&arFold(value)===arFold(q.correct_answer))||deenNear(value,q.correct_answer);
+   if(!correct&&!q.options_tr&&deenPlain(value).length>2){inp.disabled=true;cta.remove();deenSelfCheck(area,q,ok=>{inp.classList.add(ok?'correct-input':'wrong-input');status.textContent=ok?'✓':'!';completeQuestion(ok,q)},true);return}
    inp.disabled=true;
    inp.classList.add(correct?'correct-input':'wrong-input');
    status.textContent=correct?'✓':'!';
@@ -198,7 +302,7 @@ function renderSequenceBase(q,area){let chosen=[];const zone=document.createElem
  function paint(){zone.innerHTML='';zone.classList.toggle('empty',chosen.length===0);chosen.forEach((text,idx)=>{const c=document.createElement('button');c.className='seq-chip placed';c.textContent=(idx+1)+'. '+text;c.onclick=()=>{chosen.splice(idx,1);paint()};zone.appendChild(c)});bank.innerHTML='';q.items.forEach((text,idx)=>{const used=chosen.filter(x=>x===text).length;const total=q.items.filter(x=>x===text).length;const c=document.createElement('button');c.className='seq-chip';c.textContent=text;c.disabled=used>=total;c.onclick=()=>{chosen.push(text);paint()};bank.appendChild(c)})}
  area.append(zone,bank,hint);const check=document.createElement('button');check.className='btn';check.textContent='SIRAYI KONTROL ET';check.onclick=()=>{if(chosen.length!==q.correct_order.length)return;const ok=chosen.every((x,i)=>normalize(x)===normalize(q.correct_order[i]));zone.style.borderColor=ok?'var(--ok)':'var(--danger)';bank.querySelectorAll('button').forEach(b=>b.disabled=true);zone.querySelectorAll('button').forEach(b=>b.disabled=true);check.disabled=true;completeQuestion(ok,q)};area.appendChild(check);paint()}
 
-function submitAnswer(ans,el){if(document.getElementById('feedback').classList.contains('show'))return;const q=session.questions[session.index],correct=normalize(ans)===normalize(q.correct_answer);if(q.options_tr){document.querySelectorAll('.option').forEach(b=>{const val=(b.querySelector('.option-label')||b).textContent;if(normalize(val)===normalize(q.correct_answer))b.classList.add('correct');else if(b===el&&!correct)b.classList.add('wrong');b.disabled=true})}else el.style.borderColor=correct?'var(--ok)':'var(--danger)';completeQuestion(correct,q)}
+function submitAnswer(ans,el){if(document.getElementById('feedback').classList.contains('show'))return;const q=session.questions[session.index],correct=normalize(ans)===normalize(q.correct_answer)||(!q.options_tr&&deenNear(ans,q.correct_answer));if(!correct&&!q.options_tr&&deenPlain(ans).length>2){el.disabled=true;el.nextElementSibling?.remove();deenSelfCheck(el.parentElement,q,ok=>{el.style.borderColor=ok?'var(--ok)':'var(--danger)';completeQuestion(ok,q)},true);return}if(q.options_tr){document.querySelectorAll('.option').forEach(b=>{const val=(b.querySelector('.option-label')||b).textContent;if(normalize(val)===normalize(q.correct_answer))b.classList.add('correct');else if(b===el&&!correct)b.classList.add('wrong');b.disabled=true})}else el.style.borderColor=correct?'var(--ok)':'var(--danger)';completeQuestion(correct,q)}
 function renderMatching(q,area){
  if(!q||!Array.isArray(q.pairs)||q.pairs.length<2)return;
 
@@ -592,7 +696,7 @@ window.deenNumber=(()=>{let W=null;const flat=x=>String(x??'').toLocaleLowerCase
   put('bin',1000);put('one thousand',1000);put('thousand',1000);put('eintausend',1000);put('tausend',1000);put('mille',1000);put('sıfır',0);put('zero',0);put('null',0);return m};
  return x=>{const v=flat(x);if(/^\d{1,6}$/.test(v))return Number(v);if(!v||/\d/.test(v))return null;W=W||build();return W.has(v)?W.get(v):null}})();
 window.deenSameNumber=(a,b)=>{const y=window.deenNumber(b);return y!==null&&window.deenNumber(a)===y};
-/*DEEN_RETIRED_START*/window.DEEN_RETIRED_IDS=new Set(["DEEN-U01-S03-005","DEEN-U01-S03-009","DEEN-U01-S03-011","DEEN-U01-S05-015","DEEN-U11-S01-006","DEEN-U11-S02-009","DEEN-U11-S03-004","DEEN-U11-S03-006","DEEN-U11-S03-012","DEEN-U11-S03-013","DEEN-U11-S03-014","DEEN-U11-S04-009","DEEN-U11-S04-016","DEEN-U11-S05-012","DEEN-U11-S05-013","DEEN-U11-S05-014","DEEN-U11-S06-006","DEEN-U11-S06-011","DEEN-U11-S06-012","DEEN-U11-S07-009","DEEN-U12-S01-006","DEEN-U12-S02-009","DEEN-U12-S02-011","DEEN-U12-S03-004","DEEN-U12-S03-006","DEEN-U12-S03-012","DEEN-U12-S03-013","DEEN-U12-S03-014","DEEN-U12-S04-009","DEEN-U12-S04-010","DEEN-U12-S04-013","DEEN-U12-S04-016","DEEN-U12-S05-009","DEEN-U12-S05-012","DEEN-U12-S05-013","DEEN-U12-S05-014","DEEN-U12-S05-016","DEEN-U12-S06-006","DEEN-U12-S06-011","DEEN-U12-S06-012","DEEN-U12-S07-007","DEEN-U12-S07-009","DEEN-U13-S01-006","DEEN-U13-S02-009","DEEN-U13-S02-012","DEEN-U13-S03-004","DEEN-U13-S03-006","DEEN-U13-S03-012","DEEN-U13-S03-013","DEEN-U13-S03-014","DEEN-U13-S04-007","DEEN-U13-S04-009","DEEN-U13-S04-012","DEEN-U13-S04-014","DEEN-U13-S04-016","DEEN-U13-S05-008","DEEN-U13-S05-011","DEEN-U13-S05-012","DEEN-U13-S05-013","DEEN-U13-S05-014","DEEN-U13-S05-015","DEEN-U13-S05-016","DEEN-U13-S06-005","DEEN-U13-S06-011","DEEN-U13-S06-012","DEEN-U13-S07-003","DEEN-U13-S07-009","DEEN-U13-S07-010","DEEN-U14-S01-006","DEEN-U14-S02-009","DEEN-U14-S03-004","DEEN-U14-S03-006","DEEN-U14-S03-012","DEEN-U14-S03-013","DEEN-U14-S03-014","DEEN-U14-S04-009","DEEN-U14-S04-013","DEEN-U14-S04-016","DEEN-U14-S05-012","DEEN-U14-S05-013","DEEN-U14-S05-014","DEEN-U14-S06-006","DEEN-U14-S06-011","DEEN-U14-S06-012","DEEN-U14-S07-007","DEEN-U14-S07-009","DEEN-U15-S01-005","DEEN-U15-S01-006","DEEN-U15-S02-008","DEEN-U15-S02-009","DEEN-U15-S03-004","DEEN-U15-S03-005","DEEN-U15-S03-006","DEEN-U15-S03-012","DEEN-U15-S03-013","DEEN-U15-S03-014","DEEN-U15-S04-009","DEEN-U15-S04-013","DEEN-U15-S04-014","DEEN-U15-S04-016","DEEN-U15-S05-006","DEEN-U15-S05-012","DEEN-U15-S05-013","DEEN-U15-S05-014","DEEN-U15-S05-016","DEEN-U15-S06-006","DEEN-U15-S06-011","DEEN-U15-S06-012","DEEN-U15-S07-003","DEEN-U15-S07-007","DEEN-U15-S07-009"]);window.deenRetired=q=>window.DEEN_RETIRED_IDS.has(q&&q.id)||window.deenAdultOnly(q);/*DEEN_RETIRED_END*/ /* Questions about marital relations and the states that need a full bath are not asked in the child (8-12) profile. */ window.deenSensitive=q=>!!q&&(q._sens??(q._sens=/cinsel|cinsî|cünüp|cünub|cenabet|cenâbet|hayız|nifas|lohusa|ihtilam|gusül gerekt|zifaf|zina/i.test([q.question_tr,q.explanation_tr,q.correct_answer,...(q.options_tr||[]),...(q.items||[]),...(q.pairs||[]).flatMap(p=>[p.left,p.right])].join(' '))));window.deenAdultOnly=q=>{try{return state?.profile?.learningProfile==='child'&&window.deenSensitive(q)}catch(_){return false}}; const audioBlocked=q=>(q.asset_requirement==='audio_shahada_verified'||/^listening_/.test(q.activity_type))&&!(window.DEEN_AUDIO_ASSETS[q.asset_requirement]?.verified===true&&window.DEEN_AUDIO_ASSETS[q.asset_requirement]?.src);
+/*DEEN_RETIRED_START*/window.DEEN_RETIRED_IDS=new Set(["DEEN-U01-S03-005","DEEN-U01-S03-009","DEEN-U01-S03-011","DEEN-U01-S05-015","DEEN-U05-S06-004","DEEN-U06-S02-013","DEEN-U10-S06-010","DEEN-U10-S07-013","DEEN-U11-S01-006","DEEN-U11-S02-009","DEEN-U11-S03-004","DEEN-U11-S03-006","DEEN-U11-S03-012","DEEN-U11-S03-013","DEEN-U11-S03-014","DEEN-U11-S04-009","DEEN-U11-S04-016","DEEN-U11-S05-012","DEEN-U11-S05-013","DEEN-U11-S05-014","DEEN-U11-S06-006","DEEN-U11-S06-011","DEEN-U11-S06-012","DEEN-U11-S07-009","DEEN-U12-S01-006","DEEN-U12-S02-009","DEEN-U12-S02-011","DEEN-U12-S02-014","DEEN-U12-S03-004","DEEN-U12-S03-006","DEEN-U12-S03-012","DEEN-U12-S03-013","DEEN-U12-S03-014","DEEN-U12-S04-009","DEEN-U12-S04-010","DEEN-U12-S04-013","DEEN-U12-S04-016","DEEN-U12-S05-009","DEEN-U12-S05-012","DEEN-U12-S05-013","DEEN-U12-S05-014","DEEN-U12-S05-016","DEEN-U12-S06-002","DEEN-U12-S06-006","DEEN-U12-S06-007","DEEN-U12-S06-011","DEEN-U12-S06-012","DEEN-U12-S07-007","DEEN-U12-S07-009","DEEN-U13-S01-006","DEEN-U13-S02-009","DEEN-U13-S02-012","DEEN-U13-S03-004","DEEN-U13-S03-006","DEEN-U13-S03-012","DEEN-U13-S03-013","DEEN-U13-S03-014","DEEN-U13-S04-007","DEEN-U13-S04-009","DEEN-U13-S04-012","DEEN-U13-S04-014","DEEN-U13-S04-016","DEEN-U13-S05-008","DEEN-U13-S05-011","DEEN-U13-S05-012","DEEN-U13-S05-013","DEEN-U13-S05-014","DEEN-U13-S05-015","DEEN-U13-S05-016","DEEN-U13-S06-005","DEEN-U13-S06-011","DEEN-U13-S06-012","DEEN-U13-S07-002","DEEN-U13-S07-003","DEEN-U13-S07-009","DEEN-U13-S07-010","DEEN-U14-S01-006","DEEN-U14-S02-009","DEEN-U14-S02-014","DEEN-U14-S03-004","DEEN-U14-S03-006","DEEN-U14-S03-012","DEEN-U14-S03-013","DEEN-U14-S03-014","DEEN-U14-S04-009","DEEN-U14-S04-013","DEEN-U14-S04-016","DEEN-U14-S05-012","DEEN-U14-S05-013","DEEN-U14-S05-014","DEEN-U14-S06-002","DEEN-U14-S06-006","DEEN-U14-S06-007","DEEN-U14-S06-011","DEEN-U14-S06-012","DEEN-U14-S07-007","DEEN-U14-S07-009","DEEN-U15-S01-005","DEEN-U15-S01-006","DEEN-U15-S02-005","DEEN-U15-S02-008","DEEN-U15-S02-009","DEEN-U15-S02-010","DEEN-U15-S03-004","DEEN-U15-S03-005","DEEN-U15-S03-006","DEEN-U15-S03-012","DEEN-U15-S03-013","DEEN-U15-S03-014","DEEN-U15-S04-009","DEEN-U15-S04-013","DEEN-U15-S04-014","DEEN-U15-S04-016","DEEN-U15-S05-006","DEEN-U15-S05-012","DEEN-U15-S05-013","DEEN-U15-S05-014","DEEN-U15-S05-016","DEEN-U15-S06-006","DEEN-U15-S06-011","DEEN-U15-S06-012","DEEN-U15-S07-003","DEEN-U15-S07-007","DEEN-U15-S07-008","DEEN-U15-S07-009","DEEN-U15-S07-013"]);window.deenRetired=q=>window.DEEN_RETIRED_IDS.has(q&&q.id)||window.deenAdultOnly(q);/*DEEN_RETIRED_END*/ /* Questions about marital relations and the states that need a full bath are not asked in the child (8-12) profile. */ window.deenSensitive=q=>!!q&&(q._sens??(q._sens=/cinsel|cinsî|cünüp|cünub|cenabet|cenâbet|hayız|nifas|lohusa|ihtilam|gusül gerekt|zifaf|zina/i.test([q.question_tr,q.explanation_tr,q.correct_answer,...(q.options_tr||[]),...(q.items||[]),...(q.pairs||[]).flatMap(p=>[p.left,p.right])].join(' '))));window.deenAdultOnly=q=>{try{return (state?.learningProfile||state?.profile?.learningProfile)==='child'&&window.deenSensitive(q)}catch(_){return false}}; const audioBlocked=q=>(q.asset_requirement==='audio_shahada_verified'||/^listening_/.test(q.activity_type))&&!(window.DEEN_AUDIO_ASSETS[q.asset_requirement]?.verified===true&&window.DEEN_AUDIO_ASSETS[q.asset_requirement]?.src);
 function masteryFor(u){const base=masteryForBase(u),seen=Object.entries(state.reviewSchedule||{}).filter(([id])=>QMAP.get(id)?.stage_id.startsWith(u));if(!seen.length)return base;let score=0,total=0;for(const[id,r]of seen){const w=['recall','application'].includes(QMAP.get(id).cognitive_level)?1.3:1;score+=(r.recent||[]).reduce((a,b)=>a+b,0)/Math.max(1,(r.recent||[]).length)*w;total+=w}return Math.round(Math.max(0,Math.min(100,base*.55+score/total*45)))};
 function weight(q){const r=state.reviewSchedule[q.id];return(state.mistakes.includes(q.id)?12:1)+(r&&r.nextReview<=Date.now()?5:0)+(100-masteryFor(q.stage_id.slice(0,3)))/50+(q.cognitive_level==='application'?2:1)+(q.difficulty==='hard'?1:0)+(r?Math.min(4,(Date.now()-r.lastSeen)/DAY):2)}
 stageState=function(unit,index){const a=unitStages(unit),s=a[index];if(!s)return{locked:true};const n=Number(unit.slice(1)),open=n===1||(n===6?state.sectionFinal.completed:state.completed.includes(uid(n-1)+'-S07')),prev=index===0||state.completed.includes(a[index-1].id),done=state.completed.includes(s.id);return{done,locked:!previewMode&&(!open||!prev),current:!done&&open&&prev,mastered:done&&(state.stageScores[s.id]||0)>=95&&masteryFor(unit)>=90}};
@@ -610,8 +714,3 @@ function startStage(id){const s=STAGES.find(s=>s.id===id);if(!s)return;if(stageS
 function startSectionFinal(){startSectionFinalBase();sessionMeta()};
 function openQuiz(final=false){$('lesson').classList.add('active');$('quizView').style.display='flex';resetResultView(final);setLessonStatus(final);renderQuestion()}
 function startSection2Final(){if(!final2Unlocked())return;session={stage:{id:'SECTION2-FINAL',title:'İman Ustalığı',xp:300,energy:0},questions:chooseSection2Final(),index:0,correct:0,combo:0,bestCombo:0,final:true,final2:true,responses:[]};session.priorityIds=finalPriorityIds(session.questions);sessionMeta();openQuiz(true)}
-function reviewPool(mode='smart',unit=null){let p=QUESTIONS.concat((window.DEEN_APP_LOCALE?.get?.()||'tr')==='tr'?(window.DEEN_EXTRA_QUESTIONS||[]):[]).filter(q=>!audioBlocked(q)&&!deenRetired(q)&&(state.completed.includes(q.stage_id)||state.reviewSchedule[q.id]||q.stage_id==='U01-S01')&&(!unit||q.stage_id.startsWith(unit)));if(mode==='mistakes')p=p.filter(q=>state.mistakes.includes(q.id));if(mode==='due')p=p.filter(q=>state.reviewSchedule[q.id]?.nextReview<=Date.now());if(mode==='weak')p=p.filter(q=>masteryFor(q.stage_id.slice(0,3))<70);return p}
-startSmartReview=function(mode='smart',unit=null){if(typeof mode!=='string')mode='smart';let p=reviewPool(mode,unit);if(!p.length){sheet('Tekrar listen hazır değil','<p>Bu listede henüz soru yok. Yeni bir ders tamamladığında tekrar planın oluşur.</p>'+primary('Öğrenmeye dön',"closeSheet();navigate('learnScreen')"));return}refillEnergy();const cost=mode==='quick'?0:3;if(!state.premium&&state.energy<cost){showEnergy();return}if(!state.premium)state.energy-=cost;const recent=new Set(state.lastReviewIds||[]),fresh=p.filter(q=>!recent.has(q.id));if(fresh.length>=Math.min(7,p.length))p=fresh;const qs=[];while(p.length&&qs.length<(mode==='quick'?5:7)){const q=weightedChoice(p,weight);qs.push(q);p=p.filter(x=>x.id!==q.id)}state.lastReviewIds=qs.map(q=>q.id);session={stage:{id:'SMART',title:mode==='quick'?'Hızlı Tekrar':'Akıllı Tekrar',xp:45,energy:cost},questions:qs,index:0,correct:0,combo:0,bestCombo:0,review:true,startedAt:Date.now(),v5responses:[]};openQuiz();saveState();updateUI()};
-renderAudioPanel=function(q,area){const p=document.createElement('div');p.className='audio-panel';const asset=window.DEEN_AUDIO_ASSETS[q.asset_requirement];if(asset?.verified&&asset.src){const a=document.createElement('audio');a.controls=true;a.src=asset.src;p.append(a)}else p.innerHTML='<div><strong>Ses kaydı kullanılamıyor</strong><p>Doğrulanmış ses kaydı henüz bağlı değil.</p><small>Bu dinleme sorusu puanlanmaz. Yapay telaffuz kullanılmaz.</small></div>';area.append(p)};
-function renderSequence(q,area){renderSequenceBase(q,area);const btn=area.querySelector(':scope > .btn'),sync=()=>{if(!$('feedback').classList.contains('show')){const ready=area.querySelectorAll('.placed').length===q.correct_order.length;btn.disabled=!ready;btn.textContent=ready?'Kontrol Et':'Sırayı tamamla'}};area.addEventListener('click',sync);sync()};
-function renderQuestion(){if(!session?.questions[session.index])return;DEENFeel.resetQuestion();$('v5ResultExtra')?.remove();renderQuestionBase();const q=session.questions[session.index],area=$('answerArea'),cta=area.querySelector('.template-action');if(cta?.disabled)cta.textContent=isFillBlankQuestion(q)?(q.options_tr?'Kontrol Et':'Cevabını yaz'):shouldUseTrueFalseTemplate(q)?'Bir cevap seç':shouldUseCardGrid(q)?'Bir kart seç':'Bir seçenek seç';area.querySelectorAll('input').forEach(i=>{i.setAttribute('aria-label','Cevabını yaz');const action=area.querySelector('.template-action');if(action&&!q.options_tr){const sync=()=>{if(!$('feedback').classList.contains('show')){action.disabled=!i.value.trim();action.textContent=action.disabled?'Cevabını yaz':'Kontrol Et'}};i.addEventListener('input',sync);sync()}i.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();area.querySelector('.template-action')?.click()}}});if(session.final2){$('lessonNoteTitle').textContent='İman Ustalığı';$('lessonNoteText').textContent='Bu final U06–U10 konularını kapsar.'}if(audioBlocked(q)){area.innerHTML='';renderAudioPanel(q,area);const b=document.createElement('button');b.className='v5-primary';b.textContent='Puanlanmadan geç';b.onclick=()=>{session.questions.splice(session.index,1);if(session.index>=session.questions.length){if(session.final)showSectionFinalResult();else showResult()}else renderQuestion()};area.append(b)}if(session.stage.id==='U03-S03'&&audioBlocked(q))area.insertAdjacentHTML('afterbegin','<p class="v5-muted">Doğrulanmış medya kaynağı şu anda kullanılamıyor. İnternet bağlantısı gerektiğinde bu aşama puanlanmadan bekletilir; yapay telaffuz kullanılmaz.</p>');if(q.terminology_note)area.insertAdjacentHTML('afterbegin','<p class="v5-term">Soruda belirtilen terminoloji çerçevesini dikkate al. Geçerli Mâtürîdî / Eş’arî kullanım farkları inanç hatası değildir.</p>');document.querySelector('.v5-source')?.remove();/* the internal review flag must never be shown to learners (the 'expert review pending' note says it plainly) */const clean=v=>String(v||'').replace(/;?\s*REQUIRES_EXPERT_VERIFICATION\b/g,'').trim();const source=document.createElement('details');source.className='v5-source';source.innerHTML='<summary>Kaynak ve içerik notu</summary><p>Uzman incelemesi bekliyor. Bu içerik dinî yayın onayı değildir.</p><p>'+esc(clean(q.source_reference)||'Kaynak belirtilmemiş')+'</p><p>'+esc(clean(q.source_evidence_note))+'</p>'+(q.source_urls||[]).filter(x=>/^https?:\/\//.test(x)).map((url,i)=>`<a href="${esc(url)}" target="_blank" rel="noopener noreferrer">Kaynak ${i+1} ↗</a>`).join(' ')+(q.terminology_note?'<p>'+esc(q.terminology_note)+'</p>':'');document.querySelector('.question-frame').append(source)};

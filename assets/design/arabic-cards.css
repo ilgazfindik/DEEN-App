@@ -235,3 +235,8 @@ html body .dac-tag.is-rule,html body .dac-parts,html body .dac-vs b.is-hi{color:
 html body .dac-cta.is-bad{background:linear-gradient(180deg,#f7ada2,#ee8a7d)!important;color:#3a0f0a!important;box-shadow:0 5px 0 #a6564c!important}
 
 .dac-learned>span{display:grid;place-items:center}
+
+html body .dac-opt.dac-opt.is-right{border-color:#57d9a3!important;background:#12372f!important;box-shadow:0 5px 0 #0b2a23!important}
+html body .dac-opt.dac-opt.is-wrong{border-color:#f39b8f!important;background:#3a1a1c!important;box-shadow:0 5px 0 #7a3a35!important}
+
+html body .dac-read{margin:10px 0 2px;color:#ffe1a0;font:700 17px/1.55 var(--ds-font,inherit);text-align:center;overflow-wrap:break-word}

@@ -1,3 +1,38 @@
+    if(!cur)return{kind:'done',label:'ÖĞRENME YOLUNA DÖN',action:'DEEN_SHOW_PATH()',title:'Bugünün yolculuğu tamamlandı.',detail:'Bugün için zorunlu bir adım kalmadı. Daha fazlası tamamen isteğe bağlı.'};
+    if(cur.type==='review'){
+      if(st.reviewAvailable)return{kind:'review',label:st.warmupFirst&&!st.lessons?'5 SORULUK ISINMA':'5 SORULUK HATIRLAMA',action:"startSmartReview('quick')",title:st.warmupFirst&&!st.lessons?'Önce hafızanı ısıt.':'Şimdi bilgiyi sabitle.',detail:st.due?`${st.due} soruyu tekrar etme zamanı; en önemlilerini seçtik.`:'5 soruluk kısa bir tekrar, öğrendiklerini aklında tutmana yardım eder.'};
+      if(st.nextLearning)return{kind:'lesson',label:'DERSLE DEVAM ET',action:st.nextLearning.action,title:'Tekrar planı dersinden sonra oluşacak.',detail:st.nextLearning.title+' · '+st.nextLearning.detail};
+      return{kind:'empty',label:'ÖĞRENME YOLUNA DÖN',action:'DEEN_SHOW_PATH()',title:'Tekrar planı için önce öğrenme geçmişi gerekiyor.',detail:'İlk öğrenme oturumundan sonra kişisel hafıza planın oluşur.'};
+    }
+    if(st.nextLearning)return{kind:st.nextLearning.kind,label:st.nextLearning.kind==='final'?'FİNALE GİR':'SIRADAKİ MİNİ DERS',action:st.nextLearning.action,title:st.nextLearning.kind==='final'?st.nextLearning.title:'Bugünkü yeni öğrenmeye devam et.',detail:st.nextLearning.title+' · '+st.nextLearning.detail};
+    if(st.reviewAvailable)return{kind:'review',label:'HIZLI TEKRAR',action:"startSmartReview('quick')",title:'Yeni içerik tamamlandı.',detail:'Bugün kısa bir tekrar yaparak hafızanı canlı tutabilirsin.'};
+    return{kind:'done',label:'YOLA DÖN',action:'DEEN_SHOW_PATH()',title:'Bugünkü öğrenme hazır.',detail:'Kaldığın noktadan devam edebilirsin.'};
+  }
+  function evaluate(date=day(),notify=true){
+    ensureJourney();const st=status(date),r=rec(date);if(!st.complete||r.claimed)return{claimed:false,status:st};
+    r.claimed=true;r.claimedAt=Date.now();if(!state.dailyJourneyMeta.claimedDates.includes(date))state.dailyJourneyMeta.claimedDates.push(date);
+    const xp=typeof award==='function'?award(r.xpReward):(state.xp=(state.xp||0)+r.xpReward,r.xpReward);state.currency=(state.currency||0)+r.sparklesReward;
+    const row={date,at:r.claimedAt,progressionSessions:st.progressionUnique,reviewSessions:st.reviewSessions,xp,sparkles:r.sparklesReward};state.dailyJourneyMeta.history=[...state.dailyJourneyMeta.history,row].slice(-120);
+    if(notify&&typeof toast==='function')toast(`Günlük yolculuk tamamlandı · +${xp} XP · +${r.sparklesReward} Pırıltı`);
+    try{saveState()}catch(e){}return{claimed:true,reward:{xp,sparkles:r.sparklesReward},status:status(date)};
+  }
+  function journeyHtml(){
+    const st=status(),ss=steps(st),act=nextAction(st),q=window.DEEN_RETENTION?.daily?.()||{done:0},weekly=window.DEEN_RETENTION?.weekly?.()||{days:0,goal:5};
+    const completed=st.complete,headline=completed?'Bugünün yolculuğu tamamlandı.':act.title;
+    const copy=completed?'Yeni öğrenme ve hatırlama hedefin tamam. Bugün daha fazla oturum yapman gerekmiyor.':act.detail;
+    const stepHtml=ss.map((x,i)=>`<div class="v650-step ${x.done?'done':x.current?'current':''}"><i>${x.done?'✓':i+1}</i><b>${esc(x.label)}</b><small>${esc(x.small)}</small></div>`).join('');
+    const cta=completed?primary('ÖĞRENME YOLUNA DÖN',"navigate('learnScreen')"):primary(act.label,act.action);
+    return `<section class="lp-return v650-journey ${completed?'v650-complete':''}"><div class="v650-head"><div><span class="v5-kicker">BUGÜNKÜ YOLCULUK</span></div><div class="v650-plan-badge">${st.done}/${st.total}</div></div><h1>${esc(headline)}</h1><p>${esc(copy)}</p><div class="v650-steps" style="--v650-count:${Math.max(1,ss.length)}">${stepHtml}</div>${cta}<div class="v650-foot"><span>Görevler <b>${q.done||0}/3</b></span><span>Haftalık ritim <b>${Math.min(weekly.days||0,weekly.goal||5)}/${weekly.goal||5}</b></span>${st.due?`<span><b>${st.due}</b> tekrar</span>`:''}</div><div class="v650-soft">Ödüller yalnız öğrenme oturumları içindir; ibadetin kendisi puanlanmaz. Günlük plan bittikten sonra devam etmek isteğe bağlıdır.</div></section>`;
+  }
+  document.addEventListener('deen:return-card-rendered',()=>{try{evaluate(day(),false);const host=$('v5Return');if(host){host.innerHTML=journeyHtml();const stats=$('v5Stats');if(stats?.parentNode&&stats.nextElementSibling!==host)stats.after(host);const streak=$('v622StreakPanel');if(streak?.parentNode&&host.nextElementSibling!==streak)host.after(streak)}}catch(e){console.warn('V6.5.1 daily journey render',e)}});
+
+  document.addEventListener('deen:committed',()=>{try{evaluate(day(),true)}catch(e){console.warn('V6.5.1 journey commit',e)}});
+
+  function decorateResult(){
+    const host=$('v5ResultExtra');if(!host||host.querySelector('.v650-result-loop'))return;const st=status(),ss=steps(st),next=nextAction(st),box=document.createElement('div');box.className='v650-result-loop';
+    box.innerHTML=`<div class="row"><b>Bugünkü yolculuk</b><span>${st.done}/${st.total}</span></div><div class="v650-mini-track">${ss.map(x=>`<i class="${x.done?'done':x.current?'current':''}"></i>`).join('')}</div><p>${st.complete?'Bugünkü plan tamamlandı; bundan sonrası isteğe bağlı.':esc(next.title)}</p>`;host.append(box);
+  }
+  document.addEventListener('deen:lesson-result',()=>{try{evaluate(day(),true);decorateResult()}catch(e){console.warn('V6.5.1 result loop',e)}});
   document.addEventListener('deen:section-result',()=>{try{evaluate(day(),true);decorateResult()}catch(e){}});
 
   const BASE_MIGRATE=typeof migrate==='function'?migrate:null;
@@ -73,22 +108,24 @@
   function wr(key=week()){econ();return state.retentionEconomy.weekly[key]??=( {claimed:false,readyNotified:false,migratedLegacy:false} )}
   function addLedger(type,id,reward){econ();state.retentionEconomy.ledger.push({at:Date.now(),date:day(),type,id,...reward});state.retentionEconomy.ledger=state.retentionEconomy.ledger.slice(-MAX_LEDGER)}
   function hasReview(){try{return (window.DEEN_ADAPTIVE?.plan?.('quick',null,5)?.summary?.count||0)>0}catch(e){return Object.keys(state.reviewSchedule||{}).length>0||!!state.mistakes?.length}}
-  function questLabel(id,target){return({correct:`${target} doğru cevap`,answers:`${target} soru cevapla`,combo:`${target} doğru seri`,review:'1 adaptif tekrar',perfect:'1 kusursuz ders'}[id]||id)}
+  function questLabel(id,target){return({correct:`${target} doğru cevap`,answers:`${target} soru cevapla`,combo:`${target} doğru seri`,review:'1 adaptif tekrar',perfect:'1 kusursuz ders',l1:deenL("1 ders bitir","Finish 1 lesson","1 Lektion abschließen","Termine 1 leçon","أنهِ درسًا واحدًا"),pf:deenL("Bir dersi hatasız bitir","Finish a lesson with no mistakes","Eine Lektion fehlerfrei abschließen","Termine une leçon sans faute","أنهِ درسًا بلا أخطاء"),l3:deenL("3 ders bitir","Finish 3 lessons","3 Lektionen abschließen","Termine 3 leçons","أنهِ 3 دروس")}[id]||id)}
   function makeQuest(id,target){return{id,target,label:questLabel(id,target),reward:0}}
   function freshQuestSet(date){
-    const g=Math.max(1,Math.min(3,Number(state.dailyGoal)||2)),i=g-1,p=[makeQuest('correct',[8,10,12][i]),makeQuest('answers',[12,16,20][i]),makeQuest('combo',[3,4,5][i])];
-    if(hasReview())p.push(makeQuest('review',1));if((state.history||[]).filter(h=>!h.review).length>=2)p.push(makeQuest('perfect',1));return ordered(p,hash(date+'|DEEN|660')).slice(0,3);
+    return [makeQuest('l1',1),makeQuest('pf',1),makeQuest('l3',3)];
   }
+  // The day has one list of tasks: the same three on the home page, in the market and in the profile.
+  const ONE_LIST='l1,pf,l3';
   function activeDaily(d){return ['correct','answers','reviews','xp','perfect','bestCombo'].some(k=>num(d[k])>0)||num(d.lessons)>0||(d.claimedQuestIds||[]).length>0||d.allQuestsClaimed===true}
   window.daily=function(date=day()){
     const d=BASE_DAILY(date);
     if(!activeDaily(d) && (!d.v660QuestSet || !Array.isArray(d.questSet) || d.questSet.some(q=>q?.id==='lessons'))){d.questSet=freshQuestSet(date);d.v660QuestSet=true;d.claimedQuestIds=[];d.allQuestsClaimed=false;}
+    if(date===day()&&(d.questSet||[]).map(q=>q&&q.id).join()!==ONE_LIST){d.questSet=freshQuestSet(date);const r=state.retentionEconomy?.daily?.[date];if(r&&!r.chestClaimed)r.questDoneIds=[]}
     return d;
   };
   function progressionCount(date=day()){try{return window.DEEN_DAILY_JOURNEY?.progressionKeys?.(date)?.length||0}catch(e){return 0}}
-  function qvalue(q,d,date){if(q.id==='correct')return num(d.correct);if(q.id==='answers')return num(d.answers);if(q.id==='combo')return num(d.bestCombo);if(q.id==='review')return num(d.reviews);if(q.id==='perfect')return num(d.perfect);if(q.id==='lessons')return progressionCount(date);return 0}
+  function qvalue(q,d,date){if(q.id==='correct')return num(d.correct);if(q.id==='answers')return num(d.answers);if(q.id==='combo')return num(d.bestCombo);if(q.id==='review')return num(d.reviews);if(q.id==='perfect')return num(d.perfect);if(q.id==='l1'||q.id==='l3')return num(d.lessons);if(q.id==='pf')return num(d.perfect);if(q.id==='lessons')return progressionCount(date);return 0}
   function questStatus(date=day()){
-    const d=daily(date),r=er(date),rows=(d.questSet||[]).map(q=>{const value=qvalue(q,d,date);return{...q,value,done:value>=q.target,sealed:r.questDoneIds.includes(q.id)}});
+    const d=daily(date),r=er(date),rows=(d.questSet||[]).map(q=>{q={...q,label:questLabel(q.id,q.target)};const value=qvalue(q,d,date);return{...q,value,done:value>=q.target,sealed:r.questDoneIds.includes(q.id)}});
     const done=r.questDoneIds.length,complete=rows.length===3&&rows.every(x=>x.done);return{date,rows,seals:done,done,complete,all:complete,allBonus:r.chestClaimed,chestClaimed:r.chestClaimed};
   }
   function journeyComplete(date=day()){try{return !!window.DEEN_DAILY_JOURNEY?.status?.(date)?.complete}catch(e){return false}}
@@ -133,7 +170,7 @@
   };
   window.quests=function(){
     const st=syncQuests(day(),false),c=dailyChest();const rows=st.rows.map(q=>`<div class="v660-quest ${q.sealed?'done':''}"><div class="head"><b>${q.sealed?'✓ ':''}${esc(q.label)}</b><span>${Math.min(q.value,q.target)}/${q.target}</span></div>${bar(q.value/q.target*100)}<p>${q.sealed?'<span class="v660-seal">✦ Sandık mührü kazanıldı</span>':'Tamamlandığında günlük sandığa 1 mühür ekler. Doğrudan para/XP basmaz.'}</p></div>`).join('');const locked=!c.ready&&!c.claimed;
-    return rows+`<div class="v660-chest-card ${locked?'locked':''}"><div class="row"><div><strong>${c.claimed?'✓ Günlük sandık açıldı':c.ready?'Günlük sandık hazır':'Günlük sandık'}</strong><small>${c.claimed?'Bugünün yan hedef ödülü toplandı.':'3 görev mührü + Bugünkü Yolculuk tamamlaması gerekir.'}</small></div><b>${c.seals}/3 ✦</b></div>${c.claimed?'<div class="v660-policy">Bugünkü sandık yeniden açılamaz.</div>':`<button ${c.ready?'':'disabled'} onclick="DEEN_ECONOMY.openDailyChest()">${c.ready?'SANDIĞI AÇ':'SANDIK KİLİTLİ'}</button>`}</div>`;
+    return rows+`<div class="v660-chest-card ${locked?'locked':''}"><div class="row"><div><strong>${c.claimed?'✓ Günlük sandık açıldı':c.ready?'Günlük sandık hazır':'Günlük sandık'}</strong><small>${c.claimed?'Bugünün yan hedef ödülü toplandı.':'3 görev mührü + Bugünkü Yolculuk tamamlaması gerekir.'}</small></div><b>${c.seals}/3 ✦</b></div>${c.claimed?'':`<button ${c.ready?'':'disabled'} onclick="DEEN_ECONOMY.openDailyChest()">${c.ready?'SANDIĞI AÇ':'SANDIK KİLİTLİ'}</button>`}</div>`;
   };
   function chestSheet(kind){
     const c=kind==='weekly'?weeklyChest():dailyChest(),title=kind==='weekly'?'Haftalık ritim sandığı':'Günlük sandık',copy=kind==='weekly'?`${c.days}/5 tamamlanmış günlük yolculuk · +${c.reward.xp} XP · +${c.reward.sparkles} Pırıltı · +${c.reward.freeze} seri koruma`:`${c.seals}/3 görev mührü · +${c.reward.sparkles} Pırıltı`;
@@ -148,7 +185,7 @@
   // The later Next Action module installs its own renderHome within its scope.
   document.addEventListener('deen:return-card-rendered',()=>{try{evaluate(day(),false);const host=$('v5Return')?.querySelector('.v650-journey');if(host&&!host.querySelector('.v660-economy-strip')){const soft=host.querySelector('.v650-soft');soft?.insertAdjacentHTML('beforebegin',economyStrip())}}catch(e){console.warn('V6.6.0 economy return',e)}});
   window.streakPanel=function(){
-    const m=state.streakMeta,w=weeklyChest(),next=nextStreakMilestone(Number(state.streak)||0),rw=next?STREAK_REWARDS[next]:null;sheet('Her gün bir adım',metrics([[m.currentStreak,'mevcut seri'],[m.longestStreak,'en uzun seri'],[m.streakFreeze,'seri koruması']])+'<div class="v5-calendar">'+Array.from({length:7},(_,i)=>{const d=new Date();d.setDate(d.getDate()-6+i);const key=day(d);return `<div class="${m.weeklyActivity[key]?'active':m.freezeDates.includes(key)?'frozen':''}"><small>${d.toLocaleDateString('tr',{weekday:'short'})}</small><span>${m.weeklyActivity[key]?'✓':m.freezeDates.includes(key)?'❄':'·'}</span></div>`}).join('')+'</div>'+`<div class="v54-streak-next"><b>Sıradaki seri kilometre taşı</b><small>${next?`${next} güne ${next-m.currentStreak} gün · +${rw.sparkles} Pırıltı${rw.freeze?' · +'+rw.freeze+' seri koruma':''}`:'365 günlük kilometre taşını tamamladın.'}</small>${next?bar(m.currentStreak/next*100):''}</div>`+`<div class="v660-chest-card ${w.ready?'':'locked'}"><div class="row"><div><strong>${w.claimed?'✓ Haftalık sandık açıldı':w.ready?'Haftalık sandık hazır':'Haftalık ritim sandığı'}</strong><small>5 farklı günde Bugünkü Yolculuk'u tamamla.</small></div><b>${Math.min(w.days,5)}/5</b></div>${w.claimed?'<div class="v660-policy">Bu haftanın ödülü toplandı.</div>':`<button ${w.ready?'':'disabled'} onclick="DEEN_ECONOMY.openWeeklyChest()">${w.ready?'SANDIĞI AÇ':`+${w.reward.xp} XP · +${w.reward.sparkles} PIRILTI`}</button>`}</div>`+'<div class="v660-policy">Seri ilk öğrenme oturumuyla korunur; ödül kilometre taşları yalnız Bugünkü Yolculuk tamamlandığında verilir. Seri koruması ibadet puanı değildir.</div>');
+    const m=state.streakMeta,w=weeklyChest(),next=nextStreakMilestone(Number(state.streak)||0),rw=next?STREAK_REWARDS[next]:null;sheet('Her gün bir adım',metrics([[m.currentStreak,'mevcut seri'],[m.longestStreak,'en uzun seri'],[m.streakFreeze,'seri koruması']])+'<div class="v5-calendar">'+Array.from({length:7},(_,i)=>{const d=new Date();d.setDate(d.getDate()-6+i);const key=day(d);return `<div class="${m.weeklyActivity[key]?'active':m.freezeDates.includes(key)?'frozen':''}"><small>${d.toLocaleDateString('tr',{weekday:'short'})}</small><span>${m.weeklyActivity[key]?'✓':m.freezeDates.includes(key)?'❄':'·'}</span></div>`}).join('')+'</div>'+`<div class="v54-streak-next"><b>Sıradaki seri kilometre taşı</b><small>${next?`${next} güne ${next-m.currentStreak} gün · +${rw.sparkles} Pırıltı${rw.freeze?' · +'+rw.freeze+' seri koruma':''}`:'365 günlük kilometre taşını tamamladın.'}</small>${next?bar(m.currentStreak/next*100):''}</div>`+`<div class="v660-chest-card ${w.ready?'':'locked'}"><div class="row"><div><strong>${w.claimed?'✓ Haftalık sandık açıldı':w.ready?'Haftalık sandık hazır':'Haftalık ritim sandığı'}</strong><small>5 farklı günde Bugünkü Yolculuk'u tamamla.</small></div><b>${Math.min(w.days,5)}/5</b></div>${w.claimed?'<div class="v660-policy">Bu haftanın ödülü toplandı.</div>':`<button ${w.ready?'':'disabled'} onclick="DEEN_ECONOMY.openWeeklyChest()">${w.ready?'SANDIĞI AÇ':`+${w.reward.xp} XP · +${w.reward.sparkles} ${deenL("PIRILTI","SPARKLES","FUNKELN","ÉCLATS","بريق")}`}</button>`}</div>`+'<div class="v660-policy">Seri ilk öğrenme oturumuyla korunur; ödül kilometre taşları yalnız Bugünkü Yolculuk tamamlandığında verilir. Seri koruması ibadet puanı değildir.</div>');
   };
   document.addEventListener('deen:profile-rendered',()=>{try{evaluate(day(),false);const body=$('profileScreenBody');if(body){const weeklyCards=[...body.querySelectorAll('.v54-week-card')];for(const card of weeklyCards){const w=weeklyChest();card.classList.toggle('claimed',w.claimed);card.innerHTML=`<div class="v5-row"><div><strong>Haftalık ritim sandığı</strong><small>5 farklı günde Bugünkü Yolculuk'u tamamla</small></div><b>${Math.min(w.days,5)}/5</b></div><div class="v54-week-dots">${Array.from({length:5},(_,i)=>`<i class="${i<w.days?'on':''}"></i>`).join('')}</div><small>${w.claimed?'✓ Bu haftanın sandığı açıldı':w.ready?'🎁 Sandık hazır · Seri panelinden aç':`Ödül: +${w.reward.xp} XP · +${w.reward.sparkles} Pırıltı · +${w.reward.freeze} seri koruma`}</small>`}const footer=body.querySelector('.v5-footer-note');if(footer)footer.innerHTML='DEEN 6.6.0 · Retention Economy<br>XP ve Pırıltı yalnız öğrenme sistemini oyunlaştırır; ibadet puanlanmaz.'}}catch(e){console.warn('V6.6.0 profile',e)}});
   // Unit ceremony must reflect the user-facing 5-stage macro architecture, not the old 7 technical stages.
@@ -229,39 +266,3 @@
     return{icon:'✓',title:'Haftalık ritim tamamlandı',copy:'Yeni haftada sayaç yeniden başlar; dini içerik erişimi bu ödül sistemine bağlı değildir.',action:null};
   }
   function meta(kind,c){
-    if(kind==='daily')return{tier:'KÜÇÜK SANDIK',title:c.claimed?'Günlük sandık açıldı':c.ready?'Günlük sandığın hazır':'Günlük sandık',sub:c.claimed?'Bugünün görev ödülü daha önce toplandı.':c.ready?'3 görev mührü ve Bugünkü Yolculuk tamamlandı.':'3 görev mührü + tamamlanmış Bugünkü Yolculuk gerekir.',medium:false,progress:`${Math.min(Number(c.seals)||0,3)}/3 mühür`,pct:Math.min(100,(Number(c.seals)||0)/3*100)};
-    return{tier:'ORTA SANDIK',title:c.claimed?'Haftalık sandık açıldı':c.ready?'Haftalık ritim ödülü hazır':'Haftalık ritim sandığı',sub:c.claimed?'Bu haftanın ödülü daha önce toplandı.':c.ready?'5 farklı günde Daily Journey tamamlandı.':'5 farklı günde Bugünkü Yolculuk tamamla.',medium:true,progress:`${Math.min(Number(c.days)||0,5)}/5 gün`,pct:Math.min(100,(Number(c.days)||0)/5*100)};
-  }
-  function rewardsFor(kind,c,claimedResult){
-    const r=safe(claimedResult?.reward||c.reward);
-    if(kind==='daily')return[{icon:'◇',value:Number(r.sparkles)||0,label:'PIRILTI',key:'sparkles'}];
-    return[{icon:'XP',value:Number(r.xp)||0,label:'BONUS XP',key:'xp'},{icon:'◇',value:Number(r.sparkles)||0,label:'PIRILTI',key:'sparkles'},{icon:'❄',value:Number(r.freeze)||0,label:'SERİ KORUMA',key:'freeze'}];
-  }
-  function animateNumber(el,target){target=Math.max(0,Math.round(Number(target)||0));if(off()||target<2){el.textContent='+'+target;return}const start=performance.now(),dur=520;const tick=t=>{const p=Math.min(1,Math.max(0,(t-start)/dur)),e=1-Math.pow(1-p,3);el.textContent='+'+Math.round(target*e);if(p<1)requestAnimationFrame(tick)};requestAnimationFrame(tick)}
-  function renderLoot(host,items){host.style.setProperty('--cols',String(Math.max(1,items.length)));host.innerHTML=items.map((x,i)=>`<div class="v670-loot-item" style="--delay:${i*100}ms"><div class="v670-loot-icon">${esc670(x.icon)}</div><strong data-reward="${esc670(x.key)}">+0</strong><small>${esc670(x.label)}</small></div>`).join('');setTimeout(()=>items.forEach(x=>{const el=host.querySelector(`[data-reward="${x.key}"]`);if(el)animateNumber(el,x.value)}),off()?0:260)}
-  function openReward(kind){
-    closeExisting(); const st=status(),c=safe(kind==='weekly'?st.weeklyChest:st.dailyChest),m=meta(kind,c),claimed=!!c.claimed,ready=!!c.ready,next=nextTarget(kind);
-    const d=document.createElement('dialog');d.className='v670-reward';d.setAttribute('aria-labelledby','v670Title');
-    d.innerHTML=`<div class="v670-card ${m.medium?'medium':''} ${claimed?'claimed opened':''}"><div class="v670-glow"></div><div class="v670-rings"></div><button class="v670-close" aria-label="Kapat">×</button><div class="v670-tier">${m.tier}</div><h2 id="v670Title">${esc670(m.title)}</h2><p class="v670-sub">${esc670(m.sub)}</p><div class="v670-chest-stage"><div class="v670-rays"></div><div class="v670-chest"><div class="v670-chest-lid"></div><div class="v670-chest-base"></div><div class="v670-chest-band"></div><div class="v670-lock"></div></div><div class="v670-sparks"><i>✦</i><i>✦</i><i>✦</i><i>✦</i><i>✦</i><i>✦</i></div></div><div class="v670-progress"><div class="v670-progress-row"><span>${kind==='daily'?'Görev mühürleri':'Tamamlanmış günler'}</span><b>${esc670(m.progress)}</b></div><div class="v670-track"><i style="--pct:${m.pct}%"></i></div></div><button class="v670-open" ${(!ready||claimed)?'disabled':''}>${claimed?'DAHA ÖNCE AÇILDI':ready?'SANDIĞI AÇ':'SANDIK HENÜZ KİLİTLİ'}</button><div class="v670-reveal"><div class="v670-loot"></div><div class="v670-next"><div class="v670-next-icon">${esc670(next.icon)}</div><div><b>${esc670(next.title)}</b><small>${esc670(next.copy)}</small></div></div><button class="v670-continue">${next.action==='weekly'?'HAFTALIK SANDIĞA GEÇ':'YOLCULUĞA DÖN'}</button></div><div class="v670-safety">Ödül öğrenme ve hatırlama davranışına aittir; ibadetin kendisi puanlanmaz. Premium dini içeriği kilitlemez.</div></div>`;
-    document.getElementById('phone')?.append(d); d.showModal();
-    const card=d.querySelector('.v670-card'),open=d.querySelector('.v670-open'),reveal=d.querySelector('.v670-reveal'),loot=d.querySelector('.v670-loot'),cont=d.querySelector('.v670-continue'),x=d.querySelector('.v670-close');let busy=false;
-    const close=()=>{try{d.close()}catch(e){}d.remove()};x.onclick=close;d.oncancel=e=>{e.preventDefault();close()};
-    if(claimed){renderLoot(loot,rewardsFor(kind,c,null));reveal.style.display='block';reveal.style.opacity='1';reveal.style.transform='none'}
-    open.onclick=()=>{
-      if(busy||!ready||claimed)return;busy=true;open.disabled=true;open.textContent='AÇILIYOR…';
-      let res;try{res=kind==='daily'?BASE_CLAIM_DAILY?.():BASE_CLAIM_WEEKLY?.()}catch(e){res={claimed:false,error:String(e)}}
-      if(!res?.claimed){busy=false;open.textContent='TEKRAR DENE';open.disabled=false;return}
-      card.classList.add('opened');try{sound?.('unlock');DEENFeel?.haptic?.('complete')}catch(e){}if(!off())try{DEENFeel?.particles?.(d.querySelector('.v670-chest-stage'),8,'reward','gold',900)}catch(e){}
-      renderLoot(loot,rewardsFor(kind,c,res));
-      setTimeout(()=>{open.hidden=true;reveal.style.display='block';requestAnimationFrame(()=>{reveal.style.opacity='1';reveal.style.transform='none';cont.focus()})},off()?0:420);
-      try{state.rewardPresentationMeta={version:VERSION,lastReveal:{at:Date.now(),kind,reward:res.reward}};saveState()}catch(e){}
-    };
-    cont.onclick=()=>{const goWeekly=next.action==='weekly';close();if(goWeekly)setTimeout(()=>openReward('weekly'),50)};
-    return d;
-  }
-  if(window.DEEN_ECONOMY){
-    window.DEEN_ECONOMY.openDailyChest=()=>openReward('daily');
-    window.DEEN_ECONOMY.openWeeklyChest=()=>openReward('weekly');
-  }
-  document.addEventListener('deen:ceremony-opened',event=>{
-    const e=event?.detail?.event;

@@ -12,7 +12,7 @@ App Store Connect › Uygulamalar › Ilnura. İlk sürüm **ücretsiz ve satı�
 | Telif hakkı | 2026 ILGAZ FINDIK |
 | Gizlilik Politikası URL | https://ilgazfindik.github.io/DEEN-App/legal/privacy.html |
 | Destek URL | https://github.com/ilgazfindik/DEEN-App/issues |
-| Kids Category (Çocuk kategorisi) | **Seçme** (politika 13 yaş altına yönelik olmadığını söylüyor) |
+| Kids Category (Çocuk kategorisi) | **Seçme** (uygulama her yaşa açık; “Çocuk (8–12)” profilinde hesap, lig ve halka kapalı, veri cihazda kalır) |
 
 ## 2. App Privacy (gizlilik) cevapları
 "Do you collect data?" → **Yes**. "Tracking" (izleme) → **No**, her satırda.

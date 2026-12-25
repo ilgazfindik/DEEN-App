@@ -178,7 +178,7 @@
  /* ---- Seasons: Ramadan and the two Eids, from the device's own Hijri calendar (Umm al-Qura, calculation based: it can differ by a day from the moon-sighting calendar). ---- */
  const HJ=(()=>{try{return new Intl.DateTimeFormat('en-u-ca-islamic-umalqura-nu-latn',{day:'numeric',month:'numeric',year:'numeric'})}catch(_){return null}})();
  function hijri(d){if(!HJ)return null;try{const p=HJ.formatToParts(d),g=t=>Number((p.find(x=>x.type===t)||{}).value);const m=g('month'),dd=g('day');return m&&dd?{m,d:dd}:null}catch(_){return null}}
- const seasonOf=h=>!h?null:(h.m===9?'ramadan':((h.m===10&&h.d<=4)||(h.m===12&&h.d>=10&&h.d<=13))?'eid':null);
+ const seasonOf=h=>!h?null:(h.m===9?'ramadan':((h.m===10&&h.d<=3)||(h.m===12&&h.d>=10&&h.d<=13))?'eid':null);
  function seasonFor(date){
   const id=seasonOf(hijri(date));if(!id)return null;
   let left=0;for(let i=1;i<=40;i++){if(seasonOf(hijri(new Date(date.getTime()+i*864e5)))!==id)break;left=i}

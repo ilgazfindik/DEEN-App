@@ -13,7 +13,7 @@ const IPHONE='Mozilla/5.0 (iPhone; CPU iPhone OS 18_6 like Mac OS X) AppleWebKit
  await new Promise(r=>server.listen(0,'127.0.0.1',r));const url='http://127.0.0.1:'+server.address().port+'/index.html';
  let browser;try{browser=await chromium.launch({channel:'chrome',headless:true,args:['--no-sandbox','--disable-dev-shm-usage']})}catch(_){browser=await chromium.launch({headless:true,args:['--no-sandbox']})}
  const ctx=await browser.newContext({viewport:{width:393,height:852},serviceWorkers:'block',userAgent:IPHONE});
- await ctx.addInitScript(()=>{localStorage.setItem('deen_app_language_v1','tr');localStorage.setItem('deen_v4_1_state',JSON.stringify({onboarded:true,energy:30,xp:420,profile:{name:'QA',companion:'cat'},settings:{language:'tr',onboardingLanguageConfirmed:true},completed:[],mistakes:[]}));
+ await ctx.addInitScript(()=>{localStorage.setItem('deen_app_language_v1','tr');localStorage.setItem('deen_v4_1_state',JSON.stringify({onboarded:true,learningProfile:'adult',energy:30,xp:420,profile:{name:'QA',companion:'cat'},settings:{language:'tr',onboardingLanguageConfirmed:true},completed:[],mistakes:[]}));
   window.__nt={calls:[],listeners:{}};window.__hap=[];const log=(n,a)=>{__nt.calls.push([n,a]);};
   // Like Capacitor's injected native bridge: no Capacitor.Plugins, only nativePromise / addListener by plugin name.
   const impl={Haptics:{impact:a=>{__hap.push('impact:'+(a&&a.style))},selectionStart:()=>{},selectionChanged:()=>{},selectionEnd:()=>{}},
@@ -58,7 +58,7 @@ const IPHONE='Mozilla/5.0 (iPhone; CPU iPhone OS 18_6 like Mac OS X) AppleWebKit
  await ctx3.close();
  // Outside the iOS shell nothing changes.
  const ctx2=await browser.newContext({viewport:{width:393,height:852},serviceWorkers:'block',userAgent:IPHONE});
- await ctx2.addInitScript(()=>{localStorage.setItem('deen_app_language_v1','tr');localStorage.setItem('deen_v4_1_state',JSON.stringify({onboarded:true,profile:{name:'QA',companion:'cat'},settings:{language:'tr',onboardingLanguageConfirmed:true},completed:[]}))});
+ await ctx2.addInitScript(()=>{localStorage.setItem('deen_app_language_v1','tr');localStorage.setItem('deen_v4_1_state',JSON.stringify({onboarded:true,learningProfile:'adult',profile:{name:'QA',companion:'cat'},settings:{language:'tr',onboardingLanguageConfirmed:true},completed:[]}))});
  const p2=await ctx2.newPage();await p2.goto(url);await p2.waitForSelector('.navbtn',{timeout:90000});await p2.waitForTimeout(2000);
  const web=await p2.evaluate(()=>({cls:document.documentElement.classList.contains('native-tabbar'),op:getComputedStyle(document.querySelector('nav.bottomnav')).opacity}));
  assert.deepEqual(web,{cls:false,op:'1'},'web build keeps its own bar');console.log('  ok web',JSON.stringify(web));

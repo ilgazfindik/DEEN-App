@@ -1,3 +1,53 @@
+    exposure:u=>clone(exposure(u)),
+    uniqueCap:id=>{const d=defById(id);return d?uniqueCap(d):0},
+    lessonNewQuota:(id,no)=>{const d=defById(id);return d?lessonNewQuota(d,no):0},
+    pool:id=>{const d=defById(id);return d?safeStageQuestions(d).map(q=>q.id):[]},
+    unitPool:u=>safeUnitQuestions(u).map(q=>q.id),
+    ensure:()=>ensureState(),
+    rebuild:()=>rebuildExposureFromAssignments(),
+    leakageCheck:(id,ids,seen=[])=>{const d=defById(id);const qs=(ids||[]).map(x=>QMAP?.get?.(x)||QUESTIONS.find(q=>q.id===x)).filter(Boolean);return d?leakageCheck(d,qs,seen):[]}
+  };
+  window.DEEN_V632={version:'6.3.3',firstPassTarget:UNIT_FIRST_PASS_TARGET,genericUniqueCaps:[...GENERIC_UNIQUE_CAPS],u03UniqueCaps:[...U03_UNIQUE_CAPS],exposure:u=>clone(exposure(u))};
+  saveState();setTimeout(()=>{try{window.DEEN_PEDAGOGY.ensure();window.DEEN_PEDAGOGY.rebuild();updateUI()}catch(e){console.warn('V6.3.3 init',e)}},60);
+})();
+</script>
+
+<style id="deen-v633-retention-css">
+/* DEEN v6.3.3 — durable review memory + mini-lesson debrief. */
+.v633-debrief{margin-top:12px;border:1px solid rgba(104,205,188,.24);background:linear-gradient(180deg,rgba(8,39,47,.82),rgba(7,28,36,.9));border-radius:16px;padding:12px;text-align:left}
+.v633-debrief .head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:9px}.v633-debrief .head b{font-size:11px;color:#e9f4f2}.v633-debrief .head span{font-size:7px;letter-spacing:1px;color:#d9c27d;font-weight:900}
+.v633-debrief-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}.v633-debrief-grid>div{border:1px solid rgba(79,119,130,.34);border-radius:12px;padding:8px 6px;background:rgba(5,26,34,.72);text-align:center}.v633-debrief-grid strong{display:block;font-size:13px;color:#f1f6f4}.v633-debrief-grid small{display:block;margin-top:3px;font-size:7px;color:#8fa6ac;letter-spacing:.45px}
+.v633-debrief p{margin:9px 0 0;font-size:9px;line-height:1.45;color:#b8cccf}.v633-debrief .next{color:#e2c97f}
+@media(max-width:390px){.v633-debrief{padding:10px}.v633-debrief-grid{gap:5px}.v633-debrief-grid>div{padding:7px 4px}.v633-debrief-grid strong{font-size:12px}}
+</style>
+<script id="deen-v633-retention-js">
+(() => {
+  if(window.__deenV633RetentionApplied)return;
+  window.__deenV633RetentionApplied=true;
+  window.DEEN_RETENTION_SCHEDULER_VERSION='6.3.3';
+  window.DEEN_V633={version:'6.3.3',stateVersion:10};
+  const clone633=x=>{try{return JSON.parse(JSON.stringify(x))}catch(e){return x}};
+  function ensureTelemetry(){
+    state.pedagogyTelemetry=state.pedagogyTelemetry&&typeof state.pedagogyTelemetry==='object'?state.pedagogyTelemetry:{};
+    state.pedagogyTelemetry.version='6.3.3';
+    state.pedagogyTelemetry.lessons=state.pedagogyTelemetry.lessons&&typeof state.pedagogyTelemetry.lessons==='object'?state.pedagogyTelemetry.lessons:{};
+    return state.pedagogyTelemetry;
+  }
+  function counts(items,key){return (items||[]).reduce((m,q)=>{const k=q?.[key]||'unknown';m[k]=(m[k]||0)+1;return m},{})}
+  function scheduleSummary(s){
+    const ids=(s?.questions||[]).map(q=>q.id),now=Date.now();let durable=0,dueSoon=0;
+    for(const id of ids){const r=state.reviewSchedule?.[id];if(!r)continue;if(Number(r.stability)>0&&Number(r.nextReview)>Number(r.lastSeen))durable++;if(Number(r.nextReview)>now&&Number(r.nextReview)<=now+DAY)dueSoon++}
+    return {durable,dueSoon};
+  }
+  function record(s,pct){
+    if(!s?.macroStage)return null;const t=ensureTelemetry(),key=`${s.macroId}:L${s.lessonNo}`,prev=t.lessons[key]||{},responses=Array.isArray(s.v5responses)?s.v5responses:[];
+    const row={macroId:s.macroId,unit:s.stage?.unit||null,role:s.macroRole,lessonNo:s.lessonNo,profileKey:s.pedagogyProfile?.key||null,profileTitle:s.pedagogyProfile?.title||null,attempts:(Number(prev.attempts)||0)+1,lastScore:pct,lastAt:Date.now(),questionIds:(s.questions||[]).map(q=>q.id),wrongIds:responses.filter(r=>!r.correct).map(r=>r.id),activityCounts:counts(s.questions,'activity_type'),cognitiveCounts:counts(s.questions,'cognitive_level'),difficultyCounts:counts(s.questions,'difficulty'),review:scheduleSummary(s)};
+    t.lessons[key]=row;const keys=Object.keys(t.lessons);if(keys.length>225)keys.sort((a,b)=>(t.lessons[a]?.lastAt||0)-(t.lessons[b]?.lastAt||0)).slice(0,keys.length-225).forEach(k=>delete t.lessons[k]);return row;
+  }
+  function debrief(s,row){
+    const host=document.getElementById('v5ResultExtra');if(!host||!s?.macroStage||!row)return;host.querySelector('.v633-debrief')?.remove();
+    const d=s.macroDef,m=window.DEEN_FIVE_STAGE?.meta?.(d.id),passed=row.lastScore>=70,nextNo=Math.min(d.lessons,(Number(m?.completedLessons)||0)+1),next=window.DEEN_PEDAGOGY?.profile?.(d.id,nextNo),types=Object.keys(row.activityCounts||{}).filter(k=>k!=='unknown').length,wrong=row.wrongIds.length;
+    const box=document.createElement('div');box.className='v633-debrief';box.innerHTML=`<div class="head"><b>${esc(row.profileTitle||'Mini ders')} · öğrenme özeti</b><span>HAFIZA PLANI AKTİF</span></div><div class="v633-debrief-grid"><div><strong>${types}</strong><small>ETKİNLİK TÜRÜ</small></div><div><strong>${wrong}</strong><small>TEKRAR ÖNCELİĞİ</small></div><div><strong>${row.review.durable}/${row.questionIds.length}</strong><small>KALICI PLAN</small></div></div><p>${passed?(m?.completedLessons>=d.lessons?'Bu macro aşama tamamlandı; bir sonraki düğüm artık açılabilir.':`Sıradaki mini ders: <span class="next">${esc(next?.title||'sonraki adım')}</span>.`):'Aynı atanmış soru seti korunur; tekrar denemesi yeni first-pass içeriği tüketmez.'}</p>`;host.append(box);
   }
   let v633PendingResult=null;
   document.addEventListener('deen:lesson-result-before',e=>{
@@ -267,14 +317,14 @@
   function planCardHtml(p){
     const concepts=conceptRows().slice(0,5),chips=concepts.map(c=>`<span class="v640-concept-chip ${c.due?'due':c.score<60?'weak':''}">${esc(c.topic)} · %${c.score}</span>`).join('');
     const action=p.summary.count?primary('ADAPTİF TEKRARI BAŞLAT · '+p.summary.count+' SORU',"startSmartReview('smart')"):'<button class="v5-primary" type="button" disabled>İLK DERSİ TAMAMLA</button>';
-    return `<div class="v640-memory-card"><div class="top"><div><div class="eyebrow">ADAPTIVE MEMORY ENGINE · v6.4</div><h2>Bugünkü hafıza planın</h2><p>${p.summary.count?(p.summary.due?'Vadesi gelen bilgiler önce geliyor.':'Vadesi gelen soru yok; plan zayıf kavramlar ve kontrollü varyasyonlarla dengeleniyor.'):'İlk mini dersini tamamladığında kişisel tekrar planın burada oluşacak.'}</p></div><div class="v640-plan-count"><div><b>${p.summary.count}</b><small>SORU</small></div></div></div><div class="v640-plan-metrics"><div><b>${p.summary.due}</b><small>VADESİ GELEN</small></div><div><b>${p.summary.mistakes}</b><small>YANLIŞ ÖNCELİĞİ</small></div><div><b>${p.summary.activityTypes}</b><small>ETKİNLİK TÜRÜ</small></div></div><div class="v640-concepts">${chips||'<span class="v640-concept-chip">İlk dersinden sonra kişiselleşir</span>'}</div>${action}</div>`;
+    return `<div class="v640-memory-card"><div class="top"><div><div class="eyebrow">ADAPTIVE MEMORY ENGINE · v6.4</div><h2>Bugünkü hafıza planın</h2><p>${p.summary.count?(p.summary.due?'Vadesi gelen bilgiler önce geliyor.':'Bugün tekrar zamanı gelen soru yok; zorlandığın konulara bakıyoruz.'):'İlk mini dersini tamamladığında kişisel tekrar planın burada oluşacak.'}</p></div><div class="v640-plan-count"><div><b>${p.summary.count}</b><small>SORU</small></div></div></div><div class="v640-plan-metrics"><div><b>${p.summary.due}</b><small>VADESİ GELEN</small></div><div><b>${p.summary.mistakes}</b><small>YANLIŞ ÖNCELİĞİ</small></div><div><b>${p.summary.activityTypes}</b><small>ETKİNLİK TÜRÜ</small></div></div><div class="v640-concepts">${chips||'<span class="v640-concept-chip">İlk dersinden sonra kişiselleşir</span>'}</div>${action}</div>`;
   }
   const BASE_REVIEW_VIEW=window.reviewView;
   window.reviewView=function(){
     ensureAdaptive();const p=plan('smart',null,7),due=Object.values(state.reviewSchedule||{}).filter(r=>Number(r.nextReview)>0&&Number(r.nextReview)<=now640()).length,concepts=conceptRows(),weak=concepts.filter(c=>c.score<60),unitCards=[];
     for(let n=1;n<=U.length;n++){const u=unitId(n),m=unitMastery(u);if(!m.learnedConcepts)continue;unitCards.push(`<button class="v640-unit-card" onclick="startSmartReview('smart','${u}')"><div class="row"><b>${esc(U[n-1]||('Ünite '+n))}</b><span class="score">%${m.score}</span></div>${bar(m.score)}<small>${m.learnedConcepts} öğrenilmiş kavram · ${m.weak} güçlendirilecek · ${m.due} vadesi gelen</small></button>`)}
     const weakRows=weak.slice(0,5).map(c=>`<div class="v640-weak-row"><div class="row"><b>${esc(c.topic)}</b><span>%${c.score}</span></div><small>${esc(U[Number(c.unit.slice(1))-1]||c.unit)} · ${weakLabel(c)}${c.due?' · '+c.due+' tekrar bekliyor':''}</small></div>`).join('');
-    $('reviewScreenBody').innerHTML=heading('HATIRLA · PEKİŞTİR','Unutmaya göre çalışan tekrar.','Plan, geçmiş cevapların ve tekrar zamanlarınla otomatik değişir.')+planCardHtml(p)+`<div class="v5-tilegrid">`+[['mistakes','Yanlışların',state.mistakes.length+' soru','review'],['weak','Zayıf Kavramlar',weak.length+' kavram · 3 enerji','bulb'],['quick','Hızlı Tekrar','5 soru · Ücretsiz','book'],['due','Vadesi Gelen',due+' soru','review']].map(([mode,title,desc,icon])=>`<button onclick="startSmartReview('${mode}')"><span>${SVG[icon]}</span><b>${title}</b><small>${desc}</small></button>`).join('')+`</div><h2 class="v5-section-label">Öğrenme hafızası</h2>${weakRows?`<div class="v640-weak-list">${weakRows}</div>`:'<p class="v5-muted">Henüz yeterli cevap geçmişi yok. Birkaç ders sonra zayıf kavramlar burada görünür.</p>'}<h2 class="v5-section-label">Ünite bazında</h2>${unitCards.join('')||'<p class="v5-muted">İlk üniteni oynadıkça burada kişisel hafıza skoru oluşur.</p>'}<p class="v5-muted">Bu skor yalnız öğrenme ve hatırlama performansını yönetir; dinî yeterlilik veya ibadet değeri değildir.</p>`;
+    $('reviewScreenBody').innerHTML=heading('HATIRLA · PEKİŞTİR','Unuttuklarına birlikte bakalım.','Plan, geçmiş cevapların ve tekrar zamanlarınla otomatik değişir.')+planCardHtml(p)+`<div class="v5-tilegrid">`+[['mistakes','Yanlışların',state.mistakes.length+' soru','review'],['weak','Zayıf Kavramlar',weak.length+' kavram · 3 enerji','bulb'],['quick','Hızlı Tekrar','5 soru · Ücretsiz','book'],['due','Vadesi Gelen',due+' soru','review']].map(([mode,title,desc,icon])=>`<button onclick="startSmartReview('${mode}')"><span>${SVG[icon]}</span><b>${title}</b><small>${desc}</small></button>`).join('')+`</div><h2 class="v5-section-label">Öğrenme hafızası</h2>${weakRows?`<div class="v640-weak-list">${weakRows}</div>`:'<p class="v5-muted">Henüz yeterli cevap geçmişi yok. Birkaç ders sonra zayıf kavramlar burada görünür.</p>'}<h2 class="v5-section-label">Ünite bazında</h2>${unitCards.join('')||'<p class="v5-muted">İlk üniteni oynadıkça burada kişisel hafıza skoru oluşur.</p>'}<p class="v5-muted">Bu skor yalnız öğrenme ve hatırlama performansını yönetir; dinî yeterlilik veya ibadet değeri değildir.</p>`;
   };
   document.addEventListener('deen:return-card-rendered',()=>{
     try{const host=$('v5Return'),p=plan('smart',null,7);if(host&&p.summary.count&&conceptRows().length){host.querySelector('.v640-return-hint')?.remove();const x=document.createElement('div');x.className='v640-return-hint';x.innerHTML=`<b>Hafıza planı:</b> ${p.summary.due} vadesi gelen · ${p.summary.mistakes} yanlış önceliği · ${p.summary.concepts} kavram`;host.append(x)}}catch(e){}
@@ -440,38 +490,3 @@
   }
   function nextAction(st=status()){
     const ss=steps(st),cur=ss.find(x=>x.current);
-    if(!cur)return{kind:'done',label:'ÖĞRENME YOLUNA DÖN',action:'DEEN_SHOW_PATH()',title:'Bugünün yolculuğu tamamlandı.',detail:'Bugün için zorunlu bir adım kalmadı. Daha fazlası tamamen isteğe bağlı.'};
-    if(cur.type==='review'){
-      if(st.reviewAvailable)return{kind:'review',label:st.warmupFirst&&!st.lessons?'5 SORULUK ISINMA':'5 SORULUK HATIRLAMA',action:"startSmartReview('quick')",title:st.warmupFirst&&!st.lessons?'Önce hafızanı ısıt.':'Şimdi bilgiyi sabitle.',detail:st.due?`${st.due} tekrar vadesi geldi; kısa plan en önemlileri seçer.`:'5 soruluk adaptif tekrar, bugünkü öğrenmeyi hafızada tutmaya yardım eder.'};
-      if(st.nextLearning)return{kind:'lesson',label:'DERSLE DEVAM ET',action:st.nextLearning.action,title:'Tekrar planı dersinden sonra oluşacak.',detail:st.nextLearning.title+' · '+st.nextLearning.detail};
-      return{kind:'empty',label:'ÖĞRENME YOLUNA DÖN',action:'DEEN_SHOW_PATH()',title:'Tekrar planı için önce öğrenme geçmişi gerekiyor.',detail:'İlk öğrenme oturumundan sonra kişisel hafıza planın oluşur.'};
-    }
-    if(st.nextLearning)return{kind:st.nextLearning.kind,label:st.nextLearning.kind==='final'?'FİNALE GİR':'SIRADAKİ MİNİ DERS',action:st.nextLearning.action,title:st.nextLearning.kind==='final'?st.nextLearning.title:'Bugünkü yeni öğrenmeye devam et.',detail:st.nextLearning.title+' · '+st.nextLearning.detail};
-    if(st.reviewAvailable)return{kind:'review',label:'HIZLI TEKRAR',action:"startSmartReview('quick')",title:'Yeni içerik tamamlandı.',detail:'Bugün kısa bir tekrar yaparak hafızanı canlı tutabilirsin.'};
-    return{kind:'done',label:'YOLA DÖN',action:'DEEN_SHOW_PATH()',title:'Bugünkü öğrenme hazır.',detail:'Kaldığın noktadan devam edebilirsin.'};
-  }
-  function evaluate(date=day(),notify=true){
-    ensureJourney();const st=status(date),r=rec(date);if(!st.complete||r.claimed)return{claimed:false,status:st};
-    r.claimed=true;r.claimedAt=Date.now();if(!state.dailyJourneyMeta.claimedDates.includes(date))state.dailyJourneyMeta.claimedDates.push(date);
-    const xp=typeof award==='function'?award(r.xpReward):(state.xp=(state.xp||0)+r.xpReward,r.xpReward);state.currency=(state.currency||0)+r.sparklesReward;
-    const row={date,at:r.claimedAt,progressionSessions:st.progressionUnique,reviewSessions:st.reviewSessions,xp,sparkles:r.sparklesReward};state.dailyJourneyMeta.history=[...state.dailyJourneyMeta.history,row].slice(-120);
-    if(notify&&typeof toast==='function')toast(`Günlük yolculuk tamamlandı · +${xp} XP · +${r.sparklesReward} Pırıltı`);
-    try{saveState()}catch(e){}return{claimed:true,reward:{xp,sparkles:r.sparklesReward},status:status(date)};
-  }
-  function journeyHtml(){
-    const st=status(),ss=steps(st),act=nextAction(st),q=window.DEEN_RETENTION?.daily?.()||{done:0},weekly=window.DEEN_RETENTION?.weekly?.()||{days:0,goal:5};
-    const completed=st.complete,headline=completed?'Bugünün yolculuğu tamamlandı.':act.title;
-    const copy=completed?'Yeni öğrenme ve hatırlama hedefin tamam. Bugün daha fazla oturum yapman gerekmiyor.':act.detail;
-    const stepHtml=ss.map((x,i)=>`<div class="v650-step ${x.done?'done':x.current?'current':''}"><i>${x.done?'✓':i+1}</i><b>${esc(x.label)}</b><small>${esc(x.small)}</small></div>`).join('');
-    const cta=completed?primary('ÖĞRENME YOLUNA DÖN',"navigate('learnScreen')"):primary(act.label,act.action);
-    return `<section class="lp-return v650-journey ${completed?'v650-complete':''}"><div class="v650-head"><div><span class="v5-kicker">BUGÜNKÜ YOLCULUK</span></div><div class="v650-plan-badge">${st.done}/${st.total}</div></div><h1>${esc(headline)}</h1><p>${esc(copy)}</p><div class="v650-steps" style="--v650-count:${Math.max(1,ss.length)}">${stepHtml}</div>${cta}<div class="v650-foot"><span>Görevler <b>${q.done||0}/3</b></span><span>Haftalık ritim <b>${Math.min(weekly.days||0,weekly.goal||5)}/${weekly.goal||5}</b></span>${st.due?`<span><b>${st.due}</b> tekrar</span>`:''}</div><div class="v650-soft">Ödüller yalnız öğrenme oturumları içindir; ibadetin kendisi puanlanmaz. Günlük plan bittikten sonra devam etmek isteğe bağlıdır.</div></section>`;
-  }
-  document.addEventListener('deen:return-card-rendered',()=>{try{evaluate(day(),false);const host=$('v5Return');if(host){host.innerHTML=journeyHtml();const stats=$('v5Stats');if(stats?.parentNode&&stats.nextElementSibling!==host)stats.after(host);const streak=$('v622StreakPanel');if(streak?.parentNode&&host.nextElementSibling!==streak)host.after(streak)}}catch(e){console.warn('V6.5.1 daily journey render',e)}});
-
-  document.addEventListener('deen:committed',()=>{try{evaluate(day(),true)}catch(e){console.warn('V6.5.1 journey commit',e)}});
-
-  function decorateResult(){
-    const host=$('v5ResultExtra');if(!host||host.querySelector('.v650-result-loop'))return;const st=status(),ss=steps(st),next=nextAction(st),box=document.createElement('div');box.className='v650-result-loop';
-    box.innerHTML=`<div class="row"><b>Bugünkü yolculuk</b><span>${st.done}/${st.total}</span></div><div class="v650-mini-track">${ss.map(x=>`<i class="${x.done?'done':x.current?'current':''}"></i>`).join('')}</div><p>${st.complete?'Bugünkü plan tamamlandı; bundan sonrası isteğe bağlı.':esc(next.title)}</p>`;host.append(box);
-  }
-  document.addEventListener('deen:lesson-result',()=>{try{evaluate(day(),true);decorateResult()}catch(e){console.warn('V6.5.1 result loop',e)}});

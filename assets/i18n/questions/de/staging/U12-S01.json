@@ -174,7 +174,7 @@
         "correct_order": null
       },
       "display": {
-        "question_tr": "Grundbegriff: Was wird beim Kopf während der Gebetswaschung gemacht?",
+        "question_tr": "Grundbegriff: Was ordnet der Vers über die Gebetswaschung (Al-Maida 5:6) für den Kopf an?",
         "explanation_tr": "Al-Maida 5:6 erwähnt das feuchte Abstreichen des Kopfes.",
         "activity_type": "multiple_choice",
         "options_tr": [
@@ -336,10 +336,10 @@
         "explanation_tr": "Mâide 5:6'da başın mesh edilmesi zikredilir.",
         "activity_type": "fill_blank",
         "options_tr": [
-          "temizlik",
-          "yüz",
+          "terk",
+          "tıraş",
           "mesh",
-          "dirseklerle"
+          "ihmal"
         ],
         "correct_answer": "mesh",
         "pairs": null,
@@ -347,14 +347,14 @@
         "correct_order": null
       },
       "display": {
-        "question_tr": "Ergänze: Bei der Gebetswaschung wird der Kopf feucht ______.",
+        "question_tr": "Ergänze: Bei der Gebetswaschung wird der Kopf ______.",
         "explanation_tr": "Al-Maida 5:6 erwähnt das feuchte Abstreichen des Kopfes.",
         "activity_type": "fill_blank",
         "options_tr": [
-          "Reinigung",
-          "Gesicht",
+          "ausgelassen",
+          "rasiert",
           "abgestrichen",
-          "Ellenbogen"
+          "vernachlässigt"
         ],
         "correct_answer": "abgestrichen",
         "pairs": null,
@@ -370,13 +370,13 @@
     "DEEN-U12-S01-011": {
       "source": {
         "question_tr": "Boşluğu tamamla: Abdestte niyetin hükmünde mezhepler arasında ___ vardır.",
-        "explanation_tr": "Din İşleri Yüksek Kurulu Hanefîlerde niyetin sünnet diğer üç mezhepte farz kabul edildiğini belirtir. Ilnura bu farkı tek doğru mezhep varmış gibi puanlamaz.",
+        "explanation_tr": "Din İşleri Yüksek Kurulu, niyetin Hanefîlerde sünnet, diğer üç mezhepte farz kabul edildiğini belirtir.",
         "activity_type": "fill_blank",
         "options_tr": [
-          "temizlik",
-          "yüz",
+          "tam birlik",
+          "yasak",
           "farklılık",
-          "dirseklerle"
+          "düşmanlık"
         ],
         "correct_answer": "farklılık",
         "pairs": null,
@@ -385,13 +385,13 @@
       },
       "display": {
         "question_tr": "Ergänze: In den Rechtsschulen bestehen ______ bezüglich der Einstufung der Absicht bei der Gebetswaschung.",
-        "explanation_tr": "Der Hohe Rat für Religionsangelegenheiten bezeichnet die Absicht in der hanafitischen Rechtsschule als Sunna, in den drei anderen als verpflichtend. Ilnura bewertet diese gültige Meinungsverschiedenheit nicht einseitig.",
+        "explanation_tr": "Der Hohe Rat für Religionsangelegenheiten erklärt, dass die Absicht bei den Hanafiten als Sunna gilt, in den drei anderen Rechtsschulen als Pflicht (Fard).",
         "activity_type": "fill_blank",
         "options_tr": [
-          "Reinigung",
-          "Gesicht",
+          "völlig gleiche Ansichten",
+          "Verbote",
           "Unterschiede",
-          "Ellenbogen"
+          "Feindschaften"
         ],
         "correct_answer": "Unterschiede",
         "pairs": null,
@@ -410,10 +410,10 @@
         "explanation_tr": "Abdest belirli organların yıkanması veya mesh edilmesiyle yapılan özel bir hükmî temizliktir.",
         "activity_type": "fill_blank",
         "options_tr": [
-          "yüz",
-          "dirseklerle",
+          "dua",
+          "oruç",
           "temizlik",
-          "mesh"
+          "sadaka"
         ],
         "correct_answer": "temizlik",
         "pairs": null,
@@ -425,10 +425,10 @@
         "explanation_tr": "Die Gebetswaschung ist eine bestimmte rituelle Reinigung durch Waschen oder feuchtes Abstreichen bestimmter Körperteile.",
         "activity_type": "fill_blank",
         "options_tr": [
-          "Gesicht",
-          "Ellenbogen",
+          "Bittgebete",
+          "Fastenzeit",
           "Reinigung",
-          "abgestrichen"
+          "Almosengabe"
         ],
         "correct_answer": "Reinigung",
         "pairs": null,
@@ -447,10 +447,10 @@
         "explanation_tr": "Kur'an su bulunmadığında temiz toprakla teyemmüm ruhsatını bildirir.",
         "activity_type": "missing_item",
         "options_tr": [
-          "temizlik",
-          "yüz",
+          "itikâf",
+          "tavaf",
           "teyemmüm",
-          "dirseklerle"
+          "sa’y"
         ],
         "correct_answer": "teyemmüm",
         "pairs": null,
@@ -462,10 +462,10 @@
         "explanation_tr": "Der Koran erlaubt die rituelle Trockenreinigung mit reiner Erde, wenn Wasser nicht zur Verfügung steht.",
         "activity_type": "missing_item",
         "options_tr": [
-          "Reinigung",
-          "Gesicht",
+          "I‘tikaf",
+          "Tawaf",
           "Tayammum",
-          "Ellenbogen"
+          "Sa‘y"
         ],
         "correct_answer": "Tayammum",
         "pairs": null,
@@ -484,10 +484,10 @@
         "explanation_tr": "Diyanet'in teyemmüm açıklaması suyu kullanma imkânı olmadığında da teyemmüm ruhsatını kapsar.",
         "activity_type": "missing_item",
         "options_tr": [
-          "temizlik",
-          "yüz",
+          "fidye",
+          "seferîlik",
           "teyemmüm",
-          "dirseklerle"
+          "iftar"
         ],
         "correct_answer": "teyemmüm",
         "pairs": null,
@@ -499,10 +499,10 @@
         "explanation_tr": "Die Diyanet erläutert, dass Tayammum auch gestattet sein kann, wenn Wasser nicht verwendet werden kann.",
         "activity_type": "missing_item",
         "options_tr": [
-          "Reinigung",
-          "Gesicht",
+          "Zahlen der Fidya",
+          "Reisegebet",
           "Tayammum",
-          "Ellenbogen"
+          "Fastenbrechen"
         ],
         "correct_answer": "Tayammum",
         "pairs": null,

@@ -5,7 +5,7 @@
  'use strict';
  if(window.DEEN_ACCOUNT)return;
  const TABLE='progress',META='deen_cloud_meta',BACKUP='deen_cloud_backup',AUTH_KEY='deen-auth-v2',MAX=2900000;
- const SKIP=/^(deen_cloud_meta|deen_cloud_backup|deen_cloud_dev\b|deen_cloud_apple|deen_cloud_native|deen_premium_entitlement_v1|deen_v57_last_good_state|deen_v5_migration_backup|deen_app_language_v1|deen_admin_|deen_dev)/;
+ const SKIP=/^(deen_cloud_meta|deen_cloud_backup|deen_cloud_dev\b|deen_cloud_apple|deen_cloud_native|deen_premium_entitlement_v1|deen_v57_last_good_state|deen_v5_migration_backup|deen_app_language_v1|deen_admin_|deen_dev|deen_v5_before_|deen_v57_before_|deen_corrupt_state_backup|deen_auth_recovery|deen_city_pub_v1|deen_storage_probe)/;
  const S={
   tr:{cHere:'Bu cihaz',cCloud:'Hesabın',undo:'Önceki kopyayı geri getir',undoNote:'Değiştirilen ilerlemenin saklanan kopyası:',appleNote:'Apple ile giriş yaptıysan bağlantıyı iPhone Ayarları › Apple hesabın › Apple ile Giriş bölümünden de kaldırabilirsin.',remDeniedApp:'Bildirim izni verilmedi. iPhone Ayarları’ndan izin verebilirsin.',saveT:'İlerlemeni kaybetme',saveB:'Ücretsiz hesap aç: ilerlemen yedeklensin, başka cihazda da devam edebil.',saveBtn:'Hesap aç',saveLater:'Şimdi değil',remind:'Günlük hatırlatma',remindSub:'O gün çalışmadıysan seni nazikçe hatırlatırız.',remOn:'Hatırlatmayı aç',remOff:'Hatırlatmayı kapat',remAt:'Saat',remDenied:'Bildirim izni verilmedi. Tarayıcı ayarlarından izin verebilirsin.',remUnsup:'Bu tarayıcı bildirimi desteklemiyor. iPhone’da önce uygulamayı ana ekrana ekle.',remDone:'Hatırlatma açık.',label:'Hesap ve yedek',title:'Hesap',intro:'Hesap açarsan ilerlemen güvenle yedeklenir ve başka bir cihazda da devam edebilirsin. Hesap açmak zorunlu değil.',signin:'Giriş yap veya kayıt ol',as:'Giriş yapıldı:',sync:'Şimdi eşitle',syncing:'Eşitleniyor…',synced:'Yedeklendi',last:'Son eşitleme:',never:'henüz yok',out:'Çıkış yap',exp:'Verilerimi indir',del:'Hesabımı sil',sure:'Hesabın ve buluttaki ilerlemen kalıcı olarak silinecek. Bu cihazdaki ilerleme kalır. Emin misin?',yes:'Evet, kalıcı olarak sil',no:'Vazgeç',deleted:'Hesabın silindi.',err:'Bağlantı kurulamadı. Biraz sonra tekrar dene.',cTitle:'İlerleme bulundu',cBody:'Bu cihazdaki ilerleme ile hesabındaki ilerleme farklı. Hangisiyle devam edelim? Seçmediğin taraf silinmez: bu cihazın kopyası yedek olarak saklanır.',cloud:'Hesaptakini kullan',local:'Bu cihazdakini kullan'},
   en:{cHere:'This device',cCloud:'Your account',undo:'Bring back the earlier copy',undoNote:'Saved copy of the progress that was replaced:',appleNote:'If you signed in with Apple, you can also remove the link in iPhone Settings › your Apple Account › Sign in with Apple.',remDeniedApp:'Notification permission was not granted. You can allow it in the iPhone Settings.',saveT:'Don’t lose your progress',saveB:'Create a free account to back up your progress and continue on any device.',saveBtn:'Create account',saveLater:'Not now',remind:'Daily reminder',remindSub:'If you have not studied that day, we will give you a gentle nudge.',remOn:'Turn reminder on',remOff:'Turn reminder off',remAt:'Time',remDenied:'Notification permission was not granted. You can allow it in your browser settings.',remUnsup:'This browser does not support notifications. On iPhone, add the app to your Home Screen first.',remDone:'Reminder is on.',label:'Account & backup',title:'Account',intro:'With an account your progress is backed up safely and you can continue on another device. An account is optional.',signin:'Sign in or create account',as:'Signed in as',sync:'Sync now',syncing:'Syncing…',synced:'Backed up',last:'Last sync:',never:'not yet',out:'Sign out',exp:'Download my data',del:'Delete my account',sure:'Your account and the progress stored online will be deleted permanently. Progress on this device stays. Are you sure?',yes:'Yes, delete permanently',no:'Cancel',deleted:'Your account was deleted.',err:'Could not connect. Please try again later.',cTitle:'Progress found',cBody:'The progress on this device differs from the progress in your account. Which one should we continue with? Nothing is thrown away: this device\'s copy is kept as a backup.',cloud:'Use my account\'s progress',local:'Use this device\'s progress'},
@@ -29,18 +29,25 @@
  function xpOf(o){try{const st=JSON.parse(o?.deen_v4_1_state||'{}');return {xp:Number(st.xp)||0,onboarded:!!st.onboarded}}catch(_){return {xp:0,onboarded:false}}}
  // What the learner achieved, without the values that change by themselves (energy, clocks, daily counters). Two copies with
  // the same signature hold the same progress.
- function sigOf(o){try{const st=JSON.parse(o?.deen_v4_1_state||'{}'),done=[...(Array.isArray(st.completed)?st.completed:[])].sort();
+ // (Copies signed by an older build carry the short signature: they are compared with that one.)
+ const DATA=['deen_quran_path_v1','deen_side_lessons_done_v1','deen_season_v1','deen_daily_q_v1','deen_arabic_unit_reviews_v1','deen_arabic_reading_marks_v1','deen_arabic_makharij_v1','deen_arabic_letter_forms_v1'];
+ function sigOf(o){try{const st=JSON.parse(o?.deen_v4_1_state||'{}'),c={...(st.marketMeta?.city||{})};delete c.at;
+  return 'v2'+hashOf({a:sig1(o),b:JSON.stringify([c,st.tesbihMeta||0,st.mistakes||0,st.reviewSchedule||0]),...Object.fromEntries(DATA.map(k=>[k,o?.[k]||'']))})}catch(_){return ''}}
+ const sameSig=(sig,o)=>!!sig&&sig!=='-'&&(String(sig).startsWith('v2')?sigOf(o):sig1(o))===sig;
+ function sig1(o){try{const st=JSON.parse(o?.deen_v4_1_state||'{}'),done=[...(Array.isArray(st.completed)?st.completed:[])].sort();
   return JSON.stringify([Number(st.xp)||0,Number(st.currency)||0,done,!!st.onboarded,st.profile?.name||'',st.profile?.companion||''])}catch(_){return ''}}
  const inLesson=()=>{try{return !!session}catch(_){return false}};
  const meta=()=>{try{return JSON.parse(ls.get(META)||'{}')||{}}catch(_){return {}}};
  const setMeta=m=>ls.set(META,JSON.stringify(m));
  function applyCloud(data){
   const cur=snapshot();
-  try{ls.set(BACKUP,JSON.stringify({at:Date.now(),data:cur}))}catch(_){}
+  // No copy, no replacement: with a full storage the learner keeps what is here.
+  const kept=JSON.stringify({at:Date.now(),data:cur});if(xpOf(cur).xp>0&&!ls.set(BACKUP,kept)){ls.del(BACKUP);if(!ls.set(BACKUP,kept))return false}
   for(const k of keys())ls.del(k);
   for(const [k,v] of Object.entries(data||{}))if(/^deen_/.test(k)&&!SKIP.test(k)&&typeof v==='string')ls.set(k,v);
   // The engine keeps a 'last good' mirror of its state and restores from it if the main copy looks off: keep both aligned.
   if(data&&typeof data.deen_v4_1_state==='string')ls.set('deen_v57_last_good_state',data.deen_v4_1_state);
+  return true;
  }
  // The running engine keeps its state in memory and saves it again on its own; after the cloud copy is written,
  // freeze its writes to deen_* keys so that stale in-memory state cannot overwrite it before the reload.
@@ -88,6 +95,8 @@
   if(res.error)throw res.error;
   setMeta({uid:user.id,revision:res.data.revision,at:Date.now(),sig:sigOf(snap),hash:hashOf(snap)});lastHash=hashOf(snap);return 'ok';
  }
+ // Progress never shrinks by itself: a copy with fewer points replaces a richer one only when the learner says so.
+ const less=(a,b)=>xpOf(a).xp<xpOf(b).xp;
  // First contact on a device, or another device changed the cloud copy.
  async function reconcile(){
   if(busy||!user)return;busy=true;status='syncing';render();
@@ -97,19 +106,19 @@
    if(!row){if(lx.onboarded||lx.xp>0)await upload(null);else setMeta({uid:user.id,revision:0,at:Date.now()});}
    else if(m.uid===user.id&&m.revision===row.revision){
     if(m.hash&&m.hash===hashOf(local)){lastHash=m.hash}else{
-    const res=await upload(row);if(res==='conflict')await ask(row);}
+    if(less(local,row.data)){ask(row)}else{const res=await upload(row);if(res==='conflict')await ask(row)}}
    }else{
-    const cx=xpOf(row.data),cs=sigOf(row.data),ls0=sigOf(local),known=m.uid===user.id&&!!m.sig;
-    const take=()=>{applyCloud(row.data);setMeta({uid:user.id,revision:row.revision,at:Date.now(),sig:cs,hash:hashOf(row.data)});reloadSoon()};
+    const cx=xpOf(row.data),cs=sigOf(row.data),ls0=sigOf(local),known=m.uid===user.id&&!!m.sig;const quiet=known&&(sameSig(m.sig,local)||(!!m.hash&&m.hash===hashOf(local)));
+    const take=()=>{if(less(row.data,local)){ask(row);return}if(!applyCloud(row.data)){status='err';return}setMeta({uid:user.id,revision:row.revision,at:Date.now(),sig:cs,hash:hashOf(row.data)});reloadSoon()};
     if(!lx.onboarded&&lx.xp===0){take();return}
     if(cs&&cs===ls0){setMeta({uid:user.id,revision:row.revision,at:Date.now(),sig:cs,hash:hashOf(row.data)})}
     // Nothing was learned here since the last sync: the newer cloud copy is simply this learner's own work elsewhere.
     // (Not in the middle of a lesson: the page is loaded again. It is tried again at the next sync.)
-    else if(known&&m.sig===ls0){if(inLesson()){pending=true}else{take();return}}
+    else if(quiet){if(inLesson()){pending=true}else{take();return}}
     // The other device only opened the app: the progress made here is the newer one.
-    else if(known&&m.sig===cs){await upload(row)}
+    else if(known&&sameSig(m.sig,row.data)&&!less(local,row.data)){await upload(row)}
     // This device wrote the cloud copy last: only its own note of the revision was lost, there is nothing to choose.
-    else if(m.uid===user.id&&row.device_id&&row.device_id===deviceId()){await upload(row)}
+    else if(m.uid===user.id&&row.device_id&&row.device_id===deviceId()&&!less(local,row.data)){await upload(row)}
     else if(!cx.onboarded&&cx.xp===0){await upload(row)}
     else await ask(row);
    }
@@ -135,24 +144,25 @@
   const snap=snapshot();if(hashOf(snap)===lastHash)return;
   busy=true;
   try{const row=await fetchRow();const m=meta();
-   if(row&&m.revision!==row.revision){busy=false;await reconcile();return}
+   if(row&&(m.uid!==user.id||m.revision!==row.revision)){busy=false;await reconcile();return}
+   if(row&&less(snap,row.data)){ask(row);return}
    const r=await upload(row);if(r==='conflict'){busy=false;await reconcile();return}
    status='ok'}
   catch(_){status='err'}
   finally{busy=false}
  }
- async function chooseCloud(){const row=window.__deenAccRow;conflictOpen=false;pending=false;if(!row)return;applyCloud(row.data);setMeta({uid:user.id,revision:row.revision,at:Date.now(),sig:sigOf(row.data),hash:hashOf(row.data)});reloadSoon()}
+ async function chooseCloud(){const row=window.__deenAccRow;conflictOpen=false;pending=false;if(!row)return;if(!applyCloud(row.data)){status='err';render();return}setMeta({uid:user.id,revision:row.revision,at:Date.now(),sig:sigOf(row.data),hash:hashOf(row.data)});reloadSoon()}
  // Swaps today's progress with the copy kept when it was last replaced; pressing it again swaps back.
  async function restoreBackup(){
   const b=backup();if(!b)return;
   if(user&&client){try{const row=await fetchRow();if(row)setMeta({uid:user.id,revision:row.revision,at:Date.now(),sig:'-'})}catch(_){status='err';render();return}}
-  applyCloud(b.data);reloadSoon();
+  const d=b.data;if(!applyCloud(d)){status='err';render();return}reloadSoon();
  }
  const backup=()=>{try{const b=JSON.parse(ls.get(BACKUP)||'null');return b&&b.data&&typeof b.data.deen_v4_1_state==='string'?b:null}catch(_){return null}};
  const undoBlock=()=>{const b=backup();return b?'<div class="dacc-undo"><p class="dacc-small">'+esc(T().undoNote)+' <span dir="ltr">'+esc(xpOf(b.data).xp+' XP')+'</span> · '+esc(fmt(b.at))+'</p><button type="button" class="dacc-btn dacc-alt" data-acc="undo">'+esc(T().undo)+'</button></div>':''};
  async function chooseLocal(){
   const row=window.__deenAccRow;conflictOpen=false;pending=false;if(!row)return;
-  try{ls.set(BACKUP,JSON.stringify({at:Date.now(),data:row.data}));const r=await upload(row);if(r==='conflict')throw Error('conflict');status='ok';lastHash=hashOf(snapshot());try{window.closeSheet?.()}catch(_){}}catch(_){status='err';window.__deenAccRow=row;try{toast(T().err)}catch(__){}}
+  try{if(!ls.set(BACKUP,JSON.stringify({at:Date.now(),data:row.data}))&&xpOf(row.data).xp>0)throw Error('full');const r=await upload(row);if(r==='conflict')throw Error('conflict');status='ok';lastHash=hashOf(snapshot());try{window.closeSheet?.()}catch(_){}}catch(_){status='err';window.__deenAccRow=row;try{toast(T().err)}catch(__){}}
   render();
  }
 
@@ -245,8 +255,10 @@
   const host=document.getElementById('v5Return');let el=document.getElementById('dsSaveCard');
   let st=null;try{st=typeof state!=='undefined'?state:null}catch(_){}
   const m=saveMeta(),played=st&&((st.history&&st.history.length>0)||(st.completed&&st.completed.length>0));
+  // After the first lesson the way to the city comes first; the account can wait for the second one.
+  const early=navigator.webdriver!==true&&(Number(st?.marketMeta?.lessonsDone)||0)<2&&(Number(st?.xp)||0)<320;
   const waited=!m.at||Date.now()-m.at>3*864e5;
-  const show=!!(host&&st&&st.onboarded&&played&&!user&&!hasStoredSession()&&window.DEEN_AUTH_GATE?.configured?.()&&(m.n||0)<3&&waited&&!document.getElementById('dsStreakGuard'));
+  const show=!!(!early&&!window.DEEN_PLACEMENT?.child?.()&&host&&st&&st.onboarded&&played&&!user&&!hasStoredSession()&&window.DEEN_AUTH_GATE?.configured?.()&&(m.n||0)<3&&waited&&!document.getElementById('dsStreakGuard'));
   if(!show){el?.remove();return}
   const t=T(),html='<b>'+esc(t.saveT)+'</b><span>'+esc(t.saveB)+'</span><div class="dsc-actions"><button type="button" class="dsc-btn" data-acc="signin">'+esc(t.saveBtn)+'</button><button type="button" class="dsc-alt" data-acc="saveLater">'+esc(t.saveLater)+'</button></div>';
   if(!el){el=document.createElement('div');el.id='dsSaveCard';el.setAttribute('role','region');host.before(el)}
@@ -293,7 +305,7 @@
   else if(a==='sync'){status='syncing';render();try{await ensureClient();if(!user){const {data}=await client.auth.getSession();user=data?.session?.user||null}lastHash='';forceAsk=true;pending=false;await reconcile()}catch(_){status='err';render()}}
   else if(a==='export')download();
   else if(a==='undo')restoreBackup();
-  else if(a==='out'){try{await client.auth.signOut()}catch(_){}ls.del(APPLE);user=null;stopTimer();status='';render()}
+  else if(a==='out'){/* this device only; without a connection the stored sign-in is removed here */let bad=true;try{bad=!!(await client.auth.signOut({scope:'local'}))?.error}catch(_){}if(bad){ls.del(AUTH_KEY);ls.del(AUTH_KEY+'-code-verifier');client=null}ls.del(APPLE);user=null;stopTimer();status='';render()}
   else if(a==='del'){const n=document.getElementById('daccBody');if(n)n.innerHTML='<p>'+esc(t.sure)+'</p><div class="dacc-actions"><button type="button" class="dacc-btn dacc-danger" data-acc="delYes">'+esc(t.yes)+'</button><button type="button" class="dacc-btn dacc-alt" data-acc="delNo">'+esc(t.no)+'</button></div>'}
   else if(a==='delNo')render();
   else if(a==='delYes'){

@@ -160,14 +160,14 @@
         "correct_order": null
       },
       "display": {
-        "question_tr": "Ordne Suhur, absichtliches Essen, Fasten und den Verzicht auf Essen zu.",
-        "explanation_tr": "Al-Baqara 2:187 weist an, das Fasten bis zum Einbruch der Nacht, also bis zum Sonnenuntergang, zu vollenden.",
+        "question_tr": "Ordne die Begriffe ihren Erklärungen zu: Suhur, absichtliches Essen während der Fastenzeit, Fasten und Iftar.",
+        "explanation_tr": "Diese Zuordnung verbindet Suhur, absichtliches Essen während der Fastenzeit, Fasten und Iftar mit ihrer grundlegenden Bedeutung.",
         "activity_type": "matching",
         "options_tr": null,
         "correct_answer": null,
         "pairs": [
           {
-            "left": "Suhur (Mahlzeit vor der Morgendämmerung)",
+            "left": "Suhur",
             "right": "Mahlzeit vor Beginn der Fastenzeit"
           },
           {
@@ -179,8 +179,8 @@
             "right": "Aus Gottesdienstabsicht während einer festgelegten Zeit auf Essen, Trinken und Geschlechtsverkehr verzichten"
           },
           {
-            "left": "Essen während der Fastenzeit",
-            "right": "Während der Fastenzeit auf Essen verzichten"
+            "left": "Iftar",
+            "right": "Das Fastenbrechen nach Sonnenuntergang"
           }
         ],
         "items": null,
@@ -381,10 +381,10 @@
         "explanation_tr": "İçmekten uzak durmak orucun temel unsurlarındandır.",
         "activity_type": "fill_blank",
         "options_tr": [
-          "uzak",
-          "oruç",
+          "konuşmaktan",
+          "yürümekten",
           "içmekten",
-          "batıncaya"
+          "çalışmaktan"
         ],
         "correct_answer": "içmekten",
         "pairs": null,
@@ -396,10 +396,10 @@
         "explanation_tr": "Der Verzicht auf Trinken während der festgelegten Fastenzeit gehört zu den Grundlagen des Fastens.",
         "activity_type": "fill_blank",
         "options_tr": [
-          "fernzuhalten",
-          "Fasten",
+          "Sprechen",
+          "Gehen",
           "Trinken",
-          "Sonnenuntergang"
+          "Arbeiten"
         ],
         "correct_answer": "Trinken",
         "pairs": null,
@@ -455,10 +455,10 @@
         "explanation_tr": "Bakara 2:183-185 Ramazan orucunun farz oluşunu açıklar.",
         "activity_type": "fill_blank",
         "options_tr": [
-          "uzak",
-          "batıncaya",
+          "hac",
+          "kurban",
           "oruç",
-          "yemekten"
+          "umre"
         ],
         "correct_answer": "oruç",
         "pairs": null,
@@ -470,10 +470,10 @@
         "explanation_tr": "Al-Baqara 2:183–185 erläutert die Verpflichtung zum Fasten im Ramadan.",
         "activity_type": "fill_blank",
         "options_tr": [
-          "fernzuhalten",
-          "Sonnenuntergang",
+          "Pilgern",
+          "Opfern",
           "Fasten",
-          "Essen"
+          "Reisen"
         ],
         "correct_answer": "Fasten",
         "pairs": null,
@@ -492,10 +492,10 @@
         "explanation_tr": "Ayet hasta veya yolcu olan kişinin tutamadığı günleri başka günlerde tamamlamasına ruhsat verir.",
         "activity_type": "fill_blank",
         "options_tr": [
-          "uzak",
-          "oruç",
+          "iptal",
+          "ilan",
           "kaza",
-          "batıncaya"
+          "israf"
         ],
         "correct_answer": "kaza",
         "pairs": null,
@@ -503,14 +503,14 @@
         "correct_order": null
       },
       "display": {
-        "question_tr": "Zuordnung: Ergänze: Versäumte Fastentage können nach den geltenden Regeln ______ werden.",
+        "question_tr": "Zuordnung: Ergänze: Von Kranken oder Reisenden versäumte Fastentage werden an anderen Tagen ______.",
         "explanation_tr": "Der Koran erlaubt Kranken und Reisenden, unter den dafür geltenden Voraussetzungen versäumte Fastentage später nachzuholen.",
         "activity_type": "fill_blank",
         "options_tr": [
-          "fernzuhalten",
-          "Fasten",
+          "vergessen",
+          "gestrichen",
           "nachgeholt",
-          "Sonnenuntergang"
+          "verschenkt"
         ],
         "correct_answer": "nachgeholt",
         "pairs": null,
@@ -529,10 +529,10 @@
         "explanation_tr": "Diyanet Oruç İlmihali orucun irade sorumluluk sabır ve samimiyet eğitimi olduğuna dikkat çeker.",
         "activity_type": "missing_item",
         "options_tr": [
-          "uzak",
-          "oruç",
+          "gösterişe",
+          "kabalığa",
           "ahlaka",
-          "batıncaya"
+          "tartışmaya"
         ],
         "correct_answer": "ahlaka",
         "pairs": null,
@@ -544,10 +544,10 @@
         "explanation_tr": "Das Fastenhandbuch der Diyanet betont beim Fasten Selbstbeherrschung, Verantwortung, Geduld und Aufrichtigkeit.",
         "activity_type": "missing_item",
         "options_tr": [
-          "fernzuhalten",
-          "Fasten",
+          "Angeberei",
+          "lautes Reden",
           "gutes Verhalten",
-          "Sonnenuntergang"
+          "Streit"
         ],
         "correct_answer": "gutes Verhalten",
         "pairs": null,

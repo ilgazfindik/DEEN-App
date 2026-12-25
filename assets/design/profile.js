@@ -208,7 +208,7 @@
   if(window.DEEN_PLACEMENT)rows.push('<button type="button" class="dsp-pref" data-family="1"><span class="dsp-badge coral">'+svg('star')+'</span><span class="dsp-grow">'+esc(DEEN_PLACEMENT.rowLabel())+'</span>'+svg('chevron','dsp-flip dsp-chev')+'</button>');
   rows.push(row('settings','gear','muted',esc(T.settings),''));
   if(canInstall())rows.push(row('install','star','gold',esc((INSTALL[lang()]||INSTALL.en).row),''));
-  if(window.DEEN_AUTH_GATE?.configured?.()&&window.DEEN_ACCOUNT)rows.push(row('account','gem','sky',esc(window.DEEN_ACCOUNT.label()),window.DEEN_ACCOUNT.signedIn()?data(window.DEEN_ACCOUNT.email()):''));
+  if(window.DEEN_AUTH_GATE?.configured?.()&&window.DEEN_ACCOUNT&&(!window.DEEN_PLACEMENT?.child?.()||window.DEEN_ACCOUNT.signedIn()))rows.push(row('account','gem','sky',esc(window.DEEN_ACCOUNT.label()),window.DEEN_ACCOUNT.signedIn()?data(window.DEEN_ACCOUNT.email()):''));
   rows.push(row('legal','info','muted',esc(window.DEEN_LEGAL?.label?.()||T.settings),''));
   const facts=d.summary.slice(1);
   const approach=facts.length?'<details class="dsp-approach"><summary>'+svg('compass')+'<span class="dsp-grow">'+esc(T.approach)+'</span>'+svg('chevron','dsp-chev dsp-rot')+'</summary><dl>'+

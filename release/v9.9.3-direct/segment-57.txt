@@ -7,7 +7,7 @@
  const active=()=>window.DEEN_APP_LOCALE?.get?.()==='ar';
 
  const deenArabicDynamicRules=[
-  [/^(\d+)\s+tekrar vadesi geldi;\s*kısa plan en önemlileri seçer\.$/i,m=>m[1]+' مراجعة مستحقة؛ تختار الخطة القصيرة أهم الأسئلة.'],
+  [/^(\d+)\s+soruyu tekrar etme zamanı;\s*en önemlilerini seçtik\.$/i,m=>m[1]+' مراجعة مستحقة؛ تختار الخطة القصيرة أهم الأسئلة.'],
   [/^(\d+)\s*\/\s*(\d+)\s*[·•-]\s*Hatırla$/i,m=>m[1]+' / '+m[2]+' · تذكّر'],
   [/^(\d+)\s*\/\s*(\d+)\s*(Görev|Haftalık)$/i,m=>m[1]+' / '+m[2]+' '+(m[3].toLowerCase()==='görev'?'مهام':'أسبوعيًا')],
   [/^(\d+)\s+günlük seri$/i,m=>m[1]+' يومًا متتابعًا'],

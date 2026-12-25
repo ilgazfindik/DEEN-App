@@ -242,10 +242,10 @@
       "source_question_tr": "Temel kavram: boşluğu tamamla: Oruçlu kişi oruç vaktinde ___ ve içmekten uzak durur.",
       "source_correct_answer_tr": "yemekten",
       "source_options_tr": [
-        "uzak",
-        "oruç",
+        "konuşmaktan",
+        "yürümekten",
         "yemekten",
-        "batıncaya"
+        "çalışmaktan"
       ],
       "source_pairs_tr": null,
       "source_items_tr": null,
@@ -255,24 +255,24 @@
       "expert_approved": false,
       "status": "model_translated_pending_expert_review",
       "options_ar": [
-        "الامتناع",
-        "الصوم",
+        "الكلام",
+        "المشي",
         "الأكل",
-        "غروب"
+        "العمل"
       ],
       "source_evidence_note_ar": "رُبطت حقيقة صوم رمضان ووقته ومقصده بدليل أحكام الصوم والبقرة ٢:١٨٣–١٨٧."
     },
     "DEEN-U15-S01-011": {
-      "question_ar": "أكمل الفراغ: السحور وقت للأكل والشرب قبل ___.",
+      "question_ar": "أكمل الفراغ: ينتهي وقت السحور بدخول وقت ___.",
       "correct_answer_ar": "الفجر",
       "explanation_ar": "تبيّن البقرة 2:187 إباحة الأكل والشرب إلى الفجر.",
-      "source_question_tr": "Boşluğu tamamla: Sahur ___ önce yapılan yeme içme vaktidir.",
-      "source_correct_answer_tr": "fecrden",
+      "source_question_tr": "Boşluğu tamamla: Sahur vakti ___ vaktinin girmesiyle biter.",
+      "source_correct_answer_tr": "fecir",
       "source_options_tr": [
-        "uzak",
-        "oruç",
-        "fecrden",
-        "batıncaya"
+        "öğle",
+        "ikindi",
+        "fecir",
+        "yatsı"
       ],
       "source_pairs_tr": null,
       "source_items_tr": null,
@@ -282,10 +282,10 @@
       "expert_approved": false,
       "status": "model_translated_pending_expert_review",
       "options_ar": [
-        "الامتناع",
-        "الصوم",
+        "الظهر",
+        "العصر",
         "الفجر",
-        "غروب"
+        "العشاء"
       ],
       "source_evidence_note_ar": "رُبطت حقيقة صوم رمضان ووقته ومقصده بدليل أحكام الصوم والبقرة ٢:١٨٣–١٨٧."
     },
@@ -296,10 +296,10 @@
       "source_question_tr": "Boşluğu tamamla: Oruç ibadet niyetiyle yeme içme ve cinsel ilişkiden ___ durmaktır.",
       "source_correct_answer_tr": "uzak",
       "source_options_tr": [
-        "oruç",
-        "batıncaya",
+        "memnun",
+        "habersiz",
         "uzak",
-        "yemekten"
+        "yorgun"
       ],
       "source_pairs_tr": null,
       "source_items_tr": null,
@@ -309,10 +309,10 @@
       "expert_approved": false,
       "status": "model_translated_pending_expert_review",
       "options_ar": [
-        "الصوم",
-        "غروب",
+        "الإكثار",
+        "السؤال",
         "الامتناع",
-        "الأكل"
+        "الحديث"
       ],
       "source_evidence_note_ar": "رُبطت حقيقة صوم رمضان ووقته ومقصده بدليل أحكام الصوم والبقرة ٢:١٨٣–١٨٧."
     },
@@ -323,10 +323,10 @@
       "source_question_tr": "Eksik kavramı seç: Oruç ___ bilincini güçlendirmeyi amaçlar.",
       "source_correct_answer_tr": "takva",
       "source_options_tr": [
-        "uzak",
-        "oruç",
+        "rekabet",
+        "gösteriş",
         "takva",
-        "batıncaya"
+        "üstünlük"
       ],
       "source_pairs_tr": null,
       "source_items_tr": null,
@@ -336,10 +336,10 @@
       "expert_approved": false,
       "status": "model_translated_pending_expert_review",
       "options_ar": [
-        "الامتناع",
-        "الصوم",
+        "التنافس",
+        "الرياء",
         "التقوى",
-        "غروب"
+        "الكِبر"
       ],
       "source_evidence_note_ar": "رُبطت حقيقة صوم رمضان ووقته ومقصده بدليل أحكام الصوم والبقرة ٢:١٨٣–١٨٧."
     },
@@ -350,10 +350,10 @@
       "source_question_tr": "Eksik kavramı seç: Bilerek yemek orucu ___ .",
       "source_correct_answer_tr": "bozar",
       "source_options_tr": [
-        "uzak",
-        "oruç",
+        "güçlendirir",
+        "uzatır",
         "bozar",
-        "batıncaya"
+        "tamamlar"
       ],
       "source_pairs_tr": null,
       "source_items_tr": null,
@@ -363,10 +363,10 @@
       "expert_approved": false,
       "status": "model_translated_pending_expert_review",
       "options_ar": [
-        "الامتناع",
-        "الصوم",
+        "يقوّي",
+        "يطيل",
         "يُفسد",
-        "غروب"
+        "يُتمّ"
       ],
       "source_evidence_note_ar": "رُبط تعمّد إفساد الصوم وآثاره بالشرح الرسمي للقضاء والكفارة."
     },
@@ -390,7 +390,7 @@
       "expert_approved": false,
       "status": "model_translated_pending_expert_review",
       "options_ar": [
-        "يُعد صومه مفطرًا عمدًا حتمًا",
+        "يُعدّ مفطرًا عمدًا حتمًا",
         "يعيد صيام رمضان كله من البداية",
         "يواصل صومه عندما يتذكر",
         "لا يستطيع الصلاة"
@@ -502,10 +502,10 @@
       "source_evidence_note_ar": "رُبطت حقيقة صوم رمضان ووقته ومقصده بدليل أحكام الصوم والبقرة ٢:١٨٣–١٨٧."
     },
     "DEEN-U15-S02-006": {
-      "question_ar": "صح أم خطأ؟ من أكل ناسيًا أثناء صومه يواصل صومه عندما يتذكر.",
+      "question_ar": "صح أم خطأ؟ من نسي أنه صائم فأكل يواصل صومه عندما يتذكر.",
       "correct_answer_ar": "صحيح",
       "explanation_ar": "تبيّن الأحاديث الصحيحة أن الأكل أو الشرب نسيانًا لا يفسد الصوم.",
-      "source_question_tr": "Doğru mu, yanlış mı? Orucunu unutarak yiyen kişi hatırlayınca orucuna devam eder.",
+      "source_question_tr": "Doğru mu, yanlış mı? Oruçlu olduğunu unutup yiyen kişi, hatırlayınca orucuna devam eder.",
       "source_correct_answer_tr": "Doğru",
       "source_options_tr": [
         "Doğru",
@@ -656,10 +656,10 @@
       "source_evidence_note_ar": "رُبط حكم الأكل والشرب نسيانًا مباشرة بفتوى رسمية."
     },
     "DEEN-U15-S02-012": {
-      "question_ar": "أي عبارة تصحح التعميم الخاطئ بشأن وقت الصوم؟",
+      "question_ar": "أي خيار يصحّح الخطأ في عبارة: «صوم رمضان يكون بين الظهر والعصر فقط»؟",
       "correct_answer_ar": "من الفجر الصادق إلى غروب الشمس",
       "explanation_ar": "تبيّن البقرة 2:187 إباحة الأكل والشرب إلى الفجر ثم إتمام الصوم إلى الليل، أي إلى غروب الشمس.",
-      "source_question_tr": "Vakit hakkında yapılan yanlış genellemeyi hangi ifade düzeltir?",
+      "source_question_tr": "“Ramazan orucu yalnız öğle ile ikindi arasında tutulur.” ifadesindeki hatayı hangi seçenek düzeltir?",
       "source_correct_answer_tr": "Fecr-i sadıktan güneş batıncaya kadar",
       "source_options_tr": [
         "Öğleden gece yarısına kadar",
@@ -689,10 +689,10 @@
       "source_question_tr": "Boşluğu tamamla: Ramazan ___ indirildiği ay olarak anılır.",
       "source_correct_answer_tr": "Kur'an'ın",
       "source_options_tr": [
-        "uzak",
-        "oruç",
+        "Tevrat'ın",
+        "İncil'in",
         "Kur'an'ın",
-        "batıncaya"
+        "Zebur'un"
       ],
       "source_pairs_tr": null,
       "source_items_tr": null,
@@ -702,24 +702,24 @@
       "expert_approved": false,
       "status": "model_translated_pending_expert_review",
       "options_ar": [
-        "الامتناع",
-        "الصوم",
+        "التوراة",
+        "الإنجيل",
         "القرآن",
-        "غروب"
+        "الزبور"
       ],
       "source_evidence_note_ar": "رُبطت حقيقة صوم رمضان ووقته ومقصده بدليل أحكام الصوم والبقرة ٢:١٨٣–١٨٧."
     },
     "DEEN-U15-S02-014": {
       "question_ar": "أكمل الفراغ: قد توجد ___ مذهبية في بعض تفاصيل الكفارة.",
       "correct_answer_ar": "اختلافات",
-      "explanation_ar": "توجد فروق تفصيلية بين المذاهب في بعض أحكام الكفارة، ولا يجعل هذا التطبيق أحد هذه التفاصيل جوابًا وحيدًا للجميع.",
+      "explanation_ar": "تختلف المذاهب في بعض تفاصيل الكفارة. فمثلًا إفساد صوم رمضان بالأكل أو الشرب عمدًا يوجب الكفارة عند الحنفية والمالكية، أما عند الشافعية والحنابلة فيجب القضاء فقط.",
       "source_question_tr": "Boşluğu tamamla: Kefaretin bazı ayrıntılarında mezhep ___ bulunabilir.",
       "source_correct_answer_tr": "farklılığı",
       "source_options_tr": [
-        "uzak",
-        "oruç",
+        "düşmanlığı",
+        "yarışması",
         "farklılığı",
-        "batıncaya"
+        "takvimi"
       ],
       "source_pairs_tr": null,
       "source_items_tr": null,
@@ -729,10 +729,10 @@
       "expert_approved": false,
       "status": "model_translated_pending_expert_review",
       "options_ar": [
-        "الامتناع",
-        "الصوم",
+        "عداوات",
+        "مسابقات",
         "اختلافات",
-        "غروب"
+        "تقاويم"
       ],
       "source_evidence_note_ar": "رُبط اختلاف المذاهب في تفاصيل الكفارة مباشرة بالشرح الرسمي للمجلس."
     },
@@ -1049,10 +1049,10 @@
       "source_question_tr": "Eşleştirme: boşluğu tamamla: Oruçlu kişi oruç vaktinde yemekten ve ___ uzak durur.",
       "source_correct_answer_tr": "içmekten",
       "source_options_tr": [
-        "uzak",
-        "oruç",
+        "konuşmaktan",
+        "yürümekten",
         "içmekten",
-        "batıncaya"
+        "çalışmaktan"
       ],
       "source_pairs_tr": null,
       "source_items_tr": null,
@@ -1062,10 +1062,10 @@
       "expert_approved": false,
       "status": "model_translated_pending_expert_review",
       "options_ar": [
-        "الامتناع",
-        "الصوم",
+        "الكلام",
+        "المشي",
         "الشرب",
-        "غروب"
+        "العمل"
       ],
       "source_evidence_note_ar": "رُبطت حقيقة صوم رمضان ووقته ومقصده بدليل أحكام الصوم والبقرة ٢:١٨٣–١٨٧."
     },
@@ -1103,10 +1103,10 @@
       "source_question_tr": "Eşleştirme: boşluğu tamamla: Ramazan ayında ___ ibadeti farzdır.",
       "source_correct_answer_tr": "oruç",
       "source_options_tr": [
-        "uzak",
-        "batıncaya",
+        "hac",
+        "kurban",
         "oruç",
-        "yemekten"
+        "umre"
       ],
       "source_pairs_tr": null,
       "source_items_tr": null,
@@ -1116,10 +1116,10 @@
       "expert_approved": false,
       "status": "model_translated_pending_expert_review",
       "options_ar": [
-        "الامتناع",
-        "غروب",
+        "الحج",
+        "الأضحية",
         "الصوم",
-        "الأكل"
+        "العمرة"
       ],
       "source_evidence_note_ar": "رُبطت حقيقة صوم رمضان ووقته ومقصده بدليل أحكام الصوم والبقرة ٢:١٨٣–١٨٧."
     },
@@ -1130,10 +1130,10 @@
       "source_question_tr": "Eşleştirme: boşluğu tamamla: Hasta veya yolcu tutamadığı günleri başka günlerde ___ eder.",
       "source_correct_answer_tr": "kaza",
       "source_options_tr": [
-        "uzak",
-        "oruç",
+        "iptal",
+        "ilan",
         "kaza",
-        "batıncaya"
+        "israf"
       ],
       "source_pairs_tr": null,
       "source_items_tr": null,
@@ -1143,10 +1143,10 @@
       "expert_approved": false,
       "status": "model_translated_pending_expert_review",
       "options_ar": [
-        "الامتناع",
-        "الصوم",
+        "الإلغاء",
+        "النسيان",
         "القضاء",
-        "غروب"
+        "البيع"
       ],
       "source_evidence_note_ar": "رُبط عذر المرض والسفر وإطار القضاء بالفتاوى الرسمية."
     },
@@ -1157,10 +1157,10 @@
       "source_question_tr": "Eksik kavramı seç: Oruçlu kişi söz ve davranışlarında da ___ özen gösterir.",
       "source_correct_answer_tr": "ahlaka",
       "source_options_tr": [
-        "uzak",
-        "oruç",
+        "gösterişe",
+        "kabalığa",
         "ahlaka",
-        "batıncaya"
+        "tartışmaya"
       ],
       "source_pairs_tr": null,
       "source_items_tr": null,
@@ -1170,10 +1170,10 @@
       "expert_approved": false,
       "status": "model_translated_pending_expert_review",
       "options_ar": [
-        "الامتناع",
-        "الصوم",
+        "الغلظة",
+        "التفاخر",
         "الأخلاق",
-        "غروب"
+        "الجدال"
       ],
       "source_evidence_note_ar": "رُبطت حقيقة صوم رمضان ووقته ومقصده بدليل أحكام الصوم والبقرة ٢:١٨٣–١٨٧."
     },
@@ -1371,11 +1371,11 @@
       "correct_answer_ar": "الوقت السابق للفجر قبل بدء الصوم",
       "explanation_ar": "تبيّن البقرة 2:187 إباحة الأكل والشرب إلى الفجر.",
       "source_question_tr": "Sahur konusunda aşağıdaki ifadelerden hangisi ortak temeli doğru yansıtır?",
-      "source_correct_answer_tr": "Oruç başlamadan önce fecrden önceki vakit",
+      "source_correct_answer_tr": "Oruç başlamadan, fecirden önceki vakit",
       "source_options_tr": [
         "Güneş battıktan sonraki iftar anı",
         "Öğle namazından sonra",
-        "Oruç başlamadan önce fecrden önceki vakit",
+        "Oruç başlamadan, fecirden önceki vakit",
         "İkindi namazından sonra"
       ],
       "source_pairs_tr": null,
@@ -1502,15 +1502,15 @@
       "source_evidence_note_ar": "رُبطت حقيقة صوم رمضان ووقته ومقصده بدليل أحكام الصوم والبقرة ٢:١٨٣–١٨٧."
     },
     "DEEN-U15-S04-010": {
-      "question_ar": "أي عبارة تصحح التعميم الخاطئ بشأن السحور؟",
+      "question_ar": "أي خيار يصحّح الخطأ في عبارة: «يكون السحور بعد غروب الشمس»؟",
       "correct_answer_ar": "الوقت السابق للفجر قبل بدء الصوم",
       "explanation_ar": "تبيّن البقرة 2:187 إباحة الأكل والشرب إلى الفجر.",
-      "source_question_tr": "Sahur hakkında yapılan yanlış genellemeyi hangi ifade düzeltir?",
-      "source_correct_answer_tr": "Oruç başlamadan önce fecrden önceki vakit",
+      "source_question_tr": "“Sahur, güneş battıktan sonra yapılır.” ifadesindeki hatayı hangi seçenek düzeltir?",
+      "source_correct_answer_tr": "Oruç başlamadan, fecirden önceki vakit",
       "source_options_tr": [
         "Güneş battıktan sonraki iftar anı",
         "Öğle namazından sonra",
-        "Oruç başlamadan önce fecrden önceki vakit",
+        "Oruç başlamadan, fecirden önceki vakit",
         "İkindi namazından sonra"
       ],
       "source_pairs_tr": null,
@@ -1683,10 +1683,10 @@
       "source_evidence_note_ar": "رُبطت حقيقة صوم رمضان ووقته ومقصده بدليل أحكام الصوم والبقرة ٢:١٨٣–١٨٧."
     },
     "DEEN-U15-S05-001": {
-      "question_ar": "أكمل دون تلميح: يمتنع الصائم في وقت الصوم عن ___.",
+      "question_ar": "أكمل دون تلميح: يمتنع الصائم في وقت الصوم عن الأكل و___.",
       "correct_answer_ar": "الشرب",
       "explanation_ar": "الامتناع عن الشرب من العناصر الأساسية للصوم.",
-      "source_question_tr": "İpucu olmadan tamamla: Oruçlu kişi oruç vaktinde ___ uzak durur.",
+      "source_question_tr": "İpucu olmadan tamamla: Oruçlu kişi oruç vaktinde yemekten ve ___ uzak durur.",
       "source_correct_answer_tr": "içmekten",
       "source_options_tr": null,
       "source_pairs_tr": null,
@@ -1747,10 +1747,10 @@
       "source_evidence_note_ar": "رُبط عذر المرض والسفر وإطار القضاء بالفتاوى الرسمية."
     },
     "DEEN-U15-S05-005": {
-      "question_ar": "أكمل دون تلميح: يراعي الصائم أيضًا ___ في أقواله وأفعاله.",
+      "question_ar": "أكمل دون تلميح: لا يكتفي الصائم بترك الأكل والشرب، بل يبتعد أيضًا عن الكذب والكلام السيئ، ويعتني بـ___ الحسنة.",
       "correct_answer_ar": "الأخلاق",
       "explanation_ar": "ينبّه العلماء إلى أن الصوم تربية على الإرادة والمسؤولية والصبر والإخلاص.",
-      "source_question_tr": "İpucu olmadan tamamla: Oruçlu kişi söz ve davranışlarında da ___ özen gösterir.",
+      "source_question_tr": "İpucu olmadan tamamla: Oruçlu kişi yalnız yeme içmeyi bırakmaz; yalan ve kötü sözden de uzak durur, güzel ___ özen gösterir.",
       "source_correct_answer_tr": "ahlaka",
       "source_options_tr": null,
       "source_pairs_tr": null,
@@ -2009,7 +2009,7 @@
       "question_ar": "لا ينبغي اختزال الصوم في ترك الأكل والشرب فقط؛ أي سلوك آخر مهم أيضًا؟",
       "correct_answer_ar": "اجتناب السيئ في الأقوال والأفعال",
       "explanation_ar": "ينبّه العلماء إلى أن الصوم تربية على الإرادة والمسؤولية والصبر والإخلاص.",
-      "source_question_tr": "Oruç yalnız yeme içmeyi bırakmakla sınırlı düşünülmemelidir hangi tutum da önemlidir?",
+      "source_question_tr": "Oruç yalnız yeme içmeyi bırakmakla sınırlı düşünülmemelidir. Hangi tutum da önemlidir?",
       "source_correct_answer_tr": "Söz ve davranışlarda kötü olandan kaçınmak",
       "source_options_tr": [
         "İnsanları kırmayı artırmak",
@@ -2089,7 +2089,7 @@
     "DEEN-U15-S06-002": {
       "question_ar": "مراجعة سريعة: ما العبارة الأدق والأكثر أمانًا بشأن تفاصيل كفارة إفساد صيام رمضان عمدًا؟",
       "correct_answer_ar": "توجد اختلافات تفصيلية بين المذاهب في حكم الكفارة في بعض الحالات",
-      "explanation_ar": "توجد فروق تفصيلية بين المذاهب في بعض أحكام الكفارة، ولا يجعل هذا التطبيق أحد هذه التفاصيل جوابًا وحيدًا للجميع.",
+      "explanation_ar": "تختلف المذاهب في بعض تفاصيل الكفارة. فمثلًا إفساد صوم رمضان بالأكل أو الشرب عمدًا يوجب الكفارة عند الحنفية والمالكية، أما عند الشافعية والحنابلة فيجب القضاء فقط.",
       "source_question_tr": "Hızlı tekrar: Ramazan orucunu bilerek bozmanın kefaret ayrıntıları için en güvenli ifade hangisidir?",
       "source_correct_answer_tr": "Bazı durumların kefaret hükmünde mezhepler arasında ayrıntı farklılıkları vardır",
       "source_options_tr": [
@@ -2160,7 +2160,7 @@
       "expert_approved": false,
       "status": "model_translated_pending_expert_review",
       "options_ar": [
-        "يُعد صومه مفطرًا عمدًا حتمًا",
+        "يُعدّ حتمًا قد أفسد صومه عمدًا",
         "يعيد صيام رمضان كله من البداية",
         "يواصل صومه عندما يتذكر",
         "لا يستطيع الصلاة"
@@ -2168,10 +2168,10 @@
       "source_evidence_note_ar": "رُبط حكم الأكل والشرب نسيانًا مباشرة بفتوى رسمية."
     },
     "DEEN-U15-S06-005": {
-      "question_ar": "مراجعة سريعة: أي عبارة صحيحة عن وقت الصوم؟",
+      "question_ar": "مراجعة سريعة: بين أي وقتين يكون الصوم؟",
       "correct_answer_ar": "من الفجر الصادق إلى غروب الشمس",
       "explanation_ar": "تبيّن البقرة 2:187 إباحة الأكل والشرب إلى الفجر ثم إتمام الصوم إلى الليل، أي إلى غروب الشمس.",
-      "source_question_tr": "Hızlı tekrar: vakit hakkında aşağıdaki ifadelerden hangisi doğrudur?",
+      "source_question_tr": "Hızlı tekrar: Oruç hangi vakitler arasında tutulur?",
       "source_correct_answer_tr": "Fecr-i sadıktan güneş batıncaya kadar",
       "source_options_tr": [
         "Öğleden gece yarısına kadar",
@@ -2224,7 +2224,7 @@
     "DEEN-U15-S06-007": {
       "question_ar": "صح أم خطأ؟ جميع تفاصيل كفارة رمضان واحدة في كل حال بين جميع المذاهب.",
       "correct_answer_ar": "خطأ",
-      "explanation_ar": "توجد فروق تفصيلية بين المذاهب في بعض أحكام الكفارة، ولا يجعل هذا التطبيق أحد هذه التفاصيل جوابًا وحيدًا للجميع.",
+      "explanation_ar": "تختلف المذاهب في بعض تفاصيل الكفارة. فمثلًا إفساد صوم رمضان بالأكل أو الشرب عمدًا يوجب الكفارة عند الحنفية والمالكية، أما عند الشافعية والحنابلة فيجب القضاء فقط.",
       "source_question_tr": "Doğru mu, yanlış mı? Ramazan kefaretinin bütün ayrıntıları mezhepler arasında her durumda aynıdır.",
       "source_correct_answer_tr": "Yanlış",
       "source_options_tr": [
@@ -2274,10 +2274,10 @@
       "source_question_tr": "Boşluğu tamamla: Unutarak yiyen kişi hatırlayınca orucuna ___ eder.",
       "source_correct_answer_tr": "devam",
       "source_options_tr": [
-        "uzak",
-        "oruç",
+        "itiraz",
+        "ihmal",
         "devam",
-        "batıncaya"
+        "son"
       ],
       "source_pairs_tr": null,
       "source_items_tr": null,
@@ -2287,10 +2287,10 @@
       "expert_approved": false,
       "status": "model_translated_pending_expert_review",
       "options_ar": [
-        "الامتناع",
-        "الصوم",
+        "يقطع",
+        "يؤجّل",
         "يواصل",
-        "غروب"
+        "يُبطل"
       ],
       "source_evidence_note_ar": "رُبط حكم الأكل والشرب نسيانًا مباشرة بفتوى رسمية."
     },
@@ -2301,10 +2301,10 @@
       "source_question_tr": "Boşluğu tamamla: Oruç fecr-i sadıktan güneş ___ kadar sürer.",
       "source_correct_answer_tr": "batıncaya",
       "source_options_tr": [
-        "uzak",
-        "oruç",
+        "doğana",
+        "tepeye çıkana",
         "batıncaya",
-        "yemekten"
+        "tutulana"
       ],
       "source_pairs_tr": null,
       "source_items_tr": null,
@@ -2314,10 +2314,10 @@
       "expert_approved": false,
       "status": "model_translated_pending_expert_review",
       "options_ar": [
-        "الامتناع",
-        "الصوم",
+        "شروق",
+        "زوال",
         "غروب",
-        "الأكل"
+        "كسوف"
       ],
       "source_evidence_note_ar": "رُبطت حقيقة صوم رمضان ووقته ومقصده بدليل أحكام الصوم والبقرة ٢:١٨٣–١٨٧."
     },
@@ -2424,10 +2424,10 @@
       "source_evidence_note_ar": "رُبط اختلاف المذاهب في تفاصيل الكفارة مباشرة بالشرح الرسمي للمجلس."
     },
     "DEEN-U15-S07-001": {
-      "question_ar": "تحدٍّ: ما علاقة شهر رمضان بالقرآن؟",
+      "question_ar": "ما علاقة شهر رمضان بالقرآن؟",
       "correct_answer_ar": "أنه الشهر الذي أُنزل فيه القرآن",
       "explanation_ar": "تعرّف البقرة 2:185 رمضان بأنه الشهر الذي أُنزل فيه القرآن.",
-      "source_question_tr": "Challenge: Ramazan ayının Kur'an'la ilişkisi nedir?",
+      "source_question_tr": "Ramazan ayının Kur'an'la ilişkisi nedir?",
       "source_correct_answer_tr": "Kur'an'ın indirildiği ay olması",
       "source_options_tr": [
         "Kur'an okumakla ilgisiz olması",
@@ -2505,10 +2505,10 @@
       "source_evidence_note_ar": "رُبطت حقيقة صوم رمضان ووقته ومقصده بدليل أحكام الصوم والبقرة ٢:١٨٣–١٨٧."
     },
     "DEEN-U15-S07-004": {
-      "question_ar": "تحدٍّ: أي عبارة صحيحة عن الأكل ناسيًا أثناء الصوم؟",
+      "question_ar": "أي العبارات الآتية صحيحة عن الأكل ناسيًا أثناء الصوم؟",
       "correct_answer_ar": "يواصل صومه عندما يتذكر",
       "explanation_ar": "تبيّن الأحاديث الصحيحة أن الأكل أو الشرب نسيانًا لا يفسد الصوم.",
-      "source_question_tr": "Challenge: unutarak yemek hakkında aşağıdaki ifadelerden hangisi doğrudur?",
+      "source_question_tr": "Oruçluyken unutarak yemek hakkında aşağıdaki ifadelerden hangisi doğrudur?",
       "source_correct_answer_tr": "Hatırlayınca orucuna devam eder",
       "source_options_tr": [
         "Oruç mutlaka bilerek bozulmuş sayılır",
@@ -2524,7 +2524,7 @@
       "expert_approved": false,
       "status": "model_translated_pending_expert_review",
       "options_ar": [
-        "يُعد صومه مفطرًا عمدًا حتمًا",
+        "يُعدّ حتمًا قد أفسد صومه عمدًا",
         "يعيد صيام رمضان كله من البداية",
         "يواصل صومه عندما يتذكر",
         "لا يستطيع الصلاة"

@@ -101,15 +101,15 @@
       },
       "display": {
         "question_tr": "Basic concept: What concession applies when water is unavailable or cannot be used?",
-        "explanation_tr": "The Quran permits dry ablution with clean earth when water is unavailable.",
+        "explanation_tr": "The Quran permits tayammum (dry ablution) with clean earth when water is unavailable.",
         "activity_type": "multiple_choice",
         "options_tr": [
           "Zakat",
           "Hajj",
-          "Dry ablution",
+          "Tayammum",
           "The call to prayer"
         ],
-        "correct_answer": "Dry ablution",
+        "correct_answer": "Tayammum",
         "pairs": null,
         "items": null,
         "correct_order": null,
@@ -138,15 +138,15 @@
       },
       "display": {
         "question_tr": "Basic concept: What option arises when water cannot be used?",
-        "explanation_tr": "Diyanet's explanation of dry ablution also covers permission to perform it when water cannot be used.",
+        "explanation_tr": "Diyanet's explanation of tayammum (dry ablution) also covers permission to perform it when water cannot be used.",
         "activity_type": "multiple_choice",
         "options_tr": [
           "Abandoning prayer entirely",
           "Performing another act of worship at random",
-          "Permission to perform dry ablution",
+          "Permission to perform tayammum",
           "Completing ablution through intention alone"
         ],
-        "correct_answer": "Permission to perform dry ablution",
+        "correct_answer": "Permission to perform tayammum",
         "pairs": null,
         "items": null,
         "correct_order": null,
@@ -280,7 +280,7 @@
       },
       "display": {
         "question_tr": "True or false? There is no provision to ease ritual purification when water is unavailable.",
-        "explanation_tr": "The Quran permits dry ablution with clean earth when water is unavailable.",
+        "explanation_tr": "The Quran permits tayammum (dry ablution) with clean earth when water is unavailable.",
         "activity_type": "true_false",
         "options_tr": [
           "True",
@@ -312,8 +312,8 @@
         "correct_order": null
       },
       "display": {
-        "question_tr": "True or false? When water is unavailable or cannot be used, dry ablution is permitted under its prescribed conditions.",
-        "explanation_tr": "Diyanet's explanation of dry ablution also covers permission to perform it when water cannot be used.",
+        "question_tr": "True or false? When water is unavailable or cannot be used, tayammum is permitted under its prescribed conditions.",
+        "explanation_tr": "Diyanet's explanation of tayammum (dry ablution) also covers permission to perform it when water cannot be used.",
         "activity_type": "true_false",
         "options_tr": [
           "True",
@@ -336,10 +336,10 @@
         "explanation_tr": "Mâide 5:6'da başın mesh edilmesi zikredilir.",
         "activity_type": "fill_blank",
         "options_tr": [
-          "temizlik",
-          "yüz",
+          "terk",
+          "tıraş",
           "mesh",
-          "dirseklerle"
+          "ihmal"
         ],
         "correct_answer": "mesh",
         "pairs": null,
@@ -351,10 +351,10 @@
         "explanation_tr": "Al-Ma'idah 5:6 mentions wiping the head.",
         "activity_type": "fill_blank",
         "options_tr": [
-          "purification",
-          "face",
+          "left out",
+          "shaved",
           "wiped",
-          "the elbows"
+          "neglected"
         ],
         "correct_answer": "wiped",
         "pairs": null,
@@ -370,13 +370,13 @@
     "DEEN-U12-S01-011": {
       "source": {
         "question_tr": "Boşluğu tamamla: Abdestte niyetin hükmünde mezhepler arasında ___ vardır.",
-        "explanation_tr": "Din İşleri Yüksek Kurulu Hanefîlerde niyetin sünnet diğer üç mezhepte farz kabul edildiğini belirtir. Ilnura bu farkı tek doğru mezhep varmış gibi puanlamaz.",
+        "explanation_tr": "Din İşleri Yüksek Kurulu, niyetin Hanefîlerde sünnet, diğer üç mezhepte farz kabul edildiğini belirtir.",
         "activity_type": "fill_blank",
         "options_tr": [
-          "temizlik",
-          "yüz",
+          "tam birlik",
+          "yasak",
           "farklılık",
-          "dirseklerle"
+          "düşmanlık"
         ],
         "correct_answer": "farklılık",
         "pairs": null,
@@ -385,13 +385,13 @@
       },
       "display": {
         "question_tr": "Complete the sentence: There are ___ between schools of law regarding the ruling on intention in ablution.",
-        "explanation_tr": "The High Board of Religious Affairs states that intention is considered Sunnah in the Hanafi school and obligatory in the other three schools. Ilnura does not grade this difference as if only one school were correct.",
+        "explanation_tr": "The High Board of Religious Affairs states that intention is considered Sunnah in the Hanafi school and obligatory in the other three schools.",
         "activity_type": "fill_blank",
         "options_tr": [
-          "purification",
-          "face",
+          "complete agreements",
+          "prohibitions",
           "differences",
-          "the elbows"
+          "hostilities"
         ],
         "correct_answer": "differences",
         "pairs": null,
@@ -410,10 +410,10 @@
         "explanation_tr": "Abdest belirli organların yıkanması veya mesh edilmesiyle yapılan özel bir hükmî temizliktir.",
         "activity_type": "fill_blank",
         "options_tr": [
-          "yüz",
-          "dirseklerle",
+          "dua",
+          "oruç",
           "temizlik",
-          "mesh"
+          "sadaka"
         ],
         "correct_answer": "temizlik",
         "pairs": null,
@@ -425,10 +425,10 @@
         "explanation_tr": "Ablution is a specific form of ritual purification performed by washing or wiping particular parts of the body.",
         "activity_type": "fill_blank",
         "options_tr": [
-          "face",
-          "the elbows",
+          "supplication",
+          "fasting",
           "purification",
-          "wiped"
+          "charity"
         ],
         "correct_answer": "purification",
         "pairs": null,
@@ -447,10 +447,10 @@
         "explanation_tr": "Kur'an su bulunmadığında temiz toprakla teyemmüm ruhsatını bildirir.",
         "activity_type": "missing_item",
         "options_tr": [
-          "temizlik",
-          "yüz",
+          "itikâf",
+          "tavaf",
           "teyemmüm",
-          "dirseklerle"
+          "sa’y"
         ],
         "correct_answer": "teyemmüm",
         "pairs": null,
@@ -459,15 +459,15 @@
       },
       "display": {
         "question_tr": "Choose the missing concept: When water cannot be used, ___ may be performed for ritual purification.",
-        "explanation_tr": "The Quran permits dry ablution with clean earth when water is unavailable.",
+        "explanation_tr": "The Quran permits tayammum (dry ablution) with clean earth when water is unavailable.",
         "activity_type": "missing_item",
         "options_tr": [
-          "purification",
-          "face",
-          "dry ablution",
-          "the elbows"
+          "i‘tikaf",
+          "tawaf",
+          "tayammum",
+          "sa‘y"
         ],
-        "correct_answer": "dry ablution",
+        "correct_answer": "tayammum",
         "pairs": null,
         "items": null,
         "correct_order": null,
@@ -484,10 +484,10 @@
         "explanation_tr": "Diyanet'in teyemmüm açıklaması suyu kullanma imkânı olmadığında da teyemmüm ruhsatını kapsar.",
         "activity_type": "missing_item",
         "options_tr": [
-          "temizlik",
-          "yüz",
+          "fidye",
+          "seferîlik",
           "teyemmüm",
-          "dirseklerle"
+          "iftar"
         ],
         "correct_answer": "teyemmüm",
         "pairs": null,
@@ -495,16 +495,16 @@
         "correct_order": null
       },
       "display": {
-        "question_tr": "Choose the missing concept: If water cannot be used, permission to perform ___ may apply.",
-        "explanation_tr": "Diyanet's explanation of dry ablution also covers permission to perform it when water cannot be used.",
+        "question_tr": "Choose the missing concept: If water cannot be used, permission for ___ may apply.",
+        "explanation_tr": "Diyanet's explanation of tayammum (dry ablution) also covers permission to perform it when water cannot be used.",
         "activity_type": "missing_item",
         "options_tr": [
-          "purification",
-          "face",
-          "dry ablution",
-          "the elbows"
+          "fidya",
+          "travel",
+          "tayammum",
+          "iftar"
         ],
-        "correct_answer": "dry ablution",
+        "correct_answer": "tayammum",
         "pairs": null,
         "items": null,
         "correct_order": null,
@@ -592,7 +592,7 @@
     "DEEN-U12-S02-003": {
       "source": {
         "question_tr": "Gusül konusunda doğru ifade hangisidir?",
-        "explanation_tr": "Gusül büyük hükmî kirlilik hâllerinden çıkmak için bütün bedenin yıkanmasıyla yapılan temizliktir.",
+        "explanation_tr": "Gusül, büyük hükmî kirlilik hâllerinden çıkmak için ağız ve burun dâhil bütün bedenin yıkanmasıdır.",
         "activity_type": "multiple_choice",
         "options_tr": [
           "Sadece ellerin mesh edilmesi",
@@ -606,16 +606,16 @@
         "correct_order": null
       },
       "display": {
-        "question_tr": "Which statement about the full ritual bath is correct?",
-        "explanation_tr": "The full ritual bath is purification by washing the entire body to leave a state of major ritual impurity.",
+        "question_tr": "Which statement about the full ritual bath (ghusl) is correct?",
+        "explanation_tr": "The full ritual bath is washing the entire body, including the mouth and nose, to leave a state of major ritual impurity.",
         "activity_type": "multiple_choice",
         "options_tr": [
           "Only wiping the hands",
           "Only washing the face",
-          "Washing the entire body when a full ritual bath is required",
+          "Washing the entire body to leave a state of major ritual impurity",
           "Changing clothes"
         ],
-        "correct_answer": "Washing the entire body when a full ritual bath is required",
+        "correct_answer": "Washing the entire body to leave a state of major ritual impurity",
         "pairs": null,
         "items": null,
         "correct_order": null,
@@ -765,7 +765,7 @@
     "DEEN-U12-S02-008": {
       "source": {
         "question_tr": "Bir arkadaşın gusül hakkında doğru bilgiyi soruyor. Hangisini söylersin?",
-        "explanation_tr": "Gusül büyük hükmî kirlilik hâllerinden çıkmak için bütün bedenin yıkanmasıyla yapılan temizliktir.",
+        "explanation_tr": "Gusül, büyük hükmî kirlilik hâllerinden çıkmak için ağız ve burun dâhil bütün bedenin yıkanmasıdır.",
         "activity_type": "scenario",
         "options_tr": [
           "Sadece ellerin mesh edilmesi",
@@ -779,16 +779,16 @@
         "correct_order": null
       },
       "display": {
-        "question_tr": "A friend asks for accurate information about the full ritual bath. What would you say?",
-        "explanation_tr": "The full ritual bath is purification by washing the entire body to leave a state of major ritual impurity.",
+        "question_tr": "A friend asks for accurate information about the full ritual bath (ghusl). What would you say?",
+        "explanation_tr": "The full ritual bath is washing the entire body, including the mouth and nose, to leave a state of major ritual impurity.",
         "activity_type": "scenario",
         "options_tr": [
           "Only wiping the hands",
           "Only washing the face",
-          "Washing the entire body when a full ritual bath is required",
+          "Washing the entire body to leave a state of major ritual impurity",
           "Changing clothes"
         ],
-        "correct_answer": "Washing the entire body when a full ritual bath is required",
+        "correct_answer": "Washing the entire body to leave a state of major ritual impurity",
         "pairs": null,
         "items": null,
         "correct_order": null,
@@ -912,7 +912,7 @@
     },
     "DEEN-U12-S02-012": {
       "source": {
-        "question_tr": "Abdestte kollar hakkında yapılan yanlış genellemeyi hangi ifade düzeltir?",
+        "question_tr": "“Abdestte kolları bileklere kadar yıkamak yeterlidir.” ifadesi yanlıştır. Kollar nasıl yıkanır?",
         "explanation_tr": "Ayette kolların dirseklerle birlikte yıkanması emredilir.",
         "activity_type": "error_spotting",
         "options_tr": [
@@ -927,7 +927,7 @@
         "correct_order": null
       },
       "display": {
-        "question_tr": "Which statement corrects the mistaken generalisation about the arms in ablution?",
+        "question_tr": "The statement “In ablution it is enough to wash the arms up to the wrists” is wrong. How are the arms washed?",
         "explanation_tr": "The verse commands washing the arms, including the elbows.",
         "activity_type": "error_spotting",
         "options_tr": [
@@ -950,13 +950,13 @@
     "DEEN-U12-S02-013": {
       "source": {
         "question_tr": "Boşluğu tamamla: Gusül bütün ___ yıkanmasıyla yapılan hükmî temizliktir.",
-        "explanation_tr": "Gusül büyük hükmî kirlilik hâllerinden çıkmak için bütün bedenin yıkanmasıyla yapılan temizliktir.",
+        "explanation_tr": "Gusül, büyük hükmî kirlilik hâllerinden çıkmak için ağız ve burun dâhil bütün bedenin yıkanmasıdır.",
         "activity_type": "fill_blank",
         "options_tr": [
-          "temizlik",
-          "yüz",
+          "ellerin",
+          "ayakların",
           "bedenin",
-          "dirseklerle"
+          "yüzün"
         ],
         "correct_answer": "bedenin",
         "pairs": null,
@@ -965,13 +965,13 @@
       },
       "display": {
         "question_tr": "Complete the sentence: The full ritual bath is ritual purification by washing the entire ___.",
-        "explanation_tr": "The full ritual bath is purification by washing the entire body to leave a state of major ritual impurity.",
+        "explanation_tr": "The full ritual bath is washing the entire body, including the mouth and nose, to leave a state of major ritual impurity.",
         "activity_type": "fill_blank",
         "options_tr": [
-          "purification",
-          "face",
+          "hands",
+          "feet",
           "body",
-          "the elbows"
+          "face"
         ],
         "correct_answer": "body",
         "pairs": null,
@@ -1111,14 +1111,14 @@
         "correct_order": null
       },
       "display": {
-        "question_tr": "Match these concepts with their correct descriptions: Material for dry ablution, School differences: order, Preparation for prayer, and The face in ablution.",
-        "explanation_tr": "This matching links Material for dry ablution, School differences: order, Preparation for prayer and The face in ablution with their basic meanings.",
+        "question_tr": "Match these concepts with their correct descriptions: Material for tayammum, School differences: order, Preparation for prayer, and The face in ablution.",
+        "explanation_tr": "This matching links Material for tayammum (dry ablution), School differences: order, Preparation for prayer and The face in ablution with their basic meanings.",
         "activity_type": "matching",
         "options_tr": null,
         "correct_answer": null,
         "pairs": [
           {
-            "left": "Material for dry ablution",
+            "left": "Material for tayammum",
             "right": "Clean earth or an earth-based surface"
           },
           {
@@ -1146,13 +1146,13 @@
     "DEEN-U12-S03-003": {
       "source": {
         "question_tr": "Şu kavramları doğru açıklamalarıyla eşleştir: Abdestte niyetin hükmü, Su kullanamama, Abdest ve Başı mesh.",
-        "explanation_tr": "Bu eşleştirme Mezhep farkı: niyet, Su kullanamama, Abdest ve Başı mesh kavramlarını temel anlamlarıyla ilişkilendirir.",
+        "explanation_tr": "Bu eşleştirme Abdestte niyetin hükmü, Su kullanamama, Abdest ve Başı mesh kavramlarını temel anlamlarıyla ilişkilendirir.",
         "activity_type": "matching",
         "options_tr": null,
         "correct_answer": null,
         "pairs": [
           {
-            "left": "Mezhep farkı: niyet",
+            "left": "Abdestte niyetin hükmü",
             "right": "Mezhepler arasında hüküm farklılığı vardır"
           },
           {
@@ -1173,18 +1173,18 @@
       },
       "display": {
         "question_tr": "Match these concepts with their correct descriptions: The ruling on intention in ablution, Inability to use water, Ablution, and Wiping the head.",
-        "explanation_tr": "The legal classification of the order of steps in ablution may differ between schools of law.",
+        "explanation_tr": "This matching links The ruling on intention in ablution, Inability to use water, Ablution, and Wiping the head with their basic meanings.",
         "activity_type": "matching",
         "options_tr": null,
         "correct_answer": null,
         "pairs": [
           {
-            "left": "School differences: intention",
+            "left": "The ruling on intention in ablution",
             "right": "The ruling differs between schools of law"
           },
           {
             "left": "Inability to use water",
-            "right": "Permission to perform dry ablution"
+            "right": "Permission to perform tayammum"
           },
           {
             "left": "Ablution",
@@ -1393,10 +1393,10 @@
         "explanation_tr": "Ayette ayakların topuklarla birlikte yıkanması emredilir.",
         "activity_type": "fill_blank",
         "options_tr": [
-          "temizlik",
-          "yüz",
+          "parmaklarla",
+          "dizlerle",
           "topuklarla",
-          "dirseklerle"
+          "baldırlarla"
         ],
         "correct_answer": "topuklarla",
         "pairs": null,
@@ -1408,10 +1408,10 @@
         "explanation_tr": "The verse commands washing the feet, including the ankles.",
         "activity_type": "fill_blank",
         "options_tr": [
-          "purification",
-          "face",
+          "the toes only",
+          "the knees",
           "the ankles",
-          "the elbows"
+          "the calves"
         ],
         "correct_answer": "the ankles",
         "pairs": null,
@@ -1430,10 +1430,10 @@
         "explanation_tr": "Abdestte tertibin fıkhî sınıflandırması mezheplere göre farklılaşabilir.",
         "activity_type": "fill_blank",
         "options_tr": [
-          "temizlik",
-          "yüz",
+          "yasak",
+          "düşmanlık",
           "farklılık",
-          "dirseklerle"
+          "tam birlik"
         ],
         "correct_answer": "farklılık",
         "pairs": null,
@@ -1445,10 +1445,10 @@
         "explanation_tr": "The legal classification of the order of steps in ablution may differ between schools of law.",
         "activity_type": "fill_blank",
         "options_tr": [
-          "purification",
-          "face",
+          "a ban",
+          "hostility",
           "differences",
-          "the elbows"
+          "complete agreement"
         ],
         "correct_answer": "differences",
         "pairs": null,
@@ -1467,10 +1467,10 @@
         "explanation_tr": "Mâide 5:6 yüzün yıkanmasını abdestin temel unsurları arasında zikreder.",
         "activity_type": "fill_blank",
         "options_tr": [
-          "temizlik",
-          "dirseklerle",
+          "ayak",
+          "saç",
           "yüz",
-          "mesh"
+          "boyun"
         ],
         "correct_answer": "yüz",
         "pairs": null,
@@ -1482,10 +1482,10 @@
         "explanation_tr": "Al-Ma'idah 5:6 mentions washing the face among the main elements of ablution.",
         "activity_type": "fill_blank",
         "options_tr": [
-          "purification",
-          "the hair",
+          "feet",
+          "hair",
           "face",
-          "wiped"
+          "neck"
         ],
         "correct_answer": "face",
         "pairs": null,
@@ -1500,14 +1500,14 @@
     },
     "DEEN-U12-S03-010": {
       "source": {
-        "question_tr": "Eşleştirme: boşluğu tamamla: Teyemmüm temiz ___ veya toprak cinsinden bir şeyle yapılır.",
+        "question_tr": "Boşluğu tamamla: Teyemmüm temiz ___ veya toprak cinsinden bir şeyle yapılır.",
         "explanation_tr": "Diyanet fetvası teyemmümü temiz toprak veya toprak cinsinden bir şeyle yapılan hükmî temizlik olarak açıklar.",
         "activity_type": "fill_blank",
         "options_tr": [
-          "temizlik",
-          "yüz",
+          "yaprak",
+          "kumaş",
           "toprak",
-          "dirseklerle"
+          "kâğıt"
         ],
         "correct_answer": "toprak",
         "pairs": null,
@@ -1515,14 +1515,14 @@
         "correct_order": null
       },
       "display": {
-        "question_tr": "Matching: Complete the sentence: Dry ablution is performed with clean ___ or an earth-based material.",
-        "explanation_tr": "Diyanet's fatwa explains dry ablution as ritual purification using clean earth or an earth-based material.",
+        "question_tr": "Complete the sentence: Tayammum is performed with clean ___ or an earth-based material.",
+        "explanation_tr": "Diyanet's fatwa explains tayammum (dry ablution) as ritual purification using clean earth or an earth-based material.",
         "activity_type": "fill_blank",
         "options_tr": [
-          "purification",
-          "face",
+          "leaves",
+          "cloth",
           "earth",
-          "the elbows"
+          "paper"
         ],
         "correct_answer": "earth",
         "pairs": null,
@@ -1541,10 +1541,10 @@
         "explanation_tr": "Abdest namazın kendisi değil namaza hazırlık sağlayan hükmî temizliktir.",
         "activity_type": "missing_item",
         "options_tr": [
-          "temizlik",
-          "yüz",
+          "engel",
+          "son",
           "hazırlık",
-          "dirseklerle"
+          "vekâlet"
         ],
         "correct_answer": "hazırlık",
         "pairs": null,
@@ -1556,10 +1556,10 @@
         "explanation_tr": "Ablution is not prayer itself; it is ritual purification that prepares a person for prayer.",
         "activity_type": "missing_item",
         "options_tr": [
-          "purification",
-          "face",
+          "an obstacle",
+          "an ending",
           "preparation",
-          "the elbows"
+          "a substitute"
         ],
         "correct_answer": "preparation",
         "pairs": null,
@@ -1923,15 +1923,15 @@
       },
       "display": {
         "question_tr": "Which permission exists for ritual purification when there is no water?",
-        "explanation_tr": "The Quran permits dry ablution with clean earth when water is unavailable.",
+        "explanation_tr": "The Quran permits tayammum (dry ablution) with clean earth when water is unavailable.",
         "activity_type": "scenario",
         "options_tr": [
           "Zakat",
           "Hajj",
-          "Dry ablution",
+          "Tayammum",
           "The call to prayer"
         ],
-        "correct_answer": "Dry ablution",
+        "correct_answer": "Tayammum",
         "pairs": null,
         "items": null,
         "correct_order": null,
@@ -1959,16 +1959,16 @@
         "correct_order": null
       },
       "display": {
-        "question_tr": "Which option corrects the main mistake in 'Even if water harms health, permission for dry ablution never applies'?",
-        "explanation_tr": "Diyanet's explanation of dry ablution also covers permission to perform it when water cannot be used.",
+        "question_tr": "Which option corrects the main mistake in 'Even if water harms health, permission for tayammum never applies'?",
+        "explanation_tr": "Diyanet's explanation of tayammum (dry ablution) also covers permission to perform it when water cannot be used.",
         "activity_type": "error_spotting",
         "options_tr": [
           "Abandoning prayer entirely",
           "Performing another act of worship at random",
-          "Permission to perform dry ablution",
+          "Permission to perform tayammum",
           "Completing ablution through intention alone"
         ],
-        "correct_answer": "Permission to perform dry ablution",
+        "correct_answer": "Permission to perform tayammum",
         "pairs": null,
         "items": null,
         "correct_order": null,
@@ -2108,15 +2108,15 @@
       },
       "display": {
         "question_tr": "Application: What concession applies when water is unavailable or cannot be used?",
-        "explanation_tr": "The Quran permits dry ablution with clean earth when water is unavailable.",
+        "explanation_tr": "The Quran permits tayammum (dry ablution) with clean earth when water is unavailable.",
         "activity_type": "multiple_choice",
         "options_tr": [
           "Zakat",
           "Hajj",
-          "Dry ablution",
+          "Tayammum",
           "The call to prayer"
         ],
-        "correct_answer": "Dry ablution",
+        "correct_answer": "Tayammum",
         "pairs": null,
         "items": null,
         "correct_order": null,
@@ -2296,21 +2296,21 @@
     },
     "DEEN-U12-S05-002": {
       "source": {
-        "question_tr": "İpucu olmadan tamamla: Abdestte tertibin hükmü mezheplere göre ___ gösterebilir.",
-        "explanation_tr": "Abdestte tertibin fıkhî sınıflandırması mezheplere göre farklılaşabilir.",
+        "question_tr": "İpucu olmadan tamamla: Abdestte tertip (sıraya uymak) Hanefîlere göre sünnet, Şâfiîlere göre ise ___ sayılır.",
+        "explanation_tr": "Tertip, abdest organlarını sırasıyla yıkamaktır; Hanefîlere göre sünnet, Şâfiîlere göre farzdır.",
         "activity_type": "progressive_recall",
         "options_tr": null,
-        "correct_answer": "farklılık",
+        "correct_answer": "farz",
         "pairs": null,
         "items": null,
         "correct_order": null
       },
       "display": {
-        "question_tr": "Complete without a hint: The ruling on the order of steps in ablution may show ___ between schools of law.",
-        "explanation_tr": "The legal classification of the order of steps in ablution may differ between schools of law.",
+        "question_tr": "Complete without a hint: In ablution, tartib (following the order of steps) is Sunnah according to the Hanafi school, but ___ according to the Shafi‘i school.",
+        "explanation_tr": "Tartib means washing the parts of the body in order during ablution; it is Sunnah according to the Hanafi school and obligatory according to the Shafi‘i school.",
         "activity_type": "progressive_recall",
         "options_tr": null,
-        "correct_answer": "differences",
+        "correct_answer": "obligatory",
         "pairs": null,
         "items": null,
         "correct_order": null,
@@ -2885,7 +2885,7 @@
     },
     "DEEN-U12-S06-003": {
       "source": {
-        "question_tr": "Hızlı tekrar: Ortak temel konusunda doğru ifade hangisidir?",
+        "question_tr": "Hızlı tekrar: Dört mezhebin abdestin farzları arasında ortak saydığı işlemler hangileridir?",
         "explanation_tr": "Din İşleri Yüksek Kurulu dört mezhebin Mâide 5:6'daki temel organlarda ortaklaştığını ek ayrıntılarda farklılaştığını belirtir.",
         "activity_type": "speed_review",
         "options_tr": [
@@ -2900,7 +2900,7 @@
         "correct_order": null
       },
       "display": {
-        "question_tr": "Quick review: Which statement about the shared foundation is correct?",
+        "question_tr": "Quick review: Which acts do all four schools of law count among the obligations of ablution?",
         "explanation_tr": "The High Board of Religious Affairs states that the four schools agree on the main parts of the body in Al-Ma'idah 5:6 and differ in additional details.",
         "activity_type": "speed_review",
         "options_tr": [
@@ -3103,10 +3103,10 @@
         "explanation_tr": "Din İşleri Yüksek Kurulu başı mesh etmenin ortak temel olduğunu miktar gibi ayrıntılarda mezhep farklılıkları bulunduğunu belirtir.",
         "activity_type": "fill_blank",
         "options_tr": [
-          "temizlik",
-          "yüz",
+          "yasakları",
+          "cezaları",
           "farklılıkları",
-          "dirseklerle"
+          "yarışları"
         ],
         "correct_answer": "farklılıkları",
         "pairs": null,
@@ -3118,10 +3118,10 @@
         "explanation_tr": "The High Board of Religious Affairs states that wiping the head is a shared foundation, while details such as the extent of wiping differ between schools of law.",
         "activity_type": "fill_blank",
         "options_tr": [
-          "purification",
-          "face",
+          "prohibitions",
+          "punishments",
           "differences",
-          "the elbows"
+          "competitions"
         ],
         "correct_answer": "differences",
         "pairs": null,
@@ -3140,10 +3140,10 @@
         "explanation_tr": "Ayette kolların dirseklerle birlikte yıkanması emredilir.",
         "activity_type": "fill_blank",
         "options_tr": [
-          "temizlik",
-          "yüz",
+          "omuzlarla",
+          "parmaklarla",
           "dirseklerle",
-          "mesh"
+          "bileklerle"
         ],
         "correct_answer": "dirseklerle",
         "pairs": null,
@@ -3151,14 +3151,14 @@
         "correct_order": null
       },
       "display": {
-        "question_tr": "Complete the sentence: The arms are washed, including ___.",
+        "question_tr": "Complete the sentence: The arms are washed up to and including ___.",
         "explanation_tr": "The verse commands washing the arms, including the elbows.",
         "activity_type": "fill_blank",
         "options_tr": [
-          "purification",
-          "face",
+          "the shoulders",
+          "the fingers",
           "the elbows",
-          "wiped"
+          "the wrists"
         ],
         "correct_answer": "the elbows",
         "pairs": null,
@@ -3295,8 +3295,8 @@
     },
     "DEEN-U12-S07-001": {
       "source": {
-        "question_tr": "Challenge: gusül en uygun hangi ifadeyle açıklanır?",
-        "explanation_tr": "Gusül büyük hükmî kirlilik hâllerinden çıkmak için bütün bedenin yıkanmasıyla yapılan temizliktir.",
+        "question_tr": "Gusül en uygun hangi ifadeyle açıklanır?",
+        "explanation_tr": "Gusül, büyük hükmî kirlilik hâllerinden çıkmak için ağız ve burun dâhil bütün bedenin yıkanmasıdır.",
         "activity_type": "multiple_choice",
         "options_tr": [
           "Sadece ellerin mesh edilmesi",
@@ -3310,16 +3310,16 @@
         "correct_order": null
       },
       "display": {
-        "question_tr": "Challenge: Which statement best describes the full ritual bath?",
-        "explanation_tr": "The full ritual bath is purification by washing the entire body to leave a state of major ritual impurity.",
+        "question_tr": "Which statement best describes the full ritual bath (ghusl)?",
+        "explanation_tr": "The full ritual bath is washing the entire body, including the mouth and nose, to leave a state of major ritual impurity.",
         "activity_type": "multiple_choice",
         "options_tr": [
           "Only wiping the hands",
           "Only washing the face",
-          "Washing the entire body when a full ritual bath is required",
+          "Washing the entire body to leave a state of major ritual impurity",
           "Changing clothes"
         ],
-        "correct_answer": "Washing the entire body when a full ritual bath is required",
+        "correct_answer": "Washing the entire body to leave a state of major ritual impurity",
         "pairs": null,
         "items": null,
         "correct_order": null,
@@ -3369,7 +3369,7 @@
     },
     "DEEN-U12-S07-003": {
       "source": {
-        "question_tr": "Ortak temel hakkında aşağıdaki ifadelerden hangisi doğrudur?",
+        "question_tr": "Dört mezhebin abdestin farzları arasında ortak saydığı işlemler hangileridir?",
         "explanation_tr": "Din İşleri Yüksek Kurulu dört mezhebin Mâide 5:6'daki temel organlarda ortaklaştığını ek ayrıntılarda farklılaştığını belirtir.",
         "activity_type": "multiple_choice",
         "options_tr": [
@@ -3384,7 +3384,7 @@
         "correct_order": null
       },
       "display": {
-        "question_tr": "Which statement about the shared foundation is correct?",
+        "question_tr": "Which acts do all four schools of law count among the obligations of ablution?",
         "explanation_tr": "The High Board of Religious Affairs states that the four schools agree on the main parts of the body in Al-Ma'idah 5:6 and differ in additional details.",
         "activity_type": "multiple_choice",
         "options_tr": [
@@ -3481,7 +3481,7 @@
     "DEEN-U12-S07-006": {
       "source": {
         "question_tr": "Gusül konusunda aşağıdaki ifadelerden hangisi ortak temeli doğru yansıtır?",
-        "explanation_tr": "Gusül büyük hükmî kirlilik hâllerinden çıkmak için bütün bedenin yıkanmasıyla yapılan temizliktir.",
+        "explanation_tr": "Gusül, büyük hükmî kirlilik hâllerinden çıkmak için ağız ve burun dâhil bütün bedenin yıkanmasıdır.",
         "activity_type": "scenario",
         "options_tr": [
           "Sadece ellerin mesh edilmesi",
@@ -3495,16 +3495,16 @@
         "correct_order": null
       },
       "display": {
-        "question_tr": "Which statement correctly reflects the shared foundation of the full ritual bath?",
-        "explanation_tr": "The full ritual bath is purification by washing the entire body to leave a state of major ritual impurity.",
+        "question_tr": "Which statement correctly reflects the shared foundation of the full ritual bath (ghusl)?",
+        "explanation_tr": "The full ritual bath is washing the entire body, including the mouth and nose, to leave a state of major ritual impurity.",
         "activity_type": "scenario",
         "options_tr": [
           "Only wiping the hands",
           "Only washing the face",
-          "Washing the entire body when a full ritual bath is required",
+          "Washing the entire body to leave a state of major ritual impurity",
           "Changing clothes"
         ],
-        "correct_answer": "Washing the entire body when a full ritual bath is required",
+        "correct_answer": "Washing the entire body to leave a state of major ritual impurity",
         "pairs": null,
         "items": null,
         "correct_order": null,
@@ -3656,7 +3656,7 @@
     "DEEN-U12-S07-011": {
       "source": {
         "question_tr": "İpucu olmadan tamamla: Gusül bütün ___ yıkanmasıyla yapılan hükmî temizliktir.",
-        "explanation_tr": "Gusül büyük hükmî kirlilik hâllerinden çıkmak için bütün bedenin yıkanmasıyla yapılan temizliktir.",
+        "explanation_tr": "Gusül, büyük hükmî kirlilik hâllerinden çıkmak için ağız ve burun dâhil bütün bedenin yıkanmasıdır.",
         "activity_type": "progressive_recall",
         "options_tr": null,
         "correct_answer": "bedenin",
@@ -3666,7 +3666,7 @@
       },
       "display": {
         "question_tr": "Complete without a hint: The full ritual bath is ritual purification by washing the entire ___.",
-        "explanation_tr": "The full ritual bath is purification by washing the entire body to leave a state of major ritual impurity.",
+        "explanation_tr": "The full ritual bath is washing the entire body, including the mouth and nose, to leave a state of major ritual impurity.",
         "activity_type": "progressive_recall",
         "options_tr": null,
         "correct_answer": "body",
@@ -3709,8 +3709,8 @@
         "correct_order": null
       },
       "display": {
-        "question_tr": "Match these concepts with their correct descriptions: The face in ablution, The feet in ablution, Material for dry ablution, and School differences: order.",
-        "explanation_tr": "This version teaches the shared foundation and does not reduce valid differences between schools of law in reliable sources to a single right-or-wrong choice.",
+        "question_tr": "Match these concepts with their correct descriptions: The face in ablution, The feet in ablution, Material for tayammum, and School differences: order.",
+        "explanation_tr": "This matching links The face in ablution, The feet in ablution, Material for tayammum (dry ablution), and School differences: order with their basic meanings.",
         "activity_type": "matching",
         "options_tr": null,
         "correct_answer": null,
@@ -3724,7 +3724,7 @@
             "right": "Including the ankles"
           },
           {
-            "left": "Material for dry ablution",
+            "left": "Material for tayammum",
             "right": "Clean earth or an earth-based surface"
           },
           {
@@ -3747,10 +3747,10 @@
         "explanation_tr": "Din İşleri Yüksek Kurulu dört mezhebin Mâide 5:6'daki temel organlarda ortaklaştığını ek ayrıntılarda farklılaştığını belirtir.",
         "activity_type": "fill_blank",
         "options_tr": [
-          "temizlik",
-          "yüz",
+          "namaz",
+          "sure",
           "işlem",
-          "dirseklerle"
+          "vakit"
         ],
         "correct_answer": "işlem",
         "pairs": null,
@@ -3762,10 +3762,10 @@
         "explanation_tr": "The High Board of Religious Affairs states that the four schools agree on the main parts of the body in Al-Ma'idah 5:6 and differ in additional details.",
         "activity_type": "fill_blank",
         "options_tr": [
-          "purification",
-          "face",
+          "prayers",
+          "surahs",
           "acts",
-          "the elbows"
+          "times"
         ],
         "correct_answer": "acts",
         "pairs": null,

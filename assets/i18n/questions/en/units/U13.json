@@ -122,7 +122,7 @@
     },
     "DEEN-U13-S01-004": {
       "source": {
-        "question_tr": "Temel kavram: ezan konusunda doğru ifade hangisidir?",
+        "question_tr": "Temel kavram: Ezanın amacı nedir?",
         "explanation_tr": "Ezan namaz vaktini ve topluluğu namaza çağırmayı ifade eder.",
         "activity_type": "multiple_choice",
         "options_tr": [
@@ -137,7 +137,7 @@
         "correct_order": null
       },
       "display": {
-        "question_tr": "Basic concept: Which statement about the call to prayer is correct?",
+        "question_tr": "Basic concept: What is the purpose of the call to prayer?",
         "explanation_tr": "The call to prayer announces the prayer time and calls the community to prayer.",
         "activity_type": "multiple_choice",
         "options_tr": [
@@ -336,7 +336,7 @@
         "explanation_tr": "Diyanet Namaz İlmihali'nde öğle namazının farzı dört rekâttır.",
         "activity_type": "fill_blank",
         "options_tr": [
-          "vakti",
+          "üç",
           "beş",
           "dört",
           "iki"
@@ -351,7 +351,7 @@
         "explanation_tr": "Diyanet's prayer manual states that the obligatory midday prayer has four units.",
         "activity_type": "fill_blank",
         "options_tr": [
-          "time",
+          "three",
           "five",
           "four",
           "two"
@@ -373,10 +373,10 @@
         "explanation_tr": "Namaza hazırlıkta necasetten taharet beden elbise ve yer temizliğini kapsar.",
         "activity_type": "fill_blank",
         "options_tr": [
-          "vakti",
-          "beş",
+          "sudan",
+          "renkten",
           "necasetten",
-          "iki"
+          "sesten"
         ],
         "correct_answer": "necasetten",
         "pairs": null,
@@ -388,10 +388,10 @@
         "explanation_tr": "Purification from physical impurities when preparing for prayer includes cleanliness of the body, clothing and place of prayer.",
         "activity_type": "fill_blank",
         "options_tr": [
-          "time",
-          "five",
+          "drops of water",
+          "colours",
           "physical impurities",
-          "two"
+          "sounds"
         ],
         "correct_answer": "physical impurities",
         "pairs": null,
@@ -410,10 +410,10 @@
         "explanation_tr": "Nisâ 4:103 namazın müminler üzerine vakitleri belirlenmiş bir görev olduğunu bildirir.",
         "activity_type": "fill_blank",
         "options_tr": [
-          "beş",
-          "iki",
+          "rengi",
+          "ücreti",
           "vakti",
-          "dört"
+          "mevsimi"
         ],
         "correct_answer": "vakti",
         "pairs": null,
@@ -425,10 +425,10 @@
         "explanation_tr": "An-Nisa 4:103 states that prayer is a duty prescribed for believers at specified times.",
         "activity_type": "fill_blank",
         "options_tr": [
-          "five",
-          "two",
+          "colour",
+          "fee",
           "time",
-          "four"
+          "season"
         ],
         "correct_answer": "time",
         "pairs": null,
@@ -447,7 +447,7 @@
         "explanation_tr": "Diyanet Namaz İlmihali'nde yatsı namazının farzı dört rekâttır.",
         "activity_type": "missing_item",
         "options_tr": [
-          "vakti",
+          "üç",
           "beş",
           "dört",
           "iki"
@@ -462,7 +462,7 @@
         "explanation_tr": "Diyanet's prayer manual states that the obligatory night prayer has four units.",
         "activity_type": "missing_item",
         "options_tr": [
-          "time",
+          "three",
           "five",
           "four",
           "two"
@@ -484,10 +484,10 @@
         "explanation_tr": "Ezan namaz vaktini ve topluluğu namaza çağırmayı ifade eder.",
         "activity_type": "missing_item",
         "options_tr": [
-          "vakti",
-          "beş",
+          "vedayı",
+          "yasağı",
           "çağrıyı",
-          "iki"
+          "engeli"
         ],
         "correct_answer": "çağrıyı",
         "pairs": null,
@@ -499,10 +499,10 @@
         "explanation_tr": "The call to prayer announces the prayer time and calls the community to prayer.",
         "activity_type": "missing_item",
         "options_tr": [
-          "time",
-          "five",
+          "farewell",
+          "ban",
           "call",
-          "two"
+          "obstacle"
         ],
         "correct_answer": "call",
         "pairs": null,
@@ -523,10 +523,10 @@
         "options_tr": [
           "Kıbleyi değiştirmeyi",
           "Vakti uzatmayı",
-          "Hangi namazı Allah için kıldığını bilinçle yöneltmeyi",
+          "Hangi namazı kıldığını bilerek Allah için namaza yönelmeyi",
           "Rekât sayısını rastgele seçmeyi"
         ],
-        "correct_answer": "Hangi namazı Allah için kıldığını bilinçle yöneltmeyi",
+        "correct_answer": "Hangi namazı kıldığını bilerek Allah için namaza yönelmeyi",
         "pairs": null,
         "items": null,
         "correct_order": null
@@ -953,10 +953,10 @@
         "explanation_tr": "Abdest namaza hazırlığın hükmî temizlik boyutudur.",
         "activity_type": "fill_blank",
         "options_tr": [
-          "vakti",
-          "beş",
+          "vakit",
+          "kıble",
           "temizlik",
-          "iki"
+          "rekât"
         ],
         "correct_answer": "temizlik",
         "pairs": null,
@@ -969,9 +969,9 @@
         "activity_type": "fill_blank",
         "options_tr": [
           "time",
-          "five",
+          "direction",
           "purification",
-          "two"
+          "units"
         ],
         "correct_answer": "purification",
         "pairs": null,
@@ -987,13 +987,13 @@
     "DEEN-U13-S02-014": {
       "source": {
         "question_tr": "Boşluğu tamamla: Namazın uygulama ayrıntıları Hz. Peygamber'in ___ ile açıklanmıştır.",
-        "explanation_tr": "Din İşleri Yüksek Kurulu namazın genel hüküm ve rükünlerinin Kur'an ayrıntılarının Hz. Peygamber'in sünnetiyle belirlendiğini açıklar.",
+        "explanation_tr": "Din İşleri Yüksek Kurulu, namazın genel hüküm ve rükünlerinin Kur'an'la, ayrıntılarının ise Hz. Peygamber'in sünnetiyle belirlendiğini açıklar.",
         "activity_type": "fill_blank",
         "options_tr": [
-          "vakti",
-          "beş",
+          "rüyası",
+          "ticareti",
           "sünneti",
-          "iki"
+          "şiiri"
         ],
         "correct_answer": "sünneti",
         "pairs": null,
@@ -1005,10 +1005,10 @@
         "explanation_tr": "The High Board of Religious Affairs explains that the general rulings and pillars of prayer are established in the Quran and its details through the Prophet's Sunnah.",
         "activity_type": "fill_blank",
         "options_tr": [
-          "time",
-          "five",
+          "dream",
+          "trade",
           "Sunnah",
-          "two"
+          "poetry"
         ],
         "correct_answer": "Sunnah",
         "pairs": null,
@@ -1096,11 +1096,11 @@
           },
           {
             "left": "Örtünme",
-            "right": "Namazda örtülmesi gereken yerlerin örtülmesi temel şarttır; ayrıntılar mezheplere göre ele alınabilir"
+            "right": "Namazda örtülmesi gereken yerleri kapatmak"
           },
           {
             "left": "Teyemmümle hazırlık",
-            "right": "Şartları varsa teyemmümle"
+            "right": "Su yoksa veya kullanılamıyorsa temiz toprakla yapılan hükmî temizlik"
           },
           {
             "left": "Beş vakit",
@@ -1111,7 +1111,7 @@
         "correct_order": null
       },
       "display": {
-        "question_tr": "Match these concepts with their correct descriptions: Direction of prayer, Covering the body, Preparation through dry ablution, and Five daily prayers.",
+        "question_tr": "Match these concepts with their correct descriptions: Direction of prayer, Covering the body, Preparation through tayammum, and Five daily prayers.",
         "explanation_tr": "This matching links each description or situation with the correct concept.",
         "activity_type": "matching",
         "options_tr": null,
@@ -1123,11 +1123,11 @@
           },
           {
             "left": "Covering the body",
-            "right": "Covering the required parts of the body is a main condition of prayer; details may be considered according to schools of law"
+            "right": "Covering the parts of the body that must be covered during prayer"
           },
           {
-            "left": "Preparation through dry ablution",
-            "right": "Through dry ablution when its conditions are met"
+            "left": "Preparation through tayammum",
+            "right": "Ritual purification with clean earth when there is no water or it cannot be used"
           },
           {
             "left": "Five daily prayers",
@@ -1173,14 +1173,14 @@
       },
       "display": {
         "question_tr": "Match these concepts with their correct descriptions: Purification from physical impurities, The call to prayer, Prayer time, and Obligatory midday prayer.",
-        "explanation_tr": "Covering the required parts of the body is a condition of preparation for prayer; its precise limits are considered within Islamic jurisprudence.",
+        "explanation_tr": "This matching links Purification from physical impurities, The call to prayer, Prayer time and Obligatory midday prayer with their basic meanings.",
         "activity_type": "matching",
         "options_tr": null,
         "correct_answer": null,
         "pairs": [
           {
             "left": "Purification from physical impurities",
-            "right": "Being free of physical impurities that prevent prayer"
+            "right": "The body, clothing and place being free of impurities that prevent prayer"
           },
           {
             "left": "The call to prayer",
@@ -1393,7 +1393,7 @@
         "explanation_tr": "Diyanet Namaz İlmihali'nde ikindi namazının farzı dört rekâttır.",
         "activity_type": "fill_blank",
         "options_tr": [
-          "vakti",
+          "üç",
           "beş",
           "dört",
           "iki"
@@ -1408,7 +1408,7 @@
         "explanation_tr": "Diyanet's prayer manual states that the obligatory afternoon prayer has four units.",
         "activity_type": "fill_blank",
         "options_tr": [
-          "time",
+          "three",
           "five",
           "four",
           "two"
@@ -1467,7 +1467,7 @@
         "explanation_tr": "Namaz ilmihali günlük farz namazları sabah öğle ikindi akşam ve yatsı olarak ele alır.",
         "activity_type": "fill_blank",
         "options_tr": [
-          "vakti",
+          "üç",
           "iki",
           "beş",
           "dört"
@@ -1482,7 +1482,7 @@
         "explanation_tr": "The prayer manual identifies the daily obligatory prayers as dawn, midday, afternoon, sunset and night prayers.",
         "activity_type": "fill_blank",
         "options_tr": [
-          "time",
+          "three",
           "two",
           "five",
           "four"
@@ -1500,14 +1500,14 @@
     },
     "DEEN-U13-S03-010": {
       "source": {
-        "question_tr": "Eşleştirme: boşluğu tamamla: Namazda ___ yönüne dönülür.",
+        "question_tr": "Boşluğu tamamla: Namazda ___ yönüne dönülür.",
         "explanation_tr": "Namazda kıble Mekke'deki Kâbe yönüdür.",
         "activity_type": "fill_blank",
         "options_tr": [
-          "vakti",
-          "beş",
+          "Medine",
+          "Kudüs",
           "Kâbe",
-          "iki"
+          "Arafat"
         ],
         "correct_answer": "Kâbe",
         "pairs": null,
@@ -1515,14 +1515,14 @@
         "correct_order": null
       },
       "display": {
-        "question_tr": "Matching: Complete the sentence: During prayer, one faces ___.",
+        "question_tr": "Complete the sentence: During prayer, one faces ___.",
         "explanation_tr": "The direction of prayer is towards the Kaaba in Mecca.",
         "activity_type": "fill_blank",
         "options_tr": [
-          "time",
-          "five",
+          "Medina",
+          "Jerusalem",
           "the Kaaba",
-          "two"
+          "Arafat"
         ],
         "correct_answer": "the Kaaba",
         "pairs": null,
@@ -1541,10 +1541,10 @@
         "explanation_tr": "Kur'an 5:6 ve Diyanet açıklamaları su bulunmadığında veya kullanılamadığında teyemmüm ruhsatını bildirir.",
         "activity_type": "missing_item",
         "options_tr": [
-          "vakti",
-          "beş",
+          "itikâf",
+          "tavaf",
           "teyemmüm",
-          "iki"
+          "hutbe"
         ],
         "correct_answer": "teyemmüm",
         "pairs": null,
@@ -1553,15 +1553,15 @@
       },
       "display": {
         "question_tr": "Choose the missing concept: When water cannot be used, ___ may be performed for ritual purification before prayer.",
-        "explanation_tr": "Quran 5:6 and Diyanet's explanations state that dry ablution is permitted when water is unavailable or cannot be used.",
+        "explanation_tr": "Quran 5:6 and Diyanet's explanations state that tayammum (dry ablution) is permitted when water is unavailable or cannot be used.",
         "activity_type": "missing_item",
         "options_tr": [
-          "time",
-          "five",
-          "dry ablution",
-          "two"
+          "i‘tikaf",
+          "tawaf",
+          "tayammum",
+          "a khutbah"
         ],
-        "correct_answer": "dry ablution",
+        "correct_answer": "tayammum",
         "pairs": null,
         "items": null,
         "correct_order": null,
@@ -1759,7 +1759,7 @@
     },
     "DEEN-U13-S04-003": {
       "source": {
-        "question_tr": "Ezan konusunda hangi ilke doğrudur?",
+        "question_tr": "Bir arkadaşın ezanın amacını soruyor. Hangisini söylersin?",
         "explanation_tr": "Ezan namaz vaktini ve topluluğu namaza çağırmayı ifade eder.",
         "activity_type": "scenario",
         "options_tr": [
@@ -1774,7 +1774,7 @@
         "correct_order": null
       },
       "display": {
-        "question_tr": "Which principle about the call to prayer is correct?",
+        "question_tr": "A friend asks about the purpose of the call to prayer. What would you say?",
         "explanation_tr": "The call to prayer announces the prayer time and calls the community to prayer.",
         "activity_type": "scenario",
         "options_tr": [
@@ -1944,7 +1944,7 @@
     },
     "DEEN-U13-S04-008": {
       "source": {
-        "question_tr": "“Ezan namazın kendisidir ve ayrıca namaz kılmaya gerek bırakmaz.” ifadesindeki temel hata hangi seçenekle düzeltilir?",
+        "question_tr": "“Ezan namazın kendisidir ve ayrıca namaz kılmaya gerek bırakmaz.” ifadesi yanlıştır. Ezanın asıl amacı nedir?",
         "explanation_tr": "Ezan namaz vaktini ve topluluğu namaza çağırmayı ifade eder.",
         "activity_type": "error_spotting",
         "options_tr": [
@@ -1959,7 +1959,7 @@
         "correct_order": null
       },
       "display": {
-        "question_tr": "Which option corrects the main mistake in 'The call to prayer is prayer itself, so there is no need to perform prayer separately'?",
+        "question_tr": "The statement “The call to prayer is prayer itself, so there is no need to perform prayer separately” is wrong. What is the real purpose of the call to prayer?",
         "explanation_tr": "The call to prayer announces the prayer time and calls the community to prayer.",
         "activity_type": "error_spotting",
         "options_tr": [
@@ -2018,7 +2018,7 @@
     },
     "DEEN-U13-S04-010": {
       "source": {
-        "question_tr": "Necasetten temizlik hakkında yapılan yanlış genellemeyi hangi ifade düzeltir?",
+        "question_tr": "“Namazda beden, elbise ve yerin temizliği önemli değildir.” ifadesi yanlıştır. Bunlar için aranan şart hangisidir?",
         "explanation_tr": "Namaza hazırlıkta necasetten taharet beden elbise ve yer temizliğini kapsar.",
         "activity_type": "error_spotting",
         "options_tr": [
@@ -2033,7 +2033,7 @@
         "correct_order": null
       },
       "display": {
-        "question_tr": "Which statement corrects the mistaken generalisation about purification from physical impurities?",
+        "question_tr": "The statement “The cleanliness of the body, clothing and place does not matter in prayer” is wrong. Which condition must they meet?",
         "explanation_tr": "Purification from physical impurities when preparing for prayer includes cleanliness of the body, clothing and place of prayer.",
         "activity_type": "error_spotting",
         "options_tr": [
@@ -2129,7 +2129,7 @@
     },
     "DEEN-U13-S04-013": {
       "source": {
-        "question_tr": "Uygulama: ezan konusunda doğru ifade hangisidir?",
+        "question_tr": "Uygulama: Ezan hangi amaçla okunur?",
         "explanation_tr": "Ezan namaz vaktini ve topluluğu namaza çağırmayı ifade eder.",
         "activity_type": "multiple_choice",
         "options_tr": [
@@ -2144,7 +2144,7 @@
         "correct_order": null
       },
       "display": {
-        "question_tr": "Application: Which statement about the call to prayer is correct?",
+        "question_tr": "Application: For what purpose is the call to prayer recited?",
         "explanation_tr": "The call to prayer announces the prayer time and calls the community to prayer.",
         "activity_type": "multiple_choice",
         "options_tr": [
@@ -2297,7 +2297,7 @@
     "DEEN-U13-S05-002": {
       "source": {
         "question_tr": "İpucu olmadan tamamla: Namazda avret yerlerini ___ farzdır.",
-        "explanation_tr": "Setr-i avret namazın hazırlık şartlarındandır ayrıntı sınırları fıkıh bağlamında değerlendirilir.",
+        "explanation_tr": "Setr-i avret namazın hazırlık şartlarındandır. Ayrıntılı sınırları fıkıh bağlamında değerlendirilir.",
         "activity_type": "progressive_recall",
         "options_tr": null,
         "correct_answer": "örtmek",
@@ -2388,10 +2388,10 @@
       },
       "display": {
         "question_tr": "Complete without a hint: When water cannot be used, ___ may be performed for ritual purification before prayer.",
-        "explanation_tr": "Quran 5:6 and Diyanet's explanations state that dry ablution is permitted when water is unavailable or cannot be used.",
+        "explanation_tr": "Quran 5:6 and Diyanet's explanations state that tayammum (dry ablution) is permitted when water is unavailable or cannot be used.",
         "activity_type": "progressive_recall",
         "options_tr": null,
-        "correct_answer": "dry ablution",
+        "correct_answer": "tayammum",
         "pairs": null,
         "items": null,
         "correct_order": null,
@@ -2849,7 +2849,7 @@
     "DEEN-U13-S06-002": {
       "source": {
         "question_tr": "Hızlı tekrar: Farz namazların rekât sayıları ve kılınış şekilleri nasıl belirlenmiştir?",
-        "explanation_tr": "Din İşleri Yüksek Kurulu namazın genel hüküm ve rükünlerinin Kur'an ayrıntılarının Hz. Peygamber'in sünnetiyle belirlendiğini açıklar.",
+        "explanation_tr": "Din İşleri Yüksek Kurulu, namazın genel hükümlerinin ve rükünlerinin Kur'an'la, ayrıntılarının ise Hz. Peygamber'in sünnetiyle belirlendiğini açıklar.",
         "activity_type": "speed_review",
         "options_tr": [
           "Her toplumun kendi tercihine göre",
@@ -2864,7 +2864,7 @@
       },
       "display": {
         "question_tr": "Quick review: How were the numbers of units and the practices of obligatory prayers established?",
-        "explanation_tr": "The High Board of Religious Affairs explains that the general rulings and pillars of prayer are established in the Quran and its details through the Prophet's Sunnah.",
+        "explanation_tr": "The High Board of Religious Affairs explains that the general rulings and pillars of prayer are established by the Quran, and its details by the Prophet's Sunnah.",
         "activity_type": "speed_review",
         "options_tr": [
           "According to each community's own preference",
@@ -2928,10 +2928,10 @@
         "options_tr": [
           "Kıbleyi değiştirmeyi",
           "Vakti uzatmayı",
-          "Hangi namazı Allah için kıldığını bilinçle yöneltmeyi",
+          "Hangi namazı kıldığını bilerek Allah için namaza yönelmeyi",
           "Rekât sayısını rastgele seçmeyi"
         ],
-        "correct_answer": "Hangi namazı Allah için kıldığını bilinçle yöneltmeyi",
+        "correct_answer": "Hangi namazı kıldığını bilerek Allah için namaza yönelmeyi",
         "pairs": null,
         "items": null,
         "correct_order": null
@@ -2943,10 +2943,10 @@
         "options_tr": [
           "Changing the direction of prayer",
           "Extending the time",
-          "Consciously intending which prayer one is performing for Allah",
+          "Turning to prayer for Allah, knowing which prayer one is performing",
           "Choosing the number of units at random"
         ],
-        "correct_answer": "Consciously intending which prayer one is performing for Allah",
+        "correct_answer": "Turning to prayer for Allah, knowing which prayer one is performing",
         "pairs": null,
         "items": null,
         "correct_order": null,
@@ -3034,7 +3034,7 @@
     "DEEN-U13-S06-007": {
       "source": {
         "question_tr": "Doğru mu, yanlış mı? Farz namazların rekât sayıları kişilerin serbest tercihine bırakılmıştır.",
-        "explanation_tr": "Din İşleri Yüksek Kurulu namazın genel hüküm ve rükünlerinin Kur'an ayrıntılarının Hz. Peygamber'in sünnetiyle belirlendiğini açıklar.",
+        "explanation_tr": "Din İşleri Yüksek Kurulu, namazın genel hükümlerinin ve rükünlerinin Kur'an'la, ayrıntılarının ise Hz. Peygamber'in sünnetiyle belirlendiğini açıklar.",
         "activity_type": "true_false",
         "options_tr": [
           "Doğru",
@@ -3047,7 +3047,7 @@
       },
       "display": {
         "question_tr": "True or false? The number of units in obligatory prayers is left to personal preference.",
-        "explanation_tr": "The High Board of Religious Affairs explains that the general rulings and pillars of prayer are established in the Quran and its details through the Prophet's Sunnah.",
+        "explanation_tr": "The High Board of Religious Affairs explains that the general rulings and pillars of prayer are established by the Quran, and its details by the Prophet's Sunnah.",
         "activity_type": "true_false",
         "options_tr": [
           "True",
@@ -3103,10 +3103,10 @@
         "explanation_tr": "Niyet ibadeti bilinçli olarak Allah'a yöneltme ve kılınacak namazı belirleme boyutudur.",
         "activity_type": "fill_blank",
         "options_tr": [
-          "vakti",
-          "beş",
+          "ilgisizliği",
+          "isteksizliği",
           "yönelişi",
-          "iki"
+          "itirazı"
         ],
         "correct_answer": "yönelişi",
         "pairs": null,
@@ -3118,10 +3118,10 @@
         "explanation_tr": "Intention involves consciously directing worship to Allah and identifying the prayer to be performed.",
         "activity_type": "fill_blank",
         "options_tr": [
-          "time",
-          "five",
+          "indifference",
+          "reluctance",
           "orientation",
-          "two"
+          "objection"
         ],
         "correct_answer": "orientation",
         "pairs": null,
@@ -3140,7 +3140,7 @@
         "explanation_tr": "Diyanet Namaz İlmihali'nde sabah namazının farzı iki rekât olarak öğretilir.",
         "activity_type": "fill_blank",
         "options_tr": [
-          "vakti",
+          "üç",
           "beş",
           "iki",
           "dört"
@@ -3155,7 +3155,7 @@
         "explanation_tr": "Diyanet's prayer manual teaches that the obligatory dawn prayer has two units.",
         "activity_type": "fill_blank",
         "options_tr": [
-          "time",
+          "three",
           "five",
           "two",
           "four"
@@ -3295,7 +3295,7 @@
     },
     "DEEN-U13-S07-001": {
       "source": {
-        "question_tr": "Challenge: namaza hazırlıkta abdestin görevi nedir?",
+        "question_tr": "Namaza hazırlıkta abdestin görevi nedir?",
         "explanation_tr": "Abdest namaza hazırlığın hükmî temizlik boyutudur.",
         "activity_type": "multiple_choice",
         "options_tr": [
@@ -3310,7 +3310,7 @@
         "correct_order": null
       },
       "display": {
-        "question_tr": "Challenge: What is the role of ablution in preparing for prayer?",
+        "question_tr": "What is the role of ablution in preparing for prayer?",
         "explanation_tr": "Ablution provides the ritual purification involved in preparing for prayer.",
         "activity_type": "multiple_choice",
         "options_tr": [
@@ -3332,8 +3332,8 @@
     },
     "DEEN-U13-S07-002": {
       "source": {
-        "question_tr": "Challenge: Farz namazların rekât sayıları neye dayanarak belirlenmiştir?",
-        "explanation_tr": "Din İşleri Yüksek Kurulu namazın genel hüküm ve rükünlerinin Kur'an ayrıntılarının Hz. Peygamber'in sünnetiyle belirlendiğini açıklar.",
+        "question_tr": "Farz namazların rekât sayıları neye dayanarak belirlenmiştir?",
+        "explanation_tr": "Din İşleri Yüksek Kurulu, namazın genel hükümlerinin ve rükünlerinin Kur'an'la, ayrıntılarının ise Hz. Peygamber'in sünnetiyle belirlendiğini açıklar.",
         "activity_type": "multiple_choice",
         "options_tr": [
           "Her toplumun kendi tercihine göre",
@@ -3347,8 +3347,8 @@
         "correct_order": null
       },
       "display": {
-        "question_tr": "Challenge: On what basis were the numbers of units in obligatory prayers determined?",
-        "explanation_tr": "The High Board of Religious Affairs explains that the general rulings and pillars of prayer are established in the Quran and its details through the Prophet's Sunnah.",
+        "question_tr": "On what basis were the numbers of units in obligatory prayers determined?",
+        "explanation_tr": "The High Board of Religious Affairs explains that the general rulings and pillars of prayer are established by the Quran, and its details by the Prophet's Sunnah.",
         "activity_type": "multiple_choice",
         "options_tr": [
           "According to each community's own preference",
@@ -3406,31 +3406,31 @@
     },
     "DEEN-U13-S07-004": {
       "source": {
-        "question_tr": "Challenge: Namaz niyeti neyi ifade eder?",
+        "question_tr": "Namaz niyeti neyi ifade eder?",
         "explanation_tr": "Niyet ibadeti bilinçli olarak Allah'a yöneltme ve kılınacak namazı belirleme boyutudur.",
         "activity_type": "multiple_choice",
         "options_tr": [
           "Kıbleyi değiştirmeyi",
           "Vakti uzatmayı",
-          "Hangi namazı Allah için kıldığını bilinçle yöneltmeyi",
+          "Hangi namazı kıldığını bilerek Allah için namaza yönelmeyi",
           "Rekât sayısını rastgele seçmeyi"
         ],
-        "correct_answer": "Hangi namazı Allah için kıldığını bilinçle yöneltmeyi",
+        "correct_answer": "Hangi namazı kıldığını bilerek Allah için namaza yönelmeyi",
         "pairs": null,
         "items": null,
         "correct_order": null
       },
       "display": {
-        "question_tr": "Challenge: What does the intention for prayer express?",
+        "question_tr": "What does the intention for prayer express?",
         "explanation_tr": "Intention involves consciously directing worship to Allah and identifying the prayer to be performed.",
         "activity_type": "multiple_choice",
         "options_tr": [
           "Changing the direction of prayer",
           "Extending the time",
-          "Consciously intending which prayer one is performing for Allah",
+          "Turning to prayer for Allah, knowing which prayer one is performing",
           "Choosing the number of units at random"
         ],
-        "correct_answer": "Consciously intending which prayer one is performing for Allah",
+        "correct_answer": "Turning to prayer for Allah, knowing which prayer one is performing",
         "pairs": null,
         "items": null,
         "correct_order": null,
@@ -3518,7 +3518,7 @@
     "DEEN-U13-S07-007": {
       "source": {
         "question_tr": "Bir arkadaşın, farz namazların rekât sayılarının neye dayanarak belirlendiğini soruyor. Ne söylersin?",
-        "explanation_tr": "Din İşleri Yüksek Kurulu namazın genel hüküm ve rükünlerinin Kur'an ayrıntılarının Hz. Peygamber'in sünnetiyle belirlendiğini açıklar.",
+        "explanation_tr": "Din İşleri Yüksek Kurulu, namazın genel hükümlerinin ve rükünlerinin Kur'an'la, ayrıntılarının ise Hz. Peygamber'in sünnetiyle belirlendiğini açıklar.",
         "activity_type": "scenario",
         "options_tr": [
           "Her toplumun kendi tercihine göre",
@@ -3533,7 +3533,7 @@
       },
       "display": {
         "question_tr": "A friend asks on what basis the numbers of units in obligatory prayers were determined. What would you say?",
-        "explanation_tr": "The High Board of Religious Affairs explains that the general rulings and pillars of prayer are established in the Quran and its details through the Prophet's Sunnah.",
+        "explanation_tr": "The High Board of Religious Affairs explains that the general rulings and pillars of prayer are established by the Quran, and its details by the Prophet's Sunnah.",
         "activity_type": "scenario",
         "options_tr": [
           "According to each community's own preference",
@@ -3702,7 +3702,7 @@
           },
           {
             "left": "Örtünme",
-            "right": "Namazda örtülmesi gereken yerlerin örtülmesi temel şarttır; ayrıntılar mezheplere göre ele alınabilir"
+            "right": "Namazda avret yerlerini kapatmak"
           }
         ],
         "items": null,
@@ -3729,7 +3729,7 @@
           },
           {
             "left": "Covering the body",
-            "right": "Covering the required parts of the body is a main condition of prayer; details may be considered according to schools of law"
+            "right": "Keeping the awrah (the parts that must not be seen) covered in prayer"
           }
         ],
         "items": null,
@@ -3747,7 +3747,7 @@
         "explanation_tr": "Diyanet Namaz İlmihali'nde akşam namazının farzı üç rekâttır.",
         "activity_type": "fill_blank",
         "options_tr": [
-          "vakti",
+          "dört",
           "beş",
           "üç",
           "iki"
@@ -3762,7 +3762,7 @@
         "explanation_tr": "Diyanet's prayer manual states that the obligatory sunset prayer has three units.",
         "activity_type": "fill_blank",
         "options_tr": [
-          "time",
+          "four",
           "five",
           "three",
           "two"

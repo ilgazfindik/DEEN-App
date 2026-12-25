@@ -13,7 +13,7 @@
   "translations": {
     "DEEN-U14-S02-001": {
       "source": {
-        "question_tr": "Kavram kontrolü: mazerette kıyam hakkında aşağıdaki ifadelerden hangisi doğrudur?",
+        "question_tr": "Kavram kontrolü: Ayakta duramayacak kadar hasta olan kişi için hangisi doğrudur?",
         "explanation_tr": "Hz. Peygamber'in hasta kişiye yönelik öğretisinde gücü yetmeyenin oturarak namaz kılabileceği bildirilir.",
         "activity_type": "multiple_choice",
         "options_tr": [
@@ -28,7 +28,7 @@
         "correct_order": null
       },
       "display": {
-        "question_tr": "Vérifie tes connaissances : que peut faire une personne qui ne peut pas rester debout pour prier ?",
+        "question_tr": "Vérifie tes connaissances : qu’est-ce qui est prévu pour une personne trop malade pour rester debout ?",
         "explanation_tr": "Selon l’enseignement prophétique relatif à la maladie, une personne incapable de rester debout peut prier assise.",
         "activity_type": "multiple_choice",
         "options_tr": [
@@ -87,7 +87,7 @@
     },
     "DEEN-U14-S02-003": {
       "source": {
-        "question_tr": "Namazın öğrenilmesi konusunda doğru ifade hangisidir?",
+        "question_tr": "Hz. Peygamber'in sünneti, namazı öğrenmemizde ne işe yarar?",
         "explanation_tr": "Din İşleri Yüksek Kurulu namazın ayrıntılarının Hz. Peygamber'in uygulamasıyla belirlendiğini açıklar.",
         "activity_type": "multiple_choice",
         "options_tr": [
@@ -102,7 +102,7 @@
         "correct_order": null
       },
       "display": {
-        "question_tr": "Quelle affirmation sur l’apprentissage de la prière est correcte ?",
+        "question_tr": "À quoi sert la Sunna du Prophète quand nous apprenons la prière ?",
         "explanation_tr": "Le Haut Conseil des affaires religieuses rappelle que les modalités détaillées de la prière sont transmises par la pratique du Prophète.",
         "activity_type": "multiple_choice",
         "options_tr": [
@@ -260,7 +260,7 @@
     },
     "DEEN-U14-S02-008": {
       "source": {
-        "question_tr": "Bir arkadaşın namazın öğrenilmesi hakkında doğru bilgiyi soruyor. Hangisini söylersin?",
+        "question_tr": "Bir arkadaşın, namazı öğrenirken Hz. Peygamber'in sünnetinin ne işe yaradığını soruyor. Hangisini söylersin?",
         "explanation_tr": "Din İşleri Yüksek Kurulu namazın ayrıntılarının Hz. Peygamber'in uygulamasıyla belirlendiğini açıklar.",
         "activity_type": "scenario",
         "options_tr": [
@@ -275,7 +275,7 @@
         "correct_order": null
       },
       "display": {
-        "question_tr": "Un ami demande comment apprendre la prière. Que lui réponds-tu ?",
+        "question_tr": "Un ami te demande à quoi sert la Sunna du Prophète quand on apprend la prière. Que lui réponds-tu ?",
         "explanation_tr": "Le Haut Conseil des affaires religieuses rappelle que les modalités détaillées de la prière sont transmises par la pratique du Prophète.",
         "activity_type": "scenario",
         "options_tr": [
@@ -338,10 +338,10 @@
         "explanation_tr": "Diyanet'in namaz rükünleri açıklamasında son oturuş namazın rükünleri arasında sayılır.",
         "activity_type": "scenario",
         "options_tr": [
-          "İmsak",
-          "Teyemmüm",
+          "İki secde arasında yapılan kısa oturuş",
+          "Rükûdan sonra yapılan kısa duruş",
           "Namazın sonunda yapılan ve ka'de-i ahire denen oturuş",
-          "İftitah"
+          "Dört rekâtlı namazda ikinci rekâttan sonra yapılan oturuş"
         ],
         "correct_answer": "Namazın sonunda yapılan ve ka'de-i ahire denen oturuş",
         "pairs": null,
@@ -353,10 +353,10 @@
         "explanation_tr": "L’explication des piliers de la prière par Diyanet inclut la dernière position assise.",
         "activity_type": "scenario",
         "options_tr": [
-          "Le début du jeûne",
-          "Le tayammum (ablutions sèches)",
+          "La courte position assise entre les deux prosternations",
+          "La courte station debout après l’inclinaison",
           "La position assise à la fin de la prière, appelée qaʿda akhîra",
-          "L’ouverture"
+          "La position assise après la deuxième rakʿa d’une prière de quatre rakʿât"
         ],
         "correct_answer": "La position assise à la fin de la prière, appelée qaʿda akhîra",
         "pairs": null,
@@ -408,7 +408,7 @@
     },
     "DEEN-U14-S02-012": {
       "source": {
-        "question_tr": "Kıraat hakkında yapılan yanlış genellemeyi hangi ifade düzeltir?",
+        "question_tr": "“Kıraat, namazda sadece sessiz durmaktır.” sözü yanlıştır. Kıraat aslında neyi ifade eder?",
         "explanation_tr": "Kıraat namaz içinde Kur'an'dan okuma rüknünü ifade eder.",
         "activity_type": "error_spotting",
         "options_tr": [
@@ -423,7 +423,7 @@
         "correct_order": null
       },
       "display": {
-        "question_tr": "Quelle affirmation corrige l’idée erronée sur la récitation dans la prière ?",
+        "question_tr": "« La récitation (qirâ’a), c’est seulement rester silencieux pendant la prière. » Cette phrase est fausse. Que signifie en réalité la récitation ?",
         "explanation_tr": "La récitation consiste à réciter des passages du Coran pendant la prière.",
         "activity_type": "error_spotting",
         "options_tr": [
@@ -449,10 +449,10 @@
         "explanation_tr": "Din İşleri Yüksek Kurulu namazın ayrıntılarının Hz. Peygamber'in uygulamasıyla belirlendiğini açıklar.",
         "activity_type": "fill_blank",
         "options_tr": [
-          "iftitah",
-          "ayakta",
+          "mesleği",
+          "yolculuğu",
           "uygulaması",
-          "okumayı"
+          "kıyafeti"
         ],
         "correct_answer": "uygulaması",
         "pairs": null,
@@ -464,10 +464,10 @@
         "explanation_tr": "Le Haut Conseil des affaires religieuses rappelle que les modalités détaillées de la prière sont transmises par la pratique du Prophète.",
         "activity_type": "fill_blank",
         "options_tr": [
-          "d’ouverture",
-          "debout",
+          "profession",
+          "caravane",
           "pratique",
-          "récitation"
+          "tenue"
         ],
         "correct_answer": "pratique",
         "pairs": null,

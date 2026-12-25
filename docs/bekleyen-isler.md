@@ -129,9 +129,29 @@ Açık kalanlar:
 - Sonraya kalan: yeni şehirler (Kudüs, Kurtuba, Buhara).
 
 ## Sırada (Build 163 sonrası)
-- Dalda: İngilizcede "Recitation hazır" yerine "Recitation ready".
 - `visual-regression` referans resimleri yenilenecek (33 ekranın 19'u eski tasarıma göre).
 - Hocaya okutulacak 117 metin: https://claude.ai/artifact/Aum1QVP1LiXjys5J8VpLg8 (sahibi paylaşacak).
-- Dalda (BUILD 9861duzen, yayın onayı bekliyor): şehrin hikâyesi "Kayıp Vakıf Defteri" (`assets/design/city-story.js`): 7 bölüm (son 3'ü "Denizcinin Haritası", liman açılınca); konuşma, seçimli konuşma, haritada arama, 7 bulmaca (boru, terazi, ayna, ekmek paylaştırma), taş taş inşa oyunu, toplam 5 ders. Yeni yapılar: su terazisi, yel değirmeni, ışık kulesi, vakıf evi. Test: `scripts/test-city.cjs 6`. Defterin 4 sayfası hoca listesine eklenecek.
+- Build 164 (24 Aralık 2026, BUILD 9861duzen): şehrin hikâyesi "Kayıp Vakıf Defteri" (`assets/design/city-story.js`): 7 bölüm (son 3'ü "Denizcinin Haritası", liman açılınca); konuşma, seçimli konuşma, haritada arama, 7 bulmaca (boru, terazi, ayna, ekmek paylaştırma), taş taş inşa oyunu, toplam 5 ders. Yeni yapılar: su terazisi, yel değirmeni, ışık kulesi, vakıf evi. Test: `scripts/test-city.cjs 6`. Defterin 4 sayfası hoca listesine eklenecek.
 - "Bugün" menüsü (`assets/design/city-more.js`): günün inşaatı (herkese aynı yapı, halka sıralaması; `city_daily_score`, canlıda), fırın dükkânı ve sadaka taşı, yol arkadaşının evi (18 eşya), Ramazan günlüğü (30 gün, 15 kandile bayram sandığı; ilk kullanım Şubat 2027). Test: `scripts/test-city.cjs 7`.
-- Şehri düzenleme (`assets/design/city-edit.js`): yapıları taşıma (iskele, gemi, fener hariç), 13 süs (10-60 Pırıltı, en fazla 60 tane, kaldırınca tam iade). Yol, su, külliye, hikâye yerleri ve kapalı mahalleler boş kalır. Arkadaşın şehrini gezen, yapıları eski yerlerinde görür (sunucuya düzen gönderilmiyor). Test: `scripts/test-city.cjs 9`.
+- Şehri düzenleme (`assets/design/city-edit.js`): yapıları taşıma (iskele, gemi, fener hariç), 13 süs (10-60 Pırıltı, en fazla 60 tane, kaldırınca tam iade). Yol, su, külliye, hikâye yerleri ve kapalı mahalleler boş kalır. Test: `scripts/test-city.cjs 9`.
+
+## Sırada (Build 164 sonrası)
+- Yeni oyuncunun ilk 10 dakikasını sadeleştirmek; App Store görsellerini şehir ve hikâye ile yenilemek.
+- Arapça tarama iki parçada yan yana çalışıyor (60 dakika sınırına dayanmıştı).
+- Dalda (BUILD 9901ilkadim, yayın onayı bekliyor): haritanın son hâli (`assets/design/city-world.js`): dağlar, tarlalar, koyunlar, şehir kapısı, bulut kenarlar, dalgalı körfez, geceleri yanan pencereler, karlı çatılar; 10 kademeli şehir seviyesi (5. ve 10. seviyede sandık); arkadaşın düzenini görmek (`20261225_city_layout.sql`, canlıda). Yazın ağaç çizimi hatası düzeltildi (Build 163-164'te var, haziranda ortaya çıkardı). Test: `scripts/test-city.cjs 10`.
+- Aynı sürümde: işletmeler (`assets/design/city-biz.js`): fırın, pazar yeri, aktar; akçe (Pırıltı'dan ayrı), itibar, 5 kademe, günde 3 vardiya + her derse 1; parası olmayan komşu, sadaka. Test: `scripts/test-city.cjs 11`.
+- Beğenilirse sıradaki: sahaf, balıkçı, han, usta tutma, değirmen-fırın-han zinciri.
+- Aynı sürümde: Bulmaca Odası (`assets/design/city-puzzle.js`): kelime avı (35 kelime, bitirilen ünitelere göre), çini ustası (20 desen, şehirdeki çini duvarı), sır avı (18 bilmece); her biri 20 kademe, günde bir kez akçe. Test: `scripts/test-city.cjs 12`. Sonra eklenebilir: sıraya diz, mozaik, kervan yolu.
+- **Canlıdaki hata (Build 163-164):** şehre ilk girişte karşılama ve hediye ev, ortak cami bilgisi gelince siliniyor, harita dokunuşa kapalı kalıyor. Dalda düzeltildi (`test-city.cjs 13`), bir an önce yayınlanmalı.
+- İlk 10 dakika bulguları (24 Aralık): "Yeni başlıyorum" diyene ilk soru zor gelebiliyor (örn. Enbiyâ 107), öğreten kart yok; ilk gün ana sayfada Lig, Sezon, Günün Soruları birlikte görünüyor.
+
+## Güncelleme sırası (sahibiyle konuşuldu)
+- App Store'dan önce yeni özellik yok: ilk 10 dakika, hız, hata düzeltme. Sonra: ustalar ve üretim zinciri; kervan ve namaz vaktine göre yaşayan şehir; balık tutma, halka görevleri, yeni şehirler.
+- 25 Aralık 2026 kararı (sahibi onayladı): "Çocuk (8–12)" profilinde hesap açma, lig ve halka kapalı; profilden çıkmak için ebeveyn sorusu. Yaşı bilinmeyen kayıtlar da çocuk sayılır. Kod: `assets/design/placement.js` (`child`, `adult`), test: `scripts/test-first-visit.cjs 5`.
+- 25 Aralık 2026 soru ve çeviri denetimi: 4.678 soru iki bağımsız göz ve hakem; 336 düzeltme, 15 soru emekli, dört dilde 2.352 çeviri düzeltmesi. Ek soruların düzeltmeleri `scripts/learn-extra/fixes.json` (derleme sırasında üstüne yazılır). Hocaya ilk gösterilecekler: U05-S06-004 (çıkarıldı), U10-S03-X002, U10-S04-X007, U16-S05-X011, U17-S07-X001, U28-S01-X006, U28-S01-X007.
+- 2028 ve sonrası için Ramazan, bayram ve kandil tarihleri Diyanet takvimiyle karşılaştırılmalı (oyun Ümmü'l-kurâ takvimini kullanıyor; 2027 tutuyor).
+- Halkadan çıkarılan kişi aynı kodla geri girebiliyor: çıkarma sırasında kod yenilenmeli (sunucu değişikliği, onay bekliyor).
+- Arapça oyuncu raporundan sonraya kalanlar: Arapça sayı uyumu ("5 أسئلة"), Arap şehirleri listede en altta, Latin harf adları, üye olma hatasının ekranın altında kalması.
+- Çocuk oyuncu raporundan sonraya kalan: soruların çocuk diline uygun ayrı bir hâli.
+- Yetişkin oyuncu raporundan sonraya kalanlar: eklenen doğru/yanlış sorularına daha çok "Yanlış" cevaplı soru, "Challenge" aşama adları, ısınma sorusunun aynı gün derste yinelenmesi, akşam vakti girince "vakit girdi" yazısı, bağlantı yokken üyelik hatası.
+- Ayet okunuşları (256 ayet) `scripts/quran_reading.py` ile harekeli metinden kuralla üretiliyor; bir hocanın göz atması iyi olur.

@@ -12,7 +12,7 @@ const server=http.createServer((req,res)=>{let p=path.join(root,decodeURICompone
  const b=await chromium.launch();
  try{
   const ctx=await b.newContext({viewport:{width:390,height:844},serviceWorkers:'block'});
-  await ctx.addInitScript(()=>{if(sessionStorage.getItem('s'))return;sessionStorage.setItem('s','1');localStorage.clear();localStorage.setItem('deen_app_language_v1','tr');localStorage.setItem('deen_paywall_onboard_v1','1');localStorage.setItem('deen_v4_1_state',JSON.stringify({onboarded:true,energy:30,xp:0,profile:{name:'T',companion:'cat'},settings:{language:'tr',onboardingLanguageConfirmed:true},completed:[],mistakes:[]}))});
+  await ctx.addInitScript(()=>{if(sessionStorage.getItem('s'))return;sessionStorage.setItem('s','1');localStorage.clear();localStorage.setItem('deen_app_language_v1','tr');localStorage.setItem('deen_paywall_onboard_v1','1');localStorage.setItem('deen_v4_1_state',JSON.stringify({onboarded:true,learningProfile:'adult',energy:30,xp:0,profile:{name:'T',companion:'cat'},settings:{language:'tr',onboardingLanguageConfirmed:true},completed:[],mistakes:[]}))});
   const pg=await ctx.newPage();const errs=[];pg.on('pageerror',e=>errs.push(e.message));
   await pg.goto('http://127.0.0.1:'+server.address().port+'/index.html');
   await pg.waitForSelector('.navbtn',{timeout:90000});await pg.waitForTimeout(6000);

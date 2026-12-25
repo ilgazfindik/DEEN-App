@@ -131,7 +131,7 @@
   let src=[];try{src=window.DEEN_BASE_QUESTIONS||(typeof QUESTIONS!=='undefined'?QUESTIONS:[])}catch(_){}
   // Everyone gets the same questions, beginners included: easy ones only, understandable without having seen a unit, and
   // not about chapter and verse numbers.
-  const plain=q=>q.difficulty==='easy'&&!/ünite|bu derste|Ilnura|Temel kavram:|Mâtür|Eş'ar|mezhep|\d+[:.]\s?\d|\d+\.\s?[âa]yet/i.test(q.question_tr+' '+q.options_tr.join(' '));
+  const plain=q=>q.difficulty==='easy'&&!/tedbir|ünite|bu derste|Ilnura|Temel kavram:|Mâtür|Eş'ar|mezhep|\d+[:.]\s?\d|\d+\.\s?[âa]yet/i.test(q.question_tr+' '+q.options_tr.join(' '));
   return src.filter(q=>q&&(q.activity_type==='multiple_choice'||q.activity_type==='true_false')&&Array.isArray(q.options_tr)&&q.options_tr.includes(q.correct_answer)&&!retired(q)&&!window.deenSensitive?.(q)&&plain(q))
    .sort((a,b)=>a.id<b.id?-1:1);
  }
@@ -165,7 +165,8 @@
   const done=dqToday();if(done&&done.complete)return showDailyEnd(done);
   overlay('soc-dq','<p class="soc-load">'+esc(T().loading)+'</p>');
   const mine=ov,qs=await todays();if(ov!==mine)return;if(!qs.length){closeOv();return}
-  run={qs,i:0,marks:[],answered:false};paintQ();
+  const sig=qs.map(q=>q.id).join(),old=read(DQ+'_run',null),go=old&&old.sig===sig&&Array.isArray(old.marks)?old.marks.slice(0,qs.length):[];
+  run={qs,sig,i:Math.min(go.length,qs.length-1),marks:go,answered:false};if(go.length>=qs.length)return dqEnd();paintQ();
  }
  function paintQ(){
   const t=T(),q=run.qs[run.i];
@@ -173,7 +174,7 @@
    '<h2 class="soc-dq-q">'+esc(q.text)+'</h2><div class="soc-dq-opts">'+q.options.map((o,k)=>'<button type="button" class="soc-opt" data-soc="pick" data-k="'+k+'">'+esc(o)+'</button>').join('')+'</div><div class="soc-dq-fb"></div>');
  }
  function pick(k){
-  if(!run||run.answered)return;run.answered=true;const t=T(),q=run.qs[run.i],ok=q.options[k]===q.answer;run.marks.push(ok);
+  if(!run||run.answered)return;run.answered=true;const t=T(),q=run.qs[run.i],ok=q.options[k]===q.answer;run.marks.push(ok);write(DQ+'_run',{sig:run.sig,marks:run.marks});
   ov.querySelectorAll('.soc-opt').forEach((b,j)=>{b.disabled=true;if(q.options[j]===q.answer)b.classList.add('ok');else if(j===k)b.classList.add('no')});
   haptic(ok?'success':'error');sound(ok?'correct':'wrong');
   const last=run.i===run.qs.length-1;
@@ -210,7 +211,7 @@
  /* ---------- Companion note after a lesson ---------- */
  let bubbleEl=null,lastLessons=null,lastStage='';
  // It never lies over an open page or a lesson: it waits (up to a minute) until the player is back.
- const COVER='#lesson.active,dialog[open],.cty,.kl,.tes,.ib-page,.ib-stop,.soc-ov.on,.mko,.mk-sheet,.lv-sheet,.lv-up,.dcz,.ds-streak-moment,.dtour';
+ const COVER='#lesson.active,dialog[open],.cty,.cty-inv,.kl,.tes,.ib-page,.ib-stop,.soc-ov.on,.mko,.mk-sheet,.lv-sheet,.lv-up,.dcz,.ds-streak-moment,.dtour';
  function bubble(text,big,tries=0){
   if(document.querySelector(COVER)){if(tries<60)setTimeout(()=>bubble(text,big,tries+1),1000);return}
   bubbleEl?.remove();const st=stageInfo();
@@ -223,6 +224,7 @@
  function watchLessons(){
   try{if(typeof session!=='undefined'&&session?.stage?.title)lastStage=String(session.stage.title)}catch(_){}
   let n=null;try{n=daily().lessons}catch(_){return}
+  const rq=read(QUEST,null);if(rq&&n-rq.base>=rq.need)questProgress();
   if(lastLessons==null||n<lastLessons){lastLessons=n;return}
   if(n>lastLessons&&!inLesson()){
    lastLessons=n;questProgress();
@@ -277,8 +279,10 @@
    return {key:y+'-'+m,name:nm,left:left||1};
   }catch(_){const n=new Date(d.getFullYear(),d.getMonth()+1,1);return {key:'g'+d.getFullYear()+'-'+(d.getMonth()+1),name:d.toLocaleDateString(lang(),{month:'long'}),left:Math.max(1,Math.round((n-d)/864e5))}}
  }
+ // Worked out once a day and language: it needs dozens of date formatters, and the home page asks every second and a half.
+ let hj=null;const month=()=>{const k=new Date().toDateString()+lang();if(!hj||hj.k!==k)hj={k,v:hijri()};return hj.v};
  function season(){
-  const h=hijri(),st=app(),xp=Number(st?.xp)||0;let s=read(SEASON,null);
+  const h=month(),st=app(),xp=Number(st?.xp)||0;let s=read(SEASON,null);
   if(!s||s.key!==h.key){s={key:h.key,base:xp,claimed:[]};write(SEASON,s)}
   const got=Math.max(0,xp-s.base);const claimed=s.claimed||[];let step=Math.max(0,...claimed.map(Number));while(step<STEPS&&got>=needAt(step+1))step++;return {...h,xp:got,step,claimed};
  }
@@ -413,20 +417,25 @@
 
  /* ---------- Home row ---------- */
  const CUP='<svg class="soc-ic" viewBox="0 0 48 48" aria-hidden="true"><defs><linearGradient id="socCup" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff2b8"/><stop offset=".5" stop-color="#f3c04c"/><stop offset="1" stop-color="#c17f1c"/></linearGradient></defs><path d="M11 10H4c0 9 3 14 10 15M37 10h7c0 9-3 14-10 15" fill="none" stroke="#e0a637" stroke-width="3.4" stroke-linecap="round"/><path d="M11 5h26c0 15-4 24-13 24S11 20 11 5z" fill="url(#socCup)" stroke="#9a620f" stroke-width="1.4"/><path d="M21 28h6v7h-6z" fill="#d6962a"/><path d="M14 41c0-4 4-6 10-6s10 2 10 6v2H14z" fill="url(#socCup)" stroke="#9a620f" stroke-width="1.4"/><path d="M27.5 10.5a6.2 6.2 0 1 0 0 11 7.5 7.5 0 0 1 0-11z" fill="#7a4a08"/></svg>',SUN='<svg class="soc-ic" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 4v5M24 39v5M4 24h5M39 24h5M10 10l3.5 3.5M34.5 34.5 38 38M38 10l-3.5 3.5M13.5 34.5 10 38" stroke="#ffd978" stroke-width="3.6" stroke-linecap="round"/><circle cx="24" cy="24" r="11" fill="#ffc84a" stroke="#c98612" stroke-width="1.5"/><path d="M20.5 21.5a3.6 3.6 0 1 1 4.8 3.4c-1 .4-1.300 1-1.300 2M24 30.2v.1" stroke="#6b3f05" stroke-width="2.6" fill="none" stroke-linecap="round"/></svg>',MOON='<svg class="soc-ic" viewBox="0 0 48 48" aria-hidden="true"><path d="M33 34.5A17 17 0 1 1 26 6a14 14 0 1 0 14 19 17 17 0 0 1-7 9.5z" fill="#c9b4ff" stroke="#6d49d6" stroke-width="1.6"/><path d="m35 8 1.900 4.600 4.600 1.900-4.600 1.900L35 21l-1.900-4.600-4.600-1.900 4.600-1.900z" fill="#ffd978"/></svg>';
+ // On the first day the home page shows the lesson and nothing that needs explaining; the questions of the day come after two
+ // lessons, the league and the season after four. Somebody who already plays sees everything.
+ const early=n=>{try{if(navigator.webdriver===true&&localStorage.getItem('deen_first_test')!=='1')return false;const st=app();return (Number(st?.marketMeta?.lessonsDone)||0)<n&&(Number(st?.xp)||0)<n*160}catch(_){return false}};
  function renderRow(){
+  if(document.querySelector('#lesson.active,.cty'))return;
   const st=app(),anchor=document.getElementById('v5Return');let row=document.getElementById('socRow');
-  if(!st||!st.onboarded||!anchor){row?.remove();return}
-  const t=T(),d=dqToday(),s=season(),b=board,tier=b?b.tier:(read(LG,null)?.tier||0);
+  if(!st||!st.onboarded||!anchor||early(2)){row?.remove();return}
+  const all=!early(4),t=T(),d=dqToday(),s=season(),b=board,tier=b?b.tier:(read(LG,null)?.tier||0);
   const rows=b?.rows||[],me=rows.findIndex(r=>r.me),wl=weekLeft();
   const sub=me>=0?'<em>'+esc(t.place(me+1))+'</em> · '+esc(wl>0?t.left(wl):t.endsToday):esc(read(LG,null)?.nick?(wl>0?t.endsIn(wl):t.endsToday):t.join);
   const faces=(rows.length>2?rows.slice(0,3).map(r=>ANIMAL.tr[r.companion]?r.companion:'owl'):['lion','owl','wolf']).map(a=>'<i><img src="'+avatar(a)+'" alt="" loading="lazy" decoding="async"></i>').join('');
   const marks=Array.isArray(d?.marks)?d.marks:[],pips=Array.from({length:5},(_,k)=>'<i class="'+(k<marks.length?(marks[k]?'ok':'no'):'')+'"></i>').join('');
-  const html=(!leagueOn()?'':'<button type="button" class="soc-tile lg" data-soc="league">'+CUP+'<span class="soc-tx"><b>'+esc(t.lgName(tierName(tier)))+'</b><small>'+sub+'</small></span><span class="soc-faces" aria-hidden="true">'+faces+'</span></button>')+
+  const html=(!leagueOn()||!all?'':'<button type="button" class="soc-tile lg" data-soc="league">'+CUP+'<span class="soc-tx"><b>'+esc(t.lgName(tierName(tier)))+'</b><small>'+sub+'</small></span><span class="soc-faces" aria-hidden="true">'+faces+'</span></button>')+
    '<button type="button" class="soc-tile dq'+(d&&d.complete?' done':'')+'" data-soc="daily">'+SUN+'<span class="soc-tx"><b>'+esc(t.dq)+'</b><span class="soc-pips">'+pips+'</span></span></button>'+
-   '<button type="button" class="soc-tile se" data-soc="season">'+MOON+'<span class="soc-tx"><b>'+esc(t.season)+(s.step>s.claimed.length?'<i class="soc-new"></i>':'')+'</b><span class="soc-pbar"><i style="width:'+Math.round(100*s.step/STEPS)+'%"></i></span></span></button>';
+   (!all?'':'<button type="button" class="soc-tile se" data-soc="season">'+MOON+'<span class="soc-tx"><b>'+esc(t.season)+(s.step>s.claimed.length?'<i class="soc-new"></i>':'')+'</b><span class="soc-pbar"><i style="width:'+Math.round(100*s.step/STEPS)+'%"></i></span></span></button>');
   if(!row){row=document.createElement('div');row.id='socRow';row.className='soc-row'}
-  const after=document.getElementById('dayCard')||document.getElementById('v622StreakPanel')||anchor;if(row.previousElementSibling!==after)after.after(row);
-  if(row.dataset.sig!==html){row.dataset.sig=html;row.innerHTML=html}
+  // Below the city card when it is there: that one hangs on the day card too, and the two must not push each other away.
+  const after=document.getElementById('cityCard')||document.getElementById('dayCard')||document.getElementById('v622StreakPanel')||anchor;if(row.previousElementSibling!==after)after.after(row);
+  row.classList.toggle('one',!all);if(row.dataset.sig!==html){row.dataset.sig=html;row.innerHTML=html}
   row.dir=lang()==='ar'?'rtl':'ltr';renderQuest();
  }
 
@@ -479,6 +488,6 @@
   document.addEventListener('visibilitychange',()=>{if(!document.hidden){tick();sync()}})};
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start,{once:true});else start();
 
- window.DEEN_SOCIAL=Object.freeze({version:'social-v1',openDaily,openLeague,openSeason,todays:()=>todays(),extra:()=>todays(61),rpc:async(fn,args)=>{if(webDev()||!navigator.onLine)return null;const c=await signedIn();if(!c)return null;try{const{data,error}=await c.rpc(fn,args||{});return error?null:data??true}catch(_){return null}},season,stageInfo,sync,shareText:()=>{const s=dqToday();return s?shareText(s):''},
+ window.DEEN_SOCIAL=Object.freeze({petName:a=>petName(a),version:'social-v1',openDaily,openLeague,openSeason,todays:()=>todays(),extra:()=>todays(61),rpc:async(fn,args)=>{if(webDev()||!navigator.onLine)return null;const c=await signedIn();if(!c)return null;try{const{data,error}=await c.rpc(fn,args||{});return error?null:data??true}catch(_){return null}},season,stageInfo,sync,shareText:()=>{const s=dqToday();return s?shareText(s):''},
   bubble,startQuest,questProgress,refresh:renderRow,close:closeOv,_setBoards:(a,b)=>{board=a;hboard=b},_paintLeague:paintLeague});
 })();

@@ -194,16 +194,16 @@
       "status": "model_translated_pending_expert_review"
     },
     "DEEN-U01-S01-P07": {
-      "question_ar": "اختر البطاقة التي توضّح مكانة القرآن عند المسلمين.",
+      "question_ar": "ما القرآن بالنسبة إلى المسلمين؟",
       "options_ar": [
-        "الكتاب المقدس الأساسي ومصدر هداية",
+        "كتاب الله ومصدر الهداية الأساسي",
         "كتاب تاريخ فقط",
         "قائمة عبادات فقط",
         "كتاب ثقافي لبلد معيّن"
       ],
-      "correct_answer_ar": "الكتاب المقدس الأساسي ومصدر هداية",
-      "explanation_ar": "القرآن هو الكتاب المقدس الأساسي عند المسلمين ومصدر يهتدون به في حياتهم.",
-      "source_question_tr": "Kur’an’ın Müslümanlar için yerini anlatan kartı seç.",
+      "correct_answer_ar": "كتاب الله ومصدر الهداية الأساسي",
+      "explanation_ar": "القرآن هو كتاب الله عند المسلمين، والمصدر الأساسي الذي يهتدون به في حياتهم.",
+      "source_question_tr": "Kur’an, Müslümanlar için nedir?",
       "source_correct_answer_tr": "Temel kutsal kitap ve rehber",
       "source_options_tr": [
         "Temel kutsal kitap ve rehber",
@@ -224,7 +224,7 @@
       "pairs_ar": [
         {
           "left": "القرآن",
-          "right": "الكتاب المقدس الأساسي"
+          "right": "كتاب الله المنزَّل"
         },
         {
           "left": "النبي محمد ﷺ",
@@ -236,7 +236,7 @@
         }
       ],
       "correct_answer_ar": null,
-      "explanation_ar": "القرآن هو الكتاب المقدس الأساسي، والنبي محمد ﷺ خاتم الأنبياء وقدوة، والمسلم هو من يعتنق الإسلام.",
+      "explanation_ar": "القرآن هو كتاب الله المنزَّل، والنبي محمد ﷺ خاتم الأنبياء وقدوة، والمسلم هو من يعتنق الإسلام.",
       "source_question_tr": "Kavramları doğru açıklamalarıyla buluştur.",
       "source_correct_answer_tr": null,
       "source_options_tr": null,
@@ -362,7 +362,7 @@
       "status": "model_translated_pending_expert_review"
     },
     "DEEN-U01-S02-P01": {
-      "question_ar": "أيُّ عبارة تشرح مفهوم «المسلم» على نحوٍ أدقّ للمبتدئين؟",
+      "question_ar": "من نقصد حين نقول «المسلم»؟",
       "options_ar": [
         "الشخص الذي يعتنق دين الإسلام",
         "الشخص الذي وُلد في بلد معيّن",
@@ -588,17 +588,17 @@
       "source_evidence_note_ar": "يدعم مبادئ الأمانة والعدل والسلوك الصادق."
     },
     "DEEN-U01-S02-P07": {
-      "question_ar": "ما أهمية القرآن بالنسبة إلى المسلمين؟",
+      "question_ar": "ما مكانة القرآن في حياة المسلمين؟",
       "options_ar": [
-        "كونه الكتاب المقدّس الأساسي الذي يوجّه إيمانهم وحياتهم",
+        "كونه كتاب الله والمصدر الأساسي الذي يوجّه إيمانهم وحياتهم",
         "كونه يسرد أحداث التاريخ الإسلامي زمنيًّا فقط",
         "كونه نصًّا لا يفعل سوى سرد أسماء العبادات",
         "كونه المصدر الوحيد لسيرة النبي"
       ],
       "pairs_ar": null,
-      "correct_answer_ar": "كونه الكتاب المقدّس الأساسي الذي يوجّه إيمانهم وحياتهم",
-      "explanation_ar": "القرآن كتاب المسلمين المقدّس، ويُعدّ مصدرًا أساسيًّا للهداية في الإيمان والحياة.",
-      "source_question_tr": "Kur'an'ın Müslümanlar açısından önemi nedir?",
+      "correct_answer_ar": "كونه كتاب الله والمصدر الأساسي الذي يوجّه إيمانهم وحياتهم",
+      "explanation_ar": "القرآن كتاب الله، ويُعدّ عند المسلمين المصدر الأساسي للهداية في الإيمان والحياة.",
+      "source_question_tr": "Kur’an’ın Müslümanların hayatındaki yeri nedir?",
       "source_correct_answer_tr": "İnanç ve yaşamlarına yön veren temel kutsal kaynak olması",
       "source_options_tr": [
         "İnanç ve yaşamlarına yön veren temel kutsal kaynak olması",
@@ -789,7 +789,7 @@
       "source_evidence_note_ar": "يدعم صلة الإيمان بالقلب وإطار الإيمان في حديث جبريل."
     },
     "DEEN-U01-S03-P01": {
-      "question_ar": "أيّ العبارات الآتية تشرح الفرق بين «الإيمان» و«العبادة» على نحو أدقّ للمبتدئين؟",
+      "question_ar": "أيّ العبارات الآتية تشرح الفرق بين «الإيمان» و«العبادة» شرحًا صحيحًا؟",
       "options_ar": [
         "الإيمان يتعلق بالاعتقاد، والعبادة تتعلق بأعمال يُقصد بها التعبّد لله",
         "الإيمان والعبادة مفهومان متطابقان في كل حال",
@@ -951,7 +951,7 @@
       "source_evidence_note_ar": "يدعم تناول الإيمان والعبادة والسلوك الأخلاقي والاجتماعي معًا."
     },
     "DEEN-U01-S03-P05": {
-      "question_ar": "كيف يرتبط دور النبي محمد ﷺ بالمفاهيم التي نتعلمها في هذه الوحدة؟",
+      "question_ar": "بأي جانبين تبرز هداية النبي محمد ﷺ للناس؟",
       "options_ar": [
         "بتبليغ رسالة الله وبكونه قدوةً في سيرته",
         "بكونه شخصية وردت في أحداث تاريخية فقط",
@@ -1117,7 +1117,7 @@
       "source_evidence_note_ar": "يدعم تناول الإيمان والعبادة والسلوك الأخلاقي والاجتماعي معًا."
     },
     "DEEN-U01-S03-P10": {
-      "question_ar": "أكمل الفراغ: الكتاب المقدس الأساسي للمسلمين هو ___.",
+      "question_ar": "أكمل الفراغ: كتاب الله الذي يهتدي به المسلمون هو ___.",
       "options_ar": [
         "القرآن",
         "كتاب تاريخ",
@@ -1126,7 +1126,7 @@
       ],
       "pairs_ar": null,
       "correct_answer_ar": "القرآن",
-      "explanation_ar": "تقدّم هذه الوحدة التمهيدية القرآن بوصفه كتاب المسلمين المقدّس الأساسي ومصدرًا رئيسًا للهداية.",
+      "explanation_ar": "تقدّم هذه الوحدة التمهيدية القرآن بوصفه كتاب الله والمصدر الرئيس لهداية المسلمين.",
       "source_question_tr": "Boşluğu tamamla: Müslümanların temel kutsal kitabı ___.",
       "source_correct_answer_tr": "Kur’an’dır",
       "source_options_tr": [
@@ -1177,8 +1177,8 @@
     "DEEN-U01-S03-P12": {
       "question_ar": "ثلاثة تطابقات صحيحة. أيّها خاطئ؟",
       "options_ar": [
-        "القرآن — الكتاب المقدس الأساسي",
-        "النبي — قدوة تبلغ الرسالة",
+        "القرآن — كتاب الله المنزَّل",
+        "النبي — قدوة يبلّغ رسالة الله",
         "الأخلاق — السلوك والتصرّفات",
         "الإيمان — المظهر الخارجي فقط"
       ],
@@ -1250,8 +1250,8 @@
       ],
       "pairs_ar": [
         {
-          "left": "قول الصدق",
-          "right": "الأمانة"
+          "left": "قول الحقيقة",
+          "right": "الصدق"
         },
         {
           "left": "التحدث دون تجريح",
@@ -1263,7 +1263,7 @@
         }
       ],
       "correct_answer_ar": null,
-      "explanation_ar": "تظهر الأخلاق الحسنة في مواقف مختلفة على هيئة أمانة واحترام وصبر.",
+      "explanation_ar": "تظهر الأخلاق الحسنة في مواقف مختلفة على هيئة صدق واحترام وصبر.",
       "source_question_tr": "Davranışları öne çıkan değerlerle eşleştir.",
       "source_correct_answer_tr": "İbadet ile güzel ahlakın kişinin yaşamında birlikte yer alabileceğini",
       "source_options_tr": [
@@ -1301,14 +1301,14 @@
       "source_evidence_note_ar": "يدعم الصلة بين العبادة والإحسان والمسؤولية الاجتماعية والسلوك الأخلاقي."
     },
     "DEEN-U01-S04-P03": {
-      "question_ar": "قول الحقيقة حتى عندما لا يراك أحد جزء من الأمانة.",
+      "question_ar": "قول الحقيقة حتى عندما لا يراك أحد جزء من الصدق.",
       "options_ar": [
         "صحيح",
         "خطأ"
       ],
       "pairs_ar": null,
       "correct_answer_ar": "صحيح",
-      "explanation_ar": "الأمانة خُلُق لا يتوقف على وجود من يراقب الإنسان.",
+      "explanation_ar": "الصدق خُلُق لا يتوقف على وجود من يراقب الإنسان.",
       "source_question_tr": "Kimse görmediğinde de doğruyu söylemek dürüstlüğün bir parçasıdır.",
       "source_correct_answer_tr": "Doğru",
       "source_options_tr": [
@@ -1894,7 +1894,7 @@
       "pairs_ar": [
         {
           "left": "القرآن",
-          "right": "كتاب المسلمين المقدّس الأساسي"
+          "right": "كتاب الله والمصدر الأساسي للمسلمين"
         },
         {
           "left": "النبي",
@@ -2266,7 +2266,7 @@
       "options_ar": [
         "يهدي في مسائل الإيمان.",
         "يرشد في المسائل الأخلاقية.",
-        "هو الكتاب المقدس الأساسي للمسلمين.",
+        "هو كتاب الله والمرجع الأساسي للمسلمين.",
         "هو مجرد كتاب تاريخ يروي أحداث الماضي."
       ],
       "pairs_ar": null,
@@ -2333,11 +2333,11 @@
       "pairs_ar": [
         {
           "left": "القرآن",
-          "right": "الكتاب المقدس الأساسي ومصدر هداية"
+          "right": "كتاب الله ومصدر الهداية الأساسي"
         },
         {
           "left": "النبي",
-          "right": "قدوة تبلغ الرسالة"
+          "right": "قدوة يبلّغ رسالة الله"
         },
         {
           "left": "المسلم",
@@ -2378,7 +2378,7 @@
       "source_evidence_note_ar": "يدعم مبدأ الإخلاص وطلب رضا الله في العبادة."
     },
     "DEEN-U01-S06-P09": {
-      "question_ar": "الغاية الوحيدة من العبادة أن يبدو الإنسان حسنًا أمام المجتمع.",
+      "question_ar": "الغاية من العبادة أن يبدو الإنسان حسنًا أمام المجتمع.",
       "options_ar": [
         "صحيح",
         "خطأ"
@@ -2594,15 +2594,15 @@
       "source_evidence_note_ar": "يدعم تناول الإيمان والعبادة والسلوك الأخلاقي والاجتماعي معًا."
     },
     "DEEN-U01-S07-P03": {
-      "question_ar": "الإيمان لا يتعلق بمجرد المشاركة في طقوس معيّنة، بل يتعلق أيضًا بالتصديق والقبول في القلب.",
+      "question_ar": "ليس الإيمان مجرد مشاركة في الطقوس، بل أصله التصديق بالقلب. هل هذا صحيح؟",
       "options_ar": [
         "صحيح",
         "خطأ"
       ],
       "pairs_ar": null,
       "correct_answer_ar": "صحيح",
-      "explanation_ar": "يرتبط الإيمان في هذا المدخل التعليمي بالتصديق الباطن، ولا يُختزل في المشاركة في أعمال ظاهرة فقط.",
-      "source_question_tr": "İman, bir kişinin sadece belirli törenlere katılmasıyla değil, kalben inanmasıyla ilgilidir.",
+      "explanation_ar": "أصل الإيمان هو التصديق والقبول بالقلب، ولا تُعدّ المشاركة في طقس ما إيمانًا وحدها.",
+      "source_question_tr": "İman, törenlere katılmaktan ibaret değildir; özü kalben inanmaktır. Doğru mu?",
       "source_correct_answer_tr": "Doğru",
       "source_options_tr": [
         "Doğru",
@@ -2636,7 +2636,7 @@
       ],
       "pairs_ar": null,
       "correct_answer_ar": "التسليم",
-      "explanation_ar": "أبرزت الوحدة التوجّه إلى الله والاستسلام له وقبول هديه من المعاني المركزية لمفهوم الإسلام.",
+      "explanation_ar": "أبرزت الوحدة أن التوجّه إلى الله والتسليم له واتباع هديه من المعاني المركزية في الإسلام.",
       "source_question_tr": "Boşluğu tamamla: İslam’ın merkezindeki fikir Allah’a ___ ve O’nun rehberliğini benimsemektir.",
       "source_correct_answer_tr": "teslimiyet",
       "source_options_tr": [

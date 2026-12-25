@@ -51,7 +51,7 @@
     "DEEN-U15-S06-002": {
       "source": {
         "question_tr": "Hızlı tekrar: Ramazan orucunu bilerek bozmanın kefaret ayrıntıları için en güvenli ifade hangisidir?",
-        "explanation_tr": "Din İşleri Yüksek Kurulu bazı kefaret hükümlerinde mezhepler arası ayrıntı farklarını açıkça gösterir. Ilnura bu ayrıntıyı evrensel tek cevap yapmaz.",
+        "explanation_tr": "Kefaretin bazı ayrıntılarında mezhepler farklı görüştedir. Örneğin Ramazan orucunu bilerek yiyip içerek bozmak Hanefî ve Mâlikîlere göre kefaret gerektirir; Şâfiî ve Hanbelîlere göre yalnız kaza gerekir.",
         "activity_type": "speed_review",
         "options_tr": [
           "Bütün mezhepler her durumda tamamen aynı kefaret hükmünü verir",
@@ -66,7 +66,7 @@
       },
       "display": {
         "question_tr": "Révision rapide : quelle affirmation est la plus prudente sur l’expiation d’un jeûne de Ramadan invalidé volontairement ?",
-        "explanation_tr": "Le Haut Conseil des affaires religieuses reconnaît des divergences entre écoles juridiques dans certains détails de l’expiation. Ilnura ne transforme pas ces détails en une réponse universelle unique.",
+        "explanation_tr": "Les écoles juridiques divergent sur certains détails de l’expiation. Par exemple, rompre volontairement le jeûne de Ramadan en mangeant ou en buvant exige une expiation selon les hanafites et les malikites ; selon les chafiites et les hanbalites, il faut seulement rattraper le jour.",
         "activity_type": "speed_review",
         "options_tr": [
           "Toutes les écoles appliquent exactement le même jugement d’expiation en toute situation",
@@ -161,7 +161,7 @@
     },
     "DEEN-U15-S06-005": {
       "source": {
-        "question_tr": "Hızlı tekrar: vakit hakkında aşağıdaki ifadelerden hangisi doğrudur?",
+        "question_tr": "Hızlı tekrar: Oruç hangi vakitler arasında tutulur?",
         "explanation_tr": "Bakara 2:187 yeme içmenin fecre kadar serbest olduğunu sonra orucun geceye kadar tamamlanmasını bildirir.",
         "activity_type": "multiple_choice",
         "options_tr": [
@@ -176,7 +176,7 @@
         "correct_order": null
       },
       "display": {
-        "question_tr": "Révision rapide : quels sont les horaires du jeûne ?",
+        "question_tr": "Révision rapide : entre quels moments de la journée jeûne-t-on ?",
         "explanation_tr": "La sourate Al-Baqara (2:187) permet de manger et de boire jusqu’à l’aube et ordonne ensuite d’achever le jeûne jusqu’à la nuit.",
         "activity_type": "multiple_choice",
         "options_tr": [
@@ -236,7 +236,7 @@
     "DEEN-U15-S06-007": {
       "source": {
         "question_tr": "Doğru mu, yanlış mı? Ramazan kefaretinin bütün ayrıntıları mezhepler arasında her durumda aynıdır.",
-        "explanation_tr": "Din İşleri Yüksek Kurulu bazı kefaret hükümlerinde mezhepler arası ayrıntı farklarını açıkça gösterir. Ilnura bu ayrıntıyı evrensel tek cevap yapmaz.",
+        "explanation_tr": "Kefaretin bazı ayrıntılarında mezhepler farklı görüştedir. Örneğin Ramazan orucunu bilerek yiyip içerek bozmak Hanefî ve Mâlikîlere göre kefaret gerektirir; Şâfiî ve Hanbelîlere göre yalnız kaza gerekir.",
         "activity_type": "true_false",
         "options_tr": [
           "Doğru",
@@ -249,7 +249,7 @@
       },
       "display": {
         "question_tr": "Vrai ou faux ? Les détails de l’expiation du jeûne sont identiques dans toutes les écoles juridiques et toutes les situations.",
-        "explanation_tr": "Le Haut Conseil des affaires religieuses reconnaît des divergences entre écoles juridiques dans certains détails de l’expiation. Ilnura ne transforme pas ces détails en une réponse universelle unique.",
+        "explanation_tr": "Les écoles juridiques divergent sur certains détails de l’expiation. Par exemple, rompre volontairement le jeûne de Ramadan en mangeant ou en buvant exige une expiation selon les hanafites et les malikites ; selon les chafiites et les hanbalites, il faut seulement rattraper le jour.",
         "activity_type": "true_false",
         "options_tr": [
           "Vrai",
@@ -305,10 +305,10 @@
         "explanation_tr": "Sahih hadisler ve Diyanet ilmihalinde unutarak yeme içmenin orucu bozmadığı açıklanır.",
         "activity_type": "fill_blank",
         "options_tr": [
-          "uzak",
-          "oruç",
+          "itiraz",
+          "ihmal",
           "devam",
-          "batıncaya"
+          "son"
         ],
         "correct_answer": "devam",
         "pairs": null,
@@ -320,10 +320,10 @@
         "explanation_tr": "Des hadiths authentiques et le manuel de Diyanet précisent que manger ou boire par oubli n’invalide pas le jeûne.",
         "activity_type": "fill_blank",
         "options_tr": [
-          "abstinence",
-          "le jeûne",
+          "rompre",
+          "recommencer",
           "poursuivre",
-          "jusqu’au coucher du soleil"
+          "abandonner"
         ],
         "correct_answer": "poursuivre",
         "pairs": null,
@@ -342,10 +342,10 @@
         "explanation_tr": "Bakara 2:187 yeme içmenin fecre kadar serbest olduğunu sonra orucun geceye kadar tamamlanmasını bildirir.",
         "activity_type": "fill_blank",
         "options_tr": [
-          "uzak",
-          "oruç",
+          "doğana",
+          "tepeye çıkana",
           "batıncaya",
-          "yemekten"
+          "tutulana"
         ],
         "correct_answer": "batıncaya",
         "pairs": null,
@@ -357,10 +357,10 @@
         "explanation_tr": "La sourate Al-Baqara (2:187) permet de manger et de boire jusqu’à l’aube et ordonne ensuite d’achever le jeûne jusqu’à la nuit.",
         "activity_type": "fill_blank",
         "options_tr": [
-          "abstinence",
-          "le jeûne",
+          "jusqu’à midi",
+          "jusqu’au milieu de l’après-midi",
           "jusqu’au coucher du soleil",
-          "manger"
+          "jusqu’à minuit"
         ],
         "correct_answer": "jusqu’au coucher du soleil",
         "pairs": null,

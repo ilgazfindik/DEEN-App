@@ -63,16 +63,16 @@
         "correct_order": null
       },
       "display": {
-        "question_tr": "What is the takbir used to begin prayer called?",
+        "question_tr": "Which statement about the opening takbir is correct?",
         "explanation_tr": "The High Board of Religious Affairs lists the opening takbir among the pillars of prayer.",
         "activity_type": "multiple_choice",
         "options_tr": [
-          "Supplication for breaking the fast",
-          "Dry ablution",
-          "Opening takbir",
-          "Giving zakat"
+          "The takbir said after the final salam",
+          "A takbir only for the Eid prayer",
+          "The takbir said when beginning the prayer",
+          "A takbir said only in prostration"
         ],
-        "correct_answer": "Opening takbir",
+        "correct_answer": "The takbir said when beginning the prayer",
         "pairs": null,
         "items": null,
         "correct_order": null,
@@ -100,8 +100,8 @@
         "correct_order": null
       },
       "display": {
-        "question_tr": "Basic concept: How is a prayer unit best described?",
-        "explanation_tr": "A prayer unit is the main repeated section of prayer.",
+        "question_tr": "Basic concept: How is a prayer unit (rak‘a) best described?",
+        "explanation_tr": "A prayer unit (rak‘a) is the main repeated section of prayer.",
         "activity_type": "multiple_choice",
         "options_tr": [
           "The name of a prayer time",
@@ -122,7 +122,7 @@
     },
     "DEEN-U14-S01-004": {
       "source": {
-        "question_tr": "Temel kavram: mazerette secde konusunda doğru ifade hangisidir?",
+        "question_tr": "Temel kavram: Secde yapamayacak kadar hasta olan kişi için hangi kolaylık vardır?",
         "explanation_tr": "Din İşleri Yüksek Kurulu hastalık ve özür hâlinde rükünlerin güce göre yerine getirilmesini açıklar.",
         "activity_type": "multiple_choice",
         "options_tr": [
@@ -137,7 +137,7 @@
         "correct_order": null
       },
       "display": {
-        "question_tr": "Basic concept: Which statement about being unable to prostrate is correct?",
+        "question_tr": "Basic concept: What ease is there for someone who is too ill to prostrate?",
         "explanation_tr": "The High Board of Religious Affairs explains performing the pillars according to one's ability in cases of illness or disability.",
         "activity_type": "multiple_choice",
         "options_tr": [
@@ -336,10 +336,10 @@
         "explanation_tr": "Kur'an ve sünnette rükû namazın temel rükünlerinden biri olarak yer alır.",
         "activity_type": "fill_blank",
         "options_tr": [
-          "iftitah",
-          "ayakta",
+          "oturma",
+          "ayakta durma",
           "eğilme",
-          "okumayı"
+          "yere kapanma"
         ],
         "correct_answer": "eğilme",
         "pairs": null,
@@ -351,10 +351,10 @@
         "explanation_tr": "The Quran and Sunnah include bowing as a main pillar of prayer.",
         "activity_type": "fill_blank",
         "options_tr": [
-          "opening",
-          "upright",
+          "sitting",
+          "standing upright",
           "bending",
-          "reciting"
+          "going down to the ground"
         ],
         "correct_answer": "bending",
         "pairs": null,
@@ -373,10 +373,10 @@
         "explanation_tr": "Namaz rükünleri bilinçli ölçülü ve sükûnetle yerine getirilir.",
         "activity_type": "fill_blank",
         "options_tr": [
-          "iftitah",
-          "ayakta",
+          "telaşla",
+          "dikkatsizce",
           "sükûnetle",
-          "okumayı"
+          "gelişigüzel"
         ],
         "correct_answer": "sükûnetle",
         "pairs": null,
@@ -388,10 +388,10 @@
         "explanation_tr": "The pillars of prayer are performed consciously, with balance and calmness.",
         "activity_type": "fill_blank",
         "options_tr": [
-          "opening",
-          "upright",
+          "in a panic",
+          "carelessly",
           "calmly",
-          "reciting"
+          "at random"
         ],
         "correct_answer": "calmly",
         "pairs": null,
@@ -410,10 +410,10 @@
         "explanation_tr": "Din İşleri Yüksek Kurulu iftitah tekbirini namazın rükünleri arasında zikreder.",
         "activity_type": "fill_blank",
         "options_tr": [
-          "ayakta",
-          "okumayı",
+          "teşrik",
+          "kunut",
           "iftitah",
-          "eğilme"
+          "bayram"
         ],
         "correct_answer": "iftitah",
         "pairs": null,
@@ -425,10 +425,10 @@
         "explanation_tr": "The High Board of Religious Affairs lists the opening takbir among the pillars of prayer.",
         "activity_type": "fill_blank",
         "options_tr": [
-          "upright",
-          "reciting",
+          "tashriq",
+          "qunut",
           "opening",
-          "bending"
+          "Eid"
         ],
         "correct_answer": "opening",
         "pairs": null,
@@ -447,10 +447,10 @@
         "explanation_tr": "Rekât namazın tekrarlanan temel bölümünü ifade eder.",
         "activity_type": "missing_item",
         "options_tr": [
-          "iftitah",
-          "ayakta",
+          "ezan",
+          "hutbe",
           "rekât",
-          "okumayı"
+          "kamet"
         ],
         "correct_answer": "rekât",
         "pairs": null,
@@ -458,16 +458,16 @@
         "correct_order": null
       },
       "display": {
-        "question_tr": "Choose the missing concept: The main repeated section of prayer is called a ___.",
-        "explanation_tr": "A prayer unit is the main repeated section of prayer.",
+        "question_tr": "Choose the missing concept: The main repeated section of prayer is called the ___.",
+        "explanation_tr": "A rak‘a (prayer unit) is the main repeated section of prayer.",
         "activity_type": "missing_item",
         "options_tr": [
-          "opening",
-          "upright",
-          "prayer unit",
-          "reciting"
+          "adhan",
+          "sermon",
+          "rak‘a (prayer unit)",
+          "iqamah"
         ],
-        "correct_answer": "prayer unit",
+        "correct_answer": "rak‘a (prayer unit)",
         "pairs": null,
         "items": null,
         "correct_order": null,
@@ -484,10 +484,10 @@
         "explanation_tr": "Din İşleri Yüksek Kurulu hastalık ve özür hâlinde rükünlerin güce göre yerine getirilmesini açıklar.",
         "activity_type": "missing_item",
         "options_tr": [
-          "iftitah",
-          "ayakta",
+          "kamet",
+          "hutbe",
           "îmâ",
-          "okumayı"
+          "ezan"
         ],
         "correct_answer": "îmâ",
         "pairs": null,
@@ -499,10 +499,10 @@
         "explanation_tr": "The High Board of Religious Affairs explains performing the pillars according to one's ability in cases of illness or disability.",
         "activity_type": "missing_item",
         "options_tr": [
-          "opening",
-          "upright",
+          "the iqamah",
+          "the sermon",
           "gestures",
-          "reciting"
+          "the adhan"
         ],
         "correct_answer": "gestures",
         "pairs": null,
@@ -517,7 +517,7 @@
     },
     "DEEN-U14-S02-001": {
       "source": {
-        "question_tr": "Kavram kontrolü: mazerette kıyam hakkında aşağıdaki ifadelerden hangisi doğrudur?",
+        "question_tr": "Kavram kontrolü: Ayakta duramayacak kadar hasta olan kişi için hangisi doğrudur?",
         "explanation_tr": "Hz. Peygamber'in hasta kişiye yönelik öğretisinde gücü yetmeyenin oturarak namaz kılabileceği bildirilir.",
         "activity_type": "multiple_choice",
         "options_tr": [
@@ -532,7 +532,7 @@
         "correct_order": null
       },
       "display": {
-        "question_tr": "Concept check: Which statement about being unable to stand is correct?",
+        "question_tr": "Concept check: Which is correct for someone who is too ill to stand?",
         "explanation_tr": "The Prophet's teaching for a sick person states that someone unable to stand may pray sitting down.",
         "activity_type": "multiple_choice",
         "options_tr": [
@@ -591,7 +591,7 @@
     },
     "DEEN-U14-S02-003": {
       "source": {
-        "question_tr": "Namazın öğrenilmesi konusunda doğru ifade hangisidir?",
+        "question_tr": "Hz. Peygamber'in sünneti, namazı öğrenmemizde ne işe yarar?",
         "explanation_tr": "Din İşleri Yüksek Kurulu namazın ayrıntılarının Hz. Peygamber'in uygulamasıyla belirlendiğini açıklar.",
         "activity_type": "multiple_choice",
         "options_tr": [
@@ -606,7 +606,7 @@
         "correct_order": null
       },
       "display": {
-        "question_tr": "Which statement about learning prayer is correct?",
+        "question_tr": "How does the Prophet's Sunnah help us in learning prayer?",
         "explanation_tr": "The High Board of Religious Affairs explains that the details of prayer are established through the Prophet's practice.",
         "activity_type": "multiple_choice",
         "options_tr": [
@@ -764,7 +764,7 @@
     },
     "DEEN-U14-S02-008": {
       "source": {
-        "question_tr": "Bir arkadaşın namazın öğrenilmesi hakkında doğru bilgiyi soruyor. Hangisini söylersin?",
+        "question_tr": "Bir arkadaşın, namazı öğrenirken Hz. Peygamber'in sünnetinin ne işe yaradığını soruyor. Hangisini söylersin?",
         "explanation_tr": "Din İşleri Yüksek Kurulu namazın ayrıntılarının Hz. Peygamber'in uygulamasıyla belirlendiğini açıklar.",
         "activity_type": "scenario",
         "options_tr": [
@@ -779,7 +779,7 @@
         "correct_order": null
       },
       "display": {
-        "question_tr": "A friend asks for accurate information about learning prayer. What would you say?",
+        "question_tr": "A friend asks how the Prophet's Sunnah helps when learning prayer. Which would you say?",
         "explanation_tr": "The High Board of Religious Affairs explains that the details of prayer are established through the Prophet's practice.",
         "activity_type": "scenario",
         "options_tr": [
@@ -842,10 +842,10 @@
         "explanation_tr": "Diyanet'in namaz rükünleri açıklamasında son oturuş namazın rükünleri arasında sayılır.",
         "activity_type": "scenario",
         "options_tr": [
-          "İmsak",
-          "Teyemmüm",
+          "İki secde arasında yapılan kısa oturuş",
+          "Rükûdan sonra yapılan kısa duruş",
           "Namazın sonunda yapılan ve ka'de-i ahire denen oturuş",
-          "İftitah"
+          "Dört rekâtlı namazda ikinci rekâttan sonra yapılan oturuş"
         ],
         "correct_answer": "Namazın sonunda yapılan ve ka'de-i ahire denen oturuş",
         "pairs": null,
@@ -857,10 +857,10 @@
         "explanation_tr": "Diyanet's explanation of the pillars of prayer lists the final sitting among them.",
         "activity_type": "scenario",
         "options_tr": [
-          "The start of fasting",
-          "Dry ablution",
+          "The short sitting between the two prostrations",
+          "The short standing after bowing",
           "The sitting at the end of prayer, called qa'dah akhirah",
-          "Opening"
+          "The sitting after the second unit in a four-unit prayer"
         ],
         "correct_answer": "The sitting at the end of prayer, called qa'dah akhirah",
         "pairs": null,
@@ -912,7 +912,7 @@
     },
     "DEEN-U14-S02-012": {
       "source": {
-        "question_tr": "Kıraat hakkında yapılan yanlış genellemeyi hangi ifade düzeltir?",
+        "question_tr": "“Kıraat, namazda sadece sessiz durmaktır.” sözü yanlıştır. Kıraat aslında neyi ifade eder?",
         "explanation_tr": "Kıraat namaz içinde Kur'an'dan okuma rüknünü ifade eder.",
         "activity_type": "error_spotting",
         "options_tr": [
@@ -927,7 +927,7 @@
         "correct_order": null
       },
       "display": {
-        "question_tr": "Which statement corrects the mistaken generalisation about recitation?",
+        "question_tr": "The statement “Recitation (qira'ah) in prayer is only standing silently” is wrong. What does qira'ah really mean?",
         "explanation_tr": "Recitation refers to the pillar of reciting from the Quran during prayer.",
         "activity_type": "error_spotting",
         "options_tr": [
@@ -953,10 +953,10 @@
         "explanation_tr": "Din İşleri Yüksek Kurulu namazın ayrıntılarının Hz. Peygamber'in uygulamasıyla belirlendiğini açıklar.",
         "activity_type": "fill_blank",
         "options_tr": [
-          "iftitah",
-          "ayakta",
+          "mesleği",
+          "yolculuğu",
           "uygulaması",
-          "okumayı"
+          "kıyafeti"
         ],
         "correct_answer": "uygulaması",
         "pairs": null,
@@ -968,10 +968,10 @@
         "explanation_tr": "The High Board of Religious Affairs explains that the details of prayer are established through the Prophet's practice.",
         "activity_type": "fill_blank",
         "options_tr": [
-          "opening",
-          "upright",
+          "profession",
+          "journey",
           "practice",
-          "reciting"
+          "clothing"
         ],
         "correct_answer": "practice",
         "pairs": null,
@@ -1173,7 +1173,7 @@
       },
       "display": {
         "question_tr": "Match these concepts with their correct descriptions: Calmness, Prostration when unable to perform it, Opening takbir, and Bowing.",
-        "explanation_tr": "The sequence of a prayer unit includes sitting between the two prostrations.",
+        "explanation_tr": "This matching links Calmness, Prostration when unable to perform it, Opening takbir and Bowing with their basic meanings.",
         "activity_type": "matching",
         "options_tr": null,
         "correct_answer": null,
@@ -1393,10 +1393,10 @@
         "explanation_tr": "Kur'an rükû ve secdeyi kulluk bağlamında zikreder.",
         "activity_type": "fill_blank",
         "options_tr": [
-          "iftitah",
-          "ayakta",
+          "oturmayı",
+          "ayakta durmayı",
           "kapanmayı",
-          "okumayı"
+          "yaslanmayı"
         ],
         "correct_answer": "kapanmayı",
         "pairs": null,
@@ -1430,10 +1430,10 @@
         "explanation_tr": "Namazın rekât akışında iki secde arasında oturuş vardır.",
         "activity_type": "fill_blank",
         "options_tr": [
-          "iftitah",
-          "ayakta",
+          "yürüyüş",
+          "konuşma",
           "oturuş",
-          "okumayı"
+          "uyku"
         ],
         "correct_answer": "oturuş",
         "pairs": null,
@@ -1445,10 +1445,10 @@
         "explanation_tr": "The sequence of a prayer unit includes sitting between the two prostrations.",
         "activity_type": "fill_blank",
         "options_tr": [
-          "opening",
-          "upright",
+          "walk",
+          "talk",
           "sitting",
-          "reciting"
+          "sleep"
         ],
         "correct_answer": "sitting",
         "pairs": null,
@@ -1467,10 +1467,10 @@
         "explanation_tr": "Kıyam gücü yeten kişinin farz namazda ayakta durmasıyla ilgili namaz rüknüdür.",
         "activity_type": "fill_blank",
         "options_tr": [
-          "iftitah",
-          "okumayı",
+          "oturarak",
+          "eğilerek",
           "ayakta",
-          "eğilme"
+          "uzanarak"
         ],
         "correct_answer": "ayakta",
         "pairs": null,
@@ -1500,14 +1500,14 @@
     },
     "DEEN-U14-S03-010": {
       "source": {
-        "question_tr": "Eşleştirme: boşluğu tamamla: Bir rekâtta ___ secde yapılır.",
+        "question_tr": "Boşluğu tamamla: Bir rekâtta ___ secde yapılır.",
         "explanation_tr": "Namazın yerleşik sünnet uygulamasında her rekâtta iki secde bulunur.",
         "activity_type": "fill_blank",
         "options_tr": [
-          "iftitah",
-          "ayakta",
+          "bir",
+          "üç",
           "iki",
-          "okumayı"
+          "dört"
         ],
         "correct_answer": "iki",
         "pairs": null,
@@ -1515,14 +1515,14 @@
         "correct_order": null
       },
       "display": {
-        "question_tr": "Matching: Complete the sentence: There are ___ prostrations in one prayer unit.",
+        "question_tr": "Complete the sentence: There are ___ prostrations in one prayer unit.",
         "explanation_tr": "In the established Sunnah practice of prayer, each unit includes two prostrations.",
         "activity_type": "fill_blank",
         "options_tr": [
-          "opening",
-          "upright",
+          "one",
+          "three",
           "two",
-          "reciting"
+          "four"
         ],
         "correct_answer": "two",
         "pairs": null,
@@ -1541,10 +1541,10 @@
         "explanation_tr": "Din İşleri Yüksek Kurulu Hanefî ve Şâfiî yaklaşımlarda kıraat ve Fâtiha hükmünün teknik sınıflandırmasında fark bulunduğunu belirtir.",
         "activity_type": "missing_item",
         "options_tr": [
-          "iftitah",
-          "ayakta",
+          "düşmanlık",
+          "tam birlik",
           "farklılık",
-          "okumayı"
+          "ilgisizlik"
         ],
         "correct_answer": "farklılık",
         "pairs": null,
@@ -1552,14 +1552,14 @@
         "correct_order": null
       },
       "display": {
-        "question_tr": "Choose the missing concept: There are ___ between schools of law in the technical ruling on Al-Fatihah.",
+        "question_tr": "Choose the missing concept: In the technical ruling on Al-Fatihah, there can be found ___ between the schools of law.",
         "explanation_tr": "The High Board of Religious Affairs states that the Hanafi and Shafi'i approaches differ in the technical classification of the rulings on recitation and Al-Fatihah.",
         "activity_type": "missing_item",
         "options_tr": [
-          "opening",
-          "upright",
+          "hostility",
+          "complete unity",
           "differences",
-          "reciting"
+          "indifference"
         ],
         "correct_answer": "differences",
         "pairs": null,
@@ -2018,7 +2018,7 @@
     },
     "DEEN-U14-S04-010": {
       "source": {
-        "question_tr": "Sükûnet hakkında yapılan yanlış genellemeyi hangi ifade düzeltir?",
+        "question_tr": "“Namaz ne kadar hızlı kılınırsa o kadar iyidir.” sözü yanlıştır. Doğrusu hangisidir?",
         "explanation_tr": "Namaz rükünleri bilinçli ölçülü ve sükûnetle yerine getirilir.",
         "activity_type": "error_spotting",
         "options_tr": [
@@ -2033,7 +2033,7 @@
         "correct_order": null
       },
       "display": {
-        "question_tr": "Which statement corrects the mistaken generalisation about calmness?",
+        "question_tr": "The statement “The faster you pray, the better” is wrong. Which one is right?",
         "explanation_tr": "The pillars of prayer are performed consciously, with balance and calmness.",
         "activity_type": "error_spotting",
         "options_tr": [
@@ -2279,11 +2279,11 @@
         "correct_order": null
       },
       "display": {
-        "question_tr": "Complete without a hint: In prostration, the ___ is placed on the ground.",
+        "question_tr": "Complete without a hint: Prostration is the pillar of prayer performed by ___ oneself to the ground.",
         "explanation_tr": "The Quran mentions bowing and prostration in the context of devotion to Allah.",
         "activity_type": "progressive_recall",
         "options_tr": null,
-        "correct_answer": "forehead",
+        "correct_answer": "lowering",
         "pairs": null,
         "items": null,
         "correct_order": null,
@@ -2885,14 +2885,14 @@
     },
     "DEEN-U14-S06-003": {
       "source": {
-        "question_tr": "Hızlı tekrar: Son oturuş konusunda doğru ifade hangisidir?",
+        "question_tr": "Hızlı tekrar: Son oturuş nedir?",
         "explanation_tr": "Diyanet'in namaz rükünleri açıklamasında son oturuş namazın rükünleri arasında sayılır.",
         "activity_type": "speed_review",
         "options_tr": [
-          "İmsak",
-          "Teyemmüm",
+          "İki secde arasında yapılan kısa oturuş",
+          "Rükûdan sonra yapılan kısa duruş",
           "Namazın sonunda yapılan ve ka'de-i ahire denen oturuş",
-          "İftitah"
+          "Dört rekâtlı namazda ikinci rekâttan sonra yapılan oturuş"
         ],
         "correct_answer": "Namazın sonunda yapılan ve ka'de-i ahire denen oturuş",
         "pairs": null,
@@ -2900,14 +2900,14 @@
         "correct_order": null
       },
       "display": {
-        "question_tr": "Quick review: Which statement about the final sitting is correct?",
+        "question_tr": "Quick review: What is the final sitting?",
         "explanation_tr": "Diyanet's explanation of the pillars of prayer lists the final sitting among them.",
         "activity_type": "speed_review",
         "options_tr": [
-          "The start of fasting",
-          "Dry ablution",
+          "The short sitting between the two prostrations",
+          "The short standing after bowing",
           "The sitting at the end of prayer, called qa'dah akhirah",
-          "Opening"
+          "The sitting after the second unit in a four-unit prayer"
         ],
         "correct_answer": "The sitting at the end of prayer, called qa'dah akhirah",
         "pairs": null,
@@ -2922,7 +2922,7 @@
     },
     "DEEN-U14-S06-004": {
       "source": {
-        "question_tr": "Hızlı tekrar: mazerette kıyam hakkında aşağıdaki ifadelerden hangisi doğrudur?",
+        "question_tr": "Hızlı tekrar: Ayakta duramayacak kadar hasta olan kişi için hangisi doğrudur?",
         "explanation_tr": "Hz. Peygamber'in hasta kişiye yönelik öğretisinde gücü yetmeyenin oturarak namaz kılabileceği bildirilir.",
         "activity_type": "multiple_choice",
         "options_tr": [
@@ -2937,7 +2937,7 @@
         "correct_order": null
       },
       "display": {
-        "question_tr": "Quick review: Which statement about being unable to stand is correct?",
+        "question_tr": "Quick review: Which is correct for someone who is too ill to stand?",
         "explanation_tr": "The Prophet's teaching for a sick person states that someone unable to stand may pray sitting down.",
         "activity_type": "multiple_choice",
         "options_tr": [
@@ -3103,10 +3103,10 @@
         "explanation_tr": "Hz. Peygamber'in hasta kişiye yönelik öğretisinde gücü yetmeyenin oturarak namaz kılabileceği bildirilir.",
         "activity_type": "fill_blank",
         "options_tr": [
-          "iftitah",
-          "ayakta",
+          "koşarak",
+          "abdestsiz",
           "oturarak",
-          "okumayı"
+          "konuşarak"
         ],
         "correct_answer": "oturarak",
         "pairs": null,
@@ -3118,10 +3118,10 @@
         "explanation_tr": "The Prophet's teaching for a sick person states that someone unable to stand may pray sitting down.",
         "activity_type": "fill_blank",
         "options_tr": [
-          "opening",
-          "upright",
+          "while running",
+          "without ablution",
           "sitting down",
-          "reciting"
+          "while talking"
         ],
         "correct_answer": "sitting down",
         "pairs": null,
@@ -3140,10 +3140,10 @@
         "explanation_tr": "Kıraat namaz içinde Kur'an'dan okuma rüknünü ifade eder.",
         "activity_type": "fill_blank",
         "options_tr": [
-          "iftitah",
-          "ayakta",
+          "yazmayı",
+          "susmayı",
           "okumayı",
-          "eğilme"
+          "ezberlemeyi"
         ],
         "correct_answer": "okumayı",
         "pairs": null,
@@ -3156,9 +3156,9 @@
         "activity_type": "fill_blank",
         "options_tr": [
           "writing",
-          "explaining",
+          "keeping silent about",
           "reciting",
-          "translating"
+          "memorising"
         ],
         "correct_answer": "reciting",
         "pairs": null,
@@ -3295,7 +3295,7 @@
     },
     "DEEN-U14-S07-001": {
       "source": {
-        "question_tr": "Challenge: namazın uygulama biçiminde Hz. Peygamber'in sünneti neden önemlidir?",
+        "question_tr": "Namazın uygulama biçiminde Hz. Peygamber'in sünneti neden önemlidir?",
         "explanation_tr": "Din İşleri Yüksek Kurulu namazın ayrıntılarının Hz. Peygamber'in uygulamasıyla belirlendiğini açıklar.",
         "activity_type": "multiple_choice",
         "options_tr": [
@@ -3310,7 +3310,7 @@
         "correct_order": null
       },
       "display": {
-        "question_tr": "Challenge: Why is the Prophet's Sunnah important in the practice of prayer?",
+        "question_tr": "Why is the Prophet's Sunnah important in the practice of prayer?",
         "explanation_tr": "The High Board of Religious Affairs explains that the details of prayer are established through the Prophet's practice.",
         "activity_type": "multiple_choice",
         "options_tr": [
@@ -3369,14 +3369,14 @@
     },
     "DEEN-U14-S07-003": {
       "source": {
-        "question_tr": "Son oturuş hakkında aşağıdaki ifadelerden hangisi doğrudur?",
+        "question_tr": "Son oturuş nedir?",
         "explanation_tr": "Diyanet'in namaz rükünleri açıklamasında son oturuş namazın rükünleri arasında sayılır.",
         "activity_type": "multiple_choice",
         "options_tr": [
-          "İmsak",
-          "Teyemmüm",
+          "İki secde arasında yapılan kısa oturuş",
+          "Rükûdan sonra yapılan kısa duruş",
           "Namazın sonunda yapılan ve ka'de-i ahire denen oturuş",
-          "İftitah"
+          "Dört rekâtlı namazda ikinci rekâttan sonra yapılan oturuş"
         ],
         "correct_answer": "Namazın sonunda yapılan ve ka'de-i ahire denen oturuş",
         "pairs": null,
@@ -3384,14 +3384,14 @@
         "correct_order": null
       },
       "display": {
-        "question_tr": "Which statement about the final sitting is correct?",
+        "question_tr": "What is the final sitting?",
         "explanation_tr": "Diyanet's explanation of the pillars of prayer lists the final sitting among them.",
         "activity_type": "multiple_choice",
         "options_tr": [
-          "The start of fasting",
-          "Dry ablution",
+          "The short sitting between the two prostrations",
+          "The short standing after bowing",
           "The sitting at the end of prayer, called qa'dah akhirah",
-          "Opening"
+          "The sitting after the second unit in a four-unit prayer"
         ],
         "correct_answer": "The sitting at the end of prayer, called qa'dah akhirah",
         "pairs": null,
@@ -3406,7 +3406,7 @@
     },
     "DEEN-U14-S07-004": {
       "source": {
-        "question_tr": "Challenge: mazerette kıyam hakkında aşağıdaki ifadelerden hangisi doğrudur?",
+        "question_tr": "Ayakta duramayacak kadar hasta olan kişi için hangisi doğrudur?",
         "explanation_tr": "Hz. Peygamber'in hasta kişiye yönelik öğretisinde gücü yetmeyenin oturarak namaz kılabileceği bildirilir.",
         "activity_type": "multiple_choice",
         "options_tr": [
@@ -3421,7 +3421,7 @@
         "correct_order": null
       },
       "display": {
-        "question_tr": "Challenge: Which statement about being unable to stand is correct?",
+        "question_tr": "Which is correct for someone who is too ill to stand?",
         "explanation_tr": "The Prophet's teaching for a sick person states that someone unable to stand may pray sitting down.",
         "activity_type": "multiple_choice",
         "options_tr": [
@@ -3480,7 +3480,7 @@
     },
     "DEEN-U14-S07-006": {
       "source": {
-        "question_tr": "Namazın öğrenilmesi konusunda aşağıdaki ifadelerden hangisi ortak temeli doğru yansıtır?",
+        "question_tr": "Hz. Peygamber'in sünnetinin namazı öğrenmedeki yeri hakkında hangisi doğrudur?",
         "explanation_tr": "Din İşleri Yüksek Kurulu namazın ayrıntılarının Hz. Peygamber'in uygulamasıyla belirlendiğini açıklar.",
         "activity_type": "scenario",
         "options_tr": [
@@ -3495,7 +3495,7 @@
         "correct_order": null
       },
       "display": {
-        "question_tr": "Which statement correctly reflects the shared foundation of learning prayer?",
+        "question_tr": "Which is correct about the place of the Prophet's Sunnah in learning prayer?",
         "explanation_tr": "The High Board of Religious Affairs explains that the details of prayer are established through the Prophet's practice.",
         "activity_type": "scenario",
         "options_tr": [
@@ -3558,10 +3558,10 @@
         "explanation_tr": "Diyanet'in namaz rükünleri açıklamasında son oturuş namazın rükünleri arasında sayılır.",
         "activity_type": "error_spotting",
         "options_tr": [
-          "İmsak",
-          "Teyemmüm",
+          "İki secde arasında yapılan kısa oturuş",
+          "Rükûdan sonra yapılan kısa duruş",
           "Namazın sonunda yapılan ve ka'de-i ahire denen oturuş",
-          "İftitah"
+          "Dört rekâtlı namazda ikinci rekâttan sonra yapılan oturuş"
         ],
         "correct_answer": "Namazın sonunda yapılan ve ka'de-i ahire denen oturuş",
         "pairs": null,
@@ -3573,10 +3573,10 @@
         "explanation_tr": "Diyanet's explanation of the pillars of prayer lists the final sitting among them.",
         "activity_type": "error_spotting",
         "options_tr": [
-          "The start of fasting",
-          "Dry ablution",
+          "The short sitting between the two prostrations",
+          "The short standing after bowing",
           "The sitting at the end of prayer, called qa'dah akhirah",
-          "Opening"
+          "The sitting after the second unit in a four-unit prayer"
         ],
         "correct_answer": "The sitting at the end of prayer, called qa'dah akhirah",
         "pairs": null,

@@ -1,3 +1,98 @@
+    },
+    compose(stageId){
+      const target=stageId.endsWith('S07')?10:7;
+      const pool=poolFor(stageId).filter(q=>!audioBlocked(q)&&!deenRetired(q));
+      if(pool.length<target)return [];
+      const profile=this.profileFor(stageId);
+      const slots=this.slotProfiles(target,profile);
+      const ctx={
+        out:[],used:new Set(),recent:new Set(this.recent(stageId)),
+        typeCounts:{},conceptCounts:{},variantCounts:{},profile,reviewMode:false
+      };
+      const desiredDiversity=Math.min(target===10?5:3,new Set(pool.map(q=>q.activity_type)).size);
+      const hardAvailable=profile.challenge&&pool.some(q=>q.difficulty==='hard');
+      for(let si=0;si<slots.length;si++){
+        const slot={...slots[si]};
+        const distinct=Object.keys(ctx.typeCounts).length;
+        const remaining=slots.length-si;
+        const diversityNeeded=desiredDiversity-distinct;
+        if(diversityNeeded>=remaining)slot.newType=true;
+        if(hardAvailable&&si===slots.length-1&&!ctx.out.some(q=>q.difficulty==='hard'))slot.forceHard=true;
+
+        let q=this.pick(pool,slot,ctx);
+        if(!q)q=this.pick(pool,{newType:slot.newType,forceHard:slot.forceHard},ctx);
+        if(!q)break;
+        ctx.out.push(q);ctx.used.add(q.id);
+        ctx.typeCounts[q.activity_type]=(ctx.typeCounts[q.activity_type]||0)+1;
+        ctx.conceptCounts[q.concept_id]=(ctx.conceptCounts[q.concept_id]||0)+1;
+        if(q.variant_group_id)ctx.variantCounts[q.variant_group_id]=(ctx.variantCounts[q.variant_group_id]||0)+1;
+      }
+      while(ctx.out.length<target){
+        const q=this.pick(pool,{priority:true},ctx);
+        if(!q)break;
+        ctx.out.push(q);ctx.used.add(q.id);
+        ctx.typeCounts[q.activity_type]=(ctx.typeCounts[q.activity_type]||0)+1;
+        ctx.conceptCounts[q.concept_id]=(ctx.conceptCounts[q.concept_id]||0)+1;
+        if(q.variant_group_id)ctx.variantCounts[q.variant_group_id]=(ctx.variantCounts[q.variant_group_id]||0)+1;
+      }
+      return this.repairSequence(ctx.out,pool,target,profile);
+    },
+    repairSequence(out,pool,target,profile){
+      const arr=[...out];
+      const ids=new Set(arr.map(q=>q.id));
+      const typeCounts=()=>arr.reduce((m,q)=>(m[q.activity_type]=(m[q.activity_type]||0)+1,m),{});
+      const desired=Math.min(target===10?5:3,new Set(pool.map(q=>q.activity_type)).size);
+
+      // Guarantee minimum activity diversity when the stage pool supports it.
+      let guard=0;
+      while(new Set(arr.map(q=>q.activity_type)).size<desired&&guard++<12){
+        const present=new Set(arr.map(q=>q.activity_type));
+        const candidates=pool.filter(q=>!ids.has(q.id)&&!present.has(q.activity_type));
+        if(!candidates.length)break;
+        const q=weightedChoice(candidates,x=>Math.max(.01,weight(x)));
+        const tc=typeCounts();
+        let idx=-1;
+        for(let i=arr.length-1;i>=1;i--)if(tc[arr[i].activity_type]>1){idx=i;break}
+        if(idx<0)break;
+        ids.delete(arr[idx].id);arr[idx]=q;ids.add(q.id);
+      }
+
+      // Challenge lessons must contain a hard item when the source pool has one.
+      if(profile.challenge&&pool.some(q=>q.difficulty==='hard')&&!arr.some(q=>q.difficulty==='hard')){
+        const candidates=pool.filter(q=>q.difficulty==='hard'&&!ids.has(q.id));
+        if(candidates.length){
+          const q=weightedChoice(candidates,x=>Math.max(.01,weight(x)));
+          const tc=typeCounts();
+          let idx=-1;
+          for(let i=arr.length-1;i>=1;i--)if(arr[i].difficulty!=='hard'&&tc[arr[i].activity_type]>1){idx=i;break}
+          if(idx<0)idx=arr.length-1;
+          ids.delete(arr[idx].id);arr[idx]=q;ids.add(q.id);
+        }
+      }
+
+      // Reorder the selected set so no interaction type appears 3 times consecutively.
+      // This preserves the chosen questions (and therefore weakness/difficulty priorities)
+      // while distributing dominant activity types more naturally.
+      const grouped={};
+      arr.forEach(q=>(grouped[q.activity_type]??=[]).push(q));
+      const reordered=[];
+      while(reordered.length<arr.length){
+        const last=reordered[reordered.length-1]?.activity_type;
+        const prev=reordered[reordered.length-2]?.activity_type;
+        const blocked=(last&&prev&&last===prev)?last:null;
+        let types=Object.keys(grouped).filter(t=>grouped[t].length&&t!==blocked);
+        if(!types.length)types=Object.keys(grouped).filter(t=>grouped[t].length);
+        types.sort((a,b)=>grouped[b].length-grouped[a].length);
+        const chosen=types[0];
+        reordered.push(grouped[chosen].shift());
+      }
+      return reordered;
+    },
+    reviewCompose(pool,target){
+      const clean=[...pool].filter(q=>!audioBlocked(q)&&!deenRetired(q));
+      if(clean.length<=target)return clean;
+      const ctx={
+        out:[],used:new Set(),recent:new Set(state.lastReviewIds||[]),
         typeCounts:{},conceptCounts:{},variantCounts:{},
         profile:{support:false,stretch:false,challenge:false},reviewMode:true
       };
@@ -383,7 +478,7 @@
     const nextText=next?`${next} güne ${next-m.currentStreak} gün kaldı · +${STREAK_REWARDS[next]} Pırıltı`:'365 günlük kilometre taşını tamamladın.';
     sheet('Her gün bir adım',
       metrics([[m.currentStreak,'mevcut seri'],[m.longestStreak,'en uzun seri'],[m.streakFreeze,'seri koruması']])+
-      '<div class="v5-calendar">'+Array.from({length:7},(_,i)=>{const d=new Date();d.setDate(d.getDate()-6+i);const key=day(d);return `<div class="${m.weeklyActivity[key]?'active':m.freezeDates.includes(key)?'frozen':''}"><small>${d.toLocaleDateString('tr',{weekday:'short'})}</small><span>${m.weeklyActivity[key]?'✓':m.freezeDates.includes(key)?'❄':'·'}</span></div>`}).join('')+'</div>'+
+      '<div class="v5-calendar">'+Array.from({length:7},(_,i)=>{const d=new Date();d.setDate(d.getDate()-6+i);const key=day(d);return `<div class="${m.weeklyActivity[key]?'active':m.freezeDates.includes(key)?'frozen':''}"><small>${d.toLocaleDateString(deenLang(),{weekday:'short'})}</small><span>${m.weeklyActivity[key]?'✓':m.freezeDates.includes(key)?'❄':'·'}</span></div>`}).join('')+'</div>'+
       `<div class="v54-streak-next"><b>Sıradaki seri kilometre taşı</b><small>${nextText}</small>${next?bar(m.currentStreak/next*100):''}</div>`+
       `<div class="v54-week-card ${w.claimed?'claimed':''}"><div class="v5-row"><div><strong>Haftalık ritim</strong><small>5 farklı günde öğren</small></div><b>${Math.min(w.days,5)}/5</b></div><div class="v54-week-dots">${Array.from({length:5},(_,i)=>`<i class="${i<w.days?'on':''}"></i>`).join('')}</div><small>${w.claimed?'✓ Bu haftanın ödülü kazanıldı':'+60 XP · +20 Pırıltı'}</small></div>`+
       '<p>Bir günde tamamladığın ilk ders seriyi artırır. Aynı gün daha fazla ders seriyi tekrar artırmaz.</p><p>Seri koruması tek bir kaçırılan günü korur. Korunan gün aktif öğrenme günü sayılmaz.</p>'+
@@ -871,88 +966,3 @@
     const scores={};
     for(const[id,v]of Object.entries(safeObj(s.stageScores))){
       if(validStageIds.has(id))scores[id]=finite(v,0,0,100);
-    }
-    s.stageScores=scores;
-
-    const attempts={};
-    for(const[k,v]of Object.entries(safeObj(s.stageAttempts))){
-      if(/^\d{4}-\d{2}-\d{2}:U\d{2}-S\d{2}$/.test(k)||/^\d{4}-\d{2}-\d{2}:SMART$/.test(k)){
-        attempts[k]=finite(v,0,0,1000);
-      }
-    }
-    s.stageAttempts=attempts;
-
-    const review={};
-    for(const[id,r0]of Object.entries(safeObj(s.reviewSchedule))){
-      if(!validQuestionIds.has(id))continue;
-      const r=safeObj(r0);
-      const lastSeen=finite(r.lastSeen,0,0,Number.MAX_SAFE_INTEGER);
-      const nextReview=finite(r.nextReview,0,0,Number.MAX_SAFE_INTEGER);
-      const inferredStability=(lastSeen&&nextReview>lastSeen)?Math.max(0,Math.min(60,(nextReview-lastSeen)/DAY)):0;
-      review[id]={
-        lastSeen,
-        nextReview,
-        correctCount:finite(r.correctCount,0,0,100000),
-        wrongCount:finite(r.wrongCount,0,0,100000),
-        stability:finite(r.stability,inferredStability,0,60),
-        recent:Array.isArray(r.recent)?r.recent.slice(-10).map(x=>x?1:0):[]
-      };
-    }
-    s.reviewSchedule=review;
-
-    const lessonHistory={};
-    for(const[stage,ids]of Object.entries(safeObj(s.lessonHistory))){
-      if(validStageIds.has(stage))lessonHistory[stage]=uniqueValid(ids,validQuestionIds,20);
-    }
-    s.lessonHistory=lessonHistory;
-
-    s.history=Array.isArray(s.history)?s.history.slice(-2000).filter(h=>h&&typeof h==='object'):[];
-    s.achievements=Array.isArray(s.achievements)?[...new Set(s.achievements.filter(x=>typeof x==='string'))].slice(0,200):[];
-    s.celebratedUnits=Array.isArray(s.celebratedUnits)?[...new Set(s.celebratedUnits.filter(x=>/^U(?:0[1-9]|1[0-9]|2[0-9]|30)$/.test(x)))]:[];
-    s.celebratedSections=Array.isArray(s.celebratedSections)?[...new Set(s.celebratedSections.filter(x=>x===1||x===2||x===3))]:[];
-
-    s.settings={sound:true,animation:true,haptic:false,reducedMotion:false,...safeObj(s.settings)};
-    for(const k of ['sound','animation','haptic','reducedMotion'])s.settings[k]=!!s.settings[k];
-
-    s.profile={name:'Yolcu',frame:false,goldPath:false,...safeObj(s.profile)};
-    if(typeof s.profile.name!=='string'||!s.profile.name.trim())s.profile.name='Yolcu';
-    s.profile.name=s.profile.name.slice(0,60);
-
-    s.sectionFinal={...DEFAULT_STATE.sectionFinal,...safeObj(s.sectionFinal)};
-    s.section2Final={...DEFAULT_STATE.sectionFinal,...safeObj(s.section2Final)};
-    s.section3Final={...DEFAULT_STATE.sectionFinal,...safeObj(s.section3Final)};
-    for(const f of [s.sectionFinal,s.section2Final,s.section3Final]){
-      f.completed=!!f.completed;
-      f.bestScore=finite(f.bestScore,0,0,100);
-      f.attempts=finite(f.attempts,0,0,100000);
-      f.lastKnowledge=finite(f.lastKnowledge,0,0,100);
-      f.lastRetention=finite(f.lastRetention,0,0,100);
-      if(typeof f.rank!=='string')f.rank='';
-    }
-
-    s.streakMeta={
-      lastStudyDate:null,currentStreak:s.streak||0,longestStreak:s.streak||0,
-      streakFreeze:0,weeklyActivity:{},freezeDates:[],legacyCarry:false,
-      ...safeObj(s.streakMeta)
-    };
-    s.streakMeta.currentStreak=finite(s.streakMeta.currentStreak,s.streak,0,100000);
-    s.streakMeta.longestStreak=Math.max(s.streakMeta.currentStreak,finite(s.streakMeta.longestStreak,s.streak,0,100000));
-    s.streakMeta.streakFreeze=finite(s.streakMeta.streakFreeze,0,0,100);
-    s.streakMeta.weeklyActivity=safeObj(s.streakMeta.weeklyActivity);
-    s.streakMeta.freezeDates=Array.isArray(s.streakMeta.freezeDates)?[...new Set(s.streakMeta.freezeDates.filter(x=>typeof x==='string'))].slice(-500):[];
-
-    s.league={week:week(),xp:0,tier:0,history:[],...safeObj(s.league)};
-    s.league.xp=finite(s.league.xp,0,0,100_000_000);
-    s.league.tier=finite(s.league.tier,0,0,TIERS.length-1);
-    s.league.history=Array.isArray(s.league.history)?s.league.history.slice(-20):[];
-
-    s.retention={version:1,weeklyClaims:[],streakRewards:[],lifetimeQuestsCompleted:0,lifetimeWeeklyGoals:0,...safeObj(s.retention)};
-    s.retention.weeklyClaims=Array.isArray(s.retention.weeklyClaims)?[...new Set(s.retention.weeklyClaims.filter(x=>typeof x==='string'))].slice(-100):[];
-    s.retention.streakRewards=Array.isArray(s.retention.streakRewards)?[...new Set(s.retention.streakRewards.map(Number).filter(Number.isFinite))]:[];
-    s.retention.lifetimeQuestsCompleted=finite(s.retention.lifetimeQuestsCompleted,0,0,1_000_000);
-    s.retention.lifetimeWeeklyGoals=finite(s.retention.lifetimeWeeklyGoals,0,0,1_000_000);
-
-    s.dailyQuests=safeObj(s.dailyQuests);
-    s.onboarded=!!s.onboarded;
-    s.premium=!!s.premium;
-    // v6.3.3 persistence migration: durable spaced-repetition state.
