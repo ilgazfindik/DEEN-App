@@ -236,8 +236,8 @@
       "source_evidence_note_ar": "رُبط سبب التيمم وكيفيته بالفتوى الرسمية للتيمم."
     },
     "DEEN-U12-S01-010": {
-      "question_ar": "أكمل الفراغ: في الوضوء يُ___ الرأس.",
-      "correct_answer_ar": "مسح",
+      "question_ar": "أكمل الفراغ: في الوضوء ___ الرأس.",
+      "correct_answer_ar": "يُمسح",
       "explanation_ar": "تذكر المائدة 5:6 مسح الرأس.",
       "source_question_tr": "Boşluğu tamamla: Abdestte baş ___ edilir.",
       "source_correct_answer_tr": "mesh",
@@ -255,17 +255,17 @@
       "expert_approved": false,
       "status": "model_translated_pending_expert_review",
       "options_ar": [
-        "ترك",
-        "حلق",
-        "مسح",
-        "همل"
+        "يُترك",
+        "يُحلق",
+        "يُمسح",
+        "يُهمل"
       ],
       "source_evidence_note_ar": "رُبط تعريف الوضوء وأعضاؤه الأساسية المشتركة بالشرح الرسمي للوضوء."
     },
     "DEEN-U12-S01-011": {
       "question_ar": "أكمل الفراغ: في حكم النية في الوضوء يوجد ___ بين المذاهب.",
       "correct_answer_ar": "اختلاف",
-      "explanation_ar": "تذكر الهيئة العليا للشؤون الدينية أن النية سنة عند الحنفية، وفرض عند المذاهب الثلاثة الأخرى.",
+      "explanation_ar": "يذكر المجلس الأعلى للشؤون الدينية أن النية سنة عند الحنفية، وفرض عند المذاهب الثلاثة الأخرى.",
       "source_question_tr": "Boşluğu tamamla: Abdestte niyetin hükmünde mezhepler arasında ___ vardır.",
       "source_correct_answer_tr": "farklılık",
       "source_options_tr": [
@@ -399,7 +399,7 @@
     },
     "DEEN-U12-S02-002": {
       "question_ar": "وفقًا للمائدة 5:6، كيف تُغسل الذراعان؟",
-      "correct_answer_ar": "إلى المرفقين",
+      "correct_answer_ar": "مع المرفقين",
       "explanation_ar": "تأمر الآية بغسل الأيدي إلى المرافق.",
       "source_question_tr": "Mâide 5:6'ya göre kollar nasıl yıkanır?",
       "source_correct_answer_tr": "Dirseklerle birlikte",
@@ -418,8 +418,8 @@
       "status": "model_translated_pending_expert_review",
       "options_ar": [
         "إلى الرسغين فقط",
-        "يُمسحان إلى الكتفين فقط",
-        "إلى المرفقين",
+        "تُمسحان إلى الكتفين فقط",
+        "مع المرفقين",
         "لا تُغسلان"
       ],
       "source_evidence_note_ar": "رُبط تعريف الوضوء وأعضاؤه الأساسية المشتركة بالشرح الرسمي للوضوء."
@@ -676,7 +676,7 @@
       "status": "model_translated_pending_expert_review",
       "options_ar": [
         "إلى الرسغين فقط",
-        "يُمسحان إلى الكتفين فقط",
+        "تُمسحان إلى الكتفين فقط",
         "مع المرفقين",
         "لا تُغسلان"
       ],
@@ -833,7 +833,7 @@
         },
         {
           "left": "الوجه في الوضوء",
-          "right": "عضو يُغسل وفق آية الوضوء"
+          "right": "أول عضو يُذكر غسله في آية الوضوء"
         }
       ],
       "source_evidence_note_ar": "رُبط تعريف الوضوء وأعضاؤه الأساسية المشتركة بالشرح الرسمي للوضوء."
@@ -2169,7 +2169,7 @@
     },
     "DEEN-U12-S06-005": {
       "question_ar": "أي عبارة صحيحة عن الذراعين في الوضوء؟",
-      "correct_answer_ar": "إلى المرفقين",
+      "correct_answer_ar": "مع المرفقين",
       "explanation_ar": "تأمر الآية بغسل الذراعين إلى المرفقين.",
       "source_question_tr": "Abdestte kollar hakkında aşağıdaki ifadelerden hangisi doğrudur?",
       "source_correct_answer_tr": "Dirseklerle birlikte",
@@ -2188,8 +2188,8 @@
       "status": "model_translated_pending_expert_review",
       "options_ar": [
         "إلى الرسغين فقط",
-        "يُمسحان إلى الكتفين فقط",
-        "إلى المرفقين",
+        "تُمسحان إلى الكتفين فقط",
+        "مع المرفقين",
         "لا تُغسلان"
       ],
       "source_evidence_note_ar": "رُبط تعريف الوضوء وأعضاؤه الأساسية المشتركة بالشرح الرسمي للوضوء."
@@ -2533,7 +2533,7 @@
     },
     "DEEN-U12-S07-005": {
       "question_ar": "يقول طالب: «لا يلزم غسل الذراعين إلى المرفقين في الوضوء». ما العبارة التي تصحح ذلك على أفضل وجه؟",
-      "correct_answer_ar": "إلى المرفقين",
+      "correct_answer_ar": "مع المرفقين",
       "explanation_ar": "تأمر الآية بغسل الذراعين إلى المرفقين.",
       "source_question_tr": "Bir öğrenci “Abdestte kolların dirseklere kadar yıkanması gerekmez.” diyor. Bu düşünceyi hangi ifade en doğru biçimde düzeltir?",
       "source_correct_answer_tr": "Dirseklerle birlikte",
@@ -2552,8 +2552,8 @@
       "status": "model_translated_pending_expert_review",
       "options_ar": [
         "إلى الرسغين فقط",
-        "يُمسحان إلى الكتفين فقط",
-        "إلى المرفقين",
+        "تُمسحان إلى الكتفين فقط",
+        "مع المرفقين",
         "لا تُغسلان"
       ],
       "source_evidence_note_ar": "رُبط تعريف الوضوء وأعضاؤه الأساسية المشتركة بالشرح الرسمي للوضوء."
@@ -2701,7 +2701,7 @@
     "DEEN-U12-S07-012": {
       "question_ar": "صِل المفاهيم بتعريفاتها: الوجه في الوضوء، القدمان في الوضوء، مادة التيمم، والخلاف المذهبي في الترتيب.",
       "correct_answer_ar": null,
-      "explanation_ar": "يعلّم هذا التطبيق القدر المشترك ولا يختزل الفروق المذهبية المعتبرة الواردة في المصادر الموثوقة إلى ثنائية واحدة من صحيح وخطأ.",
+      "explanation_ar": "تربط هذه المطابقة مفاهيم الوجه في الوضوء والقدمين في الوضوء ومادة التيمم والخلاف المذهبي في الترتيب بمعانيها الأساسية.",
       "source_question_tr": "Şu kavramları doğru açıklamalarıyla eşleştir: Abdestte yüz, Abdestte ayaklar, Teyemmüm malzemesi ve Mezhep farkı: tertip.",
       "source_correct_answer_tr": null,
       "source_options_tr": null,
@@ -2732,7 +2732,7 @@
       "pairs_ar": [
         {
           "left": "الوجه في الوضوء",
-          "right": "عضو يُغسل وفق آية الوضوء"
+          "right": "أول عضو يُذكر غسله في آية الوضوء"
         },
         {
           "left": "القدمان في الوضوء",

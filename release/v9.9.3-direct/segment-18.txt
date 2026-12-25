@@ -1,3 +1,11 @@
+    profile:(id,no)=>{const d=defById(id);return d?clone(profile(d,no)):null},
+    roadmap:id=>{const d=defById(id);return d?clone(roadmap(d)):[]},
+    choose:(id,no,seen=[])=>{const d=defById(id);if(!d)return[];const um=unitMeta(d.unit),before=[...um.firstPassSeenIds];if(Array.isArray(seen)&&seen.length)um.firstPassSeenIds=[...new Set(seen)];const out=compose(d,no,{persist:false,ignoreAssignment:true});um.firstPassSeenIds=before;return out},
+    exposure:u=>clone(exposure(u)),
+    uniqueCap:id=>{const d=defById(id);return d?uniqueCap(d):0},
+    lessonNewQuota:(id,no)=>{const d=defById(id);return d?lessonNewQuota(d,no):0},
+    pool:id=>{const d=defById(id);return d?safeStageQuestions(d).map(q=>q.id):[]},
+    unitPool:u=>safeUnitQuestions(u).map(q=>q.id),
     ensure:()=>ensureState(),
     rebuild:()=>rebuildExposureFromAssignments(),
     leakageCheck:(id,ids,seen=[])=>{const d=defById(id);const qs=(ids||[]).map(x=>QMAP?.get?.(x)||QUESTIONS.find(q=>q.id===x)).filter(Boolean);return d?leakageCheck(d,qs,seen):[]}
@@ -476,13 +484,3 @@
     const total=lessonTarget+1,done=lessons+(reviewDone?1:0);
     return{date,lessonTarget,lessons,progressionUnique:prog.length,reviewDone,reviewSessions:reviews.length,due,reviewAvailable:reviewPlanCount()>0,nextLearning:next,warmupFirst:r.warmupFirst,complete,total,done,claimed:r.claimed,reward:{xp:r.xpReward,sparkles:r.sparklesReward}};
   }
-  function steps(st=status()){
-    const a=[];for(let i=1;i<=st.lessonTarget;i++)a.push({key:'lesson'+i,type:'lesson',label:'Ders '+i,small:'Yeni ilerleme',done:st.lessons>=i});
-    const review={key:'review',type:'review',label:'Hatırla',small:'5 soru',done:st.reviewDone};
-    const ordered=st.warmupFirst?[review,...a]:[...a,review];let currentSet=false;
-    for(const x of ordered){x.current=!x.done&&!currentSet;if(x.current)currentSet=true}
-    return ordered;
-  }
-  function nextAction(st=status()){
-    const ss=steps(st),cur=ss.find(x=>x.current);
-    if(!cur)return{kind:'done',label:'ÖĞRENME YOLUNA DÖN',action:'DEEN_SHOW_PATH()',title:'Bugünün yolculuğu tamamlandı.',detail:'Bugün için zorunlu bir adım kalmadı. Daha fazlası tamamen isteğe bağlı.'};

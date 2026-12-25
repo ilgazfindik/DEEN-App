@@ -4,6 +4,7 @@
    for free, which raises the good name of the shop. State: marketMeta.city.biz = {a, rep, gift, day, used, first, s:{id:{l,n}}}. */
 (()=>{
  'use strict';
+ const mix=a=>{const b=a.slice();for(let i=b.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[b[i],b[j]]=[b[j],b[i]]}return b};
  if(window.DEEN_CITY_BIZ)return;
  const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
  // [building, price to open, pay for one customer, quarter]
@@ -76,7 +77,7 @@
     const give=()=>{halt();const d=w-want;if(d<-.18){o.oops(L().under);return}if(d<=.18)o.served(1.300,L().exact);else o.served(d>1?.3:.6,L().over)};
     return{want,fill:x=>{w=x;draw()},click(e){if(e.target.closest('[data-v]'))give()},pointerdown(e){if(e.target.closest('[data-p]')){e.preventDefault();go()}},pointerup:halt,pointercancel:halt,pointerleave:halt,keydown(e){if(e.target.closest('[data-p]')&&(e.key===' '||e.key==='Enter')){e.preventDefault();go()}},keyup:halt}},
    // The herbalist: remember the recipe; looking again costs a part of the tip.
-   aktar(o){const kinds=[0,1,2,3,4,5].sort(()=>Math.random()-.5).slice(0,o.n<2?2:3),need={},got={};kinds.forEach(k=>{need[k]=1+(Math.random()*(o.n<3?2:3)|0);got[k]=0});let see=true,peeks=0,timer=0;const name=L().mix[C.hash(kinds.join()+o.n)%6],order=[0,1,2,3,4,5];
+   aktar(o){const kinds=mix([0,1,2,3,4,5]).slice(0,o.n<2?2:3),need={},got={};kinds.forEach(k=>{need[k]=1+(Math.random()*(o.n<3?2:3)|0);got[k]=0});let see=true,peeks=0,timer=0;const name=L().mix[C.hash(kinds.join()+o.n)%6],order=[0,1,2,3,4,5];
     const paint=()=>{o.b.innerHTML=o.shell(L().aktar,'<div class="cty-cust"><div class="cty-face">'+story.face(o.face)+'</div><div class="cty-bub bz-rc"><b>'+esc(name)+'</b><div>'+kinds.map(k=>'<span class="'+(got[k]>=need[k]?'ok':'')+'">'+(see?pic(k)+'<i>×'+need[k]+'</i>':got[k]?pic(k)+'<i>'+got[k]+'</i>':'<i>?</i>')+'</span>').join('')+'</div></div></div><div class="bz-jars">'+order.map(k=>'<button type="button" data-j="'+k+'"'+(see?' disabled':'')+'>'+jar(k)+'<small>'+esc(L().jars[k])+'</small></button>').join('')+'</div><button type="button" class="cty-ed-b bz-look" data-k="1"'+(see?' disabled':'')+'>'+esc(L().look)+'</button>')};
     const show=ms=>{see=true;paint();clearTimeout(timer);timer=setTimeout(()=>{if(story.room()!==o.b)return;see=false;paint()},ms)};o.hold(()=>clearTimeout(timer));show(1500+kinds.length*700);
     return{need:()=>kinds.flatMap(k=>Array(need[k]-got[k]).fill(k)),seen:()=>!see,click(e){if(see)return;if(e.target.closest('[data-k]')){peeks++;C.hap('tap');show(1700);return}const j=e.target.closest('[data-j]');if(!j)return;const k=+j.dataset.j;if(!(k in need)||got[k]>=need[k]){if(kinds.some(x=>got[x]<need[x]))o.oops(L().wrong);return}got[k]++;C.hap('tap');C.snd('pop');paint();if(kinds.every(x=>got[x]>=need[x]))o.served(peeks?Math.max(.3,1-peeks*.35):1.100)}}}

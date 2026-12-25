@@ -1,3 +1,13 @@
+  function steps(st=status()){
+    const a=[];for(let i=1;i<=st.lessonTarget;i++)a.push({key:'lesson'+i,type:'lesson',label:'Ders '+i,small:'Yeni ilerleme',done:st.lessons>=i});
+    const review={key:'review',type:'review',label:'Hatırla',small:'5 soru',done:st.reviewDone};
+    const ordered=st.warmupFirst?[review,...a]:[...a,review];let currentSet=false;
+    for(const x of ordered){x.current=!x.done&&!currentSet;if(x.current)currentSet=true}
+    return ordered;
+  }
+  function nextAction(st=status()){
+    const ss=steps(st),cur=ss.find(x=>x.current);
+    if(!cur)return{kind:'done',label:'ÖĞRENME YOLUNA DÖN',action:'DEEN_SHOW_PATH()',title:'Bugünün yolculuğu tamamlandı.',detail:'Bugün için zorunlu bir adım kalmadı. Daha fazlası tamamen isteğe bağlı.'};
     if(cur.type==='review'){
       if(st.reviewAvailable)return{kind:'review',label:st.warmupFirst&&!st.lessons?'5 SORULUK ISINMA':'5 SORULUK HATIRLAMA',action:"startSmartReview('quick')",title:st.warmupFirst&&!st.lessons?'Önce hafızanı ısıt.':'Şimdi bilgiyi sabitle.',detail:st.due?`${st.due} tekrar vadesi geldi; kısa plan en önemlileri seçer.`:'5 soruluk adaptif tekrar, bugünkü öğrenmeyi hafızada tutmaya yardım eder.'};
       if(st.nextLearning)return{kind:'lesson',label:'DERSLE DEVAM ET',action:st.nextLearning.action,title:'Tekrar planı dersinden sonra oluşacak.',detail:st.nextLearning.title+' · '+st.nextLearning.detail};
@@ -263,5 +273,3 @@
     return{icon:'✓',title:'Haftalık ritim tamamlandı',copy:'Yeni haftada sayaç yeniden başlar; dini içerik erişimi bu ödül sistemine bağlı değildir.',action:null};
   }
   function meta(kind,c){
-    if(kind==='daily')return{tier:'KÜÇÜK SANDIK',title:c.claimed?'Günlük sandık açıldı':c.ready?'Günlük sandığın hazır':'Günlük sandık',sub:c.claimed?'Bugünün görev ödülü daha önce toplandı.':c.ready?'3 görev mührü ve Bugünkü Yolculuk tamamlandı.':'3 görev mührü + tamamlanmış Bugünkü Yolculuk gerekir.',medium:false,progress:`${Math.min(Number(c.seals)||0,3)}/3 mühür`,pct:Math.min(100,(Number(c.seals)||0)/3*100)};
-    return{tier:'ORTA SANDIK',title:c.claimed?'Haftalık sandık açıldı':c.ready?'Haftalık ritim ödülü hazır':'Haftalık ritim sandığı',sub:c.claimed?'Bu haftanın ödülü daha önce toplandı.':c.ready?'5 farklı günde Daily Journey tamamlandı.':'5 farklı günde Bugünkü Yolculuk tamamla.',medium:true,progress:`${Math.min(Number(c.days)||0,5)}/5 gün`,pct:Math.min(100,(Number(c.days)||0)/5*100)};

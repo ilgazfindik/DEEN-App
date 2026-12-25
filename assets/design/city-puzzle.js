@@ -4,6 +4,7 @@
    day, d:{w,c,r}, all, seen:[riddles], q: riddle being looked for}. */
 (()=>{
  'use strict';
+ const mix=a=>{const b=a.slice();for(let i=b.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[b[i],b[j]]=[b[j],b[i]]}return b};
  if(window.DEEN_CITY_PUZZLE)return;
  const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
  // ---- Words: unit, then word and meaning in tr, en, de, fr, ar ----
@@ -85,7 +86,7 @@
 
   // ---- Word search ----
   function words(){const lv=at('w'),lang=C.lang(),i=1+li()*2,u=Math.max(2,C.unitsNow()+1),clean=w=>w.normalize('NFC').replace(/Â/g,'A').replace(/Û/g,'U').replace(/È/g,'E').replace(/É/g,'E').replace(/[أإآ]/g,'ا').replace(/ة/g,'ه'),n=lv<4?6:lv<10?7:8,cnt=Math.min(6,3+Math.floor(lv/4));
-   const pool=WORDS.filter(w=>w[0]<=u).map(w=>({w:[...clean(w[i])],s:w[i],m:w[i+1]})).filter((w,k,a)=>w.w.length<=n&&w.w.length>2&&a.findIndex(z=>z.s===w.s)===k).sort(()=>Math.random()-.5),dirs=lv<6?[[1,0],[0,1]]:[[1,0],[0,1],[1,1]];let g,use;
+   const pool=mix(WORDS.filter(w=>w[0]<=u).map(w=>({w:[...clean(w[i])],s:w[i],m:w[i+1]})).filter((w,k,a)=>w.w.length<=n&&w.w.length>2&&a.findIndex(z=>z.s===w.s)===k)),dirs=lv<6?[[1,0],[0,1]]:[[1,0],[0,1],[1,1]];let g,use;
    for(let t=0;t<60;t++){g=Array(n*n).fill('');use=[];for(const w of pool){if(use.length>=cnt)break;for(let k=0;k<50;k++){const[dx,dy]=dirs[Math.random()*dirs.length|0],x=Math.random()*(n-dx*(w.w.length-1))|0,y=Math.random()*(n-dy*(w.w.length-1))|0,cs=w.w.map((_,j)=>(y+dy*j)*n+x+dx*j);if(cs.some(c=>c<0||c>=n*n)||cs.some((c,j)=>g[c]&&g[c]!==w.w[j]))continue;cs.forEach((c,j)=>g[c]=w.w[j]);use.push({...w,cs});break}}if(use.length>=Math.min(cnt,pool.length))break}
    const abc=[...ABC[lang]];g=g.map(c=>c||abc[Math.random()*abc.length|0]);const got=new Set();let a=-1,z=-1,end=false;const b=story.box('cty-room cty-puz pz-w');
    frame(b,L().w,L().wI,'<div class="pz-grid" style="--n:'+n+'" dir="'+(lang==='ar'?'rtl':'ltr')+'" lang="'+lang+'">'+g.map((c,k)=>'<button type="button" data-i="'+k+'">'+esc(c)+'</button>').join('')+'</div><div class="pz-list">'+use.map((w,k)=>'<span data-w="'+k+'">'+esc(w.s)+'</span>').join('')+'</div><p class="pz-mean" aria-live="polite"></p>');const B=[...b.querySelectorAll('[data-i]')];

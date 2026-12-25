@@ -1,3 +1,11 @@
+  combo:[[659.25,0,.115],[880,.052,.14],[1046.5,.115,.115]],
+  combo3:[[659.25,0,.11],[880,.052,.135],[1046.5,.115,.11]],
+  combo5:[[698.46,0,.11],[932.33,.05,.14],[1108.73,.11,.13]],
+  combo7:[[783.99,0,.105],[987.77,.048,.135],[1174.66,.105,.14],[1318.51,.185,.115]],
+  wrong:[[246.94,0,.10],[196,.052,.12]],review:[[293.66,0,.15],[261.63,.105,.16]],click:[[420,0,.035]],
+  complete:[[392,0,.18],[523.25,.10,.18],[659.25,.22,.22]],
+  perfect:[[523.25,0,.17],[659.25,.10,.17],[783.99,.20,.20],[1046.5,.31,.24]],
+  unlock:[[440,0,.13],[587.33,.075,.14],[783.99,.15,.20]],
   unit:[[392,0,.36],[493.88,.10,.35],[587.33,.20,.36],[783.99,.40,.42]],
   section:[[392,0,.38],[523.25,.13,.36],[659.25,.26,.36],[783.99,.43,.44],[1046.5,.62,.40]],
   gold:[[440,0,.34],[554.37,.11,.35],[659.25,.24,.38],[880,.40,.44],[1108.73,.61,.43]],
@@ -540,15 +548,3 @@ window.DEEN_GAMEPLAY_FEEL_VERSION='5.2.0';
       }
 
       return weightedChoice(candidates,q=>Math.max(.01,weight(q))*this.fit(q,slot,ctx));
-    },
-    compose(stageId){
-      const target=stageId.endsWith('S07')?10:7;
-      const pool=poolFor(stageId).filter(q=>!audioBlocked(q)&&!deenRetired(q));
-      if(pool.length<target)return [];
-      const profile=this.profileFor(stageId);
-      const slots=this.slotProfiles(target,profile);
-      const ctx={
-        out:[],used:new Set(),recent:new Set(this.recent(stageId)),
-        typeCounts:{},conceptCounts:{},variantCounts:{},profile,reviewMode:false
-      };
-      const desiredDiversity=Math.min(target===10?5:3,new Set(pool.map(q=>q.activity_type)).size);

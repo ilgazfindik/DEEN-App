@@ -1,3 +1,15 @@
+        } else if(state.completed.includes(stageId)) {
+          small.textContent = `${total}/${total} ders tamamlandı`;
+        } else if(meta.completedLessons>0) {
+          small.textContent = `${meta.completedLessons}/${total} ders tamamlandı`;
+        } else {
+          small.textContent = `${total} ders · aşama akışı`;
+        }
+      }
+      const old = card.querySelector('.lesson-chip'); if(old) old.remove();
+      if(total>1){
+        const chip = document.createElement('div');
+        chip.className = 'lesson-chip' + (state.completed.includes(stageId) ? ' complete' : '');
         let dots='';
         const current = Math.min(total, meta.completedLessons + 1);
         for(let i=1;i<=total;i++) dots += `<i class="${i<=meta.completedLessons?'done':(i===current && !state.completed.includes(stageId)?'current':'')}"></i>`;
@@ -585,11 +597,3 @@
       const total=active.questions?.length||0;
       const pct=total?Math.round(active.correct/total*100):0;
       if(pct>=80){
-        const btn=document.getElementById('resultContinueBtn');
-        if(btn) btn.textContent='BÜYÜK ÖDÜLÜ TOPLA';
-        const extra=document.getElementById('v5ResultExtra');
-        if(extra && !document.getElementById('v623ResultBanner')){
-          const banner=document.createElement('div');
-          banner.id='v623ResultBanner'; banner.className='v623-result-banner';
-          banner.innerHTML=`<b>Final kapısı açıldı</b><small>Bu kısım başarıyla tamamlandı. Devam ettiğinde güçlü bir sandık açılış seremonisi göreceksin.</small>`;
-          extra.append(banner);

@@ -107,7 +107,7 @@
  const KERVAN='<svg viewBox="-22 -46 44 50" aria-hidden="true"><path d="M-19 4q-2-20 8-24h22q10 4 8 24z" fill="#a8562c"/><path d="M-9-20q9 8 18 0v24h-18z" fill="#f2dcae"/><ellipse cy="-28" rx="10" ry="11" fill="#c98f63"/><path d="M-9-24q2 12 9 12t9-12q-5 5-9 4-4 1-9-4z" fill="#4a3324"/><path d="M-12-31q0-14 12-14t12 14q-12-6-24 0z" fill="#e9c46a"/><path d="M-12-32q12-6 24 0" stroke="#a8562c" stroke-width="2.500" fill="none"/><circle cx="-3.700" cy="-28" r="1.300" fill="#2a1c12"/><circle cx="3.700" cy="-28" r="1.300" fill="#2a1c12"/></svg>';
 
  // ---- Attached to the city: C holds its tools ----
- function attach(C){
+ function attach(C){let found=false;
   const L=()=>T[C.lang()],S=()=>{const m=C.meta();if(!m.story||typeof m.story!=='object')m.story={c:-1,s:0,got:[],stars:[]};const s=m.story;if(!Array.isArray(s.got))s.got=[];if(!Array.isArray(s.stars))s.stars=[];return s};
   const chap=()=>PLAN[S().c],step=()=>chap()?.steps[S().s],tx=()=>L().c[S().c]?.s[S().s]||[],name=()=>String(C.app()?.profile?.name||'').trim().split(/\s+/)[0]||'';
   const built=i=>S().c>i||(S().c===i&&S().s>PLAN[i].steps.findIndex(x=>x.k==='stack')),site=i=>S().c===i&&!built(i)&&S().s>=2;
@@ -219,7 +219,6 @@
    tap(mx,my){if(room)return true;const p=step();if(!p||shut2())return false;for(const o of this.items()){const[x,y]=C.P(...o.at);if(Math.hypot(mx-x,my-y+(o.pic?6:22))<Math.max(o.pic?20:27,24/C.cam().s)){C.hap('select');if(p.k==='find')reach(o.at,()=>pick(o));else reach(o.at,act);return true}}return false},
    tick(){if(pend&&(!C.hero()?.path.length||performance.now()>pend.t)){const f=pend.f;pend=null;f()}}};
   function advanceQuiet(){const s=S();s.s++;s.got=[];C.save();C.layout()}
-  let found=false;
   function pick(o){const s=S(),p=step();if(p?.k!=='find'||s.got.includes(o.i))return;s.got.push(o.i);C.snd('pop');C.hap('success');C.save();if(o.who)C.speak(o.at,person(o.who)+': '+L().yes);if(s.got.length>=p.spots.length){found=true;setTimeout(()=>{found=false;if(C.el()&&step()===p)advance()},o.who?1500:500)}else C.panel()}
  }
  window.DEEN_CITY_STORY=Object.freeze({version:'city-story-1',plan:PLAN,book1:BOOK1,letters:WORDS,words:T,attach});

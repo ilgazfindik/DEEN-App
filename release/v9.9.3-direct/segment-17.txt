@@ -1,3 +1,8 @@
+      {key:'error',title:'Hatayı Yakala',goal:'Yanlış genellemeyi veya hatalı uygulamayı fark et.',types:['error_spotting','scenario','true_false','multiple_choice'],cog:['application','recall'],dif:['medium','hard'],target:5,accent:'#e0b96f'},
+      {key:'mixed_apply',title:'Karma Uygulama',goal:'Farklı durumlarda bilgiyi bağımsız kullan.',types:['scenario','error_spotting','multiple_choice','fill_blank','matching'],cog:['application','recall'],dif:['medium','hard'],target:5,accent:'#e2c47d'}
+    ],
+    recall3:[
+      {key:'active_recall',title:'Aktif Hatırlama',goal:'Cevabı görmeden bilgiyi zihninden geri çağır.',types:['progressive_recall','fill_blank','missing_item','true_false'],cog:['recall'],dif:['medium','easy'],target:6,accent:'#6bcfda'},
       {key:'weak_spots',title:'Zayıf Noktalar',goal:'Yanlış yaptığın ve karıştırdığın kavramları güçlendir.',types:['error_spotting','scenario','multiple_choice','fill_blank','matching'],cog:['recall','application'],dif:['medium','hard'],target:6,accent:'#d8ad71',adaptive:true},
       {key:'mastery_rehearsal',title:'Ustalık Provası',goal:'Challenge öncesi karma ve daha zor bir prova yap.',types:['scenario','error_spotting','progressive_recall','multiple_choice','matching','fill_blank'],cog:['recall','application'],dif:['medium','hard'],target:6,accent:'#e5cf87',adaptive:true}
     ],
@@ -555,11 +560,3 @@
   function leakageCheck(d,qs,knownSeen=[]){const max=stageMax(d),known=new Set(knownSeen);return qs.filter(q=>q.stage_id.slice(0,3)!==d.unit||(d.kind!=='challenge'&&stageNo(q.stage_id)>max&&!known.has(q.id))).map(q=>q.id)}
   window.DEEN_PEDAGOGY={
     version:'6.3.3',target:UNIT_FIRST_PASS_TARGET,
-    profile:(id,no)=>{const d=defById(id);return d?clone(profile(d,no)):null},
-    roadmap:id=>{const d=defById(id);return d?clone(roadmap(d)):[]},
-    choose:(id,no,seen=[])=>{const d=defById(id);if(!d)return[];const um=unitMeta(d.unit),before=[...um.firstPassSeenIds];if(Array.isArray(seen)&&seen.length)um.firstPassSeenIds=[...new Set(seen)];const out=compose(d,no,{persist:false,ignoreAssignment:true});um.firstPassSeenIds=before;return out},
-    exposure:u=>clone(exposure(u)),
-    uniqueCap:id=>{const d=defById(id);return d?uniqueCap(d):0},
-    lessonNewQuota:(id,no)=>{const d=defById(id);return d?lessonNewQuota(d,no):0},
-    pool:id=>{const d=defById(id);return d?safeStageQuestions(d).map(q=>q.id):[]},
-    unitPool:u=>safeUnitQuestions(u).map(q=>q.id),

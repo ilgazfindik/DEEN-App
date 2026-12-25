@@ -232,14 +232,14 @@ def apply_fixes(qs, tr):
         fix = FIXES.get(q['id'])
         if not fix:
             continue
-        q.update(fix['tr'])
+        q.update(fix.get('tr', {}))
         if q['options_tr']:
             assert q['correct_answer'] in q['options_tr'] and len(set(q['options_tr'])) == len(q['options_tr']), q['id']
         for lang in LANGS:
             entry = tr[lang].get(q['id'])
             if entry is None:
                 continue
-            new = fix[lang]
+            new = fix.get(lang, {})
             if lang == 'ar':
                 for k in ('question', 'correct_answer', 'options', 'pairs'):
                     entry['source_%s_tr' % k] = q[k + '_tr' if k in ('question', 'options') else k]

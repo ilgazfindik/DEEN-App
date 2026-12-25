@@ -13,7 +13,9 @@ const server=http.createServer((req,res)=>{let p=path.join(root,decodeURICompone
   const ctx=await browser.newContext({viewport:{width:393,height:852},serviceWorkers:'block'});
   await ctx.addInitScript(l=>{localStorage.setItem('deen_app_language_v1',l);localStorage.setItem('deen_v4_1_state',JSON.stringify({onboarded:true,energy:30,xp:420,streak:3,learningProfile:'adult',profile:{name:'QA',companion:'owl'},settings:{language:l,onboardingLanguageConfirmed:true},completed:[],mistakes:[]}))},lang);
   const page=await ctx.newPage();await page.goto(url);await page.waitForSelector('.navbtn',{timeout:60000});await page.waitForTimeout(3500);
-  await page.locator('.v680-main').first().click();await page.waitForSelector('#answerArea .option',{timeout:30000});await page.waitForTimeout(1800);
+  await page.locator('.v680-main').first().click();await page.waitForSelector('#answerArea .option',{timeout:30000});
+  // The first lesson opens with a card question, which has no character row: the check needs a multiple-choice one.
+  await page.evaluate(()=>{session.questions[session.index]=QUESTIONS.find(q=>q.activity_type==='multiple_choice'&&!deenRetired(q));renderQuestion()});await page.waitForSelector('.deen-character-question-avatar img',{timeout:15000});await page.waitForTimeout(1800);
   const snap=()=>page.evaluate(()=>{const R=s=>{const e=document.querySelector(s);if(!e)return null;const b=e.getBoundingClientRect();return [Math.round(b.top),Math.round(b.left),Math.round(b.width),Math.round(b.height)]};
    return {row:R('.deen-character-question-row'),avatar:R('.deen-character-question-avatar'),area:R('#answerArea'),opts:[...document.querySelectorAll('#answerArea .option')].map(o=>{const b=o.getBoundingClientRect();return [Math.round(b.top),Math.round(b.left),Math.round(b.width),Math.round(b.height)]}),
     fitted:document.getElementById('lesson').classList.contains('v9913-fitted'),scaled:getComputedStyle(document.querySelector('#lesson .question-frame')).transform!=='none',img:!!document.querySelector('.deen-character-question-avatar img')}});

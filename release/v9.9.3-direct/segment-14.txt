@@ -1,3 +1,20 @@
+    for(const[id,v]of Object.entries(safeObj(s.stageScores))){
+      if(validStageIds.has(id))scores[id]=finite(v,0,0,100);
+    }
+    s.stageScores=scores;
+
+    const attempts={};
+    for(const[k,v]of Object.entries(safeObj(s.stageAttempts))){
+      if(/^\d{4}-\d{2}-\d{2}:U\d{2}-S\d{2}$/.test(k)||/^\d{4}-\d{2}-\d{2}:SMART$/.test(k)){
+        attempts[k]=finite(v,0,0,1000);
+      }
+    }
+    s.stageAttempts=attempts;
+
+    const review={};
+    for(const[id,r0]of Object.entries(safeObj(s.reviewSchedule))){
+      if(!validQuestionIds.has(id))continue;
+      const r=safeObj(r0);
       const lastSeen=finite(r.lastSeen,0,0,Number.MAX_SAFE_INTEGER);
       const nextReview=finite(r.nextReview,0,0,Number.MAX_SAFE_INTEGER);
       const inferredStability=(lastSeen&&nextReview>lastSeen)?Math.max(0,Math.min(60,(nextReview-lastSeen)/DAY)):0;
@@ -605,15 +622,3 @@
         small.classList.add('lesson-meta-override');
         if(total===1){
           small.textContent = `Challenge · ${lessonTargetFor(stageId)} soru`;
-        } else if(state.completed.includes(stageId)) {
-          small.textContent = `${total}/${total} ders tamamlandı`;
-        } else if(meta.completedLessons>0) {
-          small.textContent = `${meta.completedLessons}/${total} ders tamamlandı`;
-        } else {
-          small.textContent = `${total} ders · aşama akışı`;
-        }
-      }
-      const old = card.querySelector('.lesson-chip'); if(old) old.remove();
-      if(total>1){
-        const chip = document.createElement('div');
-        chip.className = 'lesson-chip' + (state.completed.includes(stageId) ? ' complete' : '');

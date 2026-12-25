@@ -1,3 +1,4 @@
+function reviewPool(mode='smart',unit=null){let p=QUESTIONS.concat((window.DEEN_APP_LOCALE?.get?.()||'tr')==='tr'?(window.DEEN_EXTRA_QUESTIONS||[]):[]).filter(q=>!audioBlocked(q)&&!deenRetired(q)&&(state.completed.includes(q.stage_id)||state.reviewSchedule[q.id]||q.stage_id==='U01-S01')&&(!unit||q.stage_id.startsWith(unit)));if(mode==='mistakes')p=p.filter(q=>state.mistakes.includes(q.id));if(mode==='due')p=p.filter(q=>state.reviewSchedule[q.id]?.nextReview<=Date.now());if(mode==='weak')p=p.filter(q=>masteryFor(q.stage_id.slice(0,3))<70);return p}
 startSmartReview=function(mode='smart',unit=null){if(typeof mode!=='string')mode='smart';let p=reviewPool(mode,unit);if(!p.length){sheet('Tekrar listen hazır değil','<p>Bu listede henüz soru yok. Yeni bir ders tamamladığında tekrar planın oluşur.</p>'+primary('Öğrenmeye dön',"closeSheet();navigate('learnScreen')"));return}refillEnergy();const cost=mode==='quick'?0:3;if(!state.premium&&state.energy<cost){showEnergy();return}if(!state.premium)state.energy-=cost;const recent=new Set(state.lastReviewIds||[]),fresh=p.filter(q=>!recent.has(q.id));if(fresh.length>=Math.min(7,p.length))p=fresh;const qs=[];while(p.length&&qs.length<(mode==='quick'?5:7)){const q=weightedChoice(p,weight);qs.push(q);p=p.filter(x=>x.id!==q.id)}state.lastReviewIds=qs.map(q=>q.id);session={stage:{id:'SMART',title:mode==='quick'?'Hızlı Tekrar':'Akıllı Tekrar',xp:45,energy:cost},questions:qs,index:0,correct:0,combo:0,bestCombo:0,review:true,startedAt:Date.now(),v5responses:[]};openQuiz();saveState();updateUI()};
 renderAudioPanel=function(q,area){const p=document.createElement('div');p.className='audio-panel';const asset=window.DEEN_AUDIO_ASSETS[q.asset_requirement];if(asset?.verified&&asset.src){const a=document.createElement('audio');a.controls=true;a.src=asset.src;p.append(a)}else p.innerHTML='<div><strong>Ses kaydı kullanılamıyor</strong><p>Doğrulanmış ses kaydı henüz bağlı değil.</p><small>Bu dinleme sorusu puanlanmaz. Yapay telaffuz kullanılmaz.</small></div>';area.append(p)};
 function renderSequence(q,area){renderSequenceBase(q,area);const btn=area.querySelector(':scope > .btn'),sync=()=>{if(!$('feedback').classList.contains('show')){const ready=area.querySelectorAll('.placed').length===q.correct_order.length;btn.disabled=!ready;btn.textContent=ready?'Kontrol Et':'Sırayı tamamla'}};area.addEventListener('click',sync);sync()};
@@ -173,11 +174,3 @@ const DEENSound=(()=>{
  const groups=new Set(),voices=new Set(),stats={contexts:0,played:0,oscillators:0,maxVoices:0};
  const motifs={
   correct:[[587.33,0,.12],[783.99,.075,.145]],correct2:[[622.25,0,.12],[830.61,.07,.15]],correct3:[[659.25,0,.11],[880,.065,.15]],
-  combo:[[659.25,0,.115],[880,.052,.14],[1046.5,.115,.115]],
-  combo3:[[659.25,0,.11],[880,.052,.135],[1046.5,.115,.11]],
-  combo5:[[698.46,0,.11],[932.33,.05,.14],[1108.73,.11,.13]],
-  combo7:[[783.99,0,.105],[987.77,.048,.135],[1174.66,.105,.14],[1318.51,.185,.115]],
-  wrong:[[246.94,0,.10],[196,.052,.12]],review:[[293.66,0,.15],[261.63,.105,.16]],click:[[420,0,.035]],
-  complete:[[392,0,.18],[523.25,.10,.18],[659.25,.22,.22]],
-  perfect:[[523.25,0,.17],[659.25,.10,.17],[783.99,.20,.20],[1046.5,.31,.24]],
-  unlock:[[440,0,.13],[587.33,.075,.14],[783.99,.15,.20]],

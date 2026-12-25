@@ -101,15 +101,15 @@
       },
       "display": {
         "question_tr": "Basic concept: What concession applies when water is unavailable or cannot be used?",
-        "explanation_tr": "The Quran permits dry ablution with clean earth when water is unavailable.",
+        "explanation_tr": "The Quran permits tayammum (dry ablution) with clean earth when water is unavailable.",
         "activity_type": "multiple_choice",
         "options_tr": [
           "Zakat",
           "Hajj",
-          "Dry ablution",
+          "Tayammum",
           "The call to prayer"
         ],
-        "correct_answer": "Dry ablution",
+        "correct_answer": "Tayammum",
         "pairs": null,
         "items": null,
         "correct_order": null,
@@ -138,15 +138,15 @@
       },
       "display": {
         "question_tr": "Basic concept: What option arises when water cannot be used?",
-        "explanation_tr": "Diyanet's explanation of dry ablution also covers permission to perform it when water cannot be used.",
+        "explanation_tr": "Diyanet's explanation of tayammum (dry ablution) also covers permission to perform it when water cannot be used.",
         "activity_type": "multiple_choice",
         "options_tr": [
           "Abandoning prayer entirely",
           "Performing another act of worship at random",
-          "Permission to perform dry ablution",
+          "Permission to perform tayammum",
           "Completing ablution through intention alone"
         ],
-        "correct_answer": "Permission to perform dry ablution",
+        "correct_answer": "Permission to perform tayammum",
         "pairs": null,
         "items": null,
         "correct_order": null,
@@ -280,7 +280,7 @@
       },
       "display": {
         "question_tr": "True or false? There is no provision to ease ritual purification when water is unavailable.",
-        "explanation_tr": "The Quran permits dry ablution with clean earth when water is unavailable.",
+        "explanation_tr": "The Quran permits tayammum (dry ablution) with clean earth when water is unavailable.",
         "activity_type": "true_false",
         "options_tr": [
           "True",
@@ -312,8 +312,8 @@
         "correct_order": null
       },
       "display": {
-        "question_tr": "True or false? When water is unavailable or cannot be used, dry ablution is permitted under its prescribed conditions.",
-        "explanation_tr": "Diyanet's explanation of dry ablution also covers permission to perform it when water cannot be used.",
+        "question_tr": "True or false? When water is unavailable or cannot be used, tayammum is permitted under its prescribed conditions.",
+        "explanation_tr": "Diyanet's explanation of tayammum (dry ablution) also covers permission to perform it when water cannot be used.",
         "activity_type": "true_false",
         "options_tr": [
           "True",
@@ -459,15 +459,15 @@
       },
       "display": {
         "question_tr": "Choose the missing concept: When water cannot be used, ___ may be performed for ritual purification.",
-        "explanation_tr": "The Quran permits dry ablution with clean earth when water is unavailable.",
+        "explanation_tr": "The Quran permits tayammum (dry ablution) with clean earth when water is unavailable.",
         "activity_type": "missing_item",
         "options_tr": [
           "i‘tikaf",
           "tawaf",
-          "dry ablution",
+          "tayammum",
           "sa‘y"
         ],
-        "correct_answer": "dry ablution",
+        "correct_answer": "tayammum",
         "pairs": null,
         "items": null,
         "correct_order": null,
@@ -496,15 +496,15 @@
       },
       "display": {
         "question_tr": "Choose the missing concept: If water cannot be used, permission for ___ may apply.",
-        "explanation_tr": "Diyanet's explanation of dry ablution also covers permission to perform it when water cannot be used.",
+        "explanation_tr": "Diyanet's explanation of tayammum (dry ablution) also covers permission to perform it when water cannot be used.",
         "activity_type": "missing_item",
         "options_tr": [
           "fidya",
           "travel",
-          "dry ablution",
+          "tayammum",
           "iftar"
         ],
-        "correct_answer": "dry ablution",
+        "correct_answer": "tayammum",
         "pairs": null,
         "items": null,
         "correct_order": null,
@@ -606,16 +606,16 @@
         "correct_order": null
       },
       "display": {
-        "question_tr": "Which statement about the full ritual bath is correct?",
+        "question_tr": "Which statement about the full ritual bath (ghusl) is correct?",
         "explanation_tr": "The full ritual bath is washing the entire body, including the mouth and nose, to leave a state of major ritual impurity.",
         "activity_type": "multiple_choice",
         "options_tr": [
           "Only wiping the hands",
           "Only washing the face",
-          "Washing the entire body when a full ritual bath is required",
+          "Washing the entire body to leave a state of major ritual impurity",
           "Changing clothes"
         ],
-        "correct_answer": "Washing the entire body when a full ritual bath is required",
+        "correct_answer": "Washing the entire body to leave a state of major ritual impurity",
         "pairs": null,
         "items": null,
         "correct_order": null,
@@ -779,16 +779,16 @@
         "correct_order": null
       },
       "display": {
-        "question_tr": "A friend asks for accurate information about the full ritual bath. What would you say?",
+        "question_tr": "A friend asks for accurate information about the full ritual bath (ghusl). What would you say?",
         "explanation_tr": "The full ritual bath is washing the entire body, including the mouth and nose, to leave a state of major ritual impurity.",
         "activity_type": "scenario",
         "options_tr": [
           "Only wiping the hands",
           "Only washing the face",
-          "Washing the entire body when a full ritual bath is required",
+          "Washing the entire body to leave a state of major ritual impurity",
           "Changing clothes"
         ],
-        "correct_answer": "Washing the entire body when a full ritual bath is required",
+        "correct_answer": "Washing the entire body to leave a state of major ritual impurity",
         "pairs": null,
         "items": null,
         "correct_order": null,
@@ -1111,14 +1111,14 @@
         "correct_order": null
       },
       "display": {
-        "question_tr": "Match these concepts with their correct descriptions: Material for dry ablution, School differences: order, Preparation for prayer, and The face in ablution.",
-        "explanation_tr": "This matching links Material for dry ablution, School differences: order, Preparation for prayer and The face in ablution with their basic meanings.",
+        "question_tr": "Match these concepts with their correct descriptions: Material for tayammum, School differences: order, Preparation for prayer, and The face in ablution.",
+        "explanation_tr": "This matching links Material for tayammum (dry ablution), School differences: order, Preparation for prayer and The face in ablution with their basic meanings.",
         "activity_type": "matching",
         "options_tr": null,
         "correct_answer": null,
         "pairs": [
           {
-            "left": "Material for dry ablution",
+            "left": "Material for tayammum",
             "right": "Clean earth or an earth-based surface"
           },
           {
@@ -1184,7 +1184,7 @@
           },
           {
             "left": "Inability to use water",
-            "right": "Permission to perform dry ablution"
+            "right": "Permission to perform tayammum"
           },
           {
             "left": "Ablution",
@@ -1515,8 +1515,8 @@
         "correct_order": null
       },
       "display": {
-        "question_tr": "Complete the sentence: Dry ablution is performed with clean ___ or an earth-based material.",
-        "explanation_tr": "Diyanet's fatwa explains dry ablution as ritual purification using clean earth or an earth-based material.",
+        "question_tr": "Complete the sentence: Tayammum is performed with clean ___ or an earth-based material.",
+        "explanation_tr": "Diyanet's fatwa explains tayammum (dry ablution) as ritual purification using clean earth or an earth-based material.",
         "activity_type": "fill_blank",
         "options_tr": [
           "leaves",
@@ -1923,15 +1923,15 @@
       },
       "display": {
         "question_tr": "Which permission exists for ritual purification when there is no water?",
-        "explanation_tr": "The Quran permits dry ablution with clean earth when water is unavailable.",
+        "explanation_tr": "The Quran permits tayammum (dry ablution) with clean earth when water is unavailable.",
         "activity_type": "scenario",
         "options_tr": [
           "Zakat",
           "Hajj",
-          "Dry ablution",
+          "Tayammum",
           "The call to prayer"
         ],
-        "correct_answer": "Dry ablution",
+        "correct_answer": "Tayammum",
         "pairs": null,
         "items": null,
         "correct_order": null,
@@ -1959,16 +1959,16 @@
         "correct_order": null
       },
       "display": {
-        "question_tr": "Which option corrects the main mistake in 'Even if water harms health, permission for dry ablution never applies'?",
-        "explanation_tr": "Diyanet's explanation of dry ablution also covers permission to perform it when water cannot be used.",
+        "question_tr": "Which option corrects the main mistake in 'Even if water harms health, permission for tayammum never applies'?",
+        "explanation_tr": "Diyanet's explanation of tayammum (dry ablution) also covers permission to perform it when water cannot be used.",
         "activity_type": "error_spotting",
         "options_tr": [
           "Abandoning prayer entirely",
           "Performing another act of worship at random",
-          "Permission to perform dry ablution",
+          "Permission to perform tayammum",
           "Completing ablution through intention alone"
         ],
-        "correct_answer": "Permission to perform dry ablution",
+        "correct_answer": "Permission to perform tayammum",
         "pairs": null,
         "items": null,
         "correct_order": null,
@@ -2108,15 +2108,15 @@
       },
       "display": {
         "question_tr": "Application: What concession applies when water is unavailable or cannot be used?",
-        "explanation_tr": "The Quran permits dry ablution with clean earth when water is unavailable.",
+        "explanation_tr": "The Quran permits tayammum (dry ablution) with clean earth when water is unavailable.",
         "activity_type": "multiple_choice",
         "options_tr": [
           "Zakat",
           "Hajj",
-          "Dry ablution",
+          "Tayammum",
           "The call to prayer"
         ],
-        "correct_answer": "Dry ablution",
+        "correct_answer": "Tayammum",
         "pairs": null,
         "items": null,
         "correct_order": null,
@@ -3310,16 +3310,16 @@
         "correct_order": null
       },
       "display": {
-        "question_tr": "Which statement best describes the full ritual bath?",
+        "question_tr": "Which statement best describes the full ritual bath (ghusl)?",
         "explanation_tr": "The full ritual bath is washing the entire body, including the mouth and nose, to leave a state of major ritual impurity.",
         "activity_type": "multiple_choice",
         "options_tr": [
           "Only wiping the hands",
           "Only washing the face",
-          "Washing the entire body when a full ritual bath is required",
+          "Washing the entire body to leave a state of major ritual impurity",
           "Changing clothes"
         ],
-        "correct_answer": "Washing the entire body when a full ritual bath is required",
+        "correct_answer": "Washing the entire body to leave a state of major ritual impurity",
         "pairs": null,
         "items": null,
         "correct_order": null,
@@ -3495,16 +3495,16 @@
         "correct_order": null
       },
       "display": {
-        "question_tr": "Which statement correctly reflects the shared foundation of the full ritual bath?",
+        "question_tr": "Which statement correctly reflects the shared foundation of the full ritual bath (ghusl)?",
         "explanation_tr": "The full ritual bath is washing the entire body, including the mouth and nose, to leave a state of major ritual impurity.",
         "activity_type": "scenario",
         "options_tr": [
           "Only wiping the hands",
           "Only washing the face",
-          "Washing the entire body when a full ritual bath is required",
+          "Washing the entire body to leave a state of major ritual impurity",
           "Changing clothes"
         ],
-        "correct_answer": "Washing the entire body when a full ritual bath is required",
+        "correct_answer": "Washing the entire body to leave a state of major ritual impurity",
         "pairs": null,
         "items": null,
         "correct_order": null,
@@ -3709,8 +3709,8 @@
         "correct_order": null
       },
       "display": {
-        "question_tr": "Match these concepts with their correct descriptions: The face in ablution, The feet in ablution, Material for dry ablution, and School differences: order.",
-        "explanation_tr": "This version teaches the shared foundation and does not reduce valid differences between schools of law in reliable sources to a single right-or-wrong choice.",
+        "question_tr": "Match these concepts with their correct descriptions: The face in ablution, The feet in ablution, Material for tayammum, and School differences: order.",
+        "explanation_tr": "This matching links The face in ablution, The feet in ablution, Material for tayammum (dry ablution), and School differences: order with their basic meanings.",
         "activity_type": "matching",
         "options_tr": null,
         "correct_answer": null,
@@ -3724,7 +3724,7 @@
             "right": "Including the ankles"
           },
           {
-            "left": "Material for dry ablution",
+            "left": "Material for tayammum",
             "right": "Clean earth or an earth-based surface"
           },
           {

@@ -1,3 +1,15 @@
+    },
+    compose(stageId){
+      const target=stageId.endsWith('S07')?10:7;
+      const pool=poolFor(stageId).filter(q=>!audioBlocked(q)&&!deenRetired(q));
+      if(pool.length<target)return [];
+      const profile=this.profileFor(stageId);
+      const slots=this.slotProfiles(target,profile);
+      const ctx={
+        out:[],used:new Set(),recent:new Set(this.recent(stageId)),
+        typeCounts:{},conceptCounts:{},variantCounts:{},profile,reviewMode:false
+      };
+      const desiredDiversity=Math.min(target===10?5:3,new Set(pool.map(q=>q.activity_type)).size);
       const hardAvailable=profile.challenge&&pool.some(q=>q.difficulty==='hard');
       for(let si=0;si<slots.length;si++){
         const slot={...slots[si]};
@@ -952,20 +964,3 @@
     s.minutes=[5,10,15].includes(Number(s.minutes))?Number(s.minutes):10;
 
     const scores={};
-    for(const[id,v]of Object.entries(safeObj(s.stageScores))){
-      if(validStageIds.has(id))scores[id]=finite(v,0,0,100);
-    }
-    s.stageScores=scores;
-
-    const attempts={};
-    for(const[k,v]of Object.entries(safeObj(s.stageAttempts))){
-      if(/^\d{4}-\d{2}-\d{2}:U\d{2}-S\d{2}$/.test(k)||/^\d{4}-\d{2}-\d{2}:SMART$/.test(k)){
-        attempts[k]=finite(v,0,0,1000);
-      }
-    }
-    s.stageAttempts=attempts;
-
-    const review={};
-    for(const[id,r0]of Object.entries(safeObj(s.reviewSchedule))){
-      if(!validQuestionIds.has(id))continue;
-      const r=safeObj(r0);
