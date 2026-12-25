@@ -307,3 +307,12 @@ html.ds-intro-open #v5Toast,html.ds-intro-open #toast,html.ds-intro-open .toast{
 .self-answer small{display:block;margin-bottom:4px;font-size:14px;font-weight:800;color:#ffe7a8}.self-answer b{font-size:18px;line-height:1.400;font-weight:800}
 .self-ask{margin:0;text-align:center;font-size:17px;font-weight:800;color:#fff}.self-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .self-btn.yes{color:#04301f;background:linear-gradient(180deg,#8df0c0,#3fcf93);box-shadow:0 4px 0 #1b7a52}.self-btn.no{color:#fff;background:linear-gradient(180deg,#5871b8,#364d92);box-shadow:0 4px 0 #1b2a5c}.self-btn:disabled{opacity:.55}.self-btn.on{opacity:1}
+
+/* Arabic: the layout stays, but every line of text runs in its own direction, so blanks, points and numbers fall where they belong. */
+html[data-deen-text-direction=rtl] body :is(p,h1,h2,h3,h4,li,small,strong,b,span,div,button,label,td,summary):not([dir=ltr]):not([dir=ltr] *){unicode-bidi:plaintext}
+html[data-deen-text-direction=rtl] body :is(.deen-character-question-text,.question-text,#questionText,#feedbackBox p){text-align:right!important}
+/* Short phones: the reward of a lesson must not lie on the button below it. */
+@media(max-height:720px){html body #lesson #resultView.show .mk-earn{margin-top:4px!important;padding:5px 12px 5px 8px}html body #lesson #resultView.show .mk-earn small{display:none}html body #lesson #resultView.show>#v994ResultCompanion img{max-height:104px!important;width:auto!important}html body #lesson #resultView.show>#resultPct{font-size:54px!important;line-height:1!important}html body #lesson #resultView.show{gap:8px!important;overflow-y:auto!important}}
+html[data-deen-text-direction=rtl] body #lesson#lesson :is(.deen-character-question-bubble,.deen-character-question-text){text-align:right!important}
+html[data-deen-text-direction=rtl] body #lesson .v9945-correct-answer{flex-direction:row-reverse!important;justify-content:flex-start!important}
+@media(max-height:720px){html body #lesson#lesson #quizView #feedback.show{max-height:70%!important}}

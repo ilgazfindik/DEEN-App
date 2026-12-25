@@ -1,3 +1,159 @@
+#v998Onboarding[data-step="0"] .v9912-authbtn b{
+  padding-left:3px!important;
+  font-family:Inter,"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif!important;
+  font-size:13px!important;
+  font-weight:720!important;
+  letter-spacing:0!important;
+  color:#eff5f3!important;
+}
+#v998Onboarding[data-step="0"] .v9912-authbtn:after{
+  font-size:24px!important;
+  color:#cddcda!important;
+  opacity:.88!important;
+}
+#v998Onboarding[data-step="0"] .v9912-authico.g:after{
+  font-size:18px!important;
+}
+#v998Onboarding[data-step="0"] .v9912-or{
+  display:grid!important;
+  grid-template-columns:minmax(0,1fr) auto minmax(0,1fr)!important;
+  align-items:center!important;
+  gap:12px!important;
+  margin:6px 2px 0!important;
+}
+#v998Onboarding[data-step="0"] .v9912-or span,
+#v998Onboarding[data-step="0"] .v9912-or span:last-child{
+  display:block!important;
+  height:1px!important;
+  min-width:0!important;
+  background:rgba(116,154,161,.32)!important;
+}
+#v998Onboarding[data-step="0"] .v9912-or em{
+  color:#789399!important;
+  font-size:9px!important;
+  letter-spacing:.2px!important;
+}
+#v998Onboarding[data-step="0"] .v998-dots{
+  gap:9px!important;
+  margin:15px 0 8px!important;
+}
+#v998Onboarding[data-step="0"] .v998-dots i{
+  width:7px!important;
+  height:7px!important;
+  background:#294751!important;
+}
+#v998Onboarding[data-step="0"] .v998-dots i.on{
+  width:8px!important;
+  height:8px!important;
+  background:#8cebd1!important;
+  box-shadow:0 0 12px rgba(111,235,203,.58)!important;
+}
+#v998Onboarding[data-step="0"] .v998-bottom{
+  padding-top:11px!important;
+}
+#v998Onboarding[data-step="0"] .v998-primary{
+  min-height:60px!important;
+  font-family:Inter,"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif!important;
+  background:linear-gradient(100deg,#9beed4 0%,#a9efd8 56%,#99e4cd 100%)!important;
+  box-shadow:
+    0 13px 29px rgba(63,207,170,.16),
+    inset 0 1px rgba(255,255,255,.46)!important;
+}
+#v998Onboarding[data-step="0"] .v998-primary span{
+  margin-left:44px!important;
+  font-family:Inter,"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif!important;
+  font-size:17px!important;
+  font-weight:820!important;
+  letter-spacing:-.2px!important;
+}
+#v998Onboarding[data-step="0"] .v998-primary:after{
+  font-size:23px!important;
+}
+#v998Onboarding[data-step="0"] .v998-secondary{
+  padding-top:14px!important;
+  font-family:Inter,"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif!important;
+  font-size:12px!important;
+  color:#aebfc1!important;
+  text-underline-offset:4px!important;
+}
+
+@media(min-width:700px){
+  #v998Onboarding[data-step="0"] .v998-shell{
+    width:min(100%,560px)!important;
+  }
+}
+@media(max-height:820px){
+  #v998Onboarding[data-step="0"] .v998-top{min-height:56px!important}
+  #v998Onboarding[data-step="0"] .v998-hero.v9912-login-hero{
+    height:170px!important;
+    min-height:170px!important;
+    background-size:132% auto!important;
+    margin-bottom:12px!important;
+  }
+  #v998Onboarding[data-step="0"] .v998-copy h1{font-size:33px!important}
+  #v998Onboarding[data-step="0"] .v998-copy p{font-size:12px!important;margin-top:8px!important}
+  #v998Onboarding[data-step="0"] .v9912-authmock{margin-top:11px!important;gap:7px!important}
+  #v998Onboarding[data-step="0"] .v9912-auth-title{font-size:9px!important;margin-bottom:2px!important}
+  #v998Onboarding[data-step="0"] .v9912-authbtn{min-height:47px!important}
+  #v998Onboarding[data-step="0"] .v9912-authbtn b{font-size:12px!important}
+  #v998Onboarding[data-step="0"] .v9912-or{margin-top:3px!important}
+  #v998Onboarding[data-step="0"] .v998-dots{margin:10px 0 4px!important}
+  #v998Onboarding[data-step="0"] .v998-bottom{padding-top:7px!important}
+  #v998Onboarding[data-step="0"] .v998-primary{min-height:54px!important}
+  #v998Onboarding[data-step="0"] .v998-secondary{padding-top:10px!important}
+}
+@media(max-width:370px){
+  #v998Onboarding[data-step="0"] .v998-screen{padding-left:20px!important;padding-right:20px!important}
+  #v998Onboarding[data-step="0"] .v998-copy h1{font-size:32px!important}
+}
+/* Keep the welcome message centered despite the legacy !important dot margins.
+   The brand stays at the top, the CTA stays at the bottom, and short screens flex naturally. */
+#v998Onboarding[data-step="0"] .v998-copy{margin-top:auto!important}
+#v998Onboarding[data-step="0"] .v998-dots{margin-bottom:auto!important}
+#v998Onboarding[data-step="0"] .v998-bottom{margin-top:0!important}
+</style>
+<script id="deen-v1066-welcome-final-polish-js">
+(()=>{
+  function verify(){
+    const root=document.querySelector('#v998Onboarding[data-step="0"]');
+    if(!root)return null;
+    const hero=root.querySelector('.v9912-login-hero');
+    const sep=root.querySelector('.v9912-or');
+    return{
+      hero:!!hero,
+      separator:!!sep,
+      authButtons:root.querySelectorAll('.v9912-authbtn').length,
+      dots:root.querySelectorAll('.v998-dots i').length,
+      appleSvg:!!root.querySelector('.v9912-authico.applemark svg')
+    };
+  }
+  window.DEEN_WELCOME_FINAL={version:'10.6.6',verify};
+})();
+</script>
+
+<!-- DEEN v10.6.7 — Auth logo fix -->
+<style id="deen-v1067-auth-logo-fix-css">
+#v998Onboarding[data-step="0"] .v9912-authico{
+  width:32px!important;
+  height:32px!important;
+  border-radius:10px!important;
+  display:grid!important;
+  place-items:center!important;
+  overflow:hidden!important;
+  flex:0 0 32px!important;
+}
+#v998Onboarding[data-step="0"] .v9912-authico svg{
+  display:block!important;
+  width:20px!important;
+  height:20px!important;
+}
+#v998Onboarding[data-step="0"] .v9912-authico.g{
+  background:#fff!important;
+  border:1px solid rgba(255,255,255,.82)!important;
+  color:initial!important;
+  font-size:0!important;
+  box-shadow:0 2px 7px rgba(0,0,0,.14)!important;
+}
 #v998Onboarding[data-step="0"] .v9912-authico.g:after{display:none!important}
 #v998Onboarding[data-step="0"] .v9912-authico.applemark{
   background:#f8f8f5!important;

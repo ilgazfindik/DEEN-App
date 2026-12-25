@@ -68,7 +68,8 @@
   document.getElementById('deenLanguageGate')?.remove();
   const root=document.createElement('section');root.id='deenLanguageGate';root.setAttribute('role','dialog');root.setAttribute('aria-modal','true');
   const blocked=[document.querySelector('.phone'),document.getElementById('v998Onboarding'),document.getElementById('deenPreparation')].filter(Boolean).map(el=>({el,inert:el.inert}));blocked.forEach(({el})=>el.inert=true);
-  let chosen=null,display=get();
+  // Before anything is chosen the page speaks the language of the phone.
+  let chosen=null,display=get();try{if(!localStorage.getItem('deen_app_language_v1')){const n=String(navigator.language||'').slice(0,2).toLowerCase();if(['ar','de','fr'].includes(n))display=n}}catch(_){}
   function render(){
    root.lang=display;root.dir=display==='ar'?'rtl':'ltr';root.setAttribute('aria-label',t('languageTitle',{},display));
    root.innerHTML='<div class="deen-language-shell dw-welcome"><div class="dw-crew" aria-hidden="true">'+['lion','cat','owl','eagle','turtle'].map((a,i)=>'<span class="dw-pet dw-pet-'+i+'"><img src="assets/companions/'+a+'/'+a+'_avatar.png" alt="" decoding="async"></span>').join('')+'</div><div class="deen-language-brand">ilnura</div><p class="dw-tagline">'+escape(t('tagline',{},display))+'<small>'+escape(t('taglineSub',{},display))+'</small></p><h1>'+escape(t('languageTitle',{},display))+'</h1><div class="deen-language-cards" role="group" aria-label="'+escape(t('languageTitle',{},display))+'">'+languages.map(l=>'<button type="button" data-locale="'+l.id+'" aria-pressed="'+(l.id===chosen)+'" lang="'+l.id+'" dir="'+(l.id==='ar'?'rtl':'ltr')+'"><span>'+l.name+'</span><i aria-hidden="true">'+(l.id===chosen?'✓':'')+'</i></button>').join('')+'</div><button type="button" class="deen-language-continue" '+(!chosen?'disabled':'')+'>'+escape(t('welcomeStart',{},display))+'</button></div>';

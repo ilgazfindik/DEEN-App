@@ -1,6 +1,3 @@
-   retired:true,
-   owner:'segment-09',
-   legacyActive:!!document.querySelector('.v855-fill-wrap'),
    coreActive:!!document.querySelector('#lesson .fill-choice-grid'),
    eventDriven:true
   })
@@ -432,3 +429,4 @@
 .v860-choice.option:not(:disabled):active{transform:scale(.985)}
 .v860-choice-num{position:absolute;left:11px;top:50%;transform:translateY(-50%);width:28px;height:28px;border-radius:10px;display:grid;place-items:center;border:1px solid rgba(98,207,183,.24);background:rgba(18,67,68,.76);color:#a8ead6;font:950 9px/1 Inter,system-ui,sans-serif}
 .v860-choice-arrow{position:absolute;right:14px;top:50%;transform:translateY(-50%);color:#587d83;font:900 15px/1 Inter,system-ui,sans-serif}
+.v860-choice.option.correct{border-color:#79dfc0!important;background:linear-gradient(180deg,rgba(18,77,65,.98),rgba(8,48,43,.99))!important;animation:v860Good 420ms cubic-bezier(.2,.75,.25,1)}

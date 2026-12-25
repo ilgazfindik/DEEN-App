@@ -370,3 +370,4 @@ This placeholder preserves segment 18 in the fixed release manifest without rest
   if(q.type===TYPES.FILL_BLANK&&(q.answer===undefined||q.answer===null||(Array.isArray(q.answer)&&!q.answer.length)))errors.push('missing_answer');
   if(q.type===TYPES.MATCH){const pairs=q.pairs||q.answer;if(!Array.isArray(pairs)||pairs.length<2)errors.push('missing_pairs')}
   if(q.type===TYPES.SEQUENCE&&!Array.isArray(q.answer||q.sequence))errors.push('missing_sequence');
+  if(q.type===TYPES.PRONUNCIATION&&!String(q.targetText??q.answer??'').trim())errors.push('missing_target_text');

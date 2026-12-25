@@ -281,3 +281,5 @@
   function store(){if(!state[KEY]||typeof state[KEY]!=='object'||Array.isArray(state[KEY]))state[KEY]={};return state[KEY]}
   function checkpointTemplate(key,learnedAt){const rule=CHECKPOINTS[key];return{key,label:rule.label,dueAt:learnedAt+rule.days*DAY,completedAt:null,firstCorrect:null,total:rule.positions.length,score:null}}
   function normalize(){
+   const data=store();let changed=false;
+   for(const [stageId,entry] of Object.entries(data)){

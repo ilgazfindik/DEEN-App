@@ -1,4 +1,3 @@
-  if(q.type===TYPES.PRONUNCIATION&&!String(q.targetText??q.answer??'').trim())errors.push('missing_target_text');
   return {valid:errors.length===0,errors,question:q};
  }
  function sameValue(a,b){return normText(optionValue(a))===normText(optionValue(b))}
@@ -145,7 +144,7 @@
   const b=document.createElement('span');b.className='v852-burst';b.innerHTML='<i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>';card.append(b);setTimeout(()=>b.remove(),650)
  }
  function comboChip(streak){
-  if(streak<2)return;const frame=document.querySelector('.question-frame');if(!frame)return;frame.querySelector('.v852-combo-chip')?.remove();const c=document.createElement('div');c.className='v852-combo-chip';c.textContent=streak>=5?'🔥 '+streak+' SERİ · MUHTEŞEM':streak+' SERİ ✦';frame.append(c);setTimeout(()=>c.remove(),820)
+  if(streak<2)return;const frame=document.querySelector('.question-frame');if(!frame)return;frame.querySelector('.v852-combo-chip')?.remove();const c=document.createElement('div');c.className='v852-combo-chip';c.textContent=(streak>=5?'🔥 ':'')+deenL("SERİ","STREAK","SERIE","SÉRIE","سلسلة")+' '+streak+(streak>=5?' · '+deenL("MUHTEŞEM","AWESOME","GROSSARTIG","SUPERBE","رائع"):' ✦');frame.append(c);setTimeout(()=>c.remove(),820)
  }
  function haptic(correct){try{if(navigator.vibrate)navigator.vibrate(correct?18:[12,28,12])}catch(_){}}
  function decorate(){
@@ -469,3 +468,6 @@
    version:'10.3.2-CORE-BRIDGE',
    build:'9132v855retired1',
    ready:typeof oldFill==='function',
+   retired:true,
+   owner:'segment-09',
+   legacyActive:!!document.querySelector('.v855-fill-wrap'),

@@ -1,3 +1,200 @@
+  #deenAuthoritativeCombo .deen9102-animal{
+    width:min(78%,300px)!important;
+    max-height:56%!important;
+  }
+}
+@media(prefers-reduced-motion:reduce){
+  #deenAuthoritativeCombo .deen9102-animal,
+  #deenAuthoritativeCombo.closing .deen9102-animal{
+    animation-duration:.01ms!important;
+  }
+}
+</style>
+<script id="deen-v9102-authoritative-combo-js">/* deen-v9102-authoritative-combo-js: retired in Faz 3. The combo is drawn only by deen-v9103-direct-combo-js (#216), whose flags made every
+   function here return at once; measured over 115 tests, nothing here showed a combo. What remained ran at load or on
+   each question: an unused image preload and clean-up of overlays nothing creates any more. The tag stays because
+   validateRelease in index.html expects this id. */
+</script>
+
+<!-- DEEN v9.10.9 — 3-correct / 5-correct per-companion asset tiers -->
+<!-- deen-v9293-live-combo-source-fix: active 9103 renderer, lion + cat WebP only -->
+<style id="deen-v9106-combo-tier-marker"></style>
+<!-- DEEN v9.10.5 — Complete lion source asset + cache refresh -->
+<style id="deen-v9105-lion-asset-fix-marker"></style>
+<!-- DEEN v9.10.4 — User-supplied high-quality lion combo source -->
+<style id="deen-v9104-lion-hires-marker"></style>
+<!-- DEEN v9.10.3 — Direct 3-correct companion rise; bypass all legacy combo chains -->
+<style id="deen-v9103-direct-combo-css">
+/* All previous celebration overlays are retired. */
+#deenStreakOverlay,
+#deenComboMediaOverlay,
+#deenComboWebmOverlay,
+#deenComboCanvasOverlay,
+#deenSingleCompanionCombo,
+#deenAuthoritativeCombo{
+  display:none!important;
+}
+
+#deenDirectComboRise{
+  position:absolute!important;
+  inset:0!important;
+  z-index:2147483200!important;
+  pointer-events:none!important;
+  overflow:hidden!important;
+  background:transparent!important;
+}
+
+#deenDirectComboRise .deen9103-animal{
+  position:absolute!important;
+  left:50%!important;
+  top:52%!important;
+  width:min(82%,360px)!important;
+  height:auto!important;
+  max-height:68%!important;
+  object-fit:contain!important;
+  object-position:center!important;
+  border:0!important;
+  border-radius:0!important;
+  box-shadow:none!important;
+  background:transparent!important;
+  opacity:1!important;
+  transform:translate3d(-50%,calc(50vh + 240px),0) scale(.96);
+  transform-origin:50% 100%!important;
+  filter:drop-shadow(0 22px 32px rgba(0,0,0,.24))!important;
+  animation:deen9103Rise .82s cubic-bezier(.16,.92,.22,1.03) forwards!important;
+  will-change:transform!important;
+}
+
+#deenDirectComboRise.closing .deen9103-animal{
+  animation:deen9103Out .20s ease-in forwards!important;
+}
+
+@keyframes deen9103Rise{
+  0%{
+    transform:translate3d(-50%,calc(50vh + 240px),0) scale(.96);
+  }
+  60%{
+    transform:translate3d(-50%,-55%,0) scale(1.04);
+  }
+  80%{
+    transform:translate3d(-50%,-47%,0) scale(.995);
+  }
+  100%{
+    transform:translate3d(-50%,-50%,0) scale(1);
+  }
+}
+@keyframes deen9103Out{
+  from{opacity:1;transform:translate3d(-50%,-50%,0) scale(1)}
+  to{opacity:0;transform:translate3d(-50%,-42%,0) scale(.98)}
+}
+@media(max-width:420px){
+  #deenDirectComboRise .deen9103-animal{
+    width:min(82%,315px)!important;
+    max-height:62%!important;
+  }
+}
+</style>
+
+<script id="deen-v9103-direct-combo-js">
+(()=>{
+ if(window.__deenV9103DirectCombo)return;
+ window.__deenV9103DirectCombo=true;
+ window.__DEEN_COMBO_TIERS_ACTIVE=true;
+ window.__DEEN_COMBO_OWNER_V9102=true;
+ window.__DEEN_SINGLE_COMPANION_COMBO_ACTIVE=true;
+ window.__DEEN_COMBO_CANVAS_ACTIVE=true;
+
+ const VERSION='9.10.9-COMBO-TIERS';
+ const BUILD='9293livecombo1';
+
+ let active=null;
+ let timer=0;
+ let lastKey='';
+ let shows=0;
+ let source='';
+
+ function keyFor(detail={}){
+   if(detail.key)return String(detail.key);
+   let idx=0;
+   try{idx=Number(detail.index ?? session?.index ?? 0)||0}catch(_){}
+   const q=detail.question||null;
+   return idx+'::'+String(q?.id||q?.question_id||q?.prompt||q?.question||q?.text||'');
+ }
+
+ function removeOld(){
+   for(const id of [
+     'deenStreakOverlay','deenComboMediaOverlay','deenComboWebmOverlay',
+     'deenComboCanvasOverlay','deenSingleCompanionCombo','deenAuthoritativeCombo'
+   ]){
+     try{document.getElementById(id)?.remove()}catch(_){}
+   }
+ }
+
+ function clear(immediate=false){
+   clearTimeout(timer);
+   timer=0;
+   const node=active;
+   active=null;
+   if(!node)return false;
+   if(immediate){
+     try{node.remove()}catch(_){}
+     return true;
+   }
+   node.classList.add('closing');
+   setTimeout(()=>{try{node.remove()}catch(_){}},210);
+   return true;
+ }
+
+ const COMBO_ASSETS={
+   // Use visually verified image files. The AVIF variants can render corrupt
+   // rectangles / scanlines even while network loading succeeds (no onerror).
+   lion:{3:'assets/companions/lion/lion_combo_3.webp',5:'assets/companions/lion/lion_combo_5.webp'},
+   cat:{3:'assets/companions/cat/cat_combo_3.webp',5:'assets/companions/cat/cat_combo_5.webp'},
+   eagle:{3:'assets/companions/eagle/eagle_combo_3.avif',5:'assets/companions/eagle/eagle_combo_5.avif'},
+   turtle:{3:'assets/companions/turtle/turtle_combo_3.avif',5:'assets/companions/turtle/turtle_combo_5.avif'},
+   owl:{3:'assets/companions/owl/owl_combo_3.avif',5:'assets/companions/owl/owl_combo_5.avif'},
+   wolf:{3:'assets/companions/wolf/wolf_combo_3.avif',5:'assets/companions/wolf/wolf_combo_5.avif'}
+ };
+
+ function selectedCompanion(){
+   let id='owl';
+   try{id=String(window.DEEN_COMPANION_ASSETS?.selected?.()||state?.profile?.companion||'owl').toLowerCase()}catch(_){}
+   return COMBO_ASSETS[id]?id:'owl';
+ }
+
+ function fallbackCompanionSrc(){
+   const id=selectedCompanion();
+   const live=document.querySelector('#lesson .question-frame .deen-companion-runtime-img');
+   if(live?.complete && live?.naturalWidth>0 && live.src)return live.src;
+   if(live?.src)return live.src;
+
+   try{
+     const s=window.DEEN_COMPANION_ASSETS?.asset?.('lesson_idle');
+     if(s)return s;
+   }catch(_){}
+
+   return 'assets/companions/'+id+'/'+id+'_lesson_idle.png?v='+BUILD;
+ }
+
+ function comboCompanionSrc(combo){
+   const id=selectedCompanion();
+   const tier=(Number(combo)===5)?5:3;
+   return (COMBO_ASSETS[id]?.[tier]||'')+'?v='+BUILD;
+ }
+
+ function show(detail={},combo=3){
+   removeOld();
+   clear(true);
+
+   const frame=document.querySelector('#lesson .question-frame');
+   if(!frame)return false;
+
+   const src=comboCompanionSrc(combo);
+   if(!src)return false;
+   source=src;
+
+   const overlay=document.createElement('div');
+   overlay.id='deenDirectComboRise';
    overlay.setAttribute('aria-hidden','true');
 
    const img=document.createElement('img');
@@ -977,168 +1174,3 @@
 #lesson .question-frame.v1013-match-ref .v853-match-card:after{
   width:25px!important;
   height:25px!important;
-  right:14px!important;
-}
-
-/* Three-pair rounds can breathe even more. */
-#lesson .question-frame.v1013-match-ref.v1014-three-pairs .v853-match-card{
-  min-height:96px!important;
-}
-#lesson .question-frame.v1013-match-ref.v1014-three-pairs .v853-match-col{
-  gap:14px!important;
-}
-
-/* Four-pair rounds stay large without forcing global scale. */
-#lesson .question-frame.v1013-match-ref.v1014-four-pairs .v853-match-card{
-  min-height:82px!important;
-}
-
-/* Slightly stronger atmospheric floor, matching the reference's depth. */
-#lesson .question-frame.v1013-match-ref:after{
-  height:31%!important;
-  opacity:.62!important;
-  background:
-    radial-gradient(ellipse at 4% 100%,rgba(13,53,46,.96) 0 13%,transparent 14%),
-    radial-gradient(ellipse at 18% 105%,rgba(10,45,42,.95) 0 16%,transparent 17%),
-    radial-gradient(ellipse at 82% 104%,rgba(11,48,43,.94) 0 15%,transparent 16%),
-    radial-gradient(ellipse at 96% 100%,rgba(15,57,49,.95) 0 13%,transparent 14%),
-    linear-gradient(180deg,transparent 0 18%,rgba(4,25,31,.18) 52%,rgba(2,16,22,.58) 100%)!important;
-}
-
-@media(max-width:390px){
-  #lesson .question-frame.v1013-match-ref .v853-match-wrap{
-    column-gap:9px!important;
-  }
-  #lesson .question-frame.v1013-match-ref .v853-match-col{
-    gap:10px!important;
-  }
-  #lesson .question-frame.v1013-match-ref .v853-match-card{
-    min-height:74px!important;
-    padding:12px 37px 12px 12px!important;
-    border-radius:18px!important;
-    font-size:11px!important;
-  }
-  #lesson .question-frame.v1013-match-ref .v853-match-card[data-side="left"]{
-    font-size:13.5px!important;
-  }
-  #lesson .question-frame.v1013-match-ref.v1014-three-pairs .v853-match-card{
-    min-height:84px!important;
-  }
-  #lesson .question-frame.v1013-match-ref.v1014-four-pairs .v853-match-card{
-    min-height:72px!important;
-  }
-  #lesson .question-frame.v1013-match-ref .v1016-mosque{
-    right:-26px!important;top:151px!important;width:235px!important;height:205px!important;opacity:.29!important
-  }
-}
-@media(max-height:760px){
-  #lesson .question-frame.v1013-match-ref .v853-match-card{
-    min-height:68px!important;
-  }
-  #lesson .question-frame.v1013-match-ref.v1014-three-pairs .v853-match-card{
-    min-height:76px!important;
-  }
-  #lesson .question-frame.v1013-match-ref .v853-match-col{
-    gap:8px!important;
-  }
-}
-</style>
-
-<script id="deen-v1016-reference-finish-js">
-(()=>{
- if(window.__deenV1016ReferenceFinish)return;window.__deenV1016ReferenceFinish=true;
-
- function mosqueSvg(){
-   const ns='http://www.w3.org/2000/svg';
-   const svg=document.createElementNS(ns,'svg');
-   svg.setAttribute('class','v1016-mosque');
-   svg.setAttribute('viewBox','0 0 300 240');
-   svg.setAttribute('aria-hidden','true');
-   svg.innerHTML=
-    '<g fill="#0a2a34">'+
-      '<rect x="112" y="126" width="116" height="82" rx="3"/>'+
-      '<path d="M124 126 Q170 73 216 126 Z"/>'+
-      '<rect x="92" y="91" width="16" height="117" rx="2"/>'+
-      '<path d="M92 91 L100 68 L108 91 Z"/>'+
-      '<rect x="235" y="65" width="15" height="143" rx="2"/>'+
-      '<path d="M235 65 L242.5 42 L250 65 Z"/>'+
-      '<rect x="68" y="125" width="12" height="83" rx="2"/>'+
-      '<path d="M68 125 L74 108 L80 125 Z"/>'+
-      '<rect x="258" y="118" width="11" height="90" rx="2"/>'+
-      '<path d="M258 118 L263.5 101 L269 118 Z"/>'+
-    '</g>'+
-    '<g fill="#e8ad61" opacity=".82">'+
-      '<rect x="143" y="151" width="8" height="16" rx="4"/>'+
-      '<rect x="173" y="151" width="8" height="16" rx="4"/>'+
-      '<rect x="157" y="179" width="10" height="29" rx="5"/>'+
-      '<rect x="96" y="108" width="7" height="10" rx="3"/>'+
-      '<rect x="239" y="88" width="7" height="10" rx="3"/>'+
-    '</g>'+
-    '<g fill="#0b3038" opacity=".92">'+
-      '<path d="M0 208 Q38 182 83 207 T166 207 T250 204 T320 210 V240 H0Z"/>'+
-    '</g>';
-   return svg;
- }
-
- function apply(){
-   const f=document.querySelector('#lesson .question-frame.v1013-match-ref');
-   if(!f)return false;
-   const scene=f.querySelector('.v1013-match-scenery');
-   if(scene&&!scene.querySelector('.v1016-mosque'))scene.appendChild(mosqueSvg());
-   /* Legacy fit residue is never allowed on the reference matching screen. */
-   f.style.transform='';
-   f.style.width='100%';
-   f.style.maxWidth='none';
-   document.getElementById('lesson')?.classList.remove('v9913-fitted');
-   return true;
- }
- const schedule=()=>[0,80,180,320].forEach(ms=>setTimeout(()=>{try{apply()}catch(_){}},ms));
- document.addEventListener('deen:question-rendered',schedule);
- document.addEventListener('deen:question-graded',schedule);
- window.DEEN_MATCHING_REFERENCE_FINISH={version:'10.1.6',apply};
-})();
-</script>
-
-
-<!-- DEEN v10.1.7 — Single authoritative matching screen -->
-<style id="deen-v1017-authoritative-matching-css">
-/*
-  Matching is now one component:
-  HUD -> hero -> listen -> board -> footer.
-  No legacy scaling, no v853 rail/status, no layered matching decorators.
-*/
-#lesson .qarea:has(.question-frame.v1017-match-screen){
-  height:100dvh!important;
-  min-height:100dvh!important;
-  padding:6px!important;
-  overflow:hidden!important;
-  display:block!important;
-}
-#lesson .question-frame.v1017-match-screen{
-  position:relative!important;
-  isolation:isolate!important;
-  box-sizing:border-box!important;
-  width:100%!important;
-  max-width:none!important;
-  height:calc(100dvh - 12px)!important;
-  min-height:calc(100dvh - 12px)!important;
-  margin:0!important;
-  padding:72px 18px 15px!important;
-  overflow:hidden!important;
-  display:flex!important;
-  flex-direction:column!important;
-  transform:none!important;
-  border-radius:25px!important;
-  border:1px solid rgba(85,151,157,.34)!important;
-  background:
-    radial-gradient(circle at 82% 18%,rgba(24,104,120,.26),transparent 28%),
-    radial-gradient(circle at 15% 88%,rgba(28,92,74,.12),transparent 33%),
-    linear-gradient(180deg,#062d39 0%,#052631 53%,#031923 100%)!important;
-  box-shadow:
-    inset 0 0 0 1px rgba(255,255,255,.018),
-    0 18px 44px rgba(0,0,0,.26)!important;
-}
-
-/* Old matching classes must not drive layout on this screen. */
-#lesson .question-frame.v1017-match-screen.v853-match-mode{padding-top:72px!important}
-#lesson .question-frame.v1017-match-screen.v1013-match-ref{padding:72px 18px 15px!important}

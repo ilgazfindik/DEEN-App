@@ -1,14 +1,3 @@
-   'USTALAŞ':['puzzle_complete','happy_path','scenario','match','sticker_reward']
-  };
-
-  let plans=0,lastPlan=null,noRepeatStreak=0;
-
-  // Soru tipini sınıflandır
-  function classify(q){
-   try{
-    if(window.DEEN_LESSON_ORCHESTRATOR?.classify){
-     const orchClass=window.DEEN_LESSON_ORCHESTRATOR.classify(q);
-     if(orchClass)return orchClass;
     }
    }catch(_){}
 

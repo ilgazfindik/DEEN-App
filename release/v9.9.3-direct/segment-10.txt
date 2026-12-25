@@ -1,3 +1,6 @@
+   if(frame)frame.dataset.deenFillRenderer='core09-v1041';
+
+   const currentSentenceEl=()=>frame?.querySelector('.deen-character-question-text')||document.getElementById('questionText');
    const source=String(q.question_tr||q.prompt_tr||q.question||'').trim();
    let selected=null;
    let slot=null;

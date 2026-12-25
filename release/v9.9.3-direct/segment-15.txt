@@ -1,8 +1,3 @@
-        } else if(state.completed.includes(stageId)) {
-          small.textContent = `${total}/${total} ders tamamlandı`;
-        } else if(meta.completedLessons>0) {
-          small.textContent = `${meta.completedLessons}/${total} ders tamamlandı`;
-        } else {
           small.textContent = `${total} ders · aşama akışı`;
         }
       }
@@ -520,7 +515,7 @@
     const primaryLabel=isUnit
       ? (n===5||n===10?'FİNAL KAPISINA GİT':'SONRAKİ ÜNİTEYE GEÇ')
       : (e.section===1?'KISIM 2’YE GEÇ':'YOLCULUĞA DEVAM');
-    dialog.innerHTML=`<div class="v623-card ${gold?'gold':''} v623-closed"><div class="v623-bgfx"></div><div class="v623-stars"><i>✦</i><i>✦</i><i>✦</i><i>✦</i><i>✦</i></div><div class="v623-word">DEEN</div><div class="v623-kicker">${kicker}</div><h2 class="v623-title" id="v623Title">${esc(title)}</h2><p class="v623-copy">${copy}</p><div class="v623-chest-wrap"><div class="v623-aura"></div><div class="v623-rays"></div><div class="v623-chest"><div class="v623-chest-lid"></div><div class="v623-chest-base"></div><div class="v623-lock"></div></div><div class="v623-spark-burst"><i>✦</i><i>✦</i><i>✦</i><i>✦</i><i>✦</i></div></div><div class="v623-meta"><div class="v623-metric"><strong>${isUnit?'7 / 7':'%'+e.pct}</strong><span>${isUnit?'AŞAMA':'SKOR'}</span></div><div class="v623-metric"><strong>${isUnit?('%'+e.mastery):('%'+e.retention)}</strong><span>${isUnit?'USTALIK':'HATIRLAMA'}</span></div><div class="v623-metric"><strong>+${reward.xpBonus}</strong><span>BONUS XP</span></div></div><div class="v623-stage-note"><b>Sıradaki adım:</b> ${esc(nextTitle)}</div><div class="v623-reward-body"><div class="v623-loot"><div class="v623-loot-head">🎁 ÖDÜL SANDIĞI AÇILDI</div><div class="v623-loot-grid"><div class="v623-loot-item"><strong>◇ ${reward.sparkles}</strong><span>PIRILTI</span></div><div class="v623-loot-item"><strong>${reward.freezeBonus?('❄ +'+reward.freezeBonus):'—'}</strong><span>SERİ KORUMA</span></div><div class="v623-loot-item"><strong>${isUnit?e.perfect:(gold?'ALTIN':'USTALIK')}</strong><span>${isUnit?'KUSURSUZ':'RÜTBE'}</span></div></div></div><button class="v623-cta alt" id="v623Open">SANDIĞI AÇ</button><button class="v623-cta" id="v623Continue" hidden>${primaryLabel}</button><div class="v623-subcta">Öğren · Anla · Hatırla · Uygula</div></div></div>`;
+    dialog.innerHTML=`<div class="v623-card ${gold?'gold':''} v623-closed"><div class="v623-bgfx"></div><div class="v623-stars"><i>✦</i><i>✦</i><i>✦</i><i>✦</i><i>✦</i></div><div class="v623-word">DEEN</div><div class="v623-kicker">${kicker}</div><h2 class="v623-title" id="v623Title">${esc(title)}</h2><p class="v623-copy">${copy}</p><div class="v623-chest-wrap"><div class="v623-aura"></div><div class="v623-rays"></div><div class="v623-chest"><div class="v623-chest-lid"></div><div class="v623-chest-base"></div><div class="v623-lock"></div></div><div class="v623-spark-burst"><i>✦</i><i>✦</i><i>✦</i><i>✦</i><i>✦</i></div></div><div class="v623-meta"><div class="v623-metric"><strong>${isUnit?'7 / 7':'%'+e.pct}</strong><span>${isUnit?'AŞAMA':'SKOR'}</span></div><div class="v623-metric"><strong>${isUnit?('%'+e.mastery):('%'+e.retention)}</strong><span>${isUnit?'USTALIK':'HATIRLAMA'}</span></div><div class="v623-metric"><strong>+${reward.xpBonus}</strong><span>BONUS XP</span></div></div><div class="v623-stage-note"><b>Sıradaki adım:</b> ${esc(nextTitle)}</div><div class="v623-reward-body"><div class="v623-loot"><div class="v623-loot-head">🎁 ÖDÜL SANDIĞI AÇILDI</div><div class="v623-loot-grid"><div class="v623-loot-item"><strong>◇ ${reward.sparkles}</strong><span>${deenL("PIRILTI","SPARKLES","FUNKELN","ÉCLATS","بريق")}</span></div><div class="v623-loot-item"><strong>${reward.freezeBonus?('❄ +'+reward.freezeBonus):'—'}</strong><span>SERİ KORUMA</span></div><div class="v623-loot-item"><strong>${isUnit?e.perfect:(gold?'ALTIN':'USTALIK')}</strong><span>${isUnit?'KUSURSUZ':'RÜTBE'}</span></div></div></div><button class="v623-cta alt" id="v623Open">SANDIĞI AÇ</button><button class="v623-cta" id="v623Continue" hidden>${primaryLabel}</button><div class="v623-subcta">Öğren · Anla · Hatırla · Uygula</div></div></div>`;
     document.getElementById('phone').append(dialog);
     dialog.showModal();
     try{ DEENFeel.polishCeremony(dialog,e); }catch(_){ }
@@ -597,3 +592,8 @@
       const total=active.questions?.length||0;
       const pct=total?Math.round(active.correct/total*100):0;
       if(pct>=80){
+        const btn=document.getElementById('resultContinueBtn');
+        if(btn) btn.textContent='BÜYÜK ÖDÜLÜ TOPLA';
+        const extra=document.getElementById('v5ResultExtra');
+        if(extra && !document.getElementById('v623ResultBanner')){
+          const banner=document.createElement('div');

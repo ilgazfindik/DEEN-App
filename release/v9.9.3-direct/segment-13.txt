@@ -1,5 +1,3 @@
-    compose(stageId){
-      const target=stageId.endsWith('S07')?10:7;
       const pool=poolFor(stageId).filter(q=>!audioBlocked(q)&&!deenRetired(q));
       if(pool.length<target)return [];
       const profile=this.profileFor(stageId);
@@ -477,7 +475,7 @@
     const nextText=next?`${next} güne ${next-m.currentStreak} gün kaldı · +${STREAK_REWARDS[next]} Pırıltı`:'365 günlük kilometre taşını tamamladın.';
     sheet('Her gün bir adım',
       metrics([[m.currentStreak,'mevcut seri'],[m.longestStreak,'en uzun seri'],[m.streakFreeze,'seri koruması']])+
-      '<div class="v5-calendar">'+Array.from({length:7},(_,i)=>{const d=new Date();d.setDate(d.getDate()-6+i);const key=day(d);return `<div class="${m.weeklyActivity[key]?'active':m.freezeDates.includes(key)?'frozen':''}"><small>${d.toLocaleDateString('tr',{weekday:'short'})}</small><span>${m.weeklyActivity[key]?'✓':m.freezeDates.includes(key)?'❄':'·'}</span></div>`}).join('')+'</div>'+
+      '<div class="v5-calendar">'+Array.from({length:7},(_,i)=>{const d=new Date();d.setDate(d.getDate()-6+i);const key=day(d);return `<div class="${m.weeklyActivity[key]?'active':m.freezeDates.includes(key)?'frozen':''}"><small>${d.toLocaleDateString(deenLang(),{weekday:'short'})}</small><span>${m.weeklyActivity[key]?'✓':m.freezeDates.includes(key)?'❄':'·'}</span></div>`}).join('')+'</div>'+
       `<div class="v54-streak-next"><b>Sıradaki seri kilometre taşı</b><small>${nextText}</small>${next?bar(m.currentStreak/next*100):''}</div>`+
       `<div class="v54-week-card ${w.claimed?'claimed':''}"><div class="v5-row"><div><strong>Haftalık ritim</strong><small>5 farklı günde öğren</small></div><b>${Math.min(w.days,5)}/5</b></div><div class="v54-week-dots">${Array.from({length:5},(_,i)=>`<i class="${i<w.days?'on':''}"></i>`).join('')}</div><small>${w.claimed?'✓ Bu haftanın ödülü kazanıldı':'+60 XP · +20 Pırıltı'}</small></div>`+
       '<p>Bir günde tamamladığın ilk ders seriyi artırır. Aynı gün daha fazla ders seriyi tekrar artırmaz.</p><p>Seri koruması tek bir kaçırılan günü korur. Korunan gün aktif öğrenme günü sayılmaz.</p>'+
@@ -963,3 +961,9 @@
     s.minutes=[5,10,15].includes(Number(s.minutes))?Number(s.minutes):10;
 
     const scores={};
+    for(const[id,v]of Object.entries(safeObj(s.stageScores))){
+      if(validStageIds.has(id))scores[id]=finite(v,0,0,100);
+    }
+    s.stageScores=scores;
+
+    const attempts={};

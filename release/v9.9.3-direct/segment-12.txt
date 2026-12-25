@@ -549,3 +549,5 @@ window.DEEN_GAMEPLAY_FEEL_VERSION='5.2.0';
 
       return weightedChoice(candidates,q=>Math.max(.01,weight(q))*this.fit(q,slot,ctx));
     },
+    compose(stageId){
+      const target=stageId.endsWith('S07')?10:7;

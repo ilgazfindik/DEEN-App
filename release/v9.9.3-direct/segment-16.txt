@@ -1,8 +1,3 @@
-        const btn=document.getElementById('resultContinueBtn');
-        if(btn) btn.textContent='BÜYÜK ÖDÜLÜ TOPLA';
-        const extra=document.getElementById('v5ResultExtra');
-        if(extra && !document.getElementById('v623ResultBanner')){
-          const banner=document.createElement('div');
           banner.id='v623ResultBanner'; banner.className='v623-result-banner';
           banner.innerHTML=`<b>Final kapısı açıldı</b><small>Bu kısım başarıyla tamamlandı. Devam ettiğinde güçlü bir sandık açılış seremonisi göreceksin.</small>`;
           extra.append(banner);
@@ -401,3 +396,6 @@
       {key:'guided_apply',title:'Duruma Uyarla',goal:'Öğrendiğin ilkeyi basit bir duruma uygula.',types:['scenario','multiple_choice','true_false'],cog:['application','recognition'],dif:['easy','medium'],target:5,accent:'#63d7ba'},
       {key:'decision',title:'Doğru Kararı Ver',goal:'Günlük bir durumda en doğru yaklaşımı seç.',types:['scenario','multiple_choice','error_spotting'],cog:['application'],dif:['medium','easy'],target:5,accent:'#55cfae'},
       {key:'error',title:'Hatayı Yakala',goal:'Yanlış genellemeyi veya hatalı uygulamayı fark et.',types:['error_spotting','scenario','true_false','multiple_choice'],cog:['application','recall'],dif:['medium','hard'],target:5,accent:'#e0b96f'},
+      {key:'mixed_apply',title:'Karma Uygulama',goal:'Farklı durumlarda bilgiyi bağımsız kullan.',types:['scenario','error_spotting','multiple_choice','fill_blank','matching'],cog:['application','recall'],dif:['medium','hard'],target:5,accent:'#e2c47d'}
+    ],
+    recall3:[

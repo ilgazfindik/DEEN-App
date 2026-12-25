@@ -1,3 +1,180 @@
+   guardedCeremony.__deen9953Original=LEGACY_CEREMONY;
+   window.ceremony=guardedCeremony;
+   try{ceremony=guardedCeremony}catch(_){}
+ }
+
+ if(typeof LEGACY_SECTION_RESULT==='function'){
+   const guardedSectionResult=function(...args){
+     let activeSession=null;
+     try{activeSession=session||null}catch(_){}
+     dispatch('deen:section-result-before',{session:activeSession});
+     const out=LEGACY_SECTION_RESULT.apply(this,args);
+     sectionResults++;
+     dispatch('deen:section-result',{session:activeSession,count:sectionResults});
+     return out;
+   };
+   guardedSectionResult.__deen9953=true;
+   guardedSectionResult.__deen9953Original=LEGACY_SECTION_RESULT;
+   window.showSectionFinalResult=guardedSectionResult;
+   try{showSectionFinalResult=guardedSectionResult}catch(_){}
+ }
+
+
+ if(typeof LEGACY_SAVE_STATE==='function'){
+   const guardedSaveState=function(...args){
+     dispatch('deen:state-saving',{count:stateSaves+1});
+     const out=LEGACY_SAVE_STATE.apply(this,args);
+     stateSaves++;
+     dispatch('deen:state-saved',{count:stateSaves,result:out});
+     return out;
+   };
+   guardedSaveState.__deen9953=true;
+   guardedSaveState.__deen9953Original=LEGACY_SAVE_STATE;
+   window.saveState=guardedSaveState;
+   try{saveState=guardedSaveState}catch(_){}
+ }
+
+ if(typeof LEGACY_COMMIT==='function'){
+   const guardedCommit=function(...args){
+     let activeSession=null;
+     try{activeSession=session||null}catch(_){}
+     dispatch('deen:commit-before',{session:activeSession,args});
+     const out=LEGACY_COMMIT.apply(this,args);
+     commits++;
+     dispatch('deen:committed',{session:activeSession,args,result:out,count:commits});
+     return out;
+   };
+   guardedCommit.__deen9953=true;
+   guardedCommit.__deen9953Original=LEGACY_COMMIT;
+   window.commit=guardedCommit;
+   try{commit=guardedCommit}catch(_){}
+ }
+
+ if(typeof LEGACY_NEXT_QUESTION==='function'){
+   const releaseAdvanceLock=()=>{
+     advanceBusy=false;
+     advanceSession=null;
+     advanceIndex=-1;
+     advanceKey='';
+   };
+
+   document.addEventListener('deen:question-rendered',releaseAdvanceLock);
+   document.addEventListener('deen:lesson-result',releaseAdvanceLock);
+   document.addEventListener('deen:lesson-closed',releaseAdvanceLock);
+
+   const guardedNextQuestion=function(...args){
+     let activeSession=null,index=0,key='';
+     try{activeSession=session||null;index=Number(session?.index)||0;key=questionKey()}catch(_){}
+
+     /*
+       The legacy game-feel nextQuestion schedules the real advance ~110 ms
+       later. Keep the authoritative boundary locked until the next render or
+       result so manual clicks and old auto-advance timers cannot create a
+       second transition lifecycle for the same question.
+     */
+     if(!activeSession||advanceBusy||activeSession?.transitioning===true){
+       blockedQuestionAdvances++;
+       return false;
+     }
+
+     advanceBusy=true;
+     advanceSession=activeSession;
+     advanceIndex=index;
+     advanceKey=key;
+     cancelAllQuestionJobs();
+     dispatch('deen:question-advancing',{session:activeSession,index,key});
+
+     let out;
+     try{
+       out=LEGACY_NEXT_QUESTION.apply(this,args);
+       questionAdvances++;
+     }catch(err){
+       releaseAdvanceLock();
+       throw err;
+     }
+
+     dispatch('deen:question-advance-requested',{session:activeSession,index,key,count:questionAdvances,result:out});
+
+     // Defensive unlock only when the legacy transition failed to reach render/result.
+     setTimeout(()=>{
+       if(!advanceBusy||advanceSession!==activeSession)return;
+       let live=null,liveIndex=-1,transitioning=false;
+       try{live=session||null;liveIndex=Number(session?.index)||0;transitioning=session?.transitioning===true}catch(_){}
+       if(live!==activeSession||liveIndex!==index||!transitioning)releaseAdvanceLock();
+     },900);
+
+     return out;
+   };
+   guardedNextQuestion.__deen9953=true;
+   guardedNextQuestion.__deen9953Original=LEGACY_NEXT_QUESTION;
+   window.nextQuestion=guardedNextQuestion;
+   try{nextQuestion=guardedNextQuestion}catch(_){}
+ }
+
+ if(typeof LEGACY_CLOSE_LESSON==='function'){
+   const guardedCloseLesson=function(...args){
+     cancelAllQuestionJobs();
+     let activeSession=null;
+     try{activeSession=session||null}catch(_){}
+     dispatch('deen:lesson-closing',{session:activeSession});
+     const out=LEGACY_CLOSE_LESSON.apply(this,args);
+     lessonCloses++;
+     dispatch('deen:lesson-closed',{session:activeSession,count:lessonCloses,result:out});
+     return out;
+   };
+   guardedCloseLesson.__deen9953=true;
+   guardedCloseLesson.__deen9953Original=LEGACY_CLOSE_LESSON;
+   window.closeLesson=guardedCloseLesson;
+   try{closeLesson=guardedCloseLesson}catch(_){}
+ }
+
+ if(typeof LEGACY_NAVIGATE==='function'){
+   const guardedNavigate=function(id,...args){
+     cancelAllQuestionJobs();
+     const requested=String(id||'');
+     dispatch('deen:navigating',{id:requested});
+     const out=LEGACY_NAVIGATE.call(this,id,...args);
+     navigations++;
+     let activeScreen='';
+     try{activeScreen=document.querySelector('.screen.active')?.id||''}catch(_){}
+     dispatch('deen:navigated',{id:requested,activeScreen,count:navigations,result:out});
+     return out;
+   };
+   guardedNavigate.__deen9953=true;
+   guardedNavigate.__deen9953Original=LEGACY_NAVIGATE;
+   window.navigate=guardedNavigate;
+   try{navigate=guardedNavigate}catch(_){}
+ }
+
+ if(typeof LEGACY_SETTINGS_PANEL==='function'){
+   const guardedSettingsPanel=function(...args){
+     dispatch('deen:settings-rendering',{count:settingsOpens+1});
+     const out=LEGACY_SETTINGS_PANEL.apply(this,args);
+     settingsOpens++;
+     dispatch('deen:settings-rendered',{count:settingsOpens,result:out});
+     return out;
+   };
+   guardedSettingsPanel.__deen9953=true;
+   guardedSettingsPanel.__deen9953Original=LEGACY_SETTINGS_PANEL;
+   window.settingsPanel=guardedSettingsPanel;
+   try{settingsPanel=guardedSettingsPanel}catch(_){}
+ }
+
+ if(typeof LEGACY_START_REVIEW==='function'){
+   const guardedStartReview=function(...args){
+     if(window.DEEN_APP_LOCALE?.get?.()==='ar'&&!window.DEEN_ARABIC_PILOT?.ready)return window.DEEN_ARABIC_PILOT?.notice?.('AR_BANK_NOT_READY');
+     let before=null;
+     try{before=session||null}catch(_){}
+     dispatch('deen:review-starting',{session:before,args});
+     const out=LEGACY_START_REVIEW.apply(this,args);
+     let active=null;
+     try{active=session||null}catch(_){}
+     const started=!!active&&active!==before&&active.review===true;
+     if(started)reviewStarts++;
+     dispatch('deen:review-started',{session:active,previousSession:before,args,started,count:reviewStarts,result:out});
+     return out;
+   };
+   guardedStartReview.__deen9953=true;
    guardedStartReview.__deen9953Original=LEGACY_START_REVIEW;
    window.startSmartReview=guardedStartReview;
    try{startSmartReview=guardedStartReview}catch(_){}
@@ -1030,200 +1207,3 @@ if(typeof LEGACY_RENDER==='function'){
   to{opacity:0;transform:translate3d(-50%,-42%,0) scale(.98)}
 }
 @media(max-width:420px){
-  #deenAuthoritativeCombo .deen9102-animal{
-    width:min(78%,300px)!important;
-    max-height:56%!important;
-  }
-}
-@media(prefers-reduced-motion:reduce){
-  #deenAuthoritativeCombo .deen9102-animal,
-  #deenAuthoritativeCombo.closing .deen9102-animal{
-    animation-duration:.01ms!important;
-  }
-}
-</style>
-<script id="deen-v9102-authoritative-combo-js">/* deen-v9102-authoritative-combo-js: retired in Faz 3. The combo is drawn only by deen-v9103-direct-combo-js (#216), whose flags made every
-   function here return at once; measured over 115 tests, nothing here showed a combo. What remained ran at load or on
-   each question: an unused image preload and clean-up of overlays nothing creates any more. The tag stays because
-   validateRelease in index.html expects this id. */
-</script>
-
-<!-- DEEN v9.10.9 — 3-correct / 5-correct per-companion asset tiers -->
-<!-- deen-v9293-live-combo-source-fix: active 9103 renderer, lion + cat WebP only -->
-<style id="deen-v9106-combo-tier-marker"></style>
-<!-- DEEN v9.10.5 — Complete lion source asset + cache refresh -->
-<style id="deen-v9105-lion-asset-fix-marker"></style>
-<!-- DEEN v9.10.4 — User-supplied high-quality lion combo source -->
-<style id="deen-v9104-lion-hires-marker"></style>
-<!-- DEEN v9.10.3 — Direct 3-correct companion rise; bypass all legacy combo chains -->
-<style id="deen-v9103-direct-combo-css">
-/* All previous celebration overlays are retired. */
-#deenStreakOverlay,
-#deenComboMediaOverlay,
-#deenComboWebmOverlay,
-#deenComboCanvasOverlay,
-#deenSingleCompanionCombo,
-#deenAuthoritativeCombo{
-  display:none!important;
-}
-
-#deenDirectComboRise{
-  position:absolute!important;
-  inset:0!important;
-  z-index:2147483200!important;
-  pointer-events:none!important;
-  overflow:hidden!important;
-  background:transparent!important;
-}
-
-#deenDirectComboRise .deen9103-animal{
-  position:absolute!important;
-  left:50%!important;
-  top:52%!important;
-  width:min(82%,360px)!important;
-  height:auto!important;
-  max-height:68%!important;
-  object-fit:contain!important;
-  object-position:center!important;
-  border:0!important;
-  border-radius:0!important;
-  box-shadow:none!important;
-  background:transparent!important;
-  opacity:1!important;
-  transform:translate3d(-50%,calc(50vh + 240px),0) scale(.96);
-  transform-origin:50% 100%!important;
-  filter:drop-shadow(0 22px 32px rgba(0,0,0,.24))!important;
-  animation:deen9103Rise .82s cubic-bezier(.16,.92,.22,1.03) forwards!important;
-  will-change:transform!important;
-}
-
-#deenDirectComboRise.closing .deen9103-animal{
-  animation:deen9103Out .20s ease-in forwards!important;
-}
-
-@keyframes deen9103Rise{
-  0%{
-    transform:translate3d(-50%,calc(50vh + 240px),0) scale(.96);
-  }
-  60%{
-    transform:translate3d(-50%,-55%,0) scale(1.04);
-  }
-  80%{
-    transform:translate3d(-50%,-47%,0) scale(.995);
-  }
-  100%{
-    transform:translate3d(-50%,-50%,0) scale(1);
-  }
-}
-@keyframes deen9103Out{
-  from{opacity:1;transform:translate3d(-50%,-50%,0) scale(1)}
-  to{opacity:0;transform:translate3d(-50%,-42%,0) scale(.98)}
-}
-@media(max-width:420px){
-  #deenDirectComboRise .deen9103-animal{
-    width:min(82%,315px)!important;
-    max-height:62%!important;
-  }
-}
-</style>
-
-<script id="deen-v9103-direct-combo-js">
-(()=>{
- if(window.__deenV9103DirectCombo)return;
- window.__deenV9103DirectCombo=true;
- window.__DEEN_COMBO_TIERS_ACTIVE=true;
- window.__DEEN_COMBO_OWNER_V9102=true;
- window.__DEEN_SINGLE_COMPANION_COMBO_ACTIVE=true;
- window.__DEEN_COMBO_CANVAS_ACTIVE=true;
-
- const VERSION='9.10.9-COMBO-TIERS';
- const BUILD='9293livecombo1';
-
- let active=null;
- let timer=0;
- let lastKey='';
- let shows=0;
- let source='';
-
- function keyFor(detail={}){
-   if(detail.key)return String(detail.key);
-   let idx=0;
-   try{idx=Number(detail.index ?? session?.index ?? 0)||0}catch(_){}
-   const q=detail.question||null;
-   return idx+'::'+String(q?.id||q?.question_id||q?.prompt||q?.question||q?.text||'');
- }
-
- function removeOld(){
-   for(const id of [
-     'deenStreakOverlay','deenComboMediaOverlay','deenComboWebmOverlay',
-     'deenComboCanvasOverlay','deenSingleCompanionCombo','deenAuthoritativeCombo'
-   ]){
-     try{document.getElementById(id)?.remove()}catch(_){}
-   }
- }
-
- function clear(immediate=false){
-   clearTimeout(timer);
-   timer=0;
-   const node=active;
-   active=null;
-   if(!node)return false;
-   if(immediate){
-     try{node.remove()}catch(_){}
-     return true;
-   }
-   node.classList.add('closing');
-   setTimeout(()=>{try{node.remove()}catch(_){}},210);
-   return true;
- }
-
- const COMBO_ASSETS={
-   // Use visually verified image files. The AVIF variants can render corrupt
-   // rectangles / scanlines even while network loading succeeds (no onerror).
-   lion:{3:'assets/companions/lion/lion_combo_3.webp',5:'assets/companions/lion/lion_combo_5.webp'},
-   cat:{3:'assets/companions/cat/cat_combo_3.webp',5:'assets/companions/cat/cat_combo_5.webp'},
-   eagle:{3:'assets/companions/eagle/eagle_combo_3.avif',5:'assets/companions/eagle/eagle_combo_5.avif'},
-   turtle:{3:'assets/companions/turtle/turtle_combo_3.avif',5:'assets/companions/turtle/turtle_combo_5.avif'},
-   owl:{3:'assets/companions/owl/owl_combo_3.avif',5:'assets/companions/owl/owl_combo_5.avif'},
-   wolf:{3:'assets/companions/wolf/wolf_combo_3.avif',5:'assets/companions/wolf/wolf_combo_5.avif'}
- };
-
- function selectedCompanion(){
-   let id='owl';
-   try{id=String(window.DEEN_COMPANION_ASSETS?.selected?.()||state?.profile?.companion||'owl').toLowerCase()}catch(_){}
-   return COMBO_ASSETS[id]?id:'owl';
- }
-
- function fallbackCompanionSrc(){
-   const id=selectedCompanion();
-   const live=document.querySelector('#lesson .question-frame .deen-companion-runtime-img');
-   if(live?.complete && live?.naturalWidth>0 && live.src)return live.src;
-   if(live?.src)return live.src;
-
-   try{
-     const s=window.DEEN_COMPANION_ASSETS?.asset?.('lesson_idle');
-     if(s)return s;
-   }catch(_){}
-
-   return 'assets/companions/'+id+'/'+id+'_lesson_idle.png?v='+BUILD;
- }
-
- function comboCompanionSrc(combo){
-   const id=selectedCompanion();
-   const tier=(Number(combo)===5)?5:3;
-   return (COMBO_ASSETS[id]?.[tier]||'')+'?v='+BUILD;
- }
-
- function show(detail={},combo=3){
-   removeOld();
-   clear(true);
-
-   const frame=document.querySelector('#lesson .question-frame');
-   if(!frame)return false;
-
-   const src=comboCompanionSrc(combo);
-   if(!src)return false;
-   source=src;
-
-   const overlay=document.createElement('div');
-   overlay.id='deenDirectComboRise';

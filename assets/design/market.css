@@ -472,3 +472,5 @@ html body .app-header .stats .lv-pill .lv-tx{display:none!important}
 /* small drawings used in place of emoji */
 .ds-pic{display:inline-block;width:1.25em;height:1.25em;vertical-align:-.27em;flex:none}
 .dcz-entry-pet{width:28px;height:28px;object-fit:contain;vertical-align:-8px;margin-inline-end:8px}
+
+html:is([lang=de],[lang=fr]) body #marketScreen .mk-chest b{font-size:clamp(11px,3.3vw,15px)!important;letter-spacing:-.01em}

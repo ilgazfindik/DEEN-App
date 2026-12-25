@@ -103,6 +103,9 @@ function startStageBase(id){
 }
 /* Answers given in the learner's own words. A circumflex, a hyphen or one slipped letter does not make a known word wrong; an
    answer that is a whole sentence cannot be compared letter by letter at all, so the learner looks at it and says. */
+/* One line in the five languages of the app, for texts that are written here and not in a table. */
+window.deenLang=()=>{let l='tr';try{l=window.DEEN_APP_LOCALE?.get?.()||'tr'}catch(_){}return ['tr','en','de','fr','ar'].includes(l)?l:'en'};
+window.deenL=(tr,en,de,fr,ar)=>({tr,en,de,fr,ar})[window.deenLang()];
 const deenPlain=x=>String(x??'').toLocaleLowerCase('tr-TR').replace(/ı/g,'i').normalize('NFKD').replace(/[\u0300-\u036f]/g,'').replace(/ß/g,'ss').replace(/[\s\-‐-―.,;:!?'"“”‘’()«»،؛؟_]+/g,'');
 function deenNear(a,b){a=deenPlain(a);b=deenPlain(b);if(!a||!b)return false;if(a===b)return true;if(Math.min(a.length,b.length)<6||Math.abs(a.length-b.length)>1||/\d/.test(a+b))return false;
  let i=0;while(i<a.length&&a[i]===b[i])i++;return a.slice(i+1)===b.slice(i+1)||a.slice(i+1)===b.slice(i)||a.slice(i)===b.slice(i+1)}
@@ -369,6 +372,3 @@ function renderFillBlank(q,area){
  if(Array.isArray(q.options_tr) && q.options_tr.length){
    if(frame)frame.classList.add('v1039-fill-duo','v1040-fill-interactive');
    document.documentElement.dataset.deenFillRenderer='core09-v1041';
-   if(frame)frame.dataset.deenFillRenderer='core09-v1041';
-
-   const currentSentenceEl=()=>frame?.querySelector('.deen-character-question-text')||document.getElementById('questionText');
