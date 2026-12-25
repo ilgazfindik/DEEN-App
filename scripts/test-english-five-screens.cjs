@@ -48,7 +48,7 @@ const server=http.createServer((req,res)=>{const n=decodeURIComponent((req.url||
  await show('05-home',"navigate('learnScreen')",'#learnScreen',[],[]);
  const samples={
   'Şimdi bilgiyi sabitle.':'Reinforce What You Learned',
-  '5 soruluk adaptif tekrar, bugünkü öğrenmeyi hafızada tutmaya yardım eder.':'A five-question adaptive review helps you remember what you learned today.',
+  '5 soruluk kısa bir tekrar, öğrendiklerini aklında tutmana yardım eder.':'A five-question adaptive review helps you remember what you learned today.',
   '5 SORULUK HATIRLAMA':'5-QUESTION RECALL',
   'BÖLÜME BAŞLA':'START STAGE',
   '0/3 Task':'0/3 Tasks',

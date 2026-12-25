@@ -136,3 +136,5 @@ html body #cityCard{margin:14px 0 0}
 
 /* Nothing talks over the invitation */
 html.cty-inviting .soc-bubble,html.cty-inviting #v5Toast{display:none!important}
+
+.cty.walking .cty-card button{pointer-events:none;opacity:.55;animation:ctyWalk .7s ease-in-out infinite alternate}@keyframes ctyWalk{to{opacity:.85}}

@@ -131,7 +131,7 @@
   let src=[];try{src=window.DEEN_BASE_QUESTIONS||(typeof QUESTIONS!=='undefined'?QUESTIONS:[])}catch(_){}
   // Everyone gets the same questions, beginners included: easy ones only, understandable without having seen a unit, and
   // not about chapter and verse numbers.
-  const plain=q=>q.difficulty==='easy'&&!/ünite|bu derste|Ilnura|Temel kavram:|Mâtür|Eş'ar|mezhep|\d+[:.]\s?\d|\d+\.\s?[âa]yet/i.test(q.question_tr+' '+q.options_tr.join(' '));
+  const plain=q=>q.difficulty==='easy'&&!/tedbir|ünite|bu derste|Ilnura|Temel kavram:|Mâtür|Eş'ar|mezhep|\d+[:.]\s?\d|\d+\.\s?[âa]yet/i.test(q.question_tr+' '+q.options_tr.join(' '));
   return src.filter(q=>q&&(q.activity_type==='multiple_choice'||q.activity_type==='true_false')&&Array.isArray(q.options_tr)&&q.options_tr.includes(q.correct_answer)&&!retired(q)&&!window.deenSensitive?.(q)&&plain(q))
    .sort((a,b)=>a.id<b.id?-1:1);
  }
@@ -431,7 +431,8 @@
    '<button type="button" class="soc-tile dq'+(d&&d.complete?' done':'')+'" data-soc="daily">'+SUN+'<span class="soc-tx"><b>'+esc(t.dq)+'</b><span class="soc-pips">'+pips+'</span></span></button>'+
    (!all?'':'<button type="button" class="soc-tile se" data-soc="season">'+MOON+'<span class="soc-tx"><b>'+esc(t.season)+(s.step>s.claimed.length?'<i class="soc-new"></i>':'')+'</b><span class="soc-pbar"><i style="width:'+Math.round(100*s.step/STEPS)+'%"></i></span></span></button>');
   if(!row){row=document.createElement('div');row.id='socRow';row.className='soc-row'}
-  const after=document.getElementById('dayCard')||document.getElementById('v622StreakPanel')||anchor;if(row.previousElementSibling!==after)after.after(row);
+  // Below the city card when it is there: that one hangs on the day card too, and the two must not push each other away.
+  const after=document.getElementById('cityCard')||document.getElementById('dayCard')||document.getElementById('v622StreakPanel')||anchor;if(row.previousElementSibling!==after)after.after(row);
   row.classList.toggle('one',!all);if(row.dataset.sig!==html){row.dataset.sig=html;row.innerHTML=html}
   row.dir=lang()==='ar'?'rtl':'ltr';renderQuest();
  }

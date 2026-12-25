@@ -10,9 +10,9 @@
 
  const L={
   tr:{eyebrow:'HATIRLA · PEKİŞTİR',title:['Unutmaya göre çalışan ','tekrar.'],sub:'Plan, geçmiş cevaplarına ve tekrar zamanlarına göre kendini ayarlar.',
-   planEyebrow:'HAFIZA PLANI',live:'Canlı',planTitle:'Bugünkü hafıza planın',planDue:'Vadesi gelen bilgiler önce geliyor.',planBalanced:'Bugün vadesi gelen tekrar yok; bu sorular zayıf kavramlarını pekiştirir.',
+   planEyebrow:'HAFIZA PLANI',live:'Canlı',planTitle:'Bugünkü hafıza planın',planDue:'Vadesi gelen bilgiler önce geliyor.',planBalanced:'Bugün tekrar zamanı gelen soru yok; zorlandığın konulara bakıyoruz.',
    questionsCaps:'SORU',statDue:'Bekleyen',statMistakes:'Yanlış',statWeak:'Zayıf kavram',statMemory:'Hafıza gücü',
-   start:'Adaptif tekrarı başlat',startMeta:'{n} soru · ~{m} dk',modes:'Tekrar modları',
+   start:'Tekrara başla',startMeta:'{n} soru · ~{m} dk',modes:'Tekrar modları',
    mistakes:'Yanlışların',mistakesDesc:'Kaçırdıklarına odaklan',weak:'Zayıf kavramlar',weakDesc:'Anlayışını güçlendir',quick:'Hızlı tekrar',quickDesc:'Kısa ve etkili',due:'Vadesi gelenler',dueDesc:'Unutmadan hatırla',
    q:n=>n+' soru',c:n=>n+' kavram',free:'Ücretsiz',energy:n=>n+' enerji',emptyMode:'Şu an boş',
    memory:'Hafıza haritası',memorySub:'Güçlendirmen gereken kavramlar',bandWeak:'Öncelikli',bandDeveloping:'Gelişiyor',bandSteady:'Dengeli',dueN:n=>n+' tekrar bekliyor',

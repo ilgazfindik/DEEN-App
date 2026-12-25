@@ -164,7 +164,7 @@
  // Nothing is preselected and the step cannot be passed over: the page before it moves on by itself, so a second tap on
  // "continue" used to land here and quietly made a child an adult.
  function ageNext(){
-  if(LIVE&&!state.onboardingAgeChosen){const l=document.querySelector('#v998Onboarding .v998-list');if(l){l.classList.remove('is-error');void l.offsetWidth;l.classList.add('is-error')}try{toast?.(T('whyPick'))}catch(e){}return}
+  if(LIVE&&!state.onboardingAgeChosen){const l=document.querySelector('#v998Onboarding .v998-list');if(l){l.classList.remove('is-error');void l.offsetWidth;l.classList.add('is-error')}{const q=document.querySelector('#v998Onboarding .v998-copy p');if(q){q.textContent=T('whyPick');q.classList.add('is-error')}}return}
   if(!state.onboardingAgeChosen){state.learningProfile='adult';try{window.DEEN_AGE_PROFILE?.set?.('adult',{persist:false,refresh:false})}catch(e){}try{saveState()}catch(e){}}
   render(3);
  }
@@ -279,7 +279,7 @@
   clearTimeout(reason.t);reason.t=setTimeout(()=>{if(document.querySelector('#v998Onboarding[data-sub="why"]'))render(2)},420);
  }
  function reasonNext(){
-  if(!state.learningReason){const l=document.querySelector('#v998Onboarding .v998-list');if(l){l.classList.remove('is-error');void l.offsetWidth;l.classList.add('is-error')}try{toast?.(T('whyPick'))}catch(e){}return}
+  if(!state.learningReason){const l=document.querySelector('#v998Onboarding .v998-list');if(l){l.classList.remove('is-error');void l.offsetWidth;l.classList.add('is-error')}{const q=document.querySelector('#v998Onboarding .v998-copy p');if(q){q.textContent=T('whyPick');q.classList.add('is-error')}}return}
   render(2);
  }
 

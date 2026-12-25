@@ -621,7 +621,7 @@
    earnT:'Bugünkü kazanç',earnLeft:n=>n>0?n+' Pırıltı daha kazanabilirsin':'Bugünkü ders Pırıltı’sının hepsini topladın',noSp:'Pırıltı’n yetmiyor. Bir ders bitir, Pırıltı kazan.',goLesson:'Derse git',
    quests:'Günlük görevler',q:{l1:'1 ders bitir',pf:'Bir dersi hatasız bitir',l3:'3 ders bitir'},claim:'AL',claimed:'Alındı',
    cal:'7 günlük takvim',calDay:n=>n+'. gün',calToday:'Bugünün ödülü hazır',calDone:'Yarın yine gel',calNote:'Bir gün kaçırırsan takvim sıfırlanmaz, kaldığın yerden devam eder.',
-   slots:'Sandık yuvaları',slotLeft:n=>n+' ders kaldı',slotOpen:'AÇ!',slotEmpty:'Görevle dolar',slotFull:'Yuvalar dolu; bu sandık Pırıltı olarak verildi.',slotAdded:'Sandık yuvana eklendi.',
+   slots:'Sandık yuvaları',slotLeft:n=>n+' ders kaldı',slotOpen:'AÇ!',slotEmpty:'Görevle dolar',slotFull:'Yuvalar dolu; bu sandık Pırıltı olarak verildi.',slotAdded:'Sandığın Market’te seni bekliyor.',
    prem:'Premium rafı',premChest:'Aylık Nadir sandık',premOff:'Vitrinde ek %10',premFrame:'Premium çerçevesi',premGo:'Premium’a geç',premSoon:'Premium yakında',premTaken:'Bu ayın sandığını aldın',
    rwSp:n=>'+'+n+' Pırıltı',rwFreeze:'Seri koruması',rwXp:n=>n+' dk Çift XP',rwChest:r=>({common:'Sıradan',rare:'Ender',epic:'Nadir',legendary:'Efsanevi'}[r])+' sandık'},
   en:{pack:'Weekly Pack',packD:'Rare chest, 1 streak freeze and '+PACK_XP_MIN+' min of double XP',packVal:n=>'Worth '+n+' Sparkles',packOnce:'Once a week',packGot:'You got this week’s pack',packGo:'Pack opened!',
@@ -657,7 +657,10 @@
  const chestOf=r=>CHESTS.find(c=>c.r===r)||CHESTS[0];
  const chestImg=r=>'<img src="assets/design/market/chest-'+r+'.webp" alt="" loading="lazy" decoding="async">';
  const month=()=>today().slice(0,7);
- function dayStats(){const mm=mmeta();healDays(mm);return mm.day&&usedDay(mm.day.date)?mm.day:(mm.day={date:today(),n:0,perfect:0,q:{}})}
+ function dayStats(){const mm=mmeta();healDays(mm);if(mm.day&&usedDay(mm.day.date))return mm.day;const old=mm.day;mm.day={date:today(),n:0,perfect:0,q:{}};if(old)leftOver(old);return mm.day}
+ // What was earned yesterday and never collected is not lost: it is handed over in the morning.
+ const LEFT={tr:'Dünkü ödüllerin eklendi',en:'Yesterday’s rewards were added',de:'Deine Belohnungen von gestern sind da',fr:'Tes récompenses d’hier ont été ajoutées',ar:'أُضيفت مكافآت الأمس'};
+ function leftOver(o){let n=0;for(const q of QUESTS){if(o.q?.[q.id])continue;if((q.by==='perfect'?Number(o.perfect)||0:Number(o.n)||0)>=q.need){(o.q=o.q||{})[q.id]=1;try{give(q.rw,'quest');n++}catch(_){}}}if(n){saveAll();setTimeout(()=>{try{toast(LEFT[lang()]||LEFT.tr);dayCard();gemPill()}catch(_){}},2500)}}
  const lessonsDone=()=>Number(mmeta().lessonsDone)||0;
  // Half of the answers right is a pass; below it a lesson gives no Sparkles and does not count for quests.
  const failed=h=>{const n=Number(h.total)||0;return n>0&&Number.isFinite(Number(h.correct))&&Number(h.correct)/n<.5};
@@ -779,7 +782,7 @@
     const have=Math.min(q.need,q.by==='perfect'?d.perfect:d.n),done=!!d.q[q.id],ready=!done&&have>=q.need;
     return '<div class="dc-q'+(done?' done':ready?' ready':'')+'"><i aria-hidden="true">'+(done?'✓':q.need>1?have+'/'+q.need:'')+'</i><b>'+esc(L.q[q.id])+'</b>'+(ready?'<button type="button" data-dc-quest="'+q.id+'">'+esc(L.claim)+'</button>':'<u>'+(q.rw.k==='sp'?'+'+q.rw.n+GEM:rwArt(q.rw))+'</u>')+'</div>'}).join('')+
    '<div class="dc-cal" role="group" aria-label="'+esc(L.cal)+'">'+CAL.map((rw,i)=>{const got=i<cur,now=i===cur&&s.ready;
-    return '<button type="button" class="'+(got?'got':now?'now':'')+'" data-dc-cal="'+i+'" aria-label="'+esc(L.calDay(i+1)+': '+rwLabel(rw))+'">'+(got?'✓':now?rwArt(rw):i===6?chestImg(rw.r||'rare'):i+1)+'</button>'}).join('')+'</div>';
+    return '<button type="button" class="'+(got?'got':now?'now':'')+'" data-dc-cal="'+i+'" aria-label="'+esc(L.calDay(i+1)+': '+rwLabel(rw))+'">'+(got?'✓':now?rwArt(rw)+'<u>'+esc(L.claim)+'</u>':i===6?chestImg(rw.r||'rare'):i+1)+'</button>'}).join('')+'</div>';
   if(!el){el=document.createElement('section');el.id='dayCard';
    el.addEventListener('click',e=>{
     const q=e.target.closest('[data-dc-quest]'),c=e.target.closest('[data-dc-cal]');let m=null;

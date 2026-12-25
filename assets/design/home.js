@@ -113,7 +113,7 @@
    if(!TURKISH.test(text)&&!MINI_LESSON.test(text))continue;
    let out=text;
    if(MINI_WORD[code])out=out.replace(MINI_LESSON,(_,a,b)=>MINI_WORD[code]+' '+a+'/'+b);
-   if(C.due)out=out.replace(/^(\d+) tekrar vadesi geldi; kısa plan en önemlileri seçer\.$/,(_,n)=>C.due(Number(n)));
+   if(C.due)out=out.replace(/^(\d+) soruyu tekrar etme zamanı; en önemlilerini seçtik\.$/,(_,n)=>C.due(Number(n)));
    if(C.final)out=out.replace(/Kısım (\d+) finali · (\d+) soru/,(_,k,q)=>C.final(k,q));
    if(C.part)out=out.replace(/Kısım (\d+) finali/,(_,k)=>C.part(k));
    // Final details arrive as "<final title> · Kısım n finali · m soru"; the title has a table entry.
