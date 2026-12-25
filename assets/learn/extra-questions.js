@@ -2,7 +2,7 @@
 (()=>{
  'use strict';
  if(window.DEEN_EXTRA_QUESTIONS)return;
- const HASHES={"en": "1d134df8738492d1a1093dd3990234751c7f5a7fe51465f53ce72476cfc5682e", "de": "d630bd02ac72c545f621f81e08fb1da5e7e1585501d7dec3d4bc3545294fc9e1", "fr": "99132f55071b30adf583bf7f8b43feaa4513ca7e47d8c01220c8a37b804bdca3", "ar": "475e9f56838319c46e715aabe77f6cea77c686d635b2ae914e8c1b7846dd79a9"};
+ const HASHES={"en": "1d134df8738492d1a1093dd3990234751c7f5a7fe51465f53ce72476cfc5682e", "de": "158e1c8bedc07297252b9819127417816595650658b76fe4fbc715ba67c199b0", "fr": "99132f55071b30adf583bf7f8b43feaa4513ca7e47d8c01220c8a37b804bdca3", "ar": "475e9f56838319c46e715aabe77f6cea77c686d635b2ae914e8c1b7846dd79a9"};
  window.DEEN_EXTRA_I18N=Object.create(null);
  const jobs=Object.create(null);
  // Loads the translations of one language (not Turkish) on demand and checks them against the SHA-256 above.
