@@ -49,7 +49,8 @@
  const FAM='deen_family_v1',fam=()=>{try{return JSON.parse(localStorage.getItem(FAM)||'{}')||{}}catch(_){return{}}},setFam=o=>{try{localStorage.setItem(FAM,JSON.stringify(Object.assign(fam(),o)))}catch(_){}};
  let sumA=0,sumB=0,pin='';
  // In the child (8-12) profile there is no account, league or circle: name and progress stay on the device.
- const child=()=>app()?.learningProfile==='child';
+ // Nobody is a child before the age was asked: the engine's default must not keep a returning grown-up from signing in.
+ const child=()=>{const s=app();return !!s?.onboarded&&s.learningProfile==='child'};
  const CH={tr:'Çocuk (8–12) profilinde hesap, lig ve halka kapalıdır. İlerleme yalnızca bu cihazda kalır.',en:'In the child (8–12) profile there is no account, league or circle. Progress stays on this device only.',de:'Im Kinderprofil (8–12) gibt es kein Konto, keine Liga und keinen Kreis. Der Fortschritt bleibt nur auf diesem Gerät.',fr:'Dans le profil enfant (8–12), il n’y a ni compte, ni ligue, ni cercle. Les progrès restent uniquement sur cet appareil.',ar:'في ملف الطفل (8–12) لا يوجد حساب ولا دوري ولا حلقة، ويبقى التقدّم على هذا الجهاز فقط.'},childNote=()=>CH[window.DEEN_APP_LOCALE?.get?.()]||CH.tr;
  // A grown-up answers first; then whatever was waiting goes on (leaving the child profile, for example).
  let after=null;function adult(fn){gate();after=fn}
