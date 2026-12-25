@@ -26,10 +26,10 @@ const server=http.createServer((req,res)=>{let p=path.join(root,decodeURICompone
  const endLesson=async page=>{await page.evaluate(()=>{try{closeLesson&&closeLesson()}catch(_){}});await page.waitForTimeout(700)};
  // Starts a stage until its lesson asks a definition question (lessons draw their questions at random), then waits for the envelope.
  async function startDefLesson(page,id){
-  for(let t=0;t<12;t++){await page.evaluate(id=>{state.energy=30;startStage(id)},id);await page.waitForTimeout(300);
+  for(let t=0;t<40;t++){await page.evaluate(id=>{state.energy=30;startStage(id)},id);await page.waitForTimeout(300);
    if(await page.evaluate(()=>DEEN_DS_ENVELOPE.conceptLesson(session)&&DEEN_DS_ENVELOPE.stageNotes(session,2).length>0)){for(let k=0;k<16;k++){await page.waitForTimeout(500);await closeCard(page);if(await page.locator('.ds-env-overlay').count())return true}return false}
    await endLesson(page)}
-  throw new Error(id+': no lesson with a definition question in 12 tries');
+  throw new Error(id+': no lesson with a definition question in 40 tries');
  }
  for(const lang of ['tr','en']){
   const {ctx,page}=await open(lang,true);

@@ -155,4 +155,4 @@ Açık kalanlar:
 - Çocuk oyuncu raporundan sonraya kalan: soruların çocuk diline uygun ayrı bir hâli.
 - Yetişkin oyuncu raporundan sonraya kalanlar: eklenen doğru/yanlış sorularına daha çok "Yanlış" cevaplı soru, "Challenge" aşama adları, ısınma sorusunun aynı gün derste yinelenmesi, akşam vakti girince "vakit girdi" yazısı, bağlantı yokken üyelik hatası.
 - Ayet okunuşları (256 ayet) `scripts/quran_reading.py` ile harekeli metinden kuralla üretiliyor; bir hocanın göz atması iyi olur.
-- Şehir eklemeleri hazır (süs dükkânı, derste biten inşaat, iftar sofrası/mahya/davulcu, arkadaşa yardım). `supabase/migrations/20261226_city_help.sql` canlı veritabanına yayınla birlikte, onaydan sonra uygulanacak.
+- Şehir eklemeleri hazır (süs dükkânı, derste biten inşaat, iftar sofrası/mahya/davulcu, arkadaşa yardım). `20261226_city_help.sql` canlıda.
