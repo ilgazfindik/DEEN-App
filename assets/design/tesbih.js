@@ -66,7 +66,7 @@
    earnLv:n=>n+'. seviyede açılır',earnSt:n=>n+' günlük seriyle açılır',need:'Biraz daha Pırıltı gerekiyor. Ders bitirerek kazanabilirsin.',bought:'Tesbih senin! Kullanmaya başladın.',
    only:'Sadece görünüm: zikir ve sayaç her tesbihte aynıdır.',privateNote:'Zikir puanlanmaz; bu sayıyı sadece sen görürsün.',
    entry:'Tesbih',entryD:'Zikirlerini dokunarak say. Kaldığın yer saklanır.',entryGo:'Tesbihi aç',where:(z,n,t)=>z+' '+n+' / '+t,
-   rar:{common:'Sıradan',rare:'Ender',epic:'Nadir',legendary:'Efsanevi'},
+   rar:{common:'Sıradan',rare:'Nadir',epic:'Destansı',legendary:'Efsanevi'},
    names:{wood:'Ahşap',walnut:'Ceviz',olive:'Zeytin ağacı',ebony:'Abanoz',amber:'Kehribar',jade:'Yeşim',agate:'Akik',pearl:'Sedef',lapis:'Lacivert taş',silver:'Gümüş püsküllü',gold:'Altın işlemeli',nur:'Nur'}},
   en:{title:'Prayer beads',list:'Dhikr',skins:'My beads',tesbihat:'After-prayer tasbih',tesbihatD:'33 Subhanallah · 33 Alhamdulillah · 33 Allahu akbar · 1 La ilaha illallahu wahdah…',
    tap:'Tap · hold to reset',round:n=>'Round '+n,today:n=>'Today '+n,done:n=>n+' done',next:z=>'Next: '+z,allDone:'Tasbih complete',again:'Start again',cont:'Continue',

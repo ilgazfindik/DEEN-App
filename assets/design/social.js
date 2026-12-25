@@ -165,7 +165,8 @@
   const done=dqToday();if(done&&done.complete)return showDailyEnd(done);
   overlay('soc-dq','<p class="soc-load">'+esc(T().loading)+'</p>');
   const mine=ov,qs=await todays();if(ov!==mine)return;if(!qs.length){closeOv();return}
-  run={qs,i:0,marks:[],answered:false};paintQ();
+  const sig=qs.map(q=>q.id).join(),old=read(DQ+'_run',null),go=old&&old.sig===sig&&Array.isArray(old.marks)?old.marks.slice(0,qs.length):[];
+  run={qs,sig,i:Math.min(go.length,qs.length-1),marks:go,answered:false};if(go.length>=qs.length)return dqEnd();paintQ();
  }
  function paintQ(){
   const t=T(),q=run.qs[run.i];
@@ -173,7 +174,7 @@
    '<h2 class="soc-dq-q">'+esc(q.text)+'</h2><div class="soc-dq-opts">'+q.options.map((o,k)=>'<button type="button" class="soc-opt" data-soc="pick" data-k="'+k+'">'+esc(o)+'</button>').join('')+'</div><div class="soc-dq-fb"></div>');
  }
  function pick(k){
-  if(!run||run.answered)return;run.answered=true;const t=T(),q=run.qs[run.i],ok=q.options[k]===q.answer;run.marks.push(ok);
+  if(!run||run.answered)return;run.answered=true;const t=T(),q=run.qs[run.i],ok=q.options[k]===q.answer;run.marks.push(ok);write(DQ+'_run',{sig:run.sig,marks:run.marks});
   ov.querySelectorAll('.soc-opt').forEach((b,j)=>{b.disabled=true;if(q.options[j]===q.answer)b.classList.add('ok');else if(j===k)b.classList.add('no')});
   haptic(ok?'success':'error');sound(ok?'correct':'wrong');
   const last=run.i===run.qs.length-1;
@@ -223,6 +224,7 @@
  function watchLessons(){
   try{if(typeof session!=='undefined'&&session?.stage?.title)lastStage=String(session.stage.title)}catch(_){}
   let n=null;try{n=daily().lessons}catch(_){return}
+  const rq=read(QUEST,null);if(rq&&n-rq.base>=rq.need)questProgress();
   if(lastLessons==null||n<lastLessons){lastLessons=n;return}
   if(n>lastLessons&&!inLesson()){
    lastLessons=n;questProgress();

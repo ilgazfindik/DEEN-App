@@ -13,7 +13,7 @@
  const T={
   tr:{level:'Seviye',lv:n=>'Seviye '+n,toNext:(n,x)=>(n)+'. seviyeye '+x+' XP',path:'Seviye yolu',how:'XP nasıl kazanılır?',
    ways:['Ders bitir: 100 XP’ye kadar','Hatasız ders: ek XP','Tekrar yap: 40–45 XP','Günlük hedefini tamamla: ek XP'],note:'XP yalnızca öğrenmeyi ölçer. İbadetlere puan verilmez.',
-   up:'SEVİYE ATLADIN',cont:'Devam et',next:(n,r)=>n+'. seviyede: '+r,now:'Şimdi',got:'Alındı',sp:n=>'+'+n+' Pırıltı',chest:r=>({rare:'Ender',epic:'Nadir'}[r])+' sandık',
+   up:'SEVİYE ATLADIN',cont:'Devam et',next:(n,r)=>n+'. seviyede: '+r,now:'Şimdi',got:'Alındı',sp:n=>'+'+n+' Pırıltı',chest:r=>({rare:'Nadir',epic:'Destansı'}[r])+' sandık',
    animal:a=>({lion:'Aslan',cat:'Kedi',wolf:'Kurt',owl:'Baykuş',turtle:'Kaplumbağa',eagle:'Kartal'}[a])+' açıldı',frame:'Nur çerçevesi',close:'Kapat'},
   en:{level:'Level',lv:n=>'Level '+n,toNext:(n,x)=>x+' XP to level '+n,path:'Level path',how:'How to earn XP',
    ways:['Finish a lesson: up to 100 XP','No mistakes: bonus XP','Review: 40–45 XP','Reach your daily goal: bonus XP'],note:'XP only measures learning. Worship is never scored.',

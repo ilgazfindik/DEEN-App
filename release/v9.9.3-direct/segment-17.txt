@@ -9,9 +9,9 @@
       {key:'mastery_rehearsal',title:'Ustalık Provası',goal:'Challenge öncesi tüm yapıyı karma biçimde kullan.',types:['scenario','error_spotting','build_sequence','progressive_recall','multiple_choice','matching'],cog:['application','recall'],dif:['medium','hard'],target:6,accent:'#e5cf87',adaptive:true}
     ],
     listen:[
-      {key:'listen_recognize',title:'Sesi Tanı',goal:'Resmî kaydı dinleyerek doğru ifadeyi tanı.',types:['listening_select','multiple_choice','true_false'],cog:['recognition'],dif:['easy','medium'],target:4,accent:'#66d5e6',audio:true},
-      {key:'listen_meaning',title:'Anlamı Seç',goal:'Dinlediğin ifadenin anlamını doğru seçenekle eşleştir.',types:['listening_meaning','listening_select','multiple_choice'],cog:['recognition','recall'],dif:['easy','medium'],target:4,accent:'#70cadf',audio:true},
-      {key:'listen_retrieve',title:'Dinle ve Hatırla',goal:'Dinledikten sonra ifadeyi ve anlamını geri çağır.',types:['listening_meaning','listening_select','fill_blank','multiple_choice'],cog:['recall','application'],dif:['medium','hard'],target:4,accent:'#dfc979',audio:true}
+      {key:'listen_recognize',title:'Sesi Tanı',goal:'Temel kavramı güvenli biçimde tanı.',types:['listening_select','multiple_choice','true_false'],cog:['recognition'],dif:['easy','medium'],target:4,accent:'#66d5e6',audio:true},
+      {key:'listen_meaning',title:'Anlamı Seç',goal:'Kavramları doğru anlam ve örneklerle bağla.',types:['listening_meaning','listening_select','multiple_choice'],cog:['recognition','recall'],dif:['easy','medium'],target:4,accent:'#70cadf',audio:true},
+      {key:'listen_retrieve',title:'Dinle ve Hatırla',goal:'Cevabı görmeden bilgiyi zihninden geri çağır.',types:['listening_meaning','listening_select','fill_blank','multiple_choice'],cog:['recall','application'],dif:['medium','hard'],target:4,accent:'#dfc979',audio:true}
     ],
     mastery:[
       {key:'mastery',title:'Ünite Challenge',goal:'Ünitenin temel kavramlarını farklı soru biçimleriyle ustalık seviyesinde kullan.',types:['scenario','error_spotting','progressive_recall','multiple_choice','matching','fill_blank','true_false','build_sequence'],cog:['application','recall','recognition'],dif:['hard','medium','easy'],target:10,accent:'#e8cf78',adaptive:true,challenge:true}
@@ -374,6 +374,8 @@
     let s=Math.random()*.15;
     // The very first lessons ask in plain, short words: no verse numbers, no dates, nothing only a reader of books knows.
     if(p.gentle){const t=String(q.question_tr||'');if(BOOKISH.test(t+' '+String(q.correct_answer||'')))s-=9;if(t.length>85)s-=2;if(q.activity_type==='true_false')s+=.6;/* what the cards before the first lesson have just told */if(/müslüman|kur.an|islam|selam/i.test(t))s+=1.5}
+    // Most true/false questions of the bank are true; the false ones come first so that "true" is no safe guess.
+    if(q.activity_type==='true_false'&&!p.gentle)s+=/^(Yanlış|False)$/i.test(String(q.correct_answer))?0.6:-0.6;
     const ti=p.types.indexOf(q.activity_type);if(ti>=0)s+=5-ti*.25;
     if(p.cog.includes(q.cognitive_level))s+=2.1;
     const di=p.dif.indexOf(q.difficulty);if(di>=0)s+=1.5-di*.15;
@@ -559,6 +561,3 @@
     profile:(id,no)=>{const d=defById(id);return d?clone(profile(d,no)):null},
     roadmap:id=>{const d=defById(id);return d?clone(roadmap(d)):[]},
     choose:(id,no,seen=[])=>{const d=defById(id);if(!d)return[];const um=unitMeta(d.unit),before=[...um.firstPassSeenIds];if(Array.isArray(seen)&&seen.length)um.firstPassSeenIds=[...new Set(seen)];const out=compose(d,no,{persist:false,ignoreAssignment:true});um.firstPassSeenIds=before;return out},
-    exposure:u=>clone(exposure(u)),
-    uniqueCap:id=>{const d=defById(id);return d?uniqueCap(d):0},
-    lessonNewQuota:(id,no)=>{const d=defById(id);return d?lessonNewQuota(d,no):0},

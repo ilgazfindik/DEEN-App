@@ -1,3 +1,4 @@
+    if(!cur)return{kind:'done',label:'ÖĞRENME YOLUNA DÖN',action:'DEEN_SHOW_PATH()',title:'Bugünün yolculuğu tamamlandı.',detail:'Bugün için zorunlu bir adım kalmadı. Daha fazlası tamamen isteğe bağlı.'};
     if(cur.type==='review'){
       if(st.reviewAvailable)return{kind:'review',label:st.warmupFirst&&!st.lessons?'5 SORULUK ISINMA':'5 SORULUK HATIRLAMA',action:"startSmartReview('quick')",title:st.warmupFirst&&!st.lessons?'Önce hafızanı ısıt.':'Şimdi bilgiyi sabitle.',detail:st.due?`${st.due} soruyu tekrar etme zamanı; en önemlilerini seçtik.`:'5 soruluk kısa bir tekrar, öğrendiklerini aklında tutmana yardım eder.'};
       if(st.nextLearning)return{kind:'lesson',label:'DERSLE DEVAM ET',action:st.nextLearning.action,title:'Tekrar planı dersinden sonra oluşacak.',detail:st.nextLearning.title+' · '+st.nextLearning.detail};
@@ -167,7 +168,7 @@
   };
   window.quests=function(){
     const st=syncQuests(day(),false),c=dailyChest();const rows=st.rows.map(q=>`<div class="v660-quest ${q.sealed?'done':''}"><div class="head"><b>${q.sealed?'✓ ':''}${esc(q.label)}</b><span>${Math.min(q.value,q.target)}/${q.target}</span></div>${bar(q.value/q.target*100)}<p>${q.sealed?'<span class="v660-seal">✦ Sandık mührü kazanıldı</span>':'Tamamlandığında günlük sandığa 1 mühür ekler. Doğrudan para/XP basmaz.'}</p></div>`).join('');const locked=!c.ready&&!c.claimed;
-    return rows+`<div class="v660-chest-card ${locked?'locked':''}"><div class="row"><div><strong>${c.claimed?'✓ Günlük sandık açıldı':c.ready?'Günlük sandık hazır':'Günlük sandık'}</strong><small>${c.claimed?'Bugünün yan hedef ödülü toplandı.':'3 görev mührü + Bugünkü Yolculuk tamamlaması gerekir.'}</small></div><b>${c.seals}/3 ✦</b></div>${c.claimed?'<div class="v660-policy">Bugünkü sandık yeniden açılamaz.</div>':`<button ${c.ready?'':'disabled'} onclick="DEEN_ECONOMY.openDailyChest()">${c.ready?'SANDIĞI AÇ':'SANDIK KİLİTLİ'}</button>`}</div>`;
+    return rows+`<div class="v660-chest-card ${locked?'locked':''}"><div class="row"><div><strong>${c.claimed?'✓ Günlük sandık açıldı':c.ready?'Günlük sandık hazır':'Günlük sandık'}</strong><small>${c.claimed?'Bugünün yan hedef ödülü toplandı.':'3 görev mührü + Bugünkü Yolculuk tamamlaması gerekir.'}</small></div><b>${c.seals}/3 ✦</b></div>${c.claimed?'':`<button ${c.ready?'':'disabled'} onclick="DEEN_ECONOMY.openDailyChest()">${c.ready?'SANDIĞI AÇ':'SANDIK KİLİTLİ'}</button>`}</div>`;
   };
   function chestSheet(kind){
     const c=kind==='weekly'?weeklyChest():dailyChest(),title=kind==='weekly'?'Haftalık ritim sandığı':'Günlük sandık',copy=kind==='weekly'?`${c.days}/5 tamamlanmış günlük yolculuk · +${c.reward.xp} XP · +${c.reward.sparkles} Pırıltı · +${c.reward.freeze} seri koruma`:`${c.seals}/3 görev mührü · +${c.reward.sparkles} Pırıltı`;
@@ -265,5 +266,3 @@
   function meta(kind,c){
     if(kind==='daily')return{tier:'KÜÇÜK SANDIK',title:c.claimed?'Günlük sandık açıldı':c.ready?'Günlük sandığın hazır':'Günlük sandık',sub:c.claimed?'Bugünün görev ödülü daha önce toplandı.':c.ready?'3 görev mührü ve Bugünkü Yolculuk tamamlandı.':'3 görev mührü + tamamlanmış Bugünkü Yolculuk gerekir.',medium:false,progress:`${Math.min(Number(c.seals)||0,3)}/3 mühür`,pct:Math.min(100,(Number(c.seals)||0)/3*100)};
     return{tier:'ORTA SANDIK',title:c.claimed?'Haftalık sandık açıldı':c.ready?'Haftalık ritim ödülü hazır':'Haftalık ritim sandığı',sub:c.claimed?'Bu haftanın ödülü daha önce toplandı.':c.ready?'5 farklı günde Daily Journey tamamlandı.':'5 farklı günde Bugünkü Yolculuk tamamla.',medium:true,progress:`${Math.min(Number(c.days)||0,5)}/5 gün`,pct:Math.min(100,(Number(c.days)||0)/5*100)};
-  }
-  function rewardsFor(kind,c,claimedResult){

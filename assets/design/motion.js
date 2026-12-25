@@ -479,6 +479,8 @@
   const code=uiLang(),say=STREAK_SAY[code],more=STREAK_MORE[code],meta=appState().streakMeta||{},week=meta.weeklyActivity||{};
   const today=new Date(),first=new Date(today);first.setDate(today.getDate()-(today.getDay()+6)%7);
   const yesterday=new Date(today);yesterday.setDate(today.getDate()-1);const freezeDays=new Set(meta.freezeDates||[]);
+  // A streak that was bought back does not tick today: today's lesson is still to come.
+  const did=!!week[isoDay(today)]||meta.lastStudyDate===isoDay(today);
   const mile=variant==='up'&&(STREAK_MILESTONES.includes(to)||Date.now()-streakMilestoneAt<120000);
   let names=null;try{names=new Intl.DateTimeFormat(say.locale,{weekday:'narrow'})}catch(_){}
   const d=document.createElement('dialog');d.className='ds-streak'+(mile?' ds-milestone':'')+(variant!=='up'?' ds-'+variant:'');d.setAttribute('aria-labelledby','dsStreakTitle');
@@ -487,12 +489,12 @@
   if(mile)card.querySelector('.ds-ribbon').textContent=more.mile;
   card.querySelector('.old').textContent=String(from);card.querySelector('.new').textContent=String(to);
   card.querySelector('h2').textContent=variant==='freeze'?more.freezeTitle:variant==='lost'?more.lostTitle:say.title(to);
-  card.querySelector('p').textContent=variant==='freeze'?more.freeze(to):variant==='lost'?(to>=1?more.lostNew:more.lostIdle):to===1?say.first:say.more;
+  card.querySelector('p').textContent=variant==='freeze'?more.freeze(to):variant==='lost'?(to>=1?more.lostNew:more.lostIdle):to===1?say.first:did?say.more:deenL("Bugün bir ders çöz ki serin sürsün.","Do one lesson today to keep it going.","Mach heute eine Lektion, damit sie weitergeht.","Fais une leçon aujourd’hui pour la garder.","أكمل درسًا اليوم لتستمر سلسلتك.");
   const row=card.querySelector('.ds-week');
   for(let i=0;i<7;i++){
    const day=new Date(first);day.setDate(first.getDate()+i);const ago=Math.round((today-day)/864e5);
    const ice=ago>0&&freezeDays.has(isoDay(day));
-   const on=!ice&&ago>=0&&((variant==='up'&&ago<to)||!!week[isoDay(day)]);
+   const on=!ice&&ago>=0&&((variant==='up'&&(did?ago<to:ago>0&&ago<=to))||!!week[isoDay(day)]);
    const cell=document.createElement('span');cell.className='ds-day'+(on?' on':'')+(ice?' ice':'')+(ago===0?' today':'');
    const label=document.createElement('b');label.textContent=names?names.format(day):'';cell.append(label,document.createElement('i'));row.append(cell);
   }

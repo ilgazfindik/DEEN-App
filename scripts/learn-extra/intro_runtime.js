@@ -24,7 +24,7 @@
   const rank={fill_blank:0,missing_item:0,progressive_recall:0,next_word:0,matching:1};
   const rows=qs.map(q=>{let r=null;try{r=state.reviewSchedule?.[q.id]}catch(_){}if(r&&Number(r.lastSeen)>0)return null;
    let v=q;if(l!=='tr'&&l!=='ar'){try{v=DEEN_CONTENT_LOCALE.translateQuestion(q,l)}catch(_){v=null}}if(!v)return null;
-   const a=String(v.correct_answer||''),ex=String(v.explanation_tr||'').replace(/\s*\([^()]*(?:TDV|Ansiklopedi|Encyclop|Enzyklop)[^()]*\)/g,'').trim(),says=a&&flat(ex).includes(flat(a))&&!VAGUE.test(ex),kind=q.activity_type;
+   const a=String(v.correct_answer||''),ex=String(v.explanation_tr||'').replace(/\s*\([^()]*(?:TDV|Ansiklopedi|Encyclop|Enzyklop)[^()]*\)/g,'').trim(),says=a&&flat(ex).includes(flat(a))&&!VAGUE.test(ex)&&!/bu iki|these two|diese[nr]? (beiden|zwei)|ces deux|هذين|هاتين/i.test(ex),kind=q.activity_type;
    if(kind==='matching'){const p=(v.pairs||[]).map(x=>x.left+': '+x.right).join(' · ');return p&&p.length<=150?[1,p]:null}
    if(kind in rank){if(says&&ex.length<=190)return[0,ex];const t=String(v.question_tr||'');
     if(!/_{2,}/.test(t)||!a)return null;return[0,t.replace(/^[^:\d]{3,45}:\s+/,'').replace(/_{2,}/,a)]}

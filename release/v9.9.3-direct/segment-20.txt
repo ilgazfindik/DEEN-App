@@ -1,3 +1,5 @@
+  }
+  function rewardsFor(kind,c,claimedResult){
     const r=safe(claimedResult?.reward||c.reward);
     if(kind==='daily')return[{icon:'◇',value:Number(r.sparkles)||0,label:deenL("PIRILTI","SPARKLES","FUNKELN","ÉCLATS","بريق"),key:'sparkles'}];
     return[{icon:'XP',value:Number(r.xp)||0,label:'BONUS XP',key:'xp'},{icon:'◇',value:Number(r.sparkles)||0,label:deenL("PIRILTI","SPARKLES","FUNKELN","ÉCLATS","بريق"),key:'sparkles'},{icon:'❄',value:Number(r.freeze)||0,label:'SERİ KORUMA',key:'freeze'}];

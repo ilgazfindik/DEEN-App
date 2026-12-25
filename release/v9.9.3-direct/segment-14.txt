@@ -1,3 +1,7 @@
+    }
+    s.stageScores=scores;
+
+    const attempts={};
     for(const[k,v]of Object.entries(safeObj(s.stageAttempts))){
       if(/^\d{4}-\d{2}-\d{2}:U\d{2}-S\d{2}$/.test(k)||/^\d{4}-\d{2}-\d{2}:SMART$/.test(k)){
         attempts[k]=finite(v,0,0,1000);
@@ -620,4 +624,3 @@
           small.textContent = `${total}/${total} ders tamamlandı`;
         } else if(meta.completedLessons>0) {
           small.textContent = `${meta.completedLessons}/${total} ders tamamlandı`;
-        } else {

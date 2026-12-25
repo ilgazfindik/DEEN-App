@@ -1,3 +1,6 @@
+    },
+    compose(stageId){
+      const target=stageId.endsWith('S07')?10:7;
       const pool=poolFor(stageId).filter(q=>!audioBlocked(q)&&!deenRetired(q));
       if(pool.length<target)return [];
       const profile=this.profileFor(stageId);
@@ -963,7 +966,3 @@
     const scores={};
     for(const[id,v]of Object.entries(safeObj(s.stageScores))){
       if(validStageIds.has(id))scores[id]=finite(v,0,0,100);
-    }
-    s.stageScores=scores;
-
-    const attempts={};

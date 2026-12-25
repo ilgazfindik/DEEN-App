@@ -52,7 +52,7 @@ const server=http.createServer((req,res)=>{let p=path.join(root,decodeURICompone
  assert.equal(await page.locator('#marketScreen .mk-pity').count(),0,'no bad-luck counters in the shop');
  assert.equal(await page.evaluate(()=>[...document.querySelectorAll('#marketScreen .mk-card')].filter(c=>/◇|mk-sale/.test(c.innerHTML)&&!c.classList.contains('mk-gift')&&!(c.classList.contains('mk-cosc')&&!/^ot_/.test(c.dataset.show||''))).length),0,'no outfits for sale');
  await page.locator('#marketScreen .mk-chest[data-r="epic"]').click();await page.waitForTimeout(700);
- assert.match(await page.locator('.mk-sheet .mk-guar').textContent(),/En az 1 Ender eşya garanti/);
+ assert.match(await page.locator('.mk-sheet .mk-guar').textContent(),/En az 1 Nadir eşya garanti/);
  assert.equal(await page.locator('.mk-sheet .mk-odd b').first().textContent(),'%40');
  if(process.env.SHOT){await page.screenshot({path:process.env.SHOT+'-sheet.png'});}
  await page.locator('.mk-sheet-x').click();await page.waitForTimeout(400);

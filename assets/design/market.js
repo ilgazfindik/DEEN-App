@@ -41,11 +41,11 @@
  const ANIMALS=['lion','cat','wolf','owl','turtle','eagle'];
 
  const T={
-  tr:{guaranteeL:r=>'En az 1 '+({rare:'Ender',epic:'Nadir',legendary:'Efsanevi'}[r])+' eşya garanti',earnL:n=>'+'+n+' Pırıltı',earnWhy:'Dersi bitirdin',earnPerfect:'Hatasız!',earnCap:'Bugünkü ders Pırıltı’sının hepsini topladın.',open:'AÇ',need:'Yeterli Pırıltı yok',newL:'YENİ!',dupe:n=>'Zaten sende · +'+n+' Pırıltı',left:n=>n+' kaldı',spName:'Pırıltı',done:'Tamam',got:'Kazandıkların',wardrobeSoon:'Kıyafetler Hayvan Odası’na eklendi; oda açılınca giyebilirsin.',wardrobeAdded:'Kıyafetler gardırobuna eklendi.',newAnimal:'Yeni yol arkadaşı!',animalChance:'Yol arkadaşı şansı',giftDone:'Bugünkü hediyeni aldın. Yarın yine gel!',tomorrow:'YARIN',tapNext:'Devam etmek için dokun',tab:'Market',title:'Market',deals:'Günlük Hediye',refresh:'Yenilenme',chests:'Sandıklar',animals:'Yol Arkadaşları',outfits:'Kıyafetler',guide:'Nadirlik',
-   free:'ÜCRETSİZ',gift:'Günlük hediye',chest:r=>({common:'Sıradan',rare:'Ender',epic:'Nadir',legendary:'Efsanevi'}[r])+' Sandık',
-   rar:{common:'Sıradan',rare:'Ender',epic:'Nadir',legendary:'Efsanevi'},items:n=>n+' eşya',fromChest:'Sandıktan',soon:'Yakında',
+  tr:{guaranteeL:r=>'En az 1 '+({rare:'Nadir',epic:'Destansı',legendary:'Efsanevi'}[r])+' eşya garanti',earnL:n=>'+'+n+' Pırıltı',earnWhy:'Dersi bitirdin',earnPerfect:'Hatasız!',earnCap:'Bugünkü ders Pırıltı’sının hepsini topladın.',open:'AÇ',need:'Yeterli Pırıltı yok',newL:'YENİ!',dupe:n=>'Zaten sende · +'+n+' Pırıltı',left:n=>n+' kaldı',spName:'Pırıltı',done:'Tamam',got:'Kazandıkların',wardrobeSoon:'Kıyafetler Hayvan Odası’na eklendi; oda açılınca giyebilirsin.',wardrobeAdded:'Kıyafetler gardırobuna eklendi.',newAnimal:'Yeni yol arkadaşı!',animalChance:'Yol arkadaşı şansı',giftDone:'Bugünkü hediyeni aldın. Yarın yine gel!',tomorrow:'YARIN',tapNext:'Devam etmek için dokun',tab:'Market',title:'Market',deals:'Günlük Hediye',refresh:'Yenilenme',chests:'Sandıklar',animals:'Yol Arkadaşları',outfits:'Kıyafetler',guide:'Nadirlik',
+   free:'ÜCRETSİZ',gift:'Günlük hediye',chest:r=>({common:'Sıradan',rare:'Nadir',epic:'Destansı',legendary:'Efsanevi'}[r])+' Sandık',
+   rar:{common:'Sıradan',rare:'Nadir',epic:'Destansı',legendary:'Efsanevi'},items:n=>n+' eşya',fromChest:'Sandıktan',soon:'Yakında',
    soonToast:'Market çok yakında açılıyor. Pırıltılarını biriktirmeye devam et!',owned:'Sende',
-   animalsNote:'Yol arkadaşları seviye atlayınca açılır. Ender ve üstü sandıklardan daha erken de çıkabilir.',lvl:n=>'Seviye '+n,chances:'Bir eşyanın nadirlik olasılığı',inside:'İçinden önce Pırıltı, sonra kıyafetler çıkar; Ender ve üstü sandıklarda yol arkadaşı da çıkabilir.',
+   animalsNote:'Yol arkadaşları seviye atlayınca açılır. Nadir ve üstü sandıklardan daha erken de çıkabilir.',lvl:n=>'Seviye '+n,chances:'Bir eşyanın nadirlik olasılığı',inside:'İçinden önce Pırıltı, sonra kıyafetler çıkar; Nadir ve üstü sandıklarda yol arkadaşı da çıkabilir.',
    outfitFor:'Kimin için?',outfitDesc:'Yol arkadaşının giyebileceği kıyafet.',animalDesc:'Yeni bir yol arkadaşı.',giftDesc:'Her gün bir küçük hediye.',
    guideTx:{common:'Kolayca bulunur.',rare:'Daha az çıkar.',epic:'Az bulunur, özel parçalar.',legendary:'En değerli ve en zor bulunan.'},
    honest:'Pırıltı derslerden ve günlük ödüllerden kazanılır; gerçek parayla satılmaz. Sandıkların olasılıkları açıkça gösterilir.',
@@ -617,13 +617,13 @@
  const CAL=[{k:'sp',n:5},{k:'sp',n:5},{k:'freeze'},{k:'sp',n:10},{k:'xp',n:PACK_XP_MIN},{k:'sp',n:15},{k:'chest',r:'epic'}];
  const QUESTS=[{id:'l1',need:1,by:'lessons',rw:{k:'sp',n:5}},{id:'pf',need:1,by:'perfect',rw:{k:'sp',n:10}},{id:'l3',need:3,by:'lessons',rw:{k:'chest',r:'common'}}];
  const Y={
-  tr:{pack:'Haftalık Paket',packD:'Ender sandık, 1 seri koruması ve '+PACK_XP_MIN+' dk Çift XP',packVal:n=>n+' Pırıltı değerinde',packOnce:'Haftada 1 kez',packGot:'Bu haftanın paketini aldın',packGo:'Paket açıldı!',
+  tr:{pack:'Haftalık Paket',packD:'Nadir sandık, 1 seri koruması ve '+PACK_XP_MIN+' dk Çift XP',packVal:n=>n+' Pırıltı değerinde',packOnce:'Haftada 1 kez',packGot:'Bu haftanın paketini aldın',packGo:'Paket açıldı!',
    earnT:'Bugünkü kazanç',earnLeft:n=>n>0?n+' Pırıltı daha kazanabilirsin':'Bugünkü ders Pırıltı’sının hepsini topladın',noSp:'Pırıltı’n yetmiyor. Bir ders bitir, Pırıltı kazan.',goLesson:'Derse git',
    quests:'Günlük görevler',q:{l1:'1 ders bitir',pf:'Bir dersi hatasız bitir',l3:'3 ders bitir'},claim:'AL',claimed:'Alındı',
    cal:'7 günlük takvim',calDay:n=>n+'. gün',calToday:'Bugünün ödülü hazır',calDone:'Yarın yine gel',calNote:'Bir gün kaçırırsan takvim sıfırlanmaz, kaldığın yerden devam eder.',
    slots:'Sandık yuvaları',slotLeft:n=>n+' ders kaldı',slotOpen:'AÇ!',slotEmpty:'Görevle dolar',slotFull:'Yuvalar dolu; bu sandık Pırıltı olarak verildi.',slotAdded:'Sandığın Market’te seni bekliyor.',
-   prem:'Premium rafı',premChest:'Aylık Nadir sandık',premOff:'Vitrinde ek %10',premFrame:'Premium çerçevesi',premGo:'Premium’a geç',premSoon:'Premium yakında',premTaken:'Bu ayın sandığını aldın',
-   rwSp:n=>'+'+n+' Pırıltı',rwFreeze:'Seri koruması',rwXp:n=>n+' dk Çift XP',rwChest:r=>({common:'Sıradan',rare:'Ender',epic:'Nadir',legendary:'Efsanevi'}[r])+' sandık'},
+   prem:'Premium rafı',premChest:'Aylık Destansı sandık',premOff:'Vitrinde ek %10',premFrame:'Premium çerçevesi',premGo:'Premium’a geç',premSoon:'Premium yakında',premTaken:'Bu ayın sandığını aldın',
+   rwSp:n=>'+'+n+' Pırıltı',rwFreeze:'Seri koruması',rwXp:n=>n+' dk Çift XP',rwChest:r=>({common:'Sıradan',rare:'Nadir',epic:'Destansı',legendary:'Efsanevi'}[r])+' sandık'},
   en:{pack:'Weekly Pack',packD:'Rare chest, 1 streak freeze and '+PACK_XP_MIN+' min of double XP',packVal:n=>'Worth '+n+' Sparkles',packOnce:'Once a week',packGot:'You got this week’s pack',packGo:'Pack opened!',
    earnT:'Today’s earnings',earnLeft:n=>n>0?'You can earn '+n+' more Sparkles':'You collected all of today’s lesson Sparkles',noSp:'Not enough Sparkles. Finish a lesson to earn some.',goLesson:'Go to lesson',
    quests:'Daily quests',q:{l1:'Finish 1 lesson',pf:'Finish a lesson with no mistakes',l3:'Finish 3 lessons'},claim:'CLAIM',claimed:'Claimed',
@@ -735,7 +735,7 @@
  function earnToday(){const mm=mmeta();return mm.earn&&usedDay(mm.earn.date)?Number(mm.earn.n)||0:0}
  function offerHtml(){
   const L=y(),got=Number(mmeta().packWeek)>=weekKey();
-  return '<section class="mk-sec"><div class="mk-offer'+(got?' got':'')+'"><span class="mk-offer-c">'+chestImg('rare')+SHIELD+XP2+'</span><span class="mk-offer-tx"><b>'+esc(L.pack)+'</b><small>'+esc(got?L.packGot:L.packOnce+' · '+weekLeft())+'</small></span>'+
+  return '<section class="mk-sec"><div class="mk-offer'+(got?' got':'')+'"><span class="mk-offer-c">'+chestImg('rare')+SHIELD+XP2+'</span><span class="mk-offer-tx"><b>'+esc(L.pack)+'</b><small>'+esc(got?L.packGot:L.packD)+(got?'':'<br>'+esc(L.packOnce+' · '+weekLeft()))+'</small></span>'+
    (got?'<span class="mk-offer-ok">✓</span>':'<button type="button" class="mk-price" data-pack="1" aria-label="'+esc(L.pack+': '+L.packD+', '+PACK_PRICE)+'"><s>'+packValue()+'</s>'+GEM+'<b>'+PACK_PRICE+'</b></button>')+'</div></section>';
  }
  function earnBarHtml(){
@@ -818,7 +818,7 @@
     if(e.target.closest('[data-city]')){haptic('tap');DEEN_CITY.open();return}
     if(e.target.closest('[data-guide]')){haptic('tap');openGuide();return}
     const pet=e.target.closest('.mk-pet');if(pet){outfitAnimal=pet.dataset.pet;haptic('select');render();return}
-    const pk=e.target.closest('[data-pack]');if(pk){haptic('tap');if(pk.disabled)return;const r=buyPack();if(r.error){toast(r.error);return}haptic('success');toast(r.msg);render();openFreeChest(r.chest);return}
+    const pk=e.target.closest('[data-pack]');if(pk){haptic('tap');if(pk.disabled)return;if(!pk.dataset.sure){pk.dataset.sure='1';pk.classList.add('sure');const was=pk.innerHTML;pk.innerHTML='<b>'+deenL("Al","Buy","Kaufen","Acheter","اشترِ")+'?</b> '+GEM+'<b>'+PACK_PRICE+'</b>';setTimeout(()=>{if(pk.isConnected){delete pk.dataset.sure;pk.classList.remove('sure');pk.innerHTML=was}},4000);return}const r=buyPack();if(r.error){toast(r.error);return}haptic('success');toast(r.msg);render();openFreeChest(r.chest);return}
     if(e.target.closest('[data-golesson]')){haptic('tap');try{navigate('learnScreen')}catch(_){}return}
     const qu=e.target.closest('[data-quest]');if(qu){const m=claimQuest(qu.dataset.quest);if(m){haptic('success');snd('success');toast(m);render()}return}
     const we=e.target.closest('[data-week]');if(we){const m=claimWeek(we.dataset.week);if(m){haptic('success');snd('success');toast(m);render()}return}

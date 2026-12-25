@@ -152,6 +152,8 @@
     let s=Math.random()*.15;
     // The very first lessons ask in plain, short words: no verse numbers, no dates, nothing only a reader of books knows.
     if(p.gentle){const t=String(q.question_tr||'');if(BOOKISH.test(t+' '+String(q.correct_answer||'')))s-=9;if(t.length>85)s-=2;if(q.activity_type==='true_false')s+=.6;/* what the cards before the first lesson have just told */if(/müslüman|kur.an|islam|selam/i.test(t))s+=1.5}
+    // Most true/false questions of the bank are true; the false ones come first so that "true" is no safe guess.
+    if(q.activity_type==='true_false'&&!p.gentle)s+=/^(Yanlış|False)$/i.test(String(q.correct_answer))?0.6:-0.6;
     const ti=p.types.indexOf(q.activity_type);if(ti>=0)s+=5-ti*.25;
     if(p.cog.includes(q.cognitive_level))s+=2.1;
     const di=p.dif.indexOf(q.difficulty);if(di>=0)s+=1.5-di*.15;

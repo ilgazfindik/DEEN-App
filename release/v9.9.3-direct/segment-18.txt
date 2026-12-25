@@ -1,3 +1,6 @@
+    exposure:u=>clone(exposure(u)),
+    uniqueCap:id=>{const d=defById(id);return d?uniqueCap(d):0},
+    lessonNewQuota:(id,no)=>{const d=defById(id);return d?lessonNewQuota(d,no):0},
     pool:id=>{const d=defById(id);return d?safeStageQuestions(d).map(q=>q.id):[]},
     unitPool:u=>safeUnitQuestions(u).map(q=>q.id),
     ensure:()=>ensureState(),
@@ -487,4 +490,3 @@
   }
   function nextAction(st=status()){
     const ss=steps(st),cur=ss.find(x=>x.current);
-    if(!cur)return{kind:'done',label:'ÖĞRENME YOLUNA DÖN',action:'DEEN_SHOW_PATH()',title:'Bugünün yolculuğu tamamlandı.',detail:'Bugün için zorunlu bir adım kalmadı. Daha fazlası tamamen isteğe bağlı.'};

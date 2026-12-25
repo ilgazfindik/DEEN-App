@@ -1,3 +1,4 @@
+  correct:[[587.33,0,.12],[783.99,.075,.145]],correct2:[[622.25,0,.12],[830.61,.07,.15]],correct3:[[659.25,0,.11],[880,.065,.15]],
   combo:[[659.25,0,.115],[880,.052,.14],[1046.5,.115,.115]],
   combo3:[[659.25,0,.11],[880,.052,.135],[1046.5,.115,.11]],
   combo5:[[698.46,0,.11],[932.33,.05,.14],[1108.73,.11,.13]],
@@ -548,6 +549,3 @@ window.DEEN_GAMEPLAY_FEEL_VERSION='5.2.0';
       }
 
       return weightedChoice(candidates,q=>Math.max(.01,weight(q))*this.fit(q,slot,ctx));
-    },
-    compose(stageId){
-      const target=stageId.endsWith('S07')?10:7;

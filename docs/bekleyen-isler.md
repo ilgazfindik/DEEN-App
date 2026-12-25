@@ -153,3 +153,4 @@ Açık kalanlar:
 - Halkadan çıkarılan kişi aynı kodla geri girebiliyor: çıkarma sırasında kod yenilenmeli (sunucu değişikliği, onay bekliyor).
 - Arapça oyuncu raporundan sonraya kalanlar: kayıt ve ayarlarda ilerleme çubukları/oklar soldan sağa (yazılar düzeldi), Arapça sayı uyumu ("5 أسئلة"), Arap şehirleri listede en altta, Latin harf adları, Almanca rozet adlarının bölünmesi, üye olma hatasının ekranın altında kalması.
 - Çocuk oyuncu raporundan sonraya kalan: soruların çocuk diline uygun ayrı bir hâli.
+- Yetişkin oyuncu raporundan sonraya kalanlar: sure ayetlerinin okunuşu, eklenen doğru/yanlış sorularına daha çok "Yanlış" cevaplı soru, profildeki ve marketteki günlük görevlerin birleştirilmesi, "Challenge" aşama adları, ısınma sorusunun aynı gün derste yinelenmesi, akşam vakti girince "vakit girdi" yazısı, bağlantı yokken üyelik hatası.
