@@ -488,6 +488,6 @@
   document.addEventListener('visibilitychange',()=>{if(!document.hidden){tick();sync()}})};
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start,{once:true});else start();
 
- window.DEEN_SOCIAL=Object.freeze({version:'social-v1',openDaily,openLeague,openSeason,todays:()=>todays(),extra:()=>todays(61),rpc:async(fn,args)=>{if(webDev()||!navigator.onLine)return null;const c=await signedIn();if(!c)return null;try{const{data,error}=await c.rpc(fn,args||{});return error?null:data??true}catch(_){return null}},season,stageInfo,sync,shareText:()=>{const s=dqToday();return s?shareText(s):''},
+ window.DEEN_SOCIAL=Object.freeze({petName:a=>petName(a),version:'social-v1',openDaily,openLeague,openSeason,todays:()=>todays(),extra:()=>todays(61),rpc:async(fn,args)=>{if(webDev()||!navigator.onLine)return null;const c=await signedIn();if(!c)return null;try{const{data,error}=await c.rpc(fn,args||{});return error?null:data??true}catch(_){return null}},season,stageInfo,sync,shareText:()=>{const s=dqToday();return s?shareText(s):''},
   bubble,startQuest,questProgress,refresh:renderRow,close:closeOv,_setBoards:(a,b)=>{board=a;hboard=b},_paintLeague:paintLeague});
 })();
