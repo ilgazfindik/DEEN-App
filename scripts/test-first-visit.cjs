@@ -34,6 +34,14 @@ const there=pg=>pg.evaluate(()=>Object.fromEntries(['socRow','cityCard','dsSaveC
   let a=await open(base,b,st({xp:90,history:[{id:'U01-M01',at:Date.now()}],marketMeta:{lessonsDone:2,city:{hi:1,b:{ev:1}}}}));
   assert.deepStrictEqual(await a.pg.evaluate(()=>[...document.querySelectorAll('#socRow [data-soc]')].map(x=>x.dataset.soc)),['daily'],'questions of the day only');await a.ctx.close();
   a=await open(base,b,st({xp:4000,history:[{id:'U01-M01',at:Date.now()}],marketMeta:{city:{hi:1,b:{ev:1}}}}));
-  const k=await a.pg.evaluate(()=>[...document.querySelectorAll('#socRow [data-soc]')].map(x=>x.dataset.soc));assert(k.includes('daily')&&k.includes('season'),'all of it '+k);assert.strictEqual(await a.pg.locator('.cty-inv').count(),0);assert.deepStrictEqual(a.errs,[]);await a.ctx.close()}};
+  const k=await a.pg.evaluate(()=>[...document.querySelectorAll('#socRow [data-soc]')].map(x=>x.dataset.soc));assert(k.includes('daily')&&k.includes('season'),'all of it '+k);assert.strictEqual(await a.pg.locator('.cty-inv').count(),0);assert.deepStrictEqual(a.errs,[]);await a.ctx.close()},
+ async 5(){// the child profile: no league, no account, and only a grown-up leads out of it
+  const old={xp:4000,history:[{id:'U01-M01',at:Date.now()}],marketMeta:{lessonsDone:9,city:{hi:1,b:{ev:1}}}};
+  let a=await open(base,b,st({...old,learningProfile:'child',onboardingAgeChosen:true}));const tiles=()=>a.pg.evaluate(()=>[...document.querySelectorAll('#socRow [data-soc]')].map(x=>x.dataset.soc));
+  assert(!(await tiles()).includes('league'),'no league tile');assert.strictEqual(await a.pg.evaluate(()=>{DEEN_AUTH_GATE.show({explicit:true});DEEN_SOCIAL.openLeague('halka');return !!document.querySelector('#deenAccountGate,.soc-ov.on')}),false,'no sign-in, no circle');
+  await a.pg.evaluate(()=>navigate('profileScreen'));await a.pg.waitForTimeout(900);assert.strictEqual(await a.pg.evaluate(()=>!!document.querySelector('#profileScreenBody [data-dsp="account"]')),false,'no account row');
+  const sum=async off=>{await a.pg.waitForSelector('.ib-gate .ib-sum');const n=await a.pg.evaluate(()=>document.querySelector('.ib-sum').textContent.match(/(\d+) \+ (\d+)/).slice(1).reduce((x,y)=>+x+ +y,0));for(const c of String(n+off))await a.pg.evaluate(c=>document.querySelector('.ib-gate [data-key="'+c+'"]').click(),c);await a.pg.waitForTimeout(700)};
+  await a.pg.evaluate(()=>DEEN_AGE_PROFILE.choose('adult'));await sum(1);assert.strictEqual(await a.pg.evaluate(()=>state.learningProfile),'child','a wrong answer changes nothing');
+  await sum(0);assert.strictEqual(await a.pg.evaluate(()=>state.learningProfile),'adult');await a.pg.evaluate(()=>{closeSheet();navigate('learnScreen')});await a.pg.waitForTimeout(2200);assert((await tiles()).includes('league'),'the league is back');assert.deepStrictEqual(a.errs,[]);await a.ctx.close()}};
  const only=process.argv[2];for(const k of Object.keys(run))if(!only||only===k){await run[k]();console.log('ok',k)}
  await b.close();srv.close();console.log('PASS first visit')})().catch(e=>{console.error(e);process.exit(1)});

@@ -88,6 +88,8 @@
  // First run goes straight into the game (no sign-in wall before the learner has tried a lesson); the account offer comes later.
  // The sign-in screen only opens when asked for explicitly ({explicit:true}) or in the ?previewAccount=1 preview.
  function show(opts){
+  // No account in the child (8-12) profile; whoever asks for one is told why.
+  if(opts?.explicit&&window.DEEN_PLACEMENT?.child?.()){try{toast(window.DEEN_PLACEMENT.childNote())}catch(_){}return false}
   if(!(opts&&opts.explicit)&&new URLSearchParams(location.search).get('previewAccount')!=='1'){
    // Accounts are not live yet: no screen of disabled buttons; onboarding starts at the name step
    // (the welcome screen has already greeted the learner).

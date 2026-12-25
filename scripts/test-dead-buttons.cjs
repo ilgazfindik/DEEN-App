@@ -6,7 +6,7 @@ const server=http.createServer((q,r)=>{let p=path.join(root,decodeURIComponent(q
 (async()=>{
  await new Promise(r=>server.listen(0,'127.0.0.1',r));const url='http://127.0.0.1:'+server.address().port+'/index.html';
  const browser=await chromium.launch({args:['--no-sandbox']}),ctx=await browser.newContext({viewport:{width:390,height:844},serviceWorkers:'block',hasTouch:true,isMobile:true});
- await ctx.addInitScript(()=>{localStorage.setItem('deen_app_language_v1','tr');localStorage.setItem('deen_league_v1','{"nick":"QA"}');if(!localStorage.getItem('deen_v4_1_state'))localStorage.setItem('deen_v4_1_state',JSON.stringify({onboarded:true,energy:30,xp:90,currency:30,profile:{name:'QA',companion:'cat'},settings:{language:'tr',onboardingLanguageConfirmed:true},completed:[]}));
+ await ctx.addInitScript(()=>{localStorage.setItem('deen_app_language_v1','tr');localStorage.setItem('deen_league_v1','{"nick":"QA"}');if(!localStorage.getItem('deen_v4_1_state'))localStorage.setItem('deen_v4_1_state',JSON.stringify({onboarded:true,learningProfile:'adult',energy:30,xp:90,currency:30,profile:{name:'QA',companion:'cat'},settings:{language:'tr',onboardingLanguageConfirmed:true},completed:[]}));
   const d=new Date();localStorage.setItem('deen_free_lessons_v1',JSON.stringify({day:d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate(),n:3}));
   window.__net={fail:false,slow:0,out:false};
   const fake={auth:{getSession:async()=>{if(__net.slow)await new Promise(r=>setTimeout(r,__net.slow));return {data:{session:__net.out?null:{user:{id:'u1'}}}}},onAuthStateChange(){}},from:()=>({insert:async()=>({}),select:()=>({limit:async()=>({data:[]})})}),

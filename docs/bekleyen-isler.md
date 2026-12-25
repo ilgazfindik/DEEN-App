@@ -147,3 +147,7 @@ Açık kalanlar:
 
 ## Güncelleme sırası (sahibiyle konuşuldu)
 - App Store'dan önce yeni özellik yok: ilk 10 dakika, hız, hata düzeltme. Sonra: ustalar ve üretim zinciri; kervan ve namaz vaktine göre yaşayan şehir; balık tutma, halka görevleri, yeni şehirler.
+- 25 Aralık 2026 kararı (sahibi onayladı): "Çocuk (8–12)" profilinde hesap açma, lig ve halka kapalı; profilden çıkmak için ebeveyn sorusu. Yaşı bilinmeyen kayıtlar da çocuk sayılır. Kod: `assets/design/placement.js` (`child`, `adult`), test: `scripts/test-first-visit.cjs 5`.
+- 25 Aralık 2026 soru ve çeviri denetimi: 4.678 soru iki bağımsız göz ve hakem; 336 düzeltme, 15 soru emekli, dört dilde 2.352 çeviri düzeltmesi. Ek soruların düzeltmeleri `scripts/learn-extra/fixes.json` (derleme sırasında üstüne yazılır). Hocaya ilk gösterilecekler: U05-S06-004 (çıkarıldı), U10-S03-X002, U10-S04-X007, U16-S05-X011, U17-S07-X001, U28-S01-X006, U28-S01-X007.
+- 2028 ve sonrası için Ramazan, bayram ve kandil tarihleri Diyanet takvimiyle karşılaştırılmalı (oyun Ümmü'l-kurâ takvimini kullanıyor; 2027 tutuyor).
+- Halkadan çıkarılan kişi aynı kodla geri girebiliyor: çıkarma sırasında kod yenilenmeli (sunucu değişikliği, onay bekliyor).

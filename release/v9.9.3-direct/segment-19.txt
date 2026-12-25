@@ -1,5 +1,3 @@
-  function steps(st=status()){
-    const a=[];for(let i=1;i<=st.lessonTarget;i++)a.push({key:'lesson'+i,type:'lesson',label:'Ders '+i,small:'Yeni ilerleme',done:st.lessons>=i});
     const review={key:'review',type:'review',label:'Hatırla',small:'5 soru',done:st.reviewDone};
     const ordered=st.warmupFirst?[review,...a]:[...a,review];let currentSet=false;
     for(const x of ordered){x.current=!x.done&&!currentSet;if(x.current)currentSet=true}
@@ -273,3 +271,4 @@
     return{icon:'✓',title:'Haftalık ritim tamamlandı',copy:'Yeni haftada sayaç yeniden başlar; dini içerik erişimi bu ödül sistemine bağlı değildir.',action:null};
   }
   function meta(kind,c){
+    if(kind==='daily')return{tier:'KÜÇÜK SANDIK',title:c.claimed?'Günlük sandık açıldı':c.ready?'Günlük sandığın hazır':'Günlük sandık',sub:c.claimed?'Bugünün görev ödülü daha önce toplandı.':c.ready?'3 görev mührü ve Bugünkü Yolculuk tamamlandı.':'3 görev mührü + tamamlanmış Bugünkü Yolculuk gerekir.',medium:false,progress:`${Math.min(Number(c.seals)||0,3)}/3 mühür`,pct:Math.min(100,(Number(c.seals)||0)/3*100)};

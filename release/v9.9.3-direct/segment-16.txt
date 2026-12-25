@@ -400,3 +400,4 @@
     apply:[
       {key:'guided_apply',title:'Duruma Uyarla',goal:'Öğrendiğin ilkeyi basit bir duruma uygula.',types:['scenario','multiple_choice','true_false'],cog:['application','recognition'],dif:['easy','medium'],target:5,accent:'#63d7ba'},
       {key:'decision',title:'Doğru Kararı Ver',goal:'Günlük bir durumda en doğru yaklaşımı seç.',types:['scenario','multiple_choice','error_spotting'],cog:['application'],dif:['medium','easy'],target:5,accent:'#55cfae'},
+      {key:'error',title:'Hatayı Yakala',goal:'Yanlış genellemeyi veya hatalı uygulamayı fark et.',types:['error_spotting','scenario','true_false','multiple_choice'],cog:['application','recall'],dif:['medium','hard'],target:5,accent:'#e0b96f'},

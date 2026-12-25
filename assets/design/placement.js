@@ -48,9 +48,14 @@
  // ---- Parents ----
  const FAM='deen_family_v1',fam=()=>{try{return JSON.parse(localStorage.getItem(FAM)||'{}')||{}}catch(_){return{}}},setFam=o=>{try{localStorage.setItem(FAM,JSON.stringify(Object.assign(fam(),o)))}catch(_){}};
  let sumA=0,sumB=0,pin='';
- function gate(){sumA=11+Math.floor(Math.random()*8);sumB=6+Math.floor(Math.random()*4);pin='';drawGate()}
+ // In the child (8-12) profile there is no account, league or circle: name and progress stay on the device.
+ const child=()=>app()?.learningProfile==='child';
+ const CH={tr:'Çocuk (8–12) profilinde hesap, lig ve halka kapalıdır. İlerleme yalnızca bu cihazda kalır.',en:'In the child (8–12) profile there is no account, league or circle. Progress stays on this device only.',de:'Im Kinderprofil (8–12) gibt es kein Konto, keine Liga und keinen Kreis. Der Fortschritt bleibt nur auf diesem Gerät.',fr:'Dans le profil enfant (8–12), il n’y a ni compte, ni ligue, ni cercle. Les progrès restent uniquement sur cet appareil.',ar:'في ملف الطفل (8–12) لا يوجد حساب ولا دوري ولا حلقة، ويبقى التقدّم على هذا الجهاز فقط.'},childNote=()=>CH[window.DEEN_APP_LOCALE?.get?.()]||CH.tr;
+ // A grown-up answers first; then whatever was waiting goes on (leaving the child profile, for example).
+ let after=null;function adult(fn){gate();after=fn}
+ function gate(){after=null;sumA=11+Math.floor(Math.random()*8);sumB=6+Math.floor(Math.random()*4);pin='';drawGate()}
  function drawGate(){page(back('close','<h1>'+esc(f().row)+'</h1>')+'<div class="ib-sp"></div><h2 class="ib-c">'+esc(f().gate)+'</h2><p class="ib-c ib-m">'+esc(f().gateS)+'</p><p class="ib-sum" dir="ltr">'+sumA+' + '+sumB+' = <b>'+(pin||'?')+'</b></p><div class="ib-keys" dir="ltr">'+[1,2,3,4,5,6,7,8,9,0].map(n=>'<button type="button" data-key="'+n+'">'+n+'</button>').join('')+'</div><div class="ib-sp"></div>','ib-gate')}
- function key(k){if(pin.length>1)return;pin+=k;hap('tap');el.querySelector('.ib-sum b').textContent=pin;if(pin.length===2){const ok=Number(pin)===sumA+sumB,mine=el;setTimeout(()=>{if(el!==mine)return;if(ok){hap('success');parents()}else{say(f().wrong);gate()}},350)}}
+ function key(k){if(pin.length>1)return;pin+=k;hap('tap');el.querySelector('.ib-sum b').textContent=pin;if(pin.length===2){const ok=Number(pin)===sumA+sumB,mine=el;setTimeout(()=>{if(el!==mine)return;if(ok){hap('success');const go=after;after=null;if(go){close();go()}else parents()}else{const go=after;say(f().wrong);gate();after=go}},350)}}
  function week(){const st=app(),now=new Date(),d0=new Date(now.getFullYear(),now.getMonth(),now.getDate()-6).getTime(),h=(st?.history||[]).filter(x=>Number(x.at)>=d0);
   const days=Array.from({length:7},(_,k)=>{const a=new Date(now.getFullYear(),now.getMonth(),now.getDate()-6+k),b=new Date(now.getFullYear(),now.getMonth(),now.getDate()-5+k),l=h.filter(x=>x.at>=a.getTime()&&x.at<b.getTime());
    // A lesson left open does not count as study time: at most ten minutes each.
@@ -64,7 +69,7 @@
   page(back('close','<h1>'+esc(fill(T.week,{n:name}))+'</h1>')+'<section class="ib-card"><div class="ib-days">'+w.days.map(d=>'<span class="'+(d.n?'on':'')+'"><i>'+(d.n?d.m:'–')+'</i>'+esc(T.days[d.w])+'</span>').join('')+'</div><p>'+esc(n?fill(T.sum,{d:n,m}):T.none)+'</p></section>'+
    (w.units.length?'<section class="ib-card"><h2>'+esc(T.learned)+'</h2><ul>'+w.units.slice(-4).map(x=>'<li>✓ <span>'+esc(unitName(x.id))+'</span></li>').join('')+'</ul>'+(weak?'<p class="ib-g">↻ '+esc(fill(T.hard,{u:unitName(weak.id)}))+'</p>':'')+'</section>':'')+
    '<section class="ib-card ib-lim"><h2>'+esc(X.lim)+'</h2><p>'+esc(X.limS)+'</p><div role="group" aria-label="'+esc(X.lim)+'">'+[0,20,30,45].map(n=>'<button type="button" data-lim="'+n+'" aria-pressed="'+(limit()===n)+'">'+esc(n?fill(X.m,{n}):X.off)+'</button>').join('')+'</div>'+(limit()?'<button type="button" class="ib-more" data-lim="more">'+esc(X.more)+'</button>':'')+'</section>'+
-   sw('league',T.league,T.leagueS,on)+(nt?sw('sum',T.sumN,'',!!(nc.on&&nc.types.weekly)):'')+'<p class="ib-small">'+esc(T.priv)+'</p>','ib-parents')}
+   (child()?'<p class="ib-small">'+esc(childNote())+'</p>':sw('league',T.league,T.leagueS,on))+(nt?sw('sum',T.sumN,'',!!(nc.on&&nc.types.weekly)):'')+'<p class="ib-small">'+esc(T.priv)+'</p>','ib-parents')}
  async function toggle(k){if(k==='league'){const v=fam().league===false;setFam({league:v});say(v?f().lon:f().loff);try{window.DEEN_SOCIAL?.refresh?.()}catch(_){}}
   else{const N=window.DEEN_NOTIFY,c=N.cfg(),v=!(c.on&&c.types.weekly);if(v&&!c.on)await N.enable();N.set('weekly',v)}if(el?.classList.contains('ib-parents'))parents()}
  function click(e){const b=e.target.closest('button');if(!b)return;if(b.dataset.o)return answer(+b.dataset.o);if(b.dataset.key)return key(b.dataset.key);if(b.dataset.lim)return setLimit(b.dataset.lim);if(b.dataset.sw){hap('select');return toggle(b.dataset.sw)}
@@ -96,5 +101,5 @@
  function setLimit(v){hap('select');if(v==='more'){const t=used();t.extra=Math.max(t.extra,t.s-limit()*60)+600;t.warned=false;keep(t);say(x().moreOk);clock();return close()}
   setFam({limit:Number(v)||0});clock();if(el?.classList.contains('ib-parents'))parents()}
  setInterval(clock,2000);document.addEventListener('visibilitychange',()=>{last=Date.now()});
- window.DEEN_PLACEMENT=Object.freeze({version:'placement-1',ask:()=>{i=right=asked=secOk=passed=0;ask()},apply,parents:gate,rowLabel:()=>f().row,leagueOn:()=>fam().league!==false,limit,time:()=>Object.assign(used(),{over:over()}),close});
+ window.DEEN_PLACEMENT=Object.freeze({version:'placement-1',ask:()=>{i=right=asked=secOk=passed=0;ask()},apply,parents:gate,rowLabel:()=>f().row,leagueOn:()=>fam().league!==false&&!child(),child,childNote,adult,limit,time:()=>Object.assign(used(),{over:over()}),close});
 })();

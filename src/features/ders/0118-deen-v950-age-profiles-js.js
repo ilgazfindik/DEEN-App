@@ -111,8 +111,10 @@
    if(memory){const base=setBase(memory,qid+'-overlay-memory');memory.textContent=profile==='adult'?base:(profile==='child'?base.replace(/^Kısa ipucu:\s*/i,'Hatırla: '):base)}
   });return true;
  }
- function pickerMarkup(){const a=active();return '<div class="v950-profile-picker">'+Object.values(PROFILES).map(p=>`<button type="button" class="v950-profile-option ${a===p.key?'selected':''}" onclick="DEEN_AGE_PROFILE.set('${p.key}');DEEN_AGE_PROFILE.openPicker()"><span class="v950-profile-icon">${p.icon}</span><span><b>${p.label} · ${p.range}</b><small>${p.desc}</small></span><strong>${a===p.key?'✓':'›'}</strong></button>`).join('')+'</div><p class="v690-state-note">Bu seçim yalnız anlatım tonunu ve açıklama yoğunluğunu değiştirir. Doğru cevaplar, öğrenme hedefleri ve kaynak notları değişmez.</p>'}
+ function pickerMarkup(){const a=active();return '<div class="v950-profile-picker">'+Object.values(PROFILES).map(p=>`<button type="button" class="v950-profile-option ${a===p.key?'selected':''}" onclick="DEEN_AGE_PROFILE.choose('${p.key}')"><span class="v950-profile-icon">${p.icon}</span><span><b>${p.label} · ${p.range}</b><small>${p.desc}</small></span><strong>${a===p.key?'✓':'›'}</strong></button>`).join('')+'</div><p class="v690-state-note">Bu seçim yalnız anlatım tonunu ve açıklama yoğunluğunu değiştirir. Doğru cevaplar, öğrenme hedefleri ve kaynak notları değişmez.</p>'}
  function openPicker(){ensure();if(typeof sheet!=='function')return false;sheet('Anlatım profili',pickerMarkup()+((typeof list==='function')?list('Kapat','closeSheet()','×'):''));return true}
+ // Leaving the child profile opens the account and the league: a grown-up answers first.
+ function choose(key){const go=()=>{setProfile(key);openPicker();try{window.DEEN_SOCIAL?.refresh?.()}catch(_){}};if(active()==='child'&&key!=='child'&&window.DEEN_PLACEMENT?.adult){try{closeSheet()}catch(_){}window.DEEN_PLACEMENT.adult(go)}else go()}
  function setProfile(key,{persist=true,refresh=true}={}){if(!PROFILES[key])return false;const s=ensure();if(!s)return false;const changed=s.learningProfile!==key;s.learningProfile=key;s.learningProfileVersion=1;profileChanges+=changed?1:0;document.documentElement.dataset.deenLearningProfile=key;if(persist)try{saveState()}catch(_){}if(refresh){applyQuestionUI();if(document.getElementById('feedback')?.classList.contains('show'))applyFeedback(document.getElementById('feedbackBox')?.classList.contains('bad')!==true);adaptOverlay(document)}return true}
  function injectProfileCard(){
   const body=document.getElementById('profileScreenBody');if(!body)return false;body.querySelectorAll('.v950-learning-profile').forEach(x=>x.remove());const p=meta();
@@ -159,6 +161,6 @@
   lastAudit={version:VERSION,build:BUILD,pass,total:questions.length,expected:84,profile:active(),byStage,changedStems:changed,answerKeysUntouched:true,at:Date.now()};return clone(lastAudit)
  }
  ensure();try{saveState()}catch(_){}setTimeout(()=>{try{updateUI();injectProfileCard();lastAudit=audit()}catch(e){console.warn('V9.5 install',e)}},120);
- window.DEEN_AGE_PROFILE={version:VERSION,build:BUILD,profiles:clone(PROFILES),get:active,set:setProfile,openPicker,presentQuestion,presentExplanation,apply:()=>{applyQuestionUI();adaptOverlay(document)},audit,check:()=>lastAudit||audit()};
+ window.DEEN_AGE_PROFILE={version:VERSION,build:BUILD,profiles:clone(PROFILES),get:active,set:setProfile,choose,openPicker,presentQuestion,presentExplanation,apply:()=>{applyQuestionUI();adaptOverlay(document)},audit,check:()=>lastAudit||audit()};
  document.documentElement.dataset.deenAgeProfiles='ready';
 })();

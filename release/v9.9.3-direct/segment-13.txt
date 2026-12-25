@@ -1,4 +1,3 @@
-    },
     compose(stageId){
       const target=stageId.endsWith('S07')?10:7;
       const pool=poolFor(stageId).filter(q=>!audioBlocked(q)&&!deenRetired(q));

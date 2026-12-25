@@ -12,8 +12,8 @@ async function open(base,b,init){
  await pg.addInitScript(i=>{if(sessionStorage.getItem('s'))return;sessionStorage.setItem('s','1');localStorage.setItem('deen_app_language_v1','en');for(const [k,v] of Object.entries(i))localStorage.setItem(k,v)},init);
  await pg.goto(base,{waitUntil:'load'});return {ctx,pg,errs};
 }
-const played=JSON.stringify({onboarded:true,xp:60,name:'T',completed:[],mistakes:[],settings:{},profile:{name:'T',companion:'owl'},history:[{id:'U01-M01',at:Date.now()}]});
-const fresh=JSON.stringify({onboarded:true,xp:0,name:'T',completed:[],mistakes:[],settings:{},profile:{name:'T',companion:'owl'}});
+const played=JSON.stringify({onboarded:true,learningProfile:'adult',xp:60,name:'T',completed:[],mistakes:[],settings:{},profile:{name:'T',companion:'owl'},history:[{id:'U01-M01',at:Date.now()}]});
+const fresh=JSON.stringify({onboarded:true,learningProfile:'adult',xp:0,name:'T',completed:[],mistakes:[],settings:{},profile:{name:'T',companion:'owl'}});
 (async()=>{await new Promise(r=>srv.listen(0,r));const base='http://localhost:'+srv.address().port+'/';const b=await chromium.launch();
  // 1) brand-new visitor: no sign-in wall; onboarding starts with the name step
  let a=await open(base,b,{});

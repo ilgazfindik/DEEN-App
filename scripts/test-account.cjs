@@ -21,7 +21,7 @@ await pg.evaluate(()=>window.DEEN_AUTH_GATE.show());await pg.waitForSelector('#d
 const provs=await pg.$$eval('#deenAccountGate .da-provider',a=>a.map(x=>x.className.replace('da-provider ','')));
 
 const future=Math.floor(Date.now()/1000)+3600;
-await pg.addInitScript(f=>{if(sessionStorage.getItem('seeded'))return;sessionStorage.setItem('seeded','1');localStorage.setItem('deen_v4_1_state',JSON.stringify({onboarded:true,xp:50,name:'T',completed:[],mistakes:[],settings:{}}));localStorage.setItem('deen-auth-v2',JSON.stringify({access_token:'a.b.c',refresh_token:'r',token_type:'bearer',expires_in:3600,expires_at:f,user:{id:'u1',email:'a@b.c',aud:'authenticated',app_metadata:{},user_metadata:{},created_at:'2026-01-01'}}))},future);
+await pg.addInitScript(f=>{if(sessionStorage.getItem('seeded'))return;sessionStorage.setItem('seeded','1');localStorage.setItem('deen_v4_1_state',JSON.stringify({onboarded:true,learningProfile:'adult',xp:50,name:'T',completed:[],mistakes:[],settings:{}}));localStorage.setItem('deen-auth-v2',JSON.stringify({access_token:'a.b.c',refresh_token:'r',token_type:'bearer',expires_in:3600,expires_at:f,user:{id:'u1',email:'a@b.c',aud:'authenticated',app_metadata:{},user_metadata:{},created_at:'2026-01-01'}}))},future);
 calls.length=0;await pg.goto(base,{waitUntil:'load'});for(let i=0;i<120&&!row;i++)await pg.waitForTimeout(500);
 const sync1=row&&JSON.parse(row.data.deen_v4_1_state).xp;
 // conflict: cloud row from another device with different progress; local has meta mismatch

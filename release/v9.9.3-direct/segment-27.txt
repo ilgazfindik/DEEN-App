@@ -1,7 +1,3 @@
-    'Yalnızca toplumsal kurallar koyan siyasi bir lider.',
-    'Sadece kendi dönemindeki insanlara bilgi veren bir öğretici.'
-   ],
-   correct_answer:'Allah’ın mesajını ileten ve yaşamıyla insanlara örnek olan peygamber.'
   }
  };
  let ready=false,attempts=0,changed=0,found=0;
@@ -658,3 +654,7 @@
   // 3 yaş için optimize edilmiş format öncelikleri
   const TODDLER_PRIORITY={
    'ÖĞREN':['card','image_word_match','match','emote_choice'],
+   'ANLA':['match','puzzle_complete','odd_one_out','scenario'],
+   'UYGULA':['happy_path','drag_drop_place','scenario','color_shape_sort'],
+   'HATIRLA':['fill_blank','sequence','sticker_reward','match'],
+   'DİNLE':['listen_point','listen_select','emote_choice'],

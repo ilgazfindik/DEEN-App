@@ -10,7 +10,7 @@ const fail=m=>{console.error('FAIL: background music · '+m);process.exitCode=1}
  try{
   const ctx=await b.newContext({viewport:{width:390,height:844},serviceWorkers:'block'});
   await ctx.addInitScript(()=>{if(sessionStorage.getItem('x'))return;sessionStorage.setItem('x','1');localStorage.setItem('deen_music_test','1');localStorage.setItem('deen_app_language_v1','tr');
-   localStorage.setItem('deen_v4_1_state',JSON.stringify({onboarded:true,energy:30,xp:50,currency:10,profile:{name:'Ayşe',companion:'cat'},settings:{sound:true,onboardingLanguageConfirmed:true,tourV1:true},completed:['U01-S01']}))});
+   localStorage.setItem('deen_v4_1_state',JSON.stringify({onboarded:true,learningProfile:'adult',energy:30,xp:50,currency:10,profile:{name:'Ayşe',companion:'cat'},settings:{sound:true,onboardingLanguageConfirmed:true,tourV1:true},completed:['U01-S01']}))});
   const pg=await ctx.newPage();const errs=[];pg.on('pageerror',e=>errs.push(e.message));
   await pg.goto(url);await pg.waitForSelector('.navbtn',{timeout:90000});await pg.waitForTimeout(1500);
   // A touch that does nothing: the app header's empty corner.
