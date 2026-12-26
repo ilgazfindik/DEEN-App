@@ -156,3 +156,4 @@ Açık kalanlar:
 - Yetişkin oyuncu raporundan sonraya kalanlar: eklenen doğru/yanlış sorularına daha çok "Yanlış" cevaplı soru, "Challenge" aşama adları, ısınma sorusunun aynı gün derste yinelenmesi, akşam vakti girince "vakit girdi" yazısı, bağlantı yokken üyelik hatası.
 - Ayet okunuşları (256 ayet) `scripts/quran_reading.py` ile harekeli metinden kuralla üretiliyor; bir hocanın göz atması iyi olur.
 - Şehir eklemeleri hazır (süs dükkânı, derste biten inşaat, iftar sofrası/mahya/davulcu, arkadaşa yardım). `20261226_city_help.sql` canlıda.
+- Yaşayan şehir (`assets/design/city-live.js`): vakit, bahçe, dükkân kazancı, sokak kedileri, bayramlaşma, dört yolculuk (Mekke, Medine, Kudüs, Endülüs). 16 durağın metin ve soruları bir hocaya gösterilmeli.

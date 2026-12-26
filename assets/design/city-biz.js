@@ -82,7 +82,10 @@
     const show=ms=>{see=true;paint();clearTimeout(timer);timer=setTimeout(()=>{if(story.room()!==o.b)return;see=false;paint()},ms)};o.hold(()=>clearTimeout(timer));show(1500+kinds.length*700);
     return{need:()=>kinds.flatMap(k=>Array(need[k]-got[k]).fill(k)),seen:()=>!see,click(e){if(see)return;if(e.target.closest('[data-k]')){peeks++;C.hap('tap');show(1700);return}const j=e.target.closest('[data-j]');if(!j)return;const k=+j.dataset.j;if(!(k in need)||got[k]>=need[k]){if(kinds.some(x=>got[x]<need[x]))o.oops(L().wrong);return}got[k]++;C.hap('tap');C.snd('pop');paint();if(kinds.every(x=>got[x]>=need[x]))o.served(peeks?Math.max(.3,1-peeks*.35):1.100)}}}
   };
-  return{earn:(n,r)=>{const b=B();b.a+=Math.max(0,Math.round(n));b.rep=Math.min(100,b.rep+(r||0));C.save()},coin:()=>COIN,page,work,openShop,improve,mine,shifts,lv,pay,upCost,state:()=>({...B()}),ready:()=>SHOPS.some(s=>mine(s[0])),sub:()=>shifts()?L().s(shifts()):L().sNo,title:()=>L().t,can:id=>!!def(id),work_:()=>L().work}
+  // What a shop has taken while its owner was away: a little for each hour, eight hours at most.
+  function till(id){if(!mine(id))return 0;const s=B().s,now=Date.now();s[id]=s[id]&&typeof s[id]==='object'?s[id]:{l:1,n:0};const t=Number(s[id].t)||0;if(!t||t>now){s[id].t=now;return 0}return Math.floor(Math.min(8,(now-t)/36e5)*(2+lv(id)))}
+  function take(id){const n=till(id);if(n<1)return 0;const b=B();b.s[id].t=Date.now();b.a+=n;C.save();return n}
+  return{till,take,earn:(n,r)=>{const b=B();b.a+=Math.max(0,Math.round(n));b.rep=Math.min(100,b.rep+(r||0));C.save()},coin:()=>COIN,page,work,openShop,improve,mine,shifts,lv,pay,upCost,state:()=>({...B()}),ready:()=>SHOPS.some(s=>mine(s[0])),sub:()=>shifts()?L().s(shifts()):L().sNo,title:()=>L().t,can:id=>!!def(id),work_:()=>L().work}
  }
  window.DEEN_CITY_BIZ=Object.freeze({version:'city-biz-1',words:T,shops:SHOPS.map(s=>s.slice()),attach});
 })();

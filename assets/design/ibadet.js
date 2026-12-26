@@ -150,5 +150,7 @@
   run();setInterval(run,5000);document.addEventListener('visibilitychange',()=>{if(!document.hidden){run();if(el?.classList.contains('ib-times'))timesPage()}});
  }
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',install,{once:true});else install();
- window.DEEN_IBADET=Object.freeze({version:'ibadet-1',guide,times:timesPage,close,calc:(name,y,m,d)=>{const c=CITIES.find(x=>x.n===name);return c?times(c,y,m,d).map(x=>clock(c,x)):null},cities:()=>CITIES.map(c=>c.n),lessonReminder});
+ window.DEEN_IBADET=Object.freeze({version:'ibadet-1',
+  // the time that has begun last where the learner lives: {i, name, since: minutes}; null while no place is chosen
+  state:(now=Date.now())=>{const c=cityOf();if(!c)return null;const a=dayTimes(c,now);let i=-1;a.forEach((x,k)=>{if(x<=now)i=k});if(i<0){const y=dayTimes(c,now-864e5);return{i:5,name:t().pn[5],since:(now-y[5])/60000}}return{i,name:t().pn[i],since:(now-a[i])/60000}},guide,times:timesPage,close,calc:(name,y,m,d)=>{const c=CITIES.find(x=>x.n===name);return c?times(c,y,m,d).map(x=>clock(c,x)):null},cities:()=>CITIES.map(c=>c.n),lessonReminder});
 })();
