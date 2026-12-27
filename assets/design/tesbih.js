@@ -342,6 +342,8 @@ return function(kind,W,H,p,n){
  function cur(){const m=meta();if(m.z==='tesbihat'){const s=SEQ[Math.min(m.step,LAST)];return{id:s,target:Z[s].t}}
   const c=custom().find(x=>x.id===m.z);if(c)return{id:c.id,target:Math.max(1,Number(c.target)||33)};return{id:m.z,target:Z[m.z].t}}
  // ---- Looks: owned, earned, bought ----
+ // In every shop window from cheap to dear: free ones first, then by price, what is only earned at the end.
+ const byPrice=l=>l.map((x,i)=>[x.earn?1e6:x.p,i,x]).sort((a,b)=>a[0]-b[0]||a[1]-b[1]).map(x=>x[2]);
  const skin=id=>SKINS.find(s=>s.id===id)||SKINS[0];
  function earnNow(s){const st=app();if(!s.earn)return 0;
   if(s.earn.k==='level'){try{return window.DEEN_LEVEL?DEEN_LEVEL.level().n:1}catch(_){return 1}}
@@ -723,8 +725,8 @@ function openSkins(tab){const L=t();tab=tab==='bg'||tab==='flag'?tab:'beads';
  const fm=meta().flag;
  const flagBody='<p class="tes-only">'+esc(L.flagOnly)+'</p><div class="tes-skins tes-flags"><button type="button" class="tes-sk tes-flc'+(fm?'':' sel')+'" data-flag=""><span class="tes-flag tes-flag-none" aria-hidden="true"></span><b>'+esc(L.noFlag)+'</b></button>'+
   FLAG_IDS.map(id=>'<button type="button" class="tes-sk tes-flc'+(fm===id?' sel':'')+'" data-flag="'+id+'" aria-pressed="'+(fm===id)+'">'+flagSvg(id)+'<b>'+esc(flagName(id))+'</b></button>').join('')+'</div>';
- const body=tab==='flag'?flagBody:tab==='bg'?'<p class="tes-only">'+esc(L.bgOnly)+'</p><div class="tes-skins tes-bgs">'+BGS.map(x=>bgCard(x,L)).join('')+'</div>'
-  :'<p class="tes-only">'+esc(L.only)+'</p><div class="tes-skins">'+SKINS.map(x=>skinCard(x,L)).join('')+'</div>';
+ const body=tab==='flag'?flagBody:tab==='bg'?'<p class="tes-only">'+esc(L.bgOnly)+'</p><div class="tes-skins tes-bgs">'+byPrice(BGS).map(x=>bgCard(x,L)).join('')+'</div>'
+  :'<p class="tes-only">'+esc(L.only)+'</p><div class="tes-skins">'+byPrice(SKINS).map(x=>skinCard(x,L)).join('')+'</div>';
  const s=mkSheet(L.skins,tabs+body);
  s.addEventListener('click',e=>{const tb=e.target.closest('[data-tab]');if(tb){if(tb.dataset.tab!==tab)openSkins(tb.dataset.tab);return}
   const fl=e.target.closest('[data-flag]');if(fl){useFlag(fl.dataset.flag);openSkins('flag');try{DEEN_DS_HAPTIC.select()}catch(_){}return}
@@ -751,6 +753,6 @@ function openSkins(tab){const L=t();tab=tab==='bg'||tab==='flag'?tab:'beads';
  }
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',install,{once:true});else install();
  window.DEEN_TESBIH=Object.freeze({version:'tesbih-3',owned,open,close,count:()=>count(),state:()=>{const m=meta(),c=cur();return{flag:m.flag,z:m.z,n:m.n,step:m.step,round:m.round,target:c.target,skin:m.skin,owned:m.owned.slice(),today:m.day.n,view:m.view,bg:m.bg,bgs:m.bgs.slice()}},
-  earnText:id=>earnLabel(skin(id)),skins:()=>SKINS.map(s=>({id:s.id,r:s.r,price:s.p,earn:s.earn?Object.assign({},s.earn):null,name:t().names[s.id],owned:owned(s.id),inUse:meta().skin===s.id})),buy,use,art,only:()=>t().only,presets:PRESETS.slice(),
-  bgs:()=>BGS.map(b=>({id:b.id,r:b.r,price:b.p,free:b.free,name:bgName(b.id),owned:bgOwned(b.id),inUse:meta().bg===b.id})),buyBg,useBg,bgArt,bgOnly:()=>t().bgOnly,flags:()=>FLAG_IDS.map(id=>({id,name:flagName(id),inUse:meta().flag===id})),useFlag,openLooks:tab=>{open();openSkins(tab)}});
+  earnText:id=>earnLabel(skin(id)),skins:()=>byPrice(SKINS).map(s=>({id:s.id,r:s.r,price:s.p,earn:s.earn?Object.assign({},s.earn):null,name:t().names[s.id],owned:owned(s.id),inUse:meta().skin===s.id})),buy,use,art,only:()=>t().only,presets:PRESETS.slice(),
+  bgs:()=>byPrice(BGS).map(b=>({id:b.id,r:b.r,price:b.p,free:b.free,name:bgName(b.id),owned:bgOwned(b.id),inUse:meta().bg===b.id})),buyBg,useBg,bgArt,bgOnly:()=>t().bgOnly,flags:()=>FLAG_IDS.map(id=>({id,name:flagName(id),inUse:meta().flag===id})),useFlag,openLooks:tab=>{open();openSkins(tab)}});
 })();

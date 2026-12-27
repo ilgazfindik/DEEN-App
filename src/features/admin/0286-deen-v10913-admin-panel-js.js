@@ -5,7 +5,7 @@
 
   const VERSION='10.9.15';
   const BUILD='9216adminbadges1';
-  const SECTION_MAX={1:5,2:10,3:15};
+  const sectionMax=n=>Math.min(units().length,n*5);
 
   function clone(v){try{return JSON.parse(JSON.stringify(v))}catch(_){return v}}
   function retireLegacyAdmin(){
@@ -82,30 +82,35 @@
   }
   function passSection(n){
     ensureArrays();
-    const max=SECTION_MAX[n]||5;
+    const max=sectionMax(n);
     const count=completeThrough(max);
-    for(let i=1;i<=n;i++)passFinal(i);
+    for(let i=1;i<=Math.min(3,n);i++)passFinal(i);
     persist('Kısım '+n+' tamamlandı · '+count+' teknik aşama %100.');
   }
+  // Everything that is kept about the given technical stages: results, the mini lessons of the visible stages built on them,
+  // which questions were seen, and their places in the review. Without the mini lessons a stage looked finished again.
   function clearStageRuntime(ids){
-    const set=new Set(ids);
-    if(state.stageLessonMeta&&typeof state.stageLessonMeta==='object'){
-      for(const id of set)delete state.stageLessonMeta[id];
-    }
-    if(state.stageAttemptCounts&&typeof state.stageAttemptCounts==='object'){
-      for(const id of set)delete state.stageAttemptCounts[id];
-    }
+    const set=new Set(ids),us=new Set([...set].map(id=>String(id).slice(0,3)));
+    for(const key of ['stageLessonMeta','stageAttemptCounts'])if(state[key]&&typeof state[key]==='object')for(const id of set)delete state[key][id];
     if(state.stageAttempts&&typeof state.stageAttempts==='object'){
       for(const key of Object.keys(state.stageAttempts)){
         if([...set].some(id=>key===id||key.endsWith(':'+id)))delete state.stageAttempts[key];
       }
     }
+    let macros=[];try{macros=window.DEEN_FIVE_STAGE?.all?.()||[]}catch(_){}
+    if(state.macroStageMeta&&typeof state.macroStageMeta==='object')for(const d of macros)if((d.legacyIds||[]).some(id=>set.has(id)))delete state.macroStageMeta[d.id];
+    if(state.unitPedagogyMeta&&typeof state.unitPedagogyMeta==='object')for(const u of us)delete state.unitPedagogyMeta[u];
+    const mine=q=>set.has(String(q).replace(/^DEEN-/,'').slice(0,7));
+    if(state.reviewSchedule&&typeof state.reviewSchedule==='object')for(const q of Object.keys(state.reviewSchedule))if(mine(q))delete state.reviewSchedule[q];
+    if(Array.isArray(state.mistakes))state.mistakes=state.mistakes.filter(q=>!mine(q));
   }
+  // After a reset the smaller progress is the wanted one, also in the account.
+  function keepReset(){try{window.DEEN_ACCOUNT?.force?.()}catch(_){}}
   function resetSection(n,{all=false}={}){
     ensureArrays();
-    n=Math.max(1,Math.min(3,Number(n)||1));
-    const minUnit=all?1:(n===1?1:n===2?6:11);
-    const maxUnit=15;
+    n=Math.max(1,Math.min(9,Number(n)||1));
+    const minUnit=all?1:(n-1)*5+1;
+    const maxUnit=units().length;
     const affectedStages=stageList().filter(s=>{
       const u=Number(String(s.unit||'').slice(1));
       return u>=minUnit&&u<=maxUnit;
@@ -129,13 +134,14 @@
     }
     state.celebratedSections=(state.celebratedSections||[]).filter(x=>Number(x)<n);
 
+    keepReset();
     persist(all
       ? 'Tüm bölüm ilerlemesi sıfırlandı.'
       : 'Kısım '+n+' ve sonraki kısımlar sıfırlandı.');
   }
   function passAll(){
     ensureArrays();
-    const count=completeThrough(15);
+    const count=completeThrough(units().length);
     passFinal(1);passFinal(2);passFinal(3);
     persist('Tüm içerik tamamlandı · '+count+' teknik aşama %100 · 3 final geçti.');
   }
@@ -152,6 +158,7 @@
     ensureArrays();
     state.completed=state.completed.filter(x=>x!==id);
     delete state.stageScores[id];
+    clearStageRuntime([id]);keepReset();
     persist(id+' geri alındı.');
   }
   let adminPreviewRevision=0;
@@ -182,6 +189,7 @@
     const ids=new Set(stageList().filter(s=>s.unit===u).map(s=>s.id));
     state.completed=state.completed.filter(id=>!ids.has(id));
     ids.forEach(id=>delete state.stageScores[id]);
+    clearStageRuntime([...ids]);keepReset();
     state.celebratedUnits=state.celebratedUnits.filter(x=>x!==u);
     persist(u+' ilerlemesi geri alındı.');
   }
@@ -268,6 +276,10 @@
     state.streak=n;
     state.streakMeta.currentStreak=n;
     state.streakMeta.longestStreak=Math.max(n,Number(state.streakMeta.longestStreak)||0);
+    // Without a day of study the app would end the streak at once.
+    const today=day();state.streakMeta.lastStudyDate=n?today:null;
+    if(n)(state.streakMeta.weeklyActivity=state.streakMeta.weeklyActivity&&typeof state.streakMeta.weeklyActivity==='object'?state.streakMeta.weeklyActivity:{})[today]=1;
+    try{localStorage.removeItem('deen_streak_guard')}catch(_){}
     persist('Seri: '+n+' gün.');
   }
   function previewUnlock(on){
@@ -278,40 +290,57 @@
     notify(on?'Tüm kilitler geçici açıldı.':'Normal kilit sistemi geri açıldı.');
   }
   function clearProgress(){
-    if(!confirm('Tüm ders/final ilerlemesi ve rozetler sıfırlansın mı? Profil ve onboarding korunacak.'))return;
+    if(!confirm('Tüm dersler, finaller, XP, seri, rozetler ve tekrar listesi sıfırlansın mı? Profil, dil, Pırıltı ve şehir kalır.'))return;
     ensureArrays();
-    state.completed=[];
-    state.stageScores={};
-    state.celebratedUnits=[];
-    state.celebratedSections=[];
-    state.achievements=[];
-    state.history=[];
-    if(state.stageAttempts&&typeof state.stageAttempts==='object')state.stageAttempts={};
+    clearStageRuntime(stageList().map(s=>s.id));
+    Object.assign(state,{completed:[],stageScores:{},celebratedUnits:[],celebratedSections:[],achievements:[],history:[],stageAttempts:{},macroStageMeta:{},unitPedagogyMeta:{},reviewSchedule:{},mistakes:[],questionAnalytics:{},dailyQuests:{},xp:0,streak:0});
+    Object.assign(state.streakMeta,{currentStreak:0,longestStreak:0,lastStudyDate:null,weeklyActivity:{},freezeDates:[]});
+    if(state.league&&typeof state.league==='object')state.league.xp=0;
     for(const n of [1,2,3])Object.assign(finalState(n),{attempts:0,bestScore:0,completed:false,rank:null,lastKnowledge:0,lastRetention:0});
-    try{window.DEEN_FIVE_STAGE?.sync?.()}catch(_){}
-    persist('İlerleme sıfırlandı; profil korundu.');
+    for(const k of ['deen_streak_guard','deen_streak_quest_v1','deen_intro_seen_v1','ds-streak-last'])try{localStorage.removeItem(k)}catch(_){}
+    keepReset();
+    persist('İlerleme sıfırlandı; profil, Pırıltı ve şehir korundu.');
   }
-  function fullReset(){
-    if(!confirm('HER ŞEYİ SIFIRLA: Bu cihazdaki DEEN profili, ders ilerlemesi, rozetler, dil seçimi ve ayarlar silinsin mi? Başlangıçta tekrar dil seçip kayıt/giriş ekranını göreceksin.'))return;
+  function clearCity(){
+    if(!confirm('Şehir, külliye, süsler, envanter, bahçe ve dükkânlar sıfırlansın mı? Dersler ve Pırıltı kalır.'))return;
+    try{window.DEEN_CITY?.close?.()}catch(_){}
+    if(state.marketMeta&&typeof state.marketMeta==='object'){delete state.marketMeta.city;delete state.marketMeta.kulliye}
+    for(const k of ['deen_city_pub_v1','deen_city_help_v1'])try{localStorage.removeItem(k)}catch(_){}
+    keepReset();
+    persist('Şehir sıfırlandı.');
+  }
+  async function fullReset(){
+    const signed=!!window.DEEN_ACCOUNT?.signedIn?.();
+    if(!confirm('HER ŞEYİ SIFIRLA: Bu cihazdaki profil, ders ilerlemesi, rozetler, şehir, dil seçimi ve ayarlar silinsin mi?'+(signed?' Hesabındaki ilerleme kopyası da silinecek (hesabın kalır).':'')+' Başlangıçta tekrar dil seçip kayıt/giriş ekranını göreceksin.'))return;
+    // The copy in the account comes first: left there, it would bring everything back at the next sign-in.
+    if(signed){
+      notify('Hesaptaki kopya siliniyor…');
+      let ok=false;try{ok=await window.DEEN_ACCOUNT.wipe()}catch(_){}
+      if(!ok){notify('Hesaptaki kopya silinemedi, hiçbir şey sıfırlanmadı. İnterneti kontrol edip yeniden dene.');return}
+    }
     // Prevent pagehide/beforeunload saveState from restoring deleted progress.
     window.__DEEN_FULL_RESET_PENDING__=true;
-    // Remove all DEEN-specific local and session keys, including the locale gate
-    // preference. Never clear all of github.io storage (other apps may share origin).
-    // In particular DO NOT saveState() after clearing: that would restore old data.
+    // Remove all keys of this app, including the locale gate preference. Never clear all of github.io storage (other apps
+    // may share origin). In particular DO NOT saveState() after clearing: that would restore old data.
+    // The developer switch stays, so that this panel can be opened again.
     for(const store of [window.localStorage,window.sessionStorage]){
       try{
         const keys=[];
         for(let i=0;i<store.length;i++){
           const key=store.key(i);
-          if(key&&/^deen(?:[_-]|$)/i.test(key))keys.push(key);
+          if(key&&/^(deen|ds|ilnura)(?:[_-]|$)/i.test(key)&&!/^deen_dev_mode/.test(key))keys.push(key);
         }
         for(const key of keys)store.removeItem(key);
       }catch(e){console.warn('[DEEN admin] local reset storage',e)}
     }
+    // The iPhone app keeps a second copy and brings it back when the storage looks lost. This mark says it was wanted.
+    try{localStorage.setItem('deen_cloud_native','1')}catch(_){}
     close();
     // A full reload starts the real language -> account -> onboarding sequence.
     // Strip previewAccount/build and any URL flags so the normal entry flow runs.
     window.location.replace(window.location.pathname);
+    // The iPhone app does not always load the page again by itself.
+    setTimeout(()=>{try{window.location.reload()}catch(_){}},2500);
   }
   function openEntry(reset=false){
     close();
@@ -405,6 +434,7 @@
         '<button class="deen-admin-btn warn" data-admin="resetSection" data-arg="2">KISIM 2’Yİ SIFIRLA</button>'+
         '<button class="deen-admin-btn" data-admin="passSection" data-arg="3">KISIM 3’Ü GEÇ</button>'+
         '<button class="deen-admin-btn warn" data-admin="resetSection" data-arg="3">KISIM 3’Ü SIFIRLA</button>'+
+        (units().length>15?[4,5,6].filter(n=>units().length>(n-1)*5).map(n=>'<button class="deen-admin-btn" data-admin="passSection" data-arg="'+n+'">KISIM '+n+' GEÇ</button><button class="deen-admin-btn warn" data-admin="resetSection" data-arg="'+n+'">KISIM '+n+' SIFIRLA</button>').join(''):'')+
         '<button class="deen-admin-btn gold" data-admin="unlockBadges">TÜM ROZETLERİ AÇ</button>'+
         '<button class="deen-admin-btn '+(s.preview?'gold':'dark')+'" data-admin="previewUnlock" data-arg="'+(s.preview?'0':'1')+'">'+(s.preview?'KİLİTLERİ NORMALLEŞTİR':'TÜM KİLİTLERİ AÇ')+'</button>'+
       '</div></section>'+
@@ -448,6 +478,7 @@
         '<button class="deen-admin-btn" data-admin="audit">ROZET + RUNTIME AUDIT</button>'+
         '<button class="deen-admin-btn" data-admin="copyState">STATE JSON KOPYALA</button>'+
         '<button class="deen-admin-btn warn" data-admin="clearProgress">İLERLEMEYİ SIFIRLA</button>'+
+        '<button class="deen-admin-btn warn" data-admin="clearCity">ŞEHRİ SIFIRLA</button>'+
         '<button class="deen-admin-btn warn" data-admin="fullReset">HER ŞEYİ SIFIRLA</button>'+
       '</div><pre class="deen-admin-json" id="deenAdminJson"></pre></section>';
     return d;
@@ -496,6 +527,7 @@
     audit,
     copyState,
     clearProgress,
+    clearCity,
     fullReset
   };
 

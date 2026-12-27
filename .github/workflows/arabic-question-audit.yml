@@ -114,6 +114,9 @@ jobs:
           node scripts/test-first-visit.cjs
           node scripts/test-ibadet.cjs
           node scripts/test-no-zoom.cjs
+          node scripts/test-admin-panel.cjs
+          node scripts/test-surah-tools.cjs
+          node scripts/test-wide-screens.cjs
           node scripts/test-withheld-meal.cjs
           node scripts/test-daily-time.cjs
           node scripts/test-button-sweep.cjs tr,ar

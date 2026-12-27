@@ -157,3 +157,5 @@ Açık kalanlar:
 - Ayet okunuşları (256 ayet) `scripts/quran_reading.py` ile harekeli metinden kuralla üretiliyor; bir hocanın göz atması iyi olur.
 - Şehir eklemeleri hazır (süs dükkânı, derste biten inşaat, iftar sofrası/mahya/davulcu, arkadaşa yardım). `20261226_city_help.sql` canlıda.
 - Yaşayan şehir (`assets/design/city-live.js`): vakit, bahçe, dükkân kazancı, sokak kedileri, bayramlaşma, dört yolculuk (Mekke, Medine, Kudüs, Endülüs). 16 durağın metin ve soruları bir hocaya gösterilmeli.
+- Geniş ekranlar (27 Aralık): `assets/design/wide.css` 600 pikselden geniş ekranları doldurur, 840'tan sonra Öğren iki sütun; test `scripts/test-wide-screens.cjs`. iOS projesi artık iPhone + iPad. App Store kaydı için 13 inç iPad ekran görüntüleri de gerekir. iPhone Duo'da gerçek cihaz ya da Xcode simülatörü denemesi yapılmadı.
+- Android uygulaması yok (yalnız site). Gerekenler: Capacitor Android projesi, yerel eklentilerin karşılığı (dosya yedeği, giriş, alt menü, widget), Google Play hesabı, imza anahtarı.

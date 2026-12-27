@@ -375,6 +375,10 @@
  window.DEEN_ACCOUNT=Object.freeze({
   open,label:()=>T().label,signedIn:()=>!!user,email:()=>user?.email||'',
   onSignedIn:()=>{ensureClient().then(()=>client.auth.getSession()).then(({data})=>{user=data?.session?.user||null;if(user)reconcile()}).catch(()=>{})},
+  // For the resets of the developer panel. wipe: the copy in the account is deleted and nothing is sent any more (the page is
+  // loaded again after it); force: the progress on this device replaces the copy, although it is smaller.
+  wipe:async()=>{if(!user||!client)return false;stopTimer();const was=busy;busy=true;const {error}=await client.from(TABLE).delete().eq('user_id',user.id);if(error){busy=was;startTimer();return false}return true},
+  force:async()=>{if(!user||!client)return false;for(let i=0;i<20&&busy;i++)await new Promise(r=>setTimeout(r,250));if(busy)return false;busy=true;try{return await upload(await fetchRow())==='ok'}catch(_){return false}finally{busy=false}},
   _keys:keys,_snapshot:snapshot,version:'account-v1'
  });
  // Small, self-contained styling for the sheet content.

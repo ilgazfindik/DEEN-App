@@ -516,7 +516,7 @@
   const out=[],kinds=new Set();
   for(const i of pick){if(out.length>=3)break;if(kinds.has(i.kind)&&pick.some(j=>!kinds.has(j.kind)&&!out.includes(j)))continue;out.push(i);kinds.add(i.kind)}
   while(out.length<3&&out.length<pick.length){const n=pick.find(j=>!out.includes(j));if(!n)break;out.push(n)}
-  return out.map(i=>({...i,price:Math.max(5,Math.round(i.cost*(1-(SHOW_OFF+(isPrem()?10:0))/100)/5)*5)}));
+  return out.map(i=>({...i,price:Math.max(5,Math.round(i.cost*(1-(SHOW_OFF+(isPrem()?10:0))/100)/5)*5)})).sort((p,q)=>p.price-q.price);
  }
  const weekLeft=()=>{const n=new Date(),m=new Date(n);m.setHours(0,0,0,0);m.setDate(m.getDate()+((8-m.getDay())%7||7));const h=Math.max(0,Math.floor((m-n)/36e5));return x().left(Math.floor(h/24),h%24)};
  // Pieces are shown on the player's own companion: the animal stands on a background, wears a frame, or holds the badge.

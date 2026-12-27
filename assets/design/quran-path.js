@@ -334,7 +334,6 @@
  // reads its title and description from the old tool's own button (already in the learner's language) and passes
  // the tap on to it. The old list itself is hidden by the stylesheet.
  const lq=sel=>document.querySelector('#leagueScreenBody '+sel);
- const qia=(sec,i)=>document.querySelectorAll('#leagueScreenBody [data-qia-section="'+sec+'"] .deen-qia-action')[i]||null;
  const arena=kind=>lq('.deen-qarena-hub-card[onclick*="\''+kind+'\'"]');
  // ---- Question arena: a full screen of its own. Pick a level, then ten questions in the card layer; at 3 and
  // 5 right in a row the learner's companion rises from the bottom, as in the lessons. ----
@@ -540,10 +539,13 @@
   document.body.append(wrap);cb.focus({preventScroll:true});
  }
  const reduceMotion=()=>{try{return matchMedia('(prefers-reduced-motion: reduce)').matches}catch(_){return false}};
+ // These two were copied from the old hub, which is not built in every language, so there they were missing.
+ const TOOL_TEXT={tr:{review:['Tekrar Planı','Bugün zamanı gelen ayetler'],memorize:['Ezbere Başla','Mevcut surede hatırlama turu']},en:{review:['Review plan','Ayahs due today'],memorize:['Start memorising','A recall round in your current surah']},de:{review:['Wiederholungsplan','Heute fällige Verse'],memorize:['Auswendig lernen','Eine Abrufrunde in deiner aktuellen Sure']},fr:{review:['Plan de révision','Versets à revoir aujourd’hui'],memorize:['Commencer à mémoriser','Un tour de rappel dans ta sourate actuelle']},ar:{review:['خطة المراجعة','الآيات المستحقة للمراجعة اليوم'],memorize:['ابدأ الحفظ','جولة تذكّر لسورتك الحالية']}};
+ const toolText=id=>(TOOL_TEXT[lang()]||TOOL_TEXT.en)[id];
  const TOOL_MAIN=[
   {id:'arena',icon:'bolt',wide:true,own:e=>arenaScreen(e),text:()=>[ax().title,ax().lv.map(v=>v[0]).join(' · ')]},
-  {id:'review',icon:'calendar',own:()=>reviewStart(),get:()=>qia('progress',2)},      // review plan: ayahs due today
-  {id:'memorize',get:()=>qia('memorize',0)},                    // recall round
+  {id:'review',icon:'calendar',own:()=>reviewStart(),text:()=>toolText('review')},      // review plan: ayahs due today
+  {id:'memorize',icon:'mem',own:()=>window.DEEN_QURAN_HUB_V2?.action?.('memorize'),text:()=>toolText('memorize')},                    // recall round
   {id:'weak',icon:'alert',get:()=>lq('[data-qweak-challenge]')},// weak ayahs challenge
   {id:'progress',icon:'chart',own:()=>progressSheet(),text:()=>[x().prog.title,x().prog.sub]}
  ];
@@ -558,6 +560,8 @@
  function weakNote(){
   try{const n=(window.DEEN_QURAN_QUESTION_ARENA?.weakRows?.()||[]).length,w=WEAK[lang()]||WEAK.en;return n>=2?w[0](n):w[1]}catch(_){return ''}
  }
+ // Four of the tools stand side by side under the hero: one short word each, the full name is said aloud.
+ const SHORT={tr:{review:'Tekrar',memorize:'Ezber',weak:'Zayıf ayetler',progress:'İlerleme'},en:{review:'Review',memorize:'Memorise',weak:'Weak ayahs',progress:'Progress'},de:{review:'Wieder­holen',memorize:'Merken',weak:'Schwache Verse',progress:'Stand'},fr:{review:'Réviser',memorize:'Par cœur',weak:'Versets fragiles',progress:'Progrès'},ar:{review:'المراجعة',memorize:'الحفظ',weak:'آيات ضعيفة',progress:'التقدّم'}};
  function toolsPanel(dueCount){
   const xt=x(),born=Date.now(),wrap=el('div','dsr-toolsbox'),grid=el('div','dsr-tgrid'),cards=[];
   for(const spec of TOOL_MAIN){
@@ -565,19 +569,20 @@
    const ico=el('span','dsr-tool-ico'),tx=el('span','dsr-tool-txt'),ti=el('b'),su=el('small');tx.append(ti,su);b.append(ico,tx);
    if(spec.wide)b.classList.add('is-wide');
    b.addEventListener('click',e=>{if(spec.own){const r=b.getBoundingClientRect();spec.own({x:e.clientX||r.left+r.width/2,y:e.clientY||r.top+r.height/2})}else{const old=spec.get();if(old)old.click()}});
+   if(!spec.wide){b.classList.add('is-mini');b.append(el('span','dsr-tool-short',(SHORT[lang()]||SHORT.en)[spec.id]||''))}
    grid.append(b);cards.push({spec,b,ico,ti,su});
   }
   // Copy title, description and icon from the old buttons; run again whenever the old list changes (it is built late and translated late).
+  const due=c=>{if(c.spec.id==='review'){let badge=c.b.querySelector('.dsr-tool-badge');if(dueCount>0){if(!badge){badge=el('em','dsr-tool-badge');c.b.append(badge)}badge.textContent=String(dueCount)}else badge?.remove()}};
   const sync=()=>{
    for(const c of cards){
-    if(c.spec.own&&c.spec.text){const [t1,t2]=c.spec.text();c.b.hidden=false;if(c.ti.textContent!==t1)c.ti.textContent=t1;if(c.su.textContent!==t2)c.su.textContent=t2;if(!c.ico.firstChild)c.ico.innerHTML=svg(ICON[c.spec.icon]);continue}
+    if(c.spec.own&&c.spec.text){const [t1,t2]=c.spec.text();c.b.hidden=false;if(c.ti.textContent!==t1)c.ti.textContent=t1;if(c.su.textContent!==t2)c.su.textContent=t2;if(!c.ico.firstChild)c.ico.innerHTML=svg(ICON[c.spec.icon]);due(c);continue}
     const old=c.spec.get();c.b.hidden=!old;if(!old)continue;
     const ti=old.querySelector('b')?.textContent?.trim();let su=old.querySelector('small')?.textContent?.trim();
     if(c.spec.id==='weak')su=weakNote()||su;
     if(ti&&c.ti.textContent!==ti)c.ti.textContent=ti;
     if(c.su.textContent!==(su||''))c.su.textContent=su||'';
     if(!c.ico.firstChild){if(c.spec.icon)c.ico.innerHTML=svg(ICON[c.spec.icon]);else{const svgOld=old.querySelector('svg');if(svgOld)c.ico.append(svgOld.cloneNode(true))}}
-    if(c.spec.id==='review'){let badge=c.b.querySelector('.dsr-tool-badge');if(dueCount>0){if(!badge){badge=el('em','dsr-tool-badge');c.b.append(badge)}badge.textContent=String(dueCount)}else badge?.remove()}
    }
   };
   sync();
@@ -712,19 +717,23 @@
   const hero=el('div','dsr-hero');const copy=el('div','dsr-hero-copy');copy.append(el('h2','',t.title),el('p','',t.sub));
   const pet=new Image();pet.className='dsr-pet';pet.alt='';pet.decoding='async';pet.addEventListener('error',()=>{if(!pet.src.includes('/owl/'))pet.src='assets/companions/owl/owl_lesson_idle.png'},{once:true});pet.src='assets/companions/'+companion()+'/'+companion()+'_lesson_idle.png';
   hero.append(copy,pet);root.append(hero);
+  // What one comes back for stands first: the arena and the practice tools.
+  const tools=toolsPanel(dueList().length);tools.setAttribute('role','group');tools.setAttribute('aria-label',t.tools);root.append(tools);
   const learned=ov.learned,total=ov.total;
   const prog=el('div','dsr-prog');const row=el('div','dsr-prog-row');row.append(el('span','',t.learned),el('b','','\u2066'+learned+' / '+total+'\u2069'));
   const bar=el('span','dsr-bar');const fill=el('i');fill.style.width=(total?Math.round(learned/total*100):0)+'%';bar.append(fill);prog.append(row,bar);root.append(prog);
   // Today: reviews due, or where to continue.
   let current='';const dueCount=dueList().length;try{const st=Q().state();current=list.find(sh=>sh.id===st.profile?.currentSurah)?.name||list[0]?.name||''}catch(_){}
-  const today=el('div','dsr-today');today.innerHTML=svg(ICON.sun);const tc=el('div','');// The surah name sits in its own element so the app’s translation layer can render it per language.
-  const sm=el('small','',dueCount?t.due(dueCount):t.cont);if(!dueCount)sm.append(el('span','',current));tc.append(el('b','',t.today),sm);today.append(tc);root.append(today);
+  const today=el('button','dsr-today');today.type='button';today.innerHTML=svg(ICON.sun);const tc=el('div','');// The surah name sits in its own element so the app’s translation layer can render it per language.
+  const sm=el('small','',dueCount?t.due(dueCount):t.cont);if(!dueCount)sm.append(el('span','',current));tc.append(el('b','',t.today),sm);today.append(tc);const go=el('span','dsr-today-go');go.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>';today.append(go);
+  // Reviews that are due start at once; otherwise it leads to the lesson that comes next.
+  today.addEventListener('click',()=>{if(dueCount&&reviewStart()!==false)return;const n=root.querySelector('.dsr-node.is-cur')||root.querySelector('.dsr-node.is-open');n?.scrollIntoView({block:'center',behavior:reduceMotion()?'auto':'smooth'})});root.append(today);
   // Badges: earned ones in colour, the rest dimmed with what they ask for.
   const badges=badgeList(ov),bw=el('div','dsr-badges'),bh=el('div','dsr-badges-head');
   bh.append(el('h3','',xt.badgesTitle),el('span','','\u2066'+badges.filter(b=>b.on).length+' / '+badges.length+'\u2069'));
   const strip=el('div','dsr-badges-row');
   for(const b of badges){const c=el('div','dsr-badge'+(b.on?' is-on':'')),ic=el('span','dsr-badge-ico');ic.innerHTML=svg(b.on?ICON[b.icon]:ICON.lock);c.append(ic,el('b','',b.name),el('small','',b.desc));c.title=b.desc;strip.append(c)}
-  bw.append(bh,strip);root.append(bw);
+  bw.append(bh,strip);
   // Units, grouped by level. A surah opens once the previous surah's "get to know" lessons are done.
   const adm=!!window.DEEN_ADMIN_UNLOCK?.();   // admin test mode: every surah and lesson is open
   let prevKnowDone=true,curMarked=false,lastLevel=0;
@@ -770,7 +779,7 @@
    prevKnowDone=open&&lessons.filter(l=>l.kind==='know').every((l,i)=>states[lessons.indexOf(l)]);
   });
   setTimeout(chPaint,0);
-  const head=el('div','dsr-tools');head.append(el('h3','',t.tools),el('p','',t.toolsSub));root.append(head,toolsPanel(dueCount));
+  root.append(bw);
   const sb=el('button','dsr-sources',(SRCS[code]||SRCS.en).link);sb.type='button';sb.addEventListener('click',sourcesSheet);root.append(sb);
   return root;
  }

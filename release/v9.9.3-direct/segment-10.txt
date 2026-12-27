@@ -1,5 +1,3 @@
-   if(frame)frame.dataset.deenFillRenderer='core09-v1041';
-
    const currentSentenceEl=()=>frame?.querySelector('.deen-character-question-text')||document.getElementById('questionText');
    const source=String(q.question_tr||q.prompt_tr||q.question||'').trim();
    let selected=null;
@@ -714,3 +712,4 @@ function startStage(id){const s=STAGES.find(s=>s.id===id);if(!s)return;if(stageS
 function startSectionFinal(){startSectionFinalBase();sessionMeta()};
 function openQuiz(final=false){$('lesson').classList.add('active');$('quizView').style.display='flex';resetResultView(final);setLessonStatus(final);renderQuestion()}
 function startSection2Final(){if(!final2Unlocked())return;session={stage:{id:'SECTION2-FINAL',title:'İman Ustalığı',xp:300,energy:0},questions:chooseSection2Final(),index:0,correct:0,combo:0,bestCombo:0,final:true,final2:true,responses:[]};session.priorityIds=finalPriorityIds(session.questions);sessionMeta();openQuiz(true)}
+function reviewPool(mode='smart',unit=null){let p=QUESTIONS.concat((window.DEEN_APP_LOCALE?.get?.()||'tr')==='tr'?(window.DEEN_EXTRA_QUESTIONS||[]):[]).filter(q=>!audioBlocked(q)&&!deenRetired(q)&&(state.completed.includes(q.stage_id)||state.reviewSchedule[q.id]||q.stage_id==='U01-S01')&&(!unit||q.stage_id.startsWith(unit)));if(mode==='mistakes')p=p.filter(q=>state.mistakes.includes(q.id));if(mode==='due')p=p.filter(q=>state.reviewSchedule[q.id]?.nextReview<=Date.now());if(mode==='weak')p=p.filter(q=>masteryFor(q.stage_id.slice(0,3))<70);return p}

@@ -1,12 +1,3 @@
-  max-width:var(--deen-companion-slot)!important;
-  height:var(--deen-companion-art-h)!important;
-  max-height:var(--deen-companion-height)!important;
-  left:var(--deen-companion-art-x)!important;
-  top:var(--deen-companion-art-y)!important;
-  position:relative!important;
-  display:block!important;
-  object-fit:contain!important;
-  object-position:center bottom!important;
   pointer-events:none!important;
   user-select:none!important;
   -webkit-user-drag:none!important;
@@ -1184,3 +1175,15 @@ try{window.DEEN_NO_HUMAN_GUIDE?.apply?.()}catch(_){}
      return out;
    };
    guardedCeremony.__deen9953=true;
+   guardedCeremony.__deen9953Original=LEGACY_CEREMONY;
+   window.ceremony=guardedCeremony;
+   try{ceremony=guardedCeremony}catch(_){}
+ }
+
+ if(typeof LEGACY_SECTION_RESULT==='function'){
+   const guardedSectionResult=function(...args){
+     let activeSession=null;
+     try{activeSession=session||null}catch(_){}
+     dispatch('deen:section-result-before',{session:activeSession});
+     const out=LEGACY_SECTION_RESULT.apply(this,args);
+     sectionResults++;
