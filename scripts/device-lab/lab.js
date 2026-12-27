@@ -18,6 +18,6 @@
  const measure=n=>{const W=innerWidth,p=document.querySelector('.phone')?.getBoundingClientRect()||{};const out=[...document.querySelectorAll('.screen.active button,.screen.active h2,.question-frame button')].filter(e=>{const r=e.getBoundingClientRect();if(!r.width||r.bottom<0||r.top>innerHeight||(r.right<=W+2&&r.left>=-2))return false;for(let q=e.parentElement;q;q=q.parentElement)if(/auto|scroll/.test(getComputedStyle(q).overflowX)&&q.scrollWidth>q.clientWidth+2)return false;return true}).length;
   return n+' '+W+'x'+innerHeight+' @'+devicePixelRatio+'\nuygulama '+Math.round(p.width)+'x'+Math.round(p.height)+' kenar '+inset()+'\ntasan '+out+' hata '+errs.length+(errs.length?' '+errs[0]:'')};
  (async()=>{for(let i=0;i<240&&!(window.DEEN_BOOT?.isReady?.()&&window.DEEN_CITY&&window.DEEN_MARKET&&window.DEEN_TESBIH&&window.DEEN_QURAN_PATHS);i++)await wait(500);await wait(2500);shut();
-  for(let round=0;round<4;round++)for(const [n,f] of STEPS){try{f()}catch(e){errs.push(n+': '+e.message)}await wait(1800);label().textContent=measure(n);for(let k=0;k<4;k++){await wait(1000);label().textContent=measure(n)}}
+  for(let round=0;round<8;round++)for(const [n,f] of STEPS){try{f()}catch(e){errs.push(n+': '+e.message)}await wait(1800);label().textContent=measure(n);for(let k=0;k<9;k++){await wait(1000);label().textContent=measure(n)}}
  })();
 })();

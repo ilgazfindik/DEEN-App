@@ -3,16 +3,17 @@ import base64, glob, io, os, sys
 from PIL import Image, ImageChops
 folder, name = sys.argv[1], sys.argv[2]
 width = int(sys.argv[3]) if len(sys.argv) > 3 else 330
-pics, last = [], None
+pics, seen = [], []
 for f in sorted(glob.glob(os.path.join(folder, '*.png'))):
-    try: im = Image.open(f).convert('RGB')
+    try: 
+        raw = open(f, 'rb').read(); im = Image.open(io.BytesIO(raw[max(0, raw.find(b'\x89PNG')):])).convert('RGB')  # adb may print a warning first
+        if max(b for _, b in im.getextrema()) < 12: continue  # a screen that is off
     except Exception: continue
     im.thumbnail((width, width * 2))
     small = im.resize((32, 32)).convert('L')
-    if last is not None and small.size == last[0].size and im.size == last[1]:
-        if sum(ImageChops.difference(small, last[0]).getdata()) / 1024 < 1.2: continue
-    last = (small, im.size); pics.append(im)
-pics = pics[:14]
+    if any(size == im.size and sum(ImageChops.difference(small, o).getdata()) / 1024 < 1.2 for o, size in seen): continue
+    seen.append((small, im.size)); pics.append(im)
+pics = pics[-16:]
 if not pics: print('LAB-NONE', name); sys.exit(0)
 cols = 7 if pics[0].width < pics[0].height else 4
 w, h = max(p.width for p in pics) + 8, max(p.height for p in pics) + 8
