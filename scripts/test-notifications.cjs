@@ -121,7 +121,7 @@ function seed(native,perm){
  ({ctx,page}=await open(true,'denied'));
  await page.evaluate(()=>settingsPanel());await page.waitForSelector('.ds-ntf-settings');await page.click('.ds-ntf-settings [data-n="on"]');await page.waitForTimeout(700);
  const den=await page.evaluate(()=>({checked:document.querySelector('.ds-ntf-settings [data-n="on"]').checked,msg:document.querySelector('.ds-ntf-msg').hidden?'':document.querySelector('.ds-ntf-msg').textContent,n:__ln.scheduled.length}));
- assert.equal(den.checked,false);assert.match(den.msg,/Ayarları/,'explains where to turn it on');assert.equal(den.n,0);
+ assert.equal(den.checked,false);assert.match(den.msg,/Ayarlar › Ilnura/,'explains where to turn it on');assert.equal(den.n,0);
  await page.evaluate(()=>{closeSheet();state.history=[{at:1},{at:2}]});await page.evaluate(()=>DEEN_NOTIFY.maybeAsk());await page.waitForTimeout(300);
  assert.equal(await page.$('.ds-ntf-ask'),null,'no soft question when iOS already said no');
  await ctx.close();
