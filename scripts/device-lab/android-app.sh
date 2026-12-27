@@ -17,7 +17,7 @@ python3 scripts/device-lab/emit.py "shots/$N" "$N"
 adb wait-for-device
 front(){ adb shell dumpsys activity activities | grep -E "topResumedActivity|mResumedActivity|ResumedActivity" | head -1; }
 # Back closes what the walk has opened and in the end leaves the app without ending it.
-adb shell am force-stop $P; adb shell am start -W -n $P/.MainActivity >/dev/null; sleep 22 # the walk stands on the learn page or on a lesson
+adb shell am force-stop $P; adb shell am start -W -n $P/.MainActivity >/dev/null; sleep 13 # the walk still stands on the learn page
 for i in 1 2 3 4 5 6; do adb shell input keyevent 4; sleep 1; shot "shots/$N-geri/$i"; F=$(front); echo "back $i: $F"; case "$F" in *$P*) ;; *) break;; esac; done
 echo "still alive: $(adb shell pidof $P)"
 adb shell am start -a android.intent.action.VIEW -d "'ilnura://auth-callback?error_description=lab'" | tail -1; sleep 3; echo "after the link: $(front)"; shot "shots/$N-geri/9"
