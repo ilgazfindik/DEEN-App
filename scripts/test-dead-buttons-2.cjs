@@ -26,7 +26,7 @@ const server=http.createServer((q,r)=>{let p=path.join(root,decodeURIComponent(q
  // Empty name
  await ev(()=>{navigate('profileScreen');editProfile()});await page.fill('#v5Name','');await page.locator('#v5Sheet button',{hasText:'Kaydet'}).click();await page.waitForTimeout(200);assert.match(await toastText(),/bir ad yaz/);await ev(()=>{closeSheet();setGoal(3)});assert.equal(await ev(()=>state.minutes),15);
  // Quran challenge counts its answers
- const ok=await ev(()=>{DEEN_QURAN_CHALLENGE.start('easy');return DEEN_QURAN_CHALLENGE.state()});await page.waitForTimeout(500);
+ const ok=await ev(()=>{DEEN_QURAN_CHALLENGE.start('easy');return DEEN_QURAN_CHALLENGE.state()});await page.waitForSelector('.deen-qarena-option',{timeout:15000}).catch(()=>{});await page.waitForTimeout(500);
  if(ok.active&&await page.locator('.deen-qarena-option').count()){assert.equal(await page.locator('.deen-qarena-pill').count(),0,'no filters during a challenge');await page.locator('.deen-qarena-option').first().click();await page.waitForTimeout(300);assert.equal(await ev(()=>DEEN_QURAN_CHALLENGE.state().answered),1,'a tapped answer counts')}else throw Error('challenge did not start '+JSON.stringify(ok));
  assert.deepEqual(errors,[]);await browser.close();server.close();console.log('PASS: Market animals, messages above sheets, own backup, empty name, Quran challenge');
 })().catch(e=>{console.error(e);process.exit(1)});
