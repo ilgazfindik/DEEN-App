@@ -128,8 +128,6 @@
   sec.innerHTML='<h3>TEST MODU · TÜM BÖLÜMLER</h3>'+
    '<div class="deen-admin-grid"><button class="deen-admin-btn '+(isOn?'gold':'primary')+'" data-adm2="toggle" style="grid-column:1/-1">'+
    (isOn?'TEST MODU AÇIK · KİLİTLERİ NORMALLEŞTİR':'TÜM BÖLÜMLERİ AÇ · TEST MODU')+'</button>'+
-   '<button class="deen-admin-btn '+(unitsOn()?'gold':'primary')+'" data-adm2="units" style="grid-column:1/-1">'+
-   (unitsOn()?'YENİ ÜNİTELER (U16+): AÇIK · SADECE SEN':'YENİ ÜNİTELER (U16+): GİZLİ · UZMAN ONAYI BEKLİYOR')+'</button>'+
    '<button class="deen-admin-btn '+(premOff()?'gold':'primary')+'" data-adm2="premoff">'+(premOff()?'PREMIUM KAPALI (TEST) · GERİ AÇ':'PREMIUM’DAN HEMEN ÇIK (TEST)')+'</button>'+
    '<button class="deen-admin-btn" data-adm2="manage">APPLE ABONELİK AYARLARI</button>'+
    '<button class="deen-admin-btn '+(perfOn()?'gold':'primary')+'" data-adm2="perf" style="grid-column:1/-1">'+(perfOn()?'PERFORMANS GÖSTERGESİ AÇIK · KAPAT':'PERFORMANS GÖSTERGESİ (YAVAŞLIK ÖLÇ)')+'</button>'+

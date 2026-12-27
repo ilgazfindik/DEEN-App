@@ -1235,3 +1235,11 @@ window.DEEN_ONBOARDING_ANIMAL_CARDS={version:'10.7.0',ids:['lion','wolf','owl','
 }
 
 #lesson .question-frame.v1017-match-screen .v1017-count{
+  transition:transform .18s ease,color .18s ease!important;
+}
+
+#lesson .question-frame.v1017-match-screen .v1017-card:disabled{
+  cursor:default!important;
+}
+
+@keyframes v1060MatchSelect{

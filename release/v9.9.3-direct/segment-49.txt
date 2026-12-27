@@ -1,3 +1,50 @@
+          '<button class="deen-quran-primary" type="button" onclick="DEEN_QURAN.openSurah(\''+cur.id+'\')">'+(started?'ÇALIŞMAYA DEVAM ET':'SURE ÖĞRENMEYE BAŞLA')+'</button>'+
+        '</section>'+
+        '<div class="deen-quran-stats">'+
+          '<div class="deen-quran-stat"><strong>'+started+'</strong><span>BAŞLANAN SURE</span></div>'+
+          '<div class="deen-quran-stat"><strong>'+memorized+'</strong><span>EZBERLENEN</span></div>'+
+          '<div class="deen-quran-stat"><strong>'+due+'</strong><span>TEKRAR</span></div>'+
+        '</div>'+
+        '<h2 class="deen-quran-section-title">Nasıl çalışmak istersin?</h2>'+
+        '<div class="deen-quran-grid">'+
+          '<button class="deen-quran-card" type="button" onclick="DEEN_QURAN.surahList()"><span class="ico">☰</span><b>Sure Öğren</b><small>Kısa sureleri adım adım öğren.</small></button>'+
+          '<button class="deen-quran-card" type="button" onclick="DEEN_QURAN.memorize()"><span class="ico">◌</span><b>Ezber</b><small>Dinle, gizle, sırala ve hatırla.</small></button>'+
+          '<button class="deen-quran-card" type="button" onclick="DEEN_QURAN.dailyVerse()"><span class="ico">✦</span><b>Bugünün Ayeti</b><small>Bir ayeti anlamıyla birlikte çalış.</small></button>'+
+          '<button class="deen-quran-card" type="button" onclick="DEEN_QURAN.review()"><span class="ico">↻</span><b>Kur’an Tekrarı</b><small>Öğrendiğin sure ve ayetleri pekiştir.</small></button>'+
+        '</div>'+
+        '<p class="deen-quran-note">Kur’an metni, meal ve ses içerikleri doğrulanmış kaynak bağlantısı tamamlanmadan yayınlanmaz.</p>'+
+      '</div>';
+    document.documentElement.dataset.deenQuranHub='v10916';
+    return true;
+  }
+  function surahList(){
+    ensure();
+    sheet('Sure Öğren',
+      '<p class="v5-muted">İlk öğrenme paketi kısa surelerle başlayacak.</p>'+
+      '<div class="deen-quran-list">'+SURAHS.map(s=>
+        '<button type="button" onclick="DEEN_QURAN.openSurah(\''+s.id+'\')">'+
+          '<span><b>'+s.name+' Suresi</b><small>'+s.order+'. sure · '+s.ayahs+' ayet</small></span>'+
+          '<em>→</em>'+
+        '</button>'
+      ).join('')+'</div>'+
+      '<div class="deen-quran-pending">Ayet metni, meal ve kıraat sesleri içerik doğrulama hattından geçtikçe bu öğrenme akışına bağlanacak.</div>'
+    );
+  }
+  function openSurah(id){
+    const s=SURAHS.find(x=>x.id===id)||SURAHS[0],q=ensure();
+    q.currentSurah=s.id;
+    if(!q.startedSurahs.includes(s.id))q.startedSurahs.push(s.id);
+    save();
+    render();
+    sheet(s.name+' Suresi',
+      '<div class="v5-kicker">ÖĞRENME AKIŞI · '+s.ayahs+' AYET</div>'+
+      '<p class="v5-muted">Bu sureyi tek seferde ezberlemek yerine küçük adımlarla ilerleyeceğiz.</p>'+
+      '<div class="deen-quran-flow">'+
+        step('1','Dinle & takip et','Doğrulanmış kıraat kaydı eşliğinde metni takip et.')+
+        step('2','Parçalara böl','Ayeti kısa, hatırlanabilir parçalara ayır.')+
+        step('3','Anlamını öğren','Doğrulanmış meal ve kısa bağlam notuyla anlamı kur.')+
+        step('4','Hatırla','Kelimeler ve parçalar aşamalı olarak gizlenir.')+
+        step('5','Ezberden tamamla','Başlangıç ipucundan sonra devamını zihninden getir.')+
       '</div>'+
       '<div class="deen-quran-pending">İçerik paketi henüz doğrulama aşamasında. Öğrenme motoru hazır; ayet/meal/ses bağlandığında bu adımlar aktif olacak.</div>'
     );
@@ -1139,63 +1186,3 @@
     if(key(d)===key(now))return 'Bugün çalışıldı';
     const y=new Date(now); y.setDate(now.getDate()-1);
     if(key(d)===key(y))return 'Dün çalışıldı';
-    return d.toLocaleDateString('tr-TR',{day:'numeric',month:'short'})+' çalışıldı';
-  }
-  function rows(){
-    const q=stateNow();
-    const current=q?.profile?.currentSurah||q?.currentSurah||'fatiha';
-    return LIBRARY.map(meta=>{
-      const s=q?.progress?.surahs?.[meta.id]||{};
-      const completed=Math.max(0,Math.min(meta.ayahs,Number(s.completedAyahs)||0));
-      const currentAyah=Math.max(1,Math.min(meta.ayahs,Number(s.currentAyah)||1));
-      const st=status(q,meta.id,s);
-      return {
-        ...meta,
-        completed,
-        currentAyah,
-        progress:pct((completed/meta.ayahs)*100),
-        status:st,
-        current:current===meta.id,
-        lastStudiedAt:s.lastStudiedAt||null
-      };
-    });
-  }
-  function render(){
-    const items=rows();
-    const started=items.filter(x=>x.status!=='not_started').length;
-    const memorized=items.filter(x=>x.status==='memorized').length;
-    const due=items.filter(x=>x.status==='review_due').length;
-
-    sheet('Sure Kütüphanesi',
-      '<div class="v5-kicker">16 SURE · ÖĞRENME & EZBER</div>'+
-      '<p class="v5-muted">Her surenin ilerlemesi ve tekrar durumu ayrı tutulur. Bir sureyi seçtiğinde kaldığın ayetten devam edersin.</p>'+
-      '<div class="deen-quran-library-summary">'+
-        '<div><strong>'+started+'</strong><small>BAŞLANAN</small></div>'+
-        '<div><strong>'+memorized+'</strong><small>EZBERLENEN</small></div>'+
-        '<div><strong>'+due+'</strong><small>TEKRAR ZAMANI</small></div>'+
-      '</div>'+
-      '<div class="deen-quran-library-wrap">'+
-        items.map(item=>
-          '<button type="button" class="deen-quran-surah-card'+(item.current?' is-current':'')+'" onclick="DEEN_QURAN.openSurah(\''+esc(item.id)+'\')">'+
-            '<div class="deen-quran-surah-top">'+
-              '<span class="deen-quran-surah-name">'+
-                '<b>'+esc(item.name)+' Suresi</b>'+
-                '<small>'+item.order+'. sure · '+item.ayahs+' ayet'+(item.current?' · Şu an buradasın':'')+'</small>'+
-              '</span>'+
-              '<span class="deen-quran-surah-status '+item.status+'">'+esc(label(item.status))+'</span>'+
-            '</div>'+
-            '<div class="deen-quran-surah-progress-row">'+
-              '<span>'+item.completed+' / '+item.ayahs+' ayet tamamlandı</span>'+
-              '<strong>%'+item.progress+'</strong>'+
-            '</div>'+
-            '<div class="deen-quran-surah-bar"><i style="width:'+item.progress+'%"></i></div>'+
-            '<div class="deen-quran-surah-foot">'+
-              '<span>'+esc(when(item.lastStudiedAt))+'</span>'+
-              '<em>'+(item.status==='not_started'?'Başla':'Ayet '+item.currentAyah+' →')+'</em>'+
-            '</div>'+
-          '</button>'
-        ).join('')+
-      '</div>'+
-      '<div class="deen-quran-library-note">Arapça metin, meal ve ses kaynakları ayrı izlenir; uzman release onayı admin doğrulama hattında yönetilir.</div>'
-    );
-    document.documentElement.dataset.deenQuranLibrary='v10919';

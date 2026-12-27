@@ -1,5 +1,3 @@
- document.addEventListener('deen:state-saving',()=>{ensure()});
- try{if(window.saveState)saveState=window.saveState;if(window.settingsPanel)settingsPanel=window.settingsPanel}catch(_){}
  function activeU01(){const stages=['U01-S01','U01-S02','U01-S03','U01-S04','U01-S05','U01-S06','U01-S07'],out=[];for(const id of stages){try{out.push(...(typeof chooseQuestions==='function'?chooseQuestions(id):window.chooseQuestions?.(id)||[]))}catch(_){}}return out}
  function audit(){
   const qs=activeU01(),media=qs.filter(isMediaQuestion),narratable=qs.filter(q=>!isMediaQuestion(q));
@@ -408,3 +406,5 @@
 .v998-screen::-webkit-scrollbar{display:none}
 .v998-top{min-height:56px;display:flex;align-items:center;justify-content:center;position:relative;flex:0 0 auto}
 .v998-brand{display:flex;flex-direction:column;align-items:center;gap:3px;letter-spacing:5px;font-size:18px}
+.v998-brand-mark{width:44px;height:28px;position:relative;border:3px solid #efc994;border-bottom:0;border-radius:44px 44px 0 0;transform:scaleX(.72)}
+.v998-brand-mark:before{content:"◆";position:absolute;left:50%;top:-17px;transform:translateX(-50%) scaleX(1.35);font-size:9px}

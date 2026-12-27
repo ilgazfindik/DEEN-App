@@ -283,3 +283,4 @@
   function normalize(){
    const data=store();let changed=false;
    for(const [stageId,entry] of Object.entries(data)){
+    if(!TARGETS.includes(stageId)||!entry||typeof entry!=='object'){delete data[stageId];changed=true;continue}

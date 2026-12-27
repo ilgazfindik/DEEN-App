@@ -1,3 +1,63 @@
+    return d.toLocaleDateString('tr-TR',{day:'numeric',month:'short'})+' çalışıldı';
+  }
+  function rows(){
+    const q=stateNow();
+    const current=q?.profile?.currentSurah||q?.currentSurah||'fatiha';
+    return LIBRARY.map(meta=>{
+      const s=q?.progress?.surahs?.[meta.id]||{};
+      const completed=Math.max(0,Math.min(meta.ayahs,Number(s.completedAyahs)||0));
+      const currentAyah=Math.max(1,Math.min(meta.ayahs,Number(s.currentAyah)||1));
+      const st=status(q,meta.id,s);
+      return {
+        ...meta,
+        completed,
+        currentAyah,
+        progress:pct((completed/meta.ayahs)*100),
+        status:st,
+        current:current===meta.id,
+        lastStudiedAt:s.lastStudiedAt||null
+      };
+    });
+  }
+  function render(){
+    const items=rows();
+    const started=items.filter(x=>x.status!=='not_started').length;
+    const memorized=items.filter(x=>x.status==='memorized').length;
+    const due=items.filter(x=>x.status==='review_due').length;
+
+    sheet('Sure Kütüphanesi',
+      '<div class="v5-kicker">16 SURE · ÖĞRENME & EZBER</div>'+
+      '<p class="v5-muted">Her surenin ilerlemesi ve tekrar durumu ayrı tutulur. Bir sureyi seçtiğinde kaldığın ayetten devam edersin.</p>'+
+      '<div class="deen-quran-library-summary">'+
+        '<div><strong>'+started+'</strong><small>BAŞLANAN</small></div>'+
+        '<div><strong>'+memorized+'</strong><small>EZBERLENEN</small></div>'+
+        '<div><strong>'+due+'</strong><small>TEKRAR ZAMANI</small></div>'+
+      '</div>'+
+      '<div class="deen-quran-library-wrap">'+
+        items.map(item=>
+          '<button type="button" class="deen-quran-surah-card'+(item.current?' is-current':'')+'" onclick="DEEN_QURAN.openSurah(\''+esc(item.id)+'\')">'+
+            '<div class="deen-quran-surah-top">'+
+              '<span class="deen-quran-surah-name">'+
+                '<b>'+esc(item.name)+' Suresi</b>'+
+                '<small>'+item.order+'. sure · '+item.ayahs+' ayet'+(item.current?' · Şu an buradasın':'')+'</small>'+
+              '</span>'+
+              '<span class="deen-quran-surah-status '+item.status+'">'+esc(label(item.status))+'</span>'+
+            '</div>'+
+            '<div class="deen-quran-surah-progress-row">'+
+              '<span>'+item.completed+' / '+item.ayahs+' ayet tamamlandı</span>'+
+              '<strong>%'+item.progress+'</strong>'+
+            '</div>'+
+            '<div class="deen-quran-surah-bar"><i style="width:'+item.progress+'%"></i></div>'+
+            '<div class="deen-quran-surah-foot">'+
+              '<span>'+esc(when(item.lastStudiedAt))+'</span>'+
+              '<em>'+(item.status==='not_started'?'Başla':'Ayet '+item.currentAyah+' →')+'</em>'+
+            '</div>'+
+          '</button>'
+        ).join('')+
+      '</div>'+
+      '<div class="deen-quran-library-note">Arapça metin, meal ve ses kaynakları ayrı izlenir; uzman release onayı admin doğrulama hattında yönetilir.</div>'
+    );
+    document.documentElement.dataset.deenQuranLibrary='v10919';
     try{window.DEEN_ARABIC_UI?.localize?.(document.getElementById('v5Sheet'))}catch(_){}
     return true;
   }
@@ -966,81 +1026,3 @@
   const MAX_LEVEL=5;
   const LEVELS={
     1:{title:'Tam metin',desc:'Metnin tamamını görerek oku ve zihninde sesini kur.'},
-    2:{title:'Bazı kelimeler gizli',desc:'Yaklaşık üç kelimeden biri gizli. Eksik parçaları zihninden tamamla.'},
-    3:{title:'Çoğu kelime gizli',desc:'Yalnız birkaç güçlü ipucu görünür; geri kalanını hatırla.'},
-    4:{title:'Başlangıç ipucu',desc:'Sadece ilk kelime görünür. Ayetin devamını tamamen sen getir.'},
-    5:{title:'Tamamen ezberden',desc:'Hiçbir metin ipucu yok. Ayeti baştan sona ezberden söyle.'}
-  };
-  let session={ayah:1,targetLevel:1,revealed:false};
-
-  const esc=v=>String(v??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
-  const qstate=()=>DEEN_QURAN?.ensureState?.()||state.quranJourney;
-  const content=n=>DEEN_QURAN_CONTENT?.getAyah?.('ikhlas',Number(n))||null;
-
-  function ayahState(n){
-    const q=qstate();
-    return q?.progress?.surahs?.ikhlas?.ayahs?.[n]||{};
-  }
-  function learned(n){
-    return !!ayahState(n)?.completedAt;
-  }
-  function currentLevel(n){
-    return Math.max(0,Math.min(MAX_LEVEL,Number(ayahState(n)?.memorizationLevel)||0));
-  }
-  function firstEligible(){
-    for(let n=1;n<=4;n++){
-      if(learned(n)&&currentLevel(n)<MAX_LEVEL)return n;
-    }
-    for(let n=1;n<=4;n++){
-      if(learned(n))return n;
-    }
-    return 1;
-  }
-  function targetFor(n){
-    return Math.max(1,Math.min(MAX_LEVEL,currentLevel(n)+1));
-  }
-  function words(text){
-    return String(text||'').trim().split(/\s+/).filter(Boolean);
-  }
-  function maskedTokens(record,level){
-    const ws=words(record?.arabic?.text);
-    if(level===1)return ws.map(w=>'<span>'+esc(w)+'</span>').join(' ');
-    if(level===5)return '';
-    return ws.map((w,i)=>{
-      let visible=false;
-      if(level===2)visible=(i%3)!==1;
-      else if(level===3)visible=(i===0||i===ws.length-1);
-      else if(level===4)visible=i===0;
-      return visible
-        ?'<span>'+esc(w)+'</span>'
-        :'<span class="deen-mem-token hidden">•••</span>';
-    }).join(' ');
-  }
-  function overview(){
-    const q=qstate();
-    const rows=[];
-    for(let n=1;n<=4;n++){
-      const a=q.progress.surahs.ikhlas.ayahs[n];
-      rows.push({
-        ayah:n,
-        learned:!!a.completedAt,
-        level:Math.max(0,Math.min(MAX_LEVEL,Number(a.memorizationLevel)||0)),
-        correct:Number(a.correctRecalls)||0,
-        wrong:Number(a.wrongRecalls)||0,
-        solid:a.state==='solid'
-      });
-    }
-    return rows;
-  }
-  function allMemorized(){
-    return overview().every(x=>x.level>=MAX_LEVEL&&x.solid);
-  }
-  function levelBars(level){
-    return Array.from({length:MAX_LEVEL},(_,i)=>
-      '<i class="deen-mem-level'+(i<level?' on':'')+'"></i>'
-    ).join('');
-  }
-  function blockedHtml(){
-    const anyLearned=overview().some(x=>x.learned);
-    if(!anyLearned){
-      return '<div class="deen-quran-pending">Ezber motorunu açmadan önce İhlâs’ın öğrenme turunda en az bir ayeti tamamla.</div>'+
