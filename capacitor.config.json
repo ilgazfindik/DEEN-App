@@ -29,6 +29,10 @@
     }
   },
   "android": {
-    "backgroundColor": "#0b1430"
+    "backgroundColor": "#0b1430",
+    "minWebViewVersion": 105
+  },
+  "server": {
+    "errorPath": "assets/android/update.html"
   }
 }
