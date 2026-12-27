@@ -269,6 +269,31 @@ window.DEEN_NATIVE_PLUGIN=window.DEEN_NATIVE_PLUGIN||function(name){
  }});
 };
 
+/* The back button or gesture of Android (MainActivity.java asks here): the close or back button that is on top right now is
+   pressed, so back does exactly what the learner could do by hand. Without one, the learn page comes; from there it
+   returns false and the app goes to the background. */
+(()=>{
+ 'use strict';
+ const CLOSE='.ds-exit-stay,.dac-quit .dac-cta,.ds-intro-go,#v5Sheet .v5-iconbtn[onclick*="closeSheet"],.sheet-close,.deen-admin-close,.mk-sheet-x,.soc-x,.sub-x,.lv-x,.qr-x,.ds-en-x,.dcz-x,.dcz-soon-x,.dsn-close,.dsa-close,.cty-x,.cty-room-x,.cty-card-x,.v670-close,.ds-env-back,.dlg-back,.deen-intro-back,.ib-back,.tes-back,.cty-back,.kl-back,.mk-back,.dac-x,#v9914ExitLesson,.v998-back,.deen-path-back';
+ const BEHIND='.tes-sheet-back,.mk-sheet-back,.lv-back,.qr-back,.ds-env-backdrop';
+ const top=e=>{const r=e.getBoundingClientRect();if(r.width<4||r.height<4)return false;const x=r.left+r.width/2,y=r.top+r.height/2;if(x<0||y<0||x>innerWidth||y>innerHeight)return false;const h=document.elementFromPoint(x,y);return !!h&&(e===h||e.contains(h))};
+ // A sent click, not e.click(): the lesson's own exit button presses itself again to ask, which the browser ignores inside click().
+ const press=e=>e.dispatchEvent(new MouseEvent('click',{bubbles:true,cancelable:true,view:window}));
+ window.DEEN_BACK=()=>{
+  const all=[...document.querySelectorAll(CLOSE)].filter(top);
+  // An open dialog comes before the page it lies on, although both buttons can be seen.
+  const btn=all.find(e=>e.closest('dialog[open]'))||all.sort((a,b)=>CLOSE.split(',').findIndex(s=>a.matches(s))-CLOSE.split(',').findIndex(s=>b.matches(s)))[0];
+  if(btn){press(btn);return true}
+  const back=[...document.querySelectorAll(BEHIND)].find(e=>e.getClientRects().length);if(back){press(back);return true}
+  const nav=document.querySelector('nav.bottomnav'),on=nav?.querySelector('button.navbtn.active');
+  const r=nav?.getBoundingClientRect(),free=r&&r.width>10&&nav.contains(document.elementFromPoint(r.left+r.width*.25,r.top+r.height/2));
+  // A celebration or a page that has to be finished: back does nothing there. Start-up and onboarding may be left.
+  if(!free)return !!document.querySelector('.phone .screen.active')&&!document.querySelector('#deenLanguageGate,#v998Onboarding,#ilnura-veil,#deenPreparation');
+  if(on&&on.dataset.screen!=='learnScreen'){nav.querySelector('[data-screen="learnScreen"]').click();return true}
+  return false;
+ };
+})();
+
 /* Haptics + swipeable glass tab bar.
    - Haptics go through the native Capacitor Haptics plugin on iOS (navigator.vibrate does nothing there); elsewhere
      navigator.vibrate is used. The Settings switch "Dokunsal geri bildirim" (state.settings.haptic) turns every haptic

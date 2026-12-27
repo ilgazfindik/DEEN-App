@@ -117,6 +117,7 @@ jobs:
           node scripts/test-admin-panel.cjs
           node scripts/test-surah-tools.cjs
           node scripts/test-wide-screens.cjs
+          node scripts/test-android-back.cjs
           node scripts/test-withheld-meal.cjs
           node scripts/test-daily-time.cjs
           node scripts/test-button-sweep.cjs tr,ar

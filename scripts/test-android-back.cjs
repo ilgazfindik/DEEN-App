@@ -1,0 +1,26 @@
+/* The Android app: the back button closes what is on top, step by step, and leaves only from the learn page; no service
+   worker is registered in the app, and the calls of the two native plugins match what the Java side answers. */
+const {chromium}=require('playwright'),http=require('node:http'),fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict');
+const root=path.resolve(__dirname,'..'),mime={'.html':'text/html','.js':'text/javascript','.json':'application/json','.webp':'image/webp','.png':'image/png','.css':'text/css','.svg':'image/svg+xml','.woff2':'font/woff2'};
+const java=f=>fs.readFileSync(path.join(root,'android/app/src/main/java/com/ilgazfindik/ilnura',f+'.java'),'utf8');
+assert.match(java('AuthPlugin'),/name = "DeenAuth"/);for(const m of ['webAuth','pendingURL'])assert.match(java('AuthPlugin'),new RegExp('@PluginMethod\\s+public void '+m));
+assert.match(java('FilesPlugin'),/name = "DeenFiles"/);for(const m of ['share','saveBackup','loadBackup'])assert.match(java('FilesPlugin'),new RegExp('@PluginMethod\\s+public void '+m));
+assert.match(java('MainActivity'),/BuildConfig\.DEBUG && /,'developer tools only in a debug build');
+const server=http.createServer((q,r)=>{let p=path.join(root,decodeURIComponent(q.url.split('?')[0]));if(p.endsWith('/'))p+='index.html';fs.readFile(p,(e,b)=>{if(e){r.writeHead(404);return r.end()}r.writeHead(200,{'content-type':mime[path.extname(p)]||'application/octet-stream'});r.end(b)})});
+(async()=>{
+ await new Promise(r=>server.listen(0,'127.0.0.1',r));const url='http://127.0.0.1:'+server.address().port+'/index.html';let browser;try{browser=await chromium.launch({channel:'chrome'})}catch(_){browser=await chromium.launch()}
+ const ctx=await browser.newContext({viewport:{width:412,height:860}});await ctx.route(u=>!String(u).startsWith('http://127.0.0.1'),r=>r.abort());
+ await ctx.addInitScript(()=>{if(!localStorage.getItem('k')){localStorage.setItem('k','1');localStorage.setItem('deen_app_language_v1','tr');localStorage.setItem('deen_v4_1_state',JSON.stringify({onboarded:true,learningProfile:'adult',placementAsked:true,energy:30,xp:900,streak:2,currency:300,profile:{name:'QA',companion:'cat'},settings:{onboardingLanguageConfirmed:true}}))}
+  window.__calls=[];window.Capacitor={isNativePlatform:()=>true,getPlatform:()=>'android',addListener:()=>null,nativePromise:(p,m,o)=>{window.__calls.push(p+'.'+m);if(p==='DeenFiles')return Promise.resolve(m==='loadBackup'?{}:undefined);return Promise.reject(Object.assign(Error('"'+p+'" plugin is not implemented on android'),{code:'UNIMPLEMENTED'}))}}});
+ const page=await ctx.newPage(),errors=[];page.on('pageerror',e=>errors.push(e.message));await page.goto(url);await page.waitForFunction(()=>window.DEEN_BOOT?.isReady?.()&&window.DEEN_CITY&&window.DEEN_TESBIH&&window.DEEN_BACK,null,{timeout:60000});await page.waitForTimeout(2000);const ev=(f,a)=>page.evaluate(f,a),wait=ms=>page.waitForTimeout(ms);
+ assert.equal(await ev(async()=>(await navigator.serviceWorker.getRegistrations()).length),0,'no service worker in the app');
+ assert.ok(await ev(()=>{const n=document.querySelector('nav.bottomnav');return n.getBoundingClientRect().height>40&&getComputedStyle(n).opacity!=='0'}),'without the iPhone tab bar the web one is seen');
+ const layers=()=>ev(()=>[...document.querySelectorAll('dialog[open],.soc-ov,.mk-sheet,.lv-sheet,.tes,.cty,.ib-page,.dac,.dsn,#lesson.active')].filter(e=>e.getClientRects().length).length);
+ const path_=[['settings',()=>{navigate('profileScreen');document.querySelector('.dsp-gear').click()},2],['level',()=>document.querySelector('.lv-pill').click(),1],['league',()=>document.querySelector('.soc-tile.lg').click(),1],['animals',()=>DEEN_MARKET.open('col'),2],['tesbih',()=>DEEN_TESBIH.open(),1],['city',()=>DEEN_CITY.open(),1],['wudu',()=>{navigate('leagueScreen');setTimeout(()=>document.querySelectorAll('.ib-hub button')[1].click(),300)},2],['surahs',()=>{navigate('leagueScreen');DEEN_QURAN_PATHS.openSurahs()},2]];
+ for(const [n,f,steps] of path_){await ev(()=>{try{closeSheet()}catch(_){}navigate('learnScreen')});await wait(250);await ev(f);await wait(1100);for(let i=0;i<steps;i++){assert.equal(await ev(()=>DEEN_BACK()),true,n+' step '+(i+1));await wait(500)}
+  assert.deepEqual([await layers(),await ev(()=>document.querySelector('.screen.active').id)],[0,'learnScreen'],n+' is closed after '+steps);assert.equal(await ev(()=>DEEN_BACK()),false,n+': then the app may go to the background')}
+ // A lesson asks first; back again means staying, and the answers are not lost.
+ await ev(()=>startMacroStage(DEEN_FIVE_STAGE.all()[0].id));await wait(1000);await ev(()=>DEEN_BACK());await wait(300);assert.equal(await page.locator('dialog.ds-exit[open]').count(),1);await ev(()=>DEEN_BACK());await wait(300);assert.equal(await page.locator('dialog.ds-exit').count(),0);assert.ok(await ev(()=>!!session&&document.getElementById('lesson').classList.contains('active')));
+ await ev(()=>DEEN_BACK());await wait(300);await page.click('.ds-exit-leave');await wait(500);assert.equal(await ev(()=>document.getElementById('lesson').classList.contains('active')),false);
+ assert.deepEqual(errors,[]);await browser.close();server.close();console.log('PASS: the Android app in the web layer');
+})().catch(e=>{console.error(e);process.exit(1)});

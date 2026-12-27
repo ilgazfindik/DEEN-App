@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Google's backup keeps only the learner's progress, never the web view's storage (it holds the sign-in). -->
+<full-backup-content>
+    <include domain="file" path="progress-backup.json" />
+</full-backup-content>
