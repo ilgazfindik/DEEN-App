@@ -1,0 +1,27 @@
+/* Tablets, unfolded phones and wide windows. The app fills the screen; what is read stays in a column of comfortable width,
+   maps and boards use all of it. Two columns from 840px. Phones (below 600px) are not touched by this file. */
+@media (min-width:600px){
+ html body{padding:0!important}
+ html body .phone{width:100vw!important;max-width:none!important;height:100dvh!important;max-height:none!important;border:0!important;border-radius:0!important;box-shadow:none!important;margin:0!important;--wide:680px}
+ html body .phone>.screen>.scroll:not(#a){padding-left:max(22px,calc((100% - var(--wide))/2))!important;padding-right:max(22px,calc((100% - var(--wide))/2))!important}
+ html body #learnScroll>.app-header{margin-left:calc(-1*max(22px,(100vw - var(--wide))/2))!important;margin-right:calc(-1*max(22px,(100vw - var(--wide))/2))!important;padding-left:max(22px,calc((100vw - var(--wide))/2))!important;padding-right:max(22px,calc((100vw - var(--wide))/2))!important}
+ html body .phone nav.bottomnav{padding-left:max(12px,calc((100% - 620px)/2))!important;padding-right:max(12px,calc((100% - 620px)/2))!important}
+ /* the question stays a card one can take in at a glance, in the middle of the screen */
+ html body #lesson #quizView{display:flex!important;align-items:center;justify-content:center}
+ html body #lesson #quizView>.qarea{flex:0 1 auto!important;width:min(100%,640px)!important;height:min(100%,900px)!important;margin:auto!important}
+ html body #lesson#lesson#lesson #quizView .question-frame:not(#a):not(#b){height:calc(100% - 16px)!important;min-height:0!important;max-height:none!important}
+ html body #lesson#lesson #quizView .question-frame .feedback:not(#a):not(#b){width:100%!important;max-width:none!important;left:0!important;right:0!important}
+ html body #lesson#lesson #feedback .btn:not(#a):not(#b){max-width:none!important}
+ /* what slides up from the bottom of a phone opens in the middle */
+ html body :is(.soc-ov,.mk-sheet,.lv-sheet,.tes-sheet,.sub-sheet,.ds-ntf-ask,.qr-sheet,.dac-quit){align-items:center!important}
+ html body :is(.soc-panel,.lv-card,.mk-sheet-card,.sub-card,.ds-ntf-card,.qr-card,.dac-quit-card){border-radius:26px!important;padding-bottom:22px!important}
+ html body :is(.toast,#toast,.ds-toast):not(#a){max-width:480px;margin-left:auto!important;margin-right:auto!important}
+ html body .mk-pets{grid-template-columns:repeat(4,minmax(0,1fr))!important}
+}
+@media (min-width:840px){
+ html body .phone{--wide:1040px}
+ html body #learnScroll:not(#a){display:grid!important;grid-template-columns:minmax(340px,5fr) minmax(0,6fr);grid-template-rows:repeat(12,auto) 1fr;column-gap:26px;align-content:start}
+ html body #learnScroll>*{grid-column:1;min-width:0}
+ html body #learnScroll>.app-header{grid-column:1/-1;grid-row:1}
+ html body #learnScroll>#v5Paths{grid-column:2;grid-row:2/span 12}
+}
