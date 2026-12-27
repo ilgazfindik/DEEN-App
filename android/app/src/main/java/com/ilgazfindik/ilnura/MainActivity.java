@@ -1,5 +1,7 @@
 package com.ilgazfindik.ilnura;
 
+import android.content.pm.ActivityInfo;
+import android.content.res.Configuration;
 import android.os.Bundle;
 import android.webkit.WebView;
 import androidx.activity.OnBackPressedCallback;
@@ -16,6 +18,7 @@ public class MainActivity extends BridgeActivity {
         registerPlugin(AuthPlugin.class);
         registerPlugin(FilesPlugin.class);
         super.onCreate(savedInstanceState);
+        turn(getResources().getConfiguration());
         final WebView web = getBridge().getWebView();
         // Text keeps the size the pages were designed for; Android would otherwise enlarge it a second time.
         web.getSettings().setTextZoom(100);
@@ -33,5 +36,19 @@ public class MainActivity extends BridgeActivity {
                 });
             }
         });
+    }
+
+    @Override
+    public void onConfigurationChanged(Configuration newConfig) {
+        super.onConfigurationChanged(newConfig);
+        turn(newConfig);
+    }
+
+    /** Phones stay upright; tablets and unfolded phones turn freely (a fixed direction would leave them black bars). */
+    private void turn(Configuration screen) {
+        int wanted = screen.smallestScreenWidthDp < 600
+            ? ActivityInfo.SCREEN_ORIENTATION_PORTRAIT
+            : ActivityInfo.SCREEN_ORIENTATION_UNSPECIFIED;
+        if (getRequestedOrientation() != wanted) setRequestedOrientation(wanted);
     }
 }

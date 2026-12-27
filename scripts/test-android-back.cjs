@@ -6,6 +6,7 @@ const java=f=>fs.readFileSync(path.join(root,'android/app/src/main/java/com/ilga
 assert.match(java('AuthPlugin'),/name = "DeenAuth"/);for(const m of ['webAuth','pendingURL'])assert.match(java('AuthPlugin'),new RegExp('@PluginMethod\\s+public void '+m));
 assert.match(java('FilesPlugin'),/name = "DeenFiles"/);for(const m of ['share','saveBackup','loadBackup'])assert.match(java('FilesPlugin'),new RegExp('@PluginMethod\\s+public void '+m));
 assert.match(java('MainActivity'),/BuildConfig\.DEBUG && /,'developer tools only in a debug build');
+assert.doesNotMatch(fs.readFileSync(path.join(root,'android/app/src/main/AndroidManifest.xml'),'utf8'),/screenOrientation/,'tablets are not held upright');assert.match(java('MainActivity'),/smallestScreenWidthDp < 600/);
 const server=http.createServer((q,r)=>{let p=path.join(root,decodeURIComponent(q.url.split('?')[0]));if(p.endsWith('/'))p+='index.html';fs.readFile(p,(e,b)=>{if(e){r.writeHead(404);return r.end()}r.writeHead(200,{'content-type':mime[path.extname(p)]||'application/octet-stream'});r.end(b)})});
 (async()=>{
  await new Promise(r=>server.listen(0,'127.0.0.1',r));const url='http://127.0.0.1:'+server.address().port+'/index.html';let browser;try{browser=await chromium.launch({channel:'chrome'})}catch(_){browser=await chromium.launch()}
