@@ -298,7 +298,7 @@
  const chestOnly=it=>!!(it&&it.slot&&it.default!==true&&!it.reward&&!it.season&&!has(it.id)&&!adminAll());
  function draftCost(){return Object.values(draft).filter(id=>id&&!has(id)&&!chestOnly(item(id))).reduce((n,id)=>n+(Number(item(id)?.cost)||0),0)}
  function catsFor(a){return (fullBody(a)&&outFor(a).length?['ot']:[]).concat(['bg','fr','ac'])}
- function catItems(k,a){return k==='ot'?outFor(a):ITEMS.filter(i=>i.kind===k&&(i.id!=='fr_premium'||!window.DEEN_SUBSCRIBE?.shown||DEEN_SUBSCRIBE.shown()))}
+ function catItems(k,a){return k==='ot'?outFor(a):ITEMS.filter(i=>i.kind===k&&(i.id!=='fr_premium'||!window.DEEN_SUBSCRIBE?.shown||DEEN_SUBSCRIBE.shown())).map((i,n)=>[i.reward?1e6:Number(i.cost)||0,n,i]).sort((p,q)=>p[0]-q[0]||p[1]-q[1]).map(x=>x[2])/* from cheap to dear, what is earned last */}
  function itemName(it){return it.slot?outName(it):itName(it.id)}
  function insetShadow(css){const parts=[];let d=0,cur='';for(const ch of css){if(ch==='(')d++;if(ch===')')d--;if(ch===','&&d===0){parts.push(cur);cur=''}else cur+=ch}parts.push(cur);return parts.map(x=>'inset '+x.trim()).join(',')}
  /* the animal on the stage: what is saved, with the draft laid over it */

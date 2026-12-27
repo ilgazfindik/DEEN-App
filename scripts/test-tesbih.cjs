@@ -62,6 +62,7 @@ const server=http.createServer((req,res)=>{let p=path.join(root,decodeURICompone
   await page.mouse.move(bx.x+bx.width/2,bx.y+bx.height*.3);await page.mouse.down();await page.mouse.move(bx.x+bx.width/2,bx.y+bx.height*.3+200,{steps:8});await page.mouse.up();await page.waitForTimeout(700);
   assert.equal((await ev(()=>DEEN_TESBIH.state())).n,n1+1,'a swipe counts one bead, no pulling')}
  // Backgrounds: three free, the rest cost Sparkles; picking one paints the scene.
+ assert.deepEqual(await ev(()=>{const up=l=>l.every((x,i)=>!i||l[i-1]<=x),v=k=>k.earn?1e6:k.price,m=[];DEEN_TESBIH.skins().map(v);return[up(DEEN_TESBIH.skins().map(v)),up(DEEN_TESBIH.bgs().map(v)),new Set(DEEN_TESBIH.bgs().map(b=>b.name)).size]}),[true,true,31],'from cheap to dear, every scene keeps its name');
  {const bg=await ev(()=>DEEN_TESBIH.bgs());assert.equal(bg.length,31,'30 scenes + plain');assert.deepEqual(bg.filter(b=>b.free).map(b=>b.id).sort(),['bahce','hilal','plain','safak']);
   assert.ok((await ev(()=>DEEN_TESBIH.useBg('bahce'))).ok!==false);await page.waitForTimeout(400);
   assert.equal(await ev(()=>document.querySelector('.tes').dataset.bg),'bahce');await page.waitForTimeout(600);assert.ok(await ev(()=>!!document.querySelector('.tes-bg img.tes-bgimg,.tes-bg svg')),'scene drawn');
