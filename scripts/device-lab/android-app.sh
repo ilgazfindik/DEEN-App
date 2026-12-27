@@ -8,7 +8,9 @@ adb shell pm grant $P android.permission.POST_NOTIFICATIONS 2>/dev/null
 adb logcat -c; adb shell am start -W -n $P/.MainActivity | grep -E "Status|TotalTime"
 shot(){ local k=0 D; for D in $(adb shell dumpsys SurfaceFlinger --display-id | grep -oE '^Display [0-9]+' | cut -d' ' -f2); do k=$((k+1)); adb exec-out screencap -p -d "$D" > "$1-$k.png"; done; }
 for i in $(seq -w 1 46); do
-  sleep 3; shot "shots/$N/$i"
+  sleep 3; timeout 5 adb get-state >/dev/null 2>&1 || { echo "LAB-MISSING the emulator died at shot $i"; python3 scripts/device-lab/emit.py "shots/$N" "$N"; pkill -9 -f qemu-system; exit 1; }
+  shot "shots/$N/$i"
+  case $i in *0|*5) echo "memory $i: $(adb shell dumpsys meminfo $P | grep -E "TOTAL PSS|TOTAL:|Graphics:" | tr -s ' ' | tr '\n' ' ')"; adb shell ps -A | grep -E "sandboxed_process|webview" | awk '{printf "  webview %d MB\n",$5/1024}' | head -2;; esac
   if [ "$N" = katlanan ] && [ "$i" = 34 ]; then adb shell cmd device_state state 0; sleep 2; adb shell input keyevent 224; adb shell wm dismiss-keyguard; fi
 done
 python3 scripts/device-lab/emit.py "shots/$N" "$N"
