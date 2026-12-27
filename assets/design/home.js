@@ -389,7 +389,7 @@ window.DEEN_NATIVE_PLUGIN=window.DEEN_NATIVE_PLUGIN||function(name){
   if(!ready||!nav)return;
   if(covered()){if(hidden!==true){hidden=true;safe(NT.setHidden({hidden:true}))}return}
   const tabs=tabsOf(),key=JSON.stringify(tabs),sel=activeId();
-  if(key!==lastTabs){lastTabs=key;lastSel=sel;hidden=false;safe(NT.show({tabs,selected:sel,tint:'#f2cf84'})).then(r=>{if(r&&r.height)document.documentElement.style.setProperty('--native-tabbar-h',Math.round(r.height)+'px')});safe(NT.setHidden({hidden:false}));return}
+  if(key!==lastTabs){lastTabs=key;lastSel=sel;hidden=false;safe(NT.show({tabs,selected:sel,tint:'#f2cf84'})).then(r=>{if(r&&r.shown===false){ready=false;document.documentElement.classList.remove('native-tabbar');return}if(r&&r.height)document.documentElement.style.setProperty('--native-tabbar-h',Math.round(r.height)+'px')});safe(NT.setHidden({hidden:false}));return}
   if(sel!==lastSel){lastSel=sel;safe(NT.select({id:sel}))}
   if(hidden!==false){hidden=false;safe(NT.setHidden({hidden:false}))}
  }

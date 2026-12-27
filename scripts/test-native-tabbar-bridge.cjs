@@ -56,6 +56,13 @@ const IPHONE='Mozilla/5.0 (iPhone; CPU iPhone OS 18_6 like Mac OS X) AppleWebKit
  const ob=await p3.evaluate(()=>({onboarding:!!document.getElementById('v998Onboarding'),shows:__nt.calls.filter(c=>c[0]==='show').length}));
  assert.deepEqual(ob,{onboarding:true,shows:0},'no native bar during onboarding');console.log('  ok onboarding',JSON.stringify(ob));
  await ctx3.close();
+ // iPhone Duo (no native bar) and any phone where the bar does not get its place: the app's own tabs stay to be seen and used.
+ for(const mode of ['none','failed']){const c=await browser.newContext({viewport:{width:382,height:644},serviceWorkers:'block',userAgent:IPHONE});
+  await c.addInitScript(mode=>{localStorage.setItem('deen_app_language_v1','tr');localStorage.setItem('deen_v4_1_state',JSON.stringify({onboarded:true,learningProfile:'adult',placementAsked:true,profile:{name:'QA',companion:'cat'},settings:{language:'tr',onboardingLanguageConfirmed:true},completed:[]}));
+   const impl={isAvailable:()=>({available:mode!=='none'}),show:()=>({shown:false,height:0}),select:()=>{},setHidden:()=>{}};window.Capacitor={isNativePlatform:()=>true,getPlatform:()=>'ios',nativePromise:(pl,m,a)=>pl==='NativeTabBar'&&impl[m]?Promise.resolve(impl[m](a)):Promise.reject(new Error('ni')),addListener:()=>({remove:async()=>{}})}},mode);
+  const p=await c.newPage();await p.goto(url);await p.waitForFunction(()=>window.DEEN_BOOT?.isReady?.(),null,{timeout:90000});await p.waitForTimeout(3000);await p.evaluate(()=>{try{closeSheet()}catch(_){}});await p.waitForTimeout(300);
+  await p.click('nav.bottomnav [data-screen="profileScreen"]');await p.waitForTimeout(500);
+  const own=await p.evaluate(()=>({cls:document.documentElement.classList.contains('native-tabbar'),op:getComputedStyle(document.querySelector('nav.bottomnav')).opacity,screen:document.querySelector('.screen.active').id}));assert.deepEqual(own,{cls:false,op:'1',screen:'profileScreen'},mode+': own tabs');console.log('  ok',mode,JSON.stringify(own));await c.close()}
  // Outside the iOS shell nothing changes.
  const ctx2=await browser.newContext({viewport:{width:393,height:852},serviceWorkers:'block',userAgent:IPHONE});
  await ctx2.addInitScript(()=>{localStorage.setItem('deen_app_language_v1','tr');localStorage.setItem('deen_v4_1_state',JSON.stringify({onboarded:true,learningProfile:'adult',profile:{name:'QA',companion:'cat'},settings:{language:'tr',onboardingLanguageConfirmed:true},completed:[]}))});

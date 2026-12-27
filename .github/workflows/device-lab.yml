@@ -45,7 +45,7 @@ jobs:
       - name: iPhone Duo, iPhone, iPad
         run: |
           APP=dd/Build/Products/Debug-iphonesimulator/App.app
-          if [ "${{ matrix.mac }}" = xcode-27 ]; then bash scripts/device-lab/ios.sh "$APP" "iPhone Duo"; else bash scripts/device-lab/ios.sh "$APP" "iPhone SE (3rd generation)" "iPad mini (A17 Pro)"; fi
+          if [ "${{ matrix.mac }}" = xcode-27 ]; then bash scripts/device-lab/ios.sh "$APP" "iPhone Duo"; else bash scripts/device-lab/ios.sh "$APP" "iPhone 17"; fi
   android:
     runs-on: ubuntu-latest
     timeout-minutes: 45

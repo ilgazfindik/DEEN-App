@@ -70,9 +70,22 @@ public class NativeTabBarPlugin: CAPPlugin, CAPBridgedPlugin, UITabBarDelegate {
 
     /// Liquid Glass tab bars exist from iOS 26; earlier systems keep the web tab bar.
     private var supported: Bool {
+        if NativeTabBarPlugin.isFoldingPhone { return false }
         if #available(iOS 26.0, *) { return true }
         return false
     }
+
+    /// iPhone Duo keeps its bars at the side of the closed screen, and a tab bar laid over the page like this one does not
+    /// appear there: the learner had no tabs at all. The web app shows its own tab bar on it, closed and open.
+    private static let isFoldingPhone: Bool = {
+        var info = utsname()
+        uname(&info)
+        let machine = withUnsafeBytes(of: &info.machine) { raw in
+            String(decoding: raw.prefix(while: { $0 != 0 }), as: UTF8.self)
+        }
+        let model = ProcessInfo.processInfo.environment["SIMULATOR_MODEL_IDENTIFIER"] ?? machine
+        return model == "iPhone19,4"
+    }()
 
     @objc func isAvailable(_ call: CAPPluginCall) {
         call.resolve(["available": supported])
@@ -170,6 +183,13 @@ public class NativeTabBarPlugin: CAPPlugin, CAPBridgedPlugin, UITabBarDelegate {
             bar.isUserInteractionEnabled = true
             host.bringSubviewToFront(bar)
             host.layoutIfNeeded()
+            // A bar that did not get its place at the bottom is taken away again; the web app then keeps its own.
+            guard bar.frame.height >= 40, bar.frame.width >= host.bounds.width * 0.6, bar.frame.maxY <= host.bounds.maxY + 1 else {
+                bar.removeFromSuperview()
+                self.tabBar = nil
+                call.resolve(["shown": false, "height": 0])
+                return
+            }
             call.resolve(["shown": true, "height": bar.frame.height])
         }
     }

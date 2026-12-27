@@ -12,7 +12,7 @@ for D in "$@"; do
   xcrun simctl install "$U" "$APP" && xcrun simctl launch "$U" com.ilgazfindik.ilnura
   # A folding phone has two screens, and a plain screenshot refuses to choose: each lit display is asked for by its port.
   PORTS=""; [ "$D" = "iPhone Duo" ] && { xcrun simctl io 2>&1 | grep -A22 -i screenshot | head -40; xcrun simctl io "$U" screenshot "shots/$N/00.png" 2>&1 | head -5
-    PORTS=$(xcrun simctl io "$U" enumerate | awk '/UUID:/{u=$2} /Display class: 0/{print u}'); echo "ports $PORTS"; }
+    PORTS="1 3"; }  # 1 is the closed screen, 3 the open one (as "simctl io screenshot" lists them)
   for i in $(seq -w 1 26); do
     sleep 3; xcrun simctl io "$U" screenshot "shots/$N/$i.png" >/dev/null 2>&1
     for X in $PORTS; do xcrun simctl io "$U" screenshot --display="$X" "shots/$N/$i-$X.png" > /tmp/sc.log 2>&1 || { rm -f "shots/$N/$i-$X.png"; [ "$i" = 01 ] && head -3 /tmp/sc.log; }; done
