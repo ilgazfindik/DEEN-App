@@ -45,7 +45,7 @@ async function run(base,browser,seed,label){
  assert.deepStrictEqual(a.errs,[]);await a.ctx.close();
  // 5) two freezes cover two missed days; a study day in the future (clock moved forward) is taken back
  a=await run(base,browser,{state:st(6,ago(3)),guard:{v:6,last:ago(3)}},'freeze2');
- await a.pg.waitForTimeout(3000);
+ await a.pg.waitForFunction(()=>window.DEEN_BOOT?.isReady?.()&&typeof reconcileStreak==='function',null,{timeout:60000});await a.pg.waitForTimeout(3000);
  const two=await a.pg.evaluate(()=>{const m=state.streakMeta;m.currentStreak=6;state.streak=6;m.streakFreeze=2;m.freezeDates=[];const t=new Date();const k=d=>{const x=new Date(t);x.setDate(x.getDate()-d);return x.toISOString().slice(0,10)};m.lastStudyDate=k(3);reconcileStreak();const r=[state.streak,m.streakFreeze];
   m.currentStreak=9;m.lastStudyDate=k(-2);reconcileStreak();return r.concat([state.streak,m.lastStudyDate===k(0)])});
  assert.deepStrictEqual(two,[6,0,7,true],'two freezes keep the streak over two missed days; future days are removed');

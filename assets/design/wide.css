@@ -12,6 +12,7 @@
  html body #lesson#lesson#lesson #quizView .question-frame:not(#a):not(#b){height:calc(100% - 16px)!important;min-height:0!important;max-height:none!important}
  html body #lesson#lesson #quizView .question-frame .feedback:not(#a):not(#b){width:100%!important;max-width:none!important;left:0!important;right:0!important}
  html body #lesson#lesson #feedback .btn:not(#a):not(#b){max-width:none!important}
+ html body #lesson .ds-intro:not(#a){padding-left:max(20px,calc((100% - 600px)/2))!important;padding-right:max(20px,calc((100% - 600px)/2))!important}
  /* what slides up from the bottom of a phone opens in the middle */
  html body :is(.soc-ov,.mk-sheet,.lv-sheet,.tes-sheet,.sub-sheet,.ds-ntf-ask,.qr-sheet,.dac-quit){align-items:center!important}
  html body :is(.soc-panel,.lv-card,.mk-sheet-card,.sub-card,.ds-ntf-card,.qr-card,.dac-quit-card){border-radius:26px!important;padding-bottom:22px!important}

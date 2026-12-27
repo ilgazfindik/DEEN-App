@@ -16,8 +16,13 @@ concurrency:
   cancel-in-progress: true
 jobs:
   ios:
-    runs-on: xcode-27
-    timeout-minutes: 50
+    # Two kinds of Macs: iPhone Duo needs Xcode 27, whose machines are sometimes all taken.
+    runs-on: ${{ matrix.mac }}
+    timeout-minutes: 70
+    strategy:
+      fail-fast: false
+      matrix:
+        mac: [xcode-27, macos-15-intel]
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-node@v5
@@ -40,9 +45,9 @@ jobs:
       - name: iPhone Duo, iPhone, iPad
         run: |
           APP=dd/Build/Products/Debug-iphonesimulator/App.app
-          bash scripts/device-lab/ios.sh "$APP" "iPhone Duo" "iPhone 17" "iPad Pro 13-inch (M5)"
+          if [ "${{ matrix.mac }}" = xcode-27 ]; then bash scripts/device-lab/ios.sh "$APP" "iPhone Duo"; else bash scripts/device-lab/ios.sh "$APP" "iPhone 17" "iPad Pro 13-inch (M5)"; fi
       - name: iPad on its side
-        if: always()
+        if: ${{ !cancelled() && matrix.mac == 'xcode-27' }}
         run: |
           APP=dd/Build/Products/Debug-iphonesimulator/App.app
           /usr/libexec/PlistBuddy -c 'Delete :UISupportedInterfaceOrientations~ipad' -c 'Add :UISupportedInterfaceOrientations~ipad array' -c 'Add :UISupportedInterfaceOrientations~ipad:0 string UIInterfaceOrientationLandscapeRight' "$APP/Info.plist"
