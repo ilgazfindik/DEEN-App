@@ -172,3 +172,6 @@ html.cty-inviting .soc-bubble,html.cty-inviting #v5Toast{display:none!important}
 html:is([lang=de],[lang=fr]) .cl-seeds b{font-size:12.5px;letter-spacing:-.02em}
 .cty-ma.shut{background:radial-gradient(circle at 50% 40%,#dfe6f6,#a9b8da);border-color:#8697c4}.cty-ma.shut>svg{filter:grayscale(1) brightness(1.1);opacity:.6}.cty-ma>i{position:absolute;inset:0;display:grid;place-items:center}.cty-ma>i svg{width:58px;height:58px;filter:drop-shadow(0 3px 4px rgba(0,0,0,.4))}
 .cty-card.mid .cty-give{order:2;display:flex;gap:10px}.cty-card.mid .cty-give .cty-build{flex:1;max-width:none}
+
+.cty-tools{order:3;display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.cty-tools button{display:grid;justify-items:center;align-content:center;gap:3px;min-height:58px;padding:6px 3px;border:2px solid #d9b878;border-radius:15px;background:#fffaf0;color:#4d3814;font:900 13px/1.15 var(--ds-font,"Nunito",sans-serif)}.cty-tools button:active{transform:scale(.96)}.cty-tools svg{width:23px;height:23px;fill:none;stroke:#8a5a10;stroke-width:2.300;stroke-linecap:round;stroke-linejoin:round}
+.cty-ma>svg.fl{transform:scaleX(-1)}.cty-tray .mine{border-color:#7fe0a5!important;background:rgba(60,170,110,.35)!important}
