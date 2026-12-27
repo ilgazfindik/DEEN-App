@@ -1,10 +1,14 @@
 /* Tablets, unfolded phones and wide windows. The app fills the screen; what is read stays in a column of comfortable width,
    maps and boards use all of it. Two columns from 840px. Phones (below 600px) are not touched by this file. */
+/* Never "100vw": on a closed iPhone Duo the clock stands in a bar at the side, and 100vw counts the part under it as well.
+   --app-w is the width that is really there (the small script "deen-narrow" in index.html keeps it). */
+html body .phone{width:min(100%,480px)!important;max-width:100%!important}
+html body #v5Sheet{max-width:100%!important}
 @media (min-width:600px){
  html body{padding:0!important}
- html body .phone{width:100vw!important;max-width:none!important;height:100dvh!important;max-height:none!important;border:0!important;border-radius:0!important;box-shadow:none!important;margin:0!important;--wide:680px}
+ html body .phone{width:100%!important;max-width:none!important;height:100dvh!important;max-height:none!important;border:0!important;border-radius:0!important;box-shadow:none!important;margin:0!important;--wide:680px}
  html body .phone>.screen>.scroll:not(#a){padding-left:max(22px,calc((100% - var(--wide))/2))!important;padding-right:max(22px,calc((100% - var(--wide))/2))!important}
- html body #learnScroll>.app-header{margin-left:calc(-1*max(22px,(100vw - var(--wide))/2))!important;margin-right:calc(-1*max(22px,(100vw - var(--wide))/2))!important;padding-left:max(22px,calc((100vw - var(--wide))/2))!important;padding-right:max(22px,calc((100vw - var(--wide))/2))!important}
+ html body #learnScroll>.app-header{margin-left:calc(-1*max(22px,(var(--app-w,100vw) - var(--wide))/2))!important;margin-right:calc(-1*max(22px,(var(--app-w,100vw) - var(--wide))/2))!important;padding-left:max(22px,calc((var(--app-w,100vw) - var(--wide))/2))!important;padding-right:max(22px,calc((var(--app-w,100vw) - var(--wide))/2))!important}
  html body .phone nav.bottomnav{padding-left:max(12px,calc((100% - 620px)/2))!important;padding-right:max(12px,calc((100% - 620px)/2))!important}
  /* the question stays a card one can take in at a glance, in the middle of the screen */
  html body #lesson #quizView{display:flex!important;align-items:center;justify-content:center}
