@@ -10,10 +10,12 @@ for D in "$@"; do
   xcrun simctl boot "$U"; xcrun simctl bootstatus "$U" -b >/dev/null 2>&1
   N=$(echo "$D" | tr -c 'A-Za-z0-9\n' '_'); mkdir -p "shots/$N"
   xcrun simctl install "$U" "$APP" && xcrun simctl launch "$U" com.ilgazfindik.ilnura
-  [ "$D" = "iPhone Duo" ] && { xcrun simctl io "$U" enumerate | head -80; xcrun simctl io help screenshot 2>&1 | head -40; }
+  # A folding phone has two screens, and a plain screenshot refuses to choose: each lit display is asked for by its port.
+  PORTS=""; [ "$D" = "iPhone Duo" ] && { xcrun simctl io 2>&1 | grep -A22 -i screenshot | head -40; xcrun simctl io "$U" screenshot "shots/$N/00.png" 2>&1 | head -5
+    PORTS=$(xcrun simctl io "$U" enumerate | awk '/UUID:/{u=$2} /Display class: 0/{print u}'); echo "ports $PORTS"; }
   for i in $(seq -w 1 26); do
     sleep 3; xcrun simctl io "$U" screenshot "shots/$N/$i.png" >/dev/null 2>&1
-    [ "$D" = "iPhone Duo" ] && for X in external internal secondary; do xcrun simctl io "$U" screenshot --display="$X" "shots/$N/$i-$X.png" >/dev/null 2>&1 || rm -f "shots/$N/$i-$X.png"; done
+    for X in $PORTS; do xcrun simctl io "$U" screenshot --display="$X" "shots/$N/$i-$X.png" > /tmp/sc.log 2>&1 || { rm -f "shots/$N/$i-$X.png"; [ "$i" = 01 ] && head -3 /tmp/sc.log; }; done
   done
   python3 scripts/device-lab/emit.py "shots/$N" "$N"
   xcrun simctl shutdown "$U"; xcrun simctl delete "$U"

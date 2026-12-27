@@ -50,6 +50,9 @@ jobs:
           # fault of the app (dies in both) can be told from a fault of the emulator.
           - { name: telefon, profile: pixel_7, api: 35, gpu: swiftshader_indirect }
           - { name: telefon2, profile: pixel_7, api: 34, gpu: swangle_indirect }
+          - { name: kucuk, profile: small_phone, api: 34, gpu: swiftshader_indirect }
+          - { name: buyuk, profile: pixel_7_pro, api: 36, gpu: swiftshader_indirect }
+          - { name: tablet, profile: medium_tablet, api: 35, gpu: swiftshader_indirect }
           - { name: katlanan, profile: pixel_fold, api: 36, gpu: swiftshader_indirect }
           - { name: eski, profile: pixel_3a, api: 29, gpu: swiftshader_indirect }
     steps:

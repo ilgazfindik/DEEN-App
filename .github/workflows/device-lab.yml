@@ -45,13 +45,7 @@ jobs:
       - name: iPhone Duo, iPhone, iPad
         run: |
           APP=dd/Build/Products/Debug-iphonesimulator/App.app
-          if [ "${{ matrix.mac }}" = xcode-27 ]; then bash scripts/device-lab/ios.sh "$APP" "iPhone Duo"; else bash scripts/device-lab/ios.sh "$APP" "iPhone 17" "iPad Pro 13-inch (M5)"; fi
-      - name: iPad on its side
-        if: ${{ !cancelled() && matrix.mac == 'xcode-27' }}
-        run: |
-          APP=dd/Build/Products/Debug-iphonesimulator/App.app
-          /usr/libexec/PlistBuddy -c 'Delete :UISupportedInterfaceOrientations~ipad' -c 'Add :UISupportedInterfaceOrientations~ipad array' -c 'Add :UISupportedInterfaceOrientations~ipad:0 string UIInterfaceOrientationLandscapeRight' "$APP/Info.plist"
-          bash scripts/device-lab/ios.sh "$APP" "iPad mini (A17 Pro)"
+          if [ "${{ matrix.mac }}" = xcode-27 ]; then bash scripts/device-lab/ios.sh "$APP" "iPhone Duo" "iPhone 18 Pro Max"; else bash scripts/device-lab/ios.sh "$APP" "iPhone SE (3rd generation)" "iPhone 16e" "iPhone 17 Pro"; fi
   android:
     runs-on: ubuntu-latest
     timeout-minutes: 45
@@ -60,7 +54,6 @@ jobs:
       matrix:
         include:
           - { name: telefon, profile: pixel_7 }
-          - { name: katlanan, profile: pixel_fold }
           - { name: tablet, profile: pixel_tablet }
     steps:
       - uses: actions/checkout@v5
