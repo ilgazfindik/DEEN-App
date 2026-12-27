@@ -1,0 +1,83 @@
+name: Android App
+# Builds the Android app (Capacitor shell in android/) and tries it on emulators: a phone and a foldable.
+#  - The debug APK can be downloaded from the run ("ilnura-debug-apk") and installed on any Android phone for testing.
+#  - The release bundle is only compiled here; it is signed once a Google Play account and its key exist.
+# Screenshots are printed into the log as text (scripts/device-lab/read.py turns them back into pictures).
+on:
+  workflow_dispatch:
+  push:
+    branches: ['claude/**']
+    paths: ['android/**', 'capacitor.config.json', '.github/workflows/android-app.yml', 'scripts/device-lab/android-app.sh']
+  pull_request:
+    paths: ['android/**', 'capacitor.config.json', 'package.json', '.github/workflows/android-app.yml']
+permissions:
+  contents: read
+defaults:
+  run:
+    shell: bash
+concurrency:
+  group: android-app-${{ github.event_name }}-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with: { node-version: '22', cache: npm }
+      - uses: actions/setup-java@v5
+        with: { distribution: temurin, java-version: '21', cache: gradle }
+      - run: npm ci
+      - run: npm run cap:sync:android
+      - name: Debug APK and release bundle
+        run: cd android && chmod +x gradlew && ./gradlew --no-daemon -PilnuraVersionCode=${{ github.run_number }} assembleDebug bundleRelease 2>&1 | tail -40
+      - name: What is in the packages
+        run: |
+          B=$(ls -d $ANDROID_HOME/build-tools/* | sort -V | tail -1); ls -la android/app/build/outputs/apk/debug/*.apk android/app/build/outputs/bundle/release/*.aab
+          $B/aapt2 dump badging android/app/build/outputs/apk/debug/app-debug.apk | grep -E "^package|sdkVersion|targetSdk|uses-permission|application-label:|launchable"
+      - uses: actions/upload-artifact@v4
+        with: { name: ilnura-debug-apk, path: android/app/build/outputs/apk/debug/app-debug.apk, retention-days: 30 }
+  emulator:
+    if: github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          # The software graphics of the emulator itself sometimes die under a moving canvas; two kinds are used so that a
+          # fault of the app (dies in both) can be told from a fault of the emulator.
+          - { name: telefon, profile: pixel_7, api: 35, gpu: swiftshader_indirect }
+          - { name: telefon2, profile: pixel_7, api: 34, gpu: swangle_indirect }
+          - { name: kucuk, profile: small_phone, api: 34, gpu: swiftshader_indirect }
+          - { name: buyuk, profile: pixel_7_pro, api: 35, gpu: swangle_indirect }
+          - { name: tablet, profile: medium_tablet, api: 35, gpu: swiftshader_indirect }
+          - { name: katlanan, profile: pixel_fold, api: 36, gpu: swiftshader_indirect }
+          - { name: eski, profile: pixel_3a, api: 29, gpu: swiftshader_indirect }
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with: { node-version: '22', cache: npm }
+      - uses: actions/setup-java@v5
+        with: { distribution: temurin, java-version: '21', cache: gradle }
+      - run: npm ci
+      - name: Build a lab copy that walks through the app by itself
+        run: |
+          python3 -m pip install -q pillow; npm run cap:sync:android
+          cp scripts/device-lab/lab.js android/app/src/main/assets/public/lab.js; python3 scripts/device-lab/inject.py android/app/src/main/assets/public/index.html
+          cd android && chmod +x gradlew && ./gradlew --no-daemon assembleDebug 2>&1 | tail -15
+      - name: Let the emulator use the machine's virtualisation
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
+      - uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: ${{ matrix.api }}
+          target: google_apis
+          arch: x86_64
+          profile: ${{ matrix.profile }}
+          disable-animations: true
+          ram-size: 4096M
+          emulator-options: -no-window -gpu ${{ matrix.gpu }} -no-snapshot -noaudio -no-boot-anim
+          script: bash scripts/device-lab/android-app.sh ${{ matrix.name }}

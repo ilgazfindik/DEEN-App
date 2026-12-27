@@ -798,7 +798,7 @@ html body #leagueScreenBody .ds-vt-on :is(.dsq-hero-pet,.dsr-pet){animation:dsVt
 html body #leagueScreenBody .dsr-hero{min-height:148px;padding-bottom:18px}
 html body #leagueScreenBody .dsr-hero-copy{padding-top:52px}
 html body #leagueScreenBody .dsr-hero .dsr-pet{max-height:138px;width:auto}
-html body #leagueScreenBody .dsr-toolsbox{gap:10px;margin-top:-4px}
+html body #leagueScreenBody .dsr-toolsbox{gap:10px;margin-top:-4px;grid-template-columns:minmax(0,1fr)}
 html body #leagueScreenBody .dsr-tgrid{grid-template-columns:repeat(4,minmax(0,1fr));gap:9px}
 html body #leagueScreenBody .dsr-tool.is-wide{grid-column:1/-1;min-height:74px}
 html body #leagueScreenBody .dsr-tool.is-mini{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:7px;min-height:96px;padding:11px 4px 9px;border-radius:18px;text-align:center}

@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Ilnura</title>
+<!-- Shown by the app instead of the game when the phone's WebView is too old to run it, and when the start page could not be
+     loaded for another reason (then it only offers to try again). Plain, old HTML and script. -->
+<style>body{margin:0;background:#0b1430;color:#fff;font-family:sans-serif;text-align:center;padding:90px 28px}h1{font-size:24px;color:#f2cf84}p{font-size:17px;line-height:1.5}a{display:inline-block;margin-top:22px;padding:15px 28px;border-radius:16px;background:#f2cf84;color:#241a04;font-weight:bold;font-size:17px;text-decoration:none}</style></head>
+<body><h1 id="h"></h1><p id="p"></p><a id="a" href="https://play.google.com/store/apps/details?id=com.google.android.webview"></a>
+<script>
+var T={tr:['Küçük bir güncelleme gerekiyor','Ilnura’yı açmak için telefonundaki “Android System WebView” uygulamasını güncelle, sonra Ilnura’yı yeniden aç.','Güncelle'],
+en:['A small update is needed','To open Ilnura, update “Android System WebView” on your phone, then open Ilnura again.','Update'],
+de:['Ein kleines Update ist nötig','Aktualisiere „Android System WebView“ auf deinem Handy und öffne Ilnura dann erneut.','Aktualisieren'],
+fr:['Une petite mise à jour est nécessaire','Mets à jour « Android System WebView » sur ton téléphone, puis rouvre Ilnura.','Mettre à jour'],
+ar:['يلزم تحديث بسيط','لفتح Ilnura حدّث تطبيق “Android System WebView” على هاتفك، ثم افتح Ilnura من جديد.','تحديث']};
+var E={tr:['Bir sorun oluştu','Ilnura açılamadı. İlerlemen duruyor.','Yeniden dene'],en:['Something went wrong','Ilnura could not open. Your progress is safe.','Try again'],de:['Etwas ist schiefgelaufen','Ilnura konnte nicht geöffnet werden. Dein Fortschritt ist noch da.','Erneut versuchen'],fr:['Un problème est survenu','Ilnura n’a pas pu s’ouvrir. Ta progression est conservée.','Réessayer'],ar:['حدثت مشكلة','تعذّر فتح Ilnura. تقدّمك محفوظ.','حاول مرة أخرى']};
+var v=/Android/.test(navigator.userAgent)&&/Chrome\/(\d+)/.exec(navigator.userAgent),old=!!v&&+v[1]<105;if(!old)T=E;
+var l='';try{l=localStorage.getItem('deen_app_language_v1')||''}catch(e){}
+l=(l||navigator.language||'en').slice(0,2);var t=T[l]||T.en;if(l==='ar')document.body.dir='rtl';
+document.getElementById('h').textContent=t[0];document.getElementById('p').textContent=t[1];document.getElementById('a').textContent=t[2];if(!old)document.getElementById('a').href='/';
+</script></body></html>

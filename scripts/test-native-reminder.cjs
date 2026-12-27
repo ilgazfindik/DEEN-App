@@ -61,7 +61,7 @@ const server=http.createServer((req,res)=>{let p=path.join(root,decodeURICompone
  // 7. permission denied: a clear message, nothing scheduled
  await page.evaluate(()=>{__ln.perm='denied';__ln.calls.length=0});
  await page.locator('[data-acc=remOn]').click();await page.waitForSelector('.dacc-status',{timeout:5000});
- assert.match(await page.locator('.dacc-status').textContent(),/iPhone Ayarları/);assert.ok(!(await calls()).includes('schedule'));
+ assert.match(await page.locator('.dacc-status').textContent(),/Cihazının ayarlarından/);assert.ok(!(await calls()).includes('schedule'));
  assert.deepEqual(errors,[]);
  await browser.close();server.close();
  console.log('PASS: native daily reminder (local notifications)');

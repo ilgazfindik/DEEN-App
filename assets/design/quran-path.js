@@ -568,7 +568,7 @@
    const b=el('button','dsr-tool');b.type='button';b.dataset.tool=spec.id;b.hidden=true;
    const ico=el('span','dsr-tool-ico'),tx=el('span','dsr-tool-txt'),ti=el('b'),su=el('small');tx.append(ti,su);b.append(ico,tx);
    if(spec.wide)b.classList.add('is-wide');
-   b.addEventListener('click',e=>{if(spec.own){const r=b.getBoundingClientRect();spec.own({x:e.clientX||r.left+r.width/2,y:e.clientY||r.top+r.height/2})}else{const old=spec.get();if(old)old.click()}});
+   b.addEventListener('click',e=>{if(spec.own){const r=b.getBoundingClientRect();spec.own({x:e.clientX||r.left+r.width/2,y:e.clientY||r.top+r.height/2})}else{let n=0;const go=()=>{const old=spec.get();if(old)old.click();else if(b.isConnected&&n++<16)setTimeout(go,250)};go()}});
    if(!spec.wide){b.classList.add('is-mini');b.append(el('span','dsr-tool-short',(SHORT[lang()]||SHORT.en)[spec.id]||''))}
    grid.append(b);cards.push({spec,b,ico,ti,su});
   }
@@ -577,7 +577,9 @@
   const sync=()=>{
    for(const c of cards){
     if(c.spec.own&&c.spec.text){const [t1,t2]=c.spec.text();c.b.hidden=false;if(c.ti.textContent!==t1)c.ti.textContent=t1;if(c.su.textContent!==t2)c.su.textContent=t2;if(!c.ico.firstChild)c.ico.innerHTML=svg(ICON[c.spec.icon]);due(c);continue}
-    const old=c.spec.get();c.b.hidden=!old;if(!old)continue;
+    const old=c.spec.get();
+    // The weak ayahs hang on a part of the hub that comes a few seconds later; their button keeps its place meanwhile.
+    c.b.hidden=!old&&c.spec.id!=='weak';if(!old){if(!c.b.hidden){if(!c.ico.firstChild)c.ico.innerHTML=svg(ICON[c.spec.icon]);if(!c.ti.textContent)c.ti.textContent=(SHORT[lang()]||SHORT.en).weak;const w=weakNote();if(w&&!c.su.textContent)c.su.textContent=w}continue}
     const ti=old.querySelector('b')?.textContent?.trim();let su=old.querySelector('small')?.textContent?.trim();
     if(c.spec.id==='weak')su=weakNote()||su;
     if(ti&&c.ti.textContent!==ti)c.ti.textContent=ti;
