@@ -13,22 +13,14 @@ class MainViewController: CAPBridgeViewController {
         bridge?.registerPluginInstance(FilesPlugin())
     }
 
-    /// A 13-inch iPad shows everything a fifth larger, so lessons and guides do not sit small in the middle of the screen.
-    /// The web view of an iPad ignores the page's own viewport scale (index.html "deen-narrow" does this elsewhere), so it is
-    /// done here. A narrow window next to another app keeps the normal size.
-    override open func viewDidLayoutSubviews() {
-        super.viewDidLayoutSubviews()
-        guard UIDevice.current.userInterfaceIdiom == .pad, let webView = webView else { return }
-        let screen = view.window?.windowScene?.screen.bounds.size ?? UIScreen.main.bounds.size
-        let zoom: CGFloat = min(screen.width, screen.height) >= 1000 && view.bounds.width >= 1000 ? 1.2 : 1
-        if webView.pageZoom != zoom { webView.pageZoom = zoom }
-    }
-
     /// TestFlight and debug builds get the developer tools (the admin panel); the App Store build never does. The flag goes
     /// into the web view's configuration, so it is set before the page's own scripts run (developer mode is decided while
     /// the page loads).
     override open func webViewConfiguration(for instanceConfiguration: InstanceConfiguration) -> WKWebViewConfiguration {
         let configuration = super.webViewConfiguration(for: instanceConfiguration)
+        // An iPad lays pages out like a desktop browser and ignores their viewport scale. As a phone or tablet page it follows
+        // it, and a 13-inch iPad can show everything a fifth larger (index.html, "deen-narrow").
+        configuration.defaultWebpagePreferences.preferredContentMode = .mobile
         if MainViewController.isTestBuild {
             configuration.userContentController.addUserScript(WKUserScript(
                 source: "window.__ILNURA_TESTFLIGHT__=true;",
