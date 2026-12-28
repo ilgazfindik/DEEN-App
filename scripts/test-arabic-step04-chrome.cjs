@@ -37,7 +37,7 @@ const server=http.createServer((req,res)=>{res.setHeader('Content-Type','text/ht
   }));
   assert.equal(status.required,6);
   assert.equal(status.approved,6,'The six listening clips are confirmed');
-  assert.deepEqual(status.ready,[false,false]);
+  assert.deepEqual(status.ready,[true,true]);
   await page.evaluate(()=>{
    localStorage.setItem('deen_arabic_foundations_v2',JSON.stringify({schema:2,completed:DEEN_ARABIC_LETTERS.lessons.map(x=>x.id)}));
    localStorage.setItem('deen_arabic_harakat_v1',JSON.stringify({schema:1,completed:DEEN_ARABIC_HARAKAT.lessons.map(x=>x.id)}));
