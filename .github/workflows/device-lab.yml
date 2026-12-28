@@ -5,7 +5,7 @@ on:
   workflow_dispatch:
   push:
     branches: ['claude/**']
-    paths: ['.github/workflows/device-lab.yml', 'scripts/device-lab/**']
+    paths: ['.github/workflows/device-lab.yml', 'scripts/device-lab/**', 'ios/App/App/NativeTabBar.swift']
 permissions:
   contents: read
 defaults:
