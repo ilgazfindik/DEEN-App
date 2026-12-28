@@ -23,7 +23,7 @@ const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 
 
  console.log('BOOT READY');report.admin=await page.evaluate(()=>{const before=DEEN_ADMIN.snapshot();DEEN_ADMIN.open();return {before,open:document.getElementById('deenAdminPanelV2')?.open,authoritative:DEEN_ADMIN.authoritative}});assert(report.admin.open&&report.admin.authoritative);await page.evaluate(()=>DEEN_ADMIN.close());
- console.log('ADMIN PASS');await page.evaluate(()=>navigate('profileScreen'));await page.waitForTimeout(350);report.badges=await page.evaluate(()=>DEEN_BADGE_AUDIT.run());assert(report.badges.pass);assert.equal(report.badges.achievement.profile.cards,10);
+ console.log('ADMIN PASS');await page.evaluate(()=>navigate('profileScreen'));await page.waitForTimeout(350);report.badges=await page.evaluate(()=>DEEN_BADGE_AUDIT.run());assert(report.badges.pass);assert.equal(report.badges.achievement.profile.cards,20);
  console.log('BADGES PASS');const verseRows=await page.evaluate(()=>DEEN_QURAN_CONTENT.inventory().map(x=>DEEN_QURAN_CONTENT.getAyah(x.surah_id,x.ayah_number)));assert.equal(verseRows.length,90);assert(verseRows.every(Boolean));report.verses=verseRows.length;const verseBefore=JSON.stringify(verseRows);
  await page.evaluate(()=>{DEEN_QURAN.openSurah('fatiha');DEEN_QURAN_JOURNEY_V2.startStage('learn')});
  const beforeText=await page.locator('.deen-ikhlas-arabic').last().innerText();assert(await page.evaluate(()=>DEEN_QURAN_AYAH_AUDIO.play(1,'fatiha')));
