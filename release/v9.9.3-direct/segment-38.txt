@@ -1,7 +1,3 @@
-     dispatch('deen:section-result',{session:activeSession,count:sectionResults});
-     return out;
-   };
-   guardedSectionResult.__deen9953=true;
    guardedSectionResult.__deen9953Original=LEGACY_SECTION_RESULT;
    window.showSectionFinalResult=guardedSectionResult;
    try{showSectionFinalResult=guardedSectionResult}catch(_){}
@@ -1209,3 +1205,4 @@ if(typeof LEGACY_RENDER==='function'){
 </style>
 <script id="deen-v9102-authoritative-combo-js">/* deen-v9102-authoritative-combo-js: retired in Faz 3. The combo is drawn only by deen-v9103-direct-combo-js (#216), whose flags made every
    function here return at once; measured over 115 tests, nothing here showed a combo. What remained ran at load or on
+   each question: an unused image preload and clean-up of overlays nothing creates any more. The tag stays because

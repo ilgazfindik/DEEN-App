@@ -1115,3 +1115,31 @@ html body #v5Sheet.deen-intro-dialog::backdrop{background:rgba(5,10,30,.78)!impo
 html body #v5Sheet.deen-intro-dialog:not(#a) .deen-intro-status{background:rgba(255,217,120,.1)!important;border-color:rgba(255,217,120,.45)!important;color:#fff0bd!important}
 html body #lesson #quizView .v5-source:not(#a):not(#b) summary{background:#1c2f6e!important;border-color:rgba(150,175,255,.4)!important;color:#ffd978!important}
 html body #lesson #quizView .question-frame #v9914MiniProgress:not(#a):not(#b):not(#c)>i{background:linear-gradient(#f9e7b4,#e2b95f)!important}
+
+/* What a daily or weekly chest gave (9931): the gem as a picture, a big number, and the days of the week as lamps. The edges
+   end in the phone's own dark blue, so no band shows at the top and the bottom. */
+html body dialog.ds-full.v670-reward:not(#a):not(#b):not(#c){background:radial-gradient(95% 46% at 50% 40%,#3a3fae 0,#1a2468 52%,#0b1430 100%) #0b1430!important}
+html body dialog.ds-full.v670-reward:not(#a):not(#b)::backdrop{background:#0b1430!important}
+html body dialog.v670-reward:not(#a) .v670-loot{gap:10px!important}
+html body dialog.v670-reward:not(#a) .v670-card.opened .v670-loot-item{display:flex;flex-direction:column;align-items:center;gap:4px;padding:16px 8px 14px!important;border:2.5px solid #ffd76a!important;border-radius:24px;background:radial-gradient(110% 90% at 50% 0,rgba(255,217,120,.3),transparent 62%),linear-gradient(180deg,#2c4c9c,#16296a)!important;box-shadow:0 5px 0 #0b1740,0 0 26px rgba(255,205,100,.28)!important}
+html body dialog.v670-reward:not(#a) .v670-loot-icon{width:54px;height:54px;min-height:0;font:900 19px/1 var(--ds-font,inherit);color:#3a2503!important}
+html body dialog.v670-reward:not(#a) .v670-loot-icon svg{width:54px;height:54px;filter:drop-shadow(0 4px 6px rgba(3,8,30,.5))}
+html body dialog.v670-reward:not(#a) .v670-loot-icon.xp{border-radius:50%;background:linear-gradient(180deg,#ffe9a6,#f0b23c);box-shadow:inset 0 2px 0 rgba(255,255,255,.6)}
+html body dialog.v670-reward:not(#a) .v670-loot-item strong{margin:0;font:900 34px/1.05 var(--ds-font,inherit)!important;color:#ffe6a6!important;text-shadow:0 2px 0 rgba(3,8,30,.45)!important}
+html body dialog.v670-reward:not(#a) .v670-loot-item small{margin:0;font:800 15px/1.15 var(--ds-font,inherit)!important;letter-spacing:0!important;color:#dfe7ff!important}
+html body dialog.v670-reward:not(#a) .v670-loot.one{display:flex;justify-content:center}
+html body dialog.v670-reward:not(#a) .v670-card.opened .v670-loot.one .v670-loot-item{display:grid;grid-template-columns:auto auto;grid-template-rows:auto auto;column-gap:14px;row-gap:0;align-items:center;justify-content:center;min-width:228px;padding:14px 30px 14px 22px!important;border-radius:30px;text-align:start}
+html body dialog.v670-reward:not(#a) .v670-loot.one .v670-loot-icon{grid-row:1/3;width:72px;height:72px}
+html body dialog.v670-reward:not(#a) .v670-loot.one .v670-loot-icon svg{width:72px;height:72px}
+html body dialog.v670-reward:not(#a) .v670-loot.one strong{align-self:end;font-size:46px!important;line-height:1!important}
+html body dialog.v670-reward:not(#a) .v670-loot.one small{align-self:start;font-size:18px!important}
+html body dialog.v670-reward:not(#a) .v670-card.opened .v670-next{margin-top:16px;padding:14px 16px;border:1.5px solid rgba(150,178,255,.28)!important;border-radius:20px;background:rgba(9,17,44,.55)!important;text-align:start}
+html body dialog.v670-reward:not(#a) .v670-next b{font:900 17px/1.25 var(--ds-font,inherit)!important}
+html body dialog.v670-reward:not(#a) .v670-next small{margin-top:4px;font:700 15px/1.35 var(--ds-font,inherit)!important}
+html body dialog.v670-reward:not(#a) .v670-next.days .v670-next-icon{display:none}
+html body dialog.v670-reward:not(#a) .v670-next.days>div:last-child{flex:1;min-width:0}
+.v670-days{display:flex;align-items:center;gap:8px;margin-top:12px}.v670-days i{flex:1;height:12px;border-radius:6px;background:rgba(150,178,255,.2)}.v670-days i.ok{background:linear-gradient(180deg,#ffe9a6,#f0b23c);box-shadow:0 0 10px rgba(255,205,100,.55)}.v670-days img{width:44px;height:40px;object-fit:contain}
+html body dialog.ds-full.v670-reward:not(#a) .v670-continue{min-height:58px;margin-top:18px;border-radius:18px;font:900 18px/1.1 var(--ds-font,inherit)!important;letter-spacing:.02em}
+html body dialog.ds-full.v670-reward:not(#a):not(#b) .v670-card.opened{gap:0!important;padding-top:max(16px,env(safe-area-inset-top),calc(50dvh - 370px))!important}
+html body dialog.ds-full.v670-reward:not(#a):not(#b) .v670-card.opened .v670-chest-stage{transition:none;height:min(300px,36dvh)!important}
+@media(max-height:700px){html body dialog.ds-full.v670-reward:not(#a):not(#b) .v670-card.opened .v670-chest.ds-art{zoom:.78}}

@@ -1,5 +1,3 @@
-      {key:'active_recall',title:'Aktif Hatırlama',goal:'Temel yapıyı ipucusuz geri çağır.',types:['progressive_recall','fill_blank','next_word','missing_item'],cog:['recall'],dif:['easy','medium'],target:5,accent:'#6bcfda'},
-      {key:'structure',title:'Sırayı Kur',goal:'Öğrendiklerini doğru sıra ve yapı içinde hatırla.',types:['build_sequence','next_word','matching','fill_blank'],cog:['recall','application'],dif:['easy','medium'],target:5,accent:'#75cbd2'},
       {key:'weak_spots',title:'Zayıf Noktalar',goal:'Karıştırdığın yerleri hedefli tekrar ile güçlendir.',types:['error_spotting','scenario','multiple_choice','progressive_recall'],cog:['recall','application'],dif:['medium','hard'],target:5,accent:'#d8ad71',adaptive:true},
       {key:'mastery_rehearsal',title:'Ustalık Provası',goal:'Challenge öncesi tüm yapıyı karma biçimde kullan.',types:['scenario','error_spotting','build_sequence','progressive_recall','multiple_choice','matching'],cog:['application','recall'],dif:['medium','hard'],target:6,accent:'#e5cf87',adaptive:true}
     ],
@@ -567,3 +565,10 @@
   };
   window.DEEN_V632={version:'6.3.3',firstPassTarget:UNIT_FIRST_PASS_TARGET,genericUniqueCaps:[...GENERIC_UNIQUE_CAPS],u03UniqueCaps:[...U03_UNIQUE_CAPS],exposure:u=>clone(exposure(u))};
   saveState();setTimeout(()=>{try{window.DEEN_PEDAGOGY.ensure();window.DEEN_PEDAGOGY.rebuild();updateUI()}catch(e){console.warn('V6.3.3 init',e)}},60);
+})();
+</script>
+
+<style id="deen-v633-retention-css">
+/* DEEN v6.3.3 — durable review memory + mini-lesson debrief. */
+.v633-debrief{margin-top:12px;border:1px solid rgba(104,205,188,.24);background:linear-gradient(180deg,rgba(8,39,47,.82),rgba(7,28,36,.9));border-radius:16px;padding:12px;text-align:left}
+.v633-debrief .head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:9px}.v633-debrief .head b{font-size:11px;color:#e9f4f2}.v633-debrief .head span{font-size:7px;letter-spacing:1px;color:#d9c27d;font-weight:900}

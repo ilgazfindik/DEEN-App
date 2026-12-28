@@ -1,3 +1,7 @@
+          }).join('')+
+        '</div>'+
+        detailHtml()+
+      '</section>'+
       frequentHtml()+
       '<div class="deen-quran-note">Buradaki Türkçe alan tam cümle meali değildir; kelimenin bu ayetteki kısa bağlamsal karşılığıdır. Ayrıntılı anlam için ayetin doğrulanmış mealini kullan.</div>'+
     '</div>';
@@ -265,9 +269,3 @@ window.DEEN_QURAN_MULTI={
  openPractice,practiceChoose:pChoose,practiceSwitch:t=>{if(!TYPES.includes(t))return false;DEEN_QURAN_AYAH_AUDIO?.stop?.();P.type=t;P.ex=buildEx(P.id,t,P.ayah);P.selected=[];P.matched=[];P.open=[];P.cursor=1;P.done=false;P.feedback=null;redraw('.deen-qmulti-practice-session',pHtml());return true},
  audit:()=>({content:DEEN_QURAN_CONTENT.summary(),practiceTypes:[...TYPES],audioChoiceReady:!!DEEN_QURAN_AYAH_AUDIO?.play,surahs:IDS.map(id=>({id,ready:DEEN_QURAN_CONTENT.getSurah(id).length,total:DEEN_QURAN_CONTENT.surahs[id].ayahs}))})
 };
-document.documentElement.dataset.deenQuranSixSurah='v10929';
-})();
-</script>
-
-
-<style id="deen-v10930-quran-final-qa-css">

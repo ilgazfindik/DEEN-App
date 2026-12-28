@@ -673,3 +673,4 @@
   // Aile haritasını al
   function getFamily(type){
    return FAMILY_MAP[type]||'other';
+  }

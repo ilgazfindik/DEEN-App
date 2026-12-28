@@ -1,3 +1,5 @@
+    holder.innerHTML=controlsHtml('ikhlas',model.ayah);
+    const arabic=card.querySelector('.deen-ikhlas-arabic');
     if(arabic)arabic.insertAdjacentElement('beforebegin',holder.firstElementChild);
     else card.appendChild(holder.firstElementChild);
     return true;
@@ -1041,7 +1043,3 @@
           list.map(item=>{
             const row=p.words[item.key]||{};
             return '<button class="deen-wbw-word'+(row.known?' known':'')+(view.selectedId===item.id?' selected':'')+'" type="button" onclick="DEEN_QURAN_WBW.choose(\''+esc(item.id)+'\')">'+esc(item.arabic)+'</button>';
-          }).join('')+
-        '</div>'+
-        detailHtml()+
-      '</section>'+

@@ -99,7 +99,7 @@
  };
  // Concept chips cycle through these marks, as in the reference card.
  const CHIP_ICONS=['book','sprout','layers'];
- const ART='assets/design/mosque-arch.webp';
+ const ART='assets/design/mosque-arch.webp?v=2';
  const SWOOSH='<svg class="dsr-swoosh" viewBox="0 0 200 12" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M3 9.5C55 3.5 120 2 197 5.5" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round"/><path d="M40 10.5C90 7 140 6.5 182 8" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" opacity=".55"/></svg>';
  // Title with its closing word in the gold accent.
  function accented(text){

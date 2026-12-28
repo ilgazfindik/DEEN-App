@@ -254,3 +254,8 @@ html body #reviewScreen #reviewScreenBody .dsr-ring-fill:not(#a):not(#b){stroke:
 html body #reviewScreen #reviewScreenBody .dsr-ring-track:not(#a):not(#b){fill:rgba(12,22,48,.7)!important;stroke:rgba(150,175,255,.2)!important}
 html body #reviewScreen #reviewScreenBody .dsr-ring b:not(#a):not(#b){color:#f2cf84!important}
 html body #reviewScreen #reviewScreenBody .dsr-section-row :is(button,a):not(#a):not(#b){color:#9db4ff!important}
+
+/* Memory plan (9931): the night picture runs to the edges of the card and fades into it, no box behind the ring. */
+html body #reviewScreenBody .dsr-plan>.dsr-plan-art:not(#a){top:0;inset-inline-end:0;width:66%;height:270px;aspect-ratio:auto;object-fit:cover;object-position:60% 46%;opacity:.9;border-start-end-radius:inherit;
+ -webkit-mask-image:linear-gradient(180deg,#000 48%,transparent 98%),linear-gradient(90deg,transparent 0,#000 58%);-webkit-mask-composite:source-in;mask-image:linear-gradient(180deg,#000 48%,transparent 98%),linear-gradient(90deg,transparent 0,#000 58%);mask-composite:intersect}
+html body #reviewScreenBody .dsr-plan .dsr-ring:not(#a){background:radial-gradient(circle,rgba(8,14,46,.94) 62%,transparent 64%);box-shadow:0 0 0 3px rgba(8,14,46,.55),0 0 34px rgba(255,205,100,.45)}

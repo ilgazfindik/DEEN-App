@@ -288,7 +288,7 @@ html[dir="rtl"].deen-has-admin:not(#_) body #leagueScreenBody .dsq-pathed>.deen-
 
 /* Arabic path, night theme: hero over the mosque art, overall progress, unit cards and a vertical lesson list. */
 html body #leagueScreenBody .dsq-pathed>.dsq-hero{order:0;position:relative;margin:-36px -15px 0!important;padding:16px 15px 26px;min-height:200px;display:flex;align-items:flex-end;overflow:hidden;
- background:linear-gradient(180deg,rgba(8,27,37,.1) 0%,rgba(8,27,37,.35) 50%,#081b25 100%),url("assets/design/mosque-arch.webp") center 28%/cover no-repeat}
+ background:linear-gradient(180deg,rgba(8,27,37,.1) 0%,rgba(8,27,37,.35) 50%,#081b25 100%),url("assets/design/mosque-arch.webp?v=2") center 28%/cover no-repeat}
 html body #leagueScreenBody .dsq-pathed>.dsq-hero .deen-path-back{position:absolute!important;top:44px;left:15px;z-index:2;width:42px!important;height:42px!important;min-height:0!important;padding:0!important;border-radius:50%!important;font-size:0!important;line-height:0!important;color:#eaf6f2!important;background:rgba(6,26,29,.45)!important;border:1px solid rgba(247,231,191,.18)!important;box-shadow:none!important;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
 html body #leagueScreenBody .dsq-pathed>.dsq-hero .deen-path-back::before{content:"";position:absolute;inset:0;margin:auto;width:20px;height:20px;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m15 5-7 7 7 7'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m15 5-7 7 7 7'/%3E%3C/svg%3E") center/contain no-repeat}
 html body #leagueScreenBody .dsq-hero-copy{position:relative;z-index:1;max-width:62%;padding-top:96px}
@@ -398,7 +398,7 @@ html body #leagueScreenBody .deen-quran-shell.dsr-on>.deen-quran-head,
 html body #leagueScreenBody .deen-quran-shell.dsr-on [data-qia-nav],
 html body #leagueScreenBody .deen-quran-shell.dsr-on [data-qia-section="today"]{display:none!important}
 html body #leagueScreenBody .dsr-path{display:grid;gap:14px;margin:0 0 8px;color:#eaf6f2}
-html body #leagueScreenBody .dsr-hero{position:relative;margin:-36px -15px 0;padding:16px 15px 26px;min-height:200px;display:flex;align-items:flex-end;overflow:hidden;background:linear-gradient(180deg,rgba(8,27,37,.1) 0%,rgba(8,27,37,.35) 50%,#081b25 100%),url("assets/design/mosque-arch.webp") center 28%/cover no-repeat}
+html body #leagueScreenBody .dsr-hero{position:relative;margin:-36px -15px 0;padding:16px 15px 26px;min-height:200px;display:flex;align-items:flex-end;overflow:hidden;background:linear-gradient(180deg,rgba(8,27,37,.1) 0%,rgba(8,27,37,.35) 50%,#081b25 100%),url("assets/design/mosque-arch.webp?v=2") center 28%/cover no-repeat}
 html body #leagueScreenBody .dsr-hero-copy{position:relative;z-index:1;max-width:62%;padding-top:96px}
 html body #leagueScreenBody .dsr-hero h2{margin:0;font-size:30px;line-height:1.1;font-weight:900;color:#fff;text-shadow:0 2px 14px rgba(0,0,0,.45)}
 html body #leagueScreenBody .dsr-hero p{margin:6px 0 0;font-size:14px;font-weight:800;color:#d7ece6;text-shadow:0 1px 10px rgba(0,0,0,.5)}
@@ -739,7 +739,7 @@ html body #leagueScreen #leagueScreenBody .dsr-node.is-locked .dsr-dot:not(#a):n
 html body #leagueScreen #leagueScreenBody .deen-path-primary:not(#a):not(#b){background:linear-gradient(180deg,#f9e7b4,#e2b95f)!important;color:#16122f!important;border:0!important;box-shadow:0 4px 0 #a8823a!important}
 
 /* Arabic course, the last teal leftovers: hero fade, progress track, unit card edge, letter orbs, status text */
-html body #leagueScreen #leagueScreenBody .dsq-hero:not(#a):not(#b){background-image:linear-gradient(rgba(12,26,51,.1) 0%,rgba(12,26,51,.35) 50%,#0c1a33 100%),url("assets/design/mosque-arch.webp")!important}
+html body #leagueScreen #leagueScreenBody .dsq-hero:not(#a):not(#b){background-image:linear-gradient(rgba(12,26,51,.1) 0%,rgba(12,26,51,.35) 50%,#0c1a33 100%),url("assets/design/mosque-arch.webp?v=2")!important}
 html body #leagueScreen #leagueScreenBody .dsq-bar:not(#a):not(#b){background:rgba(150,175,255,.16)!important}
 html body #leagueScreen #leagueScreenBody .dsq-unit:not(.is-locked):not(#a):not(#b){box-shadow:0 6px 0 #1f3380!important}
 html body #leagueScreen #leagueScreenBody .dsq-unit.is-locked:not(#a):not(#b){box-shadow:0 6px 0 #0d1735!important}
@@ -758,7 +758,7 @@ html body #leagueScreen #leagueScreenBody .dsr-tool :is(b,strong,.dsr-tool-title
 html body #leagueScreen #leagueScreenBody .dsr-tool :is(small,span,p):not(#a):not(#b){color:#aab8e0!important}
 html body #leagueScreen #leagueScreenBody .dsr-badge-ico:not(#a):not(#b){background:#16264d!important;color:#8fa6e8!important}
 html body #leagueScreen #leagueScreenBody .dsr-bar:not(#a):not(#b){background:rgba(150,175,255,.16)!important}
-html body #leagueScreen #leagueScreenBody :is(.dsr-hero):not(#a):not(#b){background-image:linear-gradient(rgba(12,26,51,.1) 0%,rgba(12,26,51,.35) 50%,#0c1a33 100%),url("assets/design/mosque-arch.webp")!important}
+html body #leagueScreen #leagueScreenBody :is(.dsr-hero):not(#a):not(#b){background-image:linear-gradient(rgba(12,26,51,.1) 0%,rgba(12,26,51,.35) 50%,#0c1a33 100%),url("assets/design/mosque-arch.webp?v=2")!important}
 html body #leagueScreen #leagueScreenBody .dsr-tool-ico svg,html body #leagueScreen #leagueScreenBody .dsr-tool-ico svg *:not(#a):not(#b){stroke:currentColor!important;color:inherit!important}
 
 /* Question arena (Soru Arenası) in the indigo + gold palette */
@@ -811,3 +811,10 @@ html body #leagueScreenBody button.dsr-today:active{transform:translateY(2px)}
 html body #leagueScreenBody .dsr-today-go{margin-inline-start:auto;width:22px;height:22px;flex:none}html body #leagueScreenBody .dsr-today .dsr-today-go svg{width:22px;height:22px}html body #leagueScreenBody .dsr-path[dir=rtl] .dsr-today-go svg{transform:scaleX(-1)}
 html body #leagueScreenBody .dsr-path>.dsr-badges{margin-top:16px}
 html body #leagueScreen #leagueScreenBody .dsr-tool.is-mini :is(.dsr-tool-ico,.dsr-tool-ico svg,.dsr-tool-short):not(#a):not(#b){color:#fff!important}
+
+/* Learn Arabic / learn surahs: painted pictures, as large as the guides above them. */
+html body #leagueScreen #leagueScreenBody .deen-path-home .deen-path-card:not(#a):not(#b){grid-template-columns:104px 1fr!important;column-gap:14px!important;padding:12px!important;min-height:128px!important}
+html body #leagueScreen #leagueScreenBody .deen-path-home .deen-path-symbol:not(#a):not(#b):not(#c){width:104px!important;height:104px!important;border-radius:20px!important;border:2px solid rgba(255,217,120,.65)!important;background:#0c1638 center/cover no-repeat!important;box-shadow:0 6px 14px rgba(3,8,30,.4)!important;align-self:center!important}
+html body #leagueScreen #leagueScreenBody .deen-path-home .deen-path-arabic .deen-path-symbol:not(#a):not(#b):not(#c){background-image:url("assets/design/learn-arabic.webp")!important;color:#1e2f6b!important;font-size:46px!important;font-weight:700!important;padding:0 14px 8px 0!important;rotate:0deg}
+html body #leagueScreen #leagueScreenBody .deen-path-home .deen-path-surah .deen-path-symbol:not(#a):not(#b):not(#c){background-image:url("assets/design/learn-surah.webp")!important;font-size:0!important}
+@media(max-width:350px){html body #leagueScreen #leagueScreenBody .deen-path-home .deen-path-card:not(#a):not(#b){grid-template-columns:84px 1fr!important}html body #leagueScreen #leagueScreenBody .deen-path-home .deen-path-symbol:not(#a):not(#b):not(#c){width:84px!important;height:84px!important}html body #leagueScreen #leagueScreenBody .deen-path-home .deen-path-arabic .deen-path-symbol:not(#a):not(#b):not(#c){font-size:36px!important;padding:0 11px 6px 0!important}}

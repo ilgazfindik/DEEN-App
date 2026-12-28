@@ -62,6 +62,7 @@ on:
       - 'assets/quran/audio/arabic-learning/**'
       - 'scripts/test-quran-listening-chrome.cjs'
       - 'scripts/test-arabic-voices.cjs'
+      - 'scripts/test-badges-guide.cjs'
       - 'scripts/test-quran-meaning-chrome.cjs'
       - 'scripts/test-quran-phrases-chrome.cjs'
       - 'scripts/test-quran-patterns-chrome.cjs'
@@ -137,6 +138,7 @@ on:
       - 'assets/quran/audio/arabic-learning/**'
       - 'scripts/test-quran-listening-chrome.cjs'
       - 'scripts/test-arabic-voices.cjs'
+      - 'scripts/test-badges-guide.cjs'
       - 'scripts/test-quran-meaning-chrome.cjs'
       - 'scripts/test-quran-phrases-chrome.cjs'
       - 'scripts/test-quran-patterns-chrome.cjs'
@@ -203,6 +205,7 @@ jobs:
           node scripts/test-arabic-step04-chrome.cjs
           node scripts/test-quran-listening-chrome.cjs
           node scripts/test-arabic-voices.cjs
+          node scripts/test-badges-guide.cjs
           node scripts/test-quran-meaning-chrome.cjs
           node scripts/test-quran-phrases-chrome.cjs
           node scripts/test-quran-patterns-chrome.cjs

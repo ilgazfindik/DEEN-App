@@ -1,3 +1,5 @@
+  document.addEventListener('deen:section-result',()=>{
+    const ids=diff(sectionBefore);
     sectionBefore=null;
     if(ids.length)requestAnimationFrame(()=>renderResultBadge(ids));
   },true);
@@ -549,7 +551,7 @@
       '<div id="deenAdminMessage"></div>'+
       '<div class="deen-admin-status">'+
         '<div class="deen-admin-stat"><strong>'+s.stages.completed+'/'+s.stages.total+'</strong><span>AŞAMA</span></div>'+
-        '<div class="deen-admin-stat"><strong>'+s.achievements+'/10</strong><span>ROZET</span></div>'+
+        '<div class="deen-admin-stat"><strong>'+s.achievements+'/'+(()=>{try{return badges().length}catch(_){return 20}})()+'</strong><span>ROZET</span></div>'+
         '<div class="deen-admin-stat"><strong>'+s.xp+'</strong><span>XP</span></div>'+
         '<div class="deen-admin-stat"><strong>'+s.energy+'</strong><span>ENERJİ</span></div>'+
       '</div>'+
@@ -994,5 +996,3 @@ window.DEEN_DOM_WATCH={on,count:()=>fns.length};
         '<section class="deen-quran-hero">'+
           '<div class="mini">'+(started?'DEVAM ET':'İLK ADIM')+'</div>'+
           '<h2>'+cur.name+' Suresi</h2>'+
-          '<p>'+cur.ayahs+' ayet · Dinle → parçala → anla → hatırla → ezberden tamamla</p>'+
-          '<div class="deen-quran-progress"><i style="width:'+progress+'%"></i></div>'+

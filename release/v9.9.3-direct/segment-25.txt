@@ -466,3 +466,4 @@
  window.DEEN_CONTENT_ENRICHMENT_V865={
   version:VERSION,build:BUILD,target:TARGET,ids:ITEMS.map(x=>x.id),install,
   check:()=>({version:VERSION,build:BUILD,ready:installed,target:TARGET,attempts,added,beforeCount,afterCount,formats:['fill_blank','match','odd_one_out','card','mcq'],concepts:['u01-daily-honesty','u01-values-in-action','u01-daily-ethics','u01-worship-ethics-link']})
+ };

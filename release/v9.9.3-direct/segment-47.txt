@@ -1,5 +1,3 @@
-
-
 <!-- DEEN v10.9.2 — Luxury Neon Home V1 -->
 <style id="deen-v1092-luxury-neon-home-css">
 /* DEEN v10.9.5 — Luxury Neon Home V1.3: visibly bold phone typography. */
@@ -1152,7 +1150,7 @@
   border:0!important;
   border-radius:0!important;
   background-color:transparent!important;
-  background-image:url("assets/badges/deen-badges-atlas.webp?v=9212badgecleanup1")!important;
+  background-image:url("assets/badges/deen-badges-atlas.webp?v=9931hd1")!important;
   background-repeat:no-repeat!important;
   background-size:500% 200%!important;
   background-position:0 0;
@@ -1194,7 +1192,7 @@ window.DEEN_REWARD_BADGE_ART={
   version:'10.9.11',
   build:'9212badgecleanup1',
   asset:'assets/badges/deen-badges-atlas.webp',
-  ids:['first','streak7','lessons25','master','final','xp1000','perfect10','reviews10','lessons50','xp5000'],
+  ids:['first','streak7','lessons25','master','final','xp1000','perfect10','reviews10','lessons50','xp5000','streak30','streak100','lessons100','perfect25','xp10000','correct1000','reviews50','city5','city20','story1'],
   check:()=>({
     css:!!document.getElementById('deen-v1099-reward-badge-art-css'),
     openReward:!!document.querySelector('.gf-reward-modal[open]'),
@@ -1320,5 +1318,3 @@ window.DEEN_REWARD_BADGE_ART={
     lastResultBadges=[];
     clearResultArt();
   },true);
-  document.addEventListener('deen:section-result',()=>{
-    const ids=diff(sectionBefore);

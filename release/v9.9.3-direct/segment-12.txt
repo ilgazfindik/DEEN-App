@@ -555,3 +555,4 @@ window.DEEN_GAMEPLAY_FEEL_VERSION='5.2.0';
       const desiredDiversity=Math.min(target===10?5:3,new Set(pool.map(q=>q.activity_type)).size);
       const hardAvailable=profile.challenge&&pool.some(q=>q.difficulty==='hard');
       for(let si=0;si<slots.length;si++){
+        const slot={...slots[si]};

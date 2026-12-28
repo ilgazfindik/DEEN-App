@@ -280,7 +280,7 @@
  function decoratePremium(hub,code){
   hub.classList.add('dsp-prem');
   if(!hub.querySelector(':scope>.dsp-prem-art')){
-   const art=new Image();art.className='dsp-prem-art';art.alt='';art.decoding='async';art.setAttribute('aria-hidden','true');art.src='assets/design/mosque-arch.webp';
+   const art=new Image();art.className='dsp-prem-art';art.alt='';art.decoding='async';art.setAttribute('aria-hidden','true');art.src='assets/design/mosque-arch.webp?v=2';
    hub.prepend(art);
   }
   // A status badge that only repeats the brand label next to it is hidden; a real status shows.
