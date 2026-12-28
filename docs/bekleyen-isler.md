@@ -5,9 +5,10 @@ Son güncelleme: 22 Aralık 2026
 ## Senin yapman gerekenler
 - **Xcode 27 / iOS 27 SDK (Nisan 2027'ye kadar):** iOS derlemesi `xcode-27` sunucusunu seçebiliyor. `sign_only` seçeneği Apple'a bir şey göndermeden imzalama denemesi yapar.
 - ~~Supabase şifre ayarları~~ yapıldı (14 Aralık). Sızdırılmış şifre kontrolü uygulamanın içinde.
-- 13 eksik Arapça harf sesi (dal, zel, ra, ze, sin, şin, sad, dad, tı, zı, ayn, gayn, fe) ve 2 dinleme dersi için 3 hece (بَ بِ بُ) ile 3 kelime (قُلْ هُوَ لَمْ).
-  - 23.12.2026'da gelen 13 ElevenLabs kaydı eklenmedi: ücretsiz planda üretilmiş, ticari kullanım izni yok. Hoca kaydı ya da ücretli planda yeniden üretim gerekli.
-  - Oyundaki 15 harf sesi de ElevenLabs'ten. Hangi planda üretildiği sorulacak; ücretsizse App Store'dan önce değiştirilecek.
+- ~~Eksik Arapça harf, hece ve kelime sesleri~~ yapıldı (28 Aralık, 9928voices). 28 harf, 17 hece, 20 kelime tek sesle, ücretli ElevenLabs Starter planında üretildi; ses tanımayla denetlendi, sahip hepsini dinleyip onayladı (hoca denetimi değildir): `assets/quran/audio/arabic-learning/v2/clips.json`. Eski 15 kayıt kaldırıldı. 2 dinleme dersi açıldı.
+  - Çok kelimeli ifadeler ve ayetler yapay sesle okutulmaz; ifadelerin tek başına kaydı yok.
+- ~~Rehber ve şehir konuşmalarının seslendirilmesi~~ yapıldı (28 Aralık, 9929speech). 5 dilde 745 replik, `assets/voice/<dil>/`, ücretli ElevenLabs Starter planı, Türkçe kadroyu sahip seçti. Replik listesi `scripts/voice-lines.cjs`, denetim `scripts/test-voices.cjs`. Bir metin değişirse o replik sessiz kalır, yeniden kaydedilmeli.
+  - **Ramazan'ın 30 günlük konuşmaları henüz sessiz** (`city-more.js`, 5 dil, yaklaşık 5.300 kredi). Kredi 27 Ocak 2027'de yenilenince, 8 Şubat'taki Ramazan'dan önce seslendirilecek.
 
 - **Destek e-postası:** açılınca `assets/design/legal.js` içindeki `email` alanına yazılacak.
 - **Apple bağlantı kapatma anahtarı:** Supabase › Edge Functions › Secrets: `APPLE_TEAM_ID`, `APPLE_KEY_ID`, `APPLE_SERVICE_ID`, `APPLE_PRIVATE_KEY`. Girilene kadar hesap yine silinir, kullanıcıya elle nasıl kaldıracağı yazılır.

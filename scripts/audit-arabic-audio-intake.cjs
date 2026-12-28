@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-/* DEEN Arabic V2 — read-only intake for 13 letter names + six listening targets.
+/* DEEN Arabic V2 — read-only check: all 28 letter names and six listening targets are recorded.
  * A structural audio scan is NOT a rights, phonetic, or recitation approval.
  * This script never publishes, activates, or modifies any audio record.
  */
@@ -23,9 +23,8 @@ function sha256(bytes){return createHash('sha256').update(bytes).digest('hex')}
 function queueDefinitions(window){
  const letters=window.DEEN_ARABIC_LETTERS,existing=window.DEEN_ARABIC_LETTER_AUDIO;
  const listening=window.DEEN_ARABIC_LISTENING;
- assert.equal(letters.count,28);assert.equal(Object.keys(existing.records).length,15);
- assert.equal(listening.requiredCount,6);assert.equal(listening.approvedCount(),0,
-  'Release must not silently approve isolated listening audio');
+ assert.equal(letters.count,28);assert.equal(Object.keys(existing.records).length,28);
+ assert.equal(listening.requiredCount,6);assert.equal(listening.approvedCount(),6);
  const missingLetters=Array.from(letters.all).filter(x=>!existing.hasClip(x.id));
  const list=missingLetters.map(letter=>({
   id:letter.id,kind:'letter-name',text:letter.names.ar,glyph:letter.glyph,
@@ -35,8 +34,8 @@ function queueDefinitions(window){
   id:item.clipId,kind:lesson.kind==='listen-syllable'?'syllable':'quran-word',
   text:item.glyph,glyph:item.glyph,filename:item.clipId+'.mp3',lessonId:lesson.id
  });
- assert.equal(missingLetters.length,13,'Unexpected number of missing letter files');
- assert.equal(list.length,19,'Expected 13 letter names plus six listening targets');
+ assert.equal(missingLetters.length,0,'Unexpected number of missing letter files');
+ assert.equal(list.length,6,'Expected six listening targets');
  assert.equal(new Set(list.map(x=>x.filename)).size,list.length,'Duplicate target file name');
  return list;
 }
@@ -87,7 +86,7 @@ function buildInventory({intakeDir=path.join(root,'qa/audio-intake')}={}){
   items.push(row);
  }
  const report={schema:1,phase:17,scope:'Arabic-learning recordings intake only',
-  existingOwnerConfirmedLetterPreviews:reserved.size,missingLetterNames:13,
+  existingOwnerConfirmedLetterPreviews:reserved.size,missingLetterNames:0,
   independentListeningTargets:6,queueTotal:queue.length,
   received:items.filter(x=>x.present).length,pending:items.filter(x=>!x.present).length,
   runtimeNewlyApproved:0,

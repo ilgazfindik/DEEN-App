@@ -117,7 +117,7 @@
   return steps;
  }
 
- function buildItemSteps(ids,known,tip,items,mode){
+ function buildItemSteps(ids,known,tip,items,mode,audioOk=()=>false){
   const steps=[],taught=[...known];
   const parts=id=>(items?.[id]?.parts||[]).length>1,long=id=>(items?.[id]?.glyph||'').length>14;
   if(tip)steps.push({k:'card',kind:'intro'});
@@ -131,6 +131,8 @@
    if(parts(x))steps.push({k:'q',type:'build',id:x,parts:items[x].parts});
    else if(i>=1)steps.push({k:'q',type:'name',id:x,opts:shuffle([x,...shuffle(ids.slice(0,i)).slice(0,2)])});
   });
+  // One listening question among this lesson's recorded items, never between two that sound the same.
+  const heard=shuffle(ids.filter(audioOk));if(heard.length>=2)steps.push({k:'q',type:'listen',id:heard[0],opts:shuffle(heard.slice(0,3))});
   if(tip?.mistake)steps.push({k:'card',kind:'tip'});
   if(!ids.some(long))steps.push({k:'q',type:'match',ids:shuffle(ids).slice(0,4)});
   const x=shuffle(ids)[0];steps.push({k:'q',type:'pick',id:x,opts:shuffle([x,...shuffle(taught.filter(id=>id!==x)).slice(0,2)])});
@@ -155,6 +157,7 @@
   }
   const ids=Object.keys(items),long=id=>(items[id].glyph||'').length>14;
   shuffle(ids).slice(0,10).forEach(x=>{
+   if(audioOk?.(x)&&Math.random()<.35){const o=shuffle(ids.filter(id=>id!==x&&audioOk(id))).slice(0,2);if(o.length){steps.push({k:'q',type:'listen',id:x,opts:shuffle([x,...o])});return}}
    const it=items[x],same=ids.filter(id=>id!==x&&items[id].group===it.group);
    if((it.parts||[]).length>1&&(long(x)||Math.random()<.6)){steps.push({k:'q',type:'build',id:x,parts:it.parts});return}
    if(same.length&&(long(x)||Math.random()<.5)){steps.push({k:'q',type:'name',id:x,ask:it.ask,opts:shuffle([x,...shuffle(same).slice(0,2)])});return}
@@ -193,14 +196,14 @@
   // Item lessons (vowel marks, syllables, reading marks) bring their own glyphs, names and hints.
   const ITEMS=opts.items?Object.fromEntries([...(opts.knownItems||[]),...opts.items].map(x=>[x.id,x])):null;
   const lessonIds=opts.lessonIds||opts.letterIds||opts.items.map(x=>x.id);
-  const AUDIO=window.DEEN_ARABIC_LETTER_AUDIO,audioOk=id=>!ITEMS&&!!AUDIO?.available?.(id);
+  const AUDIO=window.DEEN_ARABIC_LETTER_AUDIO,clipOf=id=>ITEMS?AUDIO?.clipUrl?.(ITEMS[id]?.glyph)||null:null,audioOk=id=>ITEMS?!!clipOf(id):!!AUDIO?.available?.(id);
   const name=id=>ITEMS?ITEMS[id]?.name||id:C.get(id)?.names?.[lang]||C.get(id)?.names?.en||id,glyph=id=>ITEMS?ITEMS[id]?.glyph||'':C.get(id)?.glyph||'';
   const dotsOf=id=>L.dots(DESC[id]?.[1]||0,DESC[id]?.[2]),dotsShort=id=>L.dotsShort(DESC[id]?.[1]||0,DESC[id]?.[2]);
-  const play=id=>{if(audioOk(id))AUDIO.play(id)};
+  const play=id=>{if(!audioOk(id))return;if(ITEMS){stopUrl();playUrl(clipOf(id))}else AUDIO.play(id)};
   // Ayahs show their number where a whole verse would not fit (intro chips, the finish list).
   const shortGlyph=id=>ITEMS?.[id]?.num?String(ITEMS[id].num):glyph(id).length>12?glyph(id).split(/\s+/)[0]:glyph(id);
   run_glyph=glyph;
-  const steps=Array.isArray(opts.steps)&&opts.steps.length?opts.steps.map(x=>({...x})):opts.review?buildReviewSteps(ITEMS?null:opts.letterIds,ITEMS,audioOk):ITEMS?buildItemSteps(opts.items.map(x=>x.id),(opts.knownItems||[]).map(x=>x.id),opts.tip,ITEMS,opts.mode):buildSteps(opts.letterIds,(opts.known||[]).filter(id=>C.get(id)),L,audioOk);
+  const steps=Array.isArray(opts.steps)&&opts.steps.length?opts.steps.map(x=>({...x})):opts.review?buildReviewSteps(ITEMS?null:opts.letterIds,ITEMS,audioOk):ITEMS?buildItemSteps(opts.items.map(x=>x.id),(opts.knownItems||[]).map(x=>x.id),opts.tip,ITEMS,opts.mode,audioOk):buildSteps(opts.letterIds,(opts.known||[]).filter(id=>C.get(id)),L,audioOk);
   run={glyph:run_glyph,opts,queue:steps.map(s=>({s})),total:steps.length,done:0,first:0,asked:0,combo:0,best:0,missed:new Set(),started:Date.now(),cur:null,sel:null,phase:'',matchBad:false};
   const pet=(()=>{let p='owl';try{p=state.profile.companion||p}catch(_){}return String(p).replace(/[^a-z]/g,'')||'owl'})();
   const img=pose=>'assets/companions/'+pet+'/'+pet+'_'+pose+'.png';
@@ -254,6 +257,7 @@
     if(it.num){c.append(el('span','dac-num',String(it.num)),arText(el('div','dac-ayah'),it.glyph));if(it.read)c.append(el('div','dac-read',it.read));if(it.name)c.append(el('div','dac-meal',it.name));if(it.hint)c.append(el('div','dac-src',it.hint))}
     else{c.append(arText(el('div','dac-big'+sizeClass(it.glyph)),it.glyph),el('div','dac-name',it.name));if(it.hint)c.append(el('div','dac-tip',it.hint))}
     if(it.audio){const b=el('button','dac-hear');b.type='button';b.innerHTML=ICON.speak;b.dataset.label=it.audioLabel||L.listen;if(it.audioPause)b.dataset.pause=it.audioPause;b.append(el('span','',b.dataset.label));b.addEventListener('click',()=>playUrl(it.audio,b));c.append(b);if(it.audioCredit)c.append(el('div','dac-src',it.audioCredit))}
+    else if(clipOf(s.id)){const b=el('button','dac-hear');b.type='button';b.innerHTML=ICON.speak;b.dataset.label=L.listen;b.append(el('span','',L.listen));b.addEventListener('click',()=>playUrl(clipOf(s.id),b));c.append(b);setTimeout(()=>{if(run&&run.cur?.s===s)playUrl(clipOf(s.id),b)},350)}
     if(!it.num&&(it.parts||[]).length>1)c.append(arText(el('div','dac-parts'),it.parts.join('  +  ')));
     if(it.verse&&it.verse!==it.glyph){const v=el('div','dac-verse');const t=arText(el('p',''),'');const hi=it.mark||it.glyph,at=it.verse.indexOf(hi);
      if(at>=0){t.append(it.verse.slice(0,at),el('mark','',hi),it.verse.slice(at+hi.length))}else t.textContent=it.verse;

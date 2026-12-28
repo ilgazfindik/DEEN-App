@@ -60,7 +60,7 @@ const server=http.createServer((_,res)=>{res.setHeader('Content-Type','text/html
    return Object.fromEntries(keys.map(k=>[k,localStorage.getItem(k)]));
   });
   assert.equal(await page.evaluate(()=>DEEN_QURAN_PATHS.status().checkpoint.eligible),true);
-  assert.equal(await page.locator('.deen-path-listening-item').count(),0);
+  assert.equal(await page.locator('.deen-path-listening-item').count(),2);
   await page.locator('[data-qpath-action="checkpointOpen"]').click();
   assert.equal(await page.locator('.deen-path-checkpoint-landing').count(),1);
   await page.locator('[data-qpath-action="checkpointStart"]').click();

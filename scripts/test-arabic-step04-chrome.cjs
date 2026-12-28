@@ -36,8 +36,8 @@ const server=http.createServer((req,res)=>{res.setHeader('Content-Type','text/ht
    ready:DEEN_ARABIC_LISTENING.lessons.map(x=>DEEN_ARABIC_LISTENING.lessonReady(x.id))
   }));
   assert.equal(status.required,6);
-  assert.equal(status.approved,0,'No licensed and approved isolated words were uploaded');
-  assert.deepEqual(status.ready,[false,false]);
+  assert.equal(status.approved,6,'The six listening clips are confirmed');
+  assert.deepEqual(status.ready,[true,true]);
   await page.evaluate(()=>{
    localStorage.setItem('deen_arabic_foundations_v2',JSON.stringify({schema:2,completed:DEEN_ARABIC_LETTERS.lessons.map(x=>x.id)}));
    localStorage.setItem('deen_arabic_harakat_v1',JSON.stringify({schema:1,completed:DEEN_ARABIC_HARAKAT.lessons.map(x=>x.id)}));
@@ -45,8 +45,8 @@ const server=http.createServer((req,res)=>{res.setHeader('Content-Type','text/ht
    localStorage.setItem('deen_arabic_words_v1',JSON.stringify({schema:1,completed:DEEN_ARABIC_WORDS.lessons.map(x=>x.id)}));
    DEEN_QURAN_PATHS.enterArabic();
   });
-  assert.equal(await page.evaluate(()=>DEEN_QURAN_PATHS.selectGroup(16)),false,'Listening 16 is locked until verified clips');
-  assert.equal(await page.evaluate(()=>DEEN_QURAN_PATHS.selectGroup(17)),false,'Listening 17 is locked until verified clips');
+  assert.equal(await page.evaluate(()=>DEEN_QURAN_PATHS.selectGroup(16)),true,'Listening 16 opens after the word lessons');
+  assert.equal(await page.evaluate(()=>DEEN_QURAN_PATHS.selectGroup(17)),false,'Listening 17 waits for 16');
   assert.equal(await page.evaluate(()=>localStorage.getItem('deen_arabic_listening_v1')),null,'No fabricated listening progress');
 
   const unlocked=[13,14,15,18,19];
@@ -114,6 +114,6 @@ const server=http.createServer((req,res)=>{res.setHeader('Content-Type','text/ht
   await page.locator('[data-qpath-action="start"]').click();
   assert.equal(await page.locator('.deen-path-mini-tip').count(),0,'After reload, note stays dismissed');
   assert.deepEqual(errors,[]);
-  console.log('PASS Arabic V2 step04: 7×5 localized notes, 5 accessible lessons, 2 gated listening lessons, 320px RTL, persistence, zero fake audio');
+  console.log('PASS Arabic V2 step04: 7×5 localized notes, 5 accessible lessons, listening lessons in order, 320px RTL, persistence, zero fake audio');
  }finally{await browser.close();server.close()}
 })().catch(e=>{console.error(e);server.close();process.exit(1)});

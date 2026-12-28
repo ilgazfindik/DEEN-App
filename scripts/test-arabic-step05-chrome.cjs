@@ -63,7 +63,7 @@ const server=http.createServer((_,res)=>{res.setHeader('Content-Type','text/html
   await page.locator('[data-qpath-action="group"]').click();
  }
  assert.deepEqual(await page.evaluate(()=>JSON.parse(localStorage.getItem('deen_arabic_lesson_tips_seen_v1'))),ids);
- assert.equal(await page.evaluate(()=>DEEN_ARABIC_LISTENING.approvedCount()),0,'Do not bypass pending audio');
+ assert.equal(await page.evaluate(()=>DEEN_ARABIC_LISTENING.approvedCount()),6,'All six clips are confirmed');
  await page.setViewportSize({width:320,height:720});
  await page.evaluate(()=>{document.documentElement.lang='ar';DEEN_QURAN_PATHS.enterArabic();DEEN_QURAN_PATHS.selectGroup(26)});
  await page.locator('[data-qpath-action="start"]').click();
