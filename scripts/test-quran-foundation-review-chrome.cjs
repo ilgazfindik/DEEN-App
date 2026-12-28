@@ -123,7 +123,7 @@ const server=http.createServer((_,res)=>{res.setHeader('Content-Type','text/html
   assert.equal(await page.locator('.deen-path-completion').count(),1);
   assert.equal(await page.evaluate(()=>DEEN_QURAN_PATHS.status().foundation.eligible),0);
   assert.equal(await page.evaluate(()=>localStorage.getItem('deen_arabic_listening_v1')),null);
-  assert.equal(await page.evaluate(()=>DEEN_QURAN_PATHS.status().listeningApprovedClips),0);
+  assert.equal(await page.evaluate(()=>DEEN_QURAN_PATHS.status().listeningApprovedClips),6);
   const prev=await page.evaluate(()=>({letters:JSON.parse(localStorage.getItem('deen_arabic_foundations_v2')).completed.length,
    vowels:JSON.parse(localStorage.getItem('deen_arabic_harakat_v1')).completed.length,
    reading:JSON.parse(localStorage.getItem('deen_arabic_reading_v1')).completed.length,
