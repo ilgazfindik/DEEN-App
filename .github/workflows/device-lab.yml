@@ -22,7 +22,10 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        mac: [xcode-27, macos-15-intel]
+        include:
+          - { mac: xcode-27, devices: iPhone Duo }
+          - { mac: macos-15-intel, devices: iPad Pro 13-inch (M4) }
+          - { mac: macos-15-intel, devices: iPhone 17 }
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-node@v5
@@ -45,7 +48,7 @@ jobs:
       - name: iPhone Duo, iPhone, iPad
         run: |
           APP=dd/Build/Products/Debug-iphonesimulator/App.app
-          if [ "${{ matrix.mac }}" = xcode-27 ]; then bash scripts/device-lab/ios.sh "$APP" "iPhone Duo"; else bash scripts/device-lab/ios.sh "$APP" "iPad Pro 13-inch (M4)" "iPhone 17"; fi
+          bash scripts/device-lab/ios.sh "$APP" "${{ matrix.devices }}"
   android:
     runs-on: ubuntu-latest
     timeout-minutes: 45
