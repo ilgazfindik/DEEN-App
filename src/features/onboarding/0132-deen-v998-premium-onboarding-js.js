@@ -307,9 +307,11 @@
   // The line types itself out, then the button appears.
   let k=0;const chars=[...say];const start=motionOff()?0:900;
   const type=()=>{if(!o.isConnected)return;if(motionOff()){p.textContent=say;go.classList.add('show');return}
-   p.textContent=chars.slice(0,++k).join('');if(k%3===0)try{typeof sound==='function'&&sound('guideType')}catch(e){}if(k<chars.length)setTimeout(type,28);else go.classList.add('show')};
+   p.textContent=chars.slice(0,++k).join('');if(k%3===0&&!spoken)try{typeof sound==='function'&&sound('guideType')}catch(e){}if(k<chars.length)setTimeout(type,28);else go.classList.add('show')};
+  // The companion says it aloud too (without the player's name).
+  let spoken=false;try{spoken=!!window.DEEN_VOICE?.say(window.DEEN_VOICE.pet(id),['@meet:'+id,T('meetGoal_'+(state.learningReason||'faith'))])}catch(e){}
   setTimeout(type,start);
-  const done=()=>{if(!o.isConnected)return;o.classList.add('out');setTimeout(()=>{o.remove();render(4)},motionOff()?0:320)};
+  const done=()=>{if(!o.isConnected)return;try{window.DEEN_VOICE?.stop()}catch(e){}o.classList.add('out');setTimeout(()=>{o.remove();render(4)},motionOff()?0:320)};
   go.onclick=e=>{e.stopPropagation();try{typeof sound==='function'&&sound('guideMove')}catch(_){}done()};
   o.addEventListener('click',()=>{if(k<chars.length){k=chars.length;p.textContent=say;go.classList.add('show')}});
   return o;

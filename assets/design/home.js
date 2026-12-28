@@ -591,6 +591,7 @@ window.DEEN_NATIVE_PLUGIN=window.DEEN_NATIVE_PLUGIN||function(name){
   return {left:l,top:tp,width:r-l,height:b-tp};
  }
  function close(finished){
+  window.DEEN_VOICE?.stop();
   if(root){root.classList.add('out');const r=root;setTimeout(()=>r.remove(),260);root=null}
   removeEventListener('resize',place);document.removeEventListener('scroll',place,true);
   markDone();
@@ -610,12 +611,13 @@ window.DEEN_NATIVE_PLUGIN=window.DEEN_NATIVE_PLUGIN||function(name){
  }
  const sfx=k=>{try{window.DEENSound?.play?.(k)}catch(_){}};
  let typing=0;
+ const voiceOf=()=>{try{return window.DEEN_VOICE?.mine()||''}catch(_){return ''}};
  // The companion "says" the line: letters appear quickly with soft blips.
  function typeText(p,txt){
   clearInterval(typing);const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
   if(reduce){p.textContent=txt;return}
   const ch=[...txt];let k=0;p.textContent='';p.setAttribute('aria-label',txt);
-  setTimeout(()=>{typing=setInterval(()=>{if(!p.isConnected)return clearInterval(typing);k=Math.min(ch.length,k+2);p.textContent=ch.slice(0,k).join('');if(k%4===0)sfx('guideType');if(k>=ch.length)clearInterval(typing)},26)},260);
+  setTimeout(()=>{typing=setInterval(()=>{if(!p.isConnected)return clearInterval(typing);k=Math.min(ch.length,k+2);p.textContent=ch.slice(0,k).join('');if(k%4===0&&!root?.classList.contains('speaks'))sfx('guideType');if(k>=ch.length)clearInterval(typing)},26)},260);
  }
  function show(i){
   idx=i;const st=steps.list[i];if(!st)return close(true);
@@ -624,6 +626,7 @@ window.DEEN_NATIVE_PLUGIN=window.DEEN_NATIVE_PLUGIN||function(name){
   if(st.sel&&!st.rect&&!rectOf(st))return show(i+1);
   const card=root.querySelector('.dtour-card');card.classList.remove('in');
   typeText(root.querySelector('.dtour-text'),st.text);
+  const heard=window.DEEN_VOICE?.say(voiceOf(),i===0?'@tour:'+steps.pet:st.text);root.classList.toggle('speaks',!!heard);
   sfx(i===0?'guideIn':st.tap?'guideTap':'guideMove');
   root.querySelector('.dtour-next').hidden=!!st.tap;
   root.querySelector('.dtour-hint').hidden=!st.tap;
@@ -657,7 +660,7 @@ window.DEEN_NATIVE_PLUGIN=window.DEEN_NATIVE_PLUGIN||function(name){
    if(!tip){tip=document.createElement('div');tip.className='dtour-tip';tip.dir=lang()==='ar'?'rtl':'ltr';tip.innerHTML=`<img alt=""><p></p>`;document.body.appendChild(tip);requestAnimationFrame(()=>tip.classList.add('in'))}
    const img=tip.querySelector('img'),src=`assets/companions/${pet}/${pet}_${mood==='happy'?'celebrate':mood==='oops'?'try_again':'avatar'}.png`;
    if(img.getAttribute('src')!==src){img.onerror=()=>{img.onerror=null;img.src=`assets/companions/${pet}/${pet}_avatar.png`};img.src=src}
-   const p=tip.querySelector('p');if(p.textContent!==txt){p.textContent=txt;tip.classList.remove('pop');void tip.offsetWidth;tip.classList.add('pop')}
+   const p=tip.querySelector('p');if(p.textContent!==txt){p.textContent=txt;window.DEEN_VOICE?.say(voiceOf(),txt);tip.classList.remove('pop');void tip.offsetWidth;tip.classList.add('pop')}
   };
   const bye=()=>{if(!tip)return;const x=tip;tip=null;x.classList.remove('in');setTimeout(()=>x.remove(),260)};
   const tm=setInterval(()=>{
