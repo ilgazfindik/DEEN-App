@@ -104,14 +104,13 @@
  for(const l in MORE){const a=T[l],m=MORE[l];Object.assign(a,{umut:m.umut,sea:m.sea,dir:m.dir,w:m.w,mem:m.mem});Object.assign(a.g,m.g);for(const[c,i,x]of m.ins)a.c[c].s.splice(i,0,x);a.c.push(...m.c)}
  // ---- Small pictures ----
  const PIC={bottle:'<path d="M-4-19h8v7q7 3 7 10v9q0 4-4 4H-7q-4 0-4-4v-9q0-7 7-10z" fill="#8fd0c4" stroke="#3f8f86" stroke-width="1.500"/><path d="M-4-22h8v4h-8z" fill="#b5802a"/><path d="M-6 1l11-4 2 7-11 4z" fill="#fff4d2" stroke="#b78a3e"/>',page:'<path d="M-11-13l15-3 9 4-2 22-20 5 3-9-6-5 4-6z" fill="#fff4d2" stroke="#b78a3e" stroke-width="1.500"/><path d="M-3-8l10-2M-4-3l12-2M-1 3l8-2" stroke="#9a7333" stroke-width="1.500"/>',sack:'<path d="M-6-11q-8 8-7 17 1 6 13 6t13-6q1-9-7-17z" fill="#d9b06c" stroke="#94682f" stroke-width="1.500"/><path d="M-7-12q7 4 14 0l3-6q-10 4-20 0z" fill="#ecca8c" stroke="#94682f" stroke-width="1.500"/><path d="M0-4v11M0 0l-4-3M0 0l4-3M0 4l-4-3M0 4l4-3" stroke="#8a5a1e" stroke-width="1.500"/>',mirror:'<circle cy="-4" r="11" fill="#d9a33c"/><circle cy="-4" r="8" fill="#bfe6fb"/><path d="M-5-3q0-6 6-6" stroke="#fff" stroke-width="2" fill="none"/><path d="M-2.500 6h5v9h-5z" fill="#b5802a"/>'};
- const KERVAN='<svg viewBox="-22 -46 44 50" aria-hidden="true"><path d="M-19 4q-2-20 8-24h22q10 4 8 24z" fill="#a8562c"/><path d="M-9-20q9 8 18 0v24h-18z" fill="#f2dcae"/><ellipse cy="-28" rx="10" ry="11" fill="#c98f63"/><path d="M-9-24q2 12 9 12t9-12q-5 5-9 4-4 1-9-4z" fill="#4a3324"/><path d="M-12-31q0-14 12-14t12 14q-12-6-24 0z" fill="#e9c46a"/><path d="M-12-32q12-6 24 0" stroke="#a8562c" stroke-width="2.500" fill="none"/><circle cx="-3.700" cy="-28" r="1.300" fill="#2a1c12"/><circle cx="3.700" cy="-28" r="1.300" fill="#2a1c12"/></svg>';
 
  // ---- Attached to the city: C holds its tools ----
  function attach(C){let found=false;
   const L=()=>T[C.lang()],S=()=>{const m=C.meta();if(!m.story||typeof m.story!=='object')m.story={c:-1,s:0,got:[],stars:[]};const s=m.story;if(!Array.isArray(s.got))s.got=[];if(!Array.isArray(s.stars))s.stars=[];return s};
   const chap=()=>PLAN[S().c],step=()=>chap()?.steps[S().s],tx=()=>L().c[S().c]?.s[S().s]||[],name=()=>String(C.app()?.profile?.name||'').trim().split(/\s+/)[0]||'';
   const built=i=>S().c>i||(S().c===i&&S().s>PLAN[i].steps.findIndex(x=>x.k==='stack')),site=i=>S().c===i&&!built(i)&&S().s>=2;
-  const person=w=>w==='kervan'?L().kervan:w==='umut'?L().umut:C.names()[w]?.[0]||'',face=w=>w==='kervan'?KERVAN:w==='umut'?KERVAN.replace('#a8562c','#24406e').replaceAll('#e9c46a','#f4f0e2').replace('#4a3324','#9a9a9a'):C.face(w);
+  const person=w=>w==='kervan'?L().kervan:w==='umut'?L().umut:C.names()[w]?.[0]||'',face=w=>w==='kervan'||w==='umut'?C.portrait(w):C.face(w);
   let pend=null,room=null;
   const left=()=>{const s=S(),p=step();return p?.k==='lesson'?Math.max(0,p.n-Math.max(0,C.lessons()-(s.base||0))):0};
   function advance(){const s=S(),c=chap();C.clear();C.el()?.classList.remove('walking');s.s++;s.got=[];pend=null;if(c.steps[s.s]?.k==='lesson')s.base=C.lessons();if(s.s>=c.steps.length){page(s.c);return}C.save();C.layout();C.panel();show(1)}

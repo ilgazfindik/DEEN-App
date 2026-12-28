@@ -110,3 +110,14 @@ dialog.bd-up::backdrop{background:#0b1430}
 .v5-reduce :is(.bd-glow,.bd-star),.v5-reduce .bd-rays::before{animation:none}.v5-reduce .bd-star{opacity:.8}.v5-reduce .bd-up :is(.bd-art,.bd-why,.bd-sp,.bd-set,.bd-go){animation:none!important;opacity:1;transform:none}.v5-reduce .bd-up .bd-rib{animation:none!important;opacity:1;transform:translateX(-50%)}
 
 .bd-why.bd-fire i{background:none;font-size:20px}
+
+/* Level path (9931): what a level opens is shown big. */
+.lv-road{gap:12px}.lv-road li{gap:12px;padding:12px 12px 12px 10px;border-radius:20px;border-width:2px}
+.lv-road li:not(.done){background:linear-gradient(180deg,rgba(80,120,230,.28),rgba(20,40,110,.35))}
+.lv-road li.next{background:radial-gradient(90% 120% at 60% 0,rgba(143,240,138,.26),transparent 70%),linear-gradient(180deg,#26509e,#16307a)}
+.lv-road li:not(.done) .lv-node{width:42px;height:42px;font-size:19px}
+.lv-road li:not(.done) .lv-rw{gap:10px}
+.lv-road li:not(.done) .lv-chip{flex-direction:column;justify-content:flex-end;gap:6px;min-width:92px;max-width:130px;padding:8px 8px 9px;border-radius:18px;background:rgba(5,16,52,.5);border:1.5px solid rgba(255,215,106,.35);font-size:14px;line-height:1.15;text-align:center}
+.lv-road li:not(.done) .lv-chip img{width:76px;height:70px;filter:drop-shadow(0 5px 6px rgba(3,8,30,.5))}.lv-road li:not(.done) .lv-chip svg{width:54px;height:58px;margin-block:6px;filter:drop-shadow(0 4px 5px rgba(3,8,30,.5))}
+.lv-road li:not(.done) .lv-frame{width:42px;height:42px;margin:14px}
+.lv-road li:not(.done):not(.now) .lv-st{display:none}.lv-st{font-size:13px}.lv-ways{font-size:15px}.lv-note{font-size:14px}

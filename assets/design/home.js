@@ -71,7 +71,7 @@
   chevrons:'<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 6 6 6-6 6"/><path d="m12 6 6 6-6 6"/></svg>',
   swoosh:'<svg class="ds-swoosh" viewBox="0 0 200 12" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M3 9.5C55 3.5 120 2 197 5.5" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round"/><path d="M40 10.5C90 7 140 6.5 182 8" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" opacity=".55"/></svg>'
  };
- const ART='assets/design/mosque-arch.webp';
+ const ART='assets/design/mosque-arch.webp?v=2';
  // The accent is the closing phrase: the last two words of longer titles, otherwise the last one.
  function splitAccent(text){
   const words=text.trim().split(/\s+/),n=words.length>=4?2:1;

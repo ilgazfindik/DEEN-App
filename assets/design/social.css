@@ -150,3 +150,25 @@ body:has(#lesson.active,dialog[open],.cty,.kl,.tes,.ib-page,.ib-stop,.soc-ov.on,
 
 #dayCard .dc-cal .now{height:50px;margin-top:-6px;align-content:center;gap:1px}#dayCard .dc-cal .now u{text-decoration:none;font-size:11px;line-height:1;font-weight:900;color:#ffe08a}
 #dayCard .dc-cal .now{height:48px;margin-top:-5px;overflow:visible}#dayCard .dc-cal .now b,#dayCard .dc-cal .now em,#dayCard .dc-cal .now span{display:none}
+
+/* The season is a road of prizes (social.js openSeason). */
+.soc-sh:has(.soc-sky){position:relative;display:flex;align-items:flex-end;min-height:148px;margin:-6px -4px 12px;padding:14px 16px;border-radius:22px;overflow:hidden;border:2px solid rgba(255,217,120,.6);background:#0b1240}
+.soc-sky{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 38%}.soc-sh:has(.soc-sky)::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(9,14,52,.88),rgba(9,14,52,.1) 72%),linear-gradient(0deg,rgba(9,14,52,.7),transparent 60%)}
+[dir=rtl] .soc-sh:has(.soc-sky)::after{background:linear-gradient(270deg,rgba(9,14,52,.88),rgba(9,14,52,.1) 72%),linear-gradient(0deg,rgba(9,14,52,.7),transparent 60%)}
+.soc-sh:has(.soc-sky)>div{position:relative;z-index:1}.soc-sh:has(.soc-sky) h2{font-size:26px;font-weight:900;color:#ffe9b0;text-shadow:0 2px 6px rgba(0,0,0,.6)}.soc-sh:has(.soc-sky) p{margin:4px 0 0;color:#e8edff;font-size:15px;font-weight:700}
+.soc-steps:has(.soc-road){position:relative;display:block;margin-top:14px}
+.soc-road{position:absolute;inset:0;width:100%;height:100%;overflow:visible}.soc-road path{fill:none;stroke:rgba(150,170,255,.24);stroke-width:14;stroke-linecap:round;vector-effect:non-scaling-stroke}.soc-road path.on{stroke:#f2b63f;filter:drop-shadow(0 0 7px rgba(255,205,100,.6))}
+.soc-steps .soc-step{position:absolute;inset-inline:0;height:104px;display:block;padding:0;border:0!important;background:none!important;opacity:1}
+.soc-disc{position:absolute;left:var(--x);top:50%;width:70px;height:70px;translate:-50% -50%;display:grid;place-items:center;border-radius:50%;border:3px solid #6f7fc4;background:radial-gradient(circle at 50% 30%,#3a4a9a,#1b2560);box-shadow:0 5px 0 #0c1338,0 8px 16px rgba(3,8,30,.4)}
+.soc-art{display:grid;grid-auto-flow:column;place-items:center;filter:grayscale(.55) brightness(.8)}.soc-art svg{width:38px;height:38px}
+.big .soc-disc{width:88px;height:88px;border-color:#c9a24a;background:radial-gradient(circle at 50% 30%,#6a4bc0,#2a1d6e)}.big .soc-art{filter:none}.big .soc-art>svg{width:52px;height:52px}
+.soc-art .gem3{display:block;height:44px;margin-inline:-9px}.soc-art .gem3 svg{width:34px;height:34px;margin-top:9px}.soc-art .gem3:nth-child(2){z-index:1}.soc-art .gem3:nth-child(2) svg{width:44px;height:44px;margin-top:-2px}
+.last .soc-disc{width:104px;height:104px;border-color:#ffd76a}.last .soc-art img{width:88px;height:88px;object-fit:contain}
+.can .soc-disc{border-color:#ffd76a;background:radial-gradient(circle at 50% 30%,#5b7be0,#263a94)}.can .soc-art{filter:none}.got .soc-disc{border-color:#7fe07a;background:radial-gradient(circle at 50% 30%,#4fae78,#1f5f45)}
+.ready .soc-disc{animation:socReady 1.5s ease-in-out infinite}@keyframes socReady{50%{box-shadow:0 5px 0 #0c1338,0 0 26px rgba(255,217,120,.95);scale:1.05}}
+.next .soc-disc{border-color:#fff;box-shadow:0 5px 0 #0c1338,0 0 0 5px rgba(255,255,255,.18)}
+.soc-steps .soc-sn{position:absolute;left:50%;top:-10px;translate:-50% 0;min-width:28px;width:auto;height:24px;padding:0 7px;border-radius:12px;display:grid;place-items:center;background:#0c1338;border:2px solid #8f9fe0;color:#fff;font-size:13px;font-weight:900;line-height:1}.can .soc-sn,.big .soc-sn{background:linear-gradient(180deg,#ffe08a,#f0b43c)!important;border-color:#fff3cf!important;color:#3a2300!important}
+.soc-gift{position:absolute;top:50%;translate:0 -50%;display:flex;flex-direction:column;align-items:flex-start;gap:6px;width:calc(100% - var(--x) - 66px)}.l .soc-gift{left:calc(var(--x) + 60px)}.r .soc-gift{right:calc(100% - var(--x) + 60px);width:calc(var(--x) - 66px);align-items:flex-end;text-align:end}[dir=rtl] .l .soc-gift{align-items:flex-end;text-align:end}[dir=rtl] .r .soc-gift{align-items:flex-start;text-align:start}
+.soc-gift .soc-sr{font-size:16px;line-height:1.2;font-weight:900;color:#eef2ff}.big .soc-gift .soc-sr{color:#ffe08a}.soc-gift .soc-lock svg{width:20px;height:20px;opacity:.6}.soc-gift .soc-sg{font-size:14px;font-weight:800;color:#8ef0a8}
+@media(prefers-reduced-motion:reduce){.ready .soc-disc{animation:none}}.v5-reduce .ready .soc-disc{animation:none}
+.soc-gift .soc-mini{min-width:86px;min-height:40px;padding:6px 18px;border-radius:14px;font-size:16px;font-weight:900}
