@@ -4,7 +4,7 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict'),http
 const root=path.resolve(__dirname,'..'),mime={'.html':'text/html','.js':'text/javascript','.css':'text/css','.json':'application/json','.mp3':'audio/mpeg','.png':'image/png','.webp':'image/webp','.svg':'image/svg+xml','.woff2':'font/woff2'};
 const server=http.createServer((q,r)=>{let p=path.join(root,decodeURIComponent(q.url.split('?')[0]));if(p.endsWith('/'))p+='index.html';fs.readFile(p,(e,b)=>{if(e){r.writeHead(404);return r.end()}r.writeHead(200,{'Content-Type':mime[path.extname(p)]||'application/octet-stream'});r.end(b)})});
 (async()=>{
- await new Promise(r=>server.listen(0,'127.0.0.1',r));const b=await chromium.launch();
+ await new Promise(r=>server.listen(0,'127.0.0.1',r));const b=await chromium.launch({channel:'chrome',headless:true,args:['--no-sandbox','--disable-dev-shm-usage']});
  try{
   const p=await b.newPage({viewport:{width:390,height:844},serviceWorkers:'block'}),errors=[];await p.route(u=>!String(u).startsWith('http://127.0.0.1'),r=>r.abort());p.on('pageerror',e=>errors.push(e.message));
   await p.addInitScript(()=>{if(!localStorage.getItem('deen_v4_1_state')){localStorage.setItem('deen_app_language_v1','tr');localStorage.setItem('deen_v4_1_state',JSON.stringify({onboarded:true,learningProfile:'adult',placementAsked:true,energy:30,xp:400,streak:3,profile:{name:'QA',companion:'cat'},settings:{onboardingLanguageConfirmed:true}}))}});
