@@ -18,6 +18,9 @@ class MainViewController: CAPBridgeViewController {
     /// the page loads).
     override open func webViewConfiguration(for instanceConfiguration: InstanceConfiguration) -> WKWebViewConfiguration {
         let configuration = super.webViewConfiguration(for: instanceConfiguration)
+        // An iPad lays pages out like a desktop browser and ignores their viewport scale. As a phone or tablet page it follows
+        // it, and a 13-inch iPad can show everything a fifth larger (index.html, "deen-narrow").
+        configuration.defaultWebpagePreferences.preferredContentMode = .mobile
         if MainViewController.isTestBuild {
             configuration.userContentController.addUserScript(WKUserScript(
                 source: "window.__ILNURA_TESTFLIGHT__=true;",

@@ -2,7 +2,9 @@
 
 App Store Connect › Ilnura › sürüm sayfası › her dil için ilgili kutulara yapıştır.
 İlk sürüm ücretsiz ve satışsız: metinlerde Premium geçmez. Satış açılınca eklenecek bölüm: `docs/app-store-premium-metni.md`.
-Ekran görüntüleri: `docs/magaza/<dil>/1-8.jpg` (1320×2868, 6,9 inç; yeniden üretmek: `node scripts/make-store-shots.cjs`).
+Ekran görüntüleri (yeniden üretmek: `node scripts/make-store-shots.cjs <dil> phone|ipad`):
+- iPhone 6,9 inç: `docs/magaza/<dil>/1-10.jpg` (1320×2868)
+- iPad 13 inç: `docs/magaza/<dil>/ipad/1-10.jpg` (2064×2752)
 
 Sınırlar: Alt başlık 30, Tanıtım metni 170, Anahtar kelimeler 100 karakter (virgülle, boşluksuz), Açıklama 4000.
 
@@ -12,7 +14,7 @@ Sınırlar: Alt başlık 30, Tanıtım metni 170, Anahtar kelimeler 100 karakter
 
 **Alt başlık:** İslam'ı adım adım öğren
 
-**Tanıtım metni:** 30 ünite, binlerce soru ve Kur'an'a giriş. Günde birkaç dakikayla İslam'ın temellerini oyun gibi öğren. Tüm dinî dersler herkese ücretsiz.
+**Tanıtım metni:** 30 ünite, binlerce soru ve Kur'an'a giriş. Günde birkaç dakikada İslam'ın temellerini oyun gibi öğren, kendi şehrini kur. Tüm dinî dersler herkese ücretsiz.
 
 **Anahtar kelimeler:** islam,kuran,namaz,abdest,ilmihal,dua,elifba,peygamber,oruç,zekat,hac,din,esma,sure
 
@@ -26,15 +28,29 @@ Ilnura ile İslam'ın temellerini kısa, eğlenceli derslerle adım adım öğre
 • Her cevaptan sonra kısa bir açıklama
 
 KUR'AN'A İLK ADIM
-• Arap harfleri ve okunuşları, kısa sureler ve anlamları
-• Arapça metin, dinleme ve ezber; bazı surelerde Türkçe meal
+• 28 Arap harfi, heceler ve kelimeler: hepsini dinleyerek öğren
+• 28 kısa sure: Arapça metin, okunuş, dinleme ve ezber; bazı surelerde Türkçe meal
+
+İBADET YANINDA
+• Abdest ve namaz: kadın ve erkek için ayrı, fotoğraflı adım adım rehber
+• Bulunduğun şehrin namaz vakitleri
+• Tesbih: zikirlerini dokunarak say, onlarca görünümden seç
+
+ÖĞRENDİKÇE BÜYÜYEN ŞEHİR
+• Derslerden kazandıklarınla cami, çarşı, medrese ve liman kur
+• Kayıp Vakıf Defteri'nin peşine düş: şehrin insanları seninle sesli konuşur
+• Bulmacalar, küçük işletmeler ve komşulara yardım
 
 ÖĞRENMEYİ ALIŞKANLIK HÂLİNE GETİR
 • Günlük hedef ve seri: her gün biraz öğren
 • Akıllı tekrar: unuttuğun konular doğru zamanda yeniden karşına çıkar
-• Tesbih: zikirlerini dokunarak say, onlarca görünümden seç
 • Yol arkadaşın: aslan, kedi, kurt, baykuş, kaplumbağa veya kartal seninle birlikte ilerler; her ünitenin sonunda ona özel bir kutlama seni bekler
+• Lig: arkadaşça, haftalık bir yarış
 • Nazik hatırlatmalar (istersen)
+
+AİLELER İÇİN
+• Çocuk profilinde (8-12 yaş) hesap açma, lig ve halka kapalıdır
+• Reklam yok
 
 5 DİL
 Türkçe, İngilizce, Almanca, Fransızca ve Arapça.
@@ -52,7 +68,7 @@ Gizlilik Politikası: https://ilgazfindik.github.io/DEEN-App/legal/privacy.html
 
 **Subtitle:** Learn Islam step by step
 
-**Promotional text:** 30 units, thousands of questions and a first step into the Quran. Learn the basics of Islam in a few playful minutes a day. All religious lessons are free.
+**Promotional text:** 30 units, thousands of questions and a first step into the Quran. Learn the basics of Islam in a few minutes a day and build your own city. All lessons are free.
 
 **Keywords:** islam,quran,muslim,prayer,salah,wudu,dua,arabic,prophet,ramadan,zakat,hajj,deen
 
@@ -66,15 +82,29 @@ FROM FAITH TO WORSHIP, FROM THE QURAN TO GOOD CHARACTER
 • A short explanation after every answer
 
 A FIRST STEP INTO THE QURAN
-• Arabic letters and their sounds, short surahs and their meanings
-• Arabic text with an English translation
+• The 28 Arabic letters, syllables and words: hear every one of them
+• 28 short surahs: Arabic text with an English translation, listening and memorising
+
+YOUR WORSHIP, AT HAND
+• Wudu and prayer: step-by-step photo guides, for women and for men
+• Prayer times for your city
+• Prayer beads: count your dhikr with a tap, with dozens of looks to choose from
+
+A CITY THAT GROWS AS YOU LEARN
+• Build a mosque, a bazaar, a school and a harbour with what you earn in lessons
+• Follow the story of the Lost Ledger: the people of the city talk to you aloud
+• Puzzles, small shops and neighbours who need a hand
 
 MAKE LEARNING A HABIT
 • Daily goal and streak: learn a little every day
 • Smart review: what you forget comes back at the right time
-• Prayer beads: count your dhikr with a tap, with dozens of looks to choose from
 • Your companion: a lion, cat, wolf, owl, turtle or eagle walks the path with you, with a celebration of its own at the end of every unit
+• League: a friendly weekly race
 • Gentle reminders (if you want them)
+
+FOR FAMILIES
+• In the child profile (ages 8-12), accounts, the league and circles are switched off
+• No ads
 
 5 LANGUAGES
 English, Turkish, German, French and Arabic.
@@ -92,7 +122,7 @@ Privacy Policy: https://ilgazfindik.github.io/DEEN-App/legal/privacy.html
 
 **Untertitel:** Den Islam Schritt für Schritt
 
-**Werbetext:** 30 Einheiten, Tausende Fragen und ein erster Schritt zum Koran. Lerne die Grundlagen des Islam spielerisch in wenigen Minuten am Tag. Alle Lektionen sind gratis.
+**Werbetext:** 30 Einheiten, Tausende Fragen und ein erster Schritt zum Koran. Lerne täglich ein paar Minuten und baue deine eigene Stadt. Alle Lektionen sind gratis.
 
 **Schlüsselwörter:** islam,koran,muslim,gebet,wudu,dua,arabisch,prophet,ramadan,zakat,hadsch,glaube
 
@@ -106,15 +136,29 @@ VOM GLAUBEN ZUM GEBET, VOM KORAN ZUM GUTEN CHARAKTER
 • Nach jeder Antwort eine kurze Erklärung
 
 EIN ERSTER SCHRITT ZUM KORAN
-• Arabische Buchstaben und ihre Laute, kurze Suren und ihre Bedeutung
-• Arabischer Text mit englischer Übersetzung
+• Die 28 arabischen Buchstaben, Silben und Wörter: alle zum Anhören
+• 28 kurze Suren: arabischer Text mit englischer Übersetzung, Anhören und Auswendiglernen
+
+DEINE GEBETE IM BLICK
+• Wudu und Gebet: Schritt für Schritt mit Fotos, für Frauen und für Männer
+• Gebetszeiten für deine Stadt
+• Gebetskette: zähle deinen Dhikr mit einem Tippen, mit Dutzenden Designs
+
+EINE STADT, DIE MIT DIR WÄCHST
+• Baue mit dem, was du in Lektionen verdienst, Moschee, Basar, Schule und Hafen
+• Folge der Geschichte vom verlorenen Stiftungsbuch: Die Leute der Stadt sprechen laut mit dir
+• Rätsel, kleine Läden und Nachbarn, die Hilfe brauchen
 
 LERNEN ALS GEWOHNHEIT
 • Tagesziel und Serie: jeden Tag ein wenig lernen
 • Kluge Wiederholung: Vergessenes kommt zur richtigen Zeit zurück
-• Gebetskette: zähle deinen Dhikr mit einem Tippen, mit Dutzenden Designs
 • Dein Begleiter: Löwe, Katze, Wolf, Eule, Schildkröte oder Adler geht den Weg mit dir, mit einer eigenen Feier am Ende jeder Einheit
+• Liga: ein freundliches Rennen jede Woche
 • Sanfte Erinnerungen (wenn du möchtest)
+
+FÜR FAMILIEN
+• Im Kinderprofil (8-12 Jahre) sind Konto, Liga und Kreise ausgeschaltet
+• Keine Werbung
 
 5 SPRACHEN
 Deutsch, Türkisch, Englisch, Französisch und Arabisch.
@@ -132,7 +176,7 @@ Datenschutzerklärung: https://ilgazfindik.github.io/DEEN-App/legal/privacy.html
 
 **Sous-titre :** L’islam, pas à pas
 
-**Texte promotionnel :** 30 unités, des milliers de questions et un premier pas vers le Coran. Apprends les bases de l’islam en quelques minutes par jour. Toutes les leçons sont gratuites.
+**Texte promotionnel :** 30 unités, des milliers de questions et un premier pas vers le Coran. Apprends en quelques minutes par jour et bâtis ta ville. Leçons gratuites.
 
 **Mots-clés :** islam,coran,musulman,prière,ablutions,dua,arabe,prophète,ramadan,zakat,hajj,foi
 
@@ -146,15 +190,29 @@ DE LA FOI À LA PRIÈRE, DU CORAN AU BON CARACTÈRE
 • Une courte explication après chaque réponse
 
 UN PREMIER PAS VERS LE CORAN
-• Les lettres arabes et leurs sons, des sourates courtes et leur sens
-• Texte arabe avec traduction anglaise
+• Les 28 lettres arabes, des syllabes et des mots : tout s’écoute
+• 28 sourates courtes : texte arabe avec traduction anglaise, écoute et mémorisation
+
+TA PRATIQUE À PORTÉE DE MAIN
+• Ablutions et prière : des guides photo pas à pas, pour les femmes et pour les hommes
+• Les heures de prière de ta ville
+• Chapelet : compte ton dhikr d’une touche, avec des dizaines de styles
+
+UNE VILLE QUI GRANDIT AVEC TOI
+• Avec ce que tu gagnes en leçon, bâtis une mosquée, un bazar, une école et un port
+• Suis l’histoire du Registre perdu : les habitants te parlent à voix haute
+• Des énigmes, de petites boutiques et des voisins à aider
 
 FAIS DE L’APPRENTISSAGE UNE HABITUDE
 • Objectif du jour et série : apprends un peu chaque jour
 • Révision intelligente : ce que tu oublies revient au bon moment
-• Chapelet : compte ton dhikr d’une touche, avec des dizaines de styles
 • Ton compagnon : lion, chat, loup, hibou, tortue ou aigle t’accompagne, avec une célébration qui lui est propre à la fin de chaque unité
+• Ligue : une course amicale chaque semaine
 • Des rappels discrets (si tu le souhaites)
+
+POUR LES FAMILLES
+• Dans le profil enfant (8-12 ans), le compte, la ligue et les cercles sont désactivés
+• Aucune publicité
 
 5 LANGUES
 Français, turc, anglais, allemand et arabe.
@@ -172,7 +230,7 @@ Politique de confidentialité : https://ilgazfindik.github.io/DEEN-App/legal/pri
 
 **العنوان الفرعي:** تعلّم الإسلام خطوة بخطوة
 
-**النص الترويجي:** ٣٠ وحدة وآلاف الأسئلة وخطوة أولى نحو القرآن. تعلّم أساسيات الإسلام في دقائق ممتعة كل يوم. جميع الدروس الدينية مجانية.
+**النص الترويجي:** ٣٠ وحدة وآلاف الأسئلة وخطوة أولى نحو القرآن. تعلّم أساسيات الإسلام في دقائق كل يوم وابنِ مدينتك. جميع الدروس الدينية مجانية.
 
 **الكلمات المفتاحية:** إسلام,قرآن,صلاة,وضوء,دعاء,عربي,نبي,رمضان,زكاة,حج,أذكار,أسماء الله
 
@@ -186,15 +244,29 @@ Politique de confidentialité : https://ilgazfindik.github.io/DEEN-App/legal/pri
 • شرح قصير بعد كل إجابة
 
 خطوة أولى نحو القرآن
-• الحروف العربية ونطقها، وقصار السور ومعانيها
-• النص العربي مع التفسير الميسّر
+• الحروف العربية الثمانية والعشرون ومقاطع وكلمات: اسمعها كلها
+• ٢٨ سورة قصيرة: النص العربي مع التفسير الميسّر، والاستماع والحفظ
+
+عبادتك بين يديك
+• الوضوء والصلاة: دليل مصوّر خطوة بخطوة للنساء وللرجال
+• أوقات الصلاة في مدينتك
+• المسبحة: عُدّ أذكارك بنقرة واختر من بين عشرات الأشكال
+
+مدينة تكبر كلما تعلّمت
+• ابنِ بما تكسبه من الدروس مسجدًا وسوقًا ومدرسة وميناء
+• تتبّع حكاية دفتر الوقف المفقود: أهل المدينة يحدّثونك بأصواتهم
+• ألغاز ومتاجر صغيرة وجيران يحتاجون إلى مساعدتك
 
 اجعل التعلّم عادة
 • هدف يومي وسلسلة: تعلّم قليلًا كل يوم
 • مراجعة ذكية: ما تنساه يعود إليك في الوقت المناسب
-• المسبحة: عُدّ أذكارك بنقرة واختر من بين عشرات الأشكال
 • رفيقك: أسد أو قطة أو ذئب أو بومة أو سلحفاة أو نسر يرافقك في الطريق، مع احتفال خاص به في نهاية كل وحدة
+• الدوري: سباق ودّي كل أسبوع
 • تذكيرات لطيفة (إن أردت)
+
+للعائلات
+• في ملف الطفل (٨-١٢ سنة) يُغلق إنشاء الحساب والدوري والحلقات
+• بلا إعلانات
 
 ٥ لغات
 العربية والتركية والإنجليزية والألمانية والفرنسية.

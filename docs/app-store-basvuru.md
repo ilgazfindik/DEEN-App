@@ -1,6 +1,6 @@
 # App Store başvurusu: kutu kutu ne yazılacak
 
-App Store Connect › Uygulamalar › Ilnura. İlk sürüm **ücretsiz ve satışsız**. Metinler `docs/app-store-metni.md`, görseller `docs/magaza/<dil>/`.
+App Store Connect › Uygulamalar › Ilnura. İlk sürüm **ücretsiz ve satışsız**. Metinler `docs/app-store-metni.md`, iPhone görselleri `docs/magaza/<dil>/1-10.jpg` (6,9 inç kutusu), iPad görselleri `docs/magaza/<dil>/ipad/1-10.jpg` (13 inç kutusu). Apple ikisini de ister, çünkü uygulama iPad'de de çalışıyor.
 
 ## 1. Uygulama bilgileri
 | Kutu | Yaz |
