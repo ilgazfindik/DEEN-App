@@ -1,0 +1,35 @@
+/* Twenty badges with sharp pictures in five languages; the guide takes the page down with it; a chest shows the gem it gave;
+   nothing the city's story asks for can stand behind a building. node test-badges-guide.cjs [1|2|3] */
+const {chromium}=require('playwright'),http=require('node:http'),fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict');
+const root=path.resolve(__dirname,'..'),mime={'.html':'text/html','.js':'text/javascript','.json':'application/json','.css':'text/css','.webp':'image/webp','.png':'image/png','.svg':'image/svg+xml','.woff2':'font/woff2','.txt':'text/plain','.mp3':'audio/mpeg'};
+const server=http.createServer((q,r)=>{let p=path.join(root,decodeURIComponent(q.url.split('?')[0]));if(p.endsWith('/'))p+='index.html';fs.readFile(p,(e,b)=>{if(e){r.writeHead(404);return r.end()}r.writeHead(200,{'content-type':mime[path.extname(p)]||'application/octet-stream'});r.end(b)})}),ONLY=process.argv[2];
+(async()=>{
+ if(!ONLY||ONLY==='3'){ // the story's places against every building that can stand in front of them
+  const c=fs.readFileSync(path.join(root,'assets/design/city.js'),'utf8'),s=fs.readFileSync(path.join(root,'assets/design/city-story.js'),'utf8'),lit=x=>Function('return '+x)();
+  const FOOT=lit('('+c.match(/FOOT=(\{.*?\}),foot0/)[1]+')'),PLAN=lit(s.match(/const PLAN=(\[[\s\S]*?\]),BOOK1/)[1]),LOW=['gemi','iskele','s_umut'];
+  const B=[...c.matchAll(/\{id:'([a-z0-9]+)',q:'[a-z]+',x:([-.0-9]+),y:([-.0-9]+)/g)].map(m=>[m[1],+m[2],+m[3],...(FOOT[m[1]]||[2.6,2.3])]).concat(PLAN.map(p=>[p.b,...p.at,...p.size]));assert.ok(B.length>30);
+  const P=(x,y)=>[(x-y)*26,(x+y)*13],behind=(x,y)=>B.filter(([id,bx,by,w,d])=>{if(x>bx-.3&&x<bx+w+.3&&y>by-.3&&y<by+d+.3)return true;if(bx+by+(w+d)/2<=x+y+.25)return false;const[px,py]=P(x,y),l=P(bx,by+d)[0],r=P(bx+w,by)[0],m=P(bx,by);if(px<l-8||px>r+8)return false;return py>(px<m[0]?m[1]+(m[0]-px)/2:m[1]+(px-m[0])/2)-(LOW.includes(id)?30:88)}).map(b=>b[0]);
+  for(const p of PLAN)p.steps.forEach((st,i)=>{for(const a of st.spots||(st.at?[st.at]:[]))assert.deepEqual(behind(...a),[],p.b+' step '+i+' at '+a)})}
+ if(!ONLY||ONLY!=='3'){
+  await new Promise(r=>server.listen(0,'127.0.0.1',r));const browser=await chromium.launch({channel:'chrome',headless:true,args:['--no-sandbox','--disable-dev-shm-usage']}).catch(()=>chromium.launch({args:['--no-sandbox']})),ctx=await browser.newContext({viewport:{width:390,height:844},serviceWorkers:'block',hasTouch:true,isMobile:true});
+  await ctx.route(u=>!String(u).startsWith('http://127.0.0.1'),r=>r.abort());
+  await ctx.addInitScript(()=>{if(localStorage.getItem('qa'))return;localStorage.setItem('qa','1');localStorage.setItem('deen_app_language_v1','tr');localStorage.setItem('deen_v4_1_state',JSON.stringify({onboarded:true,placementAsked:true,energy:30,xp:12000,currency:100,streakMeta:{longestStreak:31},achievements:['first','xp1000','xp5000'],history:[{date:'2026-12-01',at:1,correct:5,total:5,perfect:true}],profile:{name:'QA',companion:'cat',learningProfile:'adult'},settings:{language:'tr'}}))});
+  const page=await ctx.newPage(),errors=[],missing=[];page.on('pageerror',e=>errors.push(e.message));page.on('response',r=>{if(r.status()===404)missing.push(r.url())});const ev=(f,a)=>page.evaluate(f,a),w=t=>page.waitForTimeout(t);
+  await page.goto('http://127.0.0.1:'+server.address().port+'/index.html');await page.waitForFunction(()=>window.DEEN_BOOT?.isReady?.()&&window.DEEN_LEVEL&&window.DEEN_TOUR&&window.DEEN_CITY&&window.DEEN_MARKET,null,{timeout:90000});await w(4000);
+  if(!ONLY||ONLY==='1'){
+   const a=await ev(()=>({ids:badges().map(b=>b.id),got:state.achievements,cur:state.currency,known:badges().every(b=>DEEN_BADGE_ART.known(b.id)),open:!!document.querySelector('dialog.bd-up')}));
+   assert.equal(new Set(a.ids).size,20);assert.ok(a.known);assert.ok(a.got.includes('xp10000')&&a.got.includes('streak30')&&!a.got.includes('streak100'));assert.equal(a.cur,120,'what was reached before is given quietly, once');assert.equal(a.open,false);
+   for(const l of['en','de','fr','ar','tr']){await ev(l=>localStorage.setItem('deen_app_language_v1',l),l);const n=await ev(()=>badges().slice(10).map(b=>b.name+'|'+b.desc));assert.equal(new Set(n).size,10);if(l!=='tr')assert.ok(!n.join().match(/Yüz Ders|kur$/),l);if(l==='ar')assert.ok(n.every(x=>/[\u0600-\u06ff]/.test(x)))}
+   for(const id of a.ids){const k=await ev(async id=>{const i=new Image();i.src='assets/badges/hd/'+id+'.webp';await i.decode();return i.naturalWidth},id);assert.equal(k,720,id)}
+   await ev(()=>DEEN_LEVEL.showBadge({id:'city20',name:'x',detail:'y',amount:10}));await w(700);assert.match(await ev(()=>document.querySelector('.bd-art').style.backgroundImage),/hd\/city20\.webp/);assert.equal(await page.locator('.bd-set i').count(),20);await page.locator('.bd-go').click();await w(400);
+   // a city badge comes when the city is closed
+   await ev(()=>{state.marketMeta=state.marketMeta||{};state.marketMeta.city={b:{ev:1,cesme:1,ev2:1,firin:1,saat:1}};document.dispatchEvent(new CustomEvent('deen:city-closed'))});await page.waitForSelector('dialog.bd-up[open]',{timeout:6000});assert.match(await page.locator('.bd-up').textContent(),/İlk Mahalle/);await page.locator('.bd-go').click();await w(400);assert.equal(await ev(()=>state.achievements.filter(x=>x==='city5').length),1);
+   await ev(()=>{navigate('profileScreen')});await w(900);assert.match(await page.locator('#profileScreen .dsp-badges').locator('xpath=..').textContent(),/20/)}
+  if(!ONLY||ONLY==='2'){
+   await ev(()=>{navigate('learnScreen');learnScroll.scrollTop=0;DEEN_TOUR.start(true)});for(let i=0;i<6&&!await ev(()=>!!document.querySelector('.dtour.tabs'));i++){await page.locator('.dtour-next').click();await w(700)}await w(1200);
+   assert.ok(await ev(()=>learnScroll.scrollTop)>300,'the page went down with the guide');const r=await ev(()=>{const h=document.querySelector('.dtour-hole').getBoundingClientRect(),c=document.querySelector('.dtour-card').getBoundingClientRect();return[h.bottom<=innerHeight+12,c.bottom<=h.top+2]});assert.deepEqual(r,[true,true]);
+   await page.locator('.dtour-next').click();await w(1300);const b=await ev(()=>{const r=document.getElementById('v680HomeAction').getBoundingClientRect();return r.top>0&&r.bottom<innerHeight});assert.ok(b,'the last step brings the lesson button back');await page.locator('.dtour-skip').click();await w(400);
+   await ev(()=>{const o=DEEN_ECONOMY.status(),f={...o,dailyChest:{ready:true,claimed:true,seals:3,reward:{sparkles:5}},weeklyChest:{ready:false,claimed:false,days:2,reward:{}}};DEEN_ECONOMY.status=()=>f;DEEN_ECONOMY.openDailyChest()});await w(900);
+   assert.equal(await page.locator('.v670-loot-icon svg').count(),1);assert.match(await page.locator('.v670-loot').textContent(),/\+5\s*Pırıltı/);assert.equal(await page.locator('.v670-days i.ok').count(),2)}
+  assert.deepEqual(errors,[]);assert.deepEqual(missing,[]);await browser.close();server.close()}
+ console.log('PASS: badges, guide, chest and story places')})().catch(e=>{console.error(e);process.exit(1)});

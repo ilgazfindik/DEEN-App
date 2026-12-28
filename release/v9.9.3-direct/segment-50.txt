@@ -1,3 +1,6 @@
+    if(key(d)===key(now))return 'Bugün çalışıldı';
+    const y=new Date(now); y.setDate(now.getDate()-1);
+    if(key(d)===key(y))return 'Dün çalışıldı';
     return d.toLocaleDateString('tr-TR',{day:'numeric',month:'short'})+' çalışıldı';
   }
   function rows(){
@@ -1022,7 +1025,3 @@
 (()=>{
   if(window.__deenV10922IkhlasMemorization)return;
   window.__deenV10922IkhlasMemorization=true;
-
-  const MAX_LEVEL=5;
-  const LEVELS={
-    1:{title:'Tam metin',desc:'Metnin tamamını görerek oku ve zihninde sesini kur.'},

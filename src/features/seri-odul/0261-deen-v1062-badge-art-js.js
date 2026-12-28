@@ -1,6 +1,7 @@
 
 (()=>{
-  const IDS=['first','streak7','lessons25','master','final','xp1000','perfect10','reviews10','lessons50','xp5000'];
+  const IDS=['first','streak7','lessons25','master','final','xp1000','perfect10','reviews10','lessons50','xp5000','streak30','streak100','lessons100','perfect25','xp10000','correct1000','reviews50','city5','city20','story1'];
+  const SECOND='assets/badges/deen-badges-atlas-2.webp?v=1',FIRST=10;
   const POSITIONS={
     first:'0% 0%',
     streak7:'25% 0%',
@@ -13,7 +14,8 @@
     lessons50:'75% 100%',
     xp5000:'100% 100%'
   };
-  const ASSET='assets/badges/deen-badges-atlas.webp?v=9212badgecleanup1';
+  IDS.slice(FIRST).forEach((id,i)=>{POSITIONS[id]=(i%5)*25+'% '+(i>4?100:0)+'%'});
+  const ASSET='assets/badges/deen-badges-atlas.webp?v=9931hd1';
 
   function known(id){return IDS.includes(String(id||''))}
   function apply(el,id,{size=null}={}){
@@ -21,7 +23,7 @@
     const key=String(id);
     el.dataset.badgeId=key;
     el.classList.add('deen-badge-art');
-    const url=new URL(ASSET,document.baseURI).href;
+    const url=new URL(IDS.indexOf(key)<FIRST?ASSET:SECOND,document.baseURI).href;
     el.style.setProperty('background-image',`url("${url}")`,'important');
     el.style.setProperty('background-repeat','no-repeat','important');
     el.style.setProperty('background-size','500% 200%','important');

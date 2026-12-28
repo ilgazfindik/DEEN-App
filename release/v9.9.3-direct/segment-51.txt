@@ -1,3 +1,7 @@
+
+  const MAX_LEVEL=5;
+  const LEVELS={
+    1:{title:'Tam metin',desc:'Metnin tamamını görerek oku ve zihninde sesini kur.'},
     2:{title:'Bazı kelimeler gizli',desc:'Yaklaşık üç kelimeden biri gizli. Eksik parçaları zihninden tamamla.'},
     3:{title:'Çoğu kelime gizli',desc:'Yalnız birkaç güçlü ipucu görünür; geri kalanını hatırla.'},
     4:{title:'Başlangıç ipucu',desc:'Sadece ilk kelime görünür. Ayetin devamını tamamen sen getir.'},
@@ -1132,5 +1136,3 @@
     const old=card.querySelector('.deen-qaudio');
     if(old)old.remove();
     const holder=document.createElement('div');
-    holder.innerHTML=controlsHtml('ikhlas',model.ayah);
-    const arabic=card.querySelector('.deen-ikhlas-arabic');

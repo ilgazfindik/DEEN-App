@@ -1,4 +1,3 @@
-    radial-gradient(ellipse at 18% 105%,rgba(10,45,42,.95) 0 16%,transparent 17%),
     radial-gradient(ellipse at 82% 104%,rgba(11,48,43,.94) 0 15%,transparent 16%),
     radial-gradient(ellipse at 96% 100%,rgba(15,57,49,.95) 0 13%,transparent 14%),
     linear-gradient(180deg,transparent 0 18%,rgba(4,25,31,.18) 52%,rgba(2,16,22,.58) 100%)!important;
@@ -1226,3 +1225,4 @@
   padding:9px 15px!important;
   border-radius:14px!important;
   border:1.5px solid rgba(139,236,209,.86)!important;
+  background:linear-gradient(180deg,rgba(18,72,72,.98),rgba(8,43,51,.98))!important;

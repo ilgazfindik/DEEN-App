@@ -387,7 +387,7 @@ window.DEEN_NATIVE_PLUGIN=window.DEEN_NATIVE_PLUGIN||function(name){
  // invisibly over a screen's own bottom button.
  function push(){
   if(!ready||!nav)return;
-  if(covered()){if(hidden!==true){hidden=true;safe(NT.setHidden({hidden:true}))}return}
+  if(covered()&&!document.querySelector('.dtour.tabs')){if(hidden!==true){hidden=true;safe(NT.setHidden({hidden:true}))}return}
   const tabs=tabsOf(),key=JSON.stringify(tabs),sel=activeId();
   if(key!==lastTabs){lastTabs=key;lastSel=sel;hidden=false;safe(NT.show({tabs,selected:sel,tint:'#f2cf84'})).then(r=>{if(r&&r.shown===false){ready=false;document.documentElement.classList.remove('native-tabbar');return}if(r&&r.height)document.documentElement.style.setProperty('--native-tabbar-h',Math.round(r.height)+'px')});safe(NT.setHidden({hidden:false}));return}
   if(sel!==lastSel){lastSel=sel;safe(NT.select({id:sel}))}
@@ -411,7 +411,7 @@ window.DEEN_NATIVE_PLUGIN=window.DEEN_NATIVE_PLUGIN||function(name){
   safe(NT.isAvailable()).then(r=>{
    if(!r||!r.available)return;
    ready=true;document.documentElement.classList.add('native-tabbar');
-   safe(NT.addListener&&NT.addListener('tabSelected',e=>{const b=nav.querySelector('button.navbtn[data-screen="'+String(e&&e.id||'')+'"]');if(b&&!b.classList.contains('active')){try{window.DEEN_DS_HAPTIC&&DEEN_DS_HAPTIC.tap()}catch(_){}b.click()}lastSel=e&&e.id||lastSel}));
+   safe(NT.addListener&&NT.addListener('tabSelected',e=>{/* during the guide a tap on the bar is the guide's own "next" */const gd=document.querySelector('.dtour.tabs');if(gd){safe(NT.select({id:activeId()}));gd.querySelector('.dtour-next')?.click();return}const b=nav.querySelector('button.navbtn[data-screen="'+String(e&&e.id||'')+'"]');if(b&&!b.classList.contains('active')){try{window.DEEN_DS_HAPTIC&&DEEN_DS_HAPTIC.tap()}catch(_){}b.click()}lastSel=e&&e.id||lastSel}));
    new MutationObserver(push).observe(nav,{subtree:true,attributes:true,attributeFilter:['class','aria-label'],childList:true,characterData:true});
    let t=0;new MutationObserver(()=>{if(t)return;t=setTimeout(()=>{t=0;visibility()},80)}).observe(document.body,{subtree:true,childList:true,attributes:true,attributeFilter:['class','open','style','hidden']});
    new MutationObserver(visibility).observe(document.documentElement,{attributes:true,attributeFilter:['data-deen-design','class']});
@@ -572,13 +572,13 @@ window.DEEN_NATIVE_PLUGIN=window.DEEN_NATIVE_PLUGIN||function(name){
  function buildSteps(){
   const t=T[lang()]||T.tr,s=app()||{},pet=String(s.profile&&s.profile.companion||'owl').replace(/[^a-z]/g,'')||'owl';
   const name=String(s.profile&&s.profile.name||'').trim().split(/\s+/)[0]||'';
-  const nav=()=>{const n=q('nav.bottomnav');if(!native()&&vis(n))return n.getBoundingClientRect();return {left:8,top:innerHeight-88,width:innerWidth-16,height:80}};
+  const nav=()=>{const n=q('nav.bottomnav');if(!native()&&vis(n))return n.getBoundingClientRect();const h=document.documentElement.classList.contains('native-tabbar')?Math.max(56,parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--native-tabbar-h'))||84):88;return {left:12,top:innerHeight-h+4,width:innerWidth-24,height:h-10}};
   return {t,pet,list:[
    {text:t.hi(name||'👋',(PET[lang()]||PET.tr)[pet]||pet)},
    {sel:'#learnScreen .app-header .stats .stat:not(.sub-crown)',group:true,text:t.stats},
    {sel:'#learnScreen .app-header .sub-crown',text:t.crown,optional:true},
    {sel:'#learnScreen .ds-nba',text:t.card,scroll:true},
-   {rect:nav,text:t.nav},
+   {rect:nav,text:t.nav,down:true},
    {sel:'#v680HomeAction',text:t.go,tap:true,scroll:true}
   ].filter(st=>!st.optional||vis(q(st.sel)))};
  }
@@ -615,6 +615,7 @@ window.DEEN_NATIVE_PLUGIN=window.DEEN_NATIVE_PLUGIN||function(name){
  // The companion "says" the line: letters appear quickly with soft blips.
  function typeText(p,txt){
   clearInterval(typing);const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  /* the card keeps the height of the whole line while the letters arrive, so it never grows over what it points at */p.style.minHeight='';p.textContent=txt;p.style.minHeight=p.offsetHeight+'px';
   if(reduce){p.textContent=txt;return}
   const ch=[...txt];let k=0;p.textContent='';p.setAttribute('aria-label',txt);
   setTimeout(()=>{typing=setInterval(()=>{if(!p.isConnected)return clearInterval(typing);k=Math.min(ch.length,k+2);p.textContent=ch.slice(0,k).join('');if(k%4===0&&!root?.classList.contains('speaks'))sfx('guideType');if(k>=ch.length)clearInterval(typing)},26)},260);
@@ -623,6 +624,9 @@ window.DEEN_NATIVE_PLUGIN=window.DEEN_NATIVE_PLUGIN||function(name){
   idx=i;const st=steps.list[i];if(!st)return close(true);
   const el=st.sel&&q(st.sel);
   if(st.scroll&&el){try{el.scrollIntoView({block:'center',behavior:'smooth'})}catch(_){el.scrollIntoView()}}
+  root.classList.toggle('tabs',!!st.down);
+  // The guide has come to the foot of the screen: the page goes down as well and shows what lies below.
+  if(st.down){const u=q('#learnScreen #lessonPath,#learnScreen .ds-path,#learnScreen .unit')||null,sc=q('#learnScroll');if(sc){const y=u?sc.scrollTop+u.getBoundingClientRect().top-sc.getBoundingClientRect().top-90:innerHeight*.75;try{sc.scrollTo({top:Math.max(innerHeight*.5,y),behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})}catch(_){sc.scrollTop=y}}}
   if(st.sel&&!st.rect&&!rectOf(st))return show(i+1);
   const card=root.querySelector('.dtour-card');card.classList.remove('in');
   typeText(root.querySelector('.dtour-text'),st.text);
@@ -631,7 +635,7 @@ window.DEEN_NATIVE_PLUGIN=window.DEEN_NATIVE_PLUGIN||function(name){
   root.querySelector('.dtour-next').hidden=!!st.tap;
   root.querySelector('.dtour-hint').hidden=!st.tap;
   root.querySelector('.dtour-dots').innerHTML=steps.list.map((_,k)=>`<i class="${k===i?'on':''}"></i>`).join('');
-  setTimeout(()=>{place();void card.offsetWidth;card.classList.add('in')},st.scroll?380:30);
+  setTimeout(()=>{place();void card.offsetWidth;card.classList.add('in')},st.scroll||st.down?420:30);
  }
  function start(force){
   if(root)return;if(!force&&(done()||busy()))return;

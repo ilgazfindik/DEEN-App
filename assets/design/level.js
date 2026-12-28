@@ -124,18 +124,29 @@
  }
  // ---- Full-screen new badge ----
  // The badge on turning rays, its name on a gold ribbon, what it was earned for, the Sparkles, and the whole badge set.
- const BADGES=['first','streak7','lessons25','master','final','xp1000','perfect10','reviews10','lessons50','xp5000'];
+ const BADGES=['first','streak7','lessons25','master','final','xp1000','perfect10','reviews10','lessons50','xp5000','streak30','streak100','lessons100','perfect25','xp10000','correct1000','reviews50','city5','city20','story1'];
+ // ---- Ten more badges ----
+ // Only learning, the city and its story: prayer and worship are never counted. Texts: tr, en, de, fr, ar.
+ const MORE={"streak30":[["Bir Ay Yolda","30 günlük öğrenme serisi"],["A Month on the Way","A 30-day learning streak"],["Einen Monat dabei","30 Tage Lernserie"],["Un mois en chemin","Série de 30 jours"],["شهر على الطريق","سلسلة تعلّم من 30 يومًا"]],"streak100":[["Sönmeyen Işık","100 günlük öğrenme serisi"],["The Light That Stays","A 100-day learning streak"],["Licht, das bleibt","100 Tage Lernserie"],["La lumière qui dure","Série de 100 jours"],["نور لا ينطفئ","سلسلة تعلّم من 100 يوم"]],"lessons100":[["Yüz Ders","100 ders tamamla"],["A Hundred Lessons","Finish 100 lessons"],["Hundert Lektionen","Schließe 100 Lektionen ab"],["Cent leçons","Termine 100 leçons"],["مئة درس","أكمل 100 درس"]],"perfect25":[["Tam İsabet","25 kusursuz ders tamamla"],["Right on Target","Finish 25 lessons without a mistake"],["Volltreffer","25 Lektionen ohne Fehler"],["En plein centre","Termine 25 leçons sans faute"],["إصابة تامة","أكمل 25 درسًا دون خطأ"]],"xp10000":[["İlim Hazinesi","Öğrenerek 10000 XP kazan"],["Treasure of Knowledge","Earn 10,000 XP by learning"],["Schatz des Wissens","Sammle 10.000 XP beim Lernen"],["Trésor du savoir","Gagne 10 000 XP en apprenant"],["كنز العلم","اكسب 10000 نقطة بالتعلّم"]],"correct1000":[["Bin Doğru","1000 soruyu doğru cevapla"],["A Thousand Right","Answer 1,000 questions correctly"],["Tausend richtig","Beantworte 1.000 Fragen richtig"],["Mille bonnes réponses","Réponds juste à 1 000 questions"],["ألف إجابة صحيحة","أجب عن 1000 سؤال إجابة صحيحة"]],"reviews50":[["Güçlü Hafıza","50 tekrar dersi tamamla"],["Strong Memory","Finish 50 review lessons"],["Starkes Gedächtnis","Schließe 50 Wiederholungen ab"],["Mémoire solide","Termine 50 révisions"],["ذاكرة قوية","أكمل 50 درس مراجعة"]],"city5":[["İlk Mahalle","Şehrinde 5 yapı kur"],["First Neighbourhood","Build 5 buildings in your city"],["Erstes Viertel","Baue 5 Gebäude in deiner Stadt"],["Premier quartier","Construis 5 bâtiments dans ta ville"],["الحي الأول","ابنِ 5 مبانٍ في مدينتك"]],"city20":[["Şehrin Mimarı","Şehrinde 20 yapı kur"],["City Architect","Build 20 buildings in your city"],["Architekt der Stadt","Baue 20 Gebäude in deiner Stadt"],["Architecte de la ville","Construis 20 bâtiments dans ta ville"],["مهندس المدينة","ابنِ 20 مبنى في مدينتك"]],"story1":[["Defterin İzinde","Kayıp Vakıf Defteri hikâyesini bitir"],["On the Trail of the Ledger","Finish the story of the lost ledger"],["Auf der Spur des Buches","Beende die Geschichte des verlorenen Buches"],["Sur la piste du registre","Termine l’histoire du registre perdu"],["على أثر الدفتر","أكمل قصة الدفتر المفقود"]]};
+ const EARNED={streak30:s=>s.streakMeta?.longestStreak>=30,streak100:s=>s.streakMeta?.longestStreak>=100,lessons100:s=>(s.history||[]).length+(Number(s.legacyCompletedCount)||0)>=100,perfect25:s=>(s.history||[]).filter(x=>x.perfect).length>=25,xp10000:s=>s.xp>=10000,correct1000:s=>(s.history||[]).reduce((n,x)=>n+(Number(x.correct)||0),0)>=1000,reviews50:s=>(s.history||[]).filter(x=>x.review).length>=50,
+  city5:s=>Object.keys(s.marketMeta?.city?.b||{}).length>=5,city20:s=>Object.keys(s.marketMeta?.city?.b||{}).length>=20,story1:s=>Number(s.marketMeta?.city?.story?.c)>=4};
+ function moreBadges(){const base=window.badges;if(typeof base!=='function'||base.__more)return;const w=function(){const l=['tr','en','de','fr','ar'].indexOf(lang()),s=app();return[...base(),...Object.keys(MORE).map(id=>{const x=MORE[id][l<0?0:l];let ok=false;try{ok=!!EARNED[id](s)}catch(_){}return{id,name:x[0],desc:x[1],ok}})]};w.__more=true;window.badges=w}
+ // What was reached before these badges existed is given quietly, with its Sparkles, instead of ten screens in a row.
+ function oldBadges(){const s=app();if(!s||!s.onboarded||s.badges20||!Array.isArray(s.achievements))return;s.badges20=1;for(const b of window.badges())if(MORE[b.id]&&b.ok&&!s.achievements.includes(b.id)){s.achievements.push(b.id);s.currency=(Number(s.currency)||0)+10}try{saveState()}catch(_){}}
+ // The city's badges come when the city is closed, not only after the next lesson.
+ function cityBadges(){const s=app();if(!s||!Array.isArray(s.achievements))return;let n=0;for(const b of window.badges())if(/^(city|story)/.test(b.id)&&b.ok&&!s.achievements.includes(b.id)){s.achievements.push(b.id);s.currency=(Number(s.currency)||0)+10;n++;try{celebrate({type:'achievement',id:b.id,name:b.name,amount:10,title:'Yeni rozet · '+b.name,detail:b.desc+' · +10 Pırıltı'})}catch(_){}}if(n){try{saveState();updateUI()}catch(_){}setTimeout(()=>{try{if(!session)runCelebrations()}catch(_){}},260)}}
+ document.addEventListener('deen:city-closed',cityBadges);
  const BT={tr:{k:'YENİ ROZET',got:(n,m)=>n+' / '+m+' rozet sende',go:'Devam et'},en:{k:'NEW BADGE',got:(n,m)=>n+' of '+m+' badges earned',go:'Continue'},
   de:{k:'NEUES ABZEICHEN',got:(n,m)=>n+' von '+m+' Abzeichen',go:'Weiter'},fr:{k:'NOUVEAU BADGE',got:(n,m)=>n+' badges sur '+m,go:'Continuer'},ar:{k:'شارة جديدة',got:(n,m)=>'لديك '+n+' من '+m+' شارات',go:'متابعة'}};
  // The first lesson earns a badge and starts the streak: one screen says both (motion.js then keeps its own back).
  const SB={tr:'Serin de başladı! Yarın da gel.',en:'Your streak has started too! Come back tomorrow.',de:'Deine Serie hat auch begonnen! Komm morgen wieder.',fr:'Ta série commence aussi ! Reviens demain.',ar:'وبدأت سلسلتك أيضًا! عد غدًا.'};
- const badgeAt=id=>{const i=BADGES.indexOf(id);return 'background-position:'+(i%5)*25+'% '+(i>4?100:0)+'%'};
+ const badgeAt=id=>{const i=BADGES.indexOf(id),k=i%10;return (i>9?'background-image:url(assets/badges/deen-badges-atlas-2.webp?v=1);':'')+'background-position:'+(k%5)*25+'% '+(k>4?100:0)+'%'};
  function showBadge(e,done){
   const L=BT[lang()]||BT.tr,id=String(e.id||''),name=String(e.name||e.title||'').replace(/^Yeni rozet · /,''),why=String(e.detail||'').replace(/ · \+\d+ Pırıltı$/,''),sp=Number(e.amount)||0;
   const have=new Set([...(Array.isArray(app().achievements)?app().achievements:[]),id]),n=BADGES.filter(b=>have.has(b)).length;
   const d=document.createElement('dialog');d.className='bd-up';d.setAttribute('aria-labelledby','bdName');d.setAttribute('aria-describedby','bdWhy');if(lang()==='ar')d.dir='rtl';
   d.innerHTML='<span class="bd-rays" aria-hidden="true"></span><div class="bd-in" tabindex="-1"><span class="bd-k">'+esc(L.k)+'</span>'+
-   '<div class="bd-stage"><span class="bd-glow"></span>'+[0,1,2,3,4,5].map(i=>'<i class="bd-star s'+i+'"></i>').join('')+'<span class="bd-art" style="'+badgeAt(id)+'"></span><span class="bd-rib"><b id="bdName">'+esc(name)+'</b></span></div>'+
+   '<div class="bd-stage"><span class="bd-glow"></span>'+[0,1,2,3,4,5].map(i=>'<i class="bd-star s'+i+'"></i>').join('')+'<span class="bd-art" style="background-image:url(assets/badges/hd/'+esc(id)+'.webp?v=1)"></span><span class="bd-rib"><b id="bdName">'+esc(name)+'</b></span></div>'+
    '<p class="bd-why" id="bdWhy"><i aria-hidden="true">✓</i><span>'+esc(why)+'</span></p>'+
    (id==='first'?'<p class="bd-why bd-fire"><i aria-hidden="true">🔥</i><span>'+esc(SB[lang()]||SB.tr)+'</span></p>':'')+
    (sp?'<span class="bd-sp">'+artOf({k:'sp',n:sp})+'<b>'+esc(label({k:'sp',n:sp}))+'</b></span>':'')+
@@ -163,7 +174,7 @@
  }
  function install(){
   if(!document.body){setTimeout(install,50);return}
-  hook();setTimeout(hook,1500);pill();pay();
+  hook();setTimeout(hook,1500);pill();pay();moreBadges();setTimeout(oldBadges,2500);
   const xpEl=()=>document.getElementById('xpTop');
   let obs=null;const watch=()=>{const el=xpEl();if(!el||obs&&obs.__el===el)return;obs&&obs.disconnect();obs=new MutationObserver(()=>{pill();pay()});obs.__el=el;obs.observe(el,{childList:true,characterData:true,subtree:true})};
   watch();setInterval(()=>{watch();pill()},2000);

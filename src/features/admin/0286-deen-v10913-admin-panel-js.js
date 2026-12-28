@@ -421,7 +421,7 @@
       '<div id="deenAdminMessage"></div>'+
       '<div class="deen-admin-status">'+
         '<div class="deen-admin-stat"><strong>'+s.stages.completed+'/'+s.stages.total+'</strong><span>AŞAMA</span></div>'+
-        '<div class="deen-admin-stat"><strong>'+s.achievements+'/10</strong><span>ROZET</span></div>'+
+        '<div class="deen-admin-stat"><strong>'+s.achievements+'/'+(()=>{try{return badges().length}catch(_){return 20}})()+'</strong><span>ROZET</span></div>'+
         '<div class="deen-admin-stat"><strong>'+s.xp+'</strong><span>XP</span></div>'+
         '<div class="deen-admin-stat"><strong>'+s.energy+'</strong><span>ENERJİ</span></div>'+
       '</div>'+

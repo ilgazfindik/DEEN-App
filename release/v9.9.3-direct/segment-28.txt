@@ -1,5 +1,3 @@
-  }
-
   // Zorluk hesaplama (çocuk için basitleştirilmiş)
   function difficulty(q){
    const d={easy:0,medium:1,hard:2}[String(q?.difficulty||'').toLowerCase()]??1;
