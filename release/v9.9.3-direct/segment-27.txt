@@ -1,3 +1,17 @@
+  setTimeout(()=>{try{window.DEEN_QUESTION_COVERAGE?.scan?.()}catch(_){};try{window.DEEN_U01_FINAL_QA?.run?.()}catch(_){}},0);
+  return ready;
+ }
+ [0,120,420,1000,2200].forEach(ms=>setTimeout(()=>{if(!ready)apply()},ms));
+ window.DEEN_U01_MOBILE_READABILITY_QA={version:VERSION,build:BUILD,ids:Object.keys(REPAIRS),apply,check:()=>({version:VERSION,build:BUILD,ready,attempts,found,changed,repairCount:Object.keys(REPAIRS).length})};
+})();
+</script>
+
+<!-- DEEN v8.7.3 — U01 Flow Balance -->
+<script id="deen-v873-u01-flow-balance-runtime">
+(()=>{
+ if(window.__deenV873FlowBalance)return;window.__deenV873FlowBalance=true;
+ const VERSION='8.7.3-U01-FLOW-BALANCE',BUILD='873flow1';
+ const FAMILY={mcq:'choice',card:'choice',true_false:'binary',fill_blank:'construct',match:'connect',sequence:'order',scenario:'application',odd_one_out:'discriminate',listen_select:'audio',pronunciation:'voice'};
  let plans=0,lastPlan=null;
  const orch=()=>window.DEEN_LESSON_ORCHESTRATOR;
  const classify=q=>{try{return orch()?.classify?.(q)||'mcq'}catch(_){return'mcq'}};
@@ -657,20 +671,3 @@
     scenario:'scenario',case:'scenario',
     error_spotting:'odd_one_out',odd_one_out:'odd_one_out',find_wrong:'odd_one_out',find_incorrect:'odd_one_out',wrong_one:'odd_one_out',spot_error:'odd_one_out',
     listening_select:'listen_select',listening_meaning:'listen_select',listen_select:'listen_select','listen-and-select':'listen_select',audio_select:'listen_select',audio_choice:'listen_select',
-    pronunciation:'pronunciation',pronounce:'pronunciation',speaking:'pronunciation',repeat_after_me:'pronunciation',speak:'pronunciation',
-    image_word_match:'image_word_match',color_shape_sort:'color_shape_sort',puzzle_complete:'puzzle_complete',
-    listen_point:'listen_point',happy_path:'happy_path',sticker_reward:'sticker_reward',
-    emote_choice:'emote_choice',drag_drop_place:'drag_drop_place'
-   };
-
-   if(ALIAS[raw])return ALIAS[raw];
-   if(Array.isArray(q?.pairs))return'match';
-   if(Array.isArray(q?.correct_order)||Array.isArray(q?.sequence))return'sequence';
-   if(Array.isArray(q?.options_tr)||Array.isArray(q?.options))return'mcq';
-   return'fill_blank';
-  }
-
-  // Aile haritasını al
-  function getFamily(type){
-   return FAMILY_MAP[type]||'other';
-  }

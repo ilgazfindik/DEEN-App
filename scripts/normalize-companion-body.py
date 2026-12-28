@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Place a plain full-body companion render on the shared 512x768 gardırop canvas.
+"""Place a plain full-body companion render on the shared 768x1152 gardırop canvas.
 
   python3 scripts/normalize-companion-body.py --animal wolf --src wolf_plain.webp
 
@@ -11,7 +11,7 @@ import argparse, json, os, sys
 import numpy as np
 from PIL import Image
 
-W, H = 512, 768
+W, H = 768, 1152
 MARGIN_X, MARGIN_TOP, MARGIN_BOTTOM = 10, 8, 8
 FRAMES = os.path.join(os.path.dirname(__file__), "..", "assets", "companions", "body-frames.json")
 
