@@ -1,28 +1,31 @@
-/* DEEN Arabic letter-name audio preview (15 user-provided clips).
-   Names are distinct from harakat / syllables / Quran recitation.
-   The creator declares ownership and confirms the pronunciations (2026-10-16).
-   These recordings are exposed as owner-confirmed previews, NOT independently
-   audited Arabic pronunciation. Harakat and Quran recitation are out of scope. */
+/* Arabic letter names (28) and the short syllables and words of the lessons, spoken by one voice.
+   Made with ElevenLabs on a paid plan, checked by speech recognition, then listened to and
+   confirmed by the app owner (2026-12-28). NOT reviewed by a qualified teacher. Verses are never
+   spoken by this voice: they keep their human recitation. Details: arabic-learning/v2/clips.json */
 (()=>{
  'use strict';
  if(window.DEEN_ARABIC_LETTER_AUDIO)return;
- const dir='assets/quran/audio/arabic-learning/';
- const raw=[["alif","ا","0a654e05226e76e8e261b38a8799db42f8e0eef051018d0c1a8d528d9213bc10",2096],["ba","ب","7a58fdd4e5ea7753b242522f6d5a4b31350518f1c90358aa16cad67e4d6bc206",2384],["ta","ت","02d1c61a376bd8e668a72ac3eee966f9b395df626694c7e4a57d7f56bf3e5ccc",1736],["tha","ث","285acdbfebdc723ac2cfc050207da6c9fda617408fa3451a181c1592d6301d64",1952],["jim","ج","bb9d182c94976005de5f67d483e225a36a39361117b8a57b033eabde3015b668",2240],["hha","ح","91f9999f60a26e8332a90930d3124f7995d5b08b849173ff00fac7e1b1a9bfb8",2240],["kha","خ","86619d26232e382110ab8cc0c05303539d99dd89cf0e9dfdffce6ffd15d44066",2240],["qaf","ق","33b3a9704a87d7075248f77822fff216b1bb74ee51e6ac80f1587c806385a624",6140],["ya","ي","f4cd5b95fa6207aef0fd73a4cb61e9c3016639d4e6744dcc11b5487b2a59b0d4",6572],["waw","و","cc81783771746bde4a86ba25f8379c1346791c4995bde11c9ee0a399d920977f",6572],["ha","ه","859d7fd8c616a0a7adbd6df4ffd5cea3a15846a74148b9eee4fa9a1a630dd79f",6140],["nun","ن","ffcccfc871f0f34877b7250f2a8ac97724f8aae38d2479d5fade2167c7a47877",5564],["mim","م","9380acdb41fb3e5080fba3aacbfe0ecc6a8c7e92565e23a055dfc61161c24802",6572],["lam","ل","942a2b70d856186b732bea06bcc0a7874eb95b2f09beec947082f0e7f56cceab",6140],["kaf","ك","6c772446c6af3542f7b72dbd03f813eac4c6eaaf9fb6759783a23cff6f036abc",5564]];
+ const dir='assets/quran/audio/arabic-learning/v2/';
+ const raw=[["alif","ا","b145d953e2e7677f92cabcc181aabf57a0941e600fe352d74a1fa449c048b2b4",6731],["ba","ب","3a8b2e2190347a21c68495ed911e68f614140fe8a9fa985ac836f0df3c1d4cf8",8403],["ta","ت","702804cc2e83eef6d8fed244d3870ac2f3abff4260d92c735a8d326746b343a2",7776],["tha","ث","098ed7a80fd4f9a3bcfda1941c0ae0a84700d8806b61a3eb37a1b427c5b13bce",8403],["jim","ج","862088daeba66a19ab22e83e51f45df3bc47201bbfac3e4b002e4ffa136474bc",8821],["hha","ح","680ff3a2693fa558a3afa4161457cdbdcf265a3c4fb5de39afcbecdf5078c9b2",9866],["kha","خ","fff456dbb818ce16ab0d4f7a6984307e2c075ea5b1109f9d0d54b0ae1cdbb619",8194],["dal","د","ada92dc5305830f0ab290d9de783c2fdeae8e190682c0f9217e86be299037ee8",8612],["dhal","ذ","eb049b6b00cb700f61ea6ebbfed0588bbc505c65082b719d60af6fa100ff5004",9239],["ra","ر","63b22251388ab06ab59ae0303d13140e1384550ec8ff0752418e3347b7f84a42",7149],["zay","ز","92462d994115f34fbcbf6ed0f43711550df7bf122f485937c782988de831af80",7358],["sin","س","c095fbb9c8c7811e0541c3de34a02b53fca230bf88e61e8ec73b874ff2dd2727",9657],["shin","ش","218228248d9437c55d2a3d567b70584ac5817557b0834567130147e69d2054b9",8612],["sad","ص","2614f752e287b3e1987c2b3e7eeab6f8e4b01ce42bfe4dc585ec56f56f6da985",9657],["dad","ض","20f8483603fb473a387020fb7f40bce4ca042c047442e295f7e5b07d6d69ac0a",7985],["tta","ط","3fce7a77002bceae6ec7bd5329fc7b1b31b67adb66df28125b239b63982bd159",7358],["zza","ظ","ec82888f52078150c22082598443d2b06a3dbc598f4de35c2df8364a150883fb",8612],["ayn","ع","8920e8148ab4c584e2755eabf47a8a93da99097dc1d9bd6c9c079f362fb43b70",10075],["ghayn","غ","9ec3dae5653aa6dab6cae0bc176b363bf0482674d48279ff2b185d376a797727",8194],["fa","ف","411e504499b1983ff4207544ca2a49337b80d77532d326cd9f9211615b7b6062",8194],["qaf","ق","fcf276d0bc47717cea8e185ce70876d34a9a0aa49b552703231755cdcc9e06dc",8612],["kaf","ك","83f0c78dc8c53fc5f6e9f6a0fb03615c5dad4891336466741725fddb784d24ab",7985],["lam","ل","d6f58ab7df8f98676045e906eca779906de876778082398e0dedd42926dd558b",8194],["mim","م","c39e4755e4c6a574a58d51370290523a02bd88b77d504f04ebd3a54d852fa463",8194],["nun","ن","25de23222ca3ae6bfcdca0de47df6683ae677c231ad2b63eb64d692596870b5f",7985],["ha","ه","4910f6b733a89693bdd2a3f75edcf028d2f66d447d72893699cbab0ef0404a1f",7985],["waw","و","fe6f95ef39dfa2902024ce5db61bddad4051c1195b7f538f1393128653052e38",8403],["ya","ي","3b1f2d8c0a0c81471a813d21c06ec4b8f1bd6842f85593854921d93e3b94778d",7776]];
+ // Lesson syllables and words by their written form; a silent letter (sukun) is heard after a vowel.
+ const clips=Object.freeze({"بَ":"syllable-ba-fatha","بِ":"syllable-ba-kasra","بُ":"syllable-ba-damma","تَ":"syllable-ta-fatha","تِ":"syllable-ta-kasra","تُ":"syllable-ta-damma","بَا":"syllable-ba-alif","بِي":"syllable-ba-ya","بُو":"syllable-ba-waw","بْ":"word-ab","تْ":"word-at","مْ":"word-am","بَّ":"word-abba","بِّ":"word-ibbi","بُّ":"word-ubbu","قُلْ":"word-qul","هُوَ":"word-huwa","لَمْ":"word-lam","خَلَقَ":"word-khalaqa","قَالَ":"word-qala","بِسْمِ":"word-bismi","رَبِّ":"word-rabbi","أَحَدٌ":"word-ahad","مَلِكِ":"word-maliki","ٱلنَّاسِ":"word-nas","ٱلصَّمَدُ":"word-samad","ٱلْحَمْدُ":"word-hamd","إِلَٰهِ":"word-ilahi","ٱللَّهُ":"word-allah"});
+ // The same vowel marks can be typed in a different order; NFC puts them in one order.
+ const clipUrl=glyph=>{const g=String(glyph||'').normalize('NFC');return Object.prototype.hasOwnProperty.call(clips,g)?dir+clips[g]+'.mp3':null};
  const records=Object.freeze(Object.fromEntries(raw.map(([id,glyph,sha256,size])=>[id,Object.freeze({
   id,glyph,file:dir+'letter-'+id+'.mp3',sha256,size,
-  origin:'user-provided ElevenLabs export',
+  origin:'ElevenLabs paid plan',
   rights:'owner-attested',
   pronunciation:'creator-confirmed',
-  rightsEvidence:'owner-declaration-2026-10-16',
-  creatorConfirmation:'creator-pronunciation-confirmation-2026-10-16',
+  rightsEvidence:'owner-elevenlabs-paid-plan-2026-12-28',
+  creatorConfirmation:'owner-listened-2026-12-28',
   pronunciationReviewRef:null
  })])));
  const labels=Object.freeze({
-  tr:['Dinle · Önizleme','Telaffuz onayı bekleniyor'],
-  en:['Listen · Preview','Awaiting pronunciation review'],
-  ar:['استمع · معاينة','بانتظار مراجعة النطق'],
-  de:['Anhören · Vorschau','Ausspracheprüfung ausstehend'],
-  fr:['Écouter · Aperçu','Prononciation à vérifier']
+  tr:['Dinle','Telaffuz onayı bekleniyor'],
+  en:['Listen','Awaiting pronunciation review'],
+  ar:['استمع','بانتظار مراجعة النطق'],
+  de:['Anhören','Ausspracheprüfung ausstehend'],
+  fr:['Écouter','Prononciation à vérifier']
  });
  const label=(locale,ready)=>(labels[locale]||labels.tr)[ready?0:1];
  const hasClip=id=>Object.prototype.hasOwnProperty.call(records,id);
@@ -39,11 +42,11 @@
  const available=id=>{
   const r=records[id],letter=window.DEEN_ARABIC_LETTERS?.get?.(id);
   const creatorPreview=!!r&&r.rights==='owner-attested'&&r.pronunciation==='creator-confirmed'&&
-   r.rightsEvidence==='owner-declaration-2026-10-16'&&
-   r.creatorConfirmation==='creator-pronunciation-confirmation-2026-10-16';
+   r.rightsEvidence==='owner-elevenlabs-paid-plan-2026-12-28'&&
+   r.creatorConfirmation==='owner-listened-2026-12-28';
   return !!r&&(approved(id)||creatorPreview||(previewHost&&r.rights==='owner-attested'&&r.pronunciation==='pending-review'))&&
    letter?.glyph===r.glyph&&r.size>512&&r.size<300000&&
-   /^[a-f0-9]{64}$/.test(r.sha256)&&/^assets\/quran\/audio\/arabic-learning\/letter-[a-z]+\.mp3$/.test(r.file);
+   /^[a-f0-9]{64}$/.test(r.sha256)&&/^assets\/quran\/audio\/arabic-learning\/v2\/letter-[a-z]+\.mp3$/.test(r.file);
  };
  // Audio assets are the primary source; missing assets use the device's
  // Arabic speech engine, never a different recorded letter.
@@ -152,7 +155,7 @@
  document.addEventListener?.('visibilitychange',()=>{if(document.hidden)stop()});
  window.addEventListener?.('pagehide',stop);
  window.DEEN_ARABIC_LETTER_AUDIO=Object.freeze({
-  version:4,records,hasClip,available,approved,label,play,stop,playChoice,modeFor,speechSupported,hasArabicVoice,
+  version:5,records,clips,clipUrl,hasClip,available,approved,label,play,stop,playChoice,modeFor,speechSupported,hasArabicVoice,
   pendingCount:()=>Object.keys(records).filter(id=>!approved(id)).length,
   creatorConfirmedCount:()=>Object.keys(records).filter(id=>records[id].pronunciation==='creator-confirmed').length,
   previewCount:()=>Object.keys(records).filter(available).length,

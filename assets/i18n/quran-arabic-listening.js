@@ -18,12 +18,14 @@
   ])})
  ]);
  const ids=lessons.flatMap(x=>x.items.map(y=>y.clipId));
- // Deliberately fail-closed. Update entries only after independent checks,
- // and store review evidence alongside each reviewed recording.
- const records=Object.freeze(Object.fromEntries(ids.map(id=>[id,Object.freeze({
-  state:'pending-review',file:null,sha256:null,reciter:null,auditedText:null,
-  rights:{state:'unverified',evidence:null},
-  pronunciation:{state:'pending',reviewRef:null}
+ // Deliberately fail-closed: a clip without its file, hash, rights and confirmation is not playable.
+ // Confirmed by the app owner, who listened to each clip; not by a qualified teacher.
+ const hashes={"syllable-ba-fatha":"acb36da82711635269318e82baedf2a3f0846f4c81bc942428f9c32e97383fed","syllable-ba-kasra":"9d7e755c7d679bf1cc445c90396a903c10e6524f8662a15c093c8c5ece1bce05","syllable-ba-damma":"ba5c72925f6fc00e6b5d16f5fac5451f32fe1fc7f521f3cfa1709a6c6fb7bba6","word-qul":"204de5811a5805942f7523c9320f2e3d0b9339f13830606ff4ccc34d0b8028d1","word-huwa":"91d80fca6d811eefe48486765954448aca80c54cc61f2612d5ee65f8193f7660","word-lam":"d4e3b35c81e88f52729bd4344629c2f797b4bdb39e62d1bb2e59e6f11d233a68"};
+ const records=Object.freeze(Object.fromEntries(lessons.flatMap(x=>x.items).map(x=>[x.clipId,Object.freeze({
+  state:'approved',file:'assets/quran/audio/arabic-learning/v2/'+x.clipId+'.mp3',sha256:hashes[x.clipId],
+  reciter:'ElevenLabs voice: Mahmoud - Arabic Teacher',auditedText:x.glyph,
+  rights:Object.freeze({state:'approved',evidence:'owner-elevenlabs-paid-plan-2026-12-28'}),
+  pronunciation:Object.freeze({state:'approved',reviewRef:'owner-listened-2026-12-28'})
  })])));
  const safe=(record,expectedGlyph)=>{
   if(!record||record.state!=='approved'||typeof record.file!=='string')return false;
@@ -93,6 +95,6 @@
   version:1,startIndex:16,lessonCount:2,lessons,records,
   approvedCount:()=>ids.filter(clipReady).length,
   requiredCount:ids.length,isRecordApproved:safe,clipReady,lessonReady,play,stop,
-  audioStatus:'pending-independent-rights-and-recitation-review'
+  audioStatus:'owner-confirmed;no-teacher-review'
  });
 })();

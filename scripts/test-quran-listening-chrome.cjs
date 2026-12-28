@@ -24,7 +24,7 @@ const server=http.createServer((_,res)=>{res.setHeader('Content-Type','text/html
   assert.equal(status.overall,27);
   assert.deepEqual(status.modules.map(x=>x.kind),['listen-syllable','listen-word']);
   assert.equal(new Set(status.modules.flatMap(x=>x.clips)).size,6);
-  assert.equal(status.approved,0);assert.equal(status.required,6);
+  assert.equal(status.approved,6);assert.equal(status.required,6);
   const approvalCheck=await page.evaluate(async()=>{
    const a=DEEN_ARABIC_LISTENING,base={
     state:'approved',file:'assets/quran/audio/arabic-learning/reviewed-word.mp3',sha256:'a'.repeat(64),reciter:'Test Speaker',auditedText:'بَ',
@@ -46,8 +46,7 @@ const server=http.createServer((_,res)=>{res.setHeader('Content-Type','text/html
   for(const [name,value] of Object.entries(approvalCheck))if(name!=='validShape'&&name!=='playbackBlocked')assert.equal(value,false,name);
   assert.equal(await approvalCheck.playbackBlocked,false);
   await page.locator('[data-qpath-action="arabic"]').click();
-  assert.equal(await page.locator('.deen-path-listening-item').count(),0);
-  assert.equal(await page.locator('.deen-path-listening-item').count(),0);
+  assert.equal(await page.locator('.deen-path-listening-item:disabled').count(),2,'Both lessons wait for the word lessons');
   assert.equal(await page.evaluate(()=>DEEN_QURAN_PATHS.selectGroup(16)),false);
   await page.evaluate(()=>{
    localStorage.setItem('deen_arabic_foundations_v2',JSON.stringify({schema:2,completed:DEEN_ARABIC_LETTERS.lessons.map(x=>x.id)}));
@@ -56,14 +55,16 @@ const server=http.createServer((_,res)=>{res.setHeader('Content-Type','text/html
    localStorage.setItem('deen_arabic_words_v1',JSON.stringify({schema:1,completed:DEEN_ARABIC_WORDS.lessons.map(x=>x.id)}));
    DEEN_QURAN_PATHS.enterArabic();
   });
-  assert.equal(await page.locator('.deen-path-listening-section').count(),0,'Without reviewed recordings the listening lessons are not shown');
-  assert.equal(await page.evaluate(()=>DEEN_QURAN_PATHS.selectGroup(16)),false);
+  assert.equal(await page.locator('.deen-path-listening-section').count(),1,'With confirmed recordings the listening lessons are shown');
+  assert.equal(await page.evaluate(()=>DEEN_QURAN_PATHS.selectGroup(16)),true);
+  assert.equal(await page.evaluate(()=>DEEN_QURAN_PATHS.selectGroup(17)),false,'The second lesson waits for the first');
+  await page.evaluate(()=>DEEN_QURAN_PATHS.enterArabic());
   assert.equal(await page.evaluate(()=>DEEN_QURAN_PATHS.status().listeningCompletedLessons),0);
   assert.equal(await page.evaluate(()=>localStorage.getItem('deen_arabic_listening_v1')),null);
-  assert.deepEqual(audioRequests,[],'No unverified recording fetched');
+  assert.deepEqual([...new Set(audioRequests.map(x=>x.split('/').pop()))],['word-qul.mp3'],'Only the asked clip is fetched');
   for(const lang of ['tr','en','ar','de','fr']){
    await page.evaluate(x=>{document.documentElement.lang=x;DEEN_QURAN_PATHS.enterArabic()},lang);
-   assert.equal(await page.locator('.deen-path-listening-section').count(),0);
+   assert.equal(await page.locator('.deen-path-listening-section').count(),1);
   }
   await page.locator('[data-qpath-action="home"]').click();
   await page.locator('[data-qpath-action="surah"]').click();
@@ -133,6 +134,6 @@ const server=http.createServer((_,res)=>{res.setHeader('Content-Type','text/html
   assert.equal(await demo.evaluate(()=>window.__MOCK_AUDIO_ATTEMPTS__['syllable-ba-kasra']),2);
   assert.deepEqual(demoErrors,[]);
   await demo.close();
-  console.log('PASS QURAN LISTENING PHASE6: 18 lesson slots, 0/6 approved, blocked playback and bypass, 5 locales, intact prior progress and Quran route');
+  console.log('PASS QURAN LISTENING PHASE6: 18 lesson slots, 6/6 owner-confirmed, a wrong file is never played, 5 locales, intact prior progress and Quran route');
  }finally{await browser.close();server.close()}
 })().catch(e=>{console.error(e);server.close();process.exit(1)});

@@ -13,7 +13,7 @@ const DONE=['U01-S01','U01-S02','U01-S03','U01-S04','U01-S05','U01-S06','U01-S07
  let browser;try{browser=await chromium.launch({channel:'chrome',headless:true,args:['--no-sandbox','--disable-dev-shm-usage','--autoplay-policy=no-user-gesture-required']})}catch(_){browser=await chromium.launch({headless:true,args:['--no-sandbox','--autoplay-policy=no-user-gesture-required']})}
  async function open(withAudio,prior){
   const ctx=await browser.newContext({viewport:{width:393,height:852},serviceWorkers:'block',isMobile:true,hasTouch:true});
-  await ctx.addInitScript(([a,p])=>{if(a)window.DEEN_LOCAL_AUDIO={audio_shahada_verified:'assets/quran/audio/arabic-learning/letter-alif.mp3'};if(sessionStorage.getItem('x'))return;sessionStorage.setItem('x','1');
+  await ctx.addInitScript(([a,p])=>{if(a)window.DEEN_LOCAL_AUDIO={audio_shahada_verified:'assets/quran/audio/arabic-learning/v2/letter-alif.mp3'};if(sessionStorage.getItem('x'))return;sessionStorage.setItem('x','1');
    localStorage.setItem('deen_app_language_v1','tr');localStorage.setItem('deen_v4_1_state',JSON.stringify(Object.assign({onboarded:true,energy:30,xp:3000,learningProfile:'youth',profile:{name:'QA',companion:'cat'},settings:{language:'tr',onboardingLanguageConfirmed:true},completed:p.done,mistakes:[]},p.extra||{})))},[withAudio,prior]);
   const page=await ctx.newPage();const errors=[];page.on('pageerror',e=>errors.push(e.message));
   await page.goto(url);await page.waitForSelector('.navbtn',{timeout:90000});await page.waitForTimeout(2500);return {ctx,page,errors};

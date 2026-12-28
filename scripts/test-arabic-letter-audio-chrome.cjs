@@ -6,14 +6,14 @@ const {chromium}=require('playwright');
 const assert=require('node:assert/strict');
 const http=require('node:http'),path=require('node:path'),fs=require('node:fs');
 const root=path.resolve(__dirname,'..');
-const audioFolder=path.join(root,'assets/quran/audio/arabic-learning');
+const audioFolder=path.join(root,'assets/quran/audio/arabic-learning/v2');
 const html='<!doctype html><html lang="tr"><head><meta name="viewport" content="width=device-width,initial-scale=1"></head><body><div id="leagueScreen" class="screen active"><div id="leagueScreenBody"><div class="deen-quran-shell"><button id="originalSurah">Surah learning</button></div></div></div></body></html>';
 const server=http.createServer((request,response)=>{
  const pathname=new URL(request.url,'http://localhost').pathname;
  if(pathname==='/DEEN-App/'||pathname==='/DEEN-App/index.html'){
   response.writeHead(200,{'Content-Type':'text/html; charset=utf-8'});response.end(html);return;
  }
- const match=pathname.match(/^\/DEEN-App\/assets\/quran\/audio\/arabic-learning\/(letter-[a-z]+\.mp3)$/);
+ const match=pathname.match(/^\/DEEN-App\/assets\/quran\/audio\/arabic-learning\/v2\/(letter-[a-z]+\.mp3)$/);
  if(!match){response.writeHead(404);response.end('Not found');return}
  const file=path.join(audioFolder,match[1]);
  if(!fs.existsSync(file)){response.writeHead(404);response.end('Missing audio');return}
@@ -66,8 +66,8 @@ const fileOf=id=>'letter-'+id+'.mp3';
   // Legacy audio regression expects the quiz directly; first-run tip behavior
   // is exercised separately below after clearing this independent flag.
   await page.evaluate(()=>localStorage.setItem('deen_arabic_lesson_tips_seen_v1',JSON.stringify(DEEN_ARABIC_LETTERS.lessons.map(lesson=>lesson.id))));
-  assert.equal(await page.evaluate(()=>DEEN_ARABIC_LETTER_AUDIO.previewCount()),15);
-  assert.equal(await page.evaluate(()=>DEEN_ARABIC_LETTER_AUDIO.pendingCount()),15);
+  assert.equal(await page.evaluate(()=>DEEN_ARABIC_LETTER_AUDIO.previewCount()),28);
+  assert.equal(await page.evaluate(()=>DEEN_ARABIC_LETTER_AUDIO.pendingCount()),28);
   assert.equal(await page.evaluate(()=>DEEN_ARABIC_LETTER_AUDIO.approved('qaf')),false);
   const oldProgress=await page.evaluate(()=>{
    const completed=DEEN_ARABIC_LETTERS.lessons.slice(0,5).map(x=>x.id);
@@ -76,8 +76,8 @@ const fileOf=id=>'letter-'+id+'.mp3';
    return localStorage.getItem('deen_arabic_foundations_v2');
   });
   assert.equal(await page.evaluate(()=>DEEN_QURAN_PATHS.selectGroup(5)),true,'Letter group six unlocks after prior five');
-  assert.equal(await page.locator('.deen-path-letter-card-audio').count(),3,'Only recorded cards are playable');
-  assert.equal(await page.locator('.deen-path-letter-card:not(.deen-path-letter-card-audio)').count(),1);
+  assert.equal(await page.locator('.deen-path-letter-card-audio').count(),4,'Every letter card is playable');
+  assert.equal(await page.locator('.deen-path-letter-card:not(.deen-path-letter-card-audio)').count(),0);
   const clickAndHear=async id=>{
    const selector='.deen-path-letter-card-audio[data-letter-id="'+id+'"]';
    const previous=await page.evaluate(id=>__deenAudioEvents.filter(e=>e.type==='playing'&&e.src.endsWith('/'+id)).length,fileOf(id));
@@ -88,7 +88,7 @@ const fileOf=id=>'letter-'+id+'.mp3';
    assert.ok(await page.locator(selector).isEnabled());
    assert.ok(await page.locator(selector).evaluate(el=>el.getBoundingClientRect().height)>=42);
   };
-  for(const id of ['qaf','kaf','lam'])await clickAndHear(id);
+  for(const id of ['fa','qaf','kaf','lam'])await clickAndHear(id);
   const pausesAfterSwitch=await page.evaluate(()=>__deenAudioEvents.filter(e=>e.type==='paused').length);
   assert.ok(pausesAfterSwitch>=2,'Switching letters stops the prior clip');
   await page.evaluate(()=>{
@@ -99,7 +99,7 @@ const fileOf=id=>'letter-'+id+'.mp3';
   assert.equal(await page.evaluate(()=>DEEN_QURAN_PATHS.selectGroup(6)),true);
   assert.equal(await page.locator('.deen-path-letter-card-audio').count(),5);
   for(const id of ['mim','nun','ha','waw','ya'])await clickAndHear(id);
-  assert.equal(new Set(requests.map(x=>x.slice(x.lastIndexOf('/')+1))).size,8,'Each original MP3 was requested');
+  assert.equal(new Set(requests.map(x=>x.slice(x.lastIndexOf('/')+1))).size,9,'Each original MP3 was requested');
   for(const [locale,label] of Object.entries({tr:'Dinle',en:'Listen',ar:'استمع',de:'Anhören',fr:'Écouter'})){
    await page.evaluate(locale=>{document.documentElement.lang=locale;DEEN_QURAN_PATHS.refresh()},locale);
    assert.ok((await page.locator('.deen-path-letter-card-audio').first().innerText()).includes(label),locale);
@@ -107,11 +107,11 @@ const fileOf=id=>'letter-'+id+'.mp3';
   // The audio belongs to the answer choices, not separate listen buttons.
   await page.evaluate(()=>{document.documentElement.lang='tr';DEEN_QURAN_PATHS.selectGroup(5)});
   await page.locator('[data-qpath-action="start"]').click();
-  assert.equal(await page.locator('.deen-path-letter-lesson-listen').count(),0,'No audio for unrecorded fa');
+  assert.equal(await page.locator('.deen-path-letter-lesson-listen').count(),0,'No separate listen button');
   assert.equal(await page.locator('.deen-path-option-audio').count(),4,'All four choices have a voice source');
-  assert.equal(await page.locator('.deen-path-option-tts[data-letter-id="fa"]').count(),1,'Fa uses the device voice');
+  assert.equal(await page.locator('.deen-path-option-tts[data-letter-id="fa"]').count(),0,'Fa has its own recording');
   assert.equal(await page.locator('.deen-path-option-tts[data-letter-id="qaf"]').count(),0,'Recorded Qaf uses MP3');
-  // First question: fa is correct but unrecorded. Wrong qaf must play
+  // First question: fa is correct. Wrong qaf must play
   // QAF, never the correct answer's sound.
   const wrongQafBefore=await page.evaluate(()=>__deenAudioEvents.filter(e=>e.type==='playing'&&e.src.endsWith('letter-qaf.mp3')).length);
   await page.locator('[data-qpath-action="answer"][data-letter-id="qaf"]').click();
@@ -120,16 +120,16 @@ const fileOf=id=>'letter-'+id+'.mp3';
   assert.equal(await page.locator('.deen-path-option-selected[data-letter-id="qaf"]').count(),1);
   await page.locator('[data-qpath-action="checkLetterAnswer"]').click();
   assert.equal(await page.locator('.deen-path-feedback.is-wrong').count(),1);
-  const createdBeforeUnrecorded=await page.evaluate(()=>__deenAudioEvents.filter(e=>e.type==='created').length);
+  const faBefore=await page.evaluate(()=>__deenAudioEvents.filter(e=>e.type==='playing'&&e.src.endsWith('letter-fa.mp3')).length);
   const pausesBeforeUnrecorded=await page.evaluate(()=>__deenAudioEvents.filter(e=>e.type==='paused').length);
   await page.locator('[data-qpath-action="answer"][data-letter-id="fa"]').click();
   assert.equal(await page.locator('.deen-path-feedback').count(),0);
   await page.locator('[data-qpath-action="checkLetterAnswer"]').click();
   assert.equal(await page.locator('.deen-path-feedback.is-correct').count(),1);
-  assert.equal(await page.evaluate(()=>__deenAudioEvents.filter(e=>e.type==='created').length),createdBeforeUnrecorded,'Do not invent an MP3 for Fa');
-  assert.ok(await page.evaluate(()=>__deenAudioEvents.filter(e=>e.type==='paused').length)>pausesBeforeUnrecorded,'Device TTS stops previous MP3');
-  assert.equal(await page.evaluate(()=>__deenTtsEvents.filter(e=>e.type==='speak'&&e.text==='فَاء'&&e.lang==='ar-SA').length),1,
-   'Unrecorded Fa is spoken in Arabic via device TTS');
+  await page.waitForFunction(n=>__deenAudioEvents.filter(e=>e.type==='playing'&&e.src.endsWith('letter-fa.mp3')).length>n,faBefore);
+  assert.ok(await page.evaluate(()=>__deenAudioEvents.filter(e=>e.type==='paused').length)>pausesBeforeUnrecorded,'Fa stops the previous MP3');
+  assert.equal(await page.evaluate(()=>__deenTtsEvents.filter(e=>e.type==='speak'&&e.text==='فَاء'&&e.lang==='ar-SA').length),0,
+   'The device voice is not needed for Fa');
   await page.locator('[data-qpath-action="next"]').click();
   assert.equal(await page.locator('.deen-path-letter-lesson-listen').count(),0,'No redundant prompt-level listen button');
   // Second question: kaf is wrong. Its OWN audio plays, followed by
@@ -181,8 +181,8 @@ const fileOf=id=>'letter-'+id+'.mp3';
   assert.equal(await page.locator('.deen-path-feedback').count(),0);
   await page.locator('[data-qpath-action="checkLetterAnswer"]').click();
   assert.equal(await page.locator('.deen-path-feedback.is-correct').count(),1);
-  assert.equal(await page.evaluate(()=>__deenTtsEvents.filter(e=>e.type==='speak').length),1,
-   'Alif and Ba must not trigger device TTS; only previously-tested unrecorded Fa may do that');
+  assert.equal(await page.evaluate(()=>__deenTtsEvents.filter(e=>e.type==='speak').length),0,
+   'Recorded letters must not trigger device TTS');
 
   // Lesson 2: all four choices use their matching user-supplied MP3.
   await page.evaluate(()=>{
@@ -270,7 +270,7 @@ const fileOf=id=>'letter-'+id+'.mp3';
    assert.equal(await page.locator('.deen-path-mini-tip').count(),1,'New lesson opens tip: '+lessonId);
    assert.equal(await page.locator('.deen-path-option').count(),0,'No grading controls under lesson tip');
    assert.equal(await page.locator('.deen-path-mini-tip-example').count(),3,'Three examples per tip');
-   const expectedClips=lesson===5||lesson===6?3:0;
+   const expectedClips=3;
    assert.equal(await page.locator('.deen-path-mini-tip-audio').count(),expectedClips,
     'Only authentic MP3-backed letters have audio buttons in '+lessonId);
    for(const locale of ['tr','en','ar','de','fr']){
@@ -462,6 +462,6 @@ const fileOf=id=>'letter-'+id+'.mp3';
   assert.equal(await page.locator('.deen-path-mini-tip').count(),0,'Dismissed tip persists after reload');
   assert.equal(await page.evaluate(()=>JSON.parse(localStorage.getItem('deen_arabic_foundations_v2')).completed.length),progressBeforeReload,'Old progress retained across reload');
   assert.deepEqual(errors,[]);
-  console.log('PASS LETTER AUDIO CHROME: 15 real MP3 assets, first/second lesson direct MP3, no TTS required on non-Arabic-voice mobile, 5 locales, mobile taps, background stop, single voice and progress safety');
+  console.log('PASS LETTER AUDIO CHROME: 28 real MP3 assets, first/second lesson direct MP3, no TTS required on non-Arabic-voice mobile, 5 locales, mobile taps, background stop, single voice and progress safety');
  }finally{await browser.close();server.close();}
 })().catch(e=>{console.error(e);server.close();process.exit(1)});

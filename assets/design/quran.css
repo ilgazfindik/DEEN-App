@@ -723,7 +723,7 @@ html body #leagueScreen #leagueScreenBody .deen-path-home .deen-path-arabic .dee
 html body #leagueScreen #leagueScreenBody .deen-path-home .deen-path-surah .deen-path-link:not(#a):not(#b){background:linear-gradient(180deg,#f9e7b4,#e2b95f)!important;color:#16122f!important}
 html body #leagueScreen #leagueScreenBody .dsq-bar i:not(#a):not(#b){background:linear-gradient(90deg,#5aa9ff,#b48cff)!important}
 /* inside the Quran tab (surah path and the Arabic course): blue for learning, gold for the next step */
-html body #leagueScreen #leagueScreenBody :is(.dsr-unit,.dsq-unit):not(.is-locked):not(#a):not(#b){background:linear-gradient(135deg,#4a86e8,#2f55b8)!important;border-color:rgba(255,255,255,.35)!important}
+html body #leagueScreen #leagueScreenBody :is(.dsr-unit,.dsq-unit):not(.is-locked):not(#a):not(#b){background:linear-gradient(135deg,#4a86e8,#2f55b8)!important;--tx:#f2fffb!important;border-color:rgba(255,255,255,.35)!important}
 html body #leagueScreen #leagueScreenBody :is(.dsr-unit,.dsq-unit).is-locked:not(#a):not(#b){background:linear-gradient(135deg,#1b2c52,#13203f)!important}
 html body #leagueScreen #leagueScreenBody .dsq-unit-go:not(#a):not(#b){color:#2f55b8!important}
 html body #leagueScreen #leagueScreenBody :is(.dsr-prog,.dsr-level,.dsr-badge,.dsq-prog):not(#a):not(#b){background:rgba(18,28,66,.82)!important;border-color:rgba(150,175,255,.28)!important}
