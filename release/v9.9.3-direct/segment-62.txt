@@ -1,3 +1,4 @@
+document.addEventListener?.('deen:navigated',schedule);
 if(typeof MutationObserver!=='undefined')DEEN_DOM_WATCH.on(schedule);
 window.DEEN_QURAN_HUB_V2={organize,action,stats,audit:()=>({build:BUILD,sections:document.querySelectorAll?.('[data-qia-section]')?.length||0,nav:!!document.querySelector?.('[data-qia-nav]'),stats:stats()})};
 schedule();
