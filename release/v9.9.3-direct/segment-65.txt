@@ -1,3 +1,14 @@
+      const hit=forbidden.find(x=>t.includes(x));
+      if(hit)offenders.push({kind:'u14-'+attr,text:t.slice(0,240),matched:hit});
+     }
+    });
+   }
+   return {ok:offenders.length===0,count:offenders.length,offenders:offenders.slice(0,420)};
+  }
+ };
+ window.DEEN_U15_ARABIC_AUDIT={
+  version:'9390cssarabic1',
+  coverage:{questions:100,legacyStages:7,optionQuestions:84,fillBlank:14,matching:9,expertVerified:false},
   scan(root=document.body){
    const base=window.DEEN_U14_ARABIC_AUDIT?.scan?.(root)||{ok:false,offenders:[{kind:'audit',text:'u14-audit-unavailable'}]};
    const offenders=Array.isArray(base.offenders)?[...base.offenders]:[];

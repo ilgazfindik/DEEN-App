@@ -1245,3 +1245,7 @@ window.DEEN_ONBOARDING_ANIMAL_CARDS={version:'10.7.0',ids:['lion','wolf','owl','
 @keyframes v1060MatchSelect{
   0%{transform:scale(.985)}
   55%{transform:scale(1.018)}
+  100%{transform:translateY(-1px) scale(1)}
+}
+
+@keyframes v1060IndicatorPulse{

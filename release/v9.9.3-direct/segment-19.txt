@@ -1,4 +1,3 @@
-    return{kind:'done',label:'YOLA DÖN',action:'DEEN_SHOW_PATH()',title:'Bugünkü öğrenme hazır.',detail:'Kaldığın noktadan devam edebilirsin.'};
   }
   function evaluate(date=day(),notify=true){
     ensureJourney();const st=status(date),r=rec(date);if(!st.complete||r.claimed)return{claimed:false,status:st};

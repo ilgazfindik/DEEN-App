@@ -1,6 +1,3 @@
-    try{ decoratePathCards(); }catch(e){ console.warn(e); }
-  });
-
   document.addEventListener('deen:ui-updated',function(){
     try{ decoratePathCards(); if(session && session.multiLessonStage) ensureQuizStageProgress(); }catch(e){ console.warn(e); }
   });

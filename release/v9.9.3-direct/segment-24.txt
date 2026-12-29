@@ -428,3 +428,4 @@
  const norm=v=>String(v??'').trim().toLocaleLowerCase('tr-TR').replace(/\s+/g,' ');
  function kind(q){return String(q?.type||q?.question_type||q?.activity_type||'').toLowerCase()}
  function eligible(q){return !!q&&['listen_select','listen-and-select','audio_select','audio_choice'].includes(kind(q))&&Array.isArray(q.options_tr)&&q.options_tr.length>=2&&q.options_tr.length<=4}
+ function currentQuestion(){try{return session?.questions?.[session.index]||null}catch(_){return null}}

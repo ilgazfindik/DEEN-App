@@ -1,10 +1,3 @@
-     dispatch('deen:state-saving',{count:stateSaves+1});
-     const out=LEGACY_SAVE_STATE.apply(this,args);
-     stateSaves++;
-     dispatch('deen:state-saved',{count:stateSaves,result:out});
-     return out;
-   };
-   guardedSaveState.__deen9953=true;
    guardedSaveState.__deen9953Original=LEGACY_SAVE_STATE;
    window.saveState=guardedSaveState;
    try{saveState=guardedSaveState}catch(_){}
@@ -1205,3 +1198,8 @@ if(typeof LEGACY_RENDER==='function'){
 <!-- deen-v9293-live-combo-source-fix: active 9103 renderer, lion + cat WebP only -->
 <style id="deen-v9106-combo-tier-marker"></style>
 <!-- DEEN v9.10.5 — Complete lion source asset + cache refresh -->
+<style id="deen-v9105-lion-asset-fix-marker"></style>
+<!-- DEEN v9.10.4 — User-supplied high-quality lion combo source -->
+<style id="deen-v9104-lion-hires-marker"></style>
+<!-- DEEN v9.10.3 — Direct 3-correct companion rise; bypass all legacy combo chains -->
+<style id="deen-v9103-direct-combo-css">

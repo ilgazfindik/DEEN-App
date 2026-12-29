@@ -1,4 +1,3 @@
-        stability:finite(r.stability,inferredStability,0,60),
         recent:Array.isArray(r.recent)?r.recent.slice(-10).map(x=>x?1:0):[]
       };
     }
@@ -620,3 +619,5 @@
   }
 
   document.addEventListener('deen:path-rendered',function(){
+    try{ decoratePathCards(); }catch(e){ console.warn(e); }
+  });

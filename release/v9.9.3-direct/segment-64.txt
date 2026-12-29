@@ -1,3 +1,22 @@
+  "Kaynak Sınırı":"حدود المصدر",
+  "Tevhid":"التوحيد",
+  "İmanın Anlamı":"معنى الإيمان",
+  "Kaynak Okuryazarlığı":"الوعي بالمصادر",
+  "Kulluk":"العبودية",
+  "İtaat":"الطاعة",
+  "İbadet":"العبادة",
+  "Ayetlerle Özellikler":"صفات الملائكة في الآيات",
+  "Kanatlar":"الأجنحة",
+  "Tesbih":"التسبيح",
+  "Kulluk Özeti":"ملخّص العبودية",
+  "Cebrâil":"جبريل",
+  "Vahiy":"الوحي",
+  "Mîkâil":"ميكال",
+  "Vahiy Rolleri":"أدوار الوحي",
+  "Meleklere Saygı":"توقير الملائكة",
+  "Vahiy Akışı":"مسار الوحي",
+  "Amellerin Kaydı":"تسجيل الأعمال",
+  "Sorumluluk":"المسؤولية",
   "Kayıt ve İlahi Bilgi":"التسجيل وعلم الله",
   "Görevler":"وظائف الملائكة",
   "Ölüm Meleği":"مَلَك الموت",
@@ -840,14 +859,3 @@
     root.querySelectorAll?.('[aria-label],[title],[placeholder],[alt],[data-tooltip]').forEach(el=>{
      for(const attr of ['aria-label','title','placeholder','alt','data-tooltip']){
       const t=(el.getAttribute(attr)||'').trim();if(!t)continue;
-      const hit=forbidden.find(x=>t.includes(x));
-      if(hit)offenders.push({kind:'u14-'+attr,text:t.slice(0,240),matched:hit});
-     }
-    });
-   }
-   return {ok:offenders.length===0,count:offenders.length,offenders:offenders.slice(0,420)};
-  }
- };
- window.DEEN_U15_ARABIC_AUDIT={
-  version:'9390cssarabic1',
-  coverage:{questions:100,legacyStages:7,optionQuestions:84,fillBlank:14,matching:9,expertVerified:false},

@@ -1282,3 +1282,4 @@ html:lang(ur){
 
   // One initial pass is enough because these styles ship in the final release segment.
   // A second delayed pass covers any late parser/layout timing without a permanent observer.
+  // Moving parser-owned style nodes during document.write can stall the parser.

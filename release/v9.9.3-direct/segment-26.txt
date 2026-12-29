@@ -1,5 +1,3 @@
-   id:'DEEN-U01-S06-013',stage_id:TARGET,unit_id:'U01',type:'fill_blank',question_type:'fill_blank',activity_type:'fill_blank',difficulty:2,
-   topic:'İman, ibadet ve ahlak ilişkisi',concept_id:'u01-s06-faith-worship-ethics',
    question_tr:'Bu ünitede iman, ibadet ve ___ birbirinden kopuk değil, ilişkili alanlar olarak ele alınır.',
    options_tr:['ahlak','soy','şehir','meslek'],fill_choices:['ahlak','soy','şehir','meslek'],correct_answer:'ahlak',
    explanation_tr:'Ünitenin temel çerçevesinde iman, ibadet ve ahlak aynı şey değildir; fakat birbirinden tamamen kopuk da düşünülmez.',
@@ -640,3 +638,6 @@
  const orch=()=>window.DEEN_LESSON_ORCHESTRATOR;
  const classify=q=>{try{return orch()?.classify?.(q)||'mcq'}catch(_){return'mcq'}};
  const concept=q=>String(q?.concept_id||q?.knowledgeKey||q?.skill||q?.objective||q?.topic||'').trim();
+ function difficulty(q){const d={easy:0,medium:1,hard:2}[String(q?.difficulty||'').toLowerCase()]??1;const c={recognition:0,recall:1,application:2}[String(q?.cognitive_level||'').toLowerCase()]??1;return d*2+c}
+ function desiredDifficulty(pos,total){const x=total<=1?0:pos/(total-1);return x<.24?1:x<.7?2.5:4}
+ function balancedPlan(items){

@@ -241,3 +241,5 @@
     else if(goal)out=(dict[goal[1]]||goal[1])+' '+goal[2];
     else if(learned)out='اكتمل '+learned[1]+' / '+learned[2]+' آيات';
     else {
+     const progressGoal=trim.match(/^(Günlük ayet hedefi|Günlük çalışma hedefi|Bugünkü çalışma)\s*·\s*düzenli küçük adımlar yeterli\.$/);
+     const progressDone=trim.match(/^(Günlük ayet hedefi|Günlük çalışma hedefi|Bugünkü çalışma)\s+tamamlandı\.$/);

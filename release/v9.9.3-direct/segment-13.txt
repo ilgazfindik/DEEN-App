@@ -1,4 +1,3 @@
-        const remaining=slots.length-si;
         const diversityNeeded=desiredDiversity-distinct;
         if(diversityNeeded>=remaining)slot.newType=true;
         if(hardAvailable&&si===slots.length-1&&!ctx.out.some(q=>q.difficulty==='hard'))slot.forceHard=true;
@@ -973,3 +972,4 @@
         nextReview,
         correctCount:finite(r.correctCount,0,0,100000),
         wrongCount:finite(r.wrongCount,0,0,100000),
+        stability:finite(r.stability,inferredStability,0,60),

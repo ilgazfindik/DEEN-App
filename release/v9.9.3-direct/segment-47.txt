@@ -1,4 +1,3 @@
-  // Moving parser-owned style nodes during document.write can stall the parser.
   // Enforce the cascade only after the assembled document has finished parsing.
   const ready=()=>{enforce();setTimeout(enforce,120)};
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',ready,{once:true});
@@ -1317,3 +1316,8 @@ window.DEEN_REWARD_BADGE_ART={
     const id=(ids||[])[0];
     if(!id||!window.DEEN_BADGE_ART?.known?.(id))return false;
     const medal=document.getElementById('resultMedal');
+    if(!medal)return false;
+    medal.classList.add('deen-result-badge-art');
+    medal.dataset.badgeId=id;
+    medal.setAttribute('role','img');
+    let label=id;

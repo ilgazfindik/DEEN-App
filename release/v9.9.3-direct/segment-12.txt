@@ -556,3 +556,4 @@ window.DEEN_GAMEPLAY_FEEL_VERSION='5.2.0';
       for(let si=0;si<slots.length;si++){
         const slot={...slots[si]};
         const distinct=Object.keys(ctx.typeCounts).length;
+        const remaining=slots.length-si;

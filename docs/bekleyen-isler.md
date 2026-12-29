@@ -8,7 +8,7 @@ Son güncelleme: 22 Aralık 2026
 - ~~Eksik Arapça harf, hece ve kelime sesleri~~ yapıldı (28 Aralık, 9928voices). 28 harf, 17 hece, 20 kelime tek sesle, ücretli ElevenLabs Starter planında üretildi; ses tanımayla denetlendi, sahip hepsini dinleyip onayladı (hoca denetimi değildir): `assets/quran/audio/arabic-learning/v2/clips.json`. Eski 15 kayıt kaldırıldı. 2 dinleme dersi açıldı.
   - Çok kelimeli ifadeler ve ayetler yapay sesle okutulmaz; ifadelerin tek başına kaydı yok.
 - ~~Rehber ve şehir konuşmalarının seslendirilmesi~~ yapıldı (28 Aralık, 9929speech). 5 dilde 745 replik, `assets/voice/<dil>/`, ücretli ElevenLabs Starter planı, Türkçe kadroyu sahip seçti. Replik listesi `scripts/voice-lines.cjs`, denetim `scripts/test-voices.cjs`. Bir metin değişirse o replik sessiz kalır, yeniden kaydedilmeli.
-  - **Ramazan'ın 30 günlük konuşmaları henüz sessiz** (`city-more.js`, 5 dil, yaklaşık 5.300 kredi). Kredi 27 Ocak 2027'de yenilenince, 8 Şubat'taki Ramazan'dan önce seslendirilecek.
+  - **Ramazan'ın 30 günlük konuşmaları henüz sessiz** (`city-more.js`, 5 dil, 8.503 karakter, yaklaşık 4.250 kredi). Sahip bilerek erteledi; kredi 28 Ocak 2027'de yenilenince, 8 Şubat'taki Ramazan'dan önce seslendirilecek.
 
 - **Destek e-postası:** açılınca `assets/design/legal.js` içindeki `email` alanına yazılacak.
 - **Apple bağlantı kapatma anahtarı:** Supabase › Edge Functions › Secrets: `APPLE_TEAM_ID`, `APPLE_KEY_ID`, `APPLE_SERVICE_ID`, `APPLE_PRIVATE_KEY`. Girilene kadar hesap yine silinir, kullanıcıya elle nasıl kaldıracağı yazılır.
@@ -167,3 +167,5 @@ Açık kalanlar:
 - Build `9933sharp` (yayında: 185): 6 hayvanın bütün kıyafetleri, genç/bilge hâlleri ve kombo resimleri keskinleştirildi (768×1152); kartalın çini kaftanda kesik kafası, kaftan kollarındaki beyaz lekeler ve başörtülü kurdun çene altı düzeltildi. Eski hd/ klasörleri ve bozuk .avif dosyaları kaldırıldı.
 - Build `9934words` (29 Aralık): Türkçede "Challenge" yerine "Meydan Okuma", Arapçada sayıya uyan isimler (`DEEN_AR`), halkadan çıkarma sonrası yeni kod. Test: `scripts/test-words.cjs`.
 - Aynı sürümde: Kur'an yarışması meal gizliyken sorusuz kalıyordu (kolay seviyede soruların beşte biri), düzeltildi; canlıda (Build 185) hâlâ var, bir an önce yayınlanmalı.
+- 30 Aralık 2026 (9935zayif, yayında değil): Zayıf Ayet yarışması sonradan eklenen 12 sureyi de kapsıyor (28 sure; ustalık listesi de). Bu surelerin ayet ayet kaydı olmadığı için onlara dinleme sorusu gelmez; cevaplar sure yolunun kendi ilerlemesine yazılır. Test: `scripts/test-weak-ayahs.cjs [dil]`.
+- Aynı ekranda açık kalanlar: başlıktaki "Kadir · Ayet 5" yazısı "hangi surede" ve "kaçıncı ayet" sorularının cevabını gösteriyor; Almanca ve Fransızcada birkaç yazı Türkçe.

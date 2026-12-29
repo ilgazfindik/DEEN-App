@@ -434,6 +434,22 @@
   }
   bumpDaily(0,seconds);
  }
+ // One answer to an ayah of an extra surah in the weak-ayah challenge. As in the old engine, only a studied ayah gets a new review day.
+ function recall(sid,n,right){
+  if(!packSurah(sid))return false;
+  const k=sid+':'+n,now=Date.now();
+  writeStore(d=>{
+   const a=d.ayah[k]||{},next={...a,repetitions:(a.repetitions||0)+1,correctRecalls:(a.correctRecalls||0)+(right?1:0),wrongRecalls:(a.wrongRecalls||0)+(right?0:1),lastStudiedAt:new Date(now).toISOString()};
+   if(a.completedAt){
+    d.ivl=d.ivl||{};const at=LADDER.indexOf(d.ivl[k]||1),ivl=right?LADDER[Math.min(LADDER.length-1,Math.max(0,at)+1)]:1;
+    d.ivl[k]=ivl;next.nextReviewAt=new Date(now+ivl*864e5).toISOString();
+   }
+   d.ayah[k]=next;
+  });
+  return true;
+ }
+ const extra=()=>surahs().filter(s=>s.ext).map(s=>({id:s.id,name:s.name,count:s.ayahs}));
+ const extraProgress=()=>readStore().ayah||{};
  function reviewStart(){
   const code=lang(),pool=arenaPool('all',code),hasMeal=code==='en'||code==='ar'||pool.some(i=>i.name),byId=Object.fromEntries(pool.map(i=>[i.id,i]));
   const kit=qKit(pool,code),asked=[],steps=[];
@@ -792,5 +808,5 @@
   shell.classList.add('dsr-on');shell.prepend(build());
  }
  function remount(){const shell=document.querySelector('#leagueScreenBody .deen-quran-shell');if(!shell)return;shell.querySelector(':scope>.dsr-path')?.remove();mount(shell)}
- window.DEEN_QURAN_PATH=Object.freeze({version:'ds-quran-path-1',mount,remount,plan,items:itemsOf,steps,arena:()=>arenaScreen(),review:()=>reviewStart(),progress:()=>progressSheet(),sources:()=>sourcesSheet(),open:(sid,lessonId)=>{const s=surahs().find(x=>x.id===sid);const l=s&&plan(sid,s.ayahs,lang()).find(x=>x.id===lessonId);return l?open(sid,l):false},store:STORE});
+ window.DEEN_QURAN_PATH=Object.freeze({version:'ds-quran-path-1',mount,remount,plan,items:itemsOf,extra,extraProgress,recall,steps,arena:()=>arenaScreen(),review:()=>reviewStart(),progress:()=>progressSheet(),sources:()=>sourcesSheet(),open:(sid,lessonId)=>{const s=surahs().find(x=>x.id===sid);const l=s&&plan(sid,s.ayahs,lang()).find(x=>x.id===lessonId);return l?open(sid,l):false},store:STORE});
 })();
