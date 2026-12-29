@@ -1316,3 +1316,4 @@ window.DEEN_REWARD_BADGE_ART={
   function renderResultBadge(ids){
     const id=(ids||[])[0];
     if(!id||!window.DEEN_BADGE_ART?.known?.(id))return false;
+    const medal=document.getElementById('resultMedal');

@@ -1,10 +1,3 @@
-<!-- DEEN v8.6.6 — U01 S06 Content Enrichment -->
-<script id="deen-v866-u01-s06-runtime">
-(()=>{
- if(window.__deenV866U01S06)return;window.__deenV866U01S06=true;
- const VERSION='8.6.6-U01-S06-CONTENT-ENRICHMENT',BUILD='866u01s06',TARGET='U01-S06';
- const ITEMS=[
-  {
    id:'DEEN-U01-S06-013',stage_id:TARGET,unit_id:'U01',type:'fill_blank',question_type:'fill_blank',activity_type:'fill_blank',difficulty:2,
    topic:'İman, ibadet ve ahlak ilişkisi',concept_id:'u01-s06-faith-worship-ethics',
    question_tr:'Bu ünitede iman, ibadet ve ___ birbirinden kopuk değil, ilişkili alanlar olarak ele alınır.',
@@ -644,3 +637,6 @@
  const VERSION='8.7.3-U01-FLOW-BALANCE',BUILD='873flow1';
  const FAMILY={mcq:'choice',card:'choice',true_false:'binary',fill_blank:'construct',match:'connect',sequence:'order',scenario:'application',odd_one_out:'discriminate',listen_select:'audio',pronunciation:'voice'};
  let plans=0,lastPlan=null;
+ const orch=()=>window.DEEN_LESSON_ORCHESTRATOR;
+ const classify=q=>{try{return orch()?.classify?.(q)||'mcq'}catch(_){return'mcq'}};
+ const concept=q=>String(q?.concept_id||q?.knowledgeKey||q?.skill||q?.objective||q?.topic||'').trim();

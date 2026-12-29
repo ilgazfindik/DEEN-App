@@ -1,4 +1,3 @@
-   license:'CC BY-SA 4.0',author:'Atcovi',source:'https://commons.wikimedia.org/wiki/File:Chapter_108,_Al-Kawthar_(Mujawwad)_-_Recitation_of_the_Holy_Qur%27an.mp3'
  },
  asr:{
    name:'Asr',file:'Chapter 103, Al-Asr (Murattal) - Recitation of the Holy Qur\'an.mp3',
@@ -806,7 +805,10 @@ function makeAyahNumber(pool,target){
 }
 function makeQuestion(){
  const pool=scopeRows();if(!pool.length)return null;
- const target=pick(pool);let type=A.type;
+ let target=pick(pool),type=A.type;
+ // Meanings are withheld in some languages. A meaning question then takes an ayah that has one, and a challenge asks for the
+ // surah instead when there are too few: it must never stand still without a question.
+ if(type==='meaning'){const m=pool.filter(x=>x.translation);if(uniqBy(m,x=>x.translation).length>=4)target=pick(m);else if(window.DEEN_QURAN_CHALLENGE?.state?.()?.active)type='surah'}
  if(type==='mixed')type=pick(['fill_blank','continuation','surah','audio','next_ayah','ayah_number',...(pool.every(x=>x.translation)?['meaning']:[])]);
  const q=type==='fill_blank'?makeFill(pool,target):type==='continuation'?makeContinuation(pool,target):type==='meaning'?makeMeaning(pool,target):type==='surah'?makeSurah(pool,target):type==='audio'?makeAudio(pool,target):type==='next_ayah'?makeNext(pool,target):makeAyahNumber(pool,target);
  if(!q)return null; q.sourceCount=pool.length;return q;
@@ -816,8 +818,3 @@ function kickerFor(q){return({fill_blank:'BOŞLUK DOLDURMA',continuation:'DEVAMI
 function promptHtml(q){
  if(q.type==='audio')return'<button class="deen-qarena-audio" type="button" onclick="DEEN_QURAN_QUESTION_ARENA.play()">🔊 AYETİ DİNLE</button>';
  if(q.type==='fill_blank')return'<div class="deen-qarena-ar" lang="ar">'+q.prompt.map(x=>x==='__BLANK__'?'<span class="blank">_____</span>':esc(x)).join(' ')+'</div>';
- return'<div class="deen-qarena-ar" lang="ar">'+esc(q.prompt)+'</div>';
-}
-function optionsHtml(q){
- return'<div class="deen-qarena-options">'+q.options.map((o,i)=>{
-  const cls=A.answered?(o.value===q.answer?' good':(A.choice===o.value?' bad':'')):'';

@@ -1,4 +1,3 @@
-   const guardedSaveState=function(...args){
      dispatch('deen:state-saving',{count:stateSaves+1});
      const out=LEGACY_SAVE_STATE.apply(this,args);
      stateSaves++;
@@ -1205,3 +1204,4 @@ if(typeof LEGACY_RENDER==='function'){
 <!-- DEEN v9.10.9 — 3-correct / 5-correct per-companion asset tiers -->
 <!-- deen-v9293-live-combo-source-fix: active 9103 renderer, lion + cat WebP only -->
 <style id="deen-v9106-combo-tier-marker"></style>
+<!-- DEEN v9.10.5 — Complete lion source asset + cache refresh -->

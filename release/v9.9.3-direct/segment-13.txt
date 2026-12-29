@@ -1,4 +1,3 @@
-        const distinct=Object.keys(ctx.typeCounts).length;
         const remaining=slots.length-si;
         const diversityNeeded=desiredDiversity-distinct;
         if(diversityNeeded>=remaining)slot.newType=true;
@@ -973,3 +972,4 @@
         lastSeen,
         nextReview,
         correctCount:finite(r.correctCount,0,0,100000),
+        wrongCount:finite(r.wrongCount,0,0,100000),

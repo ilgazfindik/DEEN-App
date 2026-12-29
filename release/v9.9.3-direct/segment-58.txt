@@ -1,4 +1,3 @@
-    else {
      const progressGoal=trim.match(/^(Günlük ayet hedefi|Günlük çalışma hedefi|Bugünkü çalışma)\s*·\s*düzenli küçük adımlar yeterli\.$/);
      const progressDone=trim.match(/^(Günlük ayet hedefi|Günlük çalışma hedefi|Bugünkü çalışma)\s+tamamlandı\.$/);
      if(progressGoal)out=(dict[progressGoal[1]]||progressGoal[1])+' · تكفي خطوات صغيرة ومنتظمة.';

@@ -166,3 +166,4 @@ Açık kalanlar:
   Aynı sürümde: yeni cami resmi, sezon ödül yolu, büyük resimli seviye yolu, Tekrar kartı, Arapça/Sure kart resimleri, şehirde 15 yeni çizim karakter.
 - Build `9933sharp` (yayında: 185): 6 hayvanın bütün kıyafetleri, genç/bilge hâlleri ve kombo resimleri keskinleştirildi (768×1152); kartalın çini kaftanda kesik kafası, kaftan kollarındaki beyaz lekeler ve başörtülü kurdun çene altı düzeltildi. Eski hd/ klasörleri ve bozuk .avif dosyaları kaldırıldı.
 - Build `9934words` (29 Aralık): Türkçede "Challenge" yerine "Meydan Okuma", Arapçada sayıya uyan isimler (`DEEN_AR`), halkadan çıkarma sonrası yeni kod. Test: `scripts/test-words.cjs`.
+- Aynı sürümde: Kur'an yarışması meal gizliyken sorusuz kalıyordu (kolay seviyede soruların beşte biri), düzeltildi; canlıda (Build 185) hâlâ var, bir an önce yayınlanmalı.

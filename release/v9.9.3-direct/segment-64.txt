@@ -1,3 +1,8 @@
+  "Kayıt ve İlahi Bilgi":"التسجيل وعلم الله",
+  "Görevler":"وظائف الملائكة",
+  "Ölüm Meleği":"مَلَك الموت",
+  "Görev Çeşitliliği":"تنوع وظائف الملائكة",
+  "Bilginin Sınırı":"حدود المعرفة",
   "Müminler İçin Dua":"دعاء الملائكة للمؤمنين",
   "Tevhid ve Dua":"التوحيد والدعاء",
   "İman ve Hayat":"الإيمان والحياة",
@@ -846,5 +851,3 @@
  window.DEEN_U15_ARABIC_AUDIT={
   version:'9390cssarabic1',
   coverage:{questions:100,legacyStages:7,optionQuestions:84,fillBlank:14,matching:9,expertVerified:false},
-  scan(root=document.body){
-   const base=window.DEEN_U14_ARABIC_AUDIT?.scan?.(root)||{ok:false,offenders:[{kind:'audit',text:'u14-audit-unavailable'}]};

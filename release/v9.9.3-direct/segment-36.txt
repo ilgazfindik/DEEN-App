@@ -1,6 +1,3 @@
- let lastMood='lesson_idle';
- let repairCount=0;
-
  const frame=()=>document.querySelector('#lesson .question-frame');
 
  function desiredMood(){
@@ -1236,3 +1233,4 @@
 
 /* Same slot, small visual-normalization differences inside the slot only. */
 #lesson .question-frame .deen-character-question-avatar[data-animal="lion"]{
+  --deen-companion-art-w:108px;

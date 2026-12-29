@@ -85,7 +85,10 @@ function makeAyahNumber(pool,target){
 }
 function makeQuestion(){
  const pool=scopeRows();if(!pool.length)return null;
- const target=pick(pool);let type=A.type;
+ let target=pick(pool),type=A.type;
+ // Meanings are withheld in some languages. A meaning question then takes an ayah that has one, and a challenge asks for the
+ // surah instead when there are too few: it must never stand still without a question.
+ if(type==='meaning'){const m=pool.filter(x=>x.translation);if(uniqBy(m,x=>x.translation).length>=4)target=pick(m);else if(window.DEEN_QURAN_CHALLENGE?.state?.()?.active)type='surah'}
  if(type==='mixed')type=pick(['fill_blank','continuation','surah','audio','next_ayah','ayah_number',...(pool.every(x=>x.translation)?['meaning']:[])]);
  const q=type==='fill_blank'?makeFill(pool,target):type==='continuation'?makeContinuation(pool,target):type==='meaning'?makeMeaning(pool,target):type==='surah'?makeSurah(pool,target):type==='audio'?makeAudio(pool,target):type==='next_ayah'?makeNext(pool,target):makeAyahNumber(pool,target);
  if(!q)return null; q.sourceCount=pool.length;return q;

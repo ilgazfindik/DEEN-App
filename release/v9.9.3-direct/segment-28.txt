@@ -1,7 +1,3 @@
-  function difficulty(q){
-   const d={easy:0,medium:1,hard:2}[String(q?.difficulty||'').toLowerCase()]??1;
-   const c={recognition:0,recall:1,application:2}[String(q?.cognitive_level||'').toLowerCase()]??1;
-   // Toddler tipleri daha düşük zorlukta başlar
    const toddlerBoost=TODDLER_TYPES[classify(q)]?-0.5:0;
    return Math.max(0,d*2+c+toddlerBoost);
   }

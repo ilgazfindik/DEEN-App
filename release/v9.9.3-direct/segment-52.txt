@@ -1,4 +1,3 @@
-      '<div class="deen-qaudio-rights">'+(available
         ?'Kaynak: '+esc(info.provider||'—')+' · Lisans: '+esc(info.license)
         :'Ses URL’si production’a ancak kaynak, lisans ve kullanım hakkı kaydı birlikte doğrulanınca açılır.')+'</div>'+
     '</div>';
@@ -1049,3 +1048,4 @@
         '<span><b>Kelime Kelime İhlâs</b><small>Kelimeye dokun · transliterasyon ve kısa bağlamsal karşılığı gör</small></span>'+
         '<span class="deen-wbw-score">'+knownCount()+'/'+total+' öğrenildi</span>'+
       '</div>'+
+      '<div class="deen-wbw-tabs">'+[1,2,3,4].map(n=>

@@ -1,4 +1,3 @@
-  background:rgba(13,45,52,.82)!important;
   color:#f2dca9!important;
   font-size:13px!important;
   box-shadow:0 4px 12px rgba(0,0,0,.16)!important;
@@ -1240,3 +1239,5 @@
  let observer=null,observedFrame=null;
  let repairing=false;
  let scheduled=false;
+ let lastMood='lesson_idle';
+ let repairCount=0;
