@@ -15,7 +15,7 @@ const webpSize=f=>{const b=fs.readFileSync(f);assert.equal(b.toString('ascii',0,
  return [b.readUInt16LE(26)&0x3fff,b.readUInt16LE(28)&0x3fff]};
 for(const it of cat.items){
  if(it.slot!=='body'||!it.full)continue;
- for(const [a,f] of Object.entries(it.art)){assert.ok(fs.existsSync(path.join(root,f)),'missing '+f);assert.deepEqual(webpSize(path.join(root,f)),[512,768],f)}
+ for(const [a,f] of Object.entries(it.art)){assert.ok(fs.existsSync(path.join(root,f)),'missing '+f);assert.deepEqual(webpSize(path.join(root,f)),[768,1152],f)}
  for(const l of ['tr','en','de','fr','ar'])assert.ok(it.name&&it.name[l],it.id+' name '+l);
 }
 const NEW=['ot_thobe_burgundy','ot_thobe_black','ot_dress_pink_hijab','ot_eid_blue_vest','ot_robe_ramadan_lanterns','ot_thobe_white_turban','ot_dress_blue_hijab_shawl','ot_kaftan_fur_winter','ot_robe_purple_gold','ot_kaftan_iznik','ot_robe_green_turban','ot_dress_green_gold_hijab','ot_robe_starry_night','ot_kaftan_emerald_pearl_hijab','ot_kaftan_sultan','ot_robe_brown_tasbih','ot_thobe_kufi_knit','ot_thobe_brown_vest','ot_thobe_mosque_scarf','ot_robe_green_vest_dark','ot_cloak_green','ot_robe_white_green_shawl','ot_robe_brown_gold_sash','ot_robe_green_sash','ot_robe_navy_crescent','ot_robe_green_gold_vest','ot_robe_white_crescent','ot_robe_navy_gold_sash','ot_robe_burgundy_gold','ot_robe_black_gold'];

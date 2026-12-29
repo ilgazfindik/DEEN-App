@@ -1,3 +1,14 @@
+  afterCount=q.filter(x=>String(x?.stage_id||x?.stageId||'')===TARGET).length;installed=true;
+  document.documentElement.dataset.deenU01S04Enrichment='ready';
+  try{document.dispatchEvent(new CustomEvent('deen:content:enriched',{detail:{version:VERSION,build:BUILD,target:TARGET,added,ids:ITEMS.map(x=>x.id)}}))}catch(_){}
+  setTimeout(()=>{try{window.DEEN_QUESTION_COVERAGE?.scan?.()}catch(_){}},0);
+  return true;
+ }
+ [0,120,420,1000,2200].forEach(ms=>setTimeout(()=>{if(!installed)install()},ms));
+ window.DEEN_CONTENT_ENRICHMENT_V865={
+  version:VERSION,build:BUILD,target:TARGET,ids:ITEMS.map(x=>x.id),install,
+  check:()=>({version:VERSION,build:BUILD,ready:installed,target:TARGET,attempts,added,beforeCount,afterCount,formats:['fill_blank','match','odd_one_out','card','mcq'],concepts:['u01-daily-honesty','u01-values-in-action','u01-daily-ethics','u01-worship-ethics-link']})
+ };
 })();
 </script>
 
@@ -632,17 +643,3 @@
   ready=found===Object.keys(REPAIRS).length;
   document.documentElement.dataset.deenU01MobileReadability=ready?'ready':'partial';
   try{document.dispatchEvent(new CustomEvent('deen:u01:mobile-readability',{detail:{version:VERSION,build:BUILD,ready,found,changed}}))}catch(_){}
-  setTimeout(()=>{try{window.DEEN_QUESTION_COVERAGE?.scan?.()}catch(_){};try{window.DEEN_U01_FINAL_QA?.run?.()}catch(_){}},0);
-  return ready;
- }
- [0,120,420,1000,2200].forEach(ms=>setTimeout(()=>{if(!ready)apply()},ms));
- window.DEEN_U01_MOBILE_READABILITY_QA={version:VERSION,build:BUILD,ids:Object.keys(REPAIRS),apply,check:()=>({version:VERSION,build:BUILD,ready,attempts,found,changed,repairCount:Object.keys(REPAIRS).length})};
-})();
-</script>
-
-<!-- DEEN v8.7.3 — U01 Flow Balance -->
-<script id="deen-v873-u01-flow-balance-runtime">
-(()=>{
- if(window.__deenV873FlowBalance)return;window.__deenV873FlowBalance=true;
- const VERSION='8.7.3-U01-FLOW-BALANCE',BUILD='873flow1';
- const FAMILY={mcq:'choice',card:'choice',true_false:'binary',fill_blank:'construct',match:'connect',sequence:'order',scenario:'application',odd_one_out:'discriminate',listen_select:'audio',pronunciation:'voice'};

@@ -1,3 +1,21 @@
+    pronunciation:'pronunciation',pronounce:'pronunciation',speaking:'pronunciation',repeat_after_me:'pronunciation',speak:'pronunciation',
+    image_word_match:'image_word_match',color_shape_sort:'color_shape_sort',puzzle_complete:'puzzle_complete',
+    listen_point:'listen_point',happy_path:'happy_path',sticker_reward:'sticker_reward',
+    emote_choice:'emote_choice',drag_drop_place:'drag_drop_place'
+   };
+
+   if(ALIAS[raw])return ALIAS[raw];
+   if(Array.isArray(q?.pairs))return'match';
+   if(Array.isArray(q?.correct_order)||Array.isArray(q?.sequence))return'sequence';
+   if(Array.isArray(q?.options_tr)||Array.isArray(q?.options))return'mcq';
+   return'fill_blank';
+  }
+
+  // Aile haritasını al
+  function getFamily(type){
+   return FAMILY_MAP[type]||'other';
+  }
+
   // Zorluk hesaplama (çocuk için basitleştirilmiş)
   function difficulty(q){
    const d={easy:0,medium:1,hard:2}[String(q?.difficulty||'').toLowerCase()]??1;

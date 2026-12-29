@@ -1,3 +1,6 @@
+    }
+    if(st.nextLearning)return{kind:st.nextLearning.kind,label:st.nextLearning.kind==='final'?'FİNALE GİR':'SIRADAKİ MİNİ DERS',action:st.nextLearning.action,title:st.nextLearning.kind==='final'?st.nextLearning.title:'Bugünkü yeni öğrenmeye devam et.',detail:st.nextLearning.title+' · '+st.nextLearning.detail};
+    if(st.reviewAvailable)return{kind:'review',label:'HIZLI TEKRAR',action:"startSmartReview('quick')",title:'Yeni içerik tamamlandı.',detail:'Bugün kısa bir tekrar yaparak hafızanı canlı tutabilirsin.'};
     return{kind:'done',label:'YOLA DÖN',action:'DEEN_SHOW_PATH()',title:'Bugünkü öğrenme hazır.',detail:'Kaldığın noktadan devam edebilirsin.'};
   }
   function evaluate(date=day(),notify=true){
@@ -265,5 +268,3 @@
     const r=safe(claimedResult?.reward||c.reward);
     if(kind==='daily')return[{icon:'◇',value:Number(r.sparkles)||0,label:deenL("Pırıltı","Sparkles","Funkeln","Éclats","بريق"),key:'sparkles'}];
     return[{icon:'XP',value:Number(r.xp)||0,label:'XP',key:'xp'},{icon:'◇',value:Number(r.sparkles)||0,label:deenL("Pırıltı","Sparkles","Funkeln","Éclats","بريق"),key:'sparkles'},{icon:'❄',value:Number(r.freeze)||0,label:deenL('Seri koruması','Streak freeze','Serienschutz','Protection de série','حماية السلسلة'),key:'freeze'}];
-  }
-  function animateNumber(el,target){target=Math.max(0,Math.round(Number(target)||0));if(off()||target<2){el.textContent='+'+target;return}const start=performance.now(),dur=520;const tick=t=>{const p=Math.min(1,Math.max(0,(t-start)/dur)),e=1-Math.pow(1-p,3);el.textContent='+'+Math.round(target*e);if(p<1)requestAnimationFrame(tick)};requestAnimationFrame(tick)}
