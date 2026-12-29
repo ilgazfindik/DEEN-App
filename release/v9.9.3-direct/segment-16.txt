@@ -1,4 +1,3 @@
-.v624-hearts{display:inline-flex;gap:3px}.v624-heart{font-size:11px;line-height:1;filter:drop-shadow(0 0 6px rgba(255,119,115,.13));transition:transform .2s ease,opacity .2s ease}.v624-heart.on{color:#ff8d80}.v624-heart.off{color:#35505a;filter:none;opacity:.62}.v624-heart.warn{animation:v624HeartWarn .48s ease}.v624-heart-burst{animation:v624HeartBurst .55s cubic-bezier(.16,1,.3,1)}
 @keyframes v624HeartWarn{0%,100%{transform:scale(1)}35%{transform:scale(1.25) rotate(-7deg)}65%{transform:scale(.92) rotate(6deg)}}
 @keyframes v624HeartBurst{0%{transform:scale(1)}30%{transform:scale(1.35)}100%{transform:scale(1)}}
 .v624-energy-modal{position:relative;overflow:hidden}.v624-energy-modal:before{content:"";position:absolute;inset:-70px -60px auto;height:170px;background:radial-gradient(circle,rgba(255,123,111,.13),transparent 64%);pointer-events:none}.v624-energy-icon{width:72px;height:72px;margin:0 auto 10px;border-radius:23px;display:grid;place-items:center;border:1px solid rgba(255,137,122,.24);background:radial-gradient(circle at 38% 28%,rgba(255,181,154,.22),transparent 42%),linear-gradient(180deg,#3a2020,#15252c);font-size:35px;box-shadow:0 18px 38px rgba(0,0,0,.22)}
@@ -390,3 +389,5 @@
       {key:'mastery_rehearsal',title:'Ustalık Provası',goal:'Challenge öncesi karma ve daha zor bir prova yap.',types:['scenario','error_spotting','progressive_recall','multiple_choice','matching','fill_blank'],cog:['recall','application'],dif:['medium','hard'],target:6,accent:'#e5cf87',adaptive:true}
     ],
     recall4:[
+      {key:'active_recall',title:'Aktif Hatırlama',goal:'Temel yapıyı ipucusuz geri çağır.',types:['progressive_recall','fill_blank','next_word','missing_item'],cog:['recall'],dif:['easy','medium'],target:5,accent:'#6bcfda'},
+      {key:'structure',title:'Sırayı Kur',goal:'Öğrendiklerini doğru sıra ve yapı içinde hatırla.',types:['build_sequence','next_word','matching','fill_blank'],cog:['recall','application'],dif:['easy','medium'],target:5,accent:'#75cbd2'},

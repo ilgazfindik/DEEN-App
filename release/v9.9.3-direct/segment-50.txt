@@ -1,3 +1,28 @@
+      if(item?.surahId!==id)return false;
+      const t=Date.parse(item?.dueAt);
+      return Number.isFinite(t)&&t<=max;
+    });
+  }
+  function status(q,id,s){
+    if(dueForSurah(q,id))return 'review_due';
+    if(s?.status==='memorized')return 'memorized';
+    if(s?.status==='learning'||s?.startedAt)return 'learning';
+    return 'not_started';
+  }
+  function label(st){
+    return ({
+      not_started:'BAŞLANMADI',
+      learning:'ÖĞRENİLİYOR',
+      memorized:'EZBERLENDİ',
+      review_due:'TEKRAR ZAMANI'
+    })[st]||'BAŞLANMADI';
+  }
+  function when(iso){
+    if(!iso)return 'Henüz çalışılmadı';
+    const d=new Date(iso);
+    if(!Number.isFinite(d.getTime()))return 'Henüz çalışılmadı';
+    const now=new Date();
+    const key=x=>x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0')+'-'+String(x.getDate()).padStart(2,'0');
     if(key(d)===key(now))return 'Bugün çalışıldı';
     const y=new Date(now); y.setDate(now.getDate()-1);
     if(key(d)===key(y))return 'Dün çalışıldı';
@@ -1002,26 +1027,3 @@
 }
 .deen-mem-overview div{
   padding:10px 5px;border:1px solid rgba(82,137,140,.17);
-  border-radius:12px;background:#09242c;text-align:center
-}
-.deen-mem-overview strong{display:block;color:#e7f7f3;font-size:14px}
-.deen-mem-overview small{
-  display:block;margin-top:4px;color:#6e8c8b;
-  font-size:7px;line-height:1.15
-}
-.deen-mem-done{
-  padding:17px;border:1px solid rgba(190,159,80,.2);border-radius:18px;
-  background:linear-gradient(180deg,#133536,#0a272e);text-align:center
-}
-.deen-mem-done strong{display:block;color:#e9dec0;font-size:19px}
-.deen-mem-done span{
-  display:block;margin-top:7px;color:#8fa5a0;font-size:9px;line-height:1.5
-}
-@media(max-width:370px){
-  .deen-mem-overview{grid-template-columns:repeat(2,1fr)}
-}
-</style>
-<script id="deen-v10922-ikhlas-memorization-js">
-(()=>{
-  if(window.__deenV10922IkhlasMemorization)return;
-  window.__deenV10922IkhlasMemorization=true;

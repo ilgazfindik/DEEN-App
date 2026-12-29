@@ -746,10 +746,10 @@ html:lang(ko) *{
   // separate runs. Isolate every "n / m" left-to-right (LRI … PDI) in text added while the page is right-to-left.
   (()=>{
     const RE=/(^|[^⁦\d])(\d+\s*\/\s*\d+)(?!\d|⁩)/g;
-    // Turkish screens: the stage title "Ünite Challenge" is a translation key in every language; only its Turkish face changes.
+    // Turkish screens: "Ünite Challenge" and the like are translation keys in every language; only their Turkish face changes.
     const tr=()=>/^tr/.test(document.documentElement.lang||'tr'),rtl=()=>document.documentElement.dir==='rtl',on=()=>rtl()||tr();
     const fix=n=>{const d=n.data;let v=d;
-      if(tr()&&v.indexOf('Challenge')>=0)v=v.replace(/Ünite Challenge/g,'Ünite Meydan Okuması');
+      if(tr()&&/Challenge|Daily Journey|Smart Review/.test(v))v=v.replace(/10 Soru(?:luk)? Challenge/g,'10 Soruluk Meydan Okuma').replace(/([\wçğıöşüÇĞİÖŞÜ’'.]) Challenge(?=$|[\s.,·!?:)])/g,'$1 Meydan Okuması').replace(/Challenge (?=öncesi|ödülü|hazır|XP)/g,'Meydan okuma ').replace(/\bChallenge\b/g,'Meydan Okuma').replace(/Daily Journey/g,'Bugünkü Yolculuk').replace(/Smart Review/g,'Akıllı Tekrar');
       if(rtl()&&v.indexOf('/')>=0&&!/[A-Za-zÇĞİÖŞÜçğıöşü]{2}/.test(v)){RE.lastIndex=0;v=v.replace(RE,(m,p,c)=>p+'\u2066'+c+'\u2069')}
       if(v!==d)n.data=v};
     const walk=root=>{if(!root)return;if(root.nodeType===3){fix(root);return}if(root.nodeType!==1||/^(SCRIPT|STYLE|TEXTAREA|INPUT)$/.test(root.nodeName))return;const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);while(w.nextNode())fix(w.currentNode)};
@@ -760,6 +760,11 @@ html:lang(ko) *{
     start();
     new MutationObserver(()=>{if(on()&&document.body)walk(document.body)}).observe(document.documentElement,{attributes:true,attributeFilter:['dir','lang']});
   })();
+
+  // Arabic counts its nouns in five ways: 1, 2, 3-10, 11-99 and whole hundreds. The third argument asks for the form after a
+  // preposition or a verb (بعد يومين), which differs for two.
+  const NOUN={'يوم':['يوم واحد','يومان','يومين','أيام','يومًا'],'درس':['درس واحد','درسان','درسين','دروس','درسًا'],'سؤال':['سؤال واحد','سؤالان','سؤالين','أسئلة','سؤالًا'],'آية':['آية واحدة','آيتان','آيتين','آيات','آية'],'نقطة':['نقطة واحدة','نقطتان','نقطتين','نقاط','نقطة'],'بطاقة':['بطاقة واحدة','بطاقتان','بطاقتين','بطاقات','بطاقة']};
+  window.DEEN_AR=(n,noun,after)=>{const f=NOUN[noun],k=Number(n),r=k%100;if(!f||!Number.isFinite(k))return n+' '+noun;if(k===1)return f[0];if(k===2)return f[after?2:1];return n+' '+(r>=3&&r<=10?f[3]:r>=11?f[4]:noun)};
 
   window.DEEN_TYPOGRAPHY={
     version:'10.8.9',
@@ -1277,29 +1282,3 @@ html:lang(ur){
 
   // One initial pass is enough because these styles ship in the final release segment.
   // A second delayed pass covers any late parser/layout timing without a permanent observer.
-  // Moving parser-owned style nodes during document.write can stall the parser.
-  // Enforce the cascade only after the assembled document has finished parsing.
-  const ready=()=>{enforce();setTimeout(enforce,120)};
-  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',ready,{once:true});
-  else ready();
-
-  window.DEEN_TYPOGRAPHY_LOCK={
-    version:'10.9.6',
-    build:'9200metacascadefix1',
-    family:'Nunito Sans',
-    neonPreserved:true,
-    multilingual:true,
-    observer:false,
-    enforce,
-    check:()=>({
-      locked:document.documentElement.dataset.deenTypographyLocked==='1',
-      font:getComputedStyle(document.body).fontFamily,
-      typography:!!document.getElementById('deen-v1089-multilingual-typography-css'),
-      readability:!!document.getElementById('deen-v1090-readability-guard-css'),
-      freeze:!!document.getElementById('deen-v1091-typography-freeze-css'),
-      observer:false
-    })
-  };
-})();
-</script>
-

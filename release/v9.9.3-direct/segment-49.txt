@@ -1,3 +1,22 @@
+    return true;
+  }
+  function render(){
+    nav();
+    const root=document.getElementById('leagueScreenBody');
+    if(!root)return false;
+    const q=ensure(),cur=current();
+    const started=q.startedSurahs.length;
+    const memorized=q.memorizedSurahs.length;
+    const due=q.reviewQueue.length;
+    const progress=Math.min(100,Math.round((memorized/SURAHS.length)*100));
+    root.innerHTML=
+      '<div class="deen-quran-shell">'+
+        '<div class="deen-quran-kicker">KUR’AN ÖĞRENME MERKEZİ</div>'+
+        '<h1 class="deen-quran-title">Kur’an Yolculuğun</h1>'+
+        '<p class="deen-quran-sub">Sureleri adım adım öğren, ezberini güçlendir ve düzenli tekrarlarla hatırla.</p>'+
+        '<section class="deen-quran-hero">'+
+          '<div class="mini">'+(started?'DEVAM ET':'İLK ADIM')+'</div>'+
+          '<h2>'+cur.name+' Suresi</h2>'+
           '<p>'+cur.ayahs+' ayet · Dinle → parçala → anla → hatırla → ezberden tamamla</p>'+
           '<div class="deen-quran-progress"><i style="width:'+progress+'%"></i></div>'+
           '<button class="deen-quran-primary" type="button" onclick="DEEN_QURAN.openSurah(\''+cur.id+'\')">'+(started?'ÇALIŞMAYA DEVAM ET':'SURE ÖĞRENMEYE BAŞLA')+'</button>'+
@@ -1160,28 +1179,3 @@
     end.setHours(23,59,59,999);
     const max=end.getTime();
     return (q?.review?.queue||q?.reviewQueue||[]).some(item=>{
-      if(item?.surahId!==id)return false;
-      const t=Date.parse(item?.dueAt);
-      return Number.isFinite(t)&&t<=max;
-    });
-  }
-  function status(q,id,s){
-    if(dueForSurah(q,id))return 'review_due';
-    if(s?.status==='memorized')return 'memorized';
-    if(s?.status==='learning'||s?.startedAt)return 'learning';
-    return 'not_started';
-  }
-  function label(st){
-    return ({
-      not_started:'BAŞLANMADI',
-      learning:'ÖĞRENİLİYOR',
-      memorized:'EZBERLENDİ',
-      review_due:'TEKRAR ZAMANI'
-    })[st]||'BAŞLANMADI';
-  }
-  function when(iso){
-    if(!iso)return 'Henüz çalışılmadı';
-    const d=new Date(iso);
-    if(!Number.isFinite(d.getTime()))return 'Henüz çalışılmadı';
-    const now=new Date();
-    const key=x=>x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0')+'-'+String(x.getDate()).padStart(2,'0');

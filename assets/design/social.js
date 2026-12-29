@@ -71,7 +71,7 @@
    stages:['Petit','Jeune','Sage'],grew:(a,s)=>a+' a grandi : maintenant '+s+' !',stageNext:(n,s)=>'encore '+n+' XP avant '+s,
    notes:[s=>'Aujourd’hui on a étudié « '+s+' ». On continue demain !',s=>'« '+s+' » était beau. Raconte-le à quelqu’un aujourd’hui.',s=>'Un pas de plus : « '+s+' ». Je suis fier de toi !',s=>'« '+s+' » terminé. Peu mais régulier, c’est le mieux.'],
    repairQuest:'Gratuit : 2 leçons aujourd’hui',repairQuestOn:(d,n)=>'Encore '+(n-d)+' leçon(s) aujourd’hui pour rétablir ta série',repairQuestDone:v=>'Ta série de '+v+' jours est de retour !'},
-  ar:{sure:'هل أنت متأكد؟ المس مرة أخرى للمغادرة',lgName:x=>'دوري '+x,place:n=>'المركز '+n,left:n=>'بقي '+n+' أيام',tapHint:'المس شخصًا للإبلاغ عن اسمه أو إخفائه.',rep:'الإبلاغ عن الاسم',hide:'إخفاء هذا الشخص',show:'إظهار مجددًا',kick:'إزالة من الحلقة',repHk:'الإبلاغ عن اسم الحلقة',repOk:'شكرًا، وصلنا بلاغك.',anon:'شخص مخفي',opts:'خيارات',back:'رجوع',badName:'لا يمكن استخدام هذا الاسم. اختر اسمًا آخر.',today:'اليوم',dq:'أسئلة اليوم',dqSub:'5 أسئلة · نفسها للجميع',dqDone:n=>n+'/5 · مشاركة',league:'الدوري',season:'الموسم',
+  ar:{sure:'هل أنت متأكد؟ المس مرة أخرى للمغادرة',lgName:x=>'دوري '+x,place:n=>'المركز '+n,left:n=>'بقي '+DEEN_AR(n,'يوم'),tapHint:'المس شخصًا للإبلاغ عن اسمه أو إخفائه.',rep:'الإبلاغ عن الاسم',hide:'إخفاء هذا الشخص',show:'إظهار مجددًا',kick:'إزالة من الحلقة',repHk:'الإبلاغ عن اسم الحلقة',repOk:'شكرًا، وصلنا بلاغك.',anon:'شخص مخفي',opts:'خيارات',back:'رجوع',badName:'لا يمكن استخدام هذا الاسم. اختر اسمًا آخر.',today:'اليوم',dq:'أسئلة اليوم',dqSub:'5 أسئلة · نفسها للجميع',dqDone:n=>n+'/5 · مشاركة',league:'الدوري',season:'الموسم',
    start:'ابدأ',next:'التالي',finish:'إنهاء',correct:'صحيح!',wrong:'الإجابة الصحيحة:',share:'مشاركة',copied:'تم النسخ',close:'إغلاق',
    dqTitle:'أسئلة اليوم',dqEnd:n=>n+'/5 صحيحة',dqStreak:n=>'☀ '+n+' أيام متتالية من سؤال اليوم',dqXp:n=>'+'+n+' XP',dqTomorrow:'أسئلة جديدة غدًا.',
    tiers:['غرسة','برعم','وردة','دلب','نور'],week:'هذا الأسبوع',endsIn:d=>'ينتهي الدوري بعد '+d+' أيام',endsToday:'ينتهي الدوري الليلة',
@@ -299,6 +299,8 @@
   if(!l.length)return;l.forEach(k=>pay1(k,st));save();haptic('success');sound('reward');openSeason(true);renderRow();
  }
  const ALL={tr:'Hepsini al',en:'Claim all',de:'Alle holen',fr:'Tout prendre',ar:'استلم الكل'};
+ // The circle gets a new code with every removal (supabase/migrations/20261229_halka_remove_new_code.sql).
+ const KICKED={tr:'Halkadan çıkarıldı. Halkanın kodu yenilendi.',en:'Removed from the circle. The circle has a new code.',de:'Aus dem Kreis entfernt. Der Kreis hat einen neuen Code.',fr:'Retiré du cercle. Le cercle a un nouveau code.',ar:'أُخرج من الحلقة. صار للحلقة رمز جديد.'};
  const STEP_H=104,pathX=n=>50+27*Math.sin((n-1)*Math.PI/3.2);
  function openSeason(keep){
   const t=T(),s=season(),sp=ov&&keep?ov.querySelector('.soc-body').scrollTop:0;
@@ -385,7 +387,7 @@
  async function person(fn,args,thanks){
   const mine=ov,c=await signedIn(),t=T();if(!c)return openLeague();let error=null;try{({error}=await c.rpc(fn,args||{}))}catch(e){error=e}
   if(error){try{toast(t.offline)}catch(_){}return}
-  if(thanks){try{toast(t.repOk)}catch(_){}}
+  if(thanks){try{toast(typeof thanks==='string'?thanks:t.repOk)}catch(_){}}
   await fetchBoards();if(ov===mine)paintLeague();
  }
  function paintLeague(){
@@ -472,7 +474,7 @@
   else if(a==='report')person('league_report',{p_pid:b.dataset.p},true);
   else if(a==='hide')person('league_hide',{p_pid:b.dataset.p,p_on:true});
   else if(a==='unhide')person('league_hide',{p_pid:b.dataset.p,p_on:false});
-  else if(a==='kick')person('halka_remove',{p_pid:b.dataset.p});
+  else if(a==='kick')person('halka_remove',{p_pid:b.dataset.p},KICKED[lang()]||KICKED.tr);
   else if(a==='hkreport')person('halka_report',{},true);
   else if(a==='hkleave'){const calm=()=>{delete b.dataset.sure;b.textContent=T().halkaLeave};if(b.dataset.sure){calm();halka('halka_leave')}else{b.dataset.sure='1';b.textContent=T().sure;haptic('select');setTimeout(()=>{if(b.isConnected&&b.dataset.sure)calm()},5000)}}
   else if(a==='hkinvite'){const c=hboard?.halka?.code;if(c)share(T().halkaShare(c)+'\n'+SITE)}

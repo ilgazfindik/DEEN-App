@@ -1,6 +1,3 @@
-  transform:none!important;
-  border-radius:50%!important;
-  border:1px solid rgba(229,199,133,.28)!important;
   background:rgba(13,45,52,.82)!important;
   color:#f2dca9!important;
   font-size:13px!important;
@@ -1238,3 +1235,8 @@
  if(window.__deenV9938StableCompanionLock)return;
  window.__deenV9938StableCompanionLock=true;
  window.__DEEN_COMPANION_ASSET_MODE=true;
+
+ const VERSION='9.9.56-EVENT-COMPANION-LOCK';
+ let observer=null,observedFrame=null;
+ let repairing=false;
+ let scheduled=false;

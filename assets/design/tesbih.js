@@ -99,7 +99,7 @@
    tap:'انقر · اضغط مطولًا للتصفير',round:n=>'الدورة '+n,today:n=>'اليوم '+n,done:n=>'تمّ '+n,next:z=>'التالي: '+z,allDone:'اكتمل التسبيح',again:'ابدأ من جديد',cont:'متابعة',
    reset:'تم تصفير العداد',add:'أضف ذكرك',addName:'اسم الذكر',addCount:'كم مرة؟',save:'حفظ',cancel:'إلغاء',del:'حذف',mine:'أذكاري',
    vib:'الاهتزاز',on:'مفعّل',off:'متوقف',close:'إغلاق',back:'رجوع',free:'مجاني',owned:'لديك',use:'استخدم',inUse:'مستخدمة',buy:'شراء',
-   earnLv:n=>'تُفتح في المستوى '+n,earnSt:n=>'تُفتح بسلسلة '+n+' يومًا',need:'تحتاج إلى بعض البريق. أنهِ دروسًا لتكسبه.',bought:'المسبحة لك وهي مستخدمة الآن.',
+   earnLv:n=>'تُفتح في المستوى '+n,earnSt:n=>'تُفتح بسلسلة '+DEEN_AR(n,'يوم',1),need:'تحتاج إلى بعض البريق. أنهِ دروسًا لتكسبه.',bought:'المسبحة لك وهي مستخدمة الآن.',
    only:'المظهر فقط: الذكر والعداد واحد مع كل مسبحة.',privateNote:'لا يُحتسب الذكر بالنقاط؛ هذا العدد لا يراه غيرك.',
    entry:'المسبحة',entryD:'عُدّ أذكارك بنقرة. يُحفظ موضعك.',entryGo:'افتح المسبحة',where:(z,n,t)=>z+' '+n+' / '+t,
    rar:{common:'عادي',rare:'نادر',epic:'ملحمي',legendary:'أسطوري'},
@@ -115,7 +115,7 @@
   fr:{sandal:'Santal',rosewood:'Bois de rose',kuka:'Kuka',meer:'Écume de mer',turq:'Turquoise',tiger:'Œil-de-tigre',oltu:'Pierre d’Oltu',coral:'Corail',amethyst:'Améthyste',crystal:'Cristal',obsidian:'Obsidienne',telkari:'Filigrane d’argent',ramazan:'Ramadan',bayram:'Aïd',
    _:{event:'Événement',earnLs:n=>'Débloqué après '+n+' leçons',earnEv:'Arrive avec un événement spécial',view:'Vue',ring:'Anneau',col:'Vertical',row:'Horizontal',pullV:'Tire le chapelet vers le bas ou touche · maintiens pour remettre à zéro',pullH:'Fais glisser le chapelet sur le côté ou touche · maintiens pour remettre à zéro',tabBeads:'Chapelet',tabBg:'Fond',tabFlag:'Drapeau',noFlag:'Sans drapeau',flagOnly:'Le drapeau n’apparaît que sur l’imame et près du compteur ; il est gratuit.',bgOnly:'Le fond change au fil de ton dhikr. Le compteur et le dhikr sont les mêmes avec chaque fond.'}},
   ar:{sandal:'صندل',rosewood:'خشب الورد',kuka:'كوكا',meer:'حجر المرشوم',turq:'فيروز',tiger:'عين النمر',oltu:'حجر أولتو',coral:'مرجان',amethyst:'جمشت',crystal:'كريستال',obsidian:'سبج',telkari:'تخريم فضي',ramazan:'رمضان',bayram:'العيد',
-   _:{event:'مناسبة',earnLs:n=>'تُفتح بعد '+n+' درسًا',earnEv:'تأتي مع مناسبة خاصة',view:'العرض',ring:'حلقة',col:'عمودي',row:'أفقي',pullV:'اسحب المسبحة إلى الأسفل أو انقر · اضغط مطولًا للتصفير',pullH:'حرّك المسبحة إلى الجانب أو انقر · اضغط مطولًا للتصفير',tabBeads:'المسبحة',tabBg:'الخلفية',tabFlag:'العلم',noFlag:'بدون علم',flagOnly:'يظهر العلم على الإمامة وبجانب العدّاد فقط، وهو مجاني.',bgOnly:'تتغير الخلفية مع تقدّم ذكرك. العدّاد والذكر واحد مع كل خلفية.'}}
+   _:{event:'مناسبة',earnLs:n=>'تُفتح بعد '+DEEN_AR(n,'درس',1),earnEv:'تأتي مع مناسبة خاصة',view:'العرض',ring:'حلقة',col:'عمودي',row:'أفقي',pullV:'اسحب المسبحة إلى الأسفل أو انقر · اضغط مطولًا للتصفير',pullH:'حرّك المسبحة إلى الجانب أو انقر · اضغط مطولًا للتصفير',tabBeads:'المسبحة',tabBg:'الخلفية',tabFlag:'العلم',noFlag:'بدون علم',flagOnly:'يظهر العلم على الإمامة وبجانب العدّاد فقط، وهو مجاني.',bgOnly:'تتغير الخلفية مع تقدّم ذكرك. العدّاد والذكر واحد مع كل خلفية.'}}
  };
  for(const k in T2){const x=T2[k];Object.assign(T[k],x._);delete x._;Object.assign(T[k].names,x);T[k].rar.event=T[k].event}
  const t=()=>T[lang()];

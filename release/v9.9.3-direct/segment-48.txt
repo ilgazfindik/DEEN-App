@@ -1,3 +1,32 @@
+    const medal=document.getElementById('resultMedal');
+    if(!medal)return false;
+    medal.classList.add('deen-result-badge-art');
+    medal.dataset.badgeId=id;
+    medal.setAttribute('role','img');
+    let label=id;
+    try{label=badges().find(b=>b.id===id)?.name||id}catch(_){}
+    medal.setAttribute('aria-label','Yeni rozet · '+label);
+    window.DEEN_BADGE_ART.apply(medal,id,{size:118});
+    lastResultBadges=[...ids];
+    return true;
+  }
+
+  document.addEventListener('deen:lesson-result-before',()=>{
+    lessonBefore=snapshot();
+    lastResultBadges=[];
+    clearResultArt();
+  },true);
+  document.addEventListener('deen:lesson-result',()=>{
+    const ids=diff(lessonBefore);
+    lessonBefore=null;
+    if(ids.length)requestAnimationFrame(()=>renderResultBadge(ids));
+  },true);
+
+  document.addEventListener('deen:section-result-before',()=>{
+    sectionBefore=snapshot();
+    lastResultBadges=[];
+    clearResultArt();
+  },true);
   document.addEventListener('deen:section-result',()=>{
     const ids=diff(sectionBefore);
     sectionBefore=null;
@@ -977,22 +1006,3 @@ window.DEEN_DOM_WATCH={on,count:()=>fns.length};
     b.setAttribute('aria-label','Kur’an öğrenme merkezi');
     const svg=b.querySelector('svg');
     if(svg)svg.innerHTML='<path d="M4.5 5.5c2.6-.7 5-.2 7.5 1.5v11.5c-2.5-1.7-4.9-2.2-7.5-1.5z"/><path d="M19.5 5.5c-2.6-.7-5-.2-7.5 1.5v11.5c2.5-1.7 4.9-2.2 7.5-1.5z"/><path d="M12 7v11.5"/>';
-    return true;
-  }
-  function render(){
-    nav();
-    const root=document.getElementById('leagueScreenBody');
-    if(!root)return false;
-    const q=ensure(),cur=current();
-    const started=q.startedSurahs.length;
-    const memorized=q.memorizedSurahs.length;
-    const due=q.reviewQueue.length;
-    const progress=Math.min(100,Math.round((memorized/SURAHS.length)*100));
-    root.innerHTML=
-      '<div class="deen-quran-shell">'+
-        '<div class="deen-quran-kicker">KUR’AN ÖĞRENME MERKEZİ</div>'+
-        '<h1 class="deen-quran-title">Kur’an Yolculuğun</h1>'+
-        '<p class="deen-quran-sub">Sureleri adım adım öğren, ezberini güçlendir ve düzenli tekrarlarla hatırla.</p>'+
-        '<section class="deen-quran-hero">'+
-          '<div class="mini">'+(started?'DEVAM ET':'İLK ADIM')+'</div>'+
-          '<h2>'+cur.name+' Suresi</h2>'+

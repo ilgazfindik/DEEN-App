@@ -1,8 +1,3 @@
-
- const VERSION='9.9.56-EVENT-COMPANION-LOCK';
- let observer=null,observedFrame=null;
- let repairing=false;
- let scheduled=false;
  let lastMood='lesson_idle';
  let repairCount=0;
 
@@ -1236,3 +1231,8 @@
   pointer-events:none!important;
   user-select:none!important;
   -webkit-user-drag:none!important;
+  transform-origin:50% 88%!important;
+}
+
+/* Same slot, small visual-normalization differences inside the slot only. */
+#lesson .question-frame .deen-character-question-avatar[data-animal="lion"]{

@@ -1,3 +1,30 @@
+  // Moving parser-owned style nodes during document.write can stall the parser.
+  // Enforce the cascade only after the assembled document has finished parsing.
+  const ready=()=>{enforce();setTimeout(enforce,120)};
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',ready,{once:true});
+  else ready();
+
+  window.DEEN_TYPOGRAPHY_LOCK={
+    version:'10.9.6',
+    build:'9200metacascadefix1',
+    family:'Nunito Sans',
+    neonPreserved:true,
+    multilingual:true,
+    observer:false,
+    enforce,
+    check:()=>({
+      locked:document.documentElement.dataset.deenTypographyLocked==='1',
+      font:getComputedStyle(document.body).fontFamily,
+      typography:!!document.getElementById('deen-v1089-multilingual-typography-css'),
+      readability:!!document.getElementById('deen-v1090-readability-guard-css'),
+      freeze:!!document.getElementById('deen-v1091-typography-freeze-css'),
+      observer:false
+    })
+  };
+})();
+</script>
+
+
 <!-- DEEN v10.9.2 — Luxury Neon Home V1 -->
 <style id="deen-v1092-luxury-neon-home-css">
 /* DEEN v10.9.5 — Luxury Neon Home V1.3: visibly bold phone typography. */
@@ -1289,32 +1316,3 @@ window.DEEN_REWARD_BADGE_ART={
   function renderResultBadge(ids){
     const id=(ids||[])[0];
     if(!id||!window.DEEN_BADGE_ART?.known?.(id))return false;
-    const medal=document.getElementById('resultMedal');
-    if(!medal)return false;
-    medal.classList.add('deen-result-badge-art');
-    medal.dataset.badgeId=id;
-    medal.setAttribute('role','img');
-    let label=id;
-    try{label=badges().find(b=>b.id===id)?.name||id}catch(_){}
-    medal.setAttribute('aria-label','Yeni rozet · '+label);
-    window.DEEN_BADGE_ART.apply(medal,id,{size:118});
-    lastResultBadges=[...ids];
-    return true;
-  }
-
-  document.addEventListener('deen:lesson-result-before',()=>{
-    lessonBefore=snapshot();
-    lastResultBadges=[];
-    clearResultArt();
-  },true);
-  document.addEventListener('deen:lesson-result',()=>{
-    const ids=diff(lessonBefore);
-    lessonBefore=null;
-    if(ids.length)requestAnimationFrame(()=>renderResultBadge(ids));
-  },true);
-
-  document.addEventListener('deen:section-result-before',()=>{
-    sectionBefore=snapshot();
-    lastResultBadges=[];
-    clearResultArt();
-  },true);

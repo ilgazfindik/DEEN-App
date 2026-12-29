@@ -1,3 +1,12 @@
+      '<div class="deen-wbw-tabs">'+[1,2,3,4].map(n=>
+        '<button class="deen-wbw-tab'+(view.ayah===n?' active':'')+'" type="button" onclick="DEEN_QURAN_WBW.setAyah('+n+')">Ayet '+n+'</button>'
+      ).join('')+'</div>'+
+      '<section class="deen-wbw-card">'+
+        '<div class="deen-wbw-kicker">İHLÂS · '+view.ayah+'. AYET</div>'+
+        '<div class="deen-wbw-verse">'+
+          list.map(item=>{
+            const row=p.words[item.key]||{};
+            return '<button class="deen-wbw-word'+(row.known?' known':'')+(view.selectedId===item.id?' selected':'')+'" type="button" onclick="DEEN_QURAN_WBW.choose(\''+esc(item.id)+'\')">'+esc(item.arabic)+'</button>';
           }).join('')+
         '</div>'+
         detailHtml()+
@@ -266,6 +275,3 @@ DEEN_QURAN.practice=function(id,type,ayah){let sid=id;if(!IDS.includes(sid)){aya
 window.DEEN_QURAN_MULTI={
  registerAll,openLearning,finish:finishLearning,next:()=>{if(L.step<4)L.step++;L.revealed=false;redraw('.deen-qmulti-session',lHtml());return L.step},back:()=>{if(L.step>0)L.step--;L.revealed=false;redraw('.deen-qmulti-session',lHtml());return L.step},reveal:()=>{L.revealed=true;redraw('.deen-qmulti-session',lHtml());return true},
  openMem,memReveal:()=>{M.revealed=true;redraw('.deen-qmulti-mem-session',mHtml());return true},memRemembered,memRetry,
- openPractice,practiceChoose:pChoose,practiceSwitch:t=>{if(!TYPES.includes(t))return false;DEEN_QURAN_AYAH_AUDIO?.stop?.();P.type=t;P.ex=buildEx(P.id,t,P.ayah);P.selected=[];P.matched=[];P.open=[];P.cursor=1;P.done=false;P.feedback=null;redraw('.deen-qmulti-practice-session',pHtml());return true},
- audit:()=>({content:DEEN_QURAN_CONTENT.summary(),practiceTypes:[...TYPES],audioChoiceReady:!!DEEN_QURAN_AYAH_AUDIO?.play,surahs:IDS.map(id=>({id,ready:DEEN_QURAN_CONTENT.getSurah(id).length,total:DEEN_QURAN_CONTENT.surahs[id].ayahs}))})
-};

@@ -1,4 +1,3 @@
-        const slot={...slots[si]};
         const distinct=Object.keys(ctx.typeCounts).length;
         const remaining=slots.length-si;
         const diversityNeeded=desiredDiversity-distinct;
@@ -973,3 +972,4 @@
       review[id]={
         lastSeen,
         nextReview,
+        correctCount:finite(r.correctCount,0,0,100000),

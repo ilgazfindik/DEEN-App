@@ -1,13 +1,3 @@
-    linear-gradient(180deg,transparent 0 18%,rgba(4,25,31,.18) 52%,rgba(2,16,22,.58) 100%)!important;
-}
-
-@media(max-width:390px){
-  #lesson .question-frame.v1013-match-ref .v853-match-wrap{
-    column-gap:9px!important;
-  }
-  #lesson .question-frame.v1013-match-ref .v853-match-col{
-    gap:10px!important;
-  }
   #lesson .question-frame.v1013-match-ref .v853-match-card{
     min-height:74px!important;
     padding:12px 37px 12px 12px!important;
@@ -1228,3 +1218,13 @@
   font:850 15px/1.15 Inter,system-ui,sans-serif!important;
   box-shadow:
     0 12px 30px rgba(0,0,0,.34),
+    0 0 0 3px rgba(123,233,202,.10)!important;
+  pointer-events:none!important;
+  opacity:.96!important;
+}
+
+/* Keep the bank compact and visually secondary to the sentence. */
+#lesson .question-frame.deen-premium-fill.v1040-fill-interactive .v1040-fill-bank{
+  margin-top:4px!important;
+}
+#lesson .question-frame.deen-premium-fill.v1040-fill-interactive .v1040-fill-check:not(:disabled){
