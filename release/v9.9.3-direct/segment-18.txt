@@ -1,21 +1,3 @@
-.v633-debrief-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}.v633-debrief-grid>div{border:1px solid rgba(79,119,130,.34);border-radius:12px;padding:8px 6px;background:rgba(5,26,34,.72);text-align:center}.v633-debrief-grid strong{display:block;font-size:13px;color:#f1f6f4}.v633-debrief-grid small{display:block;margin-top:3px;font-size:7px;color:#8fa6ac;letter-spacing:.45px}
-.v633-debrief p{margin:9px 0 0;font-size:9px;line-height:1.45;color:#b8cccf}.v633-debrief .next{color:#e2c97f}
-@media(max-width:390px){.v633-debrief{padding:10px}.v633-debrief-grid{gap:5px}.v633-debrief-grid>div{padding:7px 4px}.v633-debrief-grid strong{font-size:12px}}
-</style>
-<script id="deen-v633-retention-js">
-(() => {
-  if(window.__deenV633RetentionApplied)return;
-  window.__deenV633RetentionApplied=true;
-  window.DEEN_RETENTION_SCHEDULER_VERSION='6.3.3';
-  window.DEEN_V633={version:'6.3.3',stateVersion:10};
-  const clone633=x=>{try{return JSON.parse(JSON.stringify(x))}catch(e){return x}};
-  function ensureTelemetry(){
-    state.pedagogyTelemetry=state.pedagogyTelemetry&&typeof state.pedagogyTelemetry==='object'?state.pedagogyTelemetry:{};
-    state.pedagogyTelemetry.version='6.3.3';
-    state.pedagogyTelemetry.lessons=state.pedagogyTelemetry.lessons&&typeof state.pedagogyTelemetry.lessons==='object'?state.pedagogyTelemetry.lessons:{};
-    return state.pedagogyTelemetry;
-  }
-  function counts(items,key){return (items||[]).reduce((m,q)=>{const k=q?.[key]||'unknown';m[k]=(m[k]||0)+1;return m},{})}
   function scheduleSummary(s){
     const ids=(s?.questions||[]).map(q=>q.id),now=Date.now();let durable=0,dueSoon=0;
     for(const id of ids){const r=state.reviewSchedule?.[id];if(!r)continue;if(Number(r.stability)>0&&Number(r.nextReview)>Number(r.lastSeen))durable++;if(Number(r.nextReview)>now&&Number(r.nextReview)<=now+DAY)dueSoon++}
@@ -481,3 +463,18 @@
     if(st.nextLearning)return{kind:st.nextLearning.kind,label:st.nextLearning.kind==='final'?'FİNALE GİR':'SIRADAKİ MİNİ DERS',action:st.nextLearning.action,title:st.nextLearning.kind==='final'?st.nextLearning.title:'Bugünkü yeni öğrenmeye devam et.',detail:st.nextLearning.title+' · '+st.nextLearning.detail};
     if(st.reviewAvailable)return{kind:'review',label:'HIZLI TEKRAR',action:"startSmartReview('quick')",title:'Yeni içerik tamamlandı.',detail:'Bugün kısa bir tekrar yaparak hafızanı canlı tutabilirsin.'};
     return{kind:'done',label:'YOLA DÖN',action:'DEEN_SHOW_PATH()',title:'Bugünkü öğrenme hazır.',detail:'Kaldığın noktadan devam edebilirsin.'};
+  }
+  function evaluate(date=day(),notify=true){
+    ensureJourney();const st=status(date),r=rec(date);if(!st.complete||r.claimed)return{claimed:false,status:st};
+    r.claimed=true;r.claimedAt=Date.now();if(!state.dailyJourneyMeta.claimedDates.includes(date))state.dailyJourneyMeta.claimedDates.push(date);
+    const xp=typeof award==='function'?award(r.xpReward):(state.xp=(state.xp||0)+r.xpReward,r.xpReward);state.currency=(state.currency||0)+r.sparklesReward;
+    const row={date,at:r.claimedAt,progressionSessions:st.progressionUnique,reviewSessions:st.reviewSessions,xp,sparkles:r.sparklesReward};state.dailyJourneyMeta.history=[...state.dailyJourneyMeta.history,row].slice(-120);
+    if(notify&&typeof toast==='function')toast(`Günlük yolculuk tamamlandı · +${xp} XP · +${r.sparklesReward} Pırıltı`);
+    try{saveState()}catch(e){}return{claimed:true,reward:{xp,sparkles:r.sparklesReward},status:status(date)};
+  }
+  function journeyHtml(){
+    const st=status(),ss=steps(st),act=nextAction(st),q=window.DEEN_RETENTION?.daily?.()||{done:0},weekly=window.DEEN_RETENTION?.weekly?.()||{days:0,goal:5};
+    const completed=st.complete,headline=completed?'Bugünün yolculuğu tamamlandı.':act.title;
+    const copy=completed?'Yeni öğrenme ve hatırlama hedefin tamam. Bugün daha fazla oturum yapman gerekmiyor.':act.detail;
+    const stepHtml=ss.map((x,i)=>`<div class="v650-step ${x.done?'done':x.current?'current':''}"><i>${x.done?'✓':i+1}</i><b>${esc(x.label)}</b><small>${esc(x.small)}</small></div>`).join('');
+    const cta=completed?primary('ÖĞRENME YOLUNA DÖN',"navigate('learnScreen')"):primary(act.label,act.action);

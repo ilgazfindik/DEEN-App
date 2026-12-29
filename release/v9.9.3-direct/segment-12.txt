@@ -1,5 +1,3 @@
-  unit:[[392,0,.36],[493.88,.10,.35],[587.33,.20,.36],[783.99,.40,.42]],
-  section:[[392,0,.38],[523.25,.13,.36],[659.25,.26,.36],[783.99,.43,.44],[1046.5,.62,.40]],
   gold:[[440,0,.34],[554.37,.11,.35],[659.25,.24,.38],[880,.40,.44],[1108.73,.61,.43]],
   level:[[392,0,.15],[493.88,.09,.16],[659.25,.18,.18],[783.99,.29,.24]],
   reward:[[523.25,0,.13],[698.46,.09,.19]]
@@ -557,3 +555,9 @@ window.DEEN_GAMEPLAY_FEEL_VERSION='5.2.0';
         const slot={...slots[si]};
         const distinct=Object.keys(ctx.typeCounts).length;
         const remaining=slots.length-si;
+        const diversityNeeded=desiredDiversity-distinct;
+        if(diversityNeeded>=remaining)slot.newType=true;
+        if(hardAvailable&&si===slots.length-1&&!ctx.out.some(q=>q.difficulty==='hard'))slot.forceHard=true;
+
+        let q=this.pick(pool,slot,ctx);
+        if(!q)q=this.pick(pool,{newType:slot.newType,forceHard:slot.forceHard},ctx);

@@ -1,16 +1,3 @@
-  box-shadow:0 4px 12px rgba(0,0,0,.16)!important;
-}
-#lesson .question-frame.deen-premium-fill .deen-character-question-audio:active{
-  transform:scale(.94)!important;
-}
-
-/* Tighten the answer stack without losing tap-target size. */
-#lesson .question-frame.deen-premium-fill .v710-word-bank{
-  margin:0 0 10px!important;
-}
-#lesson .question-frame.deen-premium-fill .v710-word-chip{
-  padding:10px 16px!important;
-}
 #lesson .question-frame.deen-premium-fill .v710-word-bank + .template-action{
   margin:2px 0 0!important;
 }
@@ -1244,3 +1231,24 @@
 
  function desiredMood(){
    const avatar=frame()?.querySelector('.deen-character-question-avatar');
+   return avatar?.dataset?.deenCompanionMood||lastMood||'lesson_idle';
+ }
+
+ async function repair(forceMood){
+   if(repairing)return false;
+   const api=window.DEEN_COMPANION_ASSETS;
+   const f=frame();
+   const avatar=f?.querySelector('.deen-character-question-avatar');
+   if(!api||!avatar)return false;
+
+   const mood=forceMood||desiredMood();
+   lastMood=mood;
+
+   if(avatar.classList.contains('deen-companion-runtime-ready')&&
+      avatar.querySelector('.deen-companion-runtime-img'))return true;
+
+   repairing=true;
+   try{
+     const ok=!!(await api.renderLesson(mood));
+     if(ok)repairCount++;
+     return ok;

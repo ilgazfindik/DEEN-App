@@ -1,27 +1,8 @@
-function titleFor(q){return({fill_blank:'Eksik kelimeyi bul',continuation:'Ayetin devamını seç',meaning:'Doğru meali bul',surah:'Bu ayet hangi surede?',audio:'Dinlediğin ayeti bul',next_ayah:'Bundan sonra hangi ayet gelir?',ayah_number:'Bu kaçıncı ayet?'})[q.type]||'Kur’an sorusu'}
-function kickerFor(q){return({fill_blank:'BOŞLUK DOLDURMA',continuation:'DEVAMINI BUL',meaning:'AYET · MEAL',surah:'SUREYİ BUL',audio:'SESİ BUL',next_ayah:'AYET SIRASI',ayah_number:'AYET NUMARASI'})[q.type]||'KUR’AN PRATİĞİ'}
-function promptHtml(q){
- if(q.type==='audio')return'<button class="deen-qarena-audio" type="button" onclick="DEEN_QURAN_QUESTION_ARENA.play()">🔊 AYETİ DİNLE</button>';
- if(q.type==='fill_blank')return'<div class="deen-qarena-ar" lang="ar">'+q.prompt.map(x=>x==='__BLANK__'?'<span class="blank">_____</span>':esc(x)).join(' ')+'</div>';
- return'<div class="deen-qarena-ar" lang="ar">'+esc(q.prompt)+'</div>';
-}
-function optionsHtml(q){
- return'<div class="deen-qarena-options">'+q.options.map((o,i)=>{
-  const cls=A.answered?(o.value===q.answer?' good':(A.choice===o.value?' bad':'')):'';
-  return'<button class="deen-qarena-option'+(o.kind==='ar'?' ar':'')+cls+'" type="button" '+(A.answered?'disabled':'')+' data-qarena-choice-index="'+i+'">'+esc(o.text)+'</button>';
- }).join('')+'</div>';
-}
-function body(){
- const q=A.q;if(!q)return'<div class="deen-quran-pending">'+(A.type==='meaning'?'Seçilen dilde doğrulanmış meal henüz hazır değil.':'Soru havuzu hazırlanamadı.')+'</div>';
- const feedback=A.answered?'<div class="deen-qarena-feedback '+(A.choice===q.answer?'good':'bad')+'">'+(A.choice===q.answer?'Doğru. Devam edebilirsin.':'Doğru cevap işaretlendi. Bir sonraki soruda tekrar dene.')+'</div>':'';
- return'<div class="deen-qarena">'+
-  '<div class="deen-qarena-top"><span><b>Soru Arenası</b><small>'+q.target.name+' · Ayet '+q.target.ayah+' · '+q.sourceCount+' ayetlik havuz</small></span><span class="deen-qarena-score">✓ '+A.score+' · 🔥 '+A.streak+'</span></div>'+
-  // A challenge has its own fixed mix, so the filters are not offered during one.
   (window.DEEN_QURAN_CHALLENGE?.state?.()?.active?'':'<div class="deen-qarena-scroll">'+SCOPES.map(x=>'<button class="deen-qarena-pill'+(A.scope===x?' on':'')+'" onclick="DEEN_QURAN_QUESTION_ARENA.setScope(\''+x+'\')">'+SCOPE_LABEL[x]+'</button>').join('')+'</div>'+
   '<div class="deen-qarena-scroll">'+TYPES.map(x=>'<button class="deen-qarena-pill'+(A.type===x?' on':'')+'" onclick="DEEN_QURAN_QUESTION_ARENA.setType(\''+x+'\')">'+LABEL[x]+'</button>').join('')+'</div>')+
   '<div class="deen-qarena-card"><div class="deen-qarena-kicker">'+kickerFor(q)+'</div><h2>'+titleFor(q)+'</h2><p>Kaynaklı Arapça metin ve kayıtlı meal verisinden otomatik oluşturuldu.</p>'+
    promptHtml(q)+optionsHtml(q)+feedback+(A.answered?'<button class="deen-qarena-next" onclick="DEEN_QURAN_QUESTION_ARENA.next()">SONRAKİ SORU →</button>':'')+
-  '</div><div class="deen-qarena-build">'+(everySurah()?'':'16 sure · 90 ayet · ')+'yorum/tefsir sorusu üretmez; yalnız kayıtlı metin, meal, sıra ve ses eşleşmesini kullanır.</div></div>';
+  '</div><div class="deen-qarena-build">'+(everySurah()?say('note'):'16 sure · 90 ayet · yorum/tefsir sorusu üretmez; yalnız kayıtlı metin, meal, sıra ve ses eşleşmesini kullanır.')+'</div></div>';
 }
 function redraw(){const x=document.querySelector('.deen-qarena');if(!x)return false;const h=document.createElement('div');h.innerHTML=body();x.replaceWith(h.firstElementChild);return true}
 function resetQuestion(){DEEN_QURAN_AYAH_AUDIO?.stop?.();A.q=makeQuestion();A.answered=false;A.choice=null;return A.q}
@@ -67,7 +48,7 @@ document.addEventListener('click',event=>{
  window.DEEN_QURAN_QUESTION_ARENA.choose(A.q.options[index].value);
 });
 document.addEventListener?.('deen:navigated',()=>setTimeout(injectHub,0));
-window.DEEN_QURAN_QUESTION_ARENA={open,choose,next,setType,setScope,play,injectHub,state:()=>JSON.parse(JSON.stringify(A)),weakRows:()=>weakRows().map(x=>({id:x.id,ayah:x.ayah,risk:x.risk})),audit:()=>({build:BUILD,surahs:IDS.length,rows:allRows().length,learned:learnedRows().length,weak:weakRows().length,types:TYPES.length-1,scopes:[...SCOPES],audioReady:!!DEEN_QURAN_AYAH_AUDIO?.play})};
+window.DEEN_QURAN_QUESTION_ARENA={say,caps,nameOf,open,choose,next,setType,setScope,play,injectHub,state:()=>JSON.parse(JSON.stringify(A)),weakRows:()=>weakRows().map(x=>({id:x.id,ayah:x.ayah,risk:x.risk})),audit:()=>({build:BUILD,surahs:IDS.length,rows:allRows().length,learned:learnedRows().length,weak:weakRows().length,types:TYPES.length-1,scopes:[...SCOPES],audioReady:!!DEEN_QURAN_AYAH_AUDIO?.play})};
 setTimeout(injectHub,0);document.documentElement.dataset.deenQuranQuestionArena='v10963';
 })();
 </script>
@@ -101,7 +82,8 @@ const META={
  quraysh:'Kureyş',maun:'Mâûn',sharh:'İnşirah',tin:'Tîn',bayyina:'Beyyine',zilzal:'Zilzâl',kawthar:'Kevser',asr:'Asr'
 };
 // With the surahs added later (assets/design/quran-path.js): the weak ayahs come from those too.
-const names=()=>{const all={...META};try{for(const s of window.DEEN_QURAN_PATH?.extra?.()||[])all[s.id]=s.name}catch(_){}return all};
+const names=()=>{const all={...META};try{for(const s of window.DEEN_QURAN_PATH?.extra?.()||[])all[s.id]=s.name}catch(_){}for(const id in all)all[id]=arena()?.nameOf?.(id)||all[id];return all};
+const say=(...a)=>arena().say(...a),caps=t=>arena().caps(t);
 const ids=()=>Object.keys(names());
 const LEVELS={
  easy:{name:'Kolay',tag:'Temel tanıma',types:['surah','ayah_number','meaning']},
@@ -134,7 +116,7 @@ function decorate(){
  if(!C.active){banner?.remove();return false}
  const current=Math.min(C.limit,C.answered+1),pct=Math.round((C.answered/C.limit)*100);
  if(!banner){banner=document.createElement('div');banner.className='deen-qchallenge-banner';root.insertBefore(banner,root.firstChild)}
- banner.innerHTML='<div class="deen-qchallenge-banner-top"><span>10 SORULUK CHALLENGE · '+LEVELS[C.level].name.toUpperCase()+'</span><span>Soru '+current+' / '+C.limit+'</span></div><div class="deen-qchallenge-bar"><i style="width:'+pct+'%"></i></div>';return true
+ banner.innerHTML='<div class="deen-qchallenge-banner-top"><span>'+caps(say('banner',say(C.level)))+'</span><span>'+say('step',current,C.limit)+'</span></div><div class="deen-qchallenge-bar"><i style="width:'+pct+'%"></i></div>';return true
 }
 function start(level='medium',scope='all'){
  if(!LEVELS[level])level='medium';if(!['all','weak','current','learned'].includes(scope))scope='all';
@@ -143,35 +125,35 @@ function start(level='medium',scope='all'){
 }
 function strongest(){
  const root=store();const N=names();let rows=Object.keys(N).map(id=>({id,name:N[id],score:masteryScore(id),attempts:root.surahs[id].correct+root.surahs[id].wrong})).filter(x=>x.attempts>0);
- if(!rows.length)rows=[{id:'fatiha',name:META.fatiha,score:50,attempts:0}];rows.sort((a,b)=>b.score-a.score||b.attempts-a.attempts);return rows[0]
+ if(!rows.length)rows=[{id:'fatiha',name:N.fatiha,score:50,attempts:0}];rows.sort((a,b)=>b.score-a.score||b.attempts-a.attempts);return rows[0]
 }
 function resultHtml(){
  const acc=C.answered?Math.round(C.correct/C.answered*100):0;const top=strongest();
- const label=acc>=90?'Çok güçlü':acc>=70?'İyi gidiyor':acc>=50?'Gelişiyor':'Tekrar gerekli';
- const reward=C.reward?'<p style="margin-top:8px;color:#9ce4cf;font-weight:850">+'+C.reward.xp+' XP'+(C.reward.sparkles?' · +'+C.reward.sparkles+' Pırıltı':'')+(C.reward.multiplier<1?' · tekrar katsayısı %'+Math.round(C.reward.multiplier*100):'')+'</p>':'';
- return'<div class="deen-qchallenge-result"><div class="deen-qchallenge-ring"><span><strong>%'+acc+'</strong><small>DOĞRULUK</small></span></div><h2>'+label+'</h2><p>'+LEVELS[C.level].name+(C.scope==='weak'?' · Zayıf Ayetler':'')+' challenge tamamlandı. Sonuçlar sure bazlı ustalık puanına işlendi.</p>'+reward+
- '<div class="deen-qchallenge-metrics"><div><strong>'+C.correct+'/10</strong><small>DOĞRU</small></div><div><strong>'+C.bestStreak+'</strong><small>EN İYİ SERİ</small></div><div><strong>'+top.score+'</strong><small>'+top.name.toUpperCase()+'</small></div></div>'+
- '<div class="deen-qchallenge-actions"><button class="deen-qchallenge-btn" onclick="DEEN_QURAN_CHALLENGE.start(\''+C.level+'\',\''+C.scope+'\')">TEKRAR OYNA</button><button class="deen-qchallenge-btn secondary" onclick="DEEN_QURAN_CHALLENGE.openMastery()">USTALIKLARIM</button></div></div>'
+ const label=say(acc>=90?'g3':acc>=70?'g2':acc>=50?'g1':'g0');
+ const reward=C.reward?'<p style="margin-top:8px;color:#9ce4cf;font-weight:850">+'+C.reward.xp+' XP'+(C.reward.sparkles?' · '+say('sparkles',C.reward.sparkles):'')+(C.reward.multiplier<1?' · '+say('again',Math.round(C.reward.multiplier*100)):'')+'</p>':'';
+ return'<div class="deen-qchallenge-result"><div class="deen-qchallenge-ring"><span><strong>'+say('pct',acc)+'</strong><small>'+caps(say('accuracy'))+'</small></span></div><h2>'+label+'</h2><p>'+say('done',say(C.level)+(C.scope==='weak'?' · '+say('weak'):''))+'</p>'+reward+
+ '<div class="deen-qchallenge-metrics"><div><strong>'+C.correct+'/10</strong><small>'+caps(say('right'))+'</small></div><div><strong>'+C.bestStreak+'</strong><small>'+caps(say('streak'))+'</small></div><div><strong>'+top.score+'</strong><small>'+caps(top.name)+'</small></div></div>'+
+ '<div class="deen-qchallenge-actions"><button class="deen-qchallenge-btn" onclick="DEEN_QURAN_CHALLENGE.start(\''+C.level+'\',\''+C.scope+'\')">'+caps(say('replay'))+'</button><button class="deen-qchallenge-btn secondary" onclick="DEEN_QURAN_CHALLENGE.openMastery()">'+caps(say('mine'))+'</button></div></div>'
 }
 function finish(){
  C.active=false;C.finishedAt=new Date().toISOString();const acc=C.answered?Math.round(C.correct/C.answered*100):0;const root=store();root.challenge.plays=Math.max(0,Number(root.challenge.plays)||0)+1;root.challenge.bestAccuracy=Math.max(Number(root.challenge.bestAccuracy)||0,acc);root.challenge.bestStreak=Math.max(Number(root.challenge.bestStreak)||0,C.bestStreak);root.challenge.lastLevel=C.level;root.challenge.lastScope=C.scope;root.challenge.lastAt=C.finishedAt;
  try{C.reward=window.DEEN_QURAN_REWARDS?.challengeCompleted?.(JSON.parse(JSON.stringify(C)))||null}catch(_){C.reward=null}
- persist();sheet('Challenge Sonucu',resultHtml());return true
+ persist();sheet(say('result'),resultHtml());return true
 }
 function surahLevel(id){
  const root=store(),s=root.surahs[id],attempts=s.correct+s.wrong,score=masteryScore(id);
- if(attempts>=25&&score>=90)return{n:5,name:'Usta'};
- if(attempts>=15&&score>=80)return{n:4,name:'Sağlam'};
- if(attempts>=10&&score>=70)return{n:3,name:'Hatırlama'};
- if(attempts>=6&&score>=60)return{n:2,name:'Tanıma'};
- if(attempts>=3)return{n:1,name:'Başlangıç'};
- return{n:0,name:'Yeni'}
+ if(attempts>=25&&score>=90)return{n:5,name:say('l5')};
+ if(attempts>=15&&score>=80)return{n:4,name:say('l4')};
+ if(attempts>=10&&score>=70)return{n:3,name:say('l3')};
+ if(attempts>=6&&score>=60)return{n:2,name:say('l2')};
+ if(attempts>=3)return{n:1,name:say('l1')};
+ return{n:0,name:say('l0')}
 }
 function openMastery(){
  const root=store();const N=names();const rows=Object.keys(N).map(id=>({id,name:N[id],score:masteryScore(id),c:root.surahs[id].correct,w:root.surahs[id].wrong,level:surahLevel(id)})).sort((a,b)=>b.level.n-a.level.n||b.score-a.score||(b.c+b.w)-(a.c+a.w));
- const html='<div class="v5-kicker">SURE BAZLI USTALIK</div><p class="v5-muted">Seviye yalnız soru çözerek yükselir; yüksek puan kadar yeterli tekrar sayısı da gerekir.</p><div class="deen-qmastery-list">'+
- rows.map(x=>'<div class="deen-qmastery-row"><div class="deen-qmastery-top"><b>'+x.name+' · Seviye '+x.level.n+' '+x.level.name+'</b><strong>'+x.score+'/100</strong></div><small>'+(x.c+x.w)+' soru · '+x.c+' doğru · '+x.w+' yanlış</small><div class="deen-qmastery-bar"><i style="width:'+x.score+'%"></i></div></div>').join('')+'</div>';
- sheet('Kur’an Ustalığı',html);return true
+ const html='<div class="v5-kicker">'+caps(say('masteryK'))+'</div><p class="v5-muted">'+say('masteryP')+'</p><div class="deen-qmastery-list">'+
+ rows.map(x=>'<div class="deen-qmastery-row"><div class="deen-qmastery-top"><b>'+x.name+' · '+say('level',x.level.n,x.level.name)+'</b><strong>'+x.score+'/100</strong></div><small>'+say('counts',x.c+x.w,x.c,x.w)+'</small><div class="deen-qmastery-bar"><i style="width:'+x.score+'%"></i></div></div>').join('')+'</div>';
+ sheet(say('mastery'),html);return true
 }
 function injectHub(){
  const hub=document.querySelector('[data-qarena-hub] .deen-qarena-hub-grid');if(!hub)return false;
@@ -228,6 +210,7 @@ const BUILD='9280quranrewards1';
 const TARGETS={questions:10,correct:7,challenges:1};
 const CHALLENGE_XP={easy:20,medium:30,hard:45};
 const qs=()=>{try{return DEEN_QURAN?.ensureState?.()||state?.quranJourney||{}}catch(_){return state?.quranJourney||{}}};
+const say=(...a)=>DEEN_QURAN_QUESTION_ARENA.say(...a);
 const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
 function persist(){try{DEEN_QURAN?.persistState?.()}catch(_){try{saveState?.()}catch(__){}}}
 function root(){
@@ -257,7 +240,7 @@ function refresh(){try{DEEN_QURAN_DAILY_CENTER?.refresh?.()}catch(_){};document.
 function evaluate(notify=true){
  const d=rec(),m=missions(d);if(!m.complete||d.claimed)return{claimed:false,status:m};
  d.claimed=true;d.claimedAt=new Date().toISOString();const xp=giveXp(25),sparkles=giveSparkles(5);persist();refresh();
- if(notify&&typeof toast==='function')toast('Kur’an günlük görevleri tamamlandı · +'+xp+' XP · +'+sparkles+' Pırıltı');
+ if(notify&&typeof toast==='function')toast(say('daily')+' · +'+xp+' XP · '+say('sparkles',sparkles));
  return{claimed:true,xp,sparkles,status:missions(d)}
 }
 function recordQuestion(ok){
@@ -275,7 +258,7 @@ function challengeCompleted(snapshot){
  const perfect=accuracy>=1?10:0;const xp=giveXp((base+perfect)*mult);
  const sparkles=attempt===0?giveSparkles(2):0;
  persist();refresh();
- if(typeof toast==='function'&&(xp||sparkles))toast('Challenge ödülü · +'+xp+' XP'+(sparkles?' · +'+sparkles+' Pırıltı':''));
+ if(typeof toast==='function'&&(xp||sparkles))toast(say('prize')+' · +'+xp+' XP'+(sparkles?' · '+say('sparkles',sparkles):''));
  return{xp,sparkles,multiplier:mult,attempt:attempt+1,base,perfectBonus:perfect}
 }
 function dailyHtml(){
@@ -292,7 +275,7 @@ function injectDaily(){
 }
 function weakReady(){return (DEEN_QURAN_QUESTION_ARENA?.weakRows?.()||[]).length>=2}
 function openWeak(){
- if(!weakReady()){sheet('Zayıf Ayet Challenge','<div class="v5-kicker">HENÜZ YETERLİ VERİ YOK</div><p class="v5-muted">Yanlış yaptığın, ezber seviyesi düşük veya tekrar zamanı geçmiş en az iki ayet oluştuğunda bu mod otomatik açılır.</p>');return false}
+ if(!weakReady()){sheet(say('noneT'),'<div class="v5-kicker">'+DEEN_QURAN_QUESTION_ARENA.caps(say('noneK'))+'</div><p class="v5-muted">'+say('noneP')+'</p>');return false}
  return DEEN_QURAN_CHALLENGE?.startWeak?.('hard')||false
 }
 function injectWeak(){
@@ -454,3 +437,28 @@ function updateBadges(root){
 }
 function organize(){
  const shell=document.querySelector?.('#leagueScreenBody .deen-quran-dashboard');if(!shell)return false;
+ const root=ensureStructure(shell),body=id=>root.querySelector('[data-qia-body="'+id+'"]');
+ const today=body('today'),play=body('play'),progress=body('progress');
+ move(shell.querySelector('.deen-qdc'),today);
+ move(shell.querySelector('.deen-quran-hero'),today);
+ move(shell.querySelector('.deen-quran-today-grid'),today);
+ move(shell.querySelector('[data-quran-reward-daily]'),today);
+ move(shell.querySelector('[data-qarena-hub]'),play);
+ move(shell.querySelector('.deen-quran-overview'),progress);
+ move(shell.querySelector('.deen-quran-note'),progress);
+ const quick=shell.querySelector('.deen-quran-quick');if(quick)quick.classList.add('deen-qia-legacy-quick');
+ shell.querySelectorAll(':scope > .deen-quran-section-title').forEach(x=>x.style.display='none');
+ updateBadges(root);document.documentElement.dataset.deenQuranHubIA='v10966';return true
+}
+function schedule(){clearTimeout(timer);timer=setTimeout(organize,35)}
+const old=DEEN_QURAN.dashboardRender||DEEN_QURAN.render;
+if(typeof old==='function'&&!old.__deenHubIAWrapped){const w=function(){const r=old.apply(this,arguments);schedule();return r};w.__deenHubIAWrapped=true;DEEN_QURAN.dashboardRender=w;DEEN_QURAN.render=w;window.leagueView=w;try{leagueView=w}catch(_){}}
+document.addEventListener?.('deen:navigated',schedule);
+if(typeof MutationObserver!=='undefined')DEEN_DOM_WATCH.on(schedule);
+window.DEEN_QURAN_HUB_V2={organize,action,stats,audit:()=>({build:BUILD,sections:document.querySelectorAll?.('[data-qia-section]')?.length||0,nav:!!document.querySelector?.('[data-qia-nav]'),stats:stats()})};
+schedule();
+})();
+</script>
+
+<!-- DEEN v10.9.73 — Quran native mobile integration -->
+<style id="deen-v10973-quran-mobile-integration-css">

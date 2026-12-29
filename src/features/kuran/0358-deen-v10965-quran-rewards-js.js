@@ -5,6 +5,7 @@ const BUILD='9280quranrewards1';
 const TARGETS={questions:10,correct:7,challenges:1};
 const CHALLENGE_XP={easy:20,medium:30,hard:45};
 const qs=()=>{try{return DEEN_QURAN?.ensureState?.()||state?.quranJourney||{}}catch(_){return state?.quranJourney||{}}};
+const say=(...a)=>DEEN_QURAN_QUESTION_ARENA.say(...a);
 const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
 function persist(){try{DEEN_QURAN?.persistState?.()}catch(_){try{saveState?.()}catch(__){}}}
 function root(){
@@ -34,7 +35,7 @@ function refresh(){try{DEEN_QURAN_DAILY_CENTER?.refresh?.()}catch(_){};document.
 function evaluate(notify=true){
  const d=rec(),m=missions(d);if(!m.complete||d.claimed)return{claimed:false,status:m};
  d.claimed=true;d.claimedAt=new Date().toISOString();const xp=giveXp(25),sparkles=giveSparkles(5);persist();refresh();
- if(notify&&typeof toast==='function')toast('Kur’an günlük görevleri tamamlandı · +'+xp+' XP · +'+sparkles+' Pırıltı');
+ if(notify&&typeof toast==='function')toast(say('daily')+' · +'+xp+' XP · '+say('sparkles',sparkles));
  return{claimed:true,xp,sparkles,status:missions(d)}
 }
 function recordQuestion(ok){
@@ -52,7 +53,7 @@ function challengeCompleted(snapshot){
  const perfect=accuracy>=1?10:0;const xp=giveXp((base+perfect)*mult);
  const sparkles=attempt===0?giveSparkles(2):0;
  persist();refresh();
- if(typeof toast==='function'&&(xp||sparkles))toast('Challenge ödülü · +'+xp+' XP'+(sparkles?' · +'+sparkles+' Pırıltı':''));
+ if(typeof toast==='function'&&(xp||sparkles))toast(say('prize')+' · +'+xp+' XP'+(sparkles?' · '+say('sparkles',sparkles):''));
  return{xp,sparkles,multiplier:mult,attempt:attempt+1,base,perfectBonus:perfect}
 }
 function dailyHtml(){
@@ -69,7 +70,7 @@ function injectDaily(){
 }
 function weakReady(){return (DEEN_QURAN_QUESTION_ARENA?.weakRows?.()||[]).length>=2}
 function openWeak(){
- if(!weakReady()){sheet('Zayıf Ayet Challenge','<div class="v5-kicker">HENÜZ YETERLİ VERİ YOK</div><p class="v5-muted">Yanlış yaptığın, ezber seviyesi düşük veya tekrar zamanı geçmiş en az iki ayet oluştuğunda bu mod otomatik açılır.</p>');return false}
+ if(!weakReady()){sheet(say('noneT'),'<div class="v5-kicker">'+DEEN_QURAN_QUESTION_ARENA.caps(say('noneK'))+'</div><p class="v5-muted">'+say('noneP')+'</p>');return false}
  return DEEN_QURAN_CHALLENGE?.startWeak?.('hard')||false
 }
 function injectWeak(){

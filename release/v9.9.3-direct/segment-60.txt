@@ -1,150 +1,3 @@
- player.addEventListener?.('play',()=>{status='playing';refresh()});
- player.addEventListener?.('pause',()=>{if(status!=='error')status='paused';refresh()});
- player.addEventListener?.('ended',()=>{status='done';currentId=null;refresh()});
- player.addEventListener?.('error',()=>{status='error';refresh()});
- return player;
-}
-function source(id){const x=SOURCES[id];return x?{...x,audioUrl:directUrl(x.file)}:null}
-async function play(id){
- const s=SOURCES[id];if(!s)return false;
- const p=ensurePlayer();if(!p)return false;
- if(currentId!==id||!p.src){
-   try{p.src=directUrl(s.file);p.currentTime=0}catch(_){}
-   currentId=id;
- }
- try{
-   const out=p.play();if(out&&typeof out.then==='function')await out;
-   status='playing';refresh();DEEN_QURAN_ANALYTICS?.track?.('audio_play',{surahId:id,mode:'chapter'});return true;
- }catch(_){status='error';refresh();return false}
-}
-function pause(){
- const p=ensurePlayer();try{p?.pause()}catch(_){}
- status='paused';refresh();return true;
-}
-function stop(){
- const p=ensurePlayer();try{p?.pause();p.currentTime=0}catch(_){}
- currentId=null;status='idle';refresh();return true;
-}
-function toggle(id){
- const p=ensurePlayer();
- if(currentId===id&&p&&!p.paused)return pause();
- return play(id);
-}
-function currentJourneyId(){
- const h=document.querySelector?.('.deen-qj2-hero h2')?.textContent||'';
- for(const [id,s] of Object.entries(SOURCES))if(h.includes(s.name))return id;
- const profile=DEEN_QURAN?.ensureState?.()?.profile?.currentSurah;
- return SOURCES[profile]?profile:null;
-}
-function cardHtml(id){
- const s=SOURCES[id],playing=currentId===id&&status==='playing';
- return '<div class="deen-qchapter" data-qchapter="'+id+'">'+
-  '<span class="deen-qchapter-copy"><b>Sureyi Dinle</b><small>'+s.name+' · Wikimedia Commons kıraati</small>'+
-  '<span class="deen-qchapter-license">'+s.author+' · '+s.license+'</span></span>'+
-  '<button class="deen-qchapter-play'+(playing?' playing':'')+'" type="button" onclick="DEEN_QURAN_CHAPTER_AUDIO.toggle(\''+id+'\')">'+(playing?'DURAKLAT':'▶ DİNLE')+'</button>'+
- '</div>';
-}
-function inject(){
- const hero=document.querySelector?.('.deen-qj2-hero');if(!hero||hero.querySelector('.deen-qchapter'))return false;
- const id=currentJourneyId();if(!id)return false;
- hero.insertAdjacentHTML('beforeend',cardHtml(id));return true;
-}
-function refresh(){
- const old=document.querySelector?.('.deen-qchapter');if(!old)return false;
- const id=old.getAttribute('data-qchapter');const h=document.createElement('div');h.innerHTML=cardHtml(id);old.replaceWith(h.firstElementChild);return true;
-}
-let timer=null;function schedule(){clearTimeout(timer);timer=setTimeout(inject,35)}
-document.addEventListener?.('deen:navigating',stop);
-document.addEventListener?.('deen:navigated',schedule);
-document.addEventListener?.('close',e=>{if(e.target?.id==='v5Sheet')stop()},true);
-if(typeof MutationObserver!=='undefined')DEEN_DOM_WATCH.on(schedule);
-schedule();
-
-window.DEEN_QURAN_CHAPTER_AUDIO={play,pause,stop,toggle,source,sources:()=>JSON.parse(JSON.stringify(SOURCES)),status:()=>({status,currentId,available:Object.keys(SOURCES).length})};
-document.documentElement.dataset.deenQuranChapterAudio='v10944';
-})();
-</script>
-
-
-
-<style id="deen-v10962-quran-universal-audio-css">
-[data-deen-ayah-audio="1"] .deen-qaudio{display:none!important}
-.deen-ayah-audio-row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:4px}
-.deen-ayah-audio-row h2{margin:0!important;min-width:0}
-.deen-ayah-inline-speaker{
-  width:38px;height:38px;flex:0 0 38px;display:flex;align-items:center;justify-content:center;
-  border:1px solid rgba(103,207,181,.28);border-radius:12px;background:#123b3b;color:#a7ead7;
-  cursor:pointer;font:900 16px/1 system-ui,sans-serif;box-shadow:0 5px 14px rgba(0,0,0,.12)
-}
-.deen-ayah-inline-speaker.playing{background:#1a4b45;border-color:rgba(126,231,200,.42);transform:scale(.98)}
-.deen-ayah-inline-speaker:active{transform:scale(.95)}
-.deen-ayah-inline-hint{margin:5px 0 0!important;color:#789995!important;font-size:7px!important;line-height:1.35!important}
-.deen-ayah-inline-hint.error{color:#dfa18b!important}
-.deen-ayah-sync-word{
-  display:inline;color:rgba(235,248,244,.42);
-  transition:color .16s ease,background .16s ease,text-shadow .16s ease;
-  border-radius:7px;padding:0 2px
-}
-.deen-ayah-sync-word.past{color:rgba(173,229,214,.78)}
-.deen-ayah-sync-word.current{
-  color:#effffb;background:rgba(87,205,176,.16);
-  text-shadow:0 0 12px rgba(109,224,195,.28)
-}
-.deen-ayah-sync-track{
-  height:3px;margin:9px auto 0;max-width:88%;overflow:hidden;
-  border-radius:999px;background:rgba(111,154,150,.12)
-}
-.deen-ayah-sync-track i{
-  display:block;width:0%;height:100%;border-radius:inherit;
-  background:linear-gradient(90deg,#5fcbb3,#a9ead8);transition:width .08s linear
-}
-@media(max-width:340px){.deen-ayah-inline-speaker{width:36px;height:36px;flex-basis:36px}}
-</style>
-
-
-<script id="deen-v10962-quran-universal-audio-js">
-(()=>{
-if(window.__deenV10960QuranUniversalAudio)return;
-window.__deenV10960QuranUniversalAudio=true;
-
-const BUILD='9268wordtimingready1';
-const CONFIG={"fatiha":{"name":"Fâtiha","count":7,"root":".deen-qmulti-session","base":"./assets/quran/audio/fatiha/","files":["fatiha_1.mp3","fatiha_2.mp3","fatiha_3.mp3","fatiha_4.mp3","fatiha_5.mp3","fatiha_6.mp3","fatiha_7.mp3"],"leadMax":0.18,"leadFactor":0.075,"tailMax":0.14,"tailFactor":0.055,"id":"fatiha"},"ikhlas":{"name":"İhlâs","count":4,"root":".deen-ikhlas-session","base":"./assets/quran/audio/ikhlas/","files":["ihlas_1.mp3","ihlas_2.mp3","ihlas_3.mp3","ihlas_4.mp3"],"leadMax":0.16,"leadFactor":0.07,"tailMax":0.12,"tailFactor":0.05,"id":"ikhlas"},"falaq":{"name":"Felak","count":5,"root":".deen-qmulti-session","base":"./assets/quran/audio/falaq/","files":["felak_1.mp3","felak_2.mp3","felak_3.mp3","felak_4.mp3","felak_5.mp3"],"leadMax":0.16,"leadFactor":0.07,"tailMax":0.12,"tailFactor":0.05,"id":"falaq"},"nas":{"name":"Nâs","count":6,"root":".deen-qmulti-session","base":"./assets/quran/audio/nas/","files":["nas_1.mp3","nas_2.mp3","nas_3.mp3","nas_4.mp3","nas_5.mp3","nas_6.mp3"],"leadMax":0.16,"leadFactor":0.07,"tailMax":0.12,"tailFactor":0.05,"id":"nas"},"kawthar":{"name":"Kevser","count":3,"root":".deen-qmulti-session","base":"./assets/quran/audio/kawthar/","files":["kevser_1.mp3","kevser_2.mp3","kevser_3.mp3"],"leadMax":0.16,"leadFactor":0.07,"tailMax":0.12,"tailFactor":0.05,"id":"kawthar"},"asr":{"name":"Asr","count":3,"root":".deen-qmulti-session","base":"./assets/quran/audio/asr/","files":["asr_1.mp3","asr_2.mp3","asr_3.mp3"],"leadMax":0.16,"leadFactor":0.07,"tailMax":0.12,"tailFactor":0.05,"id":"asr"},"kafirun":{"name":"Kâfirûn","count":6,"root":".deen-qmulti-session","base":"./assets/quran/audio/kafirun/","files":["kafirun_1.mp3","kafirun_2.mp3","kafirun_3.mp3","kafirun_4.mp3","kafirun_5.mp3","kafirun_6.mp3"],"leadMax":0.16,"leadFactor":0.07,"tailMax":0.12,"tailFactor":0.05,"id":"kafirun"},"nasr":{"name":"Nasr","count":3,"root":".deen-qmulti-session","base":"./assets/quran/audio/nasr/","files":["nasr_1.mp3","nasr_2.mp3","nasr_3.mp3"],"leadMax":0.16,"leadFactor":0.07,"tailMax":0.12,"tailFactor":0.05,"id":"nasr"},"masad":{"name":"Tebbet","count":5,"root":".deen-qmulti-session","base":"./assets/quran/audio/masad/","files":["tebbet_1.mp3","tebbet_2.mp3","tebbet_3.mp3","tebbet_4.mp3","tebbet_5.mp3"],"leadMax":0.16,"leadFactor":0.07,"tailMax":0.12,"tailFactor":0.05,"id":"masad"},"fil":{"name":"Fîl","count":5,"root":".deen-qmulti-session","base":"./assets/quran/audio/fil/","files":["fil_1.mp3","fil_2.mp3","fil_3.mp3","fil_4.mp3","fil_5.mp3"],"leadMax":0.16,"leadFactor":0.07,"tailMax":0.12,"tailFactor":0.05,"id":"fil"},"quraysh":{"name":"Kureyş","count":4,"root":".deen-qmulti-session","base":"./assets/quran/audio/quraysh/","files":["kureys_1.mp3","kureys_2.mp3","kureys_3.mp3","kureys_4.mp3"],"leadMax":0.16,"leadFactor":0.07,"tailMax":0.12,"tailFactor":0.05,"id":"quraysh"},"maun":{"name":"Mâûn","count":7,"root":".deen-qmulti-session","base":"./assets/quran/audio/maun/","files":["maun_1.mp3","maun_2.mp3","maun_3.mp3","maun_4.mp3","maun_5.mp3","maun_6.mp3","maun_7.mp3"],"leadMax":0.16,"leadFactor":0.07,"tailMax":0.12,"tailFactor":0.05,"id":"maun"},"sharh":{"name":"İnşirah","count":8,"root":".deen-qmulti-session","base":"./assets/quran/audio/sharh/","files":["inshirah_1.mp3","inshirah_2.mp3","inshirah_3.mp3","inshirah_4.mp3","inshirah_5.mp3","inshirah_6.mp3","inshirah_7.mp3","inshirah_8.mp3"],"leadMax":0.16,"leadFactor":0.07,"tailMax":0.12,"tailFactor":0.05,"id":"sharh"},"tin":{"name":"Tîn","count":8,"root":".deen-qmulti-session","base":"./assets/quran/audio/tin/","files":["tin_1.mp3","tin_2.mp3","tin_3.mp3","tin_4.mp3","tin_5.mp3","tin_6.mp3","tin_7.mp3","tin_8.mp3"],"leadMax":0.16,"leadFactor":0.07,"tailMax":0.12,"tailFactor":0.05,"id":"tin"},"bayyina":{"name":"Beyyine","count":8,"root":".deen-qmulti-session","base":"./assets/quran/audio/bayyina/","files":["beyyine_1.mp3","beyyine_2.mp3","beyyine_3.mp3","beyyine_4.mp3","beyyine_5.mp3","beyyine_6.mp3","beyyine_7.mp3","beyyine_8.mp3"],"leadMax":0.16,"leadFactor":0.07,"tailMax":0.12,"tailFactor":0.05,"id":"bayyina"},"zilzal":{"name":"Zilzâl","count":8,"root":".deen-qmulti-session","base":"./assets/quran/audio/zilzal/","files":["zilzal_1.mp3","zilzal_2.mp3","zilzal_3.mp3","zilzal_4.mp3","zilzal_5.mp3","zilzal_6.mp3","zilzal_7.mp3","zilzal_8.mp3"],"leadMax":0.16,"leadFactor":0.07,"tailMax":0.12,"tailFactor":0.05,"id":"zilzal"}};
-const IDS=Object.keys(CONFIG);
-const TOTAL_AYAHS=IDS.reduce((sum,id)=>sum+CONFIG[id].count,0);
-const TIMING_URL='./assets/quran/audio/word-timings.json';
-let exactTimingEntries={};
-let timingStatus='idle';
-let timingLoadedAt=null;
-
-let player=null;
-let activeSurah=null;
-let currentAyah=null;
-let status='idle';
-let journeyQuizAudio=false;
-function visibleQuizPrompt(){
- const node=document.querySelector?.('#v5Sheet .deen-qj2-quiz .deen-qj2-audio-prompt');
- return !!node&&(typeof node.getClientRects!=='function'||node.getClientRects().length>0);
-}
-let rafId=0;
-let timer=null;
-
-function q(){
-  try{return DEEN_QURAN?.ensureState?.()||DEEN_QURAN?.state?.()||state?.quranJourney||null}catch(_){
-    return state?.quranJourney||null;
-  }
-}
-function cfg(id){
-  const x=CONFIG[id];
-  return x?x:null;
-}
-function currentId(){
-  const id=q()?.profile?.currentSurah||q()?.currentSurah||null;
-  if(CONFIG[id])return id;
-  const roots=[
-    document.querySelector?.('.deen-ikhlas-session'),
-    document.querySelector?.('.deen-qmulti-session')
-  ].filter(Boolean);
-  for(const root of roots){
     const text=(root.querySelector?.('.deen-ikhlas-progresshead b')?.textContent||'').toLocaleLowerCase('tr-TR');
     if(!text)continue;
     for(const sid of IDS){
@@ -717,7 +570,52 @@ const IDS=Object.keys(META);
 const extra=()=>{try{return window.DEEN_QURAN_PATH?.extra?.()||[]}catch(_){return[]}};
 const infoOf=id=>META[id]||extra().find(x=>x.id===id)||null;
 const locale=()=>{try{return String(window.DEEN_APP_LOCALE?.get?.()||'tr').slice(0,2)}catch(_){return'tr'}};
-function extraRows(ids){const out=[],code=locale();for(const s of extra())if(!ids||ids.has(s.id))for(const i of window.DEEN_QURAN_PATH.items(s.id,code))out.push({id:s.id,ayah:i.num,name:s.name,arabic:i.glyph,translation:i.name||'',ext:true});return out}
+// ---- Words of the arena, the challenge and their rewards that carry a number or a name, written in each language here: the
+// translation layers work on fixed Turkish sentences and left these half translated. Order: tr, en, de, fr, ar. ----
+const LANGS=['tr','en','de','fr','ar'];
+const NAMES={
+ fatiha:['Fâtiha','Al-Fatihah','Al-Fātiha','Al-Fâtiha'],ikhlas:['İhlâs','Al-Ikhlas','Al-Ichlās','Al-Ikhlâs'],falaq:['Felak','Al-Falaq','Al-Falaq','Al-Falaq'],nas:['Nâs','An-Nas','An-Nās','An-Nâs'],
+ kafirun:['Kâfirûn','Al-Kafirun','Al-Kāfirūn','Al-Kâfirûn'],nasr:['Nasr','An-Nasr','An-Nasr','An-Nasr'],masad:['Tebbet','Al-Masad','Al-Masad','Al-Masad'],fil:['Fîl','Al-Fil','Al-Fīl','Al-Fîl'],
+ quraysh:['Kureyş','Quraysh','Quraisch','Quraysh'],maun:['Mâûn',"Al-Ma'un",'Al-Māʿūn','Al-Mâ‘ûn'],sharh:['İnşirah','Ash-Sharh','Asch-Scharh','Ash-Sharh'],tin:['Tîn','At-Tin','At-Tīn','At-Tîn'],
+ bayyina:['Beyyine','Al-Bayyinah','Al-Bayyina','Al-Bayyina'],zilzal:['Zilzâl','Az-Zalzalah','Az-Zalzala','Az-Zalzala'],kawthar:['Kevser','Al-Kawthar','Al-Kauthar','Al-Kawthar'],asr:['Asr','Al-Asr','Al-ʿAsr','Al-‘Asr'],
+ qadr:['Kadir','Al-Qadr','Al-Qadr','Al-Qadr'],takathur:['Tekâsür','At-Takathur','At-Takāthur','At-Takâthur'],humaza:['Hümeze','Al-Humazah','Al-Humaza','Al-Humaza'],duha:['Duhâ','Ad-Duha','Ad-Duhā','Ad-Duhâ'],
+ adiyat:['Âdiyât',"Al-'Adiyat",'Al-ʿĀdiyāt','Al-‘Âdiyât'],qaria:['Kâria',"Al-Qari'ah",'Al-Qāriʿa','Al-Qâri‘a'],shams:['Şems','Ash-Shams','Asch-Schams','Ash-Shams'],tariq:['Târık','At-Tariq','At-Tāriq','At-Târiq'],
+ ala:['A‘lâ',"Al-A'la",'Al-Aʿlā','Al-A‘lâ'],alaq:['Alak',"Al-'Alaq",'Al-ʿAlaq','Al-‘Alaq'],balad:['Beled','Al-Balad','Al-Balad','Al-Balad'],layl:['Leyl','Al-Layl','Al-Lail','Al-Layl']
+};
+const arn=(n,w)=>window.DEEN_AR?window.DEEN_AR(n,w):n+' '+w,pl=(n,a,b)=>n+' '+(n===1?a:b);
+const WORDS={
+ ayah:[n=>'Ayet '+n,n=>'Ayah '+n,n=>'Vers '+n,n=>'Verset '+n,n=>'الآية '+n],
+ pool:[n=>n+' ayetlik havuz',n=>n+'-ayah pool',n=>'Auswahl aus '+pl(n,'Vers','Versen'),n=>'Sélection de '+pl(n,'verset','versets'),n=>'من بين '+arn(n,'آية')],
+ good:['Doğru. Devam edebilirsin.','Correct. You can continue.','Richtig. Du kannst weitermachen.','Bonne réponse. Tu peux continuer.','إجابة صحيحة؛ يمكنك المتابعة.'],
+ banner:[l=>'10 soruluk meydan okuma · '+l,l=>'10-question challenge · '+l,l=>'Challenge mit 10 Fragen · '+l,l=>'Défi en 10 questions · '+l,l=>'تحدّي 10 أسئلة · '+l],
+ step:[(a,b)=>'Soru '+a+' / '+b,(a,b)=>'Question '+a+' / '+b,(a,b)=>'Frage '+a+' / '+b,(a,b)=>'Question '+a+' / '+b,(a,b)=>'السؤال \u2066'+a+' / '+b+'\u2069'],
+ note:['Yorum ya da tefsir sorusu sorulmaz; yalnız kayıtlı metin, meal, sıra ve ses kullanılır.','No questions of interpretation; only the recorded text, translation, order and audio are used.','Keine Auslegungsfragen; genutzt werden nur Text, Übersetzung, Reihenfolge und Audio.','Aucune question d’exégèse ; seuls le texte, la traduction, l’ordre et l’audio enregistrés sont utilisés.','لا أسئلة في التفسير؛ يُستخدم فقط النص والمعنى والترتيب والصوت المسجّل.'],
+ easy:['Kolay','Easy','Leicht','Facile','سهل'],medium:['Orta','Medium','Mittel','Moyen','متوسط'],hard:['Zor','Hard','Schwer','Difficile','صعب'],
+ result:['Meydan Okuma Sonucu','Challenge Result','Ergebnis der Challenge','Résultat du défi','نتيجة التحدّي'],
+ pct:[n=>'%'+n,n=>n+'%',n=>n+' %',n=>n+' %',n=>n+'٪'],
+ accuracy:['Doğruluk','Accuracy','Genauigkeit','Précision','الدقة'],
+ g3:['Çok güçlü','Very strong','Sehr stark','Très solide','ممتاز'],g2:['İyi gidiyor','Going well','Läuft gut','En bonne voie','أداء جيد'],g1:['Gelişiyor','Improving','Wird besser','En progrès','قيد التحسن'],g0:['Tekrar gerekli','Needs review','Wiederholung nötig','À réviser','تحتاج إلى مراجعة'],
+ weak:['Zayıf Ayetler','Weaker Ayahs','Schwierige Verse','Versets à renforcer','الآيات الصعبة'],
+ done:[l=>l+' meydan okuma tamamlandı. Sonuçlar sure bazlı ustalık puanına işlendi.',l=>'Challenge completed: '+l+'. The results count towards your mastery of each surah.',l=>'Challenge geschafft: '+l+'. Die Ergebnisse zählen für deinen Stand in jeder Sure.',l=>'Défi terminé : '+l+'. Les résultats comptent pour ta maîtrise de chaque sourate.',l=>'اكتمل التحدّي: '+l+'. أُضيفت النتائج إلى مستوى إتقانك لكل سورة.'],
+ sparkles:[n=>'+'+n+' Pırıltı',n=>'+'+n+' Sparkles',n=>'+'+n+' Funkeln',n=>'+'+n+' Éclats',n=>'+'+n+' بريق'],
+ again:[n=>'bugünkü tekrar: ödülün %'+n+' kadarı',n=>'repeated today: '+n+'% of the reward',n=>'heute wiederholt: '+n+' % der Belohnung',n=>'rejoué aujourd’hui : '+n+' % de la récompense',n=>'إعادة اليوم: '+n+'٪ من المكافأة'],
+ right:['Doğru','Correct','Richtig','Correct','صحيح'],streak:['En iyi seri','Best streak','Beste Serie','Meilleure série','أفضل سلسلة'],
+ replay:['Tekrar oyna','Play again','Noch einmal spielen','Rejouer','العب مرة أخرى'],mine:['Ustalıklarım','My mastery','Mein Stand','Ma maîtrise','إتقاني'],
+ mastery:['Kur’an Ustalığı','Quran Mastery','Koran-Meisterschaft','Maîtrise du Coran','إتقان القرآن'],masteryK:['Sure bazlı ustalık','Mastery by surah','Stand je Sure','Maîtrise par sourate','إتقان كل سورة'],
+ masteryP:['Seviye yalnız soru çözerek yükselir; yüksek puan kadar yeterli tekrar sayısı da gerekir.','Your level rises only by answering questions; it takes enough repetition as well as a high score.','Dein Level steigt nur, wenn du Fragen beantwortest; neben vielen Punkten zählt auch genug Wiederholung.','Ton niveau ne monte qu’en répondant aux questions ; il faut un bon score, mais aussi assez de répétitions.','يرتفع المستوى بحلّ الأسئلة فقط؛ ويلزم عدد كافٍ من المراجعات إلى جانب النتيجة العالية.'],
+ level:[(n,x)=>'Seviye '+n+' '+x,(n,x)=>'Level '+n+' '+x,(n,x)=>'Level '+n+' '+x,(n,x)=>'Niveau '+n+' '+x,(n,x)=>'المستوى '+n+' '+x],
+ l0:['Yeni','New','Neu','Nouveau','جديد'],l1:['Başlangıç','Beginner','Anfang','Début','مبتدئ'],l2:['Tanıma','Recognition','Erkennen','Reconnaissance','التعرّف'],l3:['Hatırlama','Recall','Erinnern','Rappel','التذكّر'],l4:['Sağlam','Solid','Sicher','Solide','راسخ'],l5:['Usta','Master','Meister','Maître','متقن'],
+ counts:[(q,c,w)=>q+' soru · '+c+' doğru · '+w+' yanlış',(q,c,w)=>pl(q,'question','questions')+' · '+c+' correct · '+w+' incorrect',(q,c,w)=>pl(q,'Frage','Fragen')+' · '+c+' richtig · '+w+' falsch',(q,c,w)=>q+(q<2?' question':' questions')+' · '+c+(c<2?' correcte':' correctes')+' · '+w+(w<2?' fausse':' fausses'),(q,c,w)=>arn(q,'سؤال')+' · '+c+' صحيح · '+w+' خطأ'],
+ noneT:['Zayıf Ayet Meydan Okuması','Weaker Ayah Challenge','Übung zu schwierigen Versen','Défi des versets à renforcer','تحدّي الآيات الصعبة'],noneK:['Henüz yeterli veri yok','Not enough data yet','Noch nicht genug Daten','Pas encore assez de données','لا توجد بيانات كافية بعد'],
+ noneP:['Yanlış yaptığın, ezber seviyesi düşük veya tekrar zamanı geçmiş en az iki ayet oluştuğunda bu mod otomatik açılır.','This opens by itself once at least two ayahs need work: ones you missed, have not memorised well or are late to review.','Dies öffnet sich von selbst, sobald mindestens zwei Verse Übung brauchen: falsch beantwortet, noch unsicher gemerkt oder überfällig zur Wiederholung.','Ce mode s’ouvre tout seul dès qu’au moins deux versets sont à travailler : erreur, mémorisation fragile ou révision en retard.','يُفتح هذا الوضع تلقائيًا عند وجود آيتين على الأقل تحتاجان إلى تقوية بسبب خطأ سابق أو ضعف الحفظ أو تأخر المراجعة.'],
+ prize:['Meydan okuma ödülü','Challenge reward','Challenge-Belohnung','Récompense du défi','مكافأة التحدّي'],
+ daily:['Kur’an günlük görevleri tamamlandı','Daily Quran tasks completed','Tägliche Koran-Aufgaben geschafft','Tâches coraniques du jour terminées','اكتملت المهام القرآنية اليومية']
+};
+const at=()=>Math.max(0,LANGS.indexOf(locale()));
+function say(key,...v){const w=WORDS[key]?.[at()];return typeof w==='function'?w(...v):String(w??key)}
+function nameOf(id){const i=at();return i===4?(window.DEEN_SURAH_PACK?.arNames?.[id]||infoOf(id)?.name||id):NAMES[id]?.[i]||infoOf(id)?.name||id}
+const caps=t=>String(t).toLocaleUpperCase(locale());
+function extraRows(ids){const out=[],code=locale();for(const s of extra())if(!ids||ids.has(s.id))for(const i of window.DEEN_QURAN_PATH.items(s.id,code))out.push({id:s.id,ayah:i.num,name:nameOf(s.id),arabic:i.glyph,translation:i.name||'',ext:true});return out}
 function extraStudied(){
  let p={};try{p=window.DEEN_QURAN_PATH?.extraProgress?.()||{}}catch(_){}
  const ids=new Set(Object.keys(p).map(k=>k.split(':')[0]));if(!ids.size)return[];
@@ -733,7 +631,7 @@ const esc=v=>String(v??'').replace(/[&<>"']/g,x=>({'&':'&amp;','<':'&lt;','>':'&
 const shuffle=a=>{const o=[...a];for(let i=o.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[o[i],o[j]]=[o[j],o[i]]}return o};
 const uniqBy=(a,key)=>{const s=new Set();return a.filter(x=>{const k=key(x);if(s.has(k))return false;s.add(k);return true})};
 function qs(){try{return DEEN_QURAN?.ensureState?.()||state?.quranJourney||{}}catch(_){return state?.quranJourney||{}}}
-function row(id,n){const r=DEEN_QURAN_CONTENT?.getAyah?.(id,Number(n));if(!r)return null;return{id,ayah:Number(n),name:META[id]?.name||id,arabic:String(r.arabic?.text||''),translation:String(window.DEEN_QURAN_LEARNING_TRANSLATION?.get?.(r)?.text||''),record:r}}
+function row(id,n){const r=DEEN_QURAN_CONTENT?.getAyah?.(id,Number(n));if(!r)return null;return{id,ayah:Number(n),name:nameOf(id),arabic:String(r.arabic?.text||''),translation:String(window.DEEN_QURAN_LEARNING_TRANSLATION?.get?.(r)?.text||''),record:r}}
 function allRows(){const out=[];for(const id of IDS)for(let n=1;n<=META[id].count;n++){const r=row(id,n);if(r?.arabic)out.push(r)}return out}
 function learnedRows(){const q=qs(),out=[];for(const id of IDS){const s=q.progress?.surahs?.[id];for(let n=1;n<=META[id].count;n++)if(s?.ayahs?.[n]?.completedAt){const r=row(id,n);if(r)out.push(r)}}for(const x of extraStudied())if(x.a.completedAt)out.push(x.row);return out}
 function weakRows(){
@@ -786,7 +684,7 @@ function makeMeaning(pool,target){
 }
 function makeSurah(pool,target){
  const names=shuffle([...IDS,...(everySurah()?extra().map(x=>x.id):[])].filter(x=>x!==target.id)).slice(0,3);
- return{type:'surah',target,prompt:target.arabic,answer:target.id,options:shuffle([option('c',target.name,target.id),...names.map((id,i)=>option('d'+i,infoOf(id).name,id))])};
+ return{type:'surah',target,prompt:target.arabic,answer:target.id,options:shuffle([option('c',target.name,target.id),...names.map((id,i)=>option('d'+i,nameOf(id),id))])};
 }
 function makeAudio(pool,target){
  const others=shuffle(pool.filter(x=>!(x.id===target.id&&x.ayah===target.ayah))).slice(0,3);
@@ -799,7 +697,7 @@ function makeNext(pool,target){
 }
 function makeAyahNumber(pool,target){
  const count=infoOf(target.id).count,nums=[target.ayah];for(let i=1;nums.length<Math.min(4,count);i++){const n=((target.ayah-1+i)%count)+1;if(!nums.includes(n))nums.push(n)}
- return{type:'ayah_number',target,prompt:target.arabic,answer:String(target.ayah),options:shuffle(nums.map((n,i)=>option(i?'d'+i:'c','Ayet '+n,String(n))))};
+ return{type:'ayah_number',target,prompt:target.arabic,answer:String(target.ayah),options:shuffle(nums.map((n,i)=>option(i?'d'+i:'c',say('ayah',n),String(n))))};
 }
 function makeQuestion(){
  const pool=scopeRows();if(!pool.length)return null;
@@ -815,3 +713,25 @@ function makeQuestion(){
  const q=type==='fill_blank'?makeFill(wide,target):type==='continuation'?makeContinuation(wide,target):type==='meaning'?makeMeaning(wide,target):type==='surah'?makeSurah(wide,target):type==='audio'?makeAudio(wide,target):type==='next_ayah'?makeNext(wide,target):makeAyahNumber(wide,target);
  if(!q)return null; q.sourceCount=pool.length;return q;
 }
+function titleFor(q){return({fill_blank:'Eksik kelimeyi bul',continuation:'Ayetin devamını seç',meaning:'Doğru meali bul',surah:'Bu ayet hangi surede?',audio:'Dinlediğin ayeti bul',next_ayah:'Bundan sonra hangi ayet gelir?',ayah_number:'Bu kaçıncı ayet?'})[q.type]||'Kur’an sorusu'}
+function kickerFor(q){return({fill_blank:'BOŞLUK DOLDURMA',continuation:'DEVAMINI BUL',meaning:'AYET · MEAL',surah:'SUREYİ BUL',audio:'SESİ BUL',next_ayah:'AYET SIRASI',ayah_number:'AYET NUMARASI'})[q.type]||'KUR’AN PRATİĞİ'}
+function promptHtml(q){
+ if(q.type==='audio')return'<button class="deen-qarena-audio" type="button" onclick="DEEN_QURAN_QUESTION_ARENA.play()">🔊 AYETİ DİNLE</button>';
+ if(q.type==='fill_blank')return'<div class="deen-qarena-ar" lang="ar">'+q.prompt.map(x=>x==='__BLANK__'?'<span class="blank">_____</span>':esc(x)).join(' ')+'</div>';
+ return'<div class="deen-qarena-ar" lang="ar">'+esc(q.prompt)+'</div>';
+}
+function optionsHtml(q){
+ return'<div class="deen-qarena-options">'+q.options.map((o,i)=>{
+  const cls=A.answered?(o.value===q.answer?' good':(A.choice===o.value?' bad':'')):'';
+  return'<button class="deen-qarena-option'+(o.kind==='ar'?' ar':'')+cls+'" type="button" '+(A.answered?'disabled':'')+' data-qarena-choice-index="'+i+'">'+esc(o.text)+'</button>';
+ }).join('')+'</div>';
+}
+// Which ayah this is stays unsaid until the answer: it is the answer to three of the question types.
+const SECRET=['surah','ayah_number','audio'];
+function sourceLine(q){return(A.answered||!SECRET.includes(q.type)?q.target.name+' · '+say('ayah',q.target.ayah)+' · ':'')+say('pool',q.sourceCount)}
+function body(){
+ const q=A.q;if(!q)return'<div class="deen-quran-pending">'+(A.type==='meaning'?'Seçilen dilde doğrulanmış meal henüz hazır değil.':'Soru havuzu hazırlanamadı.')+'</div>';
+ const feedback=A.answered?'<div class="deen-qarena-feedback '+(A.choice===q.answer?'good':'bad')+'">'+(A.choice===q.answer?say('good'):'Doğru cevap işaretlendi. Bir sonraki soruda tekrar dene.')+'</div>':'';
+ return'<div class="deen-qarena">'+
+  '<div class="deen-qarena-top"><span><b>Soru Arenası</b><small>'+esc(sourceLine(q))+'</small></span><span class="deen-qarena-score">✓ '+A.score+' · 🔥 '+A.streak+'</span></div>'+
+  // A challenge has its own fixed mix, so the filters are not offered during one.

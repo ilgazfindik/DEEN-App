@@ -1,29 +1,3 @@
-#lesson .question-frame .deen-character-question-avatar[data-animal="owl"]{
-  --deen-companion-art-w:106px;
-  --deen-companion-art-h:124px;
-  --deen-companion-art-y:-2px;
-}
-#lesson .question-frame .deen-character-question-avatar[data-animal="turtle"]{
-  --deen-companion-art-w:104px;
-  --deen-companion-art-h:118px;
-  --deen-companion-art-y:2px;
-}
-#lesson .question-frame .deen-character-question-avatar[data-animal="eagle"]{
-  --deen-companion-art-w:104px;
-  --deen-companion-art-h:124px;
-  --deen-companion-art-y:-2px;
-}
-#lesson .question-frame .deen-character-question-avatar[data-animal="cat"]{
-  --deen-companion-art-w:106px;
-  --deen-companion-art-h:122px;
-}
-
-/* Standard talking position for every companion. */
-#lesson .question-frame .deen-character-question-bubble{
-  min-width:0!important;
-  width:100%!important;
-  min-height:92px!important;
-  box-sizing:border-box!important;
   display:flex!important;
   align-items:center!important;
   margin:0!important;
@@ -1190,3 +1164,37 @@ try{window.DEEN_NO_HUMAN_GUIDE?.apply?.()}catch(_){}
      return out;
    };
    guardedSaveState.__deen9953=true;
+   guardedSaveState.__deen9953Original=LEGACY_SAVE_STATE;
+   window.saveState=guardedSaveState;
+   try{saveState=guardedSaveState}catch(_){}
+ }
+
+ if(typeof LEGACY_COMMIT==='function'){
+   const guardedCommit=function(...args){
+     let activeSession=null;
+     try{activeSession=session||null}catch(_){}
+     dispatch('deen:commit-before',{session:activeSession,args});
+     const out=LEGACY_COMMIT.apply(this,args);
+     commits++;
+     dispatch('deen:committed',{session:activeSession,args,result:out,count:commits});
+     return out;
+   };
+   guardedCommit.__deen9953=true;
+   guardedCommit.__deen9953Original=LEGACY_COMMIT;
+   window.commit=guardedCommit;
+   try{commit=guardedCommit}catch(_){}
+ }
+
+ if(typeof LEGACY_NEXT_QUESTION==='function'){
+   const releaseAdvanceLock=()=>{
+     advanceBusy=false;
+     advanceSession=null;
+     advanceIndex=-1;
+     advanceKey='';
+   };
+
+   document.addEventListener('deen:question-rendered',releaseAdvanceLock);
+   document.addEventListener('deen:lesson-result',releaseAdvanceLock);
+   document.addEventListener('deen:lesson-closed',releaseAdvanceLock);
+
+   const guardedNextQuestion=function(...args){

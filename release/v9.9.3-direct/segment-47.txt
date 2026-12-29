@@ -1,13 +1,3 @@
-  // Enforce the cascade only after the assembled document has finished parsing.
-  const ready=()=>{enforce();setTimeout(enforce,120)};
-  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',ready,{once:true});
-  else ready();
-
-  window.DEEN_TYPOGRAPHY_LOCK={
-    version:'10.9.6',
-    build:'9200metacascadefix1',
-    family:'Nunito Sans',
-    neonPreserved:true,
     multilingual:true,
     observer:false,
     enforce,
@@ -1321,3 +1311,27 @@ window.DEEN_REWARD_BADGE_ART={
     medal.dataset.badgeId=id;
     medal.setAttribute('role','img');
     let label=id;
+    try{label=badges().find(b=>b.id===id)?.name||id}catch(_){}
+    medal.setAttribute('aria-label','Yeni rozet · '+label);
+    window.DEEN_BADGE_ART.apply(medal,id,{size:118});
+    lastResultBadges=[...ids];
+    return true;
+  }
+
+  document.addEventListener('deen:lesson-result-before',()=>{
+    lessonBefore=snapshot();
+    lastResultBadges=[];
+    clearResultArt();
+  },true);
+  document.addEventListener('deen:lesson-result',()=>{
+    const ids=diff(lessonBefore);
+    lessonBefore=null;
+    if(ids.length)requestAnimationFrame(()=>renderResultBadge(ids));
+  },true);
+
+  document.addEventListener('deen:section-result-before',()=>{
+    sectionBefore=snapshot();
+    lastResultBadges=[];
+    clearResultArt();
+  },true);
+  document.addEventListener('deen:section-result',()=>{
