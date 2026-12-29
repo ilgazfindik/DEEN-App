@@ -151,7 +151,7 @@ Açık kalanlar:
 - 25 Aralık 2026 kararı (sahibi onayladı): "Çocuk (8–12)" profilinde hesap açma, lig ve halka kapalı; profilden çıkmak için ebeveyn sorusu. Yaşı bilinmeyen kayıtlar da çocuk sayılır. Kod: `assets/design/placement.js` (`child`, `adult`), test: `scripts/test-first-visit.cjs 5`.
 - 25 Aralık 2026 soru ve çeviri denetimi: 4.678 soru iki bağımsız göz ve hakem; 336 düzeltme, 15 soru emekli, dört dilde 2.352 çeviri düzeltmesi. Ek soruların düzeltmeleri `scripts/learn-extra/fixes.json` (derleme sırasında üstüne yazılır). Hocaya ilk gösterilecekler: U05-S06-004 (çıkarıldı), U10-S03-X002, U10-S04-X007, U16-S05-X011, U17-S07-X001, U28-S01-X006, U28-S01-X007.
 - 2028 ve sonrası için Ramazan, bayram ve kandil tarihleri Diyanet takvimiyle karşılaştırılmalı (oyun Ümmü'l-kurâ takvimini kullanıyor; 2027 tutuyor).
-- Halkadan çıkarılınca kod yenilenir: `20261229_halka_remove_new_code.sql` (yerelde denendi, canlıya uygulanması onay bekliyor).
+- Halkadan çıkarılınca kod yenilenir: `20261229_halka_remove_new_code.sql` (29 Aralık, canlıda).
 - Arapça oyuncu raporundan sonraya kalanlar: Arapça sayı uyumu ("5 أسئلة"), Arap şehirleri listede en altta, Latin harf adları, üye olma hatasının ekranın altında kalması.
 - Çocuk oyuncu raporundan sonraya kalan: soruların çocuk diline uygun ayrı bir hâli.
 - Yetişkin oyuncu raporundan sonraya kalanlar: eklenen doğru/yanlış sorularına daha çok "Yanlış" cevaplı soru, "Challenge" aşama adları, ısınma sorusunun aynı gün derste yinelenmesi, akşam vakti girince "vakit girdi" yazısı, bağlantı yokken üyelik hatası.
