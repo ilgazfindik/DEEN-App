@@ -1,82 +1,3 @@
-          }).join('')+
-        '</div>'+
-        detailHtml()+
-      '</section>'+
-      frequentHtml()+
-      '<div class="deen-quran-note">Buradaki Türkçe alan tam cümle meali değildir; kelimenin bu ayetteki kısa bağlamsal karşılığıdır. Ayrıntılı anlam için ayetin doğrulanmış mealini kullan.</div>'+
-    '</div>';
-  }
-  function redraw(){
-    const mount=document.querySelector('.deen-wbw');
-    if(!mount)return false;
-    const holder=document.createElement('div');
-    holder.innerHTML=html();
-    mount.replaceWith(holder.firstElementChild);
-    return true;
-  }
-  function open(ayah){
-    const p=ensureProgress();
-    view={ayah:Math.max(1,Math.min(4,Number(ayah)||p.lastAyah||1)),selectedId:null};
-    sheet('Kelime Kelime Kur’an',html());
-    document.documentElement.dataset.deenQuranWordByWord='v10927';
-    return true;
-  }
-  function nextWord(){
-    const list=WORDS[view.ayah]||[];
-    if(!list.length)return false;
-    const current=list.findIndex(x=>x.id===view.selectedId);
-    const next=list[(current+1+list.length)%list.length];
-    return choose(next.id);
-  }
-  function model(){
-    const p=ensureProgress();
-    return {
-      ayah:view.ayah,
-      selected:selected()?.id||null,
-      uniqueWords:uniqueKeys().length,
-      known:knownCount(),
-      totalInteractions:p.totalInteractions,
-      progress:JSON.parse(JSON.stringify(p.words))
-    };
-  }
-  function injectDashboard(){
-    const quick=document.querySelector('.deen-quran-quick');
-    if(!quick||quick.querySelector('[data-quran-wordbyword]'))return false;
-    const btn=document.createElement('button');
-    btn.type='button';
-    btn.setAttribute('data-quran-wordbyword','1');
-    btn.innerHTML='<i>ك</i><b>Kelime Kelime</b><small>Transliterasyon ve anlam</small>';
-    btn.onclick=()=>open();
-    quick.appendChild(btn);
-    return true;
-  }
-
-  window.DEEN_QURAN=window.DEEN_QURAN||{};
-  window.DEEN_QURAN.wordByWord=open;
-  window.DEEN_QURAN.openWordByWord=open;
-  window.DEEN_QURAN_WBW={
-    open,choose,setAyah,toggleKnown,nextWord,model,
-    words:()=>JSON.parse(JSON.stringify(WORDS)),
-    source:()=>JSON.parse(JSON.stringify(SOURCE)),
-    occurrences
-  };
-
-  const oldDashboard=DEEN_QURAN.dashboardRender||DEEN_QURAN.render;
-  if(typeof oldDashboard==='function'&&!oldDashboard.__deenWbwWrapped){
-    const wrapped=function(){
-      const out=oldDashboard.apply(this,arguments);
-      injectDashboard();
-      return out;
-    };
-    wrapped.__deenWbwWrapped=true;
-    DEEN_QURAN.dashboardRender=wrapped;
-    DEEN_QURAN.render=wrapped;
-    window.leagueView=wrapped;
-    try{leagueView=wrapped}catch(_){}
-  }
-  document.addEventListener('deen:navigated',()=>{
-    if(document.querySelector('.screen.active')?.id==='leagueScreen')setTimeout(injectDashboard,0);
-  });
   if(document.querySelector('.screen.active')?.id==='leagueScreen')setTimeout(injectDashboard,0);
 })();
 </script>
@@ -269,3 +190,105 @@ window.DEEN_QURAN_MULTI={
  openPractice,practiceChoose:pChoose,practiceSwitch:t=>{if(!TYPES.includes(t))return false;DEEN_QURAN_AYAH_AUDIO?.stop?.();P.type=t;P.ex=buildEx(P.id,t,P.ayah);P.selected=[];P.matched=[];P.open=[];P.cursor=1;P.done=false;P.feedback=null;redraw('.deen-qmulti-practice-session',pHtml());return true},
  audit:()=>({content:DEEN_QURAN_CONTENT.summary(),practiceTypes:[...TYPES],audioChoiceReady:!!DEEN_QURAN_AYAH_AUDIO?.play,surahs:IDS.map(id=>({id,ready:DEEN_QURAN_CONTENT.getSurah(id).length,total:DEEN_QURAN_CONTENT.surahs[id].ayahs}))})
 };
+document.documentElement.dataset.deenQuranSixSurah='v10929';
+})();
+</script>
+
+
+<style id="deen-v10930-quran-final-qa-css">
+/* Final Quran mobile/sheet guard. */
+#v5Sheet{
+  width:min(100%,480px)!important;
+  max-width:100vw!important;
+  overflow-x:hidden!important;
+  overscroll-behavior:contain!important;
+}
+#v5SheetBody,
+#v5Sheet .deen-quran-hub,
+#v5Sheet .deen-quran-library-wrap,
+#v5Sheet .deen-ikhlas-session,
+#v5Sheet .deen-mem-session,
+#v5Sheet .deen-practice-session,
+#v5Sheet .deen-srs-session,
+#v5Sheet .deen-dailyverse,
+#v5Sheet .deen-wbw,
+#v5Sheet .deen-qprog{
+  width:100%;
+  min-width:0;
+  max-width:100%;
+}
+#v5Sheet :where(
+  .deen-ikhlas-arabic,
+  .deen-mem-arabic,
+  .deen-practice-arabic,
+  .deen-srs-arabic,
+  .deen-dailyverse-arabic,
+  .deen-wbw-verse,
+  .deen-wbw-ar
+){
+  max-width:100%;
+  overflow-wrap:anywhere;
+  word-break:normal;
+  direction:rtl;
+  unicode-bidi:plaintext;
+}
+#v5Sheet :where(
+  .deen-quran-surah-top,
+  .deen-quran-surah-progress-row,
+  .deen-quran-surah-foot,
+  .deen-ikhlas-progresshead,
+  .deen-mem-head,
+  .deen-practice-head,
+  .deen-srs-head,
+  .deen-dailyverse-head,
+  .deen-wbw-head,
+  .deen-qprog-head
+)>*{min-width:0}
+#v5Sheet button{touch-action:manipulation}
+@media(max-width:360px){
+  #v5Sheet{padding-left:16px!important;padding-right:16px!important}
+  .deen-qprog-grid{grid-template-columns:1fr!important}
+  .deen-wbw-tabs{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+  .deen-srs-actions,
+  .deen-mem-actions,
+  .deen-practice-actions{grid-template-columns:1fr!important}
+  .deen-quran-library-summary{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+}
+@media(max-width:320px){
+  #v5Sheet{padding-left:12px!important;padding-right:12px!important}
+  #v5Sheet :where(.deen-ikhlas-arabic,.deen-mem-arabic,.deen-practice-arabic,.deen-srs-arabic,.deen-dailyverse-arabic){
+    font-size:24px!important;
+    line-height:1.75!important;
+  }
+}
+</style>
+<script id="deen-v10930-quran-final-qa-js">
+(()=>{
+  if(window.__deenV10930QuranFinalQa)return;
+  window.__deenV10930QuranFinalQa=true;
+
+  const IDS=['fatiha','ikhlas','falaq','nas','kafirun','nasr','masad','fil','quraysh','maun','sharh','tin','bayyina','zilzal','kawthar','asr'];
+  const COUNTS={fatiha:7,ikhlas:4,falaq:5,nas:6,kafirun:6,nasr:3,masad:5,fil:5,quraysh:4,maun:7,sharh:8,tin:8,bayyina:8,zilzal:8,kawthar:3,asr:3};
+  const qstate=()=>DEEN_QURAN?.ensureState?.()||state?.quranJourney||null;
+  const validDate=v=>typeof v==='string'&&Number.isFinite(Date.parse(v));
+
+  function repairReviewQueue(){
+    const q=qstate();
+    if(!q)return {changed:false,before:0,after:0};
+    q.review=q.review&&typeof q.review==='object'?q.review:{queue:[],legacyQueue:[],history:[]};
+    q.review.queue=Array.isArray(q.review.queue)?q.review.queue:[];
+    q.review.legacyQueue=Array.isArray(q.review.legacyQueue)?q.review.legacyQueue:[];
+
+    const before=q.review.queue.length;
+    const best=new Map();
+    const invalid=[];
+    for(const item of q.review.queue){
+      const sid=String(item?.surahId||'');
+      const ayah=Number(item?.ayah);
+      if(!IDS.includes(sid)||!Number.isInteger(ayah)||ayah<1||ayah>COUNTS[sid]||!validDate(item?.dueAt)){
+        invalid.push(item);
+        continue;
+      }
+      const k=sid+':'+ayah;
+      const prev=best.get(k);
+      if(!prev||Date.parse(item.dueAt)<Date.parse(prev.dueAt))best.set(k,item);

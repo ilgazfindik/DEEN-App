@@ -1,14 +1,3 @@
-    const learnedAt=Number(entry.learnedAt)||Date.now();entry.learnedAt=learnedAt;entry.stageId=stageId;entry.checkpoints=entry.checkpoints&&typeof entry.checkpoints==='object'?entry.checkpoints:{};
-    for(const key of Object.keys(CHECKPOINTS)){
-     const base=checkpointTemplate(key,learnedAt),current=entry.checkpoints[key];
-     entry.checkpoints[key]={...base,...(current&&typeof current==='object'?current:{})};
-     entry.checkpoints[key].dueAt=base.dueAt;entry.checkpoints[key].total=base.total;
-    }
-   }
-   return changed;
-  }
-  function stageQuestionIds(stageId){let questions=[];try{questions=typeof chooseQuestions==='function'?chooseQuestions(stageId):window.chooseQuestions?.(stageId)||[]}catch(_){}return[...new Set(questions.map(q=>String(q?.id||'')).filter(Boolean))]}
-  function syncQuestionSchedule(stageId,nextReview,lastSeen,stability){
    if(!state.reviewSchedule||typeof state.reviewSchedule!=='object')state.reviewSchedule={};
    for(const id of stageQuestionIds(stageId)){
     const current=state.reviewSchedule[id]&&typeof state.reviewSchedule[id]==='object'?state.reviewSchedule[id]:{};
@@ -419,3 +408,10 @@
  document.addEventListener('deen:settings-rendered',()=>{try{injectSettings()}catch(e){lastError=String(e?.message||e)}});
  document.addEventListener('deen:state-saving',()=>{ensure()});
  try{if(window.saveState)saveState=window.saveState;if(window.settingsPanel)settingsPanel=window.settingsPanel}catch(_){}
+ function activeU01(){const stages=['U01-S01','U01-S02','U01-S03','U01-S04','U01-S05','U01-S06','U01-S07'],out=[];for(const id of stages){try{out.push(...(typeof chooseQuestions==='function'?chooseQuestions(id):window.chooseQuestions?.(id)||[]))}catch(_){}}return out}
+ function audit(){
+  const qs=activeU01(),media=qs.filter(isMediaQuestion),narratable=qs.filter(q=>!isMediaQuestion(q));
+  const issues=[];if(qs.length!==84)issues.push('u01_count:'+qs.length);if(!ensure()?.settings)issues.push('settings');if(typeof speak!=='function')issues.push('speak');
+  lastAudit={version:VERSION,build:BUILD,pass:issues.length===0,totalU01:qs.length,narratable:narratable.length,mediaProtected:media.length,issues,speechApi:supported(),profile:profile(),settings:{...ensure().settings,narrationRate:ensure().settings.narrationRate},buttons:{question:questionButtons,feedback:feedbackButtons},events:{speaks,stops},lastVoice,lastError,at:Date.now()};return JSON.parse(JSON.stringify(lastAudit))
+ }
+ ensure();try{saveState()}catch(_){}setTimeout(()=>{try{refresh();lastAudit=audit()}catch(e){lastError=String(e?.message||e)}},160);

@@ -1,10 +1,3 @@
-          '<p>'+cur.ayahs+' ayet · Dinle → parçala → anla → hatırla → ezberden tamamla</p>'+
-          '<div class="deen-quran-progress"><i style="width:'+progress+'%"></i></div>'+
-          '<button class="deen-quran-primary" type="button" onclick="DEEN_QURAN.openSurah(\''+cur.id+'\')">'+(started?'ÇALIŞMAYA DEVAM ET':'SURE ÖĞRENMEYE BAŞLA')+'</button>'+
-        '</section>'+
-        '<div class="deen-quran-stats">'+
-          '<div class="deen-quran-stat"><strong>'+started+'</strong><span>BAŞLANAN SURE</span></div>'+
-          '<div class="deen-quran-stat"><strong>'+memorized+'</strong><span>EZBERLENEN</span></div>'+
           '<div class="deen-quran-stat"><strong>'+due+'</strong><span>TEKRAR</span></div>'+
         '</div>'+
         '<h2 class="deen-quran-section-title">Nasıl çalışmak istersin?</h2>'+
@@ -1185,3 +1178,34 @@
     if(!Number.isFinite(d.getTime()))return 'Henüz çalışılmadı';
     const now=new Date();
     const key=x=>x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0')+'-'+String(x.getDate()).padStart(2,'0');
+    if(key(d)===key(now))return 'Bugün çalışıldı';
+    const y=new Date(now); y.setDate(now.getDate()-1);
+    if(key(d)===key(y))return 'Dün çalışıldı';
+    return d.toLocaleDateString('tr-TR',{day:'numeric',month:'short'})+' çalışıldı';
+  }
+  function rows(){
+    const q=stateNow();
+    const current=q?.profile?.currentSurah||q?.currentSurah||'fatiha';
+    return LIBRARY.map(meta=>{
+      const s=q?.progress?.surahs?.[meta.id]||{};
+      const completed=Math.max(0,Math.min(meta.ayahs,Number(s.completedAyahs)||0));
+      const currentAyah=Math.max(1,Math.min(meta.ayahs,Number(s.currentAyah)||1));
+      const st=status(q,meta.id,s);
+      return {
+        ...meta,
+        completed,
+        currentAyah,
+        progress:pct((completed/meta.ayahs)*100),
+        status:st,
+        current:current===meta.id,
+        lastStudiedAt:s.lastStudiedAt||null
+      };
+    });
+  }
+  function render(){
+    const items=rows();
+    const started=items.filter(x=>x.status!=='not_started').length;
+    const memorized=items.filter(x=>x.status==='memorized').length;
+    const due=items.filter(x=>x.status==='review_due').length;
+
+    sheet('Sure Kütüphanesi',

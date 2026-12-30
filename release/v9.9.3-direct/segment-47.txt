@@ -1,3 +1,19 @@
+    multilingual:true,
+    observer:false,
+    enforce,
+    check:()=>({
+      locked:document.documentElement.dataset.deenTypographyLocked==='1',
+      font:getComputedStyle(document.body).fontFamily,
+      typography:!!document.getElementById('deen-v1089-multilingual-typography-css'),
+      readability:!!document.getElementById('deen-v1090-readability-guard-css'),
+      freeze:!!document.getElementById('deen-v1091-typography-freeze-css'),
+      observer:false
+    })
+  };
+})();
+</script>
+
+
 <!-- DEEN v10.9.2 — Luxury Neon Home V1 -->
 <style id="deen-v1092-luxury-neon-home-css">
 /* DEEN v10.9.5 — Luxury Neon Home V1.3: visibly bold phone typography. */
@@ -1318,3 +1334,4 @@ window.DEEN_REWARD_BADGE_ART={
     lastResultBadges=[];
     clearResultArt();
   },true);
+  document.addEventListener('deen:section-result',()=>{

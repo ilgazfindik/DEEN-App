@@ -6,7 +6,10 @@ const META={
  fatiha:'Fâtiha',ikhlas:'İhlâs',falaq:'Felak',nas:'Nâs',kafirun:'Kâfirûn',nasr:'Nasr',masad:'Tebbet',fil:'Fîl',
  quraysh:'Kureyş',maun:'Mâûn',sharh:'İnşirah',tin:'Tîn',bayyina:'Beyyine',zilzal:'Zilzâl',kawthar:'Kevser',asr:'Asr'
 };
-const IDS=Object.keys(META);
+// With the surahs added later (assets/design/quran-path.js): the weak ayahs come from those too.
+const names=()=>{const all={...META};try{for(const s of window.DEEN_QURAN_PATH?.extra?.()||[])all[s.id]=s.name}catch(_){}for(const id in all)all[id]=arena()?.nameOf?.(id)||all[id];return all};
+const say=(...a)=>arena().say(...a),caps=t=>arena().caps(t);
+const ids=()=>Object.keys(names());
 const LEVELS={
  easy:{name:'Kolay',tag:'Temel tanıma',types:['surah','ayah_number','meaning']},
  medium:{name:'Orta',tag:'Aktif hatırlama',types:['fill_blank','continuation','meaning','surah','audio']},
@@ -19,7 +22,7 @@ function persist(){try{DEEN_QURAN?.persistState?.()}catch(_){}}
 function store(){
  const q=qs();q.questionArenaMastery=q.questionArenaMastery&&typeof q.questionArenaMastery==='object'?q.questionArenaMastery:{version:1,surahs:{},challenge:{plays:0,bestAccuracy:0,bestStreak:0}};
  q.questionArenaMastery.version=1;q.questionArenaMastery.surahs=q.questionArenaMastery.surahs||{};q.questionArenaMastery.challenge=q.questionArenaMastery.challenge||{plays:0,bestAccuracy:0,bestStreak:0};
- for(const id of IDS){const s=q.questionArenaMastery.surahs[id]=q.questionArenaMastery.surahs[id]||{};s.correct=Math.max(0,Number(s.correct)||0);s.wrong=Math.max(0,Number(s.wrong)||0);s.bestStreak=Math.max(0,Number(s.bestStreak)||0);s.lastAt=s.lastAt||null}
+ for(const id of ids()){const s=q.questionArenaMastery.surahs[id]=q.questionArenaMastery.surahs[id]||{};s.correct=Math.max(0,Number(s.correct)||0);s.wrong=Math.max(0,Number(s.wrong)||0);s.bestStreak=Math.max(0,Number(s.bestStreak)||0);s.lastAt=s.lastAt||null}
  return q.questionArenaMastery
 }
 function masteryScore(id){const s=store().surahs[id],attempts=s.correct+s.wrong;if(!attempts)return 50;const accuracy=s.correct/attempts;const confidence=Math.min(1,attempts/10);return Math.round((.5*(1-confidence)+accuracy*confidence)*100)}
@@ -38,7 +41,7 @@ function decorate(){
  if(!C.active){banner?.remove();return false}
  const current=Math.min(C.limit,C.answered+1),pct=Math.round((C.answered/C.limit)*100);
  if(!banner){banner=document.createElement('div');banner.className='deen-qchallenge-banner';root.insertBefore(banner,root.firstChild)}
- banner.innerHTML='<div class="deen-qchallenge-banner-top"><span>10 SORULUK CHALLENGE · '+LEVELS[C.level].name.toUpperCase()+'</span><span>Soru '+current+' / '+C.limit+'</span></div><div class="deen-qchallenge-bar"><i style="width:'+pct+'%"></i></div>';return true
+ banner.innerHTML='<div class="deen-qchallenge-banner-top"><span>'+caps(say('banner',say(C.level)))+'</span><span>'+say('step',current,C.limit)+'</span></div><div class="deen-qchallenge-bar"><i style="width:'+pct+'%"></i></div>';return true
 }
 function start(level='medium',scope='all'){
  if(!LEVELS[level])level='medium';if(!['all','weak','current','learned'].includes(scope))scope='all';
@@ -46,36 +49,36 @@ function start(level='medium',scope='all'){
  const t=levelType();arena()?.open?.(t,scope);setTimeout(decorate,0);return true
 }
 function strongest(){
- const root=store();let rows=IDS.map(id=>({id,name:META[id],score:masteryScore(id),attempts:root.surahs[id].correct+root.surahs[id].wrong})).filter(x=>x.attempts>0);
- if(!rows.length)rows=[{id:'fatiha',name:META.fatiha,score:50,attempts:0}];rows.sort((a,b)=>b.score-a.score||b.attempts-a.attempts);return rows[0]
+ const root=store();const N=names();let rows=Object.keys(N).map(id=>({id,name:N[id],score:masteryScore(id),attempts:root.surahs[id].correct+root.surahs[id].wrong})).filter(x=>x.attempts>0);
+ if(!rows.length)rows=[{id:'fatiha',name:N.fatiha,score:50,attempts:0}];rows.sort((a,b)=>b.score-a.score||b.attempts-a.attempts);return rows[0]
 }
 function resultHtml(){
  const acc=C.answered?Math.round(C.correct/C.answered*100):0;const top=strongest();
- const label=acc>=90?'Çok güçlü':acc>=70?'İyi gidiyor':acc>=50?'Gelişiyor':'Tekrar gerekli';
- const reward=C.reward?'<p style="margin-top:8px;color:#9ce4cf;font-weight:850">+'+C.reward.xp+' XP'+(C.reward.sparkles?' · +'+C.reward.sparkles+' Pırıltı':'')+(C.reward.multiplier<1?' · tekrar katsayısı %'+Math.round(C.reward.multiplier*100):'')+'</p>':'';
- return'<div class="deen-qchallenge-result"><div class="deen-qchallenge-ring"><span><strong>%'+acc+'</strong><small>DOĞRULUK</small></span></div><h2>'+label+'</h2><p>'+LEVELS[C.level].name+(C.scope==='weak'?' · Zayıf Ayetler':'')+' challenge tamamlandı. Sonuçlar sure bazlı ustalık puanına işlendi.</p>'+reward+
- '<div class="deen-qchallenge-metrics"><div><strong>'+C.correct+'/10</strong><small>DOĞRU</small></div><div><strong>'+C.bestStreak+'</strong><small>EN İYİ SERİ</small></div><div><strong>'+top.score+'</strong><small>'+top.name.toUpperCase()+'</small></div></div>'+
- '<div class="deen-qchallenge-actions"><button class="deen-qchallenge-btn" onclick="DEEN_QURAN_CHALLENGE.start(\''+C.level+'\',\''+C.scope+'\')">TEKRAR OYNA</button><button class="deen-qchallenge-btn secondary" onclick="DEEN_QURAN_CHALLENGE.openMastery()">USTALIKLARIM</button></div></div>'
+ const label=say(acc>=90?'g3':acc>=70?'g2':acc>=50?'g1':'g0');
+ const reward=C.reward?'<p style="margin-top:8px;color:#9ce4cf;font-weight:850">+'+C.reward.xp+' XP'+(C.reward.sparkles?' · '+say('sparkles',C.reward.sparkles):'')+(C.reward.multiplier<1?' · '+say('again',Math.round(C.reward.multiplier*100)):'')+'</p>':'';
+ return'<div class="deen-qchallenge-result"><div class="deen-qchallenge-ring"><span><strong>'+say('pct',acc)+'</strong><small>'+caps(say('accuracy'))+'</small></span></div><h2>'+label+'</h2><p>'+say('done',say(C.level)+(C.scope==='weak'?' · '+say('weak'):''))+'</p>'+reward+
+ '<div class="deen-qchallenge-metrics"><div><strong>'+C.correct+'/10</strong><small>'+caps(say('right'))+'</small></div><div><strong>'+C.bestStreak+'</strong><small>'+caps(say('streak'))+'</small></div><div><strong>'+top.score+'</strong><small>'+caps(top.name)+'</small></div></div>'+
+ '<div class="deen-qchallenge-actions"><button class="deen-qchallenge-btn" onclick="DEEN_QURAN_CHALLENGE.start(\''+C.level+'\',\''+C.scope+'\')">'+caps(say('replay'))+'</button><button class="deen-qchallenge-btn secondary" onclick="DEEN_QURAN_CHALLENGE.openMastery()">'+caps(say('mine'))+'</button></div></div>'
 }
 function finish(){
  C.active=false;C.finishedAt=new Date().toISOString();const acc=C.answered?Math.round(C.correct/C.answered*100):0;const root=store();root.challenge.plays=Math.max(0,Number(root.challenge.plays)||0)+1;root.challenge.bestAccuracy=Math.max(Number(root.challenge.bestAccuracy)||0,acc);root.challenge.bestStreak=Math.max(Number(root.challenge.bestStreak)||0,C.bestStreak);root.challenge.lastLevel=C.level;root.challenge.lastScope=C.scope;root.challenge.lastAt=C.finishedAt;
  try{C.reward=window.DEEN_QURAN_REWARDS?.challengeCompleted?.(JSON.parse(JSON.stringify(C)))||null}catch(_){C.reward=null}
- persist();sheet('Challenge Sonucu',resultHtml());return true
+ persist();sheet(say('result'),resultHtml());return true
 }
 function surahLevel(id){
  const root=store(),s=root.surahs[id],attempts=s.correct+s.wrong,score=masteryScore(id);
- if(attempts>=25&&score>=90)return{n:5,name:'Usta'};
- if(attempts>=15&&score>=80)return{n:4,name:'Sağlam'};
- if(attempts>=10&&score>=70)return{n:3,name:'Hatırlama'};
- if(attempts>=6&&score>=60)return{n:2,name:'Tanıma'};
- if(attempts>=3)return{n:1,name:'Başlangıç'};
- return{n:0,name:'Yeni'}
+ if(attempts>=25&&score>=90)return{n:5,name:say('l5')};
+ if(attempts>=15&&score>=80)return{n:4,name:say('l4')};
+ if(attempts>=10&&score>=70)return{n:3,name:say('l3')};
+ if(attempts>=6&&score>=60)return{n:2,name:say('l2')};
+ if(attempts>=3)return{n:1,name:say('l1')};
+ return{n:0,name:say('l0')}
 }
 function openMastery(){
- const root=store();const rows=IDS.map(id=>({id,name:META[id],score:masteryScore(id),c:root.surahs[id].correct,w:root.surahs[id].wrong,level:surahLevel(id)})).sort((a,b)=>b.level.n-a.level.n||b.score-a.score||(b.c+b.w)-(a.c+a.w));
- const html='<div class="v5-kicker">SURE BAZLI USTALIK</div><p class="v5-muted">Seviye yalnız soru çözerek yükselir; yüksek puan kadar yeterli tekrar sayısı da gerekir.</p><div class="deen-qmastery-list">'+
- rows.map(x=>'<div class="deen-qmastery-row"><div class="deen-qmastery-top"><b>'+x.name+' · Seviye '+x.level.n+' '+x.level.name+'</b><strong>'+x.score+'/100</strong></div><small>'+(x.c+x.w)+' soru · '+x.c+' doğru · '+x.w+' yanlış</small><div class="deen-qmastery-bar"><i style="width:'+x.score+'%"></i></div></div>').join('')+'</div>';
- sheet('Kur’an Ustalığı',html);return true
+ const root=store();const N=names();const rows=Object.keys(N).map(id=>({id,name:N[id],score:masteryScore(id),c:root.surahs[id].correct,w:root.surahs[id].wrong,level:surahLevel(id)})).sort((a,b)=>b.level.n-a.level.n||b.score-a.score||(b.c+b.w)-(a.c+a.w));
+ const html='<div class="v5-kicker">'+caps(say('masteryK'))+'</div><p class="v5-muted">'+say('masteryP')+'</p><div class="deen-qmastery-list">'+
+ rows.map(x=>'<div class="deen-qmastery-row"><div class="deen-qmastery-top"><b>'+x.name+' · '+say('level',x.level.n,x.level.name)+'</b><strong>'+x.score+'/100</strong></div><small>'+say('counts',x.c+x.w,x.c,x.w)+'</small><div class="deen-qmastery-bar"><i style="width:'+x.score+'%"></i></div></div>').join('')+'</div>';
+ sheet(say('mastery'),html);return true
 }
 function injectHub(){
  const hub=document.querySelector('[data-qarena-hub] .deen-qarena-hub-grid');if(!hub)return false;
@@ -103,7 +106,7 @@ function install(){
  a.setScope=function(s){if(C.active)return false;return baseSetScope(s)};
  a.__challengeWrapped=true;return true
 }
-function audit(){const root=store();return{build:BUILD,installed:!!arena()?.__challengeWrapped,levels:Object.keys(LEVELS),limit:10,surahs:IDS.length,masteryRows:Object.keys(root.surahs).length,plays:Number(root.challenge.plays)||0}}
+function audit(){const root=store();return{build:BUILD,installed:!!arena()?.__challengeWrapped,levels:Object.keys(LEVELS),limit:10,surahs:ids().length,masteryRows:Object.keys(root.surahs).length,plays:Number(root.challenge.plays)||0}}
 window.DEEN_DOM_WATCH?.on?.(()=>{install();injectHub()});
 document.addEventListener?.('deen:navigated',()=>setTimeout(()=>{install();injectHub()},0));
 window.DEEN_QURAN_CHALLENGE={openSetup,start,startWeak:(level='hard')=>start(level,'weak'),finish,openMastery,masteryScore,surahLevel,state:()=>JSON.parse(JSON.stringify(C)),audit};

@@ -613,7 +613,7 @@
   [/^(\d+)\/5 gün$/,n=>[n+'/5 days',n+'/5 أيام',n+'/5 Tage',n+'/5 jours']],
   [/^Haftalık ritim · (\d+)\/5$/,n=>['Weekly rhythm · '+n+'/5','الإيقاع الأسبوعي · '+n+'/5','Wochenrhythmus · '+n+'/5','Rythme hebdo · '+n+'/5']],
   [/^Orta sandığa (\d+) tamamlanmış günlük yolculuk kaldı\.$/,n=>{const one=n==='1';return [n+' more completed '+(one?'Today’s Journey':'Today’s Journeys')+' to the medium chest.','تبقّى '+n+' من رحلات اليوم المكتملة للصندوق المتوسط.','Noch '+n+' abgeschlossene '+(one?'Tagesreise':'Tagesreisen')+' bis zur mittleren Truhe.','Encore '+n+' Parcours du jour '+(one?'terminé':'terminés')+' avant le coffre moyen.']}],
-  [/^Sıradaki seri kilometre taşı · (\d+) gün$/,n=>['Next streak milestone · '+n+(n==='1'?' day':' days'),'المحطة التالية للسلسلة · '+n+' يوم','Nächster Serien-Meilenstein · '+n+(n==='1'?' Tag':' Tage'),'Prochain palier de série · '+n+(n==='1'?' jour':' jours')]],
+  [/^Sıradaki seri kilometre taşı · (\d+) gün$/,n=>['Next streak milestone · '+n+(n==='1'?' day':' days'),'المحطة التالية للسلسلة · '+DEEN_AR(n,'يوم'),'Nächster Serien-Meilenstein · '+n+(n==='1'?' Tag':' Tage'),'Prochain palier de série · '+n+(n==='1'?' jour':' jours')]],
   [/^Mevcut seri (\d+) gün\. Öğrenme ritmini kendi temponda sürdür\.$/,n=>['Current streak: '+n+(n==='1'?' day':' days')+'. Keep your learning rhythm at your own pace.','السلسلة الحالية '+n+' يوم. واصل إيقاع تعلّمك بوتيرتك.','Aktuelle Serie: '+n+(n==='1'?' Tag':' Tage')+'. Behalte deinen Lernrhythmus in deinem Tempo bei.','Série actuelle : '+n+(n==='1'?' jour':' jours')+'. Garde ton rythme d’apprentissage à ton propre tempo.']]
  ];
  const CHEST_LANGS={en:0,ar:1,de:2,fr:3};

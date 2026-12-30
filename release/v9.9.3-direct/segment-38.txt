@@ -1,52 +1,3 @@
-   guardedSectionResult.__deen9953Original=LEGACY_SECTION_RESULT;
-   window.showSectionFinalResult=guardedSectionResult;
-   try{showSectionFinalResult=guardedSectionResult}catch(_){}
- }
-
-
- if(typeof LEGACY_SAVE_STATE==='function'){
-   const guardedSaveState=function(...args){
-     dispatch('deen:state-saving',{count:stateSaves+1});
-     const out=LEGACY_SAVE_STATE.apply(this,args);
-     stateSaves++;
-     dispatch('deen:state-saved',{count:stateSaves,result:out});
-     return out;
-   };
-   guardedSaveState.__deen9953=true;
-   guardedSaveState.__deen9953Original=LEGACY_SAVE_STATE;
-   window.saveState=guardedSaveState;
-   try{saveState=guardedSaveState}catch(_){}
- }
-
- if(typeof LEGACY_COMMIT==='function'){
-   const guardedCommit=function(...args){
-     let activeSession=null;
-     try{activeSession=session||null}catch(_){}
-     dispatch('deen:commit-before',{session:activeSession,args});
-     const out=LEGACY_COMMIT.apply(this,args);
-     commits++;
-     dispatch('deen:committed',{session:activeSession,args,result:out,count:commits});
-     return out;
-   };
-   guardedCommit.__deen9953=true;
-   guardedCommit.__deen9953Original=LEGACY_COMMIT;
-   window.commit=guardedCommit;
-   try{commit=guardedCommit}catch(_){}
- }
-
- if(typeof LEGACY_NEXT_QUESTION==='function'){
-   const releaseAdvanceLock=()=>{
-     advanceBusy=false;
-     advanceSession=null;
-     advanceIndex=-1;
-     advanceKey='';
-   };
-
-   document.addEventListener('deen:question-rendered',releaseAdvanceLock);
-   document.addEventListener('deen:lesson-result',releaseAdvanceLock);
-   document.addEventListener('deen:lesson-closed',releaseAdvanceLock);
-
-   const guardedNextQuestion=function(...args){
      let activeSession=null,index=0,key='';
      try{activeSession=session||null;index=Number(session?.index)||0;key=questionKey()}catch(_){}
 
@@ -1206,3 +1157,65 @@ if(typeof LEGACY_RENDER==='function'){
 <script id="deen-v9102-authoritative-combo-js">/* deen-v9102-authoritative-combo-js: retired in Faz 3. The combo is drawn only by deen-v9103-direct-combo-js (#216), whose flags made every
    function here return at once; measured over 115 tests, nothing here showed a combo. What remained ran at load or on
    each question: an unused image preload and clean-up of overlays nothing creates any more. The tag stays because
+   validateRelease in index.html expects this id. */
+</script>
+
+<!-- DEEN v9.10.9 — 3-correct / 5-correct per-companion asset tiers -->
+<!-- deen-v9293-live-combo-source-fix: active 9103 renderer, lion + cat WebP only -->
+<style id="deen-v9106-combo-tier-marker"></style>
+<!-- DEEN v9.10.5 — Complete lion source asset + cache refresh -->
+<style id="deen-v9105-lion-asset-fix-marker"></style>
+<!-- DEEN v9.10.4 — User-supplied high-quality lion combo source -->
+<style id="deen-v9104-lion-hires-marker"></style>
+<!-- DEEN v9.10.3 — Direct 3-correct companion rise; bypass all legacy combo chains -->
+<style id="deen-v9103-direct-combo-css">
+/* All previous celebration overlays are retired. */
+#deenStreakOverlay,
+#deenComboMediaOverlay,
+#deenComboWebmOverlay,
+#deenComboCanvasOverlay,
+#deenSingleCompanionCombo,
+#deenAuthoritativeCombo{
+  display:none!important;
+}
+
+#deenDirectComboRise{
+  position:absolute!important;
+  inset:0!important;
+  z-index:2147483200!important;
+  pointer-events:none!important;
+  overflow:hidden!important;
+  background:transparent!important;
+}
+
+#deenDirectComboRise .deen9103-animal{
+  position:absolute!important;
+  left:50%!important;
+  top:52%!important;
+  width:min(82%,360px)!important;
+  height:auto!important;
+  max-height:68%!important;
+  object-fit:contain!important;
+  object-position:center!important;
+  border:0!important;
+  border-radius:0!important;
+  box-shadow:none!important;
+  background:transparent!important;
+  opacity:1!important;
+  transform:translate3d(-50%,calc(50vh + 240px),0) scale(.96);
+  transform-origin:50% 100%!important;
+  filter:drop-shadow(0 22px 32px rgba(0,0,0,.24))!important;
+  animation:deen9103Rise .82s cubic-bezier(.16,.92,.22,1.03) forwards!important;
+  will-change:transform!important;
+}
+
+#deenDirectComboRise.closing .deen9103-animal{
+  animation:deen9103Out .20s ease-in forwards!important;
+}
+
+@keyframes deen9103Rise{
+  0%{
+    transform:translate3d(-50%,calc(50vh + 240px),0) scale(.96);
+  }
+  60%{
+    transform:translate3d(-50%,-55%,0) scale(1.04);

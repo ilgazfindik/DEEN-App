@@ -1,46 +1,3 @@
-
-  const MAX_LEVEL=5;
-  const LEVELS={
-    1:{title:'Tam metin',desc:'Metnin tamamını görerek oku ve zihninde sesini kur.'},
-    2:{title:'Bazı kelimeler gizli',desc:'Yaklaşık üç kelimeden biri gizli. Eksik parçaları zihninden tamamla.'},
-    3:{title:'Çoğu kelime gizli',desc:'Yalnız birkaç güçlü ipucu görünür; geri kalanını hatırla.'},
-    4:{title:'Başlangıç ipucu',desc:'Sadece ilk kelime görünür. Ayetin devamını tamamen sen getir.'},
-    5:{title:'Tamamen ezberden',desc:'Hiçbir metin ipucu yok. Ayeti baştan sona ezberden söyle.'}
-  };
-  let session={ayah:1,targetLevel:1,revealed:false};
-
-  const esc=v=>String(v??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
-  const qstate=()=>DEEN_QURAN?.ensureState?.()||state.quranJourney;
-  const content=n=>DEEN_QURAN_CONTENT?.getAyah?.('ikhlas',Number(n))||null;
-
-  function ayahState(n){
-    const q=qstate();
-    return q?.progress?.surahs?.ikhlas?.ayahs?.[n]||{};
-  }
-  function learned(n){
-    return !!ayahState(n)?.completedAt;
-  }
-  function currentLevel(n){
-    return Math.max(0,Math.min(MAX_LEVEL,Number(ayahState(n)?.memorizationLevel)||0));
-  }
-  function firstEligible(){
-    for(let n=1;n<=4;n++){
-      if(learned(n)&&currentLevel(n)<MAX_LEVEL)return n;
-    }
-    for(let n=1;n<=4;n++){
-      if(learned(n))return n;
-    }
-    return 1;
-  }
-  function targetFor(n){
-    return Math.max(1,Math.min(MAX_LEVEL,currentLevel(n)+1));
-  }
-  function words(text){
-    return String(text||'').trim().split(/\s+/).filter(Boolean);
-  }
-  function maskedTokens(record,level){
-    const ws=words(record?.arabic?.text);
-    if(level===1)return ws.map(w=>'<span>'+esc(w)+'</span>').join(' ');
     if(level===5)return '';
     return ws.map((w,i)=>{
       let visible=false;
@@ -1136,3 +1093,71 @@
     const old=card.querySelector('.deen-qaudio');
     if(old)old.remove();
     const holder=document.createElement('div');
+    holder.innerHTML=controlsHtml('ikhlas',model.ayah);
+    const arabic=card.querySelector('.deen-ikhlas-arabic');
+    if(arabic)arabic.insertAdjacentElement('beforebegin',holder.firstElementChild);
+    else card.appendChild(holder.firstElementChild);
+    return true;
+  }
+  function refreshControls(){
+    const model=DEEN_QURAN_IKHLAS?.model?.();
+    const mount=document.querySelector('.deen-qaudio');
+    if(!model||!mount)return false;
+    const holder=document.createElement('div');
+    holder.innerHTML=controlsHtml('ikhlas',model.ayah);
+    mount.replaceWith(holder.firstElementChild);
+    return true;
+  }
+  function wrapIkhlasMethod(name){
+    const obj=window.DEEN_QURAN_IKHLAS;
+    const base=obj?.[name];
+    if(typeof base!=='function'||base.__deenAudioWrapped)return;
+    const wrapped=function(){
+      if(name==='next'||name==='back'||name==='finishAyah'||name==='restart')stop(false);
+      const out=base.apply(this,arguments);
+      setTimeout(enhanceIkhlas,0);
+      return out;
+    };
+    wrapped.__deenAudioWrapped=true;
+    obj[name]=wrapped;
+  }
+  function audit(){
+    const rows=[];
+    for(let n=1;n<=4;n++){
+      const rec=DEEN_QURAN_CONTENT?.internalGet?.('ikhlas',n);
+      const audio=rec?.recitation||{};
+      rows.push({
+        ayah:n,
+        hasUrl:!!audio.audio_url,
+        verification_status:audio.verification_status||'missing',
+        rights_status:audio.rights_status||'unknown',
+        license:audio.source?.license||null,
+        rights_reference:audio.source?.rights_reference||null,
+        playable:!!verifiedAudio('ikhlas',n)
+      });
+    }
+    return rows;
+  }
+
+  const API={
+    play,pause,stop,toggle,
+    setRepeat,setGap,setLoop,setVolume,
+    settings:()=>JSON.parse(JSON.stringify(ensureSettings())),
+    verifiedAudio,
+    controlsHtml,
+    enhanceIkhlas,
+    audit,
+    state:()=>({status,playingKey,playIndex})
+  };
+  window.DEEN_QURAN_AUDIO=API;
+  window.DEEN_QURAN=window.DEEN_QURAN||{};
+  window.DEEN_QURAN.audio=API;
+
+  ['open','next','back','reveal','finishAyah','restart'].forEach(wrapIkhlasMethod);
+  setTimeout(enhanceIkhlas,0);
+  document.documentElement.dataset.deenQuranAudio='v10924';
+})();
+</script>
+
+
+<!-- DEEN v10.9.25 — Quran spaced repetition engine -->

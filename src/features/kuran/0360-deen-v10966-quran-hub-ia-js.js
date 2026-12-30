@@ -94,7 +94,7 @@ function updateBadges(root){
  const s=stats(),set=(id,v)=>{const x=root.querySelector('[data-qia-badge="'+id+'"]');const value=window.DEEN_ARABIC_UI?.active?.()?DEEN_ARABIC_UI.translate(v):String(v);if(x&&x.textContent!==value)x.textContent=value};
  set('today',s.missionsDone+'/3 görev');
  set('learn',s.learned+'/90 ayet');
- set('play',s.weak?(''+s.weak+' zayıf ayet'):'Challenge hazır');
+ set('play',s.weak?(''+s.weak+' zayıf ayet'):/^tr/.test(document.documentElement.lang||'tr')?'Meydan okuma hazır':'Challenge hazır');
  set('memorize',s.strength?('%'+Math.round(s.strength)+' hafıza'):'Ezber araçları');
  set('progress',s.due?(s.due+' tekrar bugün'):(s.learned?('Ustalık %'+s.mastery):'Başlanmadı'));
 }

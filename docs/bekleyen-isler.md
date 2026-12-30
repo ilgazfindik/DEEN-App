@@ -8,7 +8,7 @@ Son güncelleme: 22 Aralık 2026
 - ~~Eksik Arapça harf, hece ve kelime sesleri~~ yapıldı (28 Aralık, 9928voices). 28 harf, 17 hece, 20 kelime tek sesle, ücretli ElevenLabs Starter planında üretildi; ses tanımayla denetlendi, sahip hepsini dinleyip onayladı (hoca denetimi değildir): `assets/quran/audio/arabic-learning/v2/clips.json`. Eski 15 kayıt kaldırıldı. 2 dinleme dersi açıldı.
   - Çok kelimeli ifadeler ve ayetler yapay sesle okutulmaz; ifadelerin tek başına kaydı yok.
 - ~~Rehber ve şehir konuşmalarının seslendirilmesi~~ yapıldı (28 Aralık, 9929speech). 5 dilde 745 replik, `assets/voice/<dil>/`, ücretli ElevenLabs Starter planı, Türkçe kadroyu sahip seçti. Replik listesi `scripts/voice-lines.cjs`, denetim `scripts/test-voices.cjs`. Bir metin değişirse o replik sessiz kalır, yeniden kaydedilmeli.
-  - **Ramazan'ın 30 günlük konuşmaları henüz sessiz** (`city-more.js`, 5 dil, yaklaşık 5.300 kredi). Kredi 27 Ocak 2027'de yenilenince, 8 Şubat'taki Ramazan'dan önce seslendirilecek.
+  - **Ramazan'ın 30 günlük konuşmaları henüz sessiz** (`city-more.js`, 5 dil, 8.503 karakter, yaklaşık 4.250 kredi). Sahip bilerek erteledi; kredi 28 Ocak 2027'de yenilenince, 8 Şubat'taki Ramazan'dan önce seslendirilecek.
 
 - **Destek e-postası:** açılınca `assets/design/legal.js` içindeki `email` alanına yazılacak.
 - **Apple bağlantı kapatma anahtarı:** Supabase › Edge Functions › Secrets: `APPLE_TEAM_ID`, `APPLE_KEY_ID`, `APPLE_SERVICE_ID`, `APPLE_PRIVATE_KEY`. Girilene kadar hesap yine silinir, kullanıcıya elle nasıl kaldıracağı yazılır.
@@ -151,7 +151,7 @@ Açık kalanlar:
 - 25 Aralık 2026 kararı (sahibi onayladı): "Çocuk (8–12)" profilinde hesap açma, lig ve halka kapalı; profilden çıkmak için ebeveyn sorusu. Yaşı bilinmeyen kayıtlar da çocuk sayılır. Kod: `assets/design/placement.js` (`child`, `adult`), test: `scripts/test-first-visit.cjs 5`.
 - 25 Aralık 2026 soru ve çeviri denetimi: 4.678 soru iki bağımsız göz ve hakem; 336 düzeltme, 15 soru emekli, dört dilde 2.352 çeviri düzeltmesi. Ek soruların düzeltmeleri `scripts/learn-extra/fixes.json` (derleme sırasında üstüne yazılır). Hocaya ilk gösterilecekler: U05-S06-004 (çıkarıldı), U10-S03-X002, U10-S04-X007, U16-S05-X011, U17-S07-X001, U28-S01-X006, U28-S01-X007.
 - 2028 ve sonrası için Ramazan, bayram ve kandil tarihleri Diyanet takvimiyle karşılaştırılmalı (oyun Ümmü'l-kurâ takvimini kullanıyor; 2027 tutuyor).
-- Halkadan çıkarılan kişi aynı kodla geri girebiliyor: çıkarma sırasında kod yenilenmeli (sunucu değişikliği, onay bekliyor).
+- Halkadan çıkarılınca kod yenilenir: `20261229_halka_remove_new_code.sql` (29 Aralık, canlıda).
 - Arapça oyuncu raporundan sonraya kalanlar: Arapça sayı uyumu ("5 أسئلة"), Arap şehirleri listede en altta, Latin harf adları, üye olma hatasının ekranın altında kalması.
 - Çocuk oyuncu raporundan sonraya kalan: soruların çocuk diline uygun ayrı bir hâli.
 - Yetişkin oyuncu raporundan sonraya kalanlar: eklenen doğru/yanlış sorularına daha çok "Yanlış" cevaplı soru, "Challenge" aşama adları, ısınma sorusunun aynı gün derste yinelenmesi, akşam vakti girince "vakit girdi" yazısı, bağlantı yokken üyelik hatası.
@@ -164,4 +164,8 @@ Açık kalanlar:
 - **Yeni diller (28 Aralık, sahibiyle konuşuldu), App Store yayınından sonra, bu sırayla:** 1) Endonezce: Endonezya Şâfiî olduğu için mezhebe göre değişen soruların Şâfiî cevapları da hazırlanmalı, izinli bir Endonezce meal bulunmalı. 2) İspanyolca: yalnız giriş metinleri var, sorular çevrilmemiş, dil listesinde görünmüyor. Her biri yaklaşık 4.700 soru, arayüz ve 149 sesli replik.
 - Build `9932pictures` (yayında: 184) (29 Aralık): 20 HD rozet (10 yeni), sandık ödülü yeni görünüm, rehber aşağı kayıyor, şehir görev kartı, Evimiz satın alma onayı, hikâyede binaların arkasında kalan 13 yer açığa taşındı.
   Aynı sürümde: yeni cami resmi, sezon ödül yolu, büyük resimli seviye yolu, Tekrar kartı, Arapça/Sure kart resimleri, şehirde 15 yeni çizim karakter.
-- Build `9933sharp` (29 Aralık): 6 hayvanın bütün kıyafetleri, genç/bilge hâlleri ve kombo resimleri keskinleştirildi (768×1152); kartalın çini kaftanda kesik kafası, kaftan kollarındaki beyaz lekeler ve başörtülü kurdun çene altı düzeltildi. Eski hd/ klasörleri ve bozuk .avif dosyaları kaldırıldı.
+- Build `9933sharp` (yayında: 185): 6 hayvanın bütün kıyafetleri, genç/bilge hâlleri ve kombo resimleri keskinleştirildi (768×1152); kartalın çini kaftanda kesik kafası, kaftan kollarındaki beyaz lekeler ve başörtülü kurdun çene altı düzeltildi. Eski hd/ klasörleri ve bozuk .avif dosyaları kaldırıldı.
+- Build `9934words` (29 Aralık): Türkçede "Challenge" yerine "Meydan Okuma", Arapçada sayıya uyan isimler (`DEEN_AR`), halkadan çıkarma sonrası yeni kod. Test: `scripts/test-words.cjs`.
+- Aynı sürümde: Kur'an yarışması meal gizliyken sorusuz kalıyordu (kolay seviyede soruların beşte biri), düzeltildi; canlıda (Build 185) hâlâ var, bir an önce yayınlanmalı.
+- 30 Aralık 2026 (yayında değil): Zayıf Ayet yarışması sonradan eklenen 12 sureyi de kapsıyor (28 sure; ustalık listesi de). Bu surelerin ayet ayet kaydı olmadığı için onlara dinleme sorusu gelmez; cevaplar sure yolunun kendi ilerlemesine yazılır. Test: `scripts/test-weak-ayahs.cjs [dil]`.
+- Aynı ekranda düzeltildi (9937arena, yayında değil): başlık cevabı artık önceden söylemiyor (sure, ayet no ve dinleme soruları); yazılar beş dilde kaynağında (`WORDS`, `0354-…-arena-js.js`); durak işaretleri kutucuk çıkıyordu, Amiri Quran yazı tipi bağlandı. Yeni en/de/fr/ar metinleri anadil denetiminden geçmedi.

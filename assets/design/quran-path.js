@@ -10,7 +10,7 @@
  const T={
   tr:{memTip:['Ezber yöntemi','Ezber dört adımda kalıcı olur: ayeti oku ve anlamını hatırla, kelimeleri sırayla diz, gizlenen kelimeyi bul, en sonda ayeti ezberden kur.'],title:'Sure Yolu',sub:'Ayet ayet oku, anla, ezberle.',learned:'Öğrenilen ayet',today:'Bugün',due:n=>n+' ayet tekrar bekliyor',cont:'Kaldığın yer: ',surah:'SURE',ayahs:n=>n+' ayet',
    know:(a,b)=>'Tanı · Ayet '+(a===b?a:a+'–'+b),meaning:'Anlamını öğren',mem:(a,b)=>'Ezberle · Ayet '+(a===b?a:a+'–'+b),order:'Ayet sırası',review:'Sure tekrarı',
-   done:'Tamamlandı',ready:'Başlamaya hazır',lockPrev:'Önceki dersi tamamla',lockSurah:'Önceki surenin tanı derslerini bitir',tools:'Pratik ve araçlar',toolsSub:'Testler, challenge’lar ve ezber araçları',
+   done:'Tamamlandı',ready:'Başlamaya hazır',lockPrev:'Önceki dersi tamamla',lockSurah:'Önceki surenin tanı derslerini bitir',tools:'Pratik ve araçlar',toolsSub:'Testler, meydan okumalar ve ezber araçları',
    subKnow:'Ayetleri oku ve tanı.',subMeaning:'Ayetleri anlamlarıyla eşleştir.',subMem:'Diz, gizleneni bul, ezberden kur.',subOrder:'Ayetleri doğru sıraya koy.',subReview:'Surenin tamamından karışık sorular.',source:'Elmalılı Hamdi Yazır meali',go:'BAŞLA'},
   en:{memTip:['How to memorise','Memorising sticks in four steps: read the ayah and recall its meaning, put its words in order, find the hidden word, and finally build the ayah from memory.'],title:'Surah Path',sub:'Read, understand and memorise, ayah by ayah.',learned:'Ayahs learned',today:'Today',due:n=>n+' ayahs due for review',cont:'Continue with ',surah:'SURAH',ayahs:n=>n+' ayahs',
    know:(a,b)=>'Get to know · Ayah'+(a===b?' '+a:'s '+a+'–'+b),meaning:'Learn the meaning',mem:(a,b)=>'Memorise · Ayah'+(a===b?' '+a:'s '+a+'–'+b),order:'Ayah order',review:'Surah review',
@@ -24,7 +24,7 @@
    know:(a,b)=>'Découvrir · verset'+(a===b?' '+a:'s '+a+'–'+b),meaning:'Apprendre le sens',mem:(a,b)=>'Mémoriser · verset'+(a===b?' '+a:'s '+a+'–'+b),order:'Ordre des versets',review:'Révision de la sourate',
    done:'Terminée',ready:'Prête',lockPrev:'Termine la leçon précédente',lockSurah:'Termine d’abord les premières leçons de la sourate précédente',tools:'Pratique et outils',toolsSub:'Tests, défis et outils de mémorisation',
    subKnow:'Lis les versets et apprends à les reconnaître.',subMeaning:'Associe les versets à leur sens.',subMem:'Reconstitue, trouve le mot caché, puis de mémoire.',subOrder:'Remets les versets dans le bon ordre.',subReview:'Questions variées sur toute la sourate.',source:'',go:'COMMENCER'},
-  ar:{memTip:['طريقة الحفظ','يثبت الحفظ في أربع خطوات: اقرأ الآية، ورتّب كلماتها، وأوجد الكلمة المخفية، ثم رتّب الآية من الذاكرة.'],title:'مسار السور',sub:'اقرأ وافهم واحفظ، آيةً آية.',learned:'الآيات المتعلَّمة',today:'اليوم',due:n=>n+' آيات للمراجعة',cont:'تابع مع ',surah:'السورة',ayahs:n=>n+' آيات',
+  ar:{memTip:['طريقة الحفظ','يثبت الحفظ في أربع خطوات: اقرأ الآية، ورتّب كلماتها، وأوجد الكلمة المخفية، ثم رتّب الآية من الذاكرة.'],title:'مسار السور',sub:'اقرأ وافهم واحفظ، آيةً آية.',learned:'الآيات المتعلَّمة',today:'اليوم',due:n=>n+' آيات للمراجعة',cont:'تابع مع ',surah:'السورة',ayahs:n=>DEEN_AR(n,'آية'),
    know:(a,b)=>'تعرّف · '+(a===b?'الآية '+a:'الآيات '+a+'–'+b),meaning:'تعلّم المعنى',mem:(a,b)=>'احفظ · '+(a===b?'الآية '+a:'الآيات '+a+'–'+b),order:'ترتيب الآيات',review:'مراجعة السورة',
    done:'مكتمل',ready:'جاهز للبدء',lockPrev:'أكمل الدرس السابق',lockSurah:'أكمل الدروس الأولى في السورة السابقة',tools:'التدريب والأدوات',toolsSub:'اختبارات وتحديات وأدوات الحفظ',
    subKnow:'اقرأ الآيات وتعرّف عليها.',subMeaning:'صِل الآيات بمعانيها.',subMem:'رتّب، وأوجد الكلمة المخفية، ثم رتّب من الذاكرة.',subOrder:'رتّب الآيات ترتيبًا صحيحًا.',subReview:'أسئلة متنوعة من السورة كلها.',source:'',go:'ابدأ'}
@@ -69,7 +69,7 @@
   en:{title:'Question Arena',sub:'Pick your level and start answering.',lv:[['Easy','Find the meaning, pick the right ayah'],['Medium','Missing words and ayah order'],['Hard','Build the words, order, complete']],q:n=>n+' questions',best:n=>'Best '+n+'%',scopeLearned:'What I learned',scopeAll:'All surahs',pool:n=>n+' ayahs in the pool',combo:{3:'3 in a row!',5:'5 in a row! Unstoppable!'},back:'Back',few:'Learn a few ayahs first'},
   de:{title:'Fragenarena',sub:'Wähle dein Level und leg los.',lv:[['Leicht','Bedeutung finden, richtigen Vers wählen'],['Mittel','Fehlende Wörter und Versreihenfolge'],['Schwer','Wörter bauen, ordnen, ergänzen']],q:n=>n+' Fragen',best:n=>'Bestwert '+n+' %',scopeLearned:'Was ich gelernt habe',scopeAll:'Alle Suren',pool:n=>n+' Verse im Pool',combo:{3:'3 richtig in Folge!',5:'5 in Folge! Nicht zu stoppen!'},back:'Zurück',few:'Lerne zuerst ein paar Verse'},
   fr:{title:'Arène des questions',sub:'Choisis ton niveau et lance-toi.',lv:[['Facile','Trouver le sens, choisir le bon verset'],['Moyen','Mots manquants et ordre des versets'],['Difficile','Remettre les mots, ordonner, compléter']],q:n=>n+' questions',best:n=>'Meilleur '+n+' %',scopeLearned:'Ce que j’ai appris',scopeAll:'Toutes les sourates',pool:n=>n+' versets dans la réserve',combo:{3:'3 d’affilée !',5:'5 d’affilée ! Inarrêtable !'},back:'Retour',few:'Apprends d’abord quelques versets'},
-  ar:{title:'ساحة الأسئلة',sub:'اختر مستواك وابدأ الإجابة.',lv:[['سهل','اعثر على المعنى واختر الآية الصحيحة'],['متوسط','الكلمات الناقصة وترتيب الآيات'],['صعب','رتّب الكلمات وأكمل']],q:n=>n+' أسئلة',best:n=>'الأفضل '+n+'٪',scopeLearned:'ما تعلّمته',scopeAll:'كل السور',pool:n=>n+' آية في المجموعة',combo:{3:'٣ متتالية!',5:'٥ متتالية! لا يُوقَف!'},back:'رجوع',few:'تعلّم بعض الآيات أولًا'}
+  ar:{title:'ساحة الأسئلة',sub:'اختر مستواك وابدأ الإجابة.',lv:[['سهل','اعثر على المعنى واختر الآية الصحيحة'],['متوسط','الكلمات الناقصة وترتيب الآيات'],['صعب','رتّب الكلمات وأكمل']],q:n=>DEEN_AR(n,'سؤال'),best:n=>'الأفضل '+n+'٪',scopeLearned:'ما تعلّمته',scopeAll:'كل السور',pool:n=>n+' آية في المجموعة',combo:{3:'٣ متتالية!',5:'٥ متتالية! لا يُوقَف!'},back:'رجوع',few:'تعلّم بعض الآيات أولًا'}
  };
  const ax=()=>AX[lang()]||AX.en;
 
@@ -434,6 +434,22 @@
   }
   bumpDaily(0,seconds);
  }
+ // One answer to an ayah of an extra surah in the weak-ayah challenge. As in the old engine, only a studied ayah gets a new review day.
+ function recall(sid,n,right){
+  if(!packSurah(sid))return false;
+  const k=sid+':'+n,now=Date.now();
+  writeStore(d=>{
+   const a=d.ayah[k]||{},next={...a,repetitions:(a.repetitions||0)+1,correctRecalls:(a.correctRecalls||0)+(right?1:0),wrongRecalls:(a.wrongRecalls||0)+(right?0:1),lastStudiedAt:new Date(now).toISOString()};
+   if(a.completedAt){
+    d.ivl=d.ivl||{};const at=LADDER.indexOf(d.ivl[k]||1),ivl=right?LADDER[Math.min(LADDER.length-1,Math.max(0,at)+1)]:1;
+    d.ivl[k]=ivl;next.nextReviewAt=new Date(now+ivl*864e5).toISOString();
+   }
+   d.ayah[k]=next;
+  });
+  return true;
+ }
+ const extra=()=>surahs().filter(s=>s.ext).map(s=>({id:s.id,name:s.name,count:s.ayahs}));
+ const extraProgress=()=>readStore().ayah||{};
  function reviewStart(){
   const code=lang(),pool=arenaPool('all',code),hasMeal=code==='en'||code==='ar'||pool.some(i=>i.name),byId=Object.fromEntries(pool.map(i=>[i.id,i]));
   const kit=qKit(pool,code),asked=[],steps=[];
@@ -792,5 +808,5 @@
   shell.classList.add('dsr-on');shell.prepend(build());
  }
  function remount(){const shell=document.querySelector('#leagueScreenBody .deen-quran-shell');if(!shell)return;shell.querySelector(':scope>.dsr-path')?.remove();mount(shell)}
- window.DEEN_QURAN_PATH=Object.freeze({version:'ds-quran-path-1',mount,remount,plan,items:itemsOf,steps,arena:()=>arenaScreen(),review:()=>reviewStart(),progress:()=>progressSheet(),sources:()=>sourcesSheet(),open:(sid,lessonId)=>{const s=surahs().find(x=>x.id===sid);const l=s&&plan(sid,s.ayahs,lang()).find(x=>x.id===lessonId);return l?open(sid,l):false},store:STORE});
+ window.DEEN_QURAN_PATH=Object.freeze({version:'ds-quran-path-1',mount,remount,plan,items:itemsOf,extra,extraProgress,recall,steps,arena:()=>arenaScreen(),review:()=>reviewStart(),progress:()=>progressSheet(),sources:()=>sourcesSheet(),open:(sid,lessonId)=>{const s=surahs().find(x=>x.id===sid);const l=s&&plan(sid,s.ayahs,lang()).find(x=>x.id===lessonId);return l?open(sid,l):false},store:STORE});
 })();

@@ -138,7 +138,7 @@
    daily_chest:{title:'Ton coffre du jour est prêt.',detail:'Le parcours du jour et 3 sceaux de défi sont terminés. Récupère ta récompense.',reason:'La seule étape obligatoire restante du cycle de récompenses du jour',badge:'PRÊT',label:'OUVRIR LE PETIT COFFRE'},
    weekly_chest:{title:'Ton coffre du rythme hebdomadaire est prêt.',detail:'Le parcours du jour a été terminé sur 5 jours différents. Tu peux ouvrir le coffre moyen.',reason:'Rythme hebdomadaire atteint',badge:'PRÊT',label:'OUVRIR LE COFFRE MOYEN'}},
   ar:{done:{title:'انتهيت لهذا اليوم.',detail:'اكتمل هدفك للتعلّم والمراجعة. المتابعة اختيارية تمامًا.',reason:'اكتمل الهدف اليومي',badge:'تم',label:'العودة إلى مسار التعلّم'},
-   optional_review:{title:'اكتملت خطة اليوم.',detail:n=>'إن شئت يمكنك إجراء مراجعة قصيرة أخرى من '+n+' أسئلة.',reason:'اكتمل الهدف اليومي · الجلسة الإضافية اختيارية',badge:'تم',label:'مراجعة اختيارية'},
+   optional_review:{title:'اكتملت خطة اليوم.',detail:n=>'إن شئت يمكنك إجراء مراجعة قصيرة أخرى من '+DEEN_AR(n,'سؤال',1)+'.',reason:'اكتمل الهدف اليومي · الجلسة الإضافية اختيارية',badge:'تم',label:'مراجعة اختيارية'},
    daily_chest:{title:'صندوقك اليومي جاهز.',detail:'اكتملت رحلة اليوم و3 أختام مهام. اجمع مكافأتك.',reason:'الخطوة الإلزامية الوحيدة المتبقية في دورة مكافآت اليوم',badge:'جاهز',label:'افتح الصندوق الصغير'},
    weekly_chest:{title:'صندوق إيقاعك الأسبوعي جاهز.',detail:'اكتملت رحلة اليوم في 5 أيام مختلفة. يمكنك فتح الصندوق المتوسط.',reason:'اكتمل الإيقاع الأسبوعي',badge:'جاهز',label:'افتح الصندوق المتوسط'}}
  };

@@ -1,12 +1,3 @@
-        const slot={...slots[si]};
-        const distinct=Object.keys(ctx.typeCounts).length;
-        const remaining=slots.length-si;
-        const diversityNeeded=desiredDiversity-distinct;
-        if(diversityNeeded>=remaining)slot.newType=true;
-        if(hardAvailable&&si===slots.length-1&&!ctx.out.some(q=>q.difficulty==='hard'))slot.forceHard=true;
-
-        let q=this.pick(pool,slot,ctx);
-        if(!q)q=this.pick(pool,{newType:slot.newType,forceHard:slot.forceHard},ctx);
         if(!q)break;
         ctx.out.push(q);ctx.used.add(q.id);
         ctx.typeCounts[q.activity_type]=(ctx.typeCounts[q.activity_type]||0)+1;
@@ -973,3 +964,19 @@
       review[id]={
         lastSeen,
         nextReview,
+        correctCount:finite(r.correctCount,0,0,100000),
+        wrongCount:finite(r.wrongCount,0,0,100000),
+        stability:finite(r.stability,inferredStability,0,60),
+        recent:Array.isArray(r.recent)?r.recent.slice(-10).map(x=>x?1:0):[]
+      };
+    }
+    s.reviewSchedule=review;
+
+    const lessonHistory={};
+    for(const[stage,ids]of Object.entries(safeObj(s.lessonHistory))){
+      if(validStageIds.has(stage))lessonHistory[stage]=uniqueValid(ids,validQuestionIds,20);
+    }
+    s.lessonHistory=lessonHistory;
+
+    s.history=Array.isArray(s.history)?s.history.slice(-2000).filter(h=>h&&typeof h==='object'):[];
+    s.achievements=Array.isArray(s.achievements)?[...new Set(s.achievements.filter(x=>typeof x==='string'))].slice(0,200):[];

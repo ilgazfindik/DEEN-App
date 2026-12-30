@@ -1,65 +1,3 @@
-   validateRelease in index.html expects this id. */
-</script>
-
-<!-- DEEN v9.10.9 — 3-correct / 5-correct per-companion asset tiers -->
-<!-- deen-v9293-live-combo-source-fix: active 9103 renderer, lion + cat WebP only -->
-<style id="deen-v9106-combo-tier-marker"></style>
-<!-- DEEN v9.10.5 — Complete lion source asset + cache refresh -->
-<style id="deen-v9105-lion-asset-fix-marker"></style>
-<!-- DEEN v9.10.4 — User-supplied high-quality lion combo source -->
-<style id="deen-v9104-lion-hires-marker"></style>
-<!-- DEEN v9.10.3 — Direct 3-correct companion rise; bypass all legacy combo chains -->
-<style id="deen-v9103-direct-combo-css">
-/* All previous celebration overlays are retired. */
-#deenStreakOverlay,
-#deenComboMediaOverlay,
-#deenComboWebmOverlay,
-#deenComboCanvasOverlay,
-#deenSingleCompanionCombo,
-#deenAuthoritativeCombo{
-  display:none!important;
-}
-
-#deenDirectComboRise{
-  position:absolute!important;
-  inset:0!important;
-  z-index:2147483200!important;
-  pointer-events:none!important;
-  overflow:hidden!important;
-  background:transparent!important;
-}
-
-#deenDirectComboRise .deen9103-animal{
-  position:absolute!important;
-  left:50%!important;
-  top:52%!important;
-  width:min(82%,360px)!important;
-  height:auto!important;
-  max-height:68%!important;
-  object-fit:contain!important;
-  object-position:center!important;
-  border:0!important;
-  border-radius:0!important;
-  box-shadow:none!important;
-  background:transparent!important;
-  opacity:1!important;
-  transform:translate3d(-50%,calc(50vh + 240px),0) scale(.96);
-  transform-origin:50% 100%!important;
-  filter:drop-shadow(0 22px 32px rgba(0,0,0,.24))!important;
-  animation:deen9103Rise .82s cubic-bezier(.16,.92,.22,1.03) forwards!important;
-  will-change:transform!important;
-}
-
-#deenDirectComboRise.closing .deen9103-animal{
-  animation:deen9103Out .20s ease-in forwards!important;
-}
-
-@keyframes deen9103Rise{
-  0%{
-    transform:translate3d(-50%,calc(50vh + 240px),0) scale(.96);
-  }
-  60%{
-    transform:translate3d(-50%,-55%,0) scale(1.04);
   }
   80%{
     transform:translate3d(-50%,-47%,0) scale(.995);
@@ -1182,3 +1120,69 @@
     radial-gradient(ellipse at 18% 105%,rgba(10,45,42,.95) 0 16%,transparent 17%),
     radial-gradient(ellipse at 82% 104%,rgba(11,48,43,.94) 0 15%,transparent 16%),
     radial-gradient(ellipse at 96% 100%,rgba(15,57,49,.95) 0 13%,transparent 14%),
+    linear-gradient(180deg,transparent 0 18%,rgba(4,25,31,.18) 52%,rgba(2,16,22,.58) 100%)!important;
+}
+
+@media(max-width:390px){
+  #lesson .question-frame.v1013-match-ref .v853-match-wrap{
+    column-gap:9px!important;
+  }
+  #lesson .question-frame.v1013-match-ref .v853-match-col{
+    gap:10px!important;
+  }
+  #lesson .question-frame.v1013-match-ref .v853-match-card{
+    min-height:74px!important;
+    padding:12px 37px 12px 12px!important;
+    border-radius:18px!important;
+    font-size:11px!important;
+  }
+  #lesson .question-frame.v1013-match-ref .v853-match-card[data-side="left"]{
+    font-size:13.5px!important;
+  }
+  #lesson .question-frame.v1013-match-ref.v1014-three-pairs .v853-match-card{
+    min-height:84px!important;
+  }
+  #lesson .question-frame.v1013-match-ref.v1014-four-pairs .v853-match-card{
+    min-height:72px!important;
+  }
+  #lesson .question-frame.v1013-match-ref .v1016-mosque{
+    right:-26px!important;top:151px!important;width:235px!important;height:205px!important;opacity:.29!important
+  }
+}
+@media(max-height:760px){
+  #lesson .question-frame.v1013-match-ref .v853-match-card{
+    min-height:68px!important;
+  }
+  #lesson .question-frame.v1013-match-ref.v1014-three-pairs .v853-match-card{
+    min-height:76px!important;
+  }
+  #lesson .question-frame.v1013-match-ref .v853-match-col{
+    gap:8px!important;
+  }
+}
+</style>
+
+<script id="deen-v1016-reference-finish-js">
+(()=>{
+ if(window.__deenV1016ReferenceFinish)return;window.__deenV1016ReferenceFinish=true;
+
+ function mosqueSvg(){
+   const ns='http://www.w3.org/2000/svg';
+   const svg=document.createElementNS(ns,'svg');
+   svg.setAttribute('class','v1016-mosque');
+   svg.setAttribute('viewBox','0 0 300 240');
+   svg.setAttribute('aria-hidden','true');
+   svg.innerHTML=
+    '<g fill="#0a2a34">'+
+      '<rect x="112" y="126" width="116" height="82" rx="3"/>'+
+      '<path d="M124 126 Q170 73 216 126 Z"/>'+
+      '<rect x="92" y="91" width="16" height="117" rx="2"/>'+
+      '<path d="M92 91 L100 68 L108 91 Z"/>'+
+      '<rect x="235" y="65" width="15" height="143" rx="2"/>'+
+      '<path d="M235 65 L242.5 42 L250 65 Z"/>'+
+      '<rect x="68" y="125" width="12" height="83" rx="2"/>'+
+      '<path d="M68 125 L74 108 L80 125 Z"/>'+
+      '<rect x="258" y="118" width="11" height="90" rx="2"/>'+
+      '<path d="M258 118 L263.5 101 L269 118 Z"/>'+
+    '</g>'+
+    '<g fill="#e8ad61" opacity=".82">'+

@@ -716,3 +716,8 @@
 <style id="deen-v9916-duo-question-templates-css">
 /* Shared in-card chrome */
 #lesson .question-frame{padding-top:70px!important}
+#v9914MiniProgress{left:62px!important;right:62px!important;top:24px!important;height:5px!important;background:#29464e!important}
+#v9914MiniProgress i{background:linear-gradient(90deg,#6c66ff,#5b65ff)!important;box-shadow:none!important}
+#v9916MiniEnergy{
+  position:absolute;right:12px;top:12px;z-index:31;
+  width:40px;height:30px;border-radius:999px;
