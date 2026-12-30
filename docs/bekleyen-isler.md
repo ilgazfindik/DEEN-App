@@ -10,7 +10,7 @@ Son güncelleme: 22 Aralık 2026
 - ~~Rehber ve şehir konuşmalarının seslendirilmesi~~ yapıldı (28 Aralık, 9929speech). 5 dilde 745 replik, `assets/voice/<dil>/`, ücretli ElevenLabs Starter planı, Türkçe kadroyu sahip seçti. Replik listesi `scripts/voice-lines.cjs`, denetim `scripts/test-voices.cjs`. Bir metin değişirse o replik sessiz kalır, yeniden kaydedilmeli.
   - **Ramazan'ın 30 günlük konuşmaları henüz sessiz** (`city-more.js`, 5 dil, 8.503 karakter, yaklaşık 4.250 kredi). Sahip bilerek erteledi; kredi 28 Ocak 2027'de yenilenince, 8 Şubat'taki Ramazan'dan önce seslendirilecek.
 
-- [x] **Destek e-postası:** ilnuramobile@gmail.com, `assets/design/legal.js` içinde (9939destek, yayında değil).
+- [x] **Destek e-postası:** ilnuramobile@gmail.com, `assets/design/legal.js` içinde; destek sayfası `legal/support.html` (9939destek, yayında değil).
 - **Apple bağlantı kapatma anahtarı:** Supabase › Edge Functions › Secrets: `APPLE_TEAM_ID`, `APPLE_KEY_ID`, `APPLE_SERVICE_ID`, `APPLE_PRIVATE_KEY`. Girilene kadar hesap yine silinir, kullanıcıya elle nasıl kaldıracağı yazılır.
 - **Supabase e-posta gönderimi:** varsayılan servis saatte çok az e-posta gönderir; yayından önce özel SMTP bağlanmalı.
 

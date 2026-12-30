@@ -197,16 +197,52 @@
   wrap.querySelector('.dlg-body').innerHTML=body(l,d);
   const sc=wrap.closest('#v5SheetBody,.sheet-body,dialog')||wrap.parentElement;try{sc.scrollTop=0}catch(_){}
  });
- // On the public pages (legal/privacy.html, legal/terms.html).
+ // The public support page (legal/support.html): the address first, then the questions people ask most.
+ const SUPPORT={
+  tr:{title:'Destek',intro:'Bir sorun mu var, bir önerin mi? Bize yaz, elimizden geldiğince çabuk yanıtlarız.',hint:'Mümkünse telefonunun modelini, uygulamanın dilini ve sorunun ekran görüntüsünü ekle.',items:[
+   ['İlerlemem kayboldu, ne yapabilirim?','Hesap açmadıysan ilerlemen yalnız kullandığın cihazda durur; uygulama silinirse geri getirilemez. Hesabın varsa Profil bölümündeki hesap ekranından giriş yap, yedeğin geri yüklenir.'],
+   ['Hesabımı nasıl silerim?','Profil bölümünde hesap ekranını aç ve “Hesabımı sil”e dokun. Uygulamaya giremiyorsan hesabının e-posta adresinden bize yaz.'],
+   ['Bir soruda hata gördüm.','Sorunun altındaki “Bu soruda hata var” bağlantısına dokun. Dilersen e-posta da gönderebilirsin.'],
+   ['Uygulama ücretli mi?','Hayır. Dersler ücretsizdir; reklam ve uygulama içi satın alma yoktur.'],
+   ['Dinî bir sorum var.','Ilnura fetva kaynağı değildir. Kişisel dinî soruların için yetkin bir din görevlisine danış.']]},
+  en:{title:'Support',intro:'Is something wrong, or do you have an idea? Write to us and we will answer as soon as we can.',hint:'If you can, add your phone model, the app language and a screenshot of the problem.',items:[
+   ['My progress is gone. What can I do?','Without an account your progress is kept only on your device; if the app is deleted it cannot be brought back. If you have an account, sign in from the account screen in Profile and your backup is restored.'],
+   ['How do I delete my account?','Open the account screen in Profile and tap “Delete my account”. If you cannot get into the app, write to us from the email address of your account.'],
+   ['I found a mistake in a question.','Tap “Report a problem” under the question. You can also send us an email.'],
+   ['Does the app cost anything?','No. The lessons are free; there are no ads and no in-app purchases.'],
+   ['I have a religious question.','Ilnura is not a source of fatwas. For personal religious questions, please ask a qualified scholar.']]},
+  de:{title:'Hilfe',intro:'Gibt es ein Problem oder hast du eine Idee? Schreib uns, wir antworten so schnell wie möglich.',hint:'Nenne uns, wenn möglich, dein Handymodell und die Sprache der App und füge ein Bildschirmfoto hinzu.',items:[
+   ['Mein Fortschritt ist weg. Was kann ich tun?','Ohne Konto bleibt dein Fortschritt nur auf deinem Gerät; wird die App gelöscht, lässt er sich nicht zurückholen. Wenn du ein Konto hast, melde dich im Profil auf der Kontoseite an, dann wird deine Sicherung geladen.'],
+   ['Wie lösche ich mein Konto?','Öffne im Profil die Kontoseite und tippe auf „Mein Konto löschen“. Wenn du nicht in die App kommst, schreib uns von der E-Mail-Adresse deines Kontos.'],
+   ['Ich habe einen Fehler in einer Frage gefunden.','Tippe unter der Frage auf „Fehler melden“. Du kannst uns auch eine E-Mail schicken.'],
+   ['Kostet die App etwas?','Nein. Die Lektionen sind kostenlos; es gibt keine Werbung und keine In-App-Käufe.'],
+   ['Ich habe eine religiöse Frage.','Ilnura ist keine Quelle für Fatwas. Wende dich bei persönlichen religiösen Fragen an eine kundige religiöse Fachperson.']]},
+  fr:{title:'Aide',intro:'Un problème ou une idée ? Écris-nous, nous répondrons dès que possible.',hint:'Si tu peux, indique le modèle de ton téléphone et la langue de l’application, et joins une capture d’écran.',items:[
+   ['Ma progression a disparu. Que faire ?','Sans compte, ta progression reste uniquement sur ton appareil ; si l’application est supprimée, elle ne peut pas être récupérée. Si tu as un compte, connecte-toi depuis l’écran du compte dans Profil et ta sauvegarde sera restaurée.'],
+   ['Comment supprimer mon compte ?','Ouvre l’écran du compte dans Profil et touche « Supprimer mon compte ». Si tu ne peux pas entrer dans l’application, écris-nous depuis l’adresse e-mail de ton compte.'],
+   ['J’ai trouvé une erreur dans une question.','Touche « Signaler une erreur » sous la question. Tu peux aussi nous écrire par e-mail.'],
+   ['L’application est-elle payante ?','Non. Les leçons sont gratuites ; il n’y a ni publicité ni achat intégré.'],
+   ['J’ai une question religieuse.','Ilnura n’est pas une source de fatwas. Pour tes questions religieuses personnelles, consulte un spécialiste compétent.']]},
+  ar:{title:'الدعم',intro:'هل واجهت مشكلة أو لديك اقتراح؟ راسلنا وسنجيبك في أقرب وقت ممكن.',hint:'إن أمكن، اذكر طراز هاتفك ولغة التطبيق وأرفق صورة للشاشة.',items:[
+   ['اختفى تقدّمي، ماذا أفعل؟','من دون حساب يبقى تقدّمك على جهازك فقط، وإذا حُذف التطبيق فلا يمكن استعادته. إذا كان لديك حساب فسجّل الدخول من شاشة الحساب في الملف الشخصي لتُستعاد نسختك الاحتياطية.'],
+   ['كيف أحذف حسابي؟','افتح شاشة الحساب في الملف الشخصي واضغط «حذف حسابي». إذا تعذّر عليك دخول التطبيق فراسلنا من البريد الإلكتروني المرتبط بحسابك.'],
+   ['وجدت خطأ في سؤال.','اضغط «الإبلاغ عن خطأ» أسفل السؤال. ويمكنك أيضًا مراسلتنا بالبريد الإلكتروني.'],
+   ['هل التطبيق مدفوع؟','لا. الدروس مجانية، ولا توجد إعلانات ولا مشتريات داخل التطبيق.'],
+   ['لديّ سؤال ديني.','Ilnura ليس مصدرًا للفتوى. لأسئلتك الدينية الشخصية استشر عالمًا مؤهلًا.']]}
+ };
+ function supportHtml(l){const x=SUPPORT[l]||SUPPORT.tr;
+  return '<p>'+esc(x.intro)+'</p>'+contactHtml(l)+'<p>'+esc(x.hint)+'</p>'+x.items.map(([q,a])=>'<section class="dlg-sec"><h3>'+esc(q)+'</h3><p>'+esc(a)+'</p></section>').join('')}
+ // On the public pages (legal/privacy.html, legal/terms.html, legal/support.html).
  function page(doc,target){
   const el=target||document.getElementById('doc');if(!el)return;
-  const l=lang(),u=ui(l);
+  const l=lang(),u=ui(l),names={privacy:u.privacy,terms:u.terms,support:(SUPPORT[l]||SUPPORT.tr).title},d=names[doc]?doc:'privacy';
   document.documentElement.lang=l;document.documentElement.dir=l==='ar'?'rtl':'ltr';
-  document.title=(doc==='terms'?u.terms:u.privacy)+' · Ilnura';
+  document.title=names[d]+' · Ilnura';
   const links=SUPPORTED.map(x=>'<a href="?lang='+x+'"'+(x===l?' aria-current="true"':'')+'>'+({tr:'Türkçe',en:'English',de:'Deutsch',fr:'Français',ar:'العربية'})[x]+'</a>').join(' · ');
-  el.innerHTML='<nav class="dlg-nav"><a href="'+(doc==='terms'?'privacy':'terms')+'.html?lang='+l+'">'+esc(doc==='terms'?u.privacy:u.terms)+'</a><span>'+links+'</span></nav><h1>'+esc(doc==='terms'?u.terms:u.privacy)+'</h1><div class="dlg">'+body(l,doc)+'</div><p class="dlg-back"><a href="../">'+esc((l==='ar'?'→ ':'← ')+u.home)+'</a></p>';
+  const other=Object.keys(names).filter(k=>k!==d).map(k=>'<a href="'+k+'.html?lang='+l+'">'+esc(names[k])+'</a>').join(' · ');
+  el.innerHTML='<nav class="dlg-nav"><span>'+other+'</span><span>'+links+'</span></nav><h1>'+esc(names[d])+'</h1><div class="dlg">'+(d==='support'?supportHtml(l):body(l,d))+'</div><p class="dlg-back"><a href="../">'+esc((l==='ar'?'→ ':'← ')+u.home)+'</a></p>';
  }
  const label=()=>ui(lang()).row;
  const consent=()=>ui(lang()).consent;
- window.DEEN_LEGAL=Object.freeze({open,page,label,consent,lang,contact:CONTACT,publisher:PUBLISHER,docs:DOC,ui:UI,updated:UPDATED});
+ window.DEEN_LEGAL=Object.freeze({open,page,label,consent,lang,contact:CONTACT,support:SUPPORT,publisher:PUBLISHER,docs:DOC,ui:UI,updated:UPDATED});
 })();
