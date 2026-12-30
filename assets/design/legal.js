@@ -5,9 +5,9 @@
  'use strict';
  if(window.DEEN_LEGAL)return;
  const PUBLISHER='ILGAZ FINDIK';
- // Add the contact e-mail here when there is one; until then the public feedback page of the project is shown.
- const CONTACT={email:'',web:'https://github.com/ilgazfindik/DEEN-App/issues'};
- const UPDATED={tr:'22 Aralık 2026',en:'22 December 2026',de:'22. Dezember 2026',fr:'22 décembre 2026',ar:'22 ديسمبر 2026'};
+ // The support address; without one the public feedback page of the project is shown.
+ const CONTACT={email:'ilnuramobile@gmail.com',web:'https://github.com/ilgazfindik/DEEN-App/issues'};
+ const UPDATED={tr:'30 Aralık 2026',en:'30 December 2026',de:'30. Dezember 2026',fr:'30 décembre 2026',ar:'30 ديسمبر 2026'};
  const UI={
   tr:{row:'Gizlilik ve şartlar',privacy:'Gizlilik Politikası',terms:'Kullanım Şartları',updated:'Son güncelleme',close:'Kapat',contact:'İletişim',email:'E-posta',feedback:'Geri bildirim ve talepler',consent:'Devam ederek Kullanım Şartları ve Gizlilik Politikası’nı kabul etmiş olursun.',lang:'Dil',home:'Uygulamaya dön'},
   en:{row:'Privacy and terms',privacy:'Privacy Policy',terms:'Terms of Use',updated:'Last updated',close:'Close',contact:'Contact',email:'Email',feedback:'Feedback and requests',consent:'By continuing you accept the Terms of Use and the Privacy Policy.',lang:'Language',home:'Back to the app'},

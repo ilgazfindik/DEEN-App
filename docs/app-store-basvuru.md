@@ -62,7 +62,7 @@ Uygulamada hazır (`ITSAppUsesNonExemptEncryption = false`); soru çıkmaz, çı
 - [ ] Mali müşavirden: ücretsiz ve satışsız yayın için bir engel yok
 - [ ] Meal kullanım hakkı netleşti (Diyanet izni ya da 1938 aslı)
 - [ ] Mağaza derlemesi: iOS iş akışında `upload` ve **`store`** seçili (geliştirici araçları tamamen kapalı olur)
-- [ ] Apple anahtarı Supabase'e eklendi (`supabase/functions/revoke-apple`), destek e-postası `legal.js` içine yazıldı
+- [ ] Apple anahtarı Supabase'e eklendi (`supabase/functions/revoke-apple`), destek e-postası `legal.js` içinde (ilnuramobile@gmail.com)
 - [ ] Build seçildi, 5 dilin metin ve görselleri yüklendi
 - [ ] 5-10 kişi bir hafta denedi
 

@@ -10,7 +10,7 @@ Son güncelleme: 22 Aralık 2026
 - ~~Rehber ve şehir konuşmalarının seslendirilmesi~~ yapıldı (28 Aralık, 9929speech). 5 dilde 745 replik, `assets/voice/<dil>/`, ücretli ElevenLabs Starter planı, Türkçe kadroyu sahip seçti. Replik listesi `scripts/voice-lines.cjs`, denetim `scripts/test-voices.cjs`. Bir metin değişirse o replik sessiz kalır, yeniden kaydedilmeli.
   - **Ramazan'ın 30 günlük konuşmaları henüz sessiz** (`city-more.js`, 5 dil, 8.503 karakter, yaklaşık 4.250 kredi). Sahip bilerek erteledi; kredi 28 Ocak 2027'de yenilenince, 8 Şubat'taki Ramazan'dan önce seslendirilecek.
 
-- **Destek e-postası:** açılınca `assets/design/legal.js` içindeki `email` alanına yazılacak.
+- [x] **Destek e-postası:** ilnuramobile@gmail.com, `assets/design/legal.js` içinde (9939destek, yayında değil).
 - **Apple bağlantı kapatma anahtarı:** Supabase › Edge Functions › Secrets: `APPLE_TEAM_ID`, `APPLE_KEY_ID`, `APPLE_SERVICE_ID`, `APPLE_PRIVATE_KEY`. Girilene kadar hesap yine silinir, kullanıcıya elle nasıl kaldıracağı yazılır.
 - **Supabase e-posta gönderimi:** varsayılan servis saatte çok az e-posta gönderir; yayından önce özel SMTP bağlanmalı.
 
@@ -110,7 +110,7 @@ Açık kalanlar:
 - Diyanet ve muhasebeci yazıları `docs/yazilar.md`; sahibi doldurup gönderecek.
 - Türkçe meal yalnız Fâtiha, İhlâs, Kevser, Felak ve Nâs'ta (Elmalılı 1935-1938 aslı, kamu malı). Diğer 23 surenin sadeleştirilmiş meali dosyalardan çıkarıldı (`withheld`, `scripts/build-surah-pack.mjs` KEEP_TR). İzin gelince ya da asıl metin eklenince geri açılır. Test: `scripts/test-withheld-meal.cjs`.
 - Bakılacak: Arapça arayüzdeki et-Tefsîru'l-Müyesser metninin (Kral Fahd Kompleksi) kullanım şartı.
-- Bekleyen: destek e-postası, `visual-regression` referanslarının yenilenmesi.
+- Bekleyen: `visual-regression` referanslarının yenilenmesi.
 
 ## Üç ajanın oyun testi (24 Aralık 2026, BUILD 9782oyuncu)
 - Düzeltildi: çocuk (8-12) profilinde cinsel konular sorulmuyor (`deenSensitive`), Günün Soruları'nda hiç yok; tur seviye sorusunu bekliyor; seviye testi doğru üniteyi açıyor; tekrar listesi günde en çok 15; tarih ileri geri alınca hediye tekrar alınmıyor; Ramazan/Bayram tesbihleri mevsiminde açılıyor; dersten önce ezber isteyen yeni bilgi kartla söyleniyor; eşleştirmede çift numarası; yarının altında konfeti, Pırıltı ve görev yok; sayılar yazıyla da kabul; ebeveyn süresi bitince bildirim yok; sure/Arapça dersleri ilk bitirişte göreve sayılıyor; XP yazısı. Test: `scripts/test-play-findings.cjs`.
