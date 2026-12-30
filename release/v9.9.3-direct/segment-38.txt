@@ -1,5 +1,3 @@
-     let activeSession=null,index=0,key='';
-     try{activeSession=session||null;index=Number(session?.index)||0;key=questionKey()}catch(_){}
 
      /*
        The legacy game-feel nextQuestion schedules the real advance ~110 ms
@@ -228,6 +226,10 @@ if(typeof LEGACY_RENDER==='function'){
      if(!['tr','ar'].includes(renderLocale)){
        const translated=window.DEEN_CONTENT_LOCALE?.translateQuestion?.(session?.questions?.[session.index],renderLocale);
        if(!translated){renderBusy=false;window.DEEN_BOOT?.unavailable?.();return false;}
+       // The translation is rebuilt from the source question: keep the marks of a repeated question, or its answer
+       // would count towards the first-try score.
+       const before=session.questions[session.index];
+       for(const k of ['__deenReviewRetry','__deenReviewOriginId','__deenReviewQueuedAt','_adaptive'])if(before[k]!==undefined&&translated[k]===undefined)translated[k]=before[k];
        session.questions[session.index]=translated;
      }
      if(window.DEEN_APP_LOCALE?.get?.()==='ar'){
@@ -1208,14 +1210,3 @@ if(typeof LEGACY_RENDER==='function'){
   animation:deen9103Rise .82s cubic-bezier(.16,.92,.22,1.03) forwards!important;
   will-change:transform!important;
 }
-
-#deenDirectComboRise.closing .deen9103-animal{
-  animation:deen9103Out .20s ease-in forwards!important;
-}
-
-@keyframes deen9103Rise{
-  0%{
-    transform:translate3d(-50%,calc(50vh + 240px),0) scale(.96);
-  }
-  60%{
-    transform:translate3d(-50%,-55%,0) scale(1.04);

@@ -40,10 +40,10 @@
     if(d.kind==='weekly_chest')return window.DEEN_ECONOMY?.openWeeklyChest?.();
     try{return Function(d.action||"navigate('learnScreen')")()}catch(e){console.warn('V6.8.0 action',e);try{navigate('learnScreen')}catch(_){}}
   }
-  function stepMarkup(){const ss=jsteps();return ss.map((x,i)=>`<div class="v680-step ${x.done?'done':x.current?'current':''}"><span>${x.done?'✓':i+1}</span><b>${esc680(x.label||'Adım')}</b><small>${esc680(x.small||'')}</small></div>`).join('')}
+  function stepMarkup(){const ss=jsteps();return ss.map((x,i)=>`<div class="v680-step ${x.done?'done':x.current?'current':''}"><span>${x.done?'✓':x.type==='review'?'↻':i+1}</span><b>${esc680(x.label||'Adım')}</b><small>${esc680(x.small||'')}</small></div>`).join('')}
   function homeHtml(){
     const j=journey(),e=econ(),d=decide('home'),q=safe(e.quests),w=safe(e.weeklyChest),ss=jsteps(),complete=!!j.complete;
-    const badge=d.kind.includes('chest')?'HAZIR':complete?'TAMAM':`${Number(j.done)||0}/${Number(j.total)||0}`;
+    const badge=d.kind.includes('chest')?'HAZIR':complete?'TAMAM':Number(j.lessonTarget)?`${Number(j.lessons)||0}/${Number(j.lessonTarget)}`:`${Number(j.done)||0}/${Number(j.total)||0}`;
     const lg=window.DEEN_APP_LOCALE?.get?.()||'tr';
     // Somebody who has not finished a lesson yet is starting, not continuing.
     const fresh=!(Number(state.xp)>0)&&!(state.completed||[]).length;

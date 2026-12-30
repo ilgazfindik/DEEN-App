@@ -1,3 +1,13 @@
+#deenDirectComboRise.closing .deen9103-animal{
+  animation:deen9103Out .20s ease-in forwards!important;
+}
+
+@keyframes deen9103Rise{
+  0%{
+    transform:translate3d(-50%,calc(50vh + 240px),0) scale(.96);
+  }
+  60%{
+    transform:translate3d(-50%,-55%,0) scale(1.04);
   }
   80%{
     transform:translate3d(-50%,-47%,0) scale(.995);
@@ -1180,9 +1190,3 @@
       '<path d="M92 91 L100 68 L108 91 Z"/>'+
       '<rect x="235" y="65" width="15" height="143" rx="2"/>'+
       '<path d="M235 65 L242.5 42 L250 65 Z"/>'+
-      '<rect x="68" y="125" width="12" height="83" rx="2"/>'+
-      '<path d="M68 125 L74 108 L80 125 Z"/>'+
-      '<rect x="258" y="118" width="11" height="90" rx="2"/>'+
-      '<path d="M258 118 L263.5 101 L269 118 Z"/>'+
-    '</g>'+
-    '<g fill="#e8ad61" opacity=".82">'+

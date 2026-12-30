@@ -348,7 +348,7 @@ return function(kind,W,H,p,n){
  function earnNow(s){const st=app();if(!s.earn)return 0;
   if(s.earn.k==='level'){try{return window.DEEN_LEVEL?DEEN_LEVEL.level().n:1}catch(_){return 1}}
   if(s.earn.k==='event'){try{const v=window.DEEN_COMPANIONS_SEASON?.();return v&&v.id===(s.id==='ramazan'?'ramadan':'eid')?1:0}catch(_){return 0}}
-  if(s.earn.k==='lessons')return Array.isArray(st.history)?st.history.length:0;
+  if(s.earn.k==='lessons')return Array.isArray(st.history)?st.history.filter(window.deenLessonPassed).length:0;
   return Math.max(Number(st.streak)||0,Number(st.bestStreak)||0,Number(st.longestStreak)||0,Number(st.streakMeta&&st.streakMeta.longestStreak)||0,Number(st.streakMeta&&st.streakMeta.best)||0)}
  function owned(id){const m=meta(),s=skin(id);if(m.owned.includes(id))return true;if(s.earn&&earnNow(s)>=s.earn.n){m.owned.push(id);save();return true}return false}
  function buy(id){const s=skin(id),L=t(),st=app();if(!s||s.earn||owned(id))return{error:L.owned};

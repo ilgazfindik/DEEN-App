@@ -1,3 +1,7 @@
+        if(hardAvailable&&si===slots.length-1&&!ctx.out.some(q=>q.difficulty==='hard'))slot.forceHard=true;
+
+        let q=this.pick(pool,slot,ctx);
+        if(!q)q=this.pick(pool,{newType:slot.newType,forceHard:slot.forceHard},ctx);
         if(!q)break;
         ctx.out.push(q);ctx.used.add(q.id);
         ctx.typeCounts[q.activity_type]=(ctx.typeCounts[q.activity_type]||0)+1;
@@ -348,7 +352,7 @@
     const extra=[
       {id:'perfect10',name:'Keskin Odak',desc:'10 kusursuz ders tamamla',ok:state.history.filter(x=>x.perfect).length>=10},
       {id:'reviews10',name:'Hatırlama Ritmi',desc:'10 tekrar dersi tamamla',ok:state.history.filter(x=>x.review).length>=10},
-      {id:'lessons50',name:'Uzun Yol',desc:'50 ders tamamla',ok:state.history.length+state.legacyCompletedCount>=50},
+      {id:'lessons50',name:'Uzun Yol',desc:'50 ders tamamla',ok:lessonsPassed()+state.legacyCompletedCount>=50},
       {id:'xp5000',name:'Bilgi Birikimi',desc:'Öğrenerek 5000 XP kazan',ok:state.xp>=5000}
     ];
     const seen=new Set();return[...base,...extra].filter(b=>!seen.has(b.id)&&seen.add(b.id));
@@ -976,7 +980,3 @@
     for(const[stage,ids]of Object.entries(safeObj(s.lessonHistory))){
       if(validStageIds.has(stage))lessonHistory[stage]=uniqueValid(ids,validQuestionIds,20);
     }
-    s.lessonHistory=lessonHistory;
-
-    s.history=Array.isArray(s.history)?s.history.slice(-2000).filter(h=>h&&typeof h==='object'):[];
-    s.achievements=Array.isArray(s.achievements)?[...new Set(s.achievements.filter(x=>typeof x==='string'))].slice(0,200):[];

@@ -1,3 +1,10 @@
+  function ensureTelemetry(){
+    state.pedagogyTelemetry=state.pedagogyTelemetry&&typeof state.pedagogyTelemetry==='object'?state.pedagogyTelemetry:{};
+    state.pedagogyTelemetry.version='6.3.3';
+    state.pedagogyTelemetry.lessons=state.pedagogyTelemetry.lessons&&typeof state.pedagogyTelemetry.lessons==='object'?state.pedagogyTelemetry.lessons:{};
+    return state.pedagogyTelemetry;
+  }
+  function counts(items,key){return (items||[]).reduce((m,q)=>{const k=q?.[key]||'unknown';m[k]=(m[k]||0)+1;return m},{})}
   function scheduleSummary(s){
     const ids=(s?.questions||[]).map(q=>q.id),now=Date.now();let durable=0,dueSoon=0;
     for(const id of ids){const r=state.reviewSchedule?.[id];if(!r)continue;if(Number(r.stability)>0&&Number(r.nextReview)>Number(r.lastSeen))durable++;if(Number(r.nextReview)>now&&Number(r.nextReview)<=now+DAY)dueSoon++}
@@ -417,7 +424,7 @@
   function rec(date=day()){ensureJourney();return state.dailyJourneyMeta.days[date]??=( {createdAt:Date.now(),claimed:false,claimedAt:0,xpReward:10,sparklesReward:3,warmupFirst:false} )}
   function todayHistory(date=day()){return (state.history||[]).filter(h=>h&&h.date===date)}
   function progressionKeys(date=day()){
-    const set=new Set();for(const h of todayHistory(date)){if(h.review)continue;const k=h.macroStage?`${h.macroStage}:${h.macroLesson||1}`:(h.stage||'learning');set.add(k)}return [...set]
+    const set=new Set();for(const h of todayHistory(date)){if(h.review||!deenLessonPassed(h))continue;const k=h.macroStage?`${h.macroStage}:${h.macroLesson||1}`:(h.stage||'learning');set.add(k)}return [...set]
   }
   function reviewSessions(date=day()){return todayHistory(date).filter(h=>!!h.review)}
   function dueCount(){
@@ -474,7 +481,3 @@
   }
   function journeyHtml(){
     const st=status(),ss=steps(st),act=nextAction(st),q=window.DEEN_RETENTION?.daily?.()||{done:0},weekly=window.DEEN_RETENTION?.weekly?.()||{days:0,goal:5};
-    const completed=st.complete,headline=completed?'Bugünün yolculuğu tamamlandı.':act.title;
-    const copy=completed?'Yeni öğrenme ve hatırlama hedefin tamam. Bugün daha fazla oturum yapman gerekmiyor.':act.detail;
-    const stepHtml=ss.map((x,i)=>`<div class="v650-step ${x.done?'done':x.current?'current':''}"><i>${x.done?'✓':i+1}</i><b>${esc(x.label)}</b><small>${esc(x.small)}</small></div>`).join('');
-    const cta=completed?primary('ÖĞRENME YOLUNA DÖN',"navigate('learnScreen')"):primary(act.label,act.action);

@@ -1,7 +1,3 @@
-  display:flex!important;
-  align-items:center!important;
-  margin:0!important;
-  padding:15px 48px 15px 17px!important;
   border-radius:20px!important;
 }
 #lesson .question-frame .deen-character-question-bubble:before{
@@ -1198,3 +1194,5 @@ try{window.DEEN_NO_HUMAN_GUIDE?.apply?.()}catch(_){}
    document.addEventListener('deen:lesson-closed',releaseAdvanceLock);
 
    const guardedNextQuestion=function(...args){
+     let activeSession=null,index=0,key='';
+     try{activeSession=session||null;index=Number(session?.index)||0;key=questionKey()}catch(_){}

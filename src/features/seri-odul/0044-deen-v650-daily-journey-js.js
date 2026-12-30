@@ -22,7 +22,7 @@
   function rec(date=day()){ensureJourney();return state.dailyJourneyMeta.days[date]??=( {createdAt:Date.now(),claimed:false,claimedAt:0,xpReward:10,sparklesReward:3,warmupFirst:false} )}
   function todayHistory(date=day()){return (state.history||[]).filter(h=>h&&h.date===date)}
   function progressionKeys(date=day()){
-    const set=new Set();for(const h of todayHistory(date)){if(h.review)continue;const k=h.macroStage?`${h.macroStage}:${h.macroLesson||1}`:(h.stage||'learning');set.add(k)}return [...set]
+    const set=new Set();for(const h of todayHistory(date)){if(h.review||!deenLessonPassed(h))continue;const k=h.macroStage?`${h.macroStage}:${h.macroLesson||1}`:(h.stage||'learning');set.add(k)}return [...set]
   }
   function reviewSessions(date=day()){return todayHistory(date).filter(h=>!!h.review)}
   function dueCount(){

@@ -186,7 +186,7 @@
     const extra=[
       {id:'perfect10',name:'Keskin Odak',desc:'10 kusursuz ders tamamla',ok:state.history.filter(x=>x.perfect).length>=10},
       {id:'reviews10',name:'Hatırlama Ritmi',desc:'10 tekrar dersi tamamla',ok:state.history.filter(x=>x.review).length>=10},
-      {id:'lessons50',name:'Uzun Yol',desc:'50 ders tamamla',ok:state.history.length+state.legacyCompletedCount>=50},
+      {id:'lessons50',name:'Uzun Yol',desc:'50 ders tamamla',ok:lessonsPassed()+state.legacyCompletedCount>=50},
       {id:'xp5000',name:'Bilgi Birikimi',desc:'Öğrenerek 5000 XP kazan',ok:state.xp>=5000}
     ];
     const seen=new Set();return[...base,...extra].filter(b=>!seen.has(b.id)&&seen.add(b.id));

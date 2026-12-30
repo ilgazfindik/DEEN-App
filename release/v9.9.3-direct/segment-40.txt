@@ -1,3 +1,9 @@
+      '<rect x="68" y="125" width="12" height="83" rx="2"/>'+
+      '<path d="M68 125 L74 108 L80 125 Z"/>'+
+      '<rect x="258" y="118" width="11" height="90" rx="2"/>'+
+      '<path d="M258 118 L263.5 101 L269 118 Z"/>'+
+    '</g>'+
+    '<g fill="#e8ad61" opacity=".82">'+
       '<rect x="143" y="151" width="8" height="16" rx="4"/>'+
       '<rect x="173" y="151" width="8" height="16" rx="4"/>'+
       '<rect x="157" y="179" width="10" height="29" rx="5"/>'+
@@ -1226,8 +1232,3 @@
 #v998Onboarding[data-step="0"] .v998-shell{
   width:min(100%,520px)!important;
   min-height:100dvh!important;
-  box-shadow:0 0 0 1px rgba(216,174,103,.10),0 0 80px rgba(0,0,0,.45)!important;
-}
-#v998Onboarding[data-step="0"] .v998-shell:before{
-  mask-image:linear-gradient(90deg,#000 0%,rgba(0,0,0,.34) 18%,transparent 42%,transparent 58%,rgba(0,0,0,.34) 82%,#000 100%)!important;
-}

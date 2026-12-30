@@ -14,7 +14,12 @@
       const cur=items.find(x=>x.classList.contains('current'));
       const curLabel=cur?.querySelector('b')?.textContent?.trim()||((done>=total&&total)?'Tamamlandı':'Sıradaki adım');
       const row=document.createElement('div');row.className='v711-progress-row';
-      const copy=document.createElement('div');copy.className='v711-progress-copy';copy.innerHTML=`<b>${done}/${total} · ${esc711(curLabel)}</b><small>Bugünkü yolculuk</small>`;
+      const copy=document.createElement('div');copy.className='v711-progress-copy';
+      // The goal the player chose (lessons a day); the short review after it is named, not counted as a lesson.
+      let j=null;try{j=window.DEEN_DAILY_JOURNEY?.status?.()}catch(e){}
+      const n=Number(j?.lessons)||0,goal=Number(j?.lessonTarget)||0;
+      const main=!goal?`${done}/${total} · ${curLabel}`:n>=goal&&!j.reviewDone?deenL('Son adım: kısa tekrar','Last step: short review','Letzter Schritt: kurz wiederholen','Dernière étape : révision','الخطوة الأخيرة: مراجعة قصيرة'):deenL(`${n}/${goal} ders`,`${n}/${goal} lessons`,`${n}/${goal} Lektionen`,`${n}/${goal} leçons`,`${n}/${goal} دروس`);
+      copy.innerHTML=`<b>${esc711(main)}</b><small>${esc711(deenL('Bugünkü hedefin','Your goal today','Dein Ziel heute','Ton objectif du jour','هدفك اليوم'))}</small>`;
       steps.before(row);row.append(steps,copy);
     }
     const meta=card.querySelector('.v680-meta');if(meta){
