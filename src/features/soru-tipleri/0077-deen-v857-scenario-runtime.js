@@ -19,7 +19,7 @@
   const story=String(q.scenario_tr||q.context_tr||q.story_tr||q.case_tr||original).trim();
   const decisionPrompt=String(q.decision_prompt_tr||q.prompt_after_scenario_tr||(story!==original?original:'Bu durumda en doğru karar hangisi?')).trim();
   if(questionEl)questionEl.textContent=decisionPrompt;
-  if(hint)hint.textContent='Durumu değerlendir · en doğru davranışı seç.';
+  if(hint)hint.textContent='Durumu değerlendir · en uygun cevabı seç.';
   area.innerHTML='';
   const scene=document.createElement('div');scene.className='v857-scene';
   const actor=String(q.actor_tr||q.character_tr||q.person_tr||'Günlük hayat').trim();

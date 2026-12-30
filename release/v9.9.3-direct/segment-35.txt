@@ -1,7 +1,3 @@
-#lesson .question-frame.deen-premium-fill .v710-word-bank + .template-action{
-  margin:2px 0 0!important;
-}
-
 /* The source control is secondary information, not a competing UI element. */
 #lesson .question-frame.deen-premium-fill .v5-source{
   margin-top:9px!important;
@@ -1252,3 +1248,11 @@
      const ok=!!(await api.renderLesson(mood));
      if(ok)repairCount++;
      return ok;
+   }finally{
+     repairing=false;
+   }
+ }
+
+ function queueRepair(){
+   if(scheduled)return;
+   scheduled=true;

@@ -513,6 +513,10 @@ if(typeof LEGACY_RENDER==='function'){
      if(!['tr','ar'].includes(renderLocale)){
        const translated=window.DEEN_CONTENT_LOCALE?.translateQuestion?.(session?.questions?.[session.index],renderLocale);
        if(!translated){renderBusy=false;window.DEEN_BOOT?.unavailable?.();return false;}
+       // The translation is rebuilt from the source question: keep the marks of a repeated question, or its answer
+       // would count towards the first-try score.
+       const before=session.questions[session.index];
+       for(const k of ['__deenReviewRetry','__deenReviewOriginId','__deenReviewQueuedAt','_adaptive'])if(before[k]!==undefined&&translated[k]===undefined)translated[k]=before[k];
        session.questions[session.index]=translated;
      }
      if(window.DEEN_APP_LOCALE?.get?.()==='ar'){

@@ -1,3 +1,8 @@
+  box-shadow:0 0 0 1px rgba(216,174,103,.10),0 0 80px rgba(0,0,0,.45)!important;
+}
+#v998Onboarding[data-step="0"] .v998-shell:before{
+  mask-image:linear-gradient(90deg,#000 0%,rgba(0,0,0,.34) 18%,transparent 42%,transparent 58%,rgba(0,0,0,.34) 82%,#000 100%)!important;
+}
 #v998Onboarding[data-step="0"] .v998-shell:after{
   content:""!important;
   position:absolute!important;
@@ -383,8 +388,3 @@
 }
 @media(max-width:370px){
   #v998Onboarding[data-step="0"] .v998-screen{padding-left:20px!important;padding-right:20px!important}
-  #v998Onboarding[data-step="0"] .v998-copy h1{font-size:32px!important}
-}
-/* Keep the welcome message centered despite the legacy !important dot margins.
-   The brand stays at the top, the CTA stays at the bottom, and short screens flex naturally. */
-#v998Onboarding[data-step="0"] .v998-copy{margin-top:auto!important}

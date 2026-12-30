@@ -1,3 +1,6 @@
+  lastAudit={version:VERSION,build:BUILD,pass:issues.length===0,totalU01:qs.length,narratable:narratable.length,mediaProtected:media.length,issues,speechApi:supported(),profile:profile(),settings:{...ensure().settings,narrationRate:ensure().settings.narrationRate},buttons:{question:questionButtons,feedback:feedbackButtons},events:{speaks,stops},lastVoice,lastError,at:Date.now()};return JSON.parse(JSON.stringify(lastAudit))
+ }
+ ensure();try{saveState()}catch(_){}setTimeout(()=>{try{refresh();lastAudit=audit()}catch(e){lastError=String(e?.message||e)}},160);
  window.DEEN_NARRATION={version:VERSION,build:BUILD,supported,questionText,feedbackText,speakQuestion:()=>speak(questionText(),{kind:'question'}),speakFeedback:()=>speak(feedbackText(),{kind:'feedback'}),stop,setSetting,setRate,refresh,audit,check:()=>lastAudit||audit()};
  document.documentElement.dataset.deenNarration='ready';
 })();
@@ -407,4 +410,3 @@
  linear-gradient(180deg,#062c3b 0%,#124754 46%,#a77750 76%,#09262f 100%)}
 .v998-hero:before{content:"";position:absolute;width:46px;height:46px;border-radius:50%;background:#ffe3a3;left:50%;top:20%;transform:translateX(-50%);box-shadow:0 0 20px rgba(255,209,122,.55)}
 .v998-hero:after{content:"";position:absolute;width:49px;height:49px;border-radius:50%;background:#0d3d48;left:calc(50% + 12px);top:calc(20% - 7px)}
-.v998-skyline{position:absolute;left:8%;right:8%;bottom:0;height:42%;background:linear-gradient(180deg,transparent 0 14%,#082631 15%);clip-path:polygon(0 100%,0 64%,8% 64%,8% 42%,12% 42%,12% 66%,21% 66%,21% 52%,25% 52%,25% 70%,35% 70%,35% 50%,38% 50%,38% 32%,41% 50%,41% 68%,46% 68%,46% 42%,50% 28%,54% 42%,54% 68%,62% 68%,62% 40%,66% 40%,66% 18%,68% 18%,68% 40%,74% 40%,74% 58%,82% 58%,82% 34%,84% 34%,84% 58%,92% 58%,92% 46%,96% 46%,96% 70%,100% 70%,100% 100%)}

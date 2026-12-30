@@ -1,3 +1,11 @@
+     entry.checkpoints[key]={...base,...(current&&typeof current==='object'?current:{})};
+     entry.checkpoints[key].dueAt=base.dueAt;entry.checkpoints[key].total=base.total;
+    }
+   }
+   return changed;
+  }
+  function stageQuestionIds(stageId){let questions=[];try{questions=typeof chooseQuestions==='function'?chooseQuestions(stageId):window.chooseQuestions?.(stageId)||[]}catch(_){}return[...new Set(questions.map(q=>String(q?.id||'')).filter(Boolean))]}
+  function syncQuestionSchedule(stageId,nextReview,lastSeen,stability){
    if(!state.reviewSchedule||typeof state.reviewSchedule!=='object')state.reviewSchedule={};
    for(const id of stageQuestionIds(stageId)){
     const current=state.reviewSchedule[id]&&typeof state.reviewSchedule[id]==='object'?state.reviewSchedule[id]:{};
@@ -186,7 +194,7 @@
  function presentExplanation(text,profile=active(),prefix=true){if(window.DEEN_APP_LOCALE?.get?.()==='en')return (prefix&&text?(profile==='child'?'In brief: ':profile==='teen'?'Summary: ':''):'')+String(text??'');return profile==='child'?childExplain(text,prefix):profile==='teen'?(prefix&&text?'Özet: '+teenExplain(text):teenExplain(text)):String(text??'')}
  function promptFor(q,profile=active()){
   const t=String(q?.activity_type||q?.question_type||'');
-  const child={matching:'Kavramı doğru açıklamayla eşleştir.',true_false:'Doğru mu, yanlış mı? Kararını ver.',fill_blank:'Boşluğu doğru kelimeyle tamamla.',scenario:'Durumu oku. En doğru davranışı seç.',odd_one_out:'Üçü uyuyor, biri uymuyor. Farklı olanı bul.',card_choice:'Kartları oku. En doğru olanı seç.',multiple_choice:'Soruyu oku. En doğru cevabı seç.',missing_item:'Eksik olan doğru parçayı bul.',speed_review:'Hızlı düşün ve doğru cevabı seç.'};
+  const child={matching:'Kavramı doğru açıklamayla eşleştir.',true_false:'Doğru mu, yanlış mı? Kararını ver.',fill_blank:'Boşluğu doğru kelimeyle tamamla.',scenario:'Durumu oku. En uygun cevabı seç.',odd_one_out:'Üçü uyuyor, biri uymuyor. Farklı olanı bul.',card_choice:'Kartları oku. En doğru olanı seç.',multiple_choice:'Soruyu oku. En doğru cevabı seç.',missing_item:'Eksik olan doğru parçayı bul.',speed_review:'Hızlı düşün ve doğru cevabı seç.'};
   const teen={matching:'Kavramlarla açıklamaları eşleştir.',true_false:'İfadeyi değerlendir: doğru mu, yanlış mı?',fill_blank:'Boşluğu doğru ifadeyle tamamla.',scenario:'Durumu değerlendir ve en uygun seçimi yap.',odd_one_out:'Kavram haritasına uymayan ifadeyi bul.',card_choice:'Kartları karşılaştır ve en doğru seçimi yap.',multiple_choice:'En doğru seçeneği belirle.',missing_item:'Eksik parçayı tamamla.',speed_review:'Hızlı kontrol: en doğru cevabı seç.'};
   if(profile==='adult')return null;return (profile==='child'?child:teen)[t]||(profile==='child'?'Soruyu oku ve cevabını seç.':'Soruyu değerlendir ve cevabını seç.');
  }
@@ -412,6 +420,3 @@
  function audit(){
   const qs=activeU01(),media=qs.filter(isMediaQuestion),narratable=qs.filter(q=>!isMediaQuestion(q));
   const issues=[];if(qs.length!==84)issues.push('u01_count:'+qs.length);if(!ensure()?.settings)issues.push('settings');if(typeof speak!=='function')issues.push('speak');
-  lastAudit={version:VERSION,build:BUILD,pass:issues.length===0,totalU01:qs.length,narratable:narratable.length,mediaProtected:media.length,issues,speechApi:supported(),profile:profile(),settings:{...ensure().settings,narrationRate:ensure().settings.narrationRate},buttons:{question:questionButtons,feedback:feedbackButtons},events:{speaks,stops},lastVoice,lastError,at:Date.now()};return JSON.parse(JSON.stringify(lastAudit))
- }
- ensure();try{saveState()}catch(_){}setTimeout(()=>{try{refresh();lastAudit=audit()}catch(e){lastError=String(e?.message||e)}},160);
