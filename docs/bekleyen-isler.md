@@ -106,7 +106,7 @@ Açık kalanlar:
 
 ## Sırada (BUILD 9780secim dalda hazır, yayın onayı bekliyor)
 - Kopyalama menüsü kapalı, ebeveyn alanında günlük süre (20/30/45 dk), düğme taraması (`scripts/test-button-sweep.cjs`), Tekrar sayısı, ezberde "Tekrar et" cevabı, pencere dışına dokununca kapanma, halkadan ayrılırken onay, Fransızca aşama satırı.
-- Mağaza görselleri yenilendi (`docs/magaza/<dil>/1-8.jpg`).
+- Mağaza görselleri 31 Aralık 2026'da yenilendi (`docs/magaza/<dil>/1-10.jpg` ve `ipad/`, 9939destek görünümü).
 - Diyanet ve muhasebeci yazıları `docs/yazilar.md`; sahibi doldurup gönderecek.
 - Türkçe meal yalnız Fâtiha, İhlâs, Kevser, Felak ve Nâs'ta (Elmalılı 1935-1938 aslı, kamu malı). Diğer 23 surenin sadeleştirilmiş meali dosyalardan çıkarıldı (`withheld`, `scripts/build-surah-pack.mjs` KEEP_TR). İzin gelince ya da asıl metin eklenince geri açılır. Test: `scripts/test-withheld-meal.cjs`.
 - Bakılacak: Arapça arayüzdeki et-Tefsîru'l-Müyesser metninin (Kral Fahd Kompleksi) kullanım şartı.
