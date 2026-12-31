@@ -1,4 +1,3 @@
-   document.documentElement.dataset.deenFillRenderer='core09-v1041';
    if(frame)frame.dataset.deenFillRenderer='core09-v1041';
 
    const currentSentenceEl=()=>frame?.querySelector('.deen-character-question-text')||document.getElementById('questionText');

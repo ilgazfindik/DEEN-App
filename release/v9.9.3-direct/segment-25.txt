@@ -1,3 +1,18 @@
+ function kind(q){return String(q?.type||q?.question_type||q?.activity_type||'').toLowerCase()}
+ function eligible(q){return !!q&&['listen_select','listen-and-select','audio_select','audio_choice'].includes(kind(q))&&Array.isArray(q.options_tr)&&q.options_tr.length>=2&&q.options_tr.length<=4}
+ function currentQuestion(){try{return session?.questions?.[session.index]||null}catch(_){return null}}
+ function audioSource(q){return String(q?.audio_url||q?.audio_src||q?.audio_source||q?.voice_url||q?.media_url||q?.audio||'').trim()}
+ function stopAudio(){clearTimeout(unlockTimer);if(audio){try{audio.pause();audio.currentTime=0}catch(_){}audio=null}}
+ function haptic(ok){try{navigator.vibrate?.(ok?16:[10,22,10])}catch(_){}}
+ function decorate(){
+  clearTimeout(advanceTimer);stopAudio();
+  const q=currentQuestion(),area=document.getElementById('answerArea'),frame=document.querySelector('.question-frame');
+  frame?.classList.remove('v860-listen-mode');
+  if(!eligible(q)||!area)return false;
+  rounds++;frame?.classList.remove('v852-card-mode','v859-mcq-mode');frame?.classList.add('v860-listen-mode');
+  const hint=document.getElementById('qType');if(hint)hint.textContent='Önce dinle · sonra doğru cevabı seç.';
+  const src=audioSource(q);area.innerHTML='';
+  const card=document.createElement('div');card.className='v860-audio-card';
   const top=document.createElement('div');top.className='v860-audio-top';
   const play=document.createElement('button');play.type='button';play.className='v860-play';play.setAttribute('aria-label','Ses kaydını oynat');play.textContent='▶';
   const info=document.createElement('div');info.className='v860-audio-info';
@@ -462,17 +477,3 @@
  const VERSION='8.6.6-U01-S06-CONTENT-ENRICHMENT',BUILD='866u01s06',TARGET='U01-S06';
  const ITEMS=[
   {
-   id:'DEEN-U01-S06-013',stage_id:TARGET,unit_id:'U01',type:'fill_blank',question_type:'fill_blank',activity_type:'fill_blank',difficulty:2,
-   topic:'İman, ibadet ve ahlak ilişkisi',concept_id:'u01-s06-faith-worship-ethics',
-   question_tr:'Bu ünitede iman, ibadet ve ___ birbirinden kopuk değil, ilişkili alanlar olarak ele alınır.',
-   options_tr:['ahlak','soy','şehir','meslek'],fill_choices:['ahlak','soy','şehir','meslek'],correct_answer:'ahlak',
-   explanation_tr:'Ünitenin temel çerçevesinde iman, ibadet ve ahlak aynı şey değildir; fakat birbirinden tamamen kopuk da düşünülmez.',
-   source_reference:'DEEN U01-S06 mevcut içerik',source_evidence_note:'U01-S06-004, U01-S06-006 ve U01-S06-012 içindeki iman-ibadet-ahlak ilişkisini boşluk doldurma biçiminde yeniden ölçer.',source_urls:[],
-   terminology_note:'Yeni bir dinî hüküm eklemez; mevcut ünite ilişkisini farklı formatta ölçer.'
-  },
-  {
-   id:'DEEN-U01-S06-014',stage_id:TARGET,unit_id:'U01',type:'card',question_type:'card',activity_type:'card_choice',difficulty:2,
-   topic:'İman, ibadet ve ahlak ilişkisi',concept_id:'u01-s06-faith-worship-ethics',
-   question_tr:'“İnanç zihinde kalır; ibadet ve ahlakla bağlantısı yoktur.” cümlesini en iyi hangi kart düzeltir?',
-   options_tr:[
-    'İman, ibadet ve ahlak ilişki kurabilen alanlardır.',

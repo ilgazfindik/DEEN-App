@@ -1,3 +1,5 @@
+        const diversityNeeded=desiredDiversity-distinct;
+        if(diversityNeeded>=remaining)slot.newType=true;
         if(hardAvailable&&si===slots.length-1&&!ctx.out.some(q=>q.difficulty==='hard'))slot.forceHard=true;
 
         let q=this.pick(pool,slot,ctx);
@@ -979,4 +981,3 @@
     const lessonHistory={};
     for(const[stage,ids]of Object.entries(safeObj(s.lessonHistory))){
       if(validStageIds.has(stage))lessonHistory[stage]=uniqueValid(ids,validQuestionIds,20);
-    }

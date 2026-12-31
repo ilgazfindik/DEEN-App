@@ -10,7 +10,7 @@
  function toast(frame,pending){
    if(!frame)return;frame.querySelector('.v884-review-toast')?.remove();
    const el=document.createElement('div');el.className='v884-review-toast';
-   el.innerHTML='<b>Yanlışlarını pekiştiriyoruz</b><span>Dersi baştan almıyorsun · sadece kaçırdığın '+pending+' soru tekrar geliyor.</span>';
+   el.innerHTML='<b>'+deenL('Yanlışlarını pekiştiriyoruz','Let’s go over your mistakes','Wir üben deine Fehler','On revoit tes erreurs','لنراجع أخطاءك')+'</b><span>'+deenL('Yalnız kaçırdığın sorular geliyor: '+pending,'Only the questions you missed: '+pending,'Nur die verpassten Fragen: '+pending,'Seulement les questions manquées : '+pending,'الأسئلة التي أخطأت فيها فقط: '+pending)+'</span>';
    frame.append(el);announcements++;setTimeout(()=>el.remove(),1650)
  }
  function decorate(){
@@ -20,7 +20,7 @@
    frame.classList.add('v884-review-mode');entries++;
    const st=masteryState(),pending=Math.max(1,Number(st?.pending)||1);
    const banner=document.createElement('div');banner.className='v884-review-banner';
-   banner.innerHTML='<div class="v884-review-copy"><div class="v884-review-kicker">PEKİŞTİRME TURU</div><div class="v884-review-title">Yanlış yaptığın soruları tamamlıyoruz.</div></div><div class="v884-review-count">'+pending+' KALDI</div>';
+   banner.innerHTML='<div class="v884-review-copy"><div class="v884-review-kicker">'+deenL('PEKİŞTİRME TURU','REPEAT ROUND','WIEDERHOLUNG','RÉVISION','جولة مراجعة')+'</div><div class="v884-review-title">'+deenL('Yanlış yaptığın soruları tamamlıyoruz.','Finishing the questions you missed.','Wir holen die verpassten Fragen nach.','On termine les questions manquées.','نُكمل الأسئلة التي أخطأت فيها.')+'</div></div><div class="v884-review-count">'+deenL(pending+' KALDI',pending+' LEFT','NOCH '+pending,'ENCORE '+pending,'بقي '+pending)+'</div>';
    const anchor=frame.querySelector('.qtype')||document.getElementById('qType')||frame.firstElementChild;
    if(anchor?.parentNode===frame)frame.insertBefore(banner,anchor);else frame.prepend(banner);
    if(!s.__v884ReviewAnnounced){s.__v884ReviewAnnounced=true;toast(frame,pending)}

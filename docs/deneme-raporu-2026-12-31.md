@@ -2,19 +2,18 @@
 
 Dört ajan oyunu taklit ekranlarda oynadı: iPhone (SE, 15, 17 Pro Max), Samsung ve Flip, iPhone Duo, tabletler. Gerçek cihaz değil, Chromium. **D** = ayrıca elle doğrulandı, **A** = yalnız ajan gördü.
 
-## 1. App Store'dan önce
-- [ ] D Yaş seçmeden "Devam Et" denince profil sessizce "Yetişkin" oluyor.
-- [ ] D Ebeveyn kilidi iki sayılı toplama (`placement.js` `gate`), yanlışta bekleme yok. PIN ya da daha zor kilit.
-- [ ] D Durum sorularında şıklar karışmıyor (`0077`): 274 sorunun 189'unda doğru A, 85'inde C.
-- [ ] D en/de/fr/ar tekrar turunda Türkçe yazı: "Yanlışlarını pekiştiriyoruz", "1 KALDI" (`0107`). en/de/fr'de Build 187'deki puan düzeltmesiyle görünür oldu.
-- [ ] D Çocuk ve genç anlatımında cümle bozuluyor: ";" yerine ". " (`0118` `teenExplain`).
-- [ ] D Enerji ekranında "Ödüllü reklam henüz bağlı değil; bu deneme sürümünde ücretsiz."
-- [ ] D iPhone SE: ana sayfadaki başlatma düğmesi alt menünün altında (Fransızcada tamamen). A: ilk rozette "Devam et" ekran dışında.
-- [ ] D "Uymayanı bul": yanlışta açıklama kalıcı değil; doğruya basınca "Birlikte düzeltelim" deniyor.
-- [ ] D "Eksik kelimeyi bul" şıklarında bazı Kur'an kelimeleri kutucuk (gömülü yazı tipi bağlı değil; gerçek iPhone'da bakılmalı).
-- [ ] D Sıralama sorularının 26/38'i doğru sırada kayıtlı. A: ekran karıştırmıyor.
-- [ ] A "Uzman incelemesi bekliyor" yazıları (derslerin "i" düğmesi, ana sayfa, profil).
-- [ ] A Boşluk doldurmada sonuç paneli cümleyi kapatıyor (tablet), 393-599 genişlikte dar ve sola yapışık.
+## 1. App Store'dan önce (9940deneme, yayında değil)
+Test: `scripts/test-device-round.cjs [bölüm] [resim klasörü]`.
+- [x] Ebeveyn kilidi: ilk açılışta çarpma sorusu, sonra ebeveynin seçtiği 4 haneli PIN (`deen_family_pin`, yalnız cihazda, yedeğe girmez). 3 yanlışta bekleme (30 sn, sonra iki katı). Unutulursa 24 saat sonra silinir; o arada doğru PIN bunu durdurur.
+- [x] Durum ve "Uymayanı bul" şıkları her seferinde karışıyor; sıralama parçaları doğru sırada gelmiyor.
+- [x] "Uymayanı bul": yanlış seçim hemen açıklanıyor, doğru kart yeşil.
+- [x] Çocuk/genç anlatımında bozuk cümleler.
+- [x] Kısa ekranda (760 px altı) seri ve hesap kartı ders düğmesinin altında; rozet düğmesi ekranda.
+- [x] "Eksik kelimeyi bul"da Kur'an yazı tipi.
+- [x] Tekrar turu ve seri rozeti beş dilde.
+- [x] Boşluk doldurma paneli tam genişlik, cümle panelin üstünde.
+- [x] "Uzman incelemesi bekliyor" yerine "Dinî sorularında bir hocaya danış." Kullanım Şartları'ndaki açıklama duruyor.
+- Hata değilmiş: yaş seçmeden geçme yalnız otomatik deneme tarayıcısında (`navigator.webdriver`) mümkün. "Ödüllü reklam" yazısı yalnız geliştirici modunda (TestFlight ve yerel), mağaza sürümünde yok.
 
 ## 2. Yayından sonra
 - [ ] D Görev sayısı ana sayfada 0/3, profilde 2/3 (ana sayfa yalnız alınan ödülü sayıyor).

@@ -336,3 +336,6 @@ html[data-deen-text-direction=rtl] body #lesson#lesson #v9914ExitLesson{left:aut
 html[data-deen-text-direction=rtl] body #lesson#lesson #v9916MiniEnergy{right:auto!important;left:var(--ds-rtl-edge,12px)!important}
 html[data-deen-text-direction=rtl] body #lesson#lesson .v910-phasebar{transform:scaleX(-1)}
 html[data-deen-text-direction=rtl] body #lesson#lesson#lesson .question-frame #v9914MiniProgress{left:92px!important;right:64px!important;width:auto!important;transform:scaleX(-1)!important}
+
+/* The question and the options are in the app's own font in every question type (ordering used a serif one). */
+html:not([lang|="ar"]) body #lesson #quizView :is(#questionText,.option-label):not(#_):not(#_){font-family:"Nunito Sans",Nunito,system-ui,sans-serif!important}

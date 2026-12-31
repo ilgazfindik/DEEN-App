@@ -63,6 +63,7 @@ html body .app-header .stat.lv-pill #xpTop{display:none!important}
 dialog.bd-up{position:fixed;inset:0;box-sizing:border-box;width:100%;max-width:100%;height:100%;max-height:100%;margin:0;padding:0;border:0;overflow:hidden auto;color:#fff;font-family:var(--ds-font,Nunito,system-ui,sans-serif);
  background:radial-gradient(95% 46% at 50% 36%,#3a2f9c 0,#1a2468 50%,#0b1430 100%) #0b1430;opacity:0;transition:opacity .24s ease}
 dialog.bd-up.in{opacity:1}dialog.bd-up.in.out{opacity:0}
+@media(max-height:720px){.bd-in{gap:9px;padding-block:12px}.bd-stage{zoom:.74}.bd-why{font-size:15px;margin:0}.bd-set{padding:9px 12px 10px}.bd-set small{margin-bottom:6px}.bd-go{position:sticky;bottom:12px;z-index:2}}
 dialog.bd-up::backdrop{background:#0b1430}
 .bd-rays{position:absolute;inset:0;overflow:hidden;pointer-events:none}
 .bd-rays::before{content:"";position:absolute;left:50%;top:36%;width:860px;height:860px;margin:-430px 0 0 -430px;pointer-events:none;background:repeating-conic-gradient(rgba(255,217,120,.2) 0 8deg,transparent 8deg 20deg);-webkit-mask-image:radial-gradient(circle,#000 12%,transparent 46%);mask-image:radial-gradient(circle,#000 12%,transparent 46%);animation:lvSpin 26s linear infinite}

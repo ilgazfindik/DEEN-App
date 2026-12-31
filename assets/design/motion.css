@@ -1143,3 +1143,8 @@ html body dialog.ds-full.v670-reward:not(#a) .v670-continue{min-height:58px;marg
 html body dialog.ds-full.v670-reward:not(#a):not(#b) .v670-card.opened{gap:0!important;padding-top:max(16px,env(safe-area-inset-top),calc(50dvh - 370px))!important}
 html body dialog.ds-full.v670-reward:not(#a):not(#b) .v670-card.opened .v670-chest-stage{transition:none;height:min(300px,36dvh)!important}
 @media(max-height:700px){html body dialog.ds-full.v670-reward:not(#a):not(#b) .v670-card.opened .v670-chest.ds-art{zoom:.78}}
+
+/* Fill in the blank: the answer sheet is as wide as the frame on every phone (it was capped at 360-380px and stuck to the
+   left), and on wide screens the sentence stays above the sheet instead of sliding under it. */
+html body #lesson #quizView .question-frame.deen-premium-fill.v1040-fill-interactive.v1043-fill-graded:not(#a) :is(.feedback,#continueBtn){max-width:none!important}
+@media(min-width:500px){html body #lesson #quizView .question-frame.deen-premium-fill.v9945-feedback-mode:not(#a) .deen-character-question-row{margin-top:clamp(24px,10vh,150px)!important}}

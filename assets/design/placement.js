@@ -2,7 +2,7 @@
    - Placement ("How much do you know?"): offered once, right after onboarding. Three questions per section; a section is
      passed only with all three right, and the first miss of a section ends the test. Passed sections are opened without
      XP, scores or badges (their section final is marked "placed").
-   - Parents: behind a small sum; the last seven days from the on-device history, plus switches for the League and the
+   - Parents: behind a PIN; the last seven days from the on-device history, plus switches for the League and the
      weekly summary notification. Nothing is sent anywhere. */
 (()=>{
  'use strict';
@@ -16,10 +16,10 @@
  const hap=k=>{try{window.DEEN_DS_HAPTIC?.[k]?.()}catch(_){}},say=m=>{try{if(typeof window.toast==='function')window.toast(m)}catch(_){}};
  const pet=()=>{const a=String(app()?.profile?.companion||'owl');return ['lion','owl','wolf','cat','turtle','eagle'].includes(a)?a:'owl'},art=k=>'<img class="ib-pet ib-pop" src="assets/companions/'+pet()+'/'+pet()+'_'+k+'.png" alt="">';
  const CHEV='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>';
- let el=null,from=null;
+ let el=null,from=null,tick=0;
  function page(html,cls,onKey){if(!el){from=document.activeElement;el=document.createElement('div');el.setAttribute('role','dialog');el.setAttribute('aria-modal','true');(document.getElementById('phone')||document.body).append(el);el.addEventListener('click',click)}
   el.className='ib-page '+cls;el.dir=lang()==='ar'?'rtl':'ltr';el.innerHTML='<div class="ib-in">'+html+'</div>';el.setAttribute('aria-label',el.querySelector('h1,h2')?.textContent||'');}
- function close(){el?.remove();el=null;try{from?.focus?.({preventScroll:true})}catch(_){}}
+ function close(){clearTimeout(tick);el?.remove();el=null;try{from?.focus?.({preventScroll:true})}catch(_){}}
  const back=(k,h)=>'<header class="ib-top"><button type="button" class="ib-back" data-pl="'+k+'" aria-label="'+esc(f().back)+'">'+CHEV+'</button>'+(h||'')+'</header>';
 
  // ---- Placement ----
@@ -52,11 +52,40 @@
  // Nobody is a child before the age was asked: the engine's default must not keep a returning grown-up from signing in.
  const child=()=>{const s=app();return !!s?.onboarded&&s.learningProfile==='child'};
  const CH={tr:'Çocuk (8–12) profilinde hesap, lig ve halka kapalıdır. İlerleme yalnızca bu cihazda kalır.',en:'In the child (8–12) profile there is no account, league or circle. Progress stays on this device only.',de:'Im Kinderprofil (8–12) gibt es kein Konto, keine Liga und keinen Kreis. Der Fortschritt bleibt nur auf diesem Gerät.',fr:'Dans le profil enfant (8–12), il n’y a ni compte, ni ligue, ni cercle. Les progrès restent uniquement sur cet appareil.',ar:'في ملف الطفل (8–12) لا يوجد حساب ولا دوري ولا حلقة، ويبقى التقدّم على هذا الجهاز فقط.'},childNote=()=>CH[window.DEEN_APP_LOCALE?.get?.()]||CH.tr;
+ // The parent PIN: four digits a grown-up chooses, kept on this device only (never in the cloud copy). Until there is one, a
+ // grown-up works out a harder sum and then chooses it. Three wrong tries: a wait that doubles. A forgotten PIN can be
+ // cleared, but only a day later, and whoever knows the PIN stops that by using it.
+ const GX={tr:{pin:'Ebeveyn PIN’i',ask:'PIN’ini yaz',mk:'Bir ebeveyn PIN’i belirle',mkS:'Çocuğunun bilmediği 4 rakam seç. Yalnız bu cihazda durur.',again:'Aynı PIN’i bir daha yaz',diff:'İkisi aynı değil, baştan yaz.',set:'PIN kaydedildi.',forgot:'PIN’imi unuttum',forgotS:'PIN 24 saat sonra silinir. O zamana kadar PIN’i doğru yazan bunu durdurur.',clear:'24 saat sonra sil',pend:h=>'PIN yaklaşık '+h+' saat sonra silinecek.',stop:'PIN’i silme isteği durduruldu.',wait:s=>'Çok deneme oldu. '+s+' sonra yeniden dene.',sec:n=>n+' sn',min:n=>n+' dk',change:'Ebeveyn PIN’ini değiştir',del:'Sil'},
+  en:{pin:'Parent PIN',ask:'Enter your PIN',mk:'Choose a parent PIN',mkS:'Pick 4 digits your child doesn’t know. They stay on this device only.',again:'Enter the same PIN again',diff:'They don’t match, start again.',set:'PIN saved.',forgot:'I forgot my PIN',forgotS:'The PIN is cleared after 24 hours. Until then, entering the right PIN stops this.',clear:'Clear it in 24 hours',pend:h=>'The PIN will be cleared in about '+h+' h.',stop:'Clearing the PIN was stopped.',wait:s=>'Too many tries. Try again in '+s+'.',sec:n=>n+' s',min:n=>n+' min',change:'Change the parent PIN',del:'Delete'},
+  de:{pin:'Eltern-PIN',ask:'Gib deine PIN ein',mk:'Lege eine Eltern-PIN fest',mkS:'Wähle 4 Ziffern, die dein Kind nicht kennt. Sie bleiben nur auf diesem Gerät.',again:'Gib dieselbe PIN noch einmal ein',diff:'Sie stimmen nicht überein, beginne von vorn.',set:'PIN gespeichert.',forgot:'PIN vergessen',forgotS:'Die PIN wird nach 24 Stunden gelöscht. Bis dahin stoppt die richtige PIN das Löschen.',clear:'In 24 Stunden löschen',pend:h=>'Die PIN wird in etwa '+h+' Std. gelöscht.',stop:'Das Löschen der PIN wurde gestoppt.',wait:s=>'Zu viele Versuche. Versuch es in '+s+' wieder.',sec:n=>n+' Sek.',min:n=>n+' Min.',change:'Eltern-PIN ändern',del:'Löschen'},
+  fr:{pin:'Code parental',ask:'Entre ton code',mk:'Choisis un code parental',mkS:'Choisis 4 chiffres que ton enfant ne connaît pas. Ils restent sur cet appareil.',again:'Entre le même code encore une fois',diff:'Les codes sont différents, recommence.',set:'Code enregistré.',forgot:'J’ai oublié mon code',forgotS:'Le code est effacé après 24 heures. D’ici là, le bon code annule cette demande.',clear:'Effacer dans 24 heures',pend:h=>'Le code sera effacé dans environ '+h+' h.',stop:'L’effacement du code est annulé.',wait:s=>'Trop d’essais. Réessaie dans '+s+'.',sec:n=>n+' s',min:n=>n+' min',change:'Changer le code parental',del:'Effacer'},
+  ar:{pin:'رمز الوالدين',ask:'أدخل الرمز',mk:'اختر رمزًا للوالدين',mkS:'اختر 4 أرقام لا يعرفها طفلك. تبقى على هذا الجهاز فقط.',again:'أدخل الرمز نفسه مرة أخرى',diff:'الرمزان مختلفان، ابدأ من جديد.',set:'حُفظ الرمز.',forgot:'نسيت الرمز',forgotS:'يُحذف الرمز بعد 24 ساعة. وحتى ذلك الحين يوقف إدخالُ الرمز الصحيح هذا الطلب.',clear:'احذفه بعد 24 ساعة',pend:h=>'سيُحذف الرمز بعد نحو '+h+' ساعة.',stop:'أُوقف حذف الرمز.',wait:s=>'محاولات كثيرة. حاول مجددًا بعد '+s+'.',sec:n=>n+' ث',min:n=>n+' د',change:'غيّر رمز الوالدين',del:'حذف'}};
+ const g=()=>GX[lang()],PKEY='deen_family_pin',DAY=864e5;
+ const pins=()=>{let o={};try{o=JSON.parse(localStorage.getItem(PKEY)||'{}')||{}}catch(_){}
+  // A clock set back does not shorten a wait, a clock set far ahead does not make one endless.
+  if(o.clear&&o.pin&&Date.now()>=o.clear)o={};return o},keepPin=o=>{try{localStorage.setItem(PKEY,JSON.stringify(o))}catch(_){}},hasPin=()=>/^\d{4}$/.test(String(pins().pin||''));
+ const left=()=>{const o=pins(),w=Number(o.until)||0,s=Math.ceil((w-Date.now())/1000);return s>0?Math.min(s,900):0};
  // A grown-up answers first; then whatever was waiting goes on (leaving the child profile, for example).
- let after=null;function adult(fn){gate();after=fn}
- function gate(){after=null;sumA=11+Math.floor(Math.random()*8);sumB=6+Math.floor(Math.random()*4);pin='';drawGate()}
- function drawGate(){page(back('close','<h1>'+esc(f().row)+'</h1>')+'<div class="ib-sp"></div><h2 class="ib-c">'+esc(f().gate)+'</h2><p class="ib-c ib-m">'+esc(f().gateS)+'</p><p class="ib-sum" dir="ltr">'+sumA+' + '+sumB+' = <b>'+(pin||'?')+'</b></p><div class="ib-keys" dir="ltr">'+[1,2,3,4,5,6,7,8,9,0].map(n=>'<button type="button" data-key="'+n+'">'+n+'</button>').join('')+'</div><div class="ib-sp"></div>','ib-gate')}
- function key(k){if(pin.length>1)return;pin+=k;hap('tap');el.querySelector('.ib-sum b').textContent=pin;if(pin.length===2){const ok=Number(pin)===sumA+sumB,mine=el;setTimeout(()=>{if(el!==mine)return;if(ok){hap('success');const go=after;after=null;if(go){close();go()}else parents()}else{const go=after;say(f().wrong);gate();after=go}},350)}}
+ let after=null,mode='',first='';function adult(fn){gate();after=fn}
+ function gate(){after=null;mode=hasPin()?'pin':'sum';sumA=13+Math.floor(Math.random()*6);sumB=6+Math.floor(Math.random()*4);pin='';drawGate()}
+ const span=s=>s>=60?g().min(Math.ceil(s/60)):g().sec(s);
+ function drawGate(){const G=g(),w=left(),o=pins(),head={sum:[f().gate,f().gateS],pin:[G.pin,G.ask],make:[G.mk,G.mkS],again:[G.mk,G.again],forgot:[G.forgot,G.forgotS]}[mode];clearTimeout(tick);
+  const dots='<b aria-live="polite">'+[0,1,2,3].map(i=>i<pin.length?'●':'○').join(' ')+'</b>',keys='<div class="ib-keys" dir="ltr">'+[1,2,3,4,5,6,7,8,9,'x',0].map(n=>n==='x'?'<button type="button" data-key="x" aria-label="'+esc(G.del)+'">⌫</button>':'<button type="button" data-key="'+n+'">'+n+'</button>').join('')+'</div>';
+  page(back('close','<h1>'+esc(f().row)+'</h1>')+'<div class="ib-sp"></div><h2 class="ib-c">'+esc(head[0])+'</h2><p class="ib-c ib-m">'+esc(head[1])+'</p>'+
+   (mode==='forgot'?'<button type="button" class="ib-b" data-pl="clearpin">'+esc(G.clear)+'</button><button type="button" class="ib-b alt" data-pl="gate">'+esc(f().back)+'</button>':
+    w&&(mode==='pin'||mode==='sum')?'<p class="ib-c ib-g" role="status">'+esc(G.wait(span(w)))+'</p>':
+    '<p class="ib-sum" dir="ltr">'+(mode==='sum'?sumA+' × '+sumB+' = <b>'+(pin||'?')+'</b>':dots)+'</p>'+keys)+
+   (mode==='pin'?(o.clear?'<p class="ib-c ib-small">'+esc(G.pend(Math.max(1,Math.ceil((o.clear-Date.now())/36e5))))+'</p>':'<button type="button" class="ib-link" data-pl="forgot">'+esc(G.forgot)+'</button>'):'')+'<div class="ib-sp"></div>','ib-gate');
+  if(w)tick=setTimeout(()=>{if(el?.classList.contains('ib-gate'))drawGate()},Math.min(w,w>90?15:1)*1000)}
+ function miss(){const o=pins();o.n=(Number(o.n)||0)+1;if(o.n>=3){o.n=0;o.lv=Math.min(5,(Number(o.lv)||0)+1);o.until=Date.now()+Math.min(900,30*2**(o.lv-1))*1000}keepPin(o);say(f().wrong);sumA=13+Math.floor(Math.random()*6);sumB=6+Math.floor(Math.random()*4)}
+ function enter(){const go=after;after=null;mode='';if(go){close();go()}else parents()}
+ function key(k){const need=mode==='sum'?String(sumA*sumB).length:4;if(k==='x'){pin=pin.slice(0,-1);hap('tap');return drawGate()}if(pin.length>=need||left()&&(mode==='pin'||mode==='sum'))return;pin+=k;hap('tap');drawGate();if(pin.length<need)return;
+  const mine=el,v=pin,m=mode;setTimeout(()=>{if(el!==mine||mode!==m||pin!==v)return;pin='';
+   if(m==='sum'){if(Number(v)!==sumA*sumB){miss();return drawGate()}hap('success');keepPin({});mode='make';return drawGate()}
+   if(m==='pin'){const o=pins();if(v!==o.pin){miss();return drawGate()}hap('success');if(o.clear)say(g().stop);keepPin({pin:o.pin});return enter()}
+   if(m==='make'){first=v;mode='again';return drawGate()}
+   if(v!==first){say(g().diff);mode='make';return drawGate()}
+   hap('success');keepPin({pin:v});say(g().set);enter()},260)}
  function week(){const st=app(),now=new Date(),d0=new Date(now.getFullYear(),now.getMonth(),now.getDate()-6).getTime(),h=(st?.history||[]).filter(x=>Number(x.at)>=d0);
   const days=Array.from({length:7},(_,k)=>{const a=new Date(now.getFullYear(),now.getMonth(),now.getDate()-6+k),b=new Date(now.getFullYear(),now.getMonth(),now.getDate()-5+k),l=h.filter(x=>x.at>=a.getTime()&&x.at<b.getTime());
    // A lesson left open does not count as study time: at most ten minutes each.
@@ -70,11 +99,11 @@
   page(back('close','<h1>'+esc(fill(T.week,{n:name}))+'</h1>')+'<section class="ib-card"><div class="ib-days">'+w.days.map(d=>'<span class="'+(d.n?'on':'')+'"><i>'+(d.n?d.m:'–')+'</i>'+esc(T.days[d.w])+'</span>').join('')+'</div><p>'+esc(n?fill(T.sum,{d:n,m}):T.none)+'</p></section>'+
    (w.units.length?'<section class="ib-card"><h2>'+esc(T.learned)+'</h2><ul>'+w.units.slice(-4).map(x=>'<li>✓ <span>'+esc(unitName(x.id))+'</span></li>').join('')+'</ul>'+(weak?'<p class="ib-g">↻ '+esc(fill(T.hard,{u:unitName(weak.id)}))+'</p>':'')+'</section>':'')+
    '<section class="ib-card ib-lim"><h2>'+esc(X.lim)+'</h2><p>'+esc(X.limS)+'</p><div role="group" aria-label="'+esc(X.lim)+'">'+[0,20,30,45].map(n=>'<button type="button" data-lim="'+n+'" aria-pressed="'+(limit()===n)+'">'+esc(n?fill(X.m,{n}):X.off)+'</button>').join('')+'</div>'+(limit()?'<button type="button" class="ib-more" data-lim="more">'+esc(X.more)+'</button>':'')+'</section>'+
-   (child()?'<p class="ib-small">'+esc(childNote())+'</p>':sw('league',T.league,T.leagueS,on))+(nt?sw('sum',T.sumN,'',!!(nc.on&&nc.types.weekly)):'')+'<p class="ib-small">'+esc(T.priv)+'</p>','ib-parents')}
+   (child()?'<p class="ib-small">'+esc(childNote())+'</p>':sw('league',T.league,T.leagueS,on))+(nt?sw('sum',T.sumN,'',!!(nc.on&&nc.types.weekly)):'')+'<button type="button" class="ib-b alt" data-pl="newpin">'+esc(g().change)+'</button><p class="ib-small">'+esc(T.priv)+'</p>','ib-parents')}
  async function toggle(k){if(k==='league'){const v=fam().league===false;setFam({league:v});say(v?f().lon:f().loff);try{window.DEEN_SOCIAL?.refresh?.()}catch(_){}}
   else{const N=window.DEEN_NOTIFY,c=N.cfg(),v=!(c.on&&c.types.weekly);if(v&&!c.on)await N.enable();N.set('weekly',v)}if(el?.classList.contains('ib-parents'))parents()}
  function click(e){const b=e.target.closest('button');if(!b)return;if(b.dataset.o)return answer(+b.dataset.o);if(b.dataset.key)return key(b.dataset.key);if(b.dataset.lim)return setLimit(b.dataset.lim);if(b.dataset.sw){hap('select');return toggle(b.dataset.sw)}
-  const a=b.dataset.pl;if(!a)return;hap('tap');if(a==='new')finish();else if(a==='some'){i=right=asked=secOk=passed=0;question()}else if(a==='ask')ask();else if(a==='apply'){apply(passed);finish()}else if(a==='close')close()}
+  const a=b.dataset.pl;if(!a)return;hap('tap');if(a==='new')finish();else if(a==='some'){i=right=asked=secOk=passed=0;question()}else if(a==='ask')ask();else if(a==='apply'){apply(passed);finish()}else if(a==='forgot'){mode='forgot';drawGate()}else if(a==='gate'){mode='pin';pin='';drawGate()}else if(a==='clearpin'){const o=pins();o.clear=Date.now()+DAY;keepPin(o);mode='pin';pin='';drawGate()}else if(a==='newpin'){mode='make';pin='';after=null;drawGate()}else if(a==='close')close()}
  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&el){e.stopPropagation();el.classList.contains('ib-place')?finish():close()}},true);
  document.addEventListener('click',e=>{if(e.target.closest?.('[data-family]')){hap('tap');gate()}});
  setInterval(watch,400);

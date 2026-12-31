@@ -240,3 +240,8 @@ html body .dac-opt.dac-opt.is-right{border-color:#57d9a3!important;background:#1
 html body .dac-opt.dac-opt.is-wrong{border-color:#f39b8f!important;background:#3a1a1c!important;box-shadow:0 5px 0 #7a3a35!important}
 
 html body .dac-read{margin:10px 0 2px;color:#ffe1a0;font:700 17px/1.55 var(--ds-font,inherit);text-align:center;overflow-wrap:break-word}
+
+/* Words of the Quran (small pause and reading marks): the bundled Quran font, or they show as boxes on some phones. */
+html body .dac :is(.is-quran,.is-quran .dac-opt,.dac-tile.is-quran,.dac-word.is-quran):not(#_):not(#_):not(#_){font-family:"Amiri Quran",var(--dac-ar,serif)!important}
+html body .dac .dac-fb p:not(#_):not(#_):not(#_){font-family:"Nunito Sans",Nunito,"Amiri Quran",var(--dac-ar,serif),sans-serif!important}
+html body .dac .dac-opts.is-quran .dac-opt,html body .dac .dac-opt.dac-tile.is-quran{line-height:1.9!important;padding:2px 12px 16px!important;min-height:76px!important}

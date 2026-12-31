@@ -1,3 +1,4 @@
+    }
     s.lessonHistory=lessonHistory;
 
     s.history=Array.isArray(s.history)?s.history.slice(-2000).filter(h=>h&&typeof h==='object'):[];
@@ -239,7 +240,7 @@
   const root=$('v5Paths');if(!root)return;let h='';
   U.forEach((name,i)=>{const u=uid(i+1),a=unitStages(u),done=a.filter(s=>state.completed.includes(s.id)).length,m=masteryFor(u),world=i<5?1:i<10?2:3,st=DEEN512_UNIT_STYLES[i];
    if(i===5)h+=`<div class="restore-section-divider">KISIM 2 · İMAN</div>`;
-   if(i===10)h+=`<div class="restore-section-divider">KISIM 3 · İBADET</div><div class="section3-scope-note"><b>Fıkıh kapsamı · Ortak temel</b>Bu sürüm mezheplerin ortak çekirdeğini öğretir. <span>Geçerli mezhep farklılıkları yanlış cevap olarak puanlanmaz; bütün yeni içerikler uzman incelemesi bekler.</span></div>`;
+   if(i===10)h+=`<div class="restore-section-divider">KISIM 3 · İBADET</div><div class="section3-scope-note"><b>Fıkıh kapsamı · Ortak temel</b>Bu sürüm mezheplerin ortak çekirdeğini öğretir. <span>${deenL('Mezhep farkları yanlış cevap sayılmaz.','Differences between the schools are not counted as wrong.','Unterschiede zwischen den Rechtsschulen gelten nicht als Fehler.','Les différences entre les écoles ne comptent pas comme des erreurs.','لا تُحتسب الاختلافات بين المذاهب أخطاءً.')} ${deenL('Dinî sorularında bir hocaya danış.','For religious questions, ask a scholar.','Frag bei religiösen Fragen eine kundige Fachperson.','Pour tes questions religieuses, consulte un spécialiste.','لأسئلتك الدينية استشر عالمًا.')}</span></div>`;
    if(i>0&&i!==5&&i!==10)h+=`<div class="restore-section-divider">${i===4||i===9||i===14?'SON ÜNİTE':'SONRAKİ ÜNİTE'}</div>`;
    h+=`<section class="restored-unit world-${world}" id="v5Unit${i+1}" style="--unit-accent:${st.a};--unit-accent2:${st.b};--unit-progress:${Math.round(done/7*100)}%"><div class="hero" id="heroU${i+1}" style="background:${st.bg}"><div class="arch"></div><div class="crescent"></div><div class="hero-copy"><div class="eyebrow">${world}. KISIM · ${i+1}. ÜNİTE${done===7?' · ✓ TAMAMLANDI':''}</div><h1>${esc(name)}</h1><p>${esc(DESC[i])}</p></div><div class="hero-footer"><div class="hero-progress"><i></i></div><div class="hero-count"><b>${done}/7</b> aşama · Ustalık %${m}</div><button class="hero-arrow" aria-label="${esc(name)} mevcut aşamaya git" onclick="scrollToCurrent('${u}')">›</button></div></div>${deen512PathMarkup(u,i)}</section>`;
    if(i===4)h+=`<div class="restore-section-divider">KISIM 1 FİNALİ</div>${deen512SectionFinalMarkup(1)}`;
@@ -615,15 +616,3 @@
 
   document.addEventListener('deen:ui-updated',function(){
     try{ decoratePathCards(); if(session && session.multiLessonStage) ensureQuizStageProgress(); }catch(e){ console.warn(e); }
-  });
-
-  // initial paint sync
-  try{ saveState(); }catch(e){}
-  setTimeout(function(){ try{ decoratePathCards(); }catch(e){} }, 40);
-})();
-</script>
-
-
-<style id="deen-v621-gamefeel-css">
-#deenFxLayer{position:fixed;inset:0;pointer-events:none;z-index:9999;overflow:hidden}
-.deen-fx-burst{position:absolute;left:0;top:0;width:0;height:0}
