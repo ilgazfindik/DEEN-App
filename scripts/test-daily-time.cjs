@@ -1,4 +1,4 @@
-/* Daily time (placement.js): off by default, set behind the parents' sum, a lesson is never cut, prayer times and tasbih stay
+/* Daily time (placement.js): off by default, set behind the parents' lock, a lesson is never cut, prayer times and tasbih stay
    open, ten more minutes, a new day starts at zero. Also: the review number is what the lesson asks, "repeat" while
    memorising answers, and the sheet closes with a tap outside it. */
 const {chromium}=require('playwright'),http=require('node:http'),fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict');
@@ -14,7 +14,7 @@ const server=http.createServer((req,res)=>{let p=path.join(root,decodeURICompone
   const page=await ctx.newPage(),errors=[];page.on('pageerror',e=>errors.push(e.message));await page.goto(url);await page.waitForFunction(()=>window.DEEN_BOOT?.isReady?.()&&window.DEEN_IBADET&&document.getElementById('dayCard')&&document.getElementById('socRow'),null,{timeout:90000});await page.waitForTimeout(2500);return{ctx,page,errors,ev:(f,a)=>page.evaluate(f,a)}};
  const {ctx,page,errors,ev}=await open('tr',{completed:['U01-S01']});const w=t=>page.waitForTimeout(t);
  const spent=(s,extra)=>ev(([s,x])=>{const d=new Date();localStorage.setItem('deen_family_time_v1',JSON.stringify({day:d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate(),s,extra:x||0}))},[s,extra]);
- const gate=async()=>{const s=await ev(()=>document.querySelector('.ib-sum').textContent.match(/(\d+) \+ (\d+)/).slice(1).reduce((a,b)=>+a+ +b,0));for(const k of String(s))await page.locator('[data-key="'+k+'"]').click();await page.waitForSelector('.ib-parents')};
+ const gate=async()=>{await require('./parent-gate.cjs').open(page);await page.waitForSelector('.ib-parents')};
  await spent(99999);await w(2600);assert.equal(await page.locator('#ibStop').count(),0,'off by default');
  await spent(1190);await ev(()=>DEEN_PLACEMENT.parents());await gate();await page.locator('[data-lim="20"]').click();assert.equal(await page.locator('[data-lim="20"]').getAttribute('aria-pressed'),'true');await page.locator('.ib-back').click();
  await ev(()=>startMacroStage('U01-M01'));await w(400);await spent(1300);await w(4500);assert.equal(await page.locator('#ibStop').count(),0,'an open lesson is not cut');

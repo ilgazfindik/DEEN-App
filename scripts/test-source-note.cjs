@@ -1,5 +1,5 @@
 /* The internal review flag REQUIRES_EXPERT_VERIFICATION lives in the question data (policy: questions stay "needs review"),
-   but learners must never see it in the lesson's source note. The honest "expert review pending" note stays. */
+   but learners must never see it in the lesson's source note. The advice to ask a scholar stays. */
 const {chromium}=require('playwright'),http=require('node:http'),fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict');
 const root=path.resolve(__dirname,'..');
 const mime={'.html':'text/html','.js':'text/javascript','.json':'application/json','.webp':'image/webp','.png':'image/png','.css':'text/css','.svg':'image/svg+xml','.woff2':'font/woff2','.txt':'text/plain','.mp3':'audio/mpeg'};
@@ -17,6 +17,6 @@ const server=http.createServer((req,res)=>{let p=path.join(root,decodeURICompone
   return out});
  assert.ok(res.some(r=>r.flagInData),'the data still carries the review flag');
  for(const r of res)assert.equal(r.shown,false,'the flag is never shown to learners: '+r.text);
- assert.ok(res.some(r=>/Uzman incelemesi bekliyor/.test(r.text)),'the honest expert-review note stays');
- await browser.close();server.close();console.log('PASS: review flag hidden from learners, expert-review note kept');
+ assert.ok(res.some(r=>/bir hocaya danış/.test(r.text)),'the advice to ask a scholar stays');
+ await browser.close();server.close();console.log('PASS: review flag hidden from learners, advice to ask a scholar kept');
 })().catch(e=>{console.error(e);process.exit(1)});

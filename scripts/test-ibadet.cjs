@@ -32,9 +32,9 @@ const server=http.createServer((req,res)=>{let p=path.join(root,decodeURICompone
   const c=await ev(()=>state.currency);await page.locator('.dc-cal .now').click();await page.waitForTimeout(300);assert.ok(await ev(()=>state.currency)>c);assert.equal(await page.locator('.dc-cal .now').count(),0);assert.equal((await page.locator('.gem-pill strong').innerText()).trim(),String(await ev(()=>state.currency)));
   await page.locator('.gem-pill').click();await page.waitForTimeout(700);assert.equal(await page.locator('.mk-chests').isVisible(),true,'the balance opens the Market');
   // Parents
-  await ev(()=>navigate('profileScreen'));await page.waitForTimeout(900);await page.locator('[data-family]').click();const s=await ev(()=>document.querySelector('.ib-sum').textContent.match(/(\d+) \+ (\d+)/).slice(1).reduce((a,b)=>+a+ +b,0));
-  const bad=String(s===20?21:20);for(const k of bad)await page.locator('[data-key="'+k+'"]').click();await page.waitForTimeout(500);assert.equal(await page.locator('.ib-parents').count(),0,'a wrong answer does not open it');
-  const s2=await ev(()=>document.querySelector('.ib-sum').textContent.match(/(\d+) \+ (\d+)/).slice(1).reduce((a,b)=>+a+ +b,0));for(const k of String(s2))await page.locator('[data-key="'+k+'"]').click();await page.waitForSelector('.ib-parents');assert.equal(await page.locator('.ib-days .on').count(),1);
+  await ev(()=>navigate('profileScreen'));await page.waitForTimeout(900);await page.locator('[data-family]').click();
+  await require('./parent-gate.cjs').wrong(page);await page.waitForTimeout(500);assert.equal(await page.locator('.ib-parents').count(),0,'a wrong answer does not open it');
+  await require('./parent-gate.cjs').open(page);await page.waitForSelector('.ib-parents');assert.equal(await page.locator('.ib-days .on').count(),1);
   await page.locator('[data-sw="league"]').click();await page.keyboard.press('Escape');await page.waitForTimeout(200);assert.equal(await page.locator('.soc-tile.lg').count(),0,'League off: no card');await ev(()=>DEEN_SOCIAL.openLeague());await page.waitForTimeout(300);assert.equal(await page.locator('.soc-ov').count(),0,'League off: does not open');
   assert.deepEqual(errors,[]);await ctx.close()}
  // Placement: two sections right, a miss in the third
