@@ -65,7 +65,7 @@ Uygulamada hazır (`ITSAppUsesNonExemptEncryption = false`); soru çıkmaz, çı
 - [ ] Meal kullanım hakkı netleşti (Diyanet izni ya da 1938 aslı)
 - [ ] Mağaza derlemesi: iOS iş akışında `upload` ve **`store`** seçili (geliştirici araçları tamamen kapalı olur)
 - [x] **"Apple ile giriş" açıldı** (1 Ocak 2027; iPhone'da denendi, hesap ve yedek oluştu). Kılavuz 4.8 için gerekliydi. Nota "use Sign in with Apple" eklenebilir
-- [ ] Apple anahtarı Supabase'e eklendi (`supabase/functions/revoke-apple`), destek e-postası `legal.js` içinde (ilnuramobile@gmail.com)
+- [x] Apple anahtarı Supabase'e eklendi, 2 Ocak 2027'de iPhone'da hesap silinerek denendi (`supabase/functions/revoke-apple`), destek e-postası `legal.js` içinde (ilnuramobile@gmail.com)
 - [ ] Build seçildi, 5 dilin metin ve görselleri yüklendi
 - [ ] 5-10 kişi bir hafta denedi
 

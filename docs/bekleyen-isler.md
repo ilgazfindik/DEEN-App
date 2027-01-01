@@ -12,7 +12,7 @@ Son güncelleme: 22 Aralık 2026
 
 - [x] **Destek e-postası:** ilnuramobile@gmail.com, `assets/design/legal.js` içinde; destek sayfası `legal/support.html` (1 Ocak 2027, sitede ve Build 188 ile yayında).
 - **Apple giriş gizli kodu yenilenmeli (en geç Haziran 2027 ortası):** Supabase › Authentication › Providers › Apple › Secret Key. 1 Ocak 2027'de üretildi, en fazla 6 ay geçerli; dolunca Apple ile giriş durur. Services ID `com.ilgazfindik.ilnura.web`, araç: supabase.com/docs/guides/auth/social-sign-in/auth-apple.
-- **Apple bağlantı kapatma anahtarı:** Supabase › Edge Functions › Secrets: `APPLE_TEAM_ID`, `APPLE_KEY_ID`, `APPLE_SERVICE_ID`, `APPLE_PRIVATE_KEY`. Girilene kadar hesap yine silinir, kullanıcıya elle nasıl kaldıracağı yazılır.
+- [x] **Apple bağlantı kapatma anahtarı** girildi ve denendi (`revoke-apple` sürüm 6); hata olursa nedeni Supabase › Edge Functions › Logs içinde yazar. `.p8` anahtarı iptal edilirse yenisi hem buraya hem Apple giriş ayarına girilmeli.
 - **Supabase e-posta gönderimi:** varsayılan servis yalnız proje ekibindeki adreslere gönderir, yani bağlanmadan yabancılar e-postayla kayıt olamaz; yayından önce özel SMTP bağlanmalı.
 
 ## İnceleme düzeltmeleri (22 Aralık 2026)
