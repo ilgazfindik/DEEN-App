@@ -69,7 +69,7 @@ function restoreLocale(){return window.DEEN_APP_LOCALE?.hydrate?.()||'tr'}
 function languageUI(id){
  const ready=mealReady(id);
  return '<div class="deen-qj2-language"><label for="deen-qj2-lang">'+esc(T('lang'))+'</label><select id="deen-qj2-lang" onchange="DEEN_QURAN_JOURNEY_V2.setQuizLanguage(this.value)"><option value="tr"'+(locale()==='tr'?' selected':'')+'>Türkçe</option><option value="en"'+(locale()==='en'?' selected':'')+'>English</option><option value="ar"'+(locale()==='ar'?' selected':'')+'>العربية</option><option value="de"'+(locale()==='de'?' selected':'')+'>Deutsch</option><option value="es"'+(locale()==='es'?' selected':'')+'>Español</option><option value="fr"'+(locale()==='fr'?' selected':'')+'>Français</option></select></div>'+
- (!ready&&locale()==='tr'?'':!ready?'<div class="deen-qj2-locale-warning" role="status">'+esc(T('warning'))+'</div>':locale()==='en'?'<div class="deen-qj2-translation-source"><b>English meaning:</b> Marmaduke Pickthall (1930) · Public domain. Historical English; religious expert review pending. <a href="https://www.gutenberg.org/ebooks/16955" target="_blank" rel="noopener noreferrer">Source ↗</a></div>':'');
+ (!ready&&locale()==='tr'?'':!ready?'<div class="deen-qj2-locale-warning" role="status">'+esc(T('warning'))+'</div>':locale()==='en'?'<div class="deen-qj2-translation-source"><b>English meaning:</b> Marmaduke Pickthall (1930) · Public domain. Historical English. <a href="https://www.gutenberg.org/ebooks/16955" target="_blank" rel="noopener noreferrer">Source ↗</a></div>':'');
 }
 
 const qs=()=>DEEN_QURAN.ensureState();

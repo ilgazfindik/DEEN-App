@@ -71,7 +71,9 @@
  };
  const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
  const el=(tag,cls,text)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e};
- const arText=(e,text)=>{e.textContent=text;e.lang='ar';e.dir='rtl';return e};
+ // Quran words carry marks that only the Quran font has.
+ const QMARK=/[\u06D6-\u06ED\u08D3-\u08FF]/;
+ const arText=(e,text)=>{e.textContent=text;e.lang='ar';e.dir='rtl';e.classList.toggle('is-quran',QMARK.test(text||''));return e};
 
  /* Lesson plan: card → question for each letter, then a dots rule, a match, and the writing rules. */
  function buildSteps(letters,known,L,audioOk){
@@ -286,7 +288,7 @@
   function renderFill(s,box){
    const it=ITEMS[s.id],w=it.parts||String(it.glyph).split(/\s+/),shown=el('div','dac-fillshow');shown.lang='ar';shown.dir='rtl';
    w.forEach((x,i)=>{if(i===s.hide)shown.append(el('span','dac-blank'));else shown.append(x+' ')});box.append(shown);
-   const g=el('div','dac-opts is-long');box.append(g);
+   const g=el('div','dac-opts is-long'+(it.num?' is-quran':''));shown.classList.toggle('is-quran',!!it.num||QMARK.test(shown.textContent));box.append(g);
    for(const word of s.opts){const b=el('button','dac-opt');b.type='button';b.dataset.id=word;arText(b,word);
     b.addEventListener('click',()=>{if(run.phase!=='ask')return;g.querySelectorAll('.dac-opt').forEach(x=>x.classList.toggle('is-sel',x===b));run.sel=word;cta.disabled=false;sound('select')});g.append(b)}
   }

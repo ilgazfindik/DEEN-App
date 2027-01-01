@@ -17,7 +17,10 @@ for(const doc of ['privacy','terms']){
 }
 for(const lang of ['tr','en','de','fr','ar']){const u=L.ui[lang];for(const k of ['row','privacy','terms','updated','close','contact','email','feedback','consent','lang','home'])assert(u[k]&&u[k].trim(),'ui '+k+' '+lang);assert(L.updated[lang],'date '+lang)}
 assert(L.contact.email||/^https:\/\//.test(L.contact.web),'a way to reach the publisher is shown');
-for(const f of ['legal/privacy.html','legal/terms.html'])assert(existsSync(f),f+' exists');
+// The support page: the same questions in every language, with the address.
+for(const lang of ['tr','en','de','fr','ar']){const x=L.support[lang];assert(x.title&&x.intro&&x.hint,'support '+lang);assert.equal(x.items.length,L.support.tr.items.length,'support questions '+lang);assert(x.items.every(([q,a])=>q.trim()&&a.trim()),'support text '+lang)}
+assert.match(L.contact.email,/^[^@\s]+@[^@\s]+\.[a-z]+$/,'support address');
+for(const f of ['legal/privacy.html','legal/terms.html','legal/support.html'])assert(existsSync(f),f+' exists');
 // What the policy claims must stay true: no analytics/ad SDK in the shipped code.
 const shipped=readFileSync('index.html','utf8');
 for(const bad of ['googletagmanager','google-analytics','gtag(','adsbygoogle','facebook.net','hotjar','segment.com','sentry.io'])assert(!shipped.includes(bad),'the policy says there is no tracking, but index.html mentions '+bad);

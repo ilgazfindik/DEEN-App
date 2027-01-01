@@ -10,7 +10,7 @@ Son güncelleme: 22 Aralık 2026
 - ~~Rehber ve şehir konuşmalarının seslendirilmesi~~ yapıldı (28 Aralık, 9929speech). 5 dilde 745 replik, `assets/voice/<dil>/`, ücretli ElevenLabs Starter planı, Türkçe kadroyu sahip seçti. Replik listesi `scripts/voice-lines.cjs`, denetim `scripts/test-voices.cjs`. Bir metin değişirse o replik sessiz kalır, yeniden kaydedilmeli.
   - **Ramazan'ın 30 günlük konuşmaları henüz sessiz** (`city-more.js`, 5 dil, 8.503 karakter, yaklaşık 4.250 kredi). Sahip bilerek erteledi; kredi 28 Ocak 2027'de yenilenince, 8 Şubat'taki Ramazan'dan önce seslendirilecek.
 
-- **Destek e-postası:** açılınca `assets/design/legal.js` içindeki `email` alanına yazılacak.
+- [x] **Destek e-postası:** ilnuramobile@gmail.com, `assets/design/legal.js` içinde; destek sayfası `legal/support.html` (9939destek, yayında değil).
 - **Apple bağlantı kapatma anahtarı:** Supabase › Edge Functions › Secrets: `APPLE_TEAM_ID`, `APPLE_KEY_ID`, `APPLE_SERVICE_ID`, `APPLE_PRIVATE_KEY`. Girilene kadar hesap yine silinir, kullanıcıya elle nasıl kaldıracağı yazılır.
 - **Supabase e-posta gönderimi:** varsayılan servis saatte çok az e-posta gönderir; yayından önce özel SMTP bağlanmalı.
 
@@ -106,11 +106,11 @@ Açık kalanlar:
 
 ## Sırada (BUILD 9780secim dalda hazır, yayın onayı bekliyor)
 - Kopyalama menüsü kapalı, ebeveyn alanında günlük süre (20/30/45 dk), düğme taraması (`scripts/test-button-sweep.cjs`), Tekrar sayısı, ezberde "Tekrar et" cevabı, pencere dışına dokununca kapanma, halkadan ayrılırken onay, Fransızca aşama satırı.
-- Mağaza görselleri yenilendi (`docs/magaza/<dil>/1-8.jpg`).
+- Mağaza görselleri 31 Aralık 2026'da yenilendi (`docs/magaza/<dil>/1-10.jpg` ve `ipad/`, 9939destek görünümü).
 - Diyanet ve muhasebeci yazıları `docs/yazilar.md`; sahibi doldurup gönderecek.
 - Türkçe meal yalnız Fâtiha, İhlâs, Kevser, Felak ve Nâs'ta (Elmalılı 1935-1938 aslı, kamu malı). Diğer 23 surenin sadeleştirilmiş meali dosyalardan çıkarıldı (`withheld`, `scripts/build-surah-pack.mjs` KEEP_TR). İzin gelince ya da asıl metin eklenince geri açılır. Test: `scripts/test-withheld-meal.cjs`.
 - Bakılacak: Arapça arayüzdeki et-Tefsîru'l-Müyesser metninin (Kral Fahd Kompleksi) kullanım şartı.
-- Bekleyen: destek e-postası, `visual-regression` referanslarının yenilenmesi.
+- Bekleyen: `visual-regression` referanslarının yenilenmesi.
 
 ## Üç ajanın oyun testi (24 Aralık 2026, BUILD 9782oyuncu)
 - Düzeltildi: çocuk (8-12) profilinde cinsel konular sorulmuyor (`deenSensitive`), Günün Soruları'nda hiç yok; tur seviye sorusunu bekliyor; seviye testi doğru üniteyi açıyor; tekrar listesi günde en çok 15; tarih ileri geri alınca hediye tekrar alınmıyor; Ramazan/Bayram tesbihleri mevsiminde açılıyor; dersten önce ezber isteyen yeni bilgi kartla söyleniyor; eşleştirmede çift numarası; yarının altında konfeti, Pırıltı ve görev yok; sayılar yazıyla da kabul; ebeveyn süresi bitince bildirim yok; sure/Arapça dersleri ilk bitirişte göreve sayılıyor; XP yazısı. Test: `scripts/test-play-findings.cjs`.
@@ -169,5 +169,5 @@ Açık kalanlar:
 - Aynı sürümde: Kur'an yarışması meal gizliyken sorusuz kalıyordu (kolay seviyede soruların beşte biri), düzeltildi; Build 186 ile yayında.
 - 30 Aralık 2026 (Build 186 ile yayında): Zayıf Ayet yarışması sonradan eklenen 12 sureyi de kapsıyor (28 sure; ustalık listesi de). Bu surelerin ayet ayet kaydı olmadığı için onlara dinleme sorusu gelmez; cevaplar sure yolunun kendi ilerlemesine yazılır. Test: `scripts/test-weak-ayahs.cjs [dil]`.
 - Aynı ekranda düzeltildi (9937arena, Build 186 ile yayında): başlık cevabı artık önceden söylemiyor (sure, ayet no ve dinleme soruları); yazılar beş dilde kaynağında (`WORDS`, `0354-…-arena-js.js`); durak işaretleri kutucuk çıkıyordu, Amiri Quran yazı tipi bağlandı. Yeni en/de/fr/ar metinleri anadil denetiminden geçmedi.
-- 30 Aralık 2026 (9938ders, yayında değil), yeni oyuncu denemesinden: %50 altında kalan ders artık hiçbir yerde bitmiş sayılmıyor (rozet, profil, görev, hedef; `deenLessonPassed`), ekranda nedeni yazıyor. Geçme kuralı aynı kaldı (karar: ilk denemede %50). Ana sayfada hedef "0/2 ders", görevler "Günlük görevler". Doğru/yanlış tek dokunuş. Profildeki ustalık yoldakiyle aynı hesap (başlanan ünitelerin ortalaması).
-- Aynı sürümde: en/de/fr'de tekrar turundaki doğrular da puana giriyordu (%40 yerine %63, ders geçiyordu); düzeltildi, canlıda (Build 186) hâlâ var. Test: `scripts/test-lesson-end.cjs [dil]`.
+- 30 Aralık 2026 (9938ders, Build 187 ile yayında), yeni oyuncu denemesinden: %50 altında kalan ders artık hiçbir yerde bitmiş sayılmıyor (rozet, profil, görev, hedef; `deenLessonPassed`), ekranda nedeni yazıyor. Geçme kuralı aynı kaldı (karar: ilk denemede %50). Ana sayfada hedef "0/2 ders", görevler "Günlük görevler". Doğru/yanlış tek dokunuş. Profildeki ustalık yoldakiyle aynı hesap (başlanan ünitelerin ortalaması).
+- Aynı sürümde: en/de/fr'de tekrar turundaki doğrular da puana giriyordu (%40 yerine %63, ders geçiyordu); düzeltildi, Build 187 ile yayında. Test: `scripts/test-lesson-end.cjs [dil]`.

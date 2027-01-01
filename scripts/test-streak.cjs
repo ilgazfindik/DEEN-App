@@ -4,7 +4,7 @@ const root=path.resolve(__dirname,'..');const types={'.js':'text/javascript','.m
 const srv=http.createServer((q,r)=>{let p=decodeURIComponent(q.url.split('?')[0]);if(p.endsWith('/'))p+='index.html';const f=path.join(root,p);fs.readFile(f,(e,b)=>{if(e){r.writeHead(404);r.end();return}r.writeHead(200,{'content-type':types[path.extname(f)]||'application/octet-stream'});r.end(b)})});
 const pad=n=>String(n).padStart(2,'0'),key=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate()),ago=n=>{const d=new Date();d.setDate(d.getDate()-n);return key(d)};
 async function run(base,browser,seed,label){
- const ctx=await browser.newContext({serviceWorkers:'block'}),pg=await ctx.newPage(),errs=[];pg.on('pageerror',e=>errs.push(e.message));
+ const ctx=await browser.newContext({viewport:{width:393,height:852},serviceWorkers:'block'}),pg=await ctx.newPage(),errs=[];pg.on('pageerror',e=>errs.push(e.message));
  await pg.addInitScript(s=>{if(sessionStorage.getItem('seeded'))return;sessionStorage.setItem('seeded','1');localStorage.setItem('deen_app_language_v1','en');localStorage.setItem('deen_v4_1_state',JSON.stringify(s.state));if(s.guard)localStorage.setItem('deen_streak_guard',JSON.stringify(s.guard));if(s.trial)localStorage.setItem('deen_premium_trial_v1',JSON.stringify({used:true,startedAt:Date.now()}))},seed);
  await pg.goto(base,{waitUntil:'load'});
  return {ctx,pg,errs};
@@ -16,6 +16,8 @@ async function run(base,browser,seed,label){
  await a.pg.waitForSelector('#dsStreakGuard',{timeout:60000});
  const cardTxt=await a.pg.textContent('#dsStreakGuard');assert(/4-day streak/.test(cardTxt),'card names the streak: '+cardTxt);
  assert(await a.pg.evaluate(()=>document.getElementById('dsStreakGuard').nextElementSibling?.id==='v5Return'&&document.getElementById('dsStreakGuard').previousElementSibling?.id==='v5Stats'),'card sits between the stats header and the next-step card');
+ const small=await run(base,browser,{state:st(4,ago(1))},'small');await small.pg.setViewportSize({width:375,height:667});await small.pg.reload();await small.pg.waitForSelector('#dsStreakGuard',{timeout:60000});
+ assert.strictEqual(await small.pg.evaluate(()=>document.getElementById('dsStreakGuard').previousElementSibling?.id),'v5Return','on a short screen the lesson card comes first');await small.ctx.close();
  await a.pg.click('#dsStreakGuard [data-dsg="buy"]');await a.pg.waitForTimeout(400);
  const fz=await a.pg.evaluate(()=>[state.streakMeta.streakFreeze,state.currency]);assert.deepStrictEqual(fz,[1,40],'one freeze bought for 20');
  await a.ctx.close();

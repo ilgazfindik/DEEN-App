@@ -176,7 +176,7 @@ html body #lesson #v9914MiniProgress.ds-shine>i::after{content:"";position:absol
 html body #lesson[data-ds-combo-hot] #v9914MiniProgress>i{background:linear-gradient(180deg,#ffd98a,#f0a63a)!important}
 
 /* ---------- Combo: one flame pill and one toast; the duplicate "+SERİ" pop is dropped ---------- */
-html body #lesson #gfCombo{padding:6px 10px!important;border-radius:99px!important;font:900 13px/1 var(--ds-font)!important;letter-spacing:.04em!important;color:#ffd27a!important;
+html body #lesson #gfCombo{padding:2px 8px!important;border-radius:99px!important;font:900 11px/1 var(--ds-font)!important;letter-spacing:.04em!important;color:#ffd27a!important;
  background:rgba(70,40,8,.7)!important;border:1.5px solid rgba(255,190,90,.6)!important;box-shadow:0 0 14px rgba(255,180,70,.25)!important}
 html body #lesson #gfCombo.gf-combo-pop{animation:dsBump var(--ds-m-base) var(--ds-spring)!important}
 html body #lesson .v859-pop{display:none!important}
@@ -292,10 +292,10 @@ html body #lesson #quizView .question-frame.ds-q-in .deen-character-question-tex
 
 /* Combo pill: a flame that grows hotter at 3, 5 and 10 in a row; it shakes and drops when the streak breaks */
 html body #lesson #gfCombo{display:inline-flex!important;align-items:center!important;gap:5px!important}
-html body #lesson #gfCombo::before{content:""!important;flex:none;width:16px;height:16px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2c1 4 5 5.5 5 11a5 5 0 0 1-10 0c0-2.5 1.2-4 2.5-5 .2 2 1.2 3 2.3 3C11 8 11 5 12 2Z' fill='%23ffb347'/%3E%3Cpath d='M12 12c.6 2 2.5 2.6 2.5 4.6a2.5 2.5 0 0 1-5 0c0-1.4.8-2.2 1.5-2.8.2.9.6 1.3 1 1.3-.3-1-.3-2 0-3.1Z' fill='%23ffe38a'/%3E%3C/svg%3E") center/contain no-repeat}
+html body #lesson #gfCombo::before{content:""!important;flex:none;width:14px;height:14px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2c1 4 5 5.5 5 11a5 5 0 0 1-10 0c0-2.5 1.2-4 2.5-5 .2 2 1.2 3 2.3 3C11 8 11 5 12 2Z' fill='%23ffb347'/%3E%3Cpath d='M12 12c.6 2 2.5 2.6 2.5 4.6a2.5 2.5 0 0 1-5 0c0-1.4.8-2.2 1.5-2.8.2.9.6 1.3 1 1.3-.3-1-.3-2 0-3.1Z' fill='%23ffe38a'/%3E%3C/svg%3E") center/contain no-repeat}
 html body #lesson[data-ds-combo-tier="2"] #gfCombo{color:#ffe0a6!important;background:linear-gradient(180deg,rgba(150,60,10,.85),rgba(90,30,6,.85))!important;border-color:rgba(255,150,60,.85)!important;box-shadow:0 0 18px rgba(255,140,40,.45)!important}
 html body #lesson[data-ds-combo-tier="3"] #gfCombo{color:#fff1c9!important;background:linear-gradient(180deg,#ff8a3d,#d9480f)!important;border-color:#ffd27a!important;box-shadow:0 0 0 2px rgba(255,210,122,.35),0 0 26px rgba(255,120,40,.6)!important}
-html body #lesson[data-ds-combo-tier="2"] #gfCombo::before,html body #lesson[data-ds-combo-tier="3"] #gfCombo::before{width:19px;height:19px;filter:drop-shadow(0 0 4px rgba(255,170,60,.8))}
+html body #lesson[data-ds-combo-tier="2"] #gfCombo::before,html body #lesson[data-ds-combo-tier="3"] #gfCombo::before{width:16px;height:16px;filter:drop-shadow(0 0 4px rgba(255,170,60,.8))}
 html body #lesson #gfCombo.gf-combo-out{animation:dsComboBreak calc(420ms*var(--ds-m-s)) var(--ds-out) both!important;opacity:1}
 
 /* ---------- M4 — path and home ----------
@@ -1143,3 +1143,8 @@ html body dialog.ds-full.v670-reward:not(#a) .v670-continue{min-height:58px;marg
 html body dialog.ds-full.v670-reward:not(#a):not(#b) .v670-card.opened{gap:0!important;padding-top:max(16px,env(safe-area-inset-top),calc(50dvh - 370px))!important}
 html body dialog.ds-full.v670-reward:not(#a):not(#b) .v670-card.opened .v670-chest-stage{transition:none;height:min(300px,36dvh)!important}
 @media(max-height:700px){html body dialog.ds-full.v670-reward:not(#a):not(#b) .v670-card.opened .v670-chest.ds-art{zoom:.78}}
+
+/* Fill in the blank: the answer sheet is as wide as the frame on every phone (it was capped at 360-380px and stuck to the
+   left), and on wide screens the sentence stays above the sheet instead of sliding under it. */
+html body #lesson #quizView .question-frame.deen-premium-fill.v1040-fill-interactive.v1043-fill-graded:not(#a) :is(.feedback,#continueBtn){max-width:none!important}
+@media(min-width:500px){html body #lesson #quizView .question-frame.deen-premium-fill.v9945-feedback-mode:not(#a) .deen-character-question-row{margin-top:clamp(24px,10vh,150px)!important}}

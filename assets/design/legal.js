@@ -5,9 +5,9 @@
  'use strict';
  if(window.DEEN_LEGAL)return;
  const PUBLISHER='ILGAZ FINDIK';
- // Add the contact e-mail here when there is one; until then the public feedback page of the project is shown.
- const CONTACT={email:'',web:'https://github.com/ilgazfindik/DEEN-App/issues'};
- const UPDATED={tr:'22 Aralık 2026',en:'22 December 2026',de:'22. Dezember 2026',fr:'22 décembre 2026',ar:'22 ديسمبر 2026'};
+ // The support address; without one the public feedback page of the project is shown.
+ const CONTACT={email:'ilnuramobile@gmail.com',web:'https://github.com/ilgazfindik/DEEN-App/issues'};
+ const UPDATED={tr:'30 Aralık 2026',en:'30 December 2026',de:'30. Dezember 2026',fr:'30 décembre 2026',ar:'30 ديسمبر 2026'};
  const UI={
   tr:{row:'Gizlilik ve şartlar',privacy:'Gizlilik Politikası',terms:'Kullanım Şartları',updated:'Son güncelleme',close:'Kapat',contact:'İletişim',email:'E-posta',feedback:'Geri bildirim ve talepler',consent:'Devam ederek Kullanım Şartları ve Gizlilik Politikası’nı kabul etmiş olursun.',lang:'Dil',home:'Uygulamaya dön'},
   en:{row:'Privacy and terms',privacy:'Privacy Policy',terms:'Terms of Use',updated:'Last updated',close:'Close',contact:'Contact',email:'Email',feedback:'Feedback and requests',consent:'By continuing you accept the Terms of Use and the Privacy Policy.',lang:'Language',home:'Back to the app'},
@@ -29,7 +29,7 @@
    ['İşleme amacı ve hukuki dayanak',['Verileri uygulamayı sunmak ve güvenliğini sağlamak için işleriz. Dayanaklarımız hizmetin sunulması (sözleşme), meşru menfaat ve gerektiğinde açık rızandır (6698 sayılı KVKK ve AB Genel Veri Koruma Tüzüğü kapsamında).']],
    ['Saklama ve silme',['Cihazındaki veriler, sen tarayıcı verilerini silene veya uygulamayı kaldırana kadar kalır; silmek için tarayıcı ayarlarından site verilerini temizleyebilirsin. Hesap verileri, hesabını silene kadar saklanır; hesabını Profil > Hesap ve yedek bölümünden istediğin zaman kalıcı olarak silebilirsin.']],
    ['Hakların',['Verilerin hakkında bilgi isteme, düzeltme, silme, işlenmesine itiraz etme, taşıma ve şikâyet hakkına sahipsin (KVKK madde 11; GDPR madde 15–22). Şikâyet için Kişisel Verileri Koruma Kurumu’na veya bulunduğun ülkenin veri koruma otoritesine başvurabilirsin. Taleplerini aşağıdaki iletişim bilgisinden iletebilirsin.']],
-   ['Çocuklar',['“Çocuk (8–12)” seçildiğinde hesap açılamaz, lig ve halka kapalıdır; ad ve ilerleme yalnızca cihazda kalır, sunucularımıza gönderilmez. Bu profilden çıkmak için bir yetişkinin soruyu yanıtlaması gerekir. 13 yaşından küçüklerden bilerek kişisel veri toplamayız. 18 yaşından küçük kullanıcıların uygulamayı ebeveyn veya vasi rehberliğinde kullanması önerilir.']],
+   ['Çocuklar',['“Çocuk (8–12)” seçildiğinde hesap açılamaz, lig ve halka kapalıdır; ad ve ilerleme yalnızca cihazda kalır, sunucularımıza gönderilmez. Bu profilden çıkmak için ebeveyn PIN’i ya da bir yetişkinin cevabı gerekir. 13 yaşından küçüklerden bilerek kişisel veri toplamayız. 18 yaşından küçük kullanıcıların uygulamayı ebeveyn veya vasi rehberliğinde kullanması önerilir.']],
    ['Güvenlik',['Uygulama HTTPS üzerinden sunulur. Hiçbir sistem tamamen güvenli değildir; yine de verilerini korumak için makul önlemler alırız.']],
    ['Değişiklikler',['Bu politikayı güncelleyebiliriz. Önemli değişiklikleri uygulamada duyururuz; güncel metin her zaman burada yayımlanır.']]
   ],
@@ -56,7 +56,7 @@
    ['Purpose and legal basis',['We process data to provide the app and keep it secure. Our bases are providing the service (contract), legitimate interest and, where required, your explicit consent (under Turkish Law No. 6698 (KVKK) and the EU General Data Protection Regulation).']],
    ['Retention and deletion',['Data on your device stays until you clear your browser data or remove the app; you can delete it by clearing site data in your browser settings. Account data is kept until you delete your account; you can permanently delete it at any time under Profile > Account & backup.']],
    ['Your rights',['You have the right to ask for information about your data, to have it corrected or deleted, to object to its processing, to portability and to lodge a complaint (KVKK Article 11; GDPR Articles 15–22). You can complain to the Turkish Personal Data Protection Authority or to the data protection authority of your country. You can send your requests through the contact details below.']],
-   ['Children',['When “Child (8–12)” is chosen, no account can be opened and the league and circles are closed; the name and progress stay on the device and are not sent to our servers. Leaving this profile requires a grown-up to answer a question. We do not knowingly collect personal data from children under 13. Users under 18 are advised to use the app with the guidance of a parent or guardian.']],
+   ['Children',['When “Child (8–12)” is chosen, no account can be opened and the league and circles are closed; the name and progress stay on the device and are not sent to our servers. Leaving this profile requires the parent PIN or an answer from a grown-up. We do not knowingly collect personal data from children under 13. Users under 18 are advised to use the app with the guidance of a parent or guardian.']],
    ['Security',['The app is served over HTTPS. No system is completely secure; we take reasonable measures to protect your data.']],
    ['Changes',['We may update this policy. Important changes are announced in the app; the current text is always published here.']]
   ],
@@ -83,7 +83,7 @@
    ['Zweck und Rechtsgrundlage',['Wir verarbeiten Daten, um die App bereitzustellen und sicher zu halten. Grundlagen sind die Bereitstellung des Dienstes (Vertrag), berechtigtes Interesse und, wo nötig, deine ausdrückliche Einwilligung (nach dem türkischen Gesetz Nr. 6698 (KVKK) und der EU-Datenschutz-Grundverordnung).']],
    ['Speicherung und Löschung',['Daten auf deinem Gerät bleiben, bis du deine Browserdaten löschst oder die App entfernst; zum Löschen kannst du in den Browsereinstellungen die Websitedaten löschen. Kontodaten werden gespeichert, bis du dein Konto löschst; das kannst du jederzeit endgültig unter Profil > Konto & Sicherung tun.']],
    ['Deine Rechte',['Du hast das Recht auf Auskunft über deine Daten, auf Berichtigung und Löschung, auf Widerspruch gegen die Verarbeitung, auf Datenübertragbarkeit und auf Beschwerde (KVKK Art. 11; DSGVO Art. 15–22). Du kannst dich bei der türkischen Datenschutzbehörde oder der Datenschutzbehörde deines Landes beschweren. Deine Anfragen kannst du über die Kontaktangaben unten senden.']],
-   ['Kinder',['Wird „Kind (8–12)“ gewählt, kann kein Konto eröffnet werden, und Liga und Kreise sind geschlossen; Name und Fortschritt bleiben auf dem Gerät und werden nicht an unsere Server gesendet. Um dieses Profil zu verlassen, muss ein Erwachsener eine Frage beantworten. Von Kindern unter 13 Jahren erheben wir nicht wissentlich personenbezogene Daten. Nutzern unter 18 Jahren wird empfohlen, die App mit Anleitung eines Elternteils oder Vormunds zu nutzen.']],
+   ['Kinder',['Wird „Kind (8–12)“ gewählt, kann kein Konto eröffnet werden, und Liga und Kreise sind geschlossen; Name und Fortschritt bleiben auf dem Gerät und werden nicht an unsere Server gesendet. Um dieses Profil zu verlassen, ist die Eltern-PIN oder die Antwort eines Erwachsenen nötig. Von Kindern unter 13 Jahren erheben wir nicht wissentlich personenbezogene Daten. Nutzern unter 18 Jahren wird empfohlen, die App mit Anleitung eines Elternteils oder Vormunds zu nutzen.']],
    ['Sicherheit',['Die App wird über HTTPS ausgeliefert. Kein System ist völlig sicher; wir treffen angemessene Maßnahmen zum Schutz deiner Daten.']],
    ['Änderungen',['Wir können diese Erklärung aktualisieren. Wichtige Änderungen werden in der App bekannt gegeben; der aktuelle Text wird stets hier veröffentlicht.']]
   ],
@@ -110,7 +110,7 @@
    ['Finalité et base juridique',['Nous traitons des données pour fournir l’application et en assurer la sécurité. Nos bases sont la fourniture du service (contrat), l’intérêt légitime et, lorsque c’est requis, ton consentement explicite (au titre de la loi turque n° 6698 (KVKK) et du Règlement général sur la protection des données de l’UE).']],
    ['Conservation et suppression',['Les données sur ton appareil restent jusqu’à ce que tu effaces les données de ton navigateur ou désinstalles l’application ; pour les supprimer, efface les données du site dans les réglages de ton navigateur. Les données de compte sont conservées jusqu’à ce que tu supprimes ton compte ; tu peux le faire définitivement à tout moment dans Profil > Compte et sauvegarde.']],
    ['Tes droits',['Tu as le droit de demander des informations sur tes données, de les faire rectifier ou supprimer, de t’opposer à leur traitement, à la portabilité et d’introduire une réclamation (KVKK art. 11 ; RGPD art. 15 à 22). Tu peux saisir l’autorité turque de protection des données personnelles ou l’autorité de protection des données de ton pays. Tu peux envoyer tes demandes via les coordonnées ci-dessous.']],
-   ['Enfants',['Lorsque « Enfant (8–12) » est choisi, aucun compte ne peut être créé, et la ligue et les cercles sont fermés ; le nom et les progrès restent sur l’appareil et ne sont pas envoyés à nos serveurs. Pour quitter ce profil, un adulte doit répondre à une question. Nous ne collectons pas sciemment de données personnelles auprès d’enfants de moins de 13 ans. Il est conseillé aux utilisateurs de moins de 18 ans d’utiliser l’application avec l’accompagnement d’un parent ou tuteur.']],
+   ['Enfants',['Lorsque « Enfant (8–12) » est choisi, aucun compte ne peut être créé, et la ligue et les cercles sont fermés ; le nom et les progrès restent sur l’appareil et ne sont pas envoyés à nos serveurs. Pour quitter ce profil, il faut le code parental ou la réponse d’un adulte. Nous ne collectons pas sciemment de données personnelles auprès d’enfants de moins de 13 ans. Il est conseillé aux utilisateurs de moins de 18 ans d’utiliser l’application avec l’accompagnement d’un parent ou tuteur.']],
    ['Sécurité',['L’application est diffusée en HTTPS. Aucun système n’est totalement sûr ; nous prenons des mesures raisonnables pour protéger tes données.']],
    ['Modifications',['Nous pouvons mettre à jour cette politique. Les changements importants sont annoncés dans l’application ; le texte en vigueur est toujours publié ici.']]
   ],
@@ -137,7 +137,7 @@
    ['الغرض والأساس القانوني',['نعالج البيانات لتقديم التطبيق وحفظ أمنه. وأسسنا هي تقديم الخدمة (العقد) والمصلحة المشروعة، وعند اللزوم موافقتك الصريحة (بموجب القانون التركي رقم 6698 (KVKK) واللائحة العامة لحماية البيانات في الاتحاد الأوروبي).']],
    ['الاحتفاظ والحذف',['تبقى البيانات على جهازك حتى تمسح بيانات المتصفح أو تزيل التطبيق؛ ولحذفها امسح بيانات الموقع من إعدادات المتصفح. وتُحفظ بيانات الحساب حتى تحذف حسابك، ويمكنك حذفه نهائيًا في أي وقت من الملف الشخصي > الحساب والنسخ الاحتياطي.']],
    ['حقوقك',['لك الحق في طلب معلومات عن بياناتك وتصحيحها وحذفها والاعتراض على معالجتها ونقلها وتقديم شكوى (المادة 11 من KVKK؛ المواد 15–22 من GDPR). ويمكنك التقدم بشكوى إلى هيئة حماية البيانات الشخصية التركية أو إلى هيئة حماية البيانات في بلدك. ويمكنك إرسال طلباتك عبر بيانات التواصل أدناه.']],
-   ['الأطفال',['عند اختيار «طفل (8–12)» لا يمكن فتح حساب، ويُغلق الدوري والحلقات؛ ويبقى الاسم والتقدّم على الجهاز ولا يُرسلان إلى خوادمنا. وللخروج من هذا الملف يجب أن يجيب شخص بالغ عن سؤال. ولا نجمع عن علم بيانات شخصية من الأطفال دون 13 عامًا. ويُنصح من هم دون 18 عامًا باستخدام التطبيق بإرشاد أحد الوالدين أو الوصي.']],
+   ['الأطفال',['عند اختيار «طفل (8–12)» لا يمكن فتح حساب، ويُغلق الدوري والحلقات؛ ويبقى الاسم والتقدّم على الجهاز ولا يُرسلان إلى خوادمنا. وللخروج من هذا الملف يلزم رمز الوالدين أو إجابة شخص بالغ. ولا نجمع عن علم بيانات شخصية من الأطفال دون 13 عامًا. ويُنصح من هم دون 18 عامًا باستخدام التطبيق بإرشاد أحد الوالدين أو الوصي.']],
    ['الأمان',['يُقدَّم التطبيق عبر HTTPS. لا يوجد نظام آمن تمامًا؛ ونتخذ إجراءات معقولة لحماية بياناتك.']],
    ['التغييرات',['قد نحدّث هذه السياسة. وتُعلَن التغييرات المهمة في التطبيق، ويُنشر النص الحالي هنا دائمًا.']]
   ],
@@ -197,16 +197,52 @@
   wrap.querySelector('.dlg-body').innerHTML=body(l,d);
   const sc=wrap.closest('#v5SheetBody,.sheet-body,dialog')||wrap.parentElement;try{sc.scrollTop=0}catch(_){}
  });
- // On the public pages (legal/privacy.html, legal/terms.html).
+ // The public support page (legal/support.html): the address first, then the questions people ask most.
+ const SUPPORT={
+  tr:{title:'Destek',intro:'Bir sorun mu var, bir önerin mi? Bize yaz, elimizden geldiğince çabuk yanıtlarız.',hint:'Mümkünse telefonunun modelini, uygulamanın dilini ve sorunun ekran görüntüsünü ekle.',items:[
+   ['İlerlemem kayboldu, ne yapabilirim?','Hesap açmadıysan ilerlemen yalnız kullandığın cihazda durur; uygulama silinirse geri getirilemez. Hesabın varsa Profil bölümündeki hesap ekranından giriş yap, yedeğin geri yüklenir.'],
+   ['Hesabımı nasıl silerim?','Profil bölümünde hesap ekranını aç ve “Hesabımı sil”e dokun. Uygulamaya giremiyorsan hesabının e-posta adresinden bize yaz.'],
+   ['Bir soruda hata gördüm.','Sorunun altındaki “Bu soruda hata var” bağlantısına dokun. Dilersen e-posta da gönderebilirsin.'],
+   ['Uygulama ücretli mi?','Hayır. Dersler ücretsizdir; reklam ve uygulama içi satın alma yoktur.'],
+   ['Dinî bir sorum var.','Ilnura fetva kaynağı değildir. Kişisel dinî soruların için yetkin bir din görevlisine danış.']]},
+  en:{title:'Support',intro:'Is something wrong, or do you have an idea? Write to us and we will answer as soon as we can.',hint:'If you can, add your phone model, the app language and a screenshot of the problem.',items:[
+   ['My progress is gone. What can I do?','Without an account your progress is kept only on your device; if the app is deleted it cannot be brought back. If you have an account, sign in from the account screen in Profile and your backup is restored.'],
+   ['How do I delete my account?','Open the account screen in Profile and tap “Delete my account”. If you cannot get into the app, write to us from the email address of your account.'],
+   ['I found a mistake in a question.','Tap “Report a problem” under the question. You can also send us an email.'],
+   ['Does the app cost anything?','No. The lessons are free; there are no ads and no in-app purchases.'],
+   ['I have a religious question.','Ilnura is not a source of fatwas. For personal religious questions, please ask a qualified scholar.']]},
+  de:{title:'Hilfe',intro:'Gibt es ein Problem oder hast du eine Idee? Schreib uns, wir antworten so schnell wie möglich.',hint:'Nenne uns, wenn möglich, dein Handymodell und die Sprache der App und füge ein Bildschirmfoto hinzu.',items:[
+   ['Mein Fortschritt ist weg. Was kann ich tun?','Ohne Konto bleibt dein Fortschritt nur auf deinem Gerät; wird die App gelöscht, lässt er sich nicht zurückholen. Wenn du ein Konto hast, melde dich im Profil auf der Kontoseite an, dann wird deine Sicherung geladen.'],
+   ['Wie lösche ich mein Konto?','Öffne im Profil die Kontoseite und tippe auf „Mein Konto löschen“. Wenn du nicht in die App kommst, schreib uns von der E-Mail-Adresse deines Kontos.'],
+   ['Ich habe einen Fehler in einer Frage gefunden.','Tippe unter der Frage auf „Fehler melden“. Du kannst uns auch eine E-Mail schicken.'],
+   ['Kostet die App etwas?','Nein. Die Lektionen sind kostenlos; es gibt keine Werbung und keine In-App-Käufe.'],
+   ['Ich habe eine religiöse Frage.','Ilnura ist keine Quelle für Fatwas. Wende dich bei persönlichen religiösen Fragen an eine kundige religiöse Fachperson.']]},
+  fr:{title:'Aide',intro:'Un problème ou une idée ? Écris-nous, nous répondrons dès que possible.',hint:'Si tu peux, indique le modèle de ton téléphone et la langue de l’application, et joins une capture d’écran.',items:[
+   ['Ma progression a disparu. Que faire ?','Sans compte, ta progression reste uniquement sur ton appareil ; si l’application est supprimée, elle ne peut pas être récupérée. Si tu as un compte, connecte-toi depuis l’écran du compte dans Profil et ta sauvegarde sera restaurée.'],
+   ['Comment supprimer mon compte ?','Ouvre l’écran du compte dans Profil et touche « Supprimer mon compte ». Si tu ne peux pas entrer dans l’application, écris-nous depuis l’adresse e-mail de ton compte.'],
+   ['J’ai trouvé une erreur dans une question.','Touche « Signaler une erreur » sous la question. Tu peux aussi nous écrire par e-mail.'],
+   ['L’application est-elle payante ?','Non. Les leçons sont gratuites ; il n’y a ni publicité ni achat intégré.'],
+   ['J’ai une question religieuse.','Ilnura n’est pas une source de fatwas. Pour tes questions religieuses personnelles, consulte un spécialiste compétent.']]},
+  ar:{title:'الدعم',intro:'هل واجهت مشكلة أو لديك اقتراح؟ راسلنا وسنجيبك في أقرب وقت ممكن.',hint:'إن أمكن، اذكر طراز هاتفك ولغة التطبيق وأرفق صورة للشاشة.',items:[
+   ['اختفى تقدّمي، ماذا أفعل؟','من دون حساب يبقى تقدّمك على جهازك فقط، وإذا حُذف التطبيق فلا يمكن استعادته. إذا كان لديك حساب فسجّل الدخول من شاشة الحساب في الملف الشخصي لتُستعاد نسختك الاحتياطية.'],
+   ['كيف أحذف حسابي؟','افتح شاشة الحساب في الملف الشخصي واضغط «حذف حسابي». إذا تعذّر عليك دخول التطبيق فراسلنا من البريد الإلكتروني المرتبط بحسابك.'],
+   ['وجدت خطأ في سؤال.','اضغط «الإبلاغ عن خطأ» أسفل السؤال. ويمكنك أيضًا مراسلتنا بالبريد الإلكتروني.'],
+   ['هل التطبيق مدفوع؟','لا. الدروس مجانية، ولا توجد إعلانات ولا مشتريات داخل التطبيق.'],
+   ['لديّ سؤال ديني.','Ilnura ليس مصدرًا للفتوى. لأسئلتك الدينية الشخصية استشر عالمًا مؤهلًا.']]}
+ };
+ function supportHtml(l){const x=SUPPORT[l]||SUPPORT.tr;
+  return '<p>'+esc(x.intro)+'</p>'+contactHtml(l)+'<p>'+esc(x.hint)+'</p>'+x.items.map(([q,a])=>'<section class="dlg-sec"><h3>'+esc(q)+'</h3><p>'+esc(a)+'</p></section>').join('')}
+ // On the public pages (legal/privacy.html, legal/terms.html, legal/support.html).
  function page(doc,target){
   const el=target||document.getElementById('doc');if(!el)return;
-  const l=lang(),u=ui(l);
+  const l=lang(),u=ui(l),names={privacy:u.privacy,terms:u.terms,support:(SUPPORT[l]||SUPPORT.tr).title},d=names[doc]?doc:'privacy';
   document.documentElement.lang=l;document.documentElement.dir=l==='ar'?'rtl':'ltr';
-  document.title=(doc==='terms'?u.terms:u.privacy)+' · Ilnura';
+  document.title=names[d]+' · Ilnura';
   const links=SUPPORTED.map(x=>'<a href="?lang='+x+'"'+(x===l?' aria-current="true"':'')+'>'+({tr:'Türkçe',en:'English',de:'Deutsch',fr:'Français',ar:'العربية'})[x]+'</a>').join(' · ');
-  el.innerHTML='<nav class="dlg-nav"><a href="'+(doc==='terms'?'privacy':'terms')+'.html?lang='+l+'">'+esc(doc==='terms'?u.privacy:u.terms)+'</a><span>'+links+'</span></nav><h1>'+esc(doc==='terms'?u.terms:u.privacy)+'</h1><div class="dlg">'+body(l,doc)+'</div><p class="dlg-back"><a href="../">'+esc((l==='ar'?'→ ':'← ')+u.home)+'</a></p>';
+  const other=Object.keys(names).filter(k=>k!==d).map(k=>'<a href="'+k+'.html?lang='+l+'">'+esc(names[k])+'</a>').join(' · ');
+  el.innerHTML='<nav class="dlg-nav"><span>'+other+'</span><span>'+links+'</span></nav><h1>'+esc(names[d])+'</h1><div class="dlg">'+(d==='support'?supportHtml(l):body(l,d))+'</div><p class="dlg-back"><a href="../">'+esc((l==='ar'?'→ ':'← ')+u.home)+'</a></p>';
  }
  const label=()=>ui(lang()).row;
  const consent=()=>ui(lang()).consent;
- window.DEEN_LEGAL=Object.freeze({open,page,label,consent,lang,contact:CONTACT,publisher:PUBLISHER,docs:DOC,ui:UI,updated:UPDATED});
+ window.DEEN_LEGAL=Object.freeze({open,page,label,consent,lang,contact:CONTACT,support:SUPPORT,publisher:PUBLISHER,docs:DOC,ui:UI,updated:UPDATED});
 })();

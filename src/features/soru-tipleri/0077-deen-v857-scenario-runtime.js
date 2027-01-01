@@ -30,7 +30,9 @@
   const decisionsEl=document.createElement('div');decisionsEl.className='v857-decisions';
   area.append(scene,tag,decisionsEl);
   let locked=false;
-  q.options_tr.forEach((opt,idx)=>{
+  // A new order every time: in the data the right answer is almost always the first or the third.
+  const order=[...q.options_tr];for(let i=order.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[order[i],order[j]]=[order[j],order[i]]}
+  order.forEach((opt,idx)=>{
    const b=document.createElement('button');b.type='button';b.className='option v857-scenario-choice';
    const num=document.createElement('span');num.className='v857-choice-num';num.textContent=String(idx+1);
    const label=document.createElement('span');label.className='option-label';label.textContent=opt;

@@ -26,25 +26,25 @@
   const q=currentQuestion(),area=document.getElementById('answerArea'),frame=document.querySelector('.question-frame');
   frame?.classList.remove('v858-odd-mode');
   if(!q||!eligible(q)||!area)return false;
-  const opts=options(q),answer=correctValue(q,opts);if(opts.length<3||!answer)return false;
+  const opts=options(q),answer=correctValue(q,opts);for(let i=opts.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[opts[i],opts[j]]=[opts[j],opts[i]]}if(opts.length<3||!answer)return false;
   rounds++;frame?.classList.add('v858-odd-mode');
   const hint=document.getElementById('qType');if(hint)hint.textContent='Aykırı veya hatalı olan ifadeyi yakala.';
   area.innerHTML='';
   const wrap=document.createElement('div');wrap.className='v858-odd-wrap';
-  const head=document.createElement('div');head.className='v858-odd-head';head.innerHTML='<span>Yanlışı bul</span><b>1 HEDEF</b>';
-  const grid=document.createElement('div');grid.className='v858-odd-grid';wrap.append(head,grid);area.append(wrap);
+  const grid=document.createElement('div');grid.className='v858-odd-grid';wrap.append(grid);area.append(wrap);
   let errors=0,finished=false;
   opts.forEach((text,i)=>{
    const b=document.createElement('button');b.type='button';b.className='v858-odd-card';b.textContent=text;b.dataset.value=text;b.setAttribute('aria-label','İfade '+(i+1)+': '+text);
    b.onclick=()=>{
     if(finished||b.disabled||document.getElementById('feedback')?.classList.contains('show'))return;
     const ok=norm(text)===norm(answer);
-    if(!ok){errors++;misses++;haptic(false);b.classList.add('wrong-pick');b.disabled=true;b.setAttribute('aria-disabled','true');pop(wrap,'BU İFADE DOĞRU · DEVAM ET',true);try{document.dispatchEvent(new CustomEvent('deen:odd-one-out:miss',{detail:{version:VERSION,id:q.id||'',errors}}))}catch(_){};return}
-    finished=true;haptic(true);b.classList.add('target');grid.querySelectorAll('.v858-odd-card').forEach(x=>{x.disabled=true;if(x!==b)x.classList.add('dim')});pop(wrap,errors===0?'✓ İLK SEFERDE YAKALADIN':'✓ HEDEFİ BULDUN');
+    // A wrong pick ends the question like everywhere else: the pick turns red, the right card green, the explanation follows.
+    if(!ok){errors++;misses++;b.classList.add('wrong-pick');try{document.dispatchEvent(new CustomEvent('deen:odd-one-out:miss',{detail:{version:VERSION,id:q.id||'',value:text}}))}catch(_){}}
+    finished=true;haptic(ok);grid.querySelectorAll('.v858-odd-card').forEach(x=>{x.disabled=true;if(norm(x.dataset.value)===norm(answer))x.classList.add('target','correct');else if(x!==b)x.classList.add('dim')});if(ok)pop(wrap,'✓ İLK SEFERDE YAKALADIN');
     const clean=errors===0;if(clean)perfect++;
     setTimeout(()=>{
      try{completeQuestion(clean,q)}catch(err){console.error('DEEN odd-one-out complete',err);return}
-     const title=document.getElementById('feedbackTitle');if(title)title.textContent=clean?'✓ YAKALADIN!':'Doğru ifadeyi ayırt ettik';
+     const title=document.getElementById('feedbackTitle');if(title)title.textContent=clean?'✓ YAKALADIN!':'Birlikte düzeltelim';
      try{document.dispatchEvent(new CustomEvent('deen:odd-one-out:complete',{detail:{version:VERSION,id:q.id||'',correct:clean,errors}}))}catch(_){}
      if(clean)advanceTimer=setTimeout(()=>{const btn=document.getElementById('continueBtn');if(btn&&!btn.disabled&&document.getElementById('feedback')?.classList.contains('show')){autoAdvanced++;btn.click()}},1100);
     },430);

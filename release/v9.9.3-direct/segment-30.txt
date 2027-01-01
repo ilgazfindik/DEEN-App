@@ -173,7 +173,9 @@
  }
  function teenExplain(text){
   let s=String(text??'');
-  s=s.replace(/başlangıç düzeyinde\s*/gi,'').replace(/İslam;\s*/g,'İslam, ').replace(/;\s*/g,'. ');
+  s=s.replace(/başlangıç düzeyinde\s*/gi,'').replace(/İslam;\s*/g,'İslam, ')
+   // A semicolon becomes a full stop only after a finished sentence, and the next one starts with a capital.
+   .replace(/((?:d[ıiuü]r|t[ıiuü]r|[aeıiuü]r|m[ae]z)[”"’)]*);\s*(\p{L})/giu,(_,a,b)=>a+'. '+b.toLocaleUpperCase('tr-TR'));
   return tidy(s);
  }
  function childExplain(text,prefix=true){

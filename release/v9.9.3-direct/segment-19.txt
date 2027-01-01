@@ -1,3 +1,11 @@
+    r.claimed=true;r.claimedAt=Date.now();if(!state.dailyJourneyMeta.claimedDates.includes(date))state.dailyJourneyMeta.claimedDates.push(date);
+    const xp=typeof award==='function'?award(r.xpReward):(state.xp=(state.xp||0)+r.xpReward,r.xpReward);state.currency=(state.currency||0)+r.sparklesReward;
+    const row={date,at:r.claimedAt,progressionSessions:st.progressionUnique,reviewSessions:st.reviewSessions,xp,sparkles:r.sparklesReward};state.dailyJourneyMeta.history=[...state.dailyJourneyMeta.history,row].slice(-120);
+    if(notify&&typeof toast==='function')toast(`Günlük yolculuk tamamlandı · +${xp} XP · +${r.sparklesReward} Pırıltı`);
+    try{saveState()}catch(e){}return{claimed:true,reward:{xp,sparkles:r.sparklesReward},status:status(date)};
+  }
+  function journeyHtml(){
+    const st=status(),ss=steps(st),act=nextAction(st),q=window.DEEN_RETENTION?.daily?.()||{done:0},weekly=window.DEEN_RETENTION?.weekly?.()||{days:0,goal:5};
     const completed=st.complete,headline=completed?'Bugünün yolculuğu tamamlandı.':act.title;
     const copy=completed?'Yeni öğrenme ve hatırlama hedefin tamam. Bugün daha fazla oturum yapman gerekmiyor.':act.detail;
     const stepHtml=ss.map((x,i)=>`<div class="v650-step ${x.done?'done':x.current?'current':''}"><i>${x.done?'✓':i+1}</i><b>${esc(x.label)}</b><small>${esc(x.small)}</small></div>`).join('');
@@ -257,6 +265,3 @@
   function animateNumber(el,target){target=Math.max(0,Math.round(Number(target)||0));if(off()||target<2){el.textContent='+'+target;return}const start=performance.now(),dur=520;const tick=t=>{const p=Math.min(1,Math.max(0,(t-start)/dur)),e=1-Math.pow(1-p,3);el.textContent='+'+Math.round(target*e);if(p<1)requestAnimationFrame(tick)};requestAnimationFrame(tick)}
   const art670=x=>{try{const p=x.key==='sparkles'?'gem':x.key==='freeze'?'shield':'';return p&&window.DEEN_MARKET?.pic?.(p)||esc670(x.icon)}catch(_){return esc670(x.icon)}};
   function renderLoot(host,items){host.classList.toggle('one',items.length===1);host.style.setProperty('--cols',String(Math.max(1,items.length)));host.innerHTML=items.map((x,i)=>`<div class="v670-loot-item" style="--delay:${i*100}ms"><div class="v670-loot-icon ${esc670(x.key)}">${art670(x)}</div><strong data-reward="${esc670(x.key)}">+0</strong><small>${esc670(x.label)}</small></div>`).join('');setTimeout(()=>items.forEach(x=>{const el=host.querySelector(`[data-reward="${x.key}"]`);if(el)animateNumber(el,x.value)}),off()?0:260)}
-  function openReward(kind){
-    closeExisting(); const st=status(),c=safe(kind==='weekly'?st.weeklyChest:st.dailyChest),m=meta(kind,c),claimed=!!c.claimed,ready=!!c.ready,next=nextTarget(kind);
-    const d=document.createElement('dialog');d.className='v670-reward';d.setAttribute('aria-labelledby','v670Title');

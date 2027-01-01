@@ -11,7 +11,8 @@ App Store Connect › Uygulamalar › Ilnura. İlk sürüm **ücretsiz ve satı�
 | Fiyat | 0 (Ücretsiz), bütün ülkeler |
 | Telif hakkı | 2026 ILGAZ FINDIK |
 | Gizlilik Politikası URL | https://ilgazfindik.github.io/DEEN-App/legal/privacy.html |
-| Destek URL | https://github.com/ilgazfindik/DEEN-App/issues |
+| Destek URL | https://ilgazfindik.github.io/DEEN-App/legal/support.html |
+| İnceleme için iletişim e-postası | ilnuramobile@gmail.com (telefon ve adı sen yaz) |
 | Kids Category (Çocuk kategorisi) | **Seçme** (uygulama her yaşa açık; “Çocuk (8–12)” profilinde hesap, lig ve halka kapalı, veri cihazda kalır) |
 
 ## 2. App Privacy (gizlilik) cevapları
@@ -45,13 +46,14 @@ Beklenen sonuç: 4+ veya 9+. Çıkan sonucu değiştirme.
 ```
 Ilnura is a free app that teaches the basics of Islam with short lessons.
 
-- No account is needed: tap "Hadi başlayalım" / "Let's start", choose a companion and begin. Every feature except cloud backup and the weekly League works without signing in, so no demo account is provided. If you want to test sign-in, use Sign in with Apple.
+- No account is needed: tap "Hadi başlayalım" / "Let's start", choose a companion and begin. Every feature except cloud backup and the weekly League works without signing in, so no demo account is provided. Signing in is optional; the sign-in screen shows the methods that are available.
 - The language can be changed on the first screen and in Profile > Settings (Turkish, English, German, French, Arabic).
 - There are no in-app purchases, no ads and no tracking.
 - Chests in the Market are opened only with "Sparkles", which are earned by finishing lessons. They cannot be bought. The "?" button shows which kinds are rarer.
-- The League shows only a nickname chosen by the learner; nicknames are filtered on the server. Every row has a "..." button to report the name or hide the person; a name reported by three people is replaced. There is no chat.
+- The League and the private circles (joined only with an invitation code) show only a nickname chosen by the learner; nicknames are filtered on the server. Every row has a "..." button to report the name or hide the person; a name reported by three people is replaced. There is no chat. In the child profile (ages 8-12) accounts, the League and circles are switched off.
 - Account deletion: Profile > Account & backup > Delete my account.
-- Content sources: Tanzil (Arabic text), Elmalılı Hamdi Yazır and Pickthall (translations), Wikimedia Commons (recitations). See Quran > Sources and credits.
+- Content sources: Tanzil (Arabic text), Al-Tafsir al-Muyassar (Arabic explanation), Elmalılı Hamdi Yazır and Pickthall (translations), Wikimedia Commons (some recitations). See Quran > Sources and credits.
+- Support: ilnuramobile@gmail.com
 ```
 "Sign-in required" kutusu: **işaretleme**.
 
@@ -62,7 +64,8 @@ Uygulamada hazır (`ITSAppUsesNonExemptEncryption = false`); soru çıkmaz, çı
 - [ ] Mali müşavirden: ücretsiz ve satışsız yayın için bir engel yok
 - [ ] Meal kullanım hakkı netleşti (Diyanet izni ya da 1938 aslı)
 - [ ] Mağaza derlemesi: iOS iş akışında `upload` ve **`store`** seçili (geliştirici araçları tamamen kapalı olur)
-- [ ] Apple anahtarı Supabase'e eklendi (`supabase/functions/revoke-apple`), destek e-postası `legal.js` içine yazıldı
+- [ ] **"Apple ile giriş" açıldı ya da Google ile giriş kapatıldı.** Google ile giriş sunan uygulamadan Apple eşdeğer, gizliliği koruyan bir giriş de ister (kılavuz 4.8). 31 Aralık'ta hesapların hepsi Google'dı; Apple açılınca nota "use Sign in with Apple" eklenebilir
+- [ ] Apple anahtarı Supabase'e eklendi (`supabase/functions/revoke-apple`), destek e-postası `legal.js` içinde (ilnuramobile@gmail.com)
 - [ ] Build seçildi, 5 dilin metin ve görselleri yüklendi
 - [ ] 5-10 kişi bir hafta denedi
 

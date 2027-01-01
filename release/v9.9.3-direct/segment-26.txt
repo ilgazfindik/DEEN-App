@@ -1,3 +1,17 @@
+   id:'DEEN-U01-S06-013',stage_id:TARGET,unit_id:'U01',type:'fill_blank',question_type:'fill_blank',activity_type:'fill_blank',difficulty:2,
+   topic:'İman, ibadet ve ahlak ilişkisi',concept_id:'u01-s06-faith-worship-ethics',
+   question_tr:'Bu ünitede iman, ibadet ve ___ birbirinden kopuk değil, ilişkili alanlar olarak ele alınır.',
+   options_tr:['ahlak','soy','şehir','meslek'],fill_choices:['ahlak','soy','şehir','meslek'],correct_answer:'ahlak',
+   explanation_tr:'Ünitenin temel çerçevesinde iman, ibadet ve ahlak aynı şey değildir; fakat birbirinden tamamen kopuk da düşünülmez.',
+   source_reference:'DEEN U01-S06 mevcut içerik',source_evidence_note:'U01-S06-004, U01-S06-006 ve U01-S06-012 içindeki iman-ibadet-ahlak ilişkisini boşluk doldurma biçiminde yeniden ölçer.',source_urls:[],
+   terminology_note:'Yeni bir dinî hüküm eklemez; mevcut ünite ilişkisini farklı formatta ölçer.'
+  },
+  {
+   id:'DEEN-U01-S06-014',stage_id:TARGET,unit_id:'U01',type:'card',question_type:'card',activity_type:'card_choice',difficulty:2,
+   topic:'İman, ibadet ve ahlak ilişkisi',concept_id:'u01-s06-faith-worship-ethics',
+   question_tr:'“İnanç zihinde kalır; ibadet ve ahlakla bağlantısı yoktur.” cümlesini en iyi hangi kart düzeltir?',
+   options_tr:[
+    'İman, ibadet ve ahlak ilişki kurabilen alanlardır.',
     'İman yalnızca sözden ibarettir.',
     'İbadet sadece başkalarının gördüğü davranışlardır.',
     'Ahlakın inançla hiçbir ilişkisi yoktur.'
@@ -629,20 +643,3 @@
  function difficulty(q){const d={easy:0,medium:1,hard:2}[String(q?.difficulty||'').toLowerCase()]??1;const c={recognition:0,recall:1,application:2}[String(q?.cognitive_level||'').toLowerCase()]??1;return d*2+c}
  function desiredDifficulty(pos,total){const x=total<=1?0:pos/(total-1);return x<.24?1:x<.7?2.5:4}
  function balancedPlan(items){
-  const src=Array.isArray(items)?items.filter(Boolean):[];if(src.length<2)return[...src];
-  const pool=src.map((q,i)=>({q,i,type:classify(q),family:FAMILY[classify(q)]||'other',concept:concept(q),difficulty:difficulty(q)}));
-  const out=[],lastConceptPos=new Map(),conceptTypes=new Map(),typeUse={};
-  while(pool.length){
-   const pos=out.length,total=src.length,last=out.at(-1),prev=out.at(-2),counts={};
-   pool.forEach(x=>counts[x.type]=(counts[x.type]||0)+1);
-   let typeChoices=Object.keys(counts).filter(t=>!last||t!==last.type);if(!typeChoices.length)typeChoices=Object.keys(counts);
-   typeChoices.sort((a,b)=>{
-    const countDiff=counts[b]-counts[a];if(countDiff)return countDiff;
-    const aTwo=prev&&a===prev.type?1:0,bTwo=prev&&b===prev.type?1:0;if(aTwo!==bTwo)return aTwo-bTwo;
-    const useDiff=Number(typeUse[a]||0)-Number(typeUse[b]||0);if(useDiff)return useDiff;
-    return a.localeCompare(b,'tr');
-   });
-   const chosenType=typeChoices[0];let candidates=pool.filter(x=>x.type===chosenType);
-   const spaced=candidates.filter(x=>!x.concept||!lastConceptPos.has(x.concept)||pos-lastConceptPos.get(x.concept)>=3);if(spaced.length)candidates=spaced;
-   const target=desiredDifficulty(pos,total);
-   candidates.sort((a,b)=>{
