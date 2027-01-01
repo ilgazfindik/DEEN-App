@@ -2,7 +2,7 @@
 #deenAccountGate{position:fixed;inset:0;z-index:2147482900;background:#0b1430;color:#f7f3eb;font-family:Inter,"Inter",system-ui,-apple-system,sans-serif;overflow-y:auto;display:grid;place-items:center;padding:24px 20px;box-sizing:border-box}
 #deenAccountGate *{box-sizing:border-box}
 #deenAccountGate .da-panel{width:min(100%,440px);background:radial-gradient(circle at 50% 0%,#22336a,#16234a 55%,#0f1a3a);border:1px solid rgba(150,175,255,.26);border-radius:28px;padding:30px 24px;box-shadow:0 30px 70px #0005}
-#deenAccountGate .da-brand{color:#ebca91;text-align:center;font:600 20px Georgia,serif;letter-spacing:7px;margin-bottom:26px}
+#deenAccountGate .da-brand{color:#ebca91;text-align:center;font:800 22px "Nunito Sans",system-ui,sans-serif;letter-spacing:.5px;margin-bottom:22px}
 #deenAccountGate h1{font-size:clamp(25px,7vw,34px);line-height:1.14;letter-spacing:-.7px;margin:0 0 12px;text-align:center}
 #deenAccountGate p{font-size:13px;line-height:1.55;color:#b9c6ee;text-align:center;margin:0 0 22px}
 #deenAccountGate .da-actions{display:grid;gap:12px}

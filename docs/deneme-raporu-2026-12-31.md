@@ -2,7 +2,7 @@
 
 Dört ajan oyunu taklit ekranlarda oynadı: iPhone (SE, 15, 17 Pro Max), Samsung ve Flip, iPhone Duo, tabletler. Gerçek cihaz değil, Chromium. **D** = ayrıca elle doğrulandı, **A** = yalnız ajan gördü.
 
-## 1. App Store'dan önce (9940deneme, yayında değil)
+## 1. App Store'dan önce (9941deneme, 1 Ocak 2027, Build 188 ile yayında)
 Test: `scripts/test-device-round.cjs [bölüm] [resim klasörü]`.
 - [x] Ebeveyn kilidi: ilk açılışta çarpma sorusu, sonra ebeveynin seçtiği 4 haneli PIN (`deen_family_pin`, yalnız cihazda, yedeğe girmez). 3 yanlışta bekleme (30 sn, sonra iki katı). Unutulursa 24 saat sonra silinir; o arada doğru PIN bunu durdurur.
 - [x] Durum ve "Uymayanı bul" şıkları her seferinde karışıyor; sıralama parçaları doğru sırada gelmiyor.

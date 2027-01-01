@@ -41,9 +41,19 @@
  const finish=()=>{const st=app();if(st){st.placementAsked=true;try{saveState()}catch(_){}}close()};
  // Only right after an onboarding that ended in this session.
  let was=null;
- function watch(){const st=app();if(!st)return;const on=!!st.onboarded;if(was===null){was=on;return}if(!on){was=false;return}if(was)return;
+ function watch(){const st=app();if(!st)return;const on=!!st.onboarded;if(was===null){was=on&&!due();return}if(!on){was=false;return}if(was||offering())return;
   if(document.querySelector('.deen-onboard-liquid,#v998Onboarding.show,#v998Onboarding.active,dialog[open],#ilnura-veil,.cty'))return;/* never over a lesson that has begun */try{if(session)return}catch(_){}was=true;
-  if(st.placementAsked||(st.history||[]).length||(st.completed||[]).length)return;i=right=asked=secOk=passed=0;ask()}
+  if(st.placementAsked||(st.history||[]).length||(st.completed||[]).length){due('');return}if(!due()&&offer())return;due('');i=right=asked=secOk=passed=0;ask()}
+ // The sign-in screen is offered once between the first set-up and the level question; "continue as guest" goes on. The child
+ // profile has no account. The mark lives in the session, because Google and Apple load the page again on the website.
+ const due=v=>{try{if(v===undefined)return sessionStorage.getItem('deen_first_offer');v?sessionStorage.setItem('deen_first_offer',v):sessionStorage.removeItem('deen_first_offer')}catch(_){}return ''};
+ let shutAt=0;
+ function offer(){const G=window.DEEN_AUTH_GATE,A=window.DEEN_ACCOUNT;if(child()||!G?.configured?.()||!A||A.signedIn()||A.working()||navigator.onLine===false)return false;
+  due('1');was=false;shutAt=0;G.show({explicit:true,first:true});return true}
+ // After the screen: a signed-in learner's copy is fetched first (it may load the page again), for ten seconds at most.
+ function offering(){if(due()!=='1')return false;if(document.getElementById('deenAccountGate'))return true;const A=window.DEEN_ACCOUNT;if(!shutAt)shutAt=Date.now();
+  const t=Date.now()-shutAt;if(A&&(A.signedIn()||A.working())){if(t<1500||A.working()&&t<10000)return true}else if(t<900)return true;
+  if(A&&!A.signedIn())A.offered();due('2');return false}
 
  // ---- Parents ----
  const FAM='deen_family_v1',fam=()=>{try{return JSON.parse(localStorage.getItem(FAM)||'{}')||{}}catch(_){return{}}},setFam=o=>{try{localStorage.setItem(FAM,JSON.stringify(Object.assign(fam(),o)))}catch(_){}};
