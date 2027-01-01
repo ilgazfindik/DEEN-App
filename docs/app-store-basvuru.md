@@ -63,8 +63,8 @@ Uygulamada hazır (`ITSAppUsesNonExemptEncryption = false`); soru çıkmaz, çı
 
 ## 6. Göndermeden önce
 - [ ] Mali müşavirden: ücretsiz ve satışsız yayın için bir engel yok
-- [ ] Meal kullanım hakkı netleşti (Diyanet izni ya da 1938 aslı)
-- [ ] Mağaza derlemesi: iOS iş akışında `upload` ve **`store`** seçili (geliştirici araçları tamamen kapalı olur)
+- [x] Meal kullanım hakkı: Türkçe meal yalnız beş surede, Elmalılı'nın 1935-1938 aslı (kamu malı); hakkı belirsiz sadeleştirilmiş metin dosyalarda yok (`test-withheld-meal.cjs` 2 Ocak 2027'de geçti)
+- [x] Mağaza derlemesi (Build 189, 2 Ocak 2027): iOS iş akışında `upload` ve **`store`** seçili (geliştirici araçları tamamen kapalı olur)
 - [x] **"Apple ile giriş" açıldı** (1 Ocak 2027; iPhone'da denendi, hesap ve yedek oluştu). Kılavuz 4.8 için gerekliydi. Nota "use Sign in with Apple" eklenebilir
 - [x] Apple anahtarı Supabase'e eklendi, 2 Ocak 2027'de iPhone'da hesap silinerek denendi (`supabase/functions/revoke-apple`), destek e-postası `legal.js` içinde (ilnuramobile@gmail.com)
 - [ ] Build seçildi, 5 dilin metin ve görselleri yüklendi
