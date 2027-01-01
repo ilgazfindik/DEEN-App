@@ -64,7 +64,7 @@ Uygulamada hazır (`ITSAppUsesNonExemptEncryption = false`); soru çıkmaz, çı
 - [ ] Mali müşavirden: ücretsiz ve satışsız yayın için bir engel yok
 - [ ] Meal kullanım hakkı netleşti (Diyanet izni ya da 1938 aslı)
 - [ ] Mağaza derlemesi: iOS iş akışında `upload` ve **`store`** seçili (geliştirici araçları tamamen kapalı olur)
-- [ ] **"Apple ile giriş" açıldı ya da Google ile giriş kapatıldı.** Google ile giriş sunan uygulamadan Apple eşdeğer, gizliliği koruyan bir giriş de ister (kılavuz 4.8). 31 Aralık'ta hesapların hepsi Google'dı; Apple açılınca nota "use Sign in with Apple" eklenebilir
+- [x] **"Apple ile giriş" açıldı** (1 Ocak 2027; iPhone'da denendi, hesap ve yedek oluştu). Kılavuz 4.8 için gerekliydi. Nota "use Sign in with Apple" eklenebilir
 - [ ] Apple anahtarı Supabase'e eklendi (`supabase/functions/revoke-apple`), destek e-postası `legal.js` içinde (ilnuramobile@gmail.com)
 - [ ] Build seçildi, 5 dilin metin ve görselleri yüklendi
 - [ ] 5-10 kişi bir hafta denedi

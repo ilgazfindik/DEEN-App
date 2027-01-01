@@ -11,8 +11,9 @@ Son güncelleme: 22 Aralık 2026
   - **Ramazan'ın 30 günlük konuşmaları henüz sessiz** (`city-more.js`, 5 dil, 8.503 karakter, yaklaşık 4.250 kredi). Sahip bilerek erteledi; kredi 28 Ocak 2027'de yenilenince, 8 Şubat'taki Ramazan'dan önce seslendirilecek.
 
 - [x] **Destek e-postası:** ilnuramobile@gmail.com, `assets/design/legal.js` içinde; destek sayfası `legal/support.html` (1 Ocak 2027, sitede ve Build 188 ile yayında).
+- **Apple giriş gizli kodu yenilenmeli (en geç Haziran 2027 ortası):** Supabase › Authentication › Providers › Apple › Secret Key. 1 Ocak 2027'de üretildi, en fazla 6 ay geçerli; dolunca Apple ile giriş durur. Services ID `com.ilgazfindik.ilnura.web`, araç: supabase.com/docs/guides/auth/social-sign-in/auth-apple.
 - **Apple bağlantı kapatma anahtarı:** Supabase › Edge Functions › Secrets: `APPLE_TEAM_ID`, `APPLE_KEY_ID`, `APPLE_SERVICE_ID`, `APPLE_PRIVATE_KEY`. Girilene kadar hesap yine silinir, kullanıcıya elle nasıl kaldıracağı yazılır.
-- **Supabase e-posta gönderimi:** varsayılan servis saatte çok az e-posta gönderir; yayından önce özel SMTP bağlanmalı.
+- **Supabase e-posta gönderimi:** varsayılan servis yalnız proje ekibindeki adreslere gönderir, yani bağlanmadan yabancılar e-postayla kayıt olamaz; yayından önce özel SMTP bağlanmalı.
 
 ## İnceleme düzeltmeleri (22 Aralık 2026)
 - Yapıldı: Arapçada bölüm sonu sınavları, ücretsiz ders kuralı ana düğmede, mağaza derlemesinde yönetici araçları kapalı (`store` girdisi), iki cihaz eşitlemesi, yedeği geri getirme, iPhone'da dosya paylaşma, iPhone'da ikinci yedek, dolu hafıza uyarısı, hata kaydı, ad bildir/gizle, halka devri, ders sonu çıkışı, enerji penceresi, kolay Günün Soruları, ders öncesi bilgi kartları (`scripts/learn-extra/build_intro.py`), dil kaçakları, tek para adı.
