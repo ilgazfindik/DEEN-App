@@ -97,7 +97,7 @@ const server=http.createServer((req,res)=>{const p=decodeURIComponent(req.url.sp
   await page.locator('#v998Onboarding .v998-primary').click();await page.locator('[onclick="DEEN_PREMIUM_ONBOARDING.minutes(15)"]').click();await capture(4);
   await page.locator('#v998Onboarding .v998-primary').click();await capture(5);await page.locator('#v998Onboarding .v998-primary').click();
   if(['tr','ar','en','fr','de'].includes(lang)){
-   await page.waitForFunction(()=>window.DEEN_BOOT?.isReady()&&state.onboarded);await page.waitForSelector('#v998Onboarding',{state:'detached'});
+   await page.waitForFunction(()=>window.DEEN_BOOT?.isReady()&&state.onboarded);await page.waitForSelector('#v998Onboarding',{state:'detached'});await page.locator('#deenAccountGate .da-guest').click({timeout:15000}); /* the one-time sign-in offer */
    const before=await page.evaluate(()=>({locale:DEEN_APP_LOCALE.get(),xp:state.xp,completed:state.completed,profile:state.profile,minutes:state.minutes}));assert.equal(before.locale,lang);assert.equal(before.profile.companion,'cat');assert.equal(before.minutes,15);
    if(lang==='tr'){
     const pButton=page.locator('#deenMobileAdminButton');

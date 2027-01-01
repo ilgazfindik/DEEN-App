@@ -110,7 +110,8 @@
    }else{
     const cx=xpOf(row.data),cs=sigOf(row.data),ls0=sigOf(local),known=m.uid===user.id&&!!m.sig;const quiet=known&&(sameSig(m.sig,local)||(!!m.hash&&m.hash===hashOf(local)));
     const take=()=>{if(less(row.data,local)){ask(row);return}if(!applyCloud(row.data)){status='err';return}setMeta({uid:user.id,revision:row.revision,at:Date.now(),sig:cs,hash:hashOf(row.data)});reloadSoon()};
-    if(!lx.onboarded&&lx.xp===0){take();return}
+    // A new device, or one that has only finished the first set-up: the account's own progress comes in without a question.
+    if(lx.xp===0&&(!lx.onboarded||!known&&cx.onboarded&&cx.xp>0)){take();return}
     if(cs&&cs===ls0){setMeta({uid:user.id,revision:row.revision,at:Date.now(),sig:cs,hash:hashOf(row.data)})}
     // Nothing was learned here since the last sync: the newer cloud copy is simply this learner's own work elsewhere.
     // (Not in the middle of a lesson: the page is loaded again. It is tried again at the next sync.)
@@ -373,7 +374,7 @@
 
  setInterval(()=>{try{saveCard()}catch(_){}},2000);
  window.DEEN_ACCOUNT=Object.freeze({
-  open,label:()=>T().label,signedIn:()=>!!user,email:()=>user?.email||'',
+  open,label:()=>T().label,signedIn:()=>!!user,working:()=>busy||!user&&hasStoredSession(),offered:()=>{const m=saveMeta();ls.set(SAVE_KEY,JSON.stringify({n:(m.n||0)+1,at:Date.now()}))},email:()=>user?.email||'',
   onSignedIn:()=>{ensureClient().then(()=>client.auth.getSession()).then(({data})=>{user=data?.session?.user||null;if(user)reconcile()}).catch(()=>{})},
   // For the resets of the developer panel. wipe: the copy in the account is deleted and nothing is sent any more (the page is
   // loaded again after it); force: the progress on this device replaces the copy, although it is smaller.
