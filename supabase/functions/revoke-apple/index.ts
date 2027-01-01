@@ -30,7 +30,10 @@ Deno.serve(async (req) => {
     const token = (await req.json().catch(() => ({})))?.token;
     if (typeof token !== 'string' || !token || token.length > 2000) return json({ revoked: false, reason: 'no_token' });
     const [team, kid, sub, pem] = ['APPLE_TEAM_ID', 'APPLE_KEY_ID', 'APPLE_SERVICE_ID', 'APPLE_PRIVATE_KEY'].map((k) => clean(Deno.env.get(k)));
-    if (!team || !kid || !sub || !pem) return json({ revoked: false, reason: 'not_configured' });
+    if (!team || !kid || !sub || !pem) {
+      console.log('revoke-apple not configured', JSON.stringify({ team: !!team, key: !!kid, service: !!sub, p8: !!pem }));
+      return json({ revoked: false, reason: 'not_configured' });
+    }
     const res = await fetch('https://appleid.apple.com/auth/revoke', {
       method: 'POST',
       headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
