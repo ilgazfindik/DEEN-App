@@ -1,3 +1,18 @@
+      const inferredStability=(lastSeen&&nextReview>lastSeen)?Math.max(0,Math.min(60,(nextReview-lastSeen)/DAY)):0;
+      review[id]={
+        lastSeen,
+        nextReview,
+        correctCount:finite(r.correctCount,0,0,100000),
+        wrongCount:finite(r.wrongCount,0,0,100000),
+        stability:finite(r.stability,inferredStability,0,60),
+        recent:Array.isArray(r.recent)?r.recent.slice(-10).map(x=>x?1:0):[]
+      };
+    }
+    s.reviewSchedule=review;
+
+    const lessonHistory={};
+    for(const[stage,ids]of Object.entries(safeObj(s.lessonHistory))){
+      if(validStageIds.has(stage))lessonHistory[stage]=uniqueValid(ids,validQuestionIds,20);
     }
     s.lessonHistory=lessonHistory;
 
@@ -603,16 +618,3 @@
         let dots='';
         const current = Math.min(total, meta.completedLessons + 1);
         for(let i=1;i<=total;i++) dots += `<i class="${i<=meta.completedLessons?'done':(i===current && !state.completed.includes(stageId)?'current':'')}"></i>`;
-        chip.innerHTML = `<b>${state.completed.includes(stageId)?'Aşama bitti':('Ders ' + Math.max(1, current) + '/' + total)}</b><span class="lesson-dots">${dots}</span>`;
-        const chev = card.querySelector('.chev');
-        if(chev && chev.parentNode===card) card.insertBefore(chip, chev); else card.appendChild(chip);
-      }
-    });
-  }
-
-  document.addEventListener('deen:path-rendered',function(){
-    try{ decoratePathCards(); }catch(e){ console.warn(e); }
-  });
-
-  document.addEventListener('deen:ui-updated',function(){
-    try{ decoratePathCards(); if(session && session.multiLessonStage) ensureQuizStageProgress(); }catch(e){ console.warn(e); }

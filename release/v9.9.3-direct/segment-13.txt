@@ -1,3 +1,15 @@
+      const profile=this.profileFor(stageId);
+      const slots=this.slotProfiles(target,profile);
+      const ctx={
+        out:[],used:new Set(),recent:new Set(this.recent(stageId)),
+        typeCounts:{},conceptCounts:{},variantCounts:{},profile,reviewMode:false
+      };
+      const desiredDiversity=Math.min(target===10?5:3,new Set(pool.map(q=>q.activity_type)).size);
+      const hardAvailable=profile.challenge&&pool.some(q=>q.difficulty==='hard');
+      for(let si=0;si<slots.length;si++){
+        const slot={...slots[si]};
+        const distinct=Object.keys(ctx.typeCounts).length;
+        const remaining=slots.length-si;
         const diversityNeeded=desiredDiversity-distinct;
         if(diversityNeeded>=remaining)slot.newType=true;
         if(hardAvailable&&si===slots.length-1&&!ctx.out.some(q=>q.difficulty==='hard'))slot.forceHard=true;
@@ -966,18 +978,3 @@
       const r=safeObj(r0);
       const lastSeen=finite(r.lastSeen,0,0,Number.MAX_SAFE_INTEGER);
       const nextReview=finite(r.nextReview,0,0,Number.MAX_SAFE_INTEGER);
-      const inferredStability=(lastSeen&&nextReview>lastSeen)?Math.max(0,Math.min(60,(nextReview-lastSeen)/DAY)):0;
-      review[id]={
-        lastSeen,
-        nextReview,
-        correctCount:finite(r.correctCount,0,0,100000),
-        wrongCount:finite(r.wrongCount,0,0,100000),
-        stability:finite(r.stability,inferredStability,0,60),
-        recent:Array.isArray(r.recent)?r.recent.slice(-10).map(x=>x?1:0):[]
-      };
-    }
-    s.reviewSchedule=review;
-
-    const lessonHistory={};
-    for(const[stage,ids]of Object.entries(safeObj(s.lessonHistory))){
-      if(validStageIds.has(stage))lessonHistory[stage]=uniqueValid(ids,validQuestionIds,20);

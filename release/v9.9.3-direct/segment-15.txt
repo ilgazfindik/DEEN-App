@@ -1,3 +1,16 @@
+        chip.innerHTML = `<b>${state.completed.includes(stageId)?'Aşama bitti':('Ders ' + Math.max(1, current) + '/' + total)}</b><span class="lesson-dots">${dots}</span>`;
+        const chev = card.querySelector('.chev');
+        if(chev && chev.parentNode===card) card.insertBefore(chip, chev); else card.appendChild(chip);
+      }
+    });
+  }
+
+  document.addEventListener('deen:path-rendered',function(){
+    try{ decoratePathCards(); }catch(e){ console.warn(e); }
+  });
+
+  document.addEventListener('deen:ui-updated',function(){
+    try{ decoratePathCards(); if(session && session.multiLessonStage) ensureQuizStageProgress(); }catch(e){ console.warn(e); }
   });
 
   // initial paint sync
@@ -589,5 +602,3 @@
 /* V6.2.4 — heart-style energy fail flow + premium result layout. Core 30-energy economy preserved. */
 #v624LessonEnergy{display:flex;align-items:center;justify-content:center;gap:9px;margin:0 auto 7px;padding:5px 10px;width:max-content;max-width:92%;border-radius:999px;border:1px solid rgba(116,225,209,.14);background:rgba(5,25,32,.56);font-size:9px;font-weight:850;letter-spacing:.5px;color:#9eb8bc}
 .v624-hearts{display:inline-flex;gap:3px}.v624-heart{font-size:11px;line-height:1;filter:drop-shadow(0 0 6px rgba(255,119,115,.13));transition:transform .2s ease,opacity .2s ease}.v624-heart.on{color:#ff8d80}.v624-heart.off{color:#35505a;filter:none;opacity:.62}.v624-heart.warn{animation:v624HeartWarn .48s ease}.v624-heart-burst{animation:v624HeartBurst .55s cubic-bezier(.16,1,.3,1)}
-@keyframes v624HeartWarn{0%,100%{transform:scale(1)}35%{transform:scale(1.25) rotate(-7deg)}65%{transform:scale(.92) rotate(6deg)}}
-@keyframes v624HeartBurst{0%{transform:scale(1)}30%{transform:scale(1.35)}100%{transform:scale(1)}}

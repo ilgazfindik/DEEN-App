@@ -1342,7 +1342,11 @@ const DEENFeel=(()=>{
   const remove=cleanup(scope,()=>{if(removed)return;removed=true;wrap.remove();live-=count});later(scope,remove,duration+40);return wrap;
  }
  function progress(ratio,correct=false){const el=$('quizProgress');if(!el)return;el.style.width='100%';el.style.transformOrigin='left center';el.style.transform='scaleX('+Math.max(0,Math.min(1,ratio))+')';el.parentElement?.setAttribute('role','progressbar');el.parentElement?.setAttribute('aria-label','Ders ilerlemesi');el.parentElement?.setAttribute('aria-valuemin','0');el.parentElement?.setAttribute('aria-valuemax','100');el.parentElement?.setAttribute('aria-valuenow',String(Math.round(ratio*100)));if(correct)classes(el,'gf-progress-light','question',380)}
- function combo(value){const box=$('gfCombo');if(!box)return;if(value<3){box.classList.add('gf-combo-out');later('question',()=>{box.hidden=true;box.className='gf-combo'},130);return}box.hidden=false;box.className='gf-combo'+(value>=7?' gf-premium':value>=5?' gf-gold':'');box.textContent=value+'× '+deenL('SERİ','STREAK','SERIE','SÉRIE','سلسلة');box.setAttribute('aria-label',value+' doğru seri');classes(box,'gf-combo-pop','question',300)}
+ /* The streak pill hangs right under the end of the progress bar, wherever that is, so it never covers the title or the question. */
+ function seatCombo(){const box=$('gfCombo'),host=$('lesson'),bar=$('v9914MiniProgress');if(!box||box.hidden||!host||!bar?.getClientRects().length)return;const h=host.getBoundingClientRect(),b=bar.getBoundingClientRect(),rtl=document.documentElement.lang==='ar';
+  box.style.top=Math.round(b.bottom-h.top+2)+'px';box.style.right=rtl?'auto':Math.round(h.right-b.right)+'px';box.style.left=rtl?Math.round(b.left-h.left)+'px':'auto'}
+ function seatSoon(){requestAnimationFrame(seatCombo);for(const t of [420,1000,1800])setTimeout(seatCombo,t)}
+ function combo(value){const box=$('gfCombo');if(!box)return;if(value<3){box.classList.add('gf-combo-out');later('question',()=>{box.hidden=true;box.className='gf-combo'},130);return}box.hidden=false;box.className='gf-combo'+(value>=7?' gf-premium':value>=5?' gf-gold':'');box.textContent=value+'× '+deenL('SERİ','STREAK','SERIE','SÉRIE','سلسلة');box.setAttribute('aria-label',box.textContent);seatSoon();classes(box,'gf-combo-pop','question',300)}
  function answer(correct,q){
   const area=$('answerArea'),frameEl=document.querySelector('.question-frame');let target=area?.querySelector('.option.selected')||area?.querySelector('.fill-choice.selected')||area?.querySelector('input')||area?.querySelector('.sequence-zone')||area?.querySelector('.match-grid');
   if(!target)target=frameEl;
@@ -1357,7 +1361,7 @@ const DEENFeel=(()=>{
   sound(correct?(session.combo>=7?'combo7':session.combo>=5?'combo5':session.combo>=3?'combo3':'correct'):'wrong');haptic(correct?(session.combo>=7?'combo7':session.combo>=5?'combo5':'correct'):'wrong');
  }
  function haptic(kind){if(!state.settings.haptic||typeof navigator.vibrate!=='function')return;try{navigator.vibrate(kind==='wrong'?[9,34,9]:kind==='complete'?[12,38,17]:kind==='combo7'?[10,26,10,26,14]:kind==='combo5'?[10,26,12]:9)}catch(_){}}
- function resetQuestion(){end('question');const el=document.querySelector('.question-frame');el?.classList.remove('gf-question-out','gf-question-in');const box=$('gfCombo');if(box){box.hidden=!session||session.combo<3;box.textContent=session?.combo>=3?session.combo+'× '+deenL('SERİ','STREAK','SERIE','SÉRIE','سلسلة'):'';box.className='gf-combo'+(session?.combo>=7?' gf-premium':session?.combo>=5?' gf-gold':'')}}
+ function resetQuestion(){end('question');const el=document.querySelector('.question-frame');el?.classList.remove('gf-question-out','gf-question-in');const box=$('gfCombo');if(box){box.hidden=!session||session.combo<3;box.textContent=session?.combo>=3?session.combo+'× '+deenL('SERİ','STREAK','SERIE','SÉRIE','سلسلة'):'';box.className='gf-combo'+(session?.combo>=7?' gf-premium':session?.combo>=5?' gf-gold':'');seatSoon()}}
  function result(pct,xp,isFinal){
   end('question');end('result');const s=session,el=$('resultView');el.classList.remove('gf-result-perfect','gf-result-pass','gf-result-review','gf-result-gold');const pass=pct>=(isFinal?80:70),gold=isFinal&&pct>=95;
   el.classList.add(gold?'gf-result-gold':pct===100?'gf-result-perfect':pass?'gf-result-pass':'gf-result-review');
